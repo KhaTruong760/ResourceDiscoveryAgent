@@ -1,0 +1,857 @@
+{
+ "case": "aws-saa-data-security-intermediate",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "734dfffc-648a-454f-8478-b093faed016b",
+  "input": {
+   "certification_id": 1,
+   "certification_slug": "aws-saa-c03",
+   "certification_name": "AWS Certified Solutions Architect - Associate (SAA-C03)",
+   "exam_domain_id": 3,
+   "exam_domain_name": "Determine appropriate data security controls",
+   "learning_objectives": [
+    "Encrypt data at rest with AWS KMS keys",
+    "Encrypt data in transit with TLS and AWS Certificate Manager",
+    "Protect S3 data with bucket policies, Block Public Access and Object Lock"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:13:20.176279Z",
+  "finished_at": "2026-12-03T05:13:32.738397Z",
+  "queries": [
+   {
+    "text": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine appropriate data security controls tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "Determine appropriate data security controls",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 20,
+   "after_rerank": 15,
+   "after_fetch": 11,
+   "after_extract": 9,
+   "after_near_dup": 8,
+   "after_judge": 1,
+   "selected": 1
+  },
+  "rejections": {
+   "https://sailor.sh/blog/aws-solutions-architect-exam-topics": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A topic checklist spanning all four SAA-C03 domains; the data protection section only lists KMS, ACM/TLS and S3 encryption as bullet points without teaching them, and S3 Block Public Access/Object Lock aren't covered. The 'Practice with Real Exam Questions' heading appears to promote practice material rather than provide content."
+   },
+   "https://www.justdial.com/Pune/Institutes-For-Cyber-Security-in-Mahalunge/nct-10268770": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://github.com/ChathurangaVKD/AWS-Certified-Solutions-Architect-Associate-SAA-C03/blob/main/exam-reviews/master-guides/COMPLETE-EXAM-REVIEW.md": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Personal study tracker built from practice-test scores, focused on CloudWatch, ECS, S3 performance, FSx and Auto Scaling. Data security gets only passing one-liners (S3 security, CloudHSM vs KMS) and it does not teach KMS, TLS/ACM or S3 protection controls."
+   },
+   "https://www.besanttechnologies.com/cloud-computing-training-in-bangalore": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for a Bangalore cloud computing training course, made up of demo-class offers, trainer bios and testimonials. It teaches nothing about KMS encryption, TLS/ACM or S3 data protection controls."
+   },
+   "https://www.examcert.app/blog/cissp-vs-cisa-which-harder": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.066"
+   },
+   "https://certempire.com/exam/ccar-f-exam-questions": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.064"
+   },
+   "https://passitexams.com/articles/claude-certified-architect-foundations-vs-professional": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.057"
+   },
+   "https://sebring-airport.com/wp-content/uploads/2026/03/SAA-February-2026-Board-Packet_a11y.pdf": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "https://www.stpud.us/files/9b555fc79/2026.05.21%20District%20Board%20Agenda%20Packet.pdf": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.022"
+   },
+   "https://passitexams.com/articles/claude-certified-architect-foundations-career": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.055"
+   },
+   "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-controls-by-caf-capability/data-controls.html": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec_data_classification_define_protection.html": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "https://aws.amazon.com/blogs/industries/how-financial-institutions-can-select-the-appropriate-controls-to-protect-sensitive-data": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2021-02-08 (from the page), max age 1460 days (medium)"
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/data-classification.html": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "54 words, need 300"
+   },
+   "https://aws.amazon.com/blogs/big-data/enhance-data-security-with-fine-grained-access-controls-in-amazon-datazone": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An AWS blog walkthrough of row and column asset filters in Amazon DataZone (enforced through Lake Formation and Redshift). It is a clear data access governance tutorial, but it doesn't cover KMS encryption, TLS/ACM or S3 bucket protections, which are the listed objectives."
+   },
+   "https://aws.amazon.com/blogs/security/securing-generative-ai-applying-relevant-security-controls": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An AWS Security Blog post on securing generative AI apps by scope (network/host DLP controls, enterprise agreements, MITRE ATLAS mapping). It is well written, but it does not teach KMS encryption, TLS/ACM, or S3 bucket protections in any focused way, so it is only tangential to the data security controls domain."
+   },
+   "https://aws.amazon.com/blogs/security/how-to-use-tokenization-to-improve-data-security-and-reduce-audit-scope": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An AWS Security Blog post on tokenization versus encryption for compliance scope reduction. It is accurate and well organised, but it is mostly about tokenization strategy, which is not a core SAA-C03 objective. KMS gets only a passing mention, and there is no hands-on teaching of KMS, TLS/ACM or S3 protections."
+   },
+   "https://aws.amazon.com/cn/compliance/data-center/controls": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: AWS's own page on physical data center controls (access, surveillance, media decommissioning per NIST 800-88). This is AWS's side of the shared responsibility model, not the customer-side data security controls in the objectives: KMS encryption, TLS/ACM and S3 protections. Useful only as background."
+   },
+   "https://aws.amazon.com/th/trust-center/data-center/our-controls": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://aws.amazon.com/cn/compliance/data-center/controls"
+   }
+  },
+  "selected_urls": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_data_classification_define_protection.html"
+  ],
+  "unmet_constraints": [
+   "need 1 more docs or text",
+   "need 1 more interactive",
+   "need 4 more resources (minimum 5)",
+   "objectives not covered: Encrypt data at rest with AWS KMS keys; Encrypt data in transit with TLS and AWS Certificate Manager; Protect S3 data with bucket policies, Block Public Access and Object Lock"
+  ],
+  "llm_input_tokens": 39660,
+  "llm_output_tokens": 1282,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.13955679999999998,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://sailor.sh/blog/aws-solutions-architect-exam-topics",
+   "url_canonical": "https://sailor.sh/blog/aws-solutions-architect-exam-topics",
+   "title": "AWS Solutions Architect Exam Topics: Complete Deep Dive into SAA-C03 Domains - Sailor.sh Blog",
+   "snippet": "### Data Protection\n\nData protection ensures information security throughout its lifecycle.\n\nEncryption at Rest\n\n- S3 encryption options: SSE-S3, SSE-KMS, client-side encryption\n- EBS volume encryption\n- RDS encryption\n- DynamoDB encryption\n- AWS KMS: key management and key rotation\n\nEncryption in Transit [...] - TLS/SSL certificates and AWS Certificate Manager (ACM)\n- HTTPS enforcement for ALBs and API Gateway\n- VPN connections for site-to-site communication\n- TLS for database connections\n- Encryption for AWS service communications\n\nKey Management\n\n- AWS KMS key policies and grants\n- Customer-managed vs. AWS-managed keys\n- Key rotation strategies\n- Envelope encryption principles\n- Multi-region key replication\n\n### Compliance and Auditing [...] This domain, accounting for 30% of your exam score, focuses on building AWS solutions that protect data, control access, and maintain compliance.\n\n### Identity and Access Management (IAM)\n\nIAM is fundamental to secure architecture. You must understand:\n\nIAM Entities and Structure",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine appropriate data security controls tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-03-12T00:00:00+00:00",
+   "word_count": 1735,
+   "rerank_score": 0.780947,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A topic checklist spanning all four SAA-C03 domains; the data protection section only lists KMS, ACM/TLS and S3 encryption as bullet points without teaching them, and S3 Block Public Access/Object Lock aren't covered. The 'Practice with Real Exam Questions' heading appears to promote practice material rather than provide content."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A topic checklist spanning all four SAA-C03 domains; the data protection section only lists KMS, ACM/TLS and S3 encryption as bullet points without teaching them, and S3 Block Public Access/Object Lock aren't covered. The 'Practice with Real Exam Questions' heading appears to promote practice material rather than provide content."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Complete Breakdown of AWS SAA-C03 Exam Topics",
+    "Domain 1: Design Secure Architectures (30%)",
+    "Identity and Access Management (IAM)",
+    "Network Security",
+    "Data Protection",
+    "Compliance and Auditing",
+    "Application Security",
+    "Domain 2: Design Resilient Architectures (26%)",
+    "High Availability Architecture",
+    "Fault Tolerance and Recovery",
+    "Disaster Recovery",
+    "Domain 3: Design High-Performing Architectures (24%)",
+    "Performance Optimization",
+    "Compute Optimization",
+    "Storage and Database Selection",
+    "Domain 4: Design Cost-Optimized Architectures (20%)",
+    "Cost Analysis and Tools",
+    "Resource Optimization",
+    "Economic Considerations",
+    "Cross-Domain Architectural Patterns",
+    "Practice with Real Exam Questions",
+    "Frequently Asked Questions",
+    "Conclusion"
+   ],
+   "excerpt": "Complete Breakdown of AWS SAA-C03 Exam Topics The AWS Certified Solutions Architect \u2013 Associate (SAA-C03) exam tests your understanding across four major architectural domains. Understanding what topics fall within each domain helps you study efficiently and ensures you\u2019re prepared for every section of the exam. Domain 1: Design Secure Architectures (30%) This domain, accounting for 30% of your exam score, focuses on building AWS solutions that protect data, control access, and maintain compliance. Identity and Access Management (IAM) IAM is fundamental to secure architecture. You must understand: IAM Entities and Structure - Users, groups, and roles: When to use each type - Service principals and cross-account access - Temporary credentials from AWS STS - IAM federation and external identity providers - Root account protection and best practices IAM Policies - Identity-based policies attached to users, groups, and roles - Resource-based policies for S3, SNS, SQS, and other services - Permission boundaries to limit maximum permissions - IAM policy evaluation logic and implicit denies - Condition operators for attribute-based access control Advanced IAM Concepts - Roles for federation with identity providers - Cross-account roles and external IDs - Service-linked roles for AWS-managed services - IAM access analyzer for finding unintended access Network Security Network security controls govern how traffic flows through your architecture. VPC Architecture - VPC design and CIDR block planning - Public, private, and protected subnets - VPC peering and Transit Gateway for inter-VPC communication - VPC endpoints (Gateway and Interface) for private service access - VPC Flow Logs"
+  },
+  {
+   "index": 1,
+   "url": "https://www.justdial.com/Pune/Institutes-For-Cyber-Security-in-Mahalunge/nct-10268770",
+   "url_canonical": "https://justdial.com/Pune/Institutes-For-Cyber-Security-in-Mahalunge/nct-10268770",
+   "title": "Top Institutes For Cyber Security in Mahalunge - Pune - Justdial",
+   "snippet": "The training covers important AWS services and concepts required for the AWS Solutions Architect \u2013 Associate (SAA-C03) certification, along with real-world",
+   "domain": "justdial.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine appropriate data security controls tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.62495816,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://github.com/ChathurangaVKD/AWS-Certified-Solutions-Architect-Associate-SAA-C03/blob/main/exam-reviews/master-guides/COMPLETE-EXAM-REVIEW.md",
+   "url_canonical": "https://github.com/ChathurangaVKD/AWS-Certified-Solutions-Architect-Associate-SAA-C03/blob/main/exam-reviews/master-guides/COMPLETE-EXAM-REVIEW.md",
+   "title": "AWS SAA-C03 Complete Exam Review - GitHub",
+   "snippet": "Study notes, architecture diagrams, hands-on labs, and exam-focused summaries for the AWS Certified Solutions Architect \u2013 Associate",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine appropriate data security controls tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-01-02T00:00:00+00:00",
+   "word_count": 1505,
+   "rerank_score": 0.635879,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Personal study tracker built from practice-test scores, focused on CloudWatch, ECS, S3 performance, FSx and Auto Scaling. Data security gets only passing one-liners (S3 security, CloudHSM vs KMS) and it does not teach KMS, TLS/ACM or S3 protection controls."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Personal study tracker built from practice-test scores, focused on CloudWatch, ECS, S3 performance, FSx and Auto Scaling. Data security gets only passing one-liners (S3 security, CloudHSM vs KMS) and it does not teach KMS, TLS/ACM or S3 protection controls."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Last Updated: March 2, 2026 | Status: \u26a0\ufe0f NOT EXAM READY \u26a0\ufe0f IMPORTANT DISCLAIMER: - These reviews are personal study notes from taking unofficial practice tests (not actual AWS exams) - They do NOT contain actual exam questions from the AWS certification exam - All content is for educational purposes and complies with AWS certification policies - These are learning materials created from legitimate, paid practice test providers Individual Test Reviews: - Practice Test 1 Review - 34/65 (52.31%) \u274c - Practice Test 2 Review - 49/65 (75.38%) \u26a0\ufe0f - Practice Test 3 Review - 52/65 (80.00%) \u2705 - Practice Test 4 Review - 49/65 (75.38%) \u26a0\ufe0f - Practice Test 5 Review - 42/65 (64.62%) \u274c | Metric | Value | Status | |---|---|---| | Tests Completed | 5/6 | 83% | | Average Score | 69.5% | | | Best Score | 80% (Test 3) | \u2705 Pass | | Worst Score | 52.31% (Test 1) | \u274c Fail | | Target Score | 85%+ | \ud83c\udfaf Goal | | Exam Ready? | NO | | - \ud83d\udcca Check Quick Stats - Understand your current performance level - \ud83d\udcc8 Review Score Trends - See your progress across all practice tests - \ud83d\udd25 Focus on Critical Weaknesses - Priority study areas with action plans - \ud83d\udcdd Use Quick Reference - Fast lookup for common mistakes - \ud83c\udfaf Follow 7-Day Plan - Systematic approach to reach 85%+ - \u2705 Track Checklist - Ensure exam readiness before scheduling Score Trend: 85% \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550"
+  },
+  {
+   "index": 3,
+   "url": "https://www.besanttechnologies.com/cloud-computing-training-in-bangalore",
+   "url_canonical": "https://besanttechnologies.com/cloud-computing-training-in-bangalore",
+   "title": "Cloud Computing Course in Bangalore | Besant Technologies",
+   "snippet": "#### Module 26: Certification Preparation\n\n AWS\n  + AWS Cloud Practitioner (CLF-C02)\n  + AWS Solutions Architect Associate (SAA-C03)\n  + AWS Developer Associate\n  + AWS SysOps Administrator\n Microsoft Azure\n  + AZ-900 (Azure Fundamentals)\n  + AZ-104 (Azure Administrator)\n  + AZ-305 (Azure Solutions Architect)\n Google Cloud\n  + Cloud Digital Leader\n  + Associate Cloud Engineer\n  + Professional Cloud Architect\n\n#### Module 27: Interview Preparation [...] ### Cloud Certification Training\n\n #### AWS Cloud Practitioner (CLF-C02)\n #### AWS Solutions Architect Associate (SAA-C03)\n #### AWS Developer Associate\n #### AWS SysOps Administrator\n #### AZ-900 (Azure Fundamentals)\n #### AZ-104 (Azure Administrator)\n #### AZ-305 (Azure Solutions Architect)\n #### Cloud Digital Leader\n #### Associate Cloud Engineer\n #### Professional Cloud Architect\n\nGet Free Live Videos  Free Demo Class\n\n+91-8767 260 270\n\n Available 24x7 for your queries\n\n ### 70+ Hours [...] DevOps Fundamentals\n CI/CD\n Git\n GitHub\n Jenkins\n GitHub Actions\n ArgoCD\n Blue-Green Deployment\n Canary Deployment\n\n#### Module 14: Infrastructure as Code (IaC)\n\n Terraform\n AWS CloudFormation\n Azure ARM Templates\n Pulumi\n Ansible\n Chef\n Puppet\n\n#### Module 15: Cloud Security\n\n Shared Responsibility Model\n Identity Management\n Authentication\n Authorization\n Encryption\n SSL/TLS\n KMS\n Secrets Management\n Network Security\n DDoS Protection\n Compliance - GDPR, ISO 27001",
+   "domain": "besanttechnologies.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine appropriate data security controls tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-07-14T00:00:00+00:00",
+   "word_count": 2365,
+   "rerank_score": 0.38055226,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "too_easy",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing page for a Bangalore cloud computing training course, made up of demo-class offers, trainer bios and testimonials. It teaches nothing about KMS encryption, TLS/ACM or S3 data protection controls."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for a Bangalore cloud computing training course, made up of demo-class offers, trainer bios and testimonials. It teaches nothing about KMS encryption, TLS/ACM or S3 data protection controls."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Attend a FREE demo class with our real-time cloud experts to experience our practical training methodology before you enroll. Upon successful course completion, receive a Besant Technologies Course Completion Certificate, placement assistance, resume preparation, and mock interview support to help you launch your career as a Cloud Engineer, AWS Engineer, Azure Administrator, DevOps Engineer, or Cloud Support Engineer. Call our Bangalore team at : +91-8767 260 270 to book your FREE demo class and start your Cloud Computing career. Gain practical experience with Amazon Web Services (AWS) and prepare for cloud engineering roles through real-time projects and expert-led training. Learn More Build job-ready Microsoft Azure skills, including cloud infrastructure, networking, storage, security, and virtual machine management Learn More Learn Google Cloud Platform services and cloud deployment techniques to manage scalable, secure, and high-performance cloud environments. Learn More The Cloud Computing Course in Bangalore at Besant Technologies is designed for freshers, graduates, and working professionals who want to build a career in cloud computing. The course covers AWS, Microsoft Azure, Google Cloud Platform (GCP), Linux, networking, virtualization, Docker, Kubernetes, Terraform, DevOps, cloud security, storage, and databases through practical training and real-time projects. Students learn how to deploy, manage, and maintain cloud environments using industry-standard tools and best practices. Our experienced trainers provide classroom and online training with hands-on lab sessions, assignments, and project work to help students gain practical knowledge. After completing the course, students receive a Besant Technologies Course Completion Certificate, resume guidance, interview preparation, and placement support to start"
+  },
+  {
+   "index": 4,
+   "url": "https://www.examcert.app/blog/cissp-vs-cisa-which-harder",
+   "url_canonical": "https://examcert.app/blog/cissp-vs-cisa-which-harder",
+   "title": "CISSP vs CISA: Which Is Actually Harder? Honest Comparison 2026 | ExamCert",
+   "snippet": "If you've never worked in audit, CISA's way of thinking feels alien. It's not about fixing problems \u2014 it's about identifying risks, documenting findings, and recommending controls based on established frameworks. Security engineers often struggle with this because their instinct is to solve rather than report.\n\n### Governance Depth [...] Here's an example: If a server is compromised, a technician wants to pull the plug and investigate. A CISSP-thinker wants to protect human life first, then contain, then notify management, then investigate. The \"right\" answer on the CISSP often feels wrong to hands-on security pros.\n\n### 4. The Study Material Is Massive [...] Eight domains is a lot of ground to cover. You need to understand cryptography, networking, software development, physical security, legal frameworks, risk management, and incident response \u2014 all at a management level. Most people are strong in 3-4 domains and weak in the rest. The exam finds your weak spots.\n\n### 2. Adaptive Testing Is Psychologically Brutal",
+   "domain": "examcert.app",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine appropriate data security controls tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.06585085,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.066"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://certempire.com/exam/ccar-f-exam-questions",
+   "url_canonical": "https://certempire.com/exam/ccar-f-exam-questions",
+   "title": "Cert Empire Anthropic CCAR-F Real Exam Questions [2026 Update] - New",
+   "snippet": "Engineers at major consultancies (Accenture, Deloitte, Infosys, Cognizant, Capgemini) and technology firms are pursuing CCAR-F as a differentiator in client-facing AI delivery roles. As the credential matures and public access expands beyond the partner network, CCAR-F is positioned to become the standard benchmark for Claude architectural expertise, much as AWS Solutions Architect became the benchmark for cloud architecture credentials. [...] Why scope isolation matters: If a subagent tasked with \u201cretrieve the account balance for customer #12345\u201d has access to all account records, and a prompt injection attack succeeds against that subagent, the attacker has access to all customer data. Narrow tool scope limits the blast radius of any individual agent compromise. [...] The CCAR-F (Pearson VUE code for the Claude Certified Architect Foundations exam) is Anthropic\u2019s foundational technical certification for professionals who design, build, and deploy production-grade systems using the Claude ecosystem. Launched March 12, 2026 under the CCA-F code on the Skilljar/ProctorFree platform, the exam moved to Pearson VUE in July 2026 with the v1.0 exam guide. Five domains: Agentic Architecture and Orchestration (27%), Tool Design and MCP Integration (18%), Claude Code",
+   "domain": "certempire.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine appropriate data security controls tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.06428255,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.064"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://passitexams.com/articles/claude-certified-architect-foundations-vs-professional",
+   "url_canonical": "https://passitexams.com/articles/claude-certified-architect-foundations-vs-professional",
+   "title": "Claude Architect Foundations Vs Professional: 2026 Decision Guide",
+   "snippet": "CCAR-F is Claude Certified Architect \u2013 Foundations; CCAR-P is the Professional tier. Foundations has 5 domains and 60 questions; Professional has 7 domains and 63 questions, adding governance, stakeholder communication, and developer enablement.\n\n### When did each certification launch?\n\nArchitect Foundations launched March 12, 2026. The program expanded to four certifications, including Architect Professional, by July 2026.\n\n### Is either exam proctored? [...] ## What Is Claude Certified Architect Foundations?\n\nClaude Certified Architect \u2013 Foundations (CCAR-F, also seen as CCA-F) is Anthropic\u2019s entry-level architecture credential, and the certification that started the whole program. It launched on March 12, 2026 as Anthropic\u2019s first proctored technical certification, backed by a $100 million investment in partner enablement. [...] - You own production Claude systems end to end, design, delivery, and ongoing lifecycle\n- You regularly defend architecture decisions to compliance, security, or executive stakeholders\n- You have 3+ years in systems architecture or platform engineering, plus real hands-on Claude delivery experience\n- You work in a regulated or complex industry where governance and risk management are part of the job description",
+   "domain": "passitexams.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine appropriate data security controls tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.056887858,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.057"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://sebring-airport.com/wp-content/uploads/2026/03/SAA-February-2026-Board-Packet_a11y.pdf",
+   "url_canonical": "https://sebring-airport.com/wp-content/uploads/2026/03/SAA-February-2026-Board-Packet_a11y.pdf",
+   "title": "Sebring Airport Authority Board Meeting Agenda February 19, 2026",
+   "snippet": "$3,258.50 SAA: Professional Archive - SMG, Facebook, LinkedIn, Verizon, Quickstart 1/13/2026 TechHouse:Intergrated $91.88 SAA: General IT Support - Reviewed Dictation Application for Security/Privacy 1/15/2026 SWK Technologies, Inc.\n$525.00 SAA: Monthly Fee for Sage 100 Secure Cloud Services 1/20/2026 Mosaix Software Inc. [...] Sebring Airport Authority Board Meeting Agenda February 19, 2026 1:30 p.m. Hendricks Field Center Sebring Airside Center 1. OPENING ITEMS a) Call to Order b) Pledge of Allegiance and Invocation c) Roll Call d) Announcements Upcoming Meetings & Events Date Time Meeting/Event Location 03/12/2026 1:30pm SAA/CRA Board Meeting . Hendricks Field Center 03/18/2026 \u2013 03/22/2026 Mobil 1 Twelve Hours of Sebring Sebring International Raceway 2. CONSENT AGENDA a) Approve January 2026 Minutes and Invoices 3. [...] SAA: Online Realty Listing Service Company 1/11/2026 Amazon.com 4G7JD1T33 $30.92 FBO: Coffee Station Replenishment - Coffee Creamer 1/12/2026 VAL SEVEN SEBRING RACE $119.90 SAA: Hotel Room -Webster Turn Rehab Project - Resident Project Representative 1/12/2026 ACCESSIBE.COM $980.00 SAA/CRA: Annual Dues for Web Accessible (ADA Compliance for Website) 1/13/2026 WAWA 5373 $43.54 SAA: Fuel in Operations Vehicle 1/14/2026 SHELL OIL 57529611907 $46.36 SAA: Travel Expense for Deputy Director to attend",
+   "domain": "sebring-airport.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine appropriate data security controls tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12363014,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://www.stpud.us/files/9b555fc79/2026.05.21%20District%20Board%20Agenda%20Packet.pdf",
+   "url_canonical": "https://stpud.us/files/9b555fc79/2026.05.21%20District%20Board%20Agenda%20Packet.pdf",
+   "title": "regular board meeting agenda - South Tahoe Public Utility District",
+   "snippet": "this definition. If the Recipient's connections as defined above do not go through the Environmental Information Exchange Network or USEPA's Central Data Exchange, the Recipient agrees to contact the USEPA Project Officer and work with the designated Regional/Headquarters Information Security Officer to ensure that the connections meet USEPA security requirements, including entering into Interconnection Service Agreements as appropriate. This condition does not apply to manual entry of data by [...] Data Exchange, the Recipient agrees to contact the USEPA Project Officer and work with the designated Regional/Headquarters Information Security Officer to ensure that the connections meet USEPA security requirements, including entering into Interconnection Service Agreements as appropriate. This condition does not apply to manual entry of data by the Recipient into systems operated and used by USEPA's regulatory programs for the submission of reporting and/or compliance data. xxi. All [...] the Division. Such approval may be conditioned as determined to be appropriate by the Division, including a condition requiring repayment of all disbursed Project Funds or all or any portion of all remaining funds covered by this Agreement together with accrued interest and any penalty assessments that may be due. C.3.12 Data Management. The Recipient will undertake appropriate data management activities so that Project data can be incorporated into statewide data systems. C.3.13 Disputes. (a)",
+   "domain": "stpud.us",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine appropriate data security controls tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.021766657,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.022"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://passitexams.com/articles/claude-certified-architect-foundations-career",
+   "url_canonical": "https://passitexams.com/articles/claude-certified-architect-foundations-career",
+   "title": "Claude Architect Foundations Career 2026: Salary, Job & Path",
+   "snippet": "The certification is valid for 12 months, which itself tells you something about how fast Anthropic expects the underlying tooling to change.",
+   "domain": "passitexams.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine appropriate data security controls tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.05484826,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.055"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-controls-by-caf-capability/data-controls.html",
+   "url_canonical": "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-controls-by-caf-capability/data-controls.html",
+   "title": "Security control recommendations for protecting data - AWS Prescriptive Guidance",
+   "snippet": "Identify and classify data at the workload levelEstablish controls for each data classification levelEncrypt data at restEncrypt data in transitBlock public access to Amazon EBS snapshotsBlock public access to Amazon RDS snapshotsBlock public access to Amazon RDS, Amazon Redshift, and AWS DMS resourcesBlock public access to Amazon S3 bucketsRequire MFA to delete data in critical Amazon S3 bucketsConfigure Amazon OpenSearch Service domains in a VPCConfigure alerts for AWS KMS key deletionBlock [...] Define data protection controls for each classification level. For example, use recommended controls to secure data that is classified as public, and protect sensitive data with additional controls. Use mechanisms and tools that reduce or eliminate the need to directly access or manually process data. Automation of data identification and classification reduces the risk of misclassification, mishandling, modification, or human error. [...] The AWS Well-Architected Framework groups the best practices for protecting data into three categories: data classification, protecting data at rest, and protecting data in transit. The security controls in this section can help you implement best practices for data protection. These foundational best practices should be in place before you architect any workloads in the cloud. They prevent data mishandling, and they help you meet organizational, regulatory, and compliance obligations. Use the",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine appropriate data security controls",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6320719,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_data_classification_define_protection.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_data_classification_define_protection.html",
+   "title": "SEC07-BP02 Apply data protection controls based on data sensitivity - Security Pillar",
+   "snippet": "After you define the isolation boundaries, implement appropriate\nprotection controls based on the data sensitivity levels. Refer to\nbest practices for Protecting\ndata at rest and\nProtecting data in\ntransit to implement relevant controls like encryption,\naccess controls, and auditing. Consider techniques like\ntokenization or anonymization to reduce the sensitivity level of\nyour data. Simplify applying consistent data policies across your\nbusiness with a centralized system for tokenization and [...] ### Implementation steps\n\nIdentify the classification and sensitivity levels of data\nwithin your workload.\n\nDefine isolation boundaries for each level and determine an\nenforcement strategy.\n\nEvaluate the controls you define that govern access,\nencryption, auditing, retention, and others required by your\ndata classification policy.\n\nEvaluate options to reduce the sensitivity level of data where\nappropriate, such as using tokenization or anonymization. [...] Implementing data protection controls based on data sensitivity\nlevels involves several key steps. First, identify the different\ndata sensitivity levels within your workload architecture (such as\npublic, internal, confidential, and restricted) and evaluate where\nyou store and process this data. Next, define isolation boundaries\naround data based on its sensitivity level. We recommend you\nseparate data into different AWS accounts, using\nservice",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine appropriate data security controls",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 669,
+   "rerank_score": 0.3169086,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "AWS Well-Architected Security Pillar page (marked historical) on aligning protection controls to data sensitivity: account isolation, SCPs, tokenization. It is useful background for the domain but only refers to encryption at rest and in transit without teaching KMS, ACM/TLS or S3 controls."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "SEC07-BP02 Apply data protection controls based on data sensitivity",
+    "Implementation guidance",
+    "Implementation steps",
+    "Resources"
+   ],
+   "excerpt": "This whitepaper is for historical reference only and will be deprecated in the future. All updated guidance and best practices now live in the Well-Architected Framework whitepaper. SEC07-BP02 Apply data protection controls based on data sensitivity Apply data protection controls that provide an appropriate level of control for each class of data defined in your classification policy. This practice can allow you to protect sensitive data from unauthorized access and use, while preserving the availability and use of data. Desired outcome: You have a classification policy that defines the different levels of sensitivity for data in your organization. For each of these sensitivity levels, you have clear guidelines published for approved storage and handling services and locations, and their required configuration. You implement the controls for each level according to the level of protection required and their associated costs. You have monitoring and alerting in place to detect if data is present in unauthorized locations, processed in unauthorized environments, accessed by unauthorized actors, or the configuration of related services becomes non-compliant. Common anti-patterns: - Applying the same level of protection controls across all data. This may lead to over-provisioning security controls for low-sensitivity data, or insufficient protection of highly sensitive data. - Not involving relevant stakeholders from security, compliance, and business teams when defining data protection controls. - Overlooking the operational overhead and costs associated with implementing and maintaining data protection controls. - Not conducting periodic data protection control reviews to maintain alignment with classification policies. - Not having a"
+  },
+  {
+   "index": 12,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec_data_classification_define_protection.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec_data_classification_define_protection.html",
+   "title": "SEC07-BP02 Apply data protection controls based on data sensitivity - AWS Well-Architected Framework",
+   "snippet": "After you define the isolation boundaries, implement appropriate\nprotection controls based on the data sensitivity levels. Refer to\nbest practices for Protecting\ndata at rest and\nProtecting data in\ntransit to implement relevant controls like encryption,\naccess controls, and auditing. Consider techniques like\ntokenization or anonymization to reduce the sensitivity level of\nyour data. Simplify applying consistent data policies across your\nbusiness with a centralized system for tokenization and [...] ### Implementation steps\n\nIdentify the classification and sensitivity levels of data\nwithin your workload.\n\nDefine isolation boundaries for each level and determine an\nenforcement strategy.\n\nEvaluate the controls you define that govern access,\nencryption, auditing, retention, and others required by your\ndata classification policy.\n\nEvaluate options to reduce the sensitivity level of data where\nappropriate, such as using tokenization or anonymization. [...] Implementing data protection controls based on data sensitivity\nlevels involves several key steps. First, identify the different\ndata sensitivity levels within your workload architecture (such as\npublic, internal, confidential, and restricted) and evaluate where\nyou store and process this data. Next, define isolation boundaries\naround data based on its sensitivity level. We recommend you\nseparate data into different AWS accounts, using\nservice",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine appropriate data security controls",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32781944,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://aws.amazon.com/blogs/industries/how-financial-institutions-can-select-the-appropriate-controls-to-protect-sensitive-data",
+   "url_canonical": "https://aws.amazon.com/blogs/industries/how-financial-institutions-can-select-the-appropriate-controls-to-protect-sensitive-data",
+   "title": "How Financial Institutions can Select the Appropriate Controls to Protect Sensitive Data | AWS for Industries",
+   "snippet": "In order to determine the most appropriate data protection method for your use case, we recommend starting with a threat model to clearly understand the risks and identify the specific threat scenarios that need to be addressed. Threat modeling provides a structured analysis of potential security failures and identifies mitigations to address them. You start by decomposing the workload and identifying all of the key assets that you are trying to protect. You then use an architecture diagram to [...] In addition to keeping the threat scenarios in mind when identifying the appropriate encryption and access controls, we also recommend keeping in mind your organization\u2019s control objectives. A control objective addresses how risk is going to be effectively mitigated and it provides a specific target against which to evaluate the effectiveness of your controls. Reach out to your governance, risk, and compliance teams as they may already have control objectives documented based on your existing [...] Work backwards from both your company\u2019s compliance objectives and the specific threats identified within your threat model in order to determine the right encryption method for your use case. By working backwards, you\u2019ll be able to assess both the AWS controls already in place as well as select the AWS encryption capabilities necessary to address your security and compliance objectives. When doing this exercise, customers can leverage one or multiple AWS audit reports available for download in",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine appropriate data security controls",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2021-02-08T00:00:00+00:00",
+   "word_count": 3910,
+   "rerank_score": 0.391802,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2021-02-08 (from the page), max age 1460 days (medium)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "AWS for Industries",
+    "How Financial Institutions can Select the Appropriate Controls to Protect Sensitive Data",
+    "Getting Started with a Threat Model",
+    "Evaluate AWS Encryption Capabilities and Features",
+    "Server-side Encryption",
+    "Client-side Encryption",
+    "Selecting the Appropriate Data Protection Controls",
+    "Key Takeaways"
+   ],
+   "excerpt": "AWS for Industries How Financial Institutions can Select the Appropriate Controls to Protect Sensitive Data In a previous blog post, we discussed how financial institutions can approve AWS services for highly confidential data. One of the questions we hear from customers is: What are the recommended patterns for data protection of highly confidential data? Many financial services institutions have existing data classification and handling policies that dictate the required encryption for each classification level. Because such policies are often overly prescriptive, based on on-premises data protection capabilities, some customers need to go through prolonged risk acceptance processes to get approval to protect data in the cloud in a way that is different from (but not less secure than) what their on-premises-centric policies may state. Other customers decide to revisit their existing data classification policies and adapt it for cloud. Our CISO, Stephen Schmidt, recommends using intentional data policies in his top 10 most important cloud security tips. Intentional data policies take into consideration the fact that data comes in various degrees of sensitivity, and you might have data that falls in all of the different levels of sensitivity and confidentiality. Because of this, intentional data policies focus on an appropriate mix of preventative and detective controls to match data sensitivity appropriately. Irrespective of your data classification policies, the purpose of this blog post is to provide a recommended, repeatable approach that you can use to select the appropriate data protection controls for your use case. The approach and considerations discussed"
+  },
+  {
+   "index": 14,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/data-classification.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/data-classification.html",
+   "title": "Data classification - Security Pillar",
+   "snippet": "View a markdown version of this page\n\n# Data classification\n\nData classification provides a way to categorize organizational data based on criticality\nand sensitivity in order to help you determine appropriate protection and retention controls.\n\n###### Best practices\n\nSEC07-BP01 Understand your data classification scheme\n\nSEC07-BP02 Apply data protection controls based on data sensitivity\n\nSEC07-BP03 Automate identification and classification\n\nSEC07-BP04 Define scalable data lifecycle management",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine appropriate data security controls",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 54,
+   "rerank_score": 0.12086384,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "54 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Data classification"
+   ],
+   "excerpt": "This whitepaper is for historical reference only and will be deprecated in the future. All updated guidance and best practices now live in the Well-Architected Framework whitepaper. Data classification Data classification provides a way to categorize organizational data based on criticality and sensitivity in order to help you determine appropriate protection and retention controls."
+  },
+  {
+   "index": 15,
+   "url": "https://aws.amazon.com/blogs/big-data/enhance-data-security-with-fine-grained-access-controls-in-amazon-datazone",
+   "url_canonical": "https://aws.amazon.com/blogs/big-data/enhance-data-security-with-fine-grained-access-controls-in-amazon-datazone",
+   "title": "Enhance data security with fine-grained access controls in Amazon DataZone | AWS Big Data Blog",
+   "snippet": "(PII), you can restrict access to only the necessary columns, making sure sensitive information is protected while still allowing access to non-sensitive data. Similarly, you can control access at the row level, allowing users to see only the records that are relevant to their role or task. [...] ## Conclusion\n\nAmazon DataZone offers a straightforward way to implement fine-grained access controls on top of your data assets. This feature allows you to define column-level and row-level filters to enforce data privacy before the data is available to data consumers. Amazon DataZone fine-grained access control is generally available in all AWS Regions that support Amazon DataZone. [...] Column filters allow you to limit access to specific columns within your data assets. For example, if your table includes sensitive information such as PII, you can create a column filter to exclude PII columns. This makes sure subscribers can only access non-sensitive data.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine appropriate data security controls",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2024-07-02T00:00:00+00:00",
+   "word_count": 2217,
+   "rerank_score": 0.1513414,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "An AWS blog walkthrough of row and column asset filters in Amazon DataZone (enforced through Lake Formation and Redshift). It is a clear data access governance tutorial, but it doesn't cover KMS encryption, TLS/ACM or S3 bucket protections, which are the listed objectives."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An AWS blog walkthrough of row and column asset filters in Amazon DataZone (enforced through Lake Formation and Redshift). It is a clear data access governance tutorial, but it doesn't cover KMS encryption, TLS/ACM or S3 bucket protections, which are the listed objectives."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AWS Big Data Blog",
+    "Enhance data security with fine-grained access controls in Amazon DataZone",
+    "Row and column filters",
+    "Solution overview",
+    "Prerequisites",
+    "Publisher creates asset filters for limiting access",
+    "Create row filters",
+    "Create column filters",
+    "Consumers discover and request subscriptions",
+    "Publisher approves subscriptions with filters",
+    "Consumers access authorized data in Athena",
+    "Conclusion",
+    "About the Authors"
+   ],
+   "excerpt": "AWS Big Data Blog Enhance data security with fine-grained access controls in Amazon DataZone Fine-grained access control is a crucial aspect of data security for modern data lakes and data warehouses. As organizations handle vast amounts of data across multiple data sources, the need to manage sensitive information has become increasingly important. Making sure the right people have access to the right data, without exposing sensitive information to unauthorized individuals, is essential for maintaining data privacy, compliance, and security. Today, Amazon DataZone has introduced fine-grained access control, providing you granular control over your data assets in the Amazon DataZone business data catalog across data lakes and data warehouses. With the new capability, data owners can now restrict access to specific records of data at row and column levels, instead of granting access to the entire data asset. For example, if your data contains columns with sensitive information such as personally identifiable information (PII), you can restrict access to only the necessary columns, making sure sensitive information is protected while still allowing access to non-sensitive data. Similarly, you can control access at the row level, allowing users to see only the records that are relevant to their role or task. In this post, we discuss how to implement fine-grained access control with row and column asset filters using this new feature in Amazon DataZone. Row and column filters Row filters enable you to restrict access to specific rows based on criteria you define. For instance, if your table contains data for"
+  },
+  {
+   "index": 16,
+   "url": "https://aws.amazon.com/blogs/security/securing-generative-ai-applying-relevant-security-controls",
+   "url_canonical": "https://aws.amazon.com/blogs/security/securing-generative-ai-applying-relevant-security-controls",
+   "title": "Securing generative AI: Applying relevant security controls | AWS Security Blog",
+   "snippet": "You might choose to apply controls on how the enterprise application is used by your staff. For example, you can implement DLP solutions to detect and prevent the upload of highly sensitive data to an application if that violates your policies. The DLP rules you write might be different with a Scope 2 application, because your organization has explicitly approved using it. You might allow some kinds of data while preventing only the most sensitive data. Or your organization might approve the [...] In addition to the technical controls, you should train your users on the threats unique to generative AI (MITRE ATLAS mitigation AML.M0018), reinforce your existing data classification and handling policies, and highlight the responsibility of users to send data only to approved applications and locations.\n\n## Scope 2: Enterprise applications [...] application to define and configure the roles, permissions, data classification, and data segregation policies in the enterprise application.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine appropriate data security controls",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2024-11-01T00:00:00+00:00",
+   "word_count": 5195,
+   "rerank_score": 0.13814782,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "An AWS Security Blog post on securing generative AI apps by scope (network/host DLP controls, enterprise agreements, MITRE ATLAS mapping). It is well written, but it does not teach KMS encryption, TLS/ACM, or S3 bucket protections in any focused way, so it is only tangential to the data security controls domain."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An AWS Security Blog post on securing generative AI apps by scope (network/host DLP controls, enterprise agreements, MITRE ATLAS mapping). It is well written, but it does not teach KMS encryption, TLS/ACM, or S3 bucket protections in any focused way, so it is only tangential to the data security controls domain."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AWS Security Blog",
+    "Securing generative AI: Applying relevant security controls",
+    "Scope 1: Consumer applications",
+    "Scope 2: Enterprise applications",
+    "Scope 3: Pre-trained models",
+    "Scope 4: Fine-tuned models",
+    "Scope 5: Self-trained models",
+    "Mapping controls to MITRE ATLAS mitigations",
+    "Conclusion"
+   ],
+   "excerpt": "AWS Security Blog Securing generative AI: Applying relevant security controls This is part 3 of a series of posts on securing generative AI. We recommend starting with the overview post Securing generative AI: An introduction to the Generative AI Security Scoping Matrix, which introduces the scoping matrix detailed in this post. This post discusses the considerations when implementing security controls to protect a generative AI application. The first step of securing an application is to understand the scope of the application. The first post in this series introduced the Generative AI Scoping Matrix, which classifies an application into one of five scopes. After you determine the scope of your application, you can then focus on the controls that apply to that scope as summarized in Figure 1. The rest of this post details the controls and the considerations as you implement them. Where applicable, we map controls to the mitigations listed in the MITRE ATLAS knowledge base, which appear with the mitigation ID AML.Mxxxx. We have selected MITRE ATLAS as an example, not as prescriptive guidance, for its broad use across industry segments, geographies, and business use cases. Other recently published industry resources including the OWASP AI Security and Privacy Guide and the Artificial Intelligence Risk Management Framework (AI RMF 1.0) published by NIST are excellent resources and are referenced in other posts in this series focused on threats and vulnerabilities as well as governance, risk, and compliance (GRC). Scope 1: Consumer applications In this scope, members of your staff"
+  },
+  {
+   "index": 17,
+   "url": "https://aws.amazon.com/blogs/security/how-to-use-tokenization-to-improve-data-security-and-reduce-audit-scope",
+   "url_canonical": "https://aws.amazon.com/blogs/security/how-to-use-tokenization-to-improve-data-security-and-reduce-audit-scope",
+   "title": "How to use tokenization to improve data security and reduce audit scope | AWS Security Blog",
+   "snippet": "Tokenization can be used to add a layer of explicit access controls to de-tokenization of individual data items, which can be used to implement and demonstrate least-privileged access to sensitive data. For instances where data may be co-mingled in a common repository such as a data lake, tokenization can help ensure that only those with the appropriate access can perform the de-tokenization process and reveal sensitive data. [...] and use of de-tokenization privilege. Eliminating the implementation of de-tokenization is the clearest way to demonstrate that downstream applications cannot have sensitive data. Given the security and compliance risks of converting tokenized data back into its original data format, this process should be highly monitored, and you should have appropriate alerting in place to detect each time this activity is performed. [...] A data lake centralized repository allows you to store all your structured and unstructured data at any scale, to be used later for not-yet-determined analysis. Having multiple sources and data stored in multiple structured and unstructured formats creates complications for demonstrating data protection controls for regulatory compliance. Ideally, sensitive data should not be ingested at all; however, that is not always feasible. Where ingestion of such data is necessary, tokenization at each",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine appropriate data security controls",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2023-04-25T00:00:00+00:00",
+   "word_count": 2338,
+   "rerank_score": 0.16122806,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "An AWS Security Blog post on tokenization versus encryption for compliance scope reduction. It is accurate and well organised, but it is mostly about tokenization strategy, which is not a core SAA-C03 objective. KMS gets only a passing mention, and there is no hands-on teaching of KMS, TLS/ACM or S3 protections."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An AWS Security Blog post on tokenization versus encryption for compliance scope reduction. It is accurate and well organised, but it is mostly about tokenization strategy, which is not a core SAA-C03 objective. KMS gets only a passing mention, and there is no hands-on teaching of KMS, TLS/ACM or S3 protections."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AWS Security Blog",
+    "How to use tokenization to improve data security and reduce audit scope",
+    "What is tokenization?",
+    "Format attributes",
+    "Analytics attributes",
+    "Why tokenize? Common use cases",
+    "I need to reduce my compliance scope",
+    "I need to restrict sensitive data to only those with a \u201cneed-to-know\u201d",
+    "I need to avoid sharing sensitive data with my service providers",
+    "I need to simplify data lake security and compliance",
+    "I want to allow sensitive data to be used for other purposes, such as analytics",
+    "I want to use tokenization for threat mitigation",
+    "Tokenization or encryption consideration",
+    "Where encryption may make more sense",
+    "What type of tokenization solution is right for your business?",
+    "Choosing between self-managed tokenization or tokenization as a service",
+    "Choosing a reversible tokenization solution",
+    "Operational considerations when deciding on a tokenization solution",
+    "Conclusion"
+   ],
+   "excerpt": "AWS Security Blog How to use tokenization to improve data security and reduce audit scope April 25, 2023: We\u2019ve updated this blog post to include more security learning resources. Tokenization of sensitive data elements is a hot topic, but you may not know what to tokenize, or even how to determine if tokenization is right for your organization\u2019s business needs. Industries subject to financial, data security, regulatory, or privacy compliance standards are increasingly looking for tokenization solutions to minimize distribution of sensitive data, reduce risk of exposure, improve security posture, and alleviate compliance obligations. This post provides guidance to determine your requirements for tokenization, with an emphasis on the compliance lens given our experience as PCI Qualified Security Assessors (PCI QSA). What is tokenization? Tokenization is the process of replacing actual sensitive data elements with non-sensitive data elements that have no exploitable value for data security purposes. Security-sensitive applications use tokenization to replace sensitive data, such as personally identifiable information (PII) or protected health information (PHI), with tokens to reduce security risks. De-tokenization returns the original data element for a provided token. Applications may require access to the original data, or an element of the original data, for decisions, analysis, or personalized messaging. To minimize the need to de-tokenize data and to reduce security exposure, tokens can retain attributes of the original data to enable processing and analysis using token values instead of the original data. Common characteristics tokens may retain from the original data are: Format attributes | Length"
+  },
+  {
+   "index": 18,
+   "url": "https://aws.amazon.com/cn/compliance/data-center/controls",
+   "url_canonical": "https://aws.amazon.com/cn/compliance/data-center/controls",
+   "title": "Data Center - Our Controls",
+   "snippet": "Electronic intrusion detection systems are installed within the data layer to monitor, detect, and automatically alert appropriate personnel of security incidents. Ingress and egress points to server rooms are secured with devices that require each individual to provide multi-factor authentication before granting entry and badge before exiting. These devices will sound alarms if the door is forced open without authentication, held open, or opened for exit during an emergency. Door alarming [...] Door alarming devices are also configured to detect instances where an individual enters a data layer without providing multi-factor authentication or exits without proper badging. Alarms are immediately dispatched to the 24/7 AWS Security Operations Centers for immediate logging, analysis, and response. [...] Media storage devices used to store customer data are classified by AWS as Critical and treated accordingly, as high impact, throughout their life-cycles. AWS has exacting standards on how to install, service, and eventually destroy the devices when they are no longer useful. When a storage device has reached the end of its useful life, AWS decommissions media using techniques detailed in NIST 800-88. Media that stored customer data is not removed from AWS control until it has been securely",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine appropriate data security controls",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1542,
+   "rerank_score": 0.19214529,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "AWS's own page on physical data center controls (access, surveillance, media decommissioning per NIST 800-88). This is AWS's side of the shared responsibility model, not the customer-side data security controls in the objectives: KMS encryption, TLS/ACM and S3 protections. Useful only as background."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: AWS's own page on physical data center controls (access, surveillance, media decommissioning per NIST 800-88). This is AWS's side of the shared responsibility model, not the customer-side data security controls in the objectives: KMS encryption, TLS/ACM and S3 protections. Useful only as background."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Data Center Controls",
+    "Overview",
+    "Secure Design",
+    "Business Continuity & Disaster Recovery",
+    "Physical Access",
+    "Monitor & Logging",
+    "Surveillance & Detection",
+    "Device Management",
+    "Operational Support Systems",
+    "Infrastructure Maintenance",
+    "Governance & Risk"
+   ],
+   "excerpt": "Data Center Controls Securing AWS data centers Overview AWS data centers are secure by design and our controls make that possible. Before we build a data center, we spend countless hours considering potential threats and designing, implementing, and testing controls to ensure the systems, technology, and people we deploy counteract risk. To help you fulfill your own audit and regulatory requirements, we are providing you with insight into some of our physical and environmental controls below. Secure Design Open all Prior to choosing a location, AWS performs initial environmental and geographic assessments. Data center locations are carefully selected to mitigate environmental risks, such as flooding, extreme weather, and seismic activity. Our Availability Zones are built to be independent and physically separated from one another. Data centers are designed to anticipate and tolerate failure while maintaining service levels. In case of failure, automated processes move traffic away from the affected area. Core applications are deployed to an N+1 standard, so that in the event of a data center failure, there is sufficient capacity to enable traffic to be load-balanced to the remaining sites. AWS has identified critical system components required to maintain the availability of our system and recover service in the event of outage. Critical system components are backed up across multiple, isolated locations known as Availability Zones. Each Availability Zone is engineered to operate independently with high reliability. Availability Zones are connected to enable you to easily architect applications that automatically fail-over between Availability Zones without interruption. Highly resilient"
+  },
+  {
+   "index": 19,
+   "url": "https://aws.amazon.com/th/trust-center/data-center/our-controls",
+   "url_canonical": "https://aws.amazon.com/th/trust-center/data-center/our-controls",
+   "title": "Data Center - Our Controls",
+   "snippet": "Electronic intrusion detection systems are installed within the data layer to monitor, detect, and automatically alert appropriate personnel of security incidents. Ingress and egress points to server rooms are secured with devices that require each individual to provide multi-factor authentication before granting entry and badge before exiting. These devices will sound alarms if the door is forced open without authentication, held open, or opened for exit during an emergency. Door alarming [...] Door alarming devices are also configured to detect instances where an individual enters a data layer without providing multi-factor authentication or exits without proper badging. Alarms are immediately dispatched to the 24/7 AWS Security Operations Centers for immediate logging, analysis, and response. [...] Media storage devices used to store customer data are classified by AWS as Critical and treated accordingly, as high impact, throughout their life-cycles. AWS has exacting standards on how to install, service, and eventually destroy the devices when they are no longer useful. When a storage device has reached the end of its useful life, AWS decommissions media using techniques detailed in NIST 800-88. Media that stored customer data is not removed from AWS control until it has been securely",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine appropriate data security controls",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1542,
+   "rerank_score": 0.19214529,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://aws.amazon.com/cn/compliance/data-center/controls"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Data Center Controls",
+    "Overview",
+    "Secure Design",
+    "Business Continuity & Disaster Recovery",
+    "Physical Access",
+    "Monitor & Logging",
+    "Surveillance & Detection",
+    "Device Management",
+    "Operational Support Systems",
+    "Infrastructure Maintenance",
+    "Governance & Risk"
+   ],
+   "excerpt": "Data Center Controls Securing AWS data centers Overview AWS data centers are secure by design and our controls make that possible. Before we build a data center, we spend countless hours considering potential threats and designing, implementing, and testing controls to ensure the systems, technology, and people we deploy counteract risk. To help you fulfill your own audit and regulatory requirements, we are providing you with insight into some of our physical and environmental controls below. Secure Design Open all Prior to choosing a location, AWS performs initial environmental and geographic assessments. Data center locations are carefully selected to mitigate environmental risks, such as flooding, extreme weather, and seismic activity. Our Availability Zones are built to be independent and physically separated from one another. Data centers are designed to anticipate and tolerate failure while maintaining service levels. In case of failure, automated processes move traffic away from the affected area. Core applications are deployed to an N+1 standard, so that in the event of a data center failure, there is sufficient capacity to enable traffic to be load-balanced to the remaining sites. AWS has identified critical system components required to maintain the availability of our system and recover service in the event of outage. Critical system components are backed up across multiple, isolated locations known as Availability Zones. Each Availability Zone is engineered to operate independently with high reliability. Availability Zones are connected to enable you to easily architect applications that automatically fail-over between Availability Zones without interruption. Highly resilient"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_data_classification_define_protection.html",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_data_classification_define_protection.html",
+   "rank": 1,
+   "final_score": 0.5451,
+   "score_parts": {
+    "rerank": 0.0951,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more docs or text",
+  "need 1 more interactive",
+  "need 4 more resources (minimum 5)",
+  "objectives not covered: Encrypt data at rest with AWS KMS keys; Encrypt data in transit with TLS and AWS Certificate Manager; Protect S3 data with bucket policies, Block Public Access and Object Lock"
+ ],
+ "retrieval_errors": []
+}

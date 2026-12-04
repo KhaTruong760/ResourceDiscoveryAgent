@@ -1,0 +1,2203 @@
+{
+ "case": "tf-hcp-beginner",
+ "variant": "baseline",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "57449712-9087-490d-a652-65d664cd2ff4",
+  "input": {
+   "certification_id": 5,
+   "certification_slug": "terraform-associate-003",
+   "certification_name": "HashiCorp Certified: Terraform Associate (003)",
+   "exam_domain_id": 43,
+   "exam_domain_name": "Understand HCP Terraform capabilities",
+   "learning_objectives": [
+    "Run Terraform remotely with HCP Terraform workspaces",
+    "Connect workspaces to version control",
+    "Enforce policies with Sentinel or OPA and share modules in the private registry"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "high",
+   "user_id": null
+  },
+  "status": "completed",
+  "started_at": "2026-12-03T04:54:08.345377Z",
+  "finished_at": "2026-12-03T04:54:25.698831Z",
+  "queries": [
+   {
+    "text": "HCP Terraform workspaces remote runs for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "Terraform Cloud version control VCS integration for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Sentinel policy as code Terraform enforcement for beginners",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "HCP Terraform private module registry setup for beginners",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "Terraform Cloud OPA policy common mistakes for beginners",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "HCP Terraform workspace capabilities documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 52,
+   "after_rerank": 15,
+   "after_fetch": 14,
+   "after_extract": 12,
+   "after_near_dup": 12,
+   "after_judge": 12,
+   "selected": 5
+  },
+  "rejections": {
+   "https://developer.hashicorp.com/terraform/language/backend/remote": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.733; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/remote-operations": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.873; already 2 from developer.hashicorp.com"
+   },
+   "https://discuss.hashicorp.com/t/how-to-run-terraform-plan-locally-when-using-terraform-cloud/21619": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 52, score 0.474"
+   },
+   "https://www.golinuxcloud.com/hcp-terraform-workspaces-projects": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 52, score 0.440"
+   },
+   "https://stategraph.com/blog/terraform-workspace": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 52, score 0.388"
+   },
+   "https://www.hashicorp.com/en/blog/using-terraform-cloud-and-version-control-systems": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 52, score 0.128"
+   },
+   "https://www.youtube.com/watch?v=smNJmSWubSs": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=75Y0B7vsBPg": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://blogs.oracle.com/cloud-infrastructure/terraform-cloud-with-version-control-workflow": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 52, score 0.127"
+   },
+   "https://github.com/hashicorp/web-unified-docs/blob/main/content/terraform-enterprise/v202302-1/docs/enterprise/vcs/index.mdx": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 52, score 0.293"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings/vcs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 52, score 0.395"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/vcs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 52, score 0.431"
+   },
+   "https://rafaelmedeiros94.medium.com/terraform-cloud-connecting-to-github-and-deploying-your-first-iac-991f5376b2a3": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 52, score 0.218"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/cloud-get-started/cloud-create-vcs-workspace": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 52, score 0.396"
+   },
+   "https://grasp.study/courses/7e64bc22-ee1b-41bd-bee8-2d584c33a492/modules/14f1ad6b-8535-454b-baf6-b7e8717cc443/lessons/f422ae93-5ee1-45b5-b007-dd3137c322b7": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 52, score 0.200"
+   },
+   "https://spacelift.io/blog/terraform-policy-as-code": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 52, score 0.296"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/policy/policy-quickstart": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2023-05-16 (from the page), max age 730 days (high)"
+   },
+   "https://hashicorp-terraform.awsworkshop.io/060_sentinel/6-policy-quickstart.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 52, score 0.398"
+   },
+   "https://www.youtube.com/watch?v=3C9sMUgULvY": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://aws.amazon.com/blogs/apn/scale-securely-with-hashicorp-terraform-and-sentinel-policy-as-code": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 52, score 0.432"
+   },
+   "https://medium.com/hashicorp-engineering/automating-terraform-policy-enforcement-with-sentinel-and-servicenow-830fad580bfa": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 52, score 0.292"
+   },
+   "https://www.youtube.com/watch?v=lZMkAZz1ZvQ": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://developer.hashicorp.com/validated-designs/terraform/administration-guide/policy-as-code-sentinel-management": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.499; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/sentinel/docs/concepts/enforcement-levels": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 52, score 0.260"
+   },
+   "https://alexmarket.medium.com/policy-as-code-pac-with-terraform-sentinel-and-aws-d34f6ac036d3": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 52 of 52, score 0.084"
+   },
+   "https://oneuptime.com/blog/post/2026-02-23-private-module-registry-hcp-terraform/view": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 52, score 0.453"
+   },
+   "https://spacelift.io/blog/terraform-private-registry": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 52, score 0.414"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/registry/publish-modules": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.726; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/registry/using": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.739; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/registry/private": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "232 words, need 300"
+   },
+   "https://scalr.com/learning-center/explaining-a-terraform-private-module-registry": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 52, score 0.459"
+   },
+   "https://www.hashicorp.com/en/blog/enforce-private-module-registry-usage-in-terraform-with-sentinel": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 429"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/registry/test": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 52, score 0.319"
+   },
+   "https://www.youtube.com/watch?v=axPsEfJSXBg": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://github.com/hashicorp/terraform-registry-support/issues/41": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 52, score 0.217"
+   },
+   "https://scalr.com/learning-center/enforcing-policy-as-code-in-terraform-a-comprehensive-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 52, score 0.230"
+   },
+   "https://medium.com/@anshumiui58/policy-as-code-controlling-terraform-auto-apply-with-sentinel-in-hcp-terraform-65dd2a47ae62": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 52, score 0.386"
+   },
+   "https://stategraph.com/blog/open-policy-agent-terraform": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 52, score 0.106"
+   },
+   "https://codingprotocols.com/blog/terraform-policy-as-code-opa-sentinel-checkov": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 52, score 0.302"
+   },
+   "https://controlmonkey.io/news/controlmonkey-adds-native-support-for-opa-policies": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 52, score 0.136"
+   },
+   "https://www.youtube.com/watch?v=x_IfmWXlHbI": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://blog.gitguardian.com/what-is-policy-as-code-an-introduction-to-open-policy-agent": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 52, score 0.115"
+   },
+   "https://github.com/hashicorp/terraform-policy-agent/blob/main/USER_GUIDE.md": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 52, score 0.231"
+   },
+   "https://www.reddit.com/r/Terraform/comments/135bo4b/how_are_you_using_opa_with_terraform": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 52, score 0.188"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/users-teams-organizations/permissions/workspace": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 52, score 0.439"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.735; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/api-docs/workspaces": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 52, score 0.410"
+   },
+   "https://developer.hashicorp.com/terraform/cli/workspaces": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.662; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 52, score 0.367"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/api-docs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 52, score 0.424"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/import": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 52, score 0.293"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/best-practices": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 52, score 0.367"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 52, score 0.423"
+   }
+  },
+  "selected_urls": [
+   "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/cli",
+   "https://sailor.sh/blog/terraform-cloud-hcp-terraform-associate-guide",
+   "https://developer.hashicorp.com/terraform/cloud-docs/workspaces",
+   "https://wintelguy.com/2025/terraform-associate-004-hcp-terraform.html",
+   "https://rebash.in/terraform/terraform-cloud-and-hcp-terraform"
+  ],
+  "unmet_constraints": [],
+  "llm_input_tokens": 59693,
+  "llm_output_tokens": 2665,
+  "search_calls": 6,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.2170594,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/cli",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/cli",
+   "title": "The CLI-driven remote run workflow for HCP Terraform | Terraform | HashiCorp Developer",
+   "snippet": "You can start runs with the standard `terraform plan` and `terraform apply` commands and then watch the progress of the run from your terminal. These runs execute remotely in HCP Terraform, use variables from the appropriate workspace, enforce any applicable Sentinel or OPA policies, and can access HCP Terraform's private registry and remote state inputs.\n\nHCP Terraform offers a few types of CLI-driven runs, to support different stages of your workflow: [...] ## Remote Applies\n\nIn workspaces that are not connected to a VCS repository, users with permission to apply runs can use the CLI to trigger remote applies. Remote applies use the configuration code from the local working directory, but use the variable values from the specified workspace. [...] - `terraform plan -out` and `terraform apply` perform a two-part saved plan run in an HCP Terraform workspace, using configuration files from a local directory. The first command performs and saves the plan, and the second command applies it. You can use `terraform show` to inspect a saved plan.\n  \n  Like remote\n  \n  `terraform apply`, remote saved plans are for workspaces without a linked VCS repository.\n  \n  Saved plans require at least Terraform CLI v1.6.0.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "HCP Terraform workspaces remote runs for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2025-09-24T00:00:00+00:00",
+   "word_count": 2358,
+   "rerank_score": 0.66569364,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces",
+     "Connect workspaces to version control",
+     "Enforce policies with Sentinel or OPA and share modules in the private registry"
+    ],
+    "reason": "Official HashiCorp docs on the CLI-driven remote run workflow: the cloud block, terraform login/init, speculative plans and remote applies in HCP Terraform workspaces, with example config and output. It also explains how remote runs interact with VCS-linked workspaces and has a Policy Enforcement section, but it only links to hands-on tutorials and has no practice of its own."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "The CLI-driven remote run workflow",
+    "Summary",
+    "Configuration",
+    "Implicit Workspace Creation",
+    "Implicit Project Creation",
+    "Variables in CLI-Driven Runs",
+    "Remote Working Directories",
+    "Excluding Files from Upload",
+    "Remote Speculative Plans",
+    "Remote Applies",
+    "Non-Interactive Workflows",
+    "Remote Saved Plans",
+    "File Contents and Permissions",
+    "Policy Enforcement",
+    "Options for Plans and Applies",
+    "Networking/Connection Issues"
+   ],
+   "excerpt": "The CLI-driven remote run workflow Hands-on: Try the Log in to HCP Terraform from the CLI tutorial. HCP Terraform has three workflows for managing Terraform runs. - The UI/VCS-driven run workflow, which is the primary mode of operation. - The API-driven run workflow, which is more flexible but requires you to create some tooling. - The CLI-driven run workflow described below, which uses Terraform's standard CLI tools to execute runs in HCP Terraform. Summary The CLI integration brings HCP Terraform's collaboration features into the familiar Terraform CLI workflow. It offers the best of both worlds to developers who are already comfortable with using the Terraform CLI, and it can work with existing CI/CD pipelines. You can start runs with the standard terraform plan and terraform apply commands and then watch the progress of the run from your terminal. These runs execute remotely in HCP Terraform, use variables from the appropriate workspace, enforce any applicable Sentinel or OPA policies, and can access HCP Terraform's private registry and remote state inputs. HCP Terraform offers a few types of CLI-driven runs, to support different stages of your workflow: - terraform plan starts a speculative plan in an HCP Terraform workspace, using configuration files from a local directory. You can quickly check the results of edits (including compliance with Sentinel policies) without needing to copy sensitive variables to your local machine. Speculative plans work with all workspaces, and can co-exist with the VCS-driven workflow. - terraform apply starts a standard plan and apply in"
+  },
+  {
+   "index": 1,
+   "url": "https://developer.hashicorp.com/terraform/language/backend/remote",
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/backend/remote",
+   "title": "Backend Type: remote | Terraform | HashiCorp Developer",
+   "snippet": "Prior to Terraform version 1.1.0, HCP Terraform workspaces used only the single `default` Terraform CLI workspace internally. So if a Terraform configuration used `terraform.workspace` to return `dev` or `prod`, remote runs in HCP Terraform would always evaluate it as `default`, regardless of which workspace you set with the `terraform workspace select` command. Therefore, we do not recommend using `terraform.workspace` in Terraform configurations that use Terraform 1.0.x or earlier and run [...] `output \"current_workspace_name\" { value = terraform.workspace } variable \"HCP_TERRAFORM_RUN_ID\" { type = string default = \"\" } output \"remote_execution_determine\" { value = \"Remote run environment? %{if var.HCP_TERRAFORM_RUN_ID != \"\"}Yes%{else}No this is local%{endif}!\" }`\n\n## Example Configurations\n\nNote: We recommend omitting the token from the configuration, and instead using `terraform login` or manually configuring `credentials` in the CLI config file.\n\n### Basic Configuration [...] If previous state is present when you run `terraform init` and the corresponding remote workspaces are empty or absent, Terraform will create workspaces and update the remote state accordingly. However, if your workspace requires variables or a specific version of Terraform for remote operations, we recommend that you create your remote workspaces on HCP Terraform before running any remote operations against them.\n\n### Workspace Names",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "HCP Terraform workspaces remote runs for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 1363,
+   "rerank_score": 0.5271467,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces"
+    ],
+    "reason": "Official HashiCorp reference for the remote backend. It explains remote vs. local operations, CLI-driven runs, workspace name/prefix mapping and .terraformignore, so it covers running Terraform remotely with HCP Terraform workspaces. It notes that the cloud block is now preferred and does not cover VCS connections, Sentinel/OPA policies or the private registry."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.733; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "remote",
+    "Command Support",
+    "Workspaces",
+    "Workspace Names",
+    "Determining Run Environment",
+    "Example Configurations",
+    "Basic Configuration",
+    "Using CLI Input",
+    "Data Source Configuration",
+    "Configuration Variables",
+    "Command Line Arguments",
+    "Excluding Files from Upload with .terraformignore"
+   ],
+   "excerpt": "remote Note: We introduced the remote backend in Terraform v0.11.13 and Terraform Enterprise v201809-1. As of Terraform v1.1.0 and Terraform Enterprise v202201-1, we recommend using HCP Terraform's built-in cloud integration instead. The cloud option supports an improved user experience and more features, such as structured run output mode, which displays your plan and apply results in a human-readable format. The remote backend is unique among all other Terraform backends because it can both store state snapshots and execute operations for HCP Terraform's CLI-driven run workflow. It used to be called an \"enhanced\" backend. When using full remote operations, operations like terraform plan or terraform apply can be executed in Terraform Cloud's run environment, with log output streaming to the local terminal. Remote plans and applies use variable values from the associated HCP Terraform workspace. You can also use HCP Terraform with local operations, in which case only state is stored in the HCP Terraform backend. Command Support The remote backend supports the following Terraform commands: - apply - console (supported in Terraform >= v0.11.12) - destroy - fmt - get - graph (supported in Terraform >= v0.11.12) - import (supported in Terraform >= v0.11.12) - init - output - plan - providers - show - state (supports all sub-commands: list, mv, pull, push, rm, show) - taint - untaint - validate - version - workspace Workspaces The remote backend can work with either a single remote HCP Terraform workspace, or with multiple similarly-named remote workspaces (like networking-dev and networking-prod). The"
+  },
+  {
+   "index": 2,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/remote-operations",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/remote-operations",
+   "title": "Remote operations in HCP Terraform | Terraform | HashiCorp Developer",
+   "snippet": "Many of HCP Terraform's features rely on remote execution and are not available when using local operations. This includes features like Sentinel policy enforcement, cost estimation, and notifications.\n\nYou can disable remote operations for any workspace by changing its Execution Mode to Local. This causes the workspace to act only as a remote backend for Terraform state, with all execution occurring on your own workstations or continuous integration workers. [...] Terraform runs managed by HCP Terraform are called remote operations. Remote runs can be initiated by webhooks from your VCS provider, by UI controls within HCP Terraform, by API calls, or by Terraform CLI. When using Terraform CLI to perform remote operations, the progress of the run is streamed to the user's terminal, to provide an experience equivalent to local operations.\n\n### Disabling Remote Operations [...] - Click the + New run button on the workspace's page\n- Implement VCS webhooks\n- Run the standard `terraform apply` command when the CLI integration is configured\n- Call the Runs API using any API tool\n\n## Plans and Applies\n\nHCP Terraform enforces Terraform's division between plan and apply operations. It always plans first, then uses that plan's output for the apply.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "HCP Terraform workspaces remote runs for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2025-09-05T00:00:00+00:00",
+   "word_count": 1620,
+   "rerank_score": 0.5780915,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces",
+     "Connect workspaces to version control"
+    ],
+    "reason": "HashiCorp's official docs on remote operations explain execution modes, workspaces, run queues, locks, the VCS/CLI/API run workflows, and speculative plans on pull requests. This squarely covers remote runs and VCS-linked workspaces. Sentinel and the private registry are mentioned only in passing, and the page has no exercises beyond a link to tutorials."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.873; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Remote operations",
+    "Remote Operations",
+    "Disabling Remote Operations",
+    "Protecting Private Environments",
+    "Runs and Workspaces",
+    "Configuration Versions",
+    "Ordering and Timing",
+    "Workspace Locks",
+    "Starting Runs",
+    "Plans and Applies",
+    "Speculative Plans",
+    "Retry a speculative plan in the UI",
+    "Saved Plans",
+    "Planning Modes and Options",
+    "Run States",
+    "Import"
+   ],
+   "excerpt": "Remote operations Hands-on: Try the Get Started \u2014 HCP Terraform tutorials. HCP Terraform provides a central interface for running Terraform within a large collaborative organization. If you're accustomed to running Terraform from your workstation, the way HCP Terraform manages runs can be unfamiliar. This page describes the basics of how runs work in HCP Terraform. Remote Operations HCP Terraform is designed as an execution platform for Terraform, and can perform Terraform runs on its own disposable virtual machines. This provides a consistent and reliable run environment, and enables advanced features like Sentinel policy enforcement, cost estimation, notifications, version control integration, and more. Terraform runs managed by HCP Terraform are called remote operations. Remote runs can be initiated by webhooks from your VCS provider, by UI controls within HCP Terraform, by API calls, or by Terraform CLI. When using Terraform CLI to perform remote operations, the progress of the run is streamed to the user's terminal, to provide an experience equivalent to local operations. Disabling Remote Operations Many of HCP Terraform's features rely on remote execution and are not available when using local operations. This includes features like Sentinel policy enforcement, cost estimation, and notifications. You can disable remote operations for any workspace by changing its Execution Mode to Local. This causes the workspace to act only as a remote backend for Terraform state, with all execution occurring on your own workstations or continuous integration workers. Protecting Private Environments HCP Terraform agents are a paid feature that allows HCP Terraform to"
+  },
+  {
+   "index": 3,
+   "url": "https://wintelguy.com/2025/terraform-associate-004-hcp-terraform.html",
+   "url_canonical": "https://wintelguy.com/2025/terraform-associate-004-hcp-terraform.html",
+   "title": "Terraform Associate Exam Cram - Part 8 | WintelGuy.com",
+   "snippet": "Remote Operations\n\nHCP Terraform is designed as an execution platform for Terraform, and can perform Terraform runs on its own disposable virtual machines. Remote runs can be initiated by webhooks from your VCS provider, by UI controls within HCP Terraform, by API calls, or by Terraform CLI. When using Terraform CLI to perform remote operations, the progress of the run is streamed to the user's terminal, to provide an experience equivalent to local operations.\n\nExecution Modes [...] The Terraform CLI integration with HCP Terraform lets you use HCP Terraform and Terraform Enterprise on the command line. Using HCP Terraform through the command line is called the CLI-driven run workflow. When you use the CLI workflow, operations like `terraform plan` or `terraform apply` are remotely executed in HCP Terraform's run environment by default, with log output streaming to the local terminal. This lets you use HCP Terraform features within the familiar Terraform CLI workflow. [...] If the configuration uses `remote` backend, replace `backend \"remote\"` with `cloud` in the `terraform` block. Terraform will continue to use the same set of HCP Terraform workspaces.\n\nInitialization and State Migration\n\nRun the `terraform init` command to initialize the working directory.\n\nIf you configure the `workspaces` block to use a project that does not yet exist in your organization, HCP Terraform will attempt to create a new project with that name when you run `terraform init`.",
+   "domain": "wintelguy.com",
+   "source": "web_search",
+   "query": "HCP Terraform workspaces remote runs for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 2015,
+   "rerank_score": 0.53648347,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces",
+     "Connect workspaces to version control",
+     "Enforce policies with Sentinel or OPA and share modules in the private registry"
+    ],
+    "reason": "An exam-cram summary of HCP Terraform: remote runs, workspaces, projects, VCS-driven workflows, Sentinel/OPA policy sets and enforcement levels, the private registry source format, variables and dynamic credentials. It is accurate and dense, though the extracted text drops list contents and the page has no headings, examples or exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "This is the Part 8 of the Terraform Associate 004 Exam Cram. It covers the following Terraform Associate Certification exam objectives: HCP Terraform (HashiCorp Cloud Platform Terraform) is a cloud-based service for managing Terraform deployments in secure and collaborative environment. It provides: HCP Terraform is available in several tiers or plans - Free, Essentials, Standard, Premium, and Enterprise (Self-Managed) which mainly differ by pricing, scalability, governance, and collaboration features. While all plans support core Terraform functionality (e.g., remote runs, state management, and VCS integration), advanced capabilities like team-based access control, policy enforcement (Sentinel), audit logging, and larger resource limits are only available in higher-tier or Enterprise plans. Remote Operations HCP Terraform is designed as an execution platform for Terraform, and can perform Terraform runs on its own disposable virtual machines. Remote runs can be initiated by webhooks from your VCS provider, by UI controls within HCP Terraform, by API calls, or by Terraform CLI. When using Terraform CLI to perform remote operations, the progress of the run is streamed to the user's terminal, to provide an experience equivalent to local operations. Execution Modes HCP Terraform supports the following execution modes: Workspaces HCP Terraform always performs Terraform runs in the context of a workspace. The workspace serves the same role that a persistent working directory serves when running Terraform locally: it provides the configuration (managed as a series of configuration versions), state, as well as input and environment variables for the run. Note: HCP Terraform workspaces and Terraform CLI workspaces function"
+  },
+  {
+   "index": 4,
+   "url": "https://discuss.hashicorp.com/t/how-to-run-terraform-plan-locally-when-using-terraform-cloud/21619",
+   "url_canonical": "https://discuss.hashicorp.com/t/how-to-run-terraform-plan-locally-when-using-terraform-cloud/21619",
+   "title": "How to run terraform plan locally when using Terraform cloud - HCP Terraform - HashiCorp Discuss",
+   "snippet": "Thanks!\n\nYou can use the Terraform Cloud remote backend to run plans against your Terraform Cloud state with your local configuration. To do this, you might add a \u201cbackend.tf\u201d file with the backend configuration, like:\n\n`terraform {\nbackend \"remote\" {\norganization = \"your-org\"\nworkspaces {\nname = \"your-workspace\"\n}\n}\n}`\n\nTerraform Cloud will ignore that backend configuration, but once you log in with `terraform login` you\u2019ll be able to run `terraform plan` locally to preview your work. [...] Add a block for the `remote` backend and run `terraform plan` on your CLI (what @alisdair said) This will not require you to push your configuration to VCS but will run a remote plan in Terraform Cloud to see potential changes. Note also that you can literally leave the backend configuration in the configuration pushed to VCS - it\u2019s ignored when the plan/apply is executed within TFC. Having viewed the plan, you could then commit to your VCS repository to run an apply. [...] Hope that helps!\n\nAdding my hat from experience in here, basically agreeing with what @alisdair & @chrisarcand have already stated.\n\nRather than use `backend.tf` as @alisdair had said I instead use `override.tf` for my local backend configuration which I use a slightly modified form of:\n\n`backend.tf`\n`override.tf`\n`terraform {\nbackend \"remote\" {\nhostname = \"app.terraform.io\"\norganization = \"your-org\"\nworkspaces {\nprefix = \"myprefix-\"\n}\n}\n}`",
+   "domain": "discuss.hashicorp.com",
+   "source": "web_search",
+   "query": "HCP Terraform workspaces remote runs for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47416916,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 52, score 0.474"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces",
+   "title": "HCP Terraform workspaces | Terraform | HashiCorp Developer",
+   "snippet": "The top of each workspace shows a resource count, which reflects the number of resources recorded in the workspace\u2019s state file. This includes both managed resources and data sources.\n\n## Terraform Runs\n\nFor workspaces with remote operations enabled (the default), HCP Terraform performs Terraform runs on its own disposable virtual machines, using that workspace's configuration, variables, and state.\n\nRefer to Terraform Runs and Remote Operations for more details. [...] HCP Terraform manages infrastructure collections with workspaces instead of directories. A workspace contains everything Terraform needs to manage a given collection of infrastructure, and separate workspaces function like completely separate working directories.\n\n> Hands-on: Try the Create a Workspace tutorial.\n\n## Workspace Contents\n\nHCP Terraform workspaces and local working directories serve the same purpose, but they store their data differently: [...] | Component | Local Terraform | HCP Terraform |\n --- \n| Terraform configuration | On disk | In linked version control repository, or periodically uploaded via API/CLI |\n| Variable values | As `.tfvars` files, as CLI arguments, or in shell environment | In workspace |\n| State | On disk or in remote backend | In workspace |\n| Credentials and secrets | In shell environment or entered at prompts | In workspace, stored as sensitive variables |",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "HCP Terraform workspaces remote runs for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2025-11-05T00:00:00+00:00",
+   "word_count": 931,
+   "rerank_score": 0.59655124,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces"
+    ],
+    "reason": "Official HashiCorp overview of HCP Terraform workspaces: what they store, remote runs on disposable VMs, and how they differ from CLI workspaces. It also covers projects and health assessments. VCS linking is mentioned only in passing and Sentinel/OPA and the private registry are not covered, so it is a concise but beginner-appropriate reference for one objective."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Workspaces",
+    "Introduction",
+    "Workspace Contents",
+    "Terraform Runs",
+    "HCP Terraform vs. Terraform CLI Workspaces",
+    "Planning and Organizing Workspaces",
+    "Organize Workspaces with Projects",
+    "Creating Workspaces",
+    "Import existing infrastructure resources",
+    "Workspace Health"
+   ],
+   "excerpt": "Workspaces This topic provides an overview of the workspaces resource in HCP Terraform and Terraform Enterprise. A workspace is a group of infrastructure resources managed by Terraform. Introduction Working with Terraform involves managing collections of infrastructure resources, and most organizations manage many different collections. When run locally, Terraform manages each collection of infrastructure with a persistent working directory, which contains a configuration, state data, and variables. Since Terraform CLI uses content from the directory it runs in, you can organize infrastructure resources into meaningful groups by keeping their configurations in separate directories. HCP Terraform manages infrastructure collections with workspaces instead of directories. A workspace contains everything Terraform needs to manage a given collection of infrastructure, and separate workspaces function like completely separate working directories. Hands-on: Try the Create a Workspace tutorial. Workspace Contents HCP Terraform workspaces and local working directories serve the same purpose, but they store their data differently: | Component | Local Terraform | HCP Terraform | |---|---|---| | Terraform configuration | On disk | In linked version control repository, or periodically uploaded via API/CLI | | Variable values | As .tfvars files, as CLI arguments, or in shell environment | In workspace | | State | On disk or in remote backend | In workspace | | Credentials and secrets | In shell environment or entered at prompts | In workspace, stored as sensitive variables | In addition to the basic Terraform content, HCP Terraform keeps some additional data for each workspace: - State versions: Each workspace"
+  },
+  {
+   "index": 6,
+   "url": "https://www.golinuxcloud.com/hcp-terraform-workspaces-projects",
+   "url_canonical": "https://golinuxcloud.com/hcp-terraform-workspaces-projects",
+   "title": "HCP Terraform Workspaces and Projects [How They Work]",
+   "snippet": "If you have not connected the CLI to HCP Terraform yet, the HCP Terraform tutorial covers terraform login and the first remote run. What is an HCP Terraform",
+   "domain": "golinuxcloud.com",
+   "source": "web_search",
+   "query": "HCP Terraform workspaces remote runs for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.44044575,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 52, score 0.440"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://stategraph.com/blog/terraform-workspace",
+   "url_canonical": "https://stategraph.com/blog/terraform-workspace",
+   "title": "Terraform Workspaces: A Complete Guide to Setup and Scaling",
+   "snippet": "Runs happen remotely instead of on a developer's laptop, policy can be enforced before an apply is allowed to proceed, and access controls decide which team members can plan, which can approve, and which can only view.\n\nFor an organisation trying to manage multiple deployments across different internal teams, that centralised model solves a coordination problem that CLI workspaces alone were never built to solve. [...] An HCP Terraform (previously known as Terraform Cloud) workspace and a Terraform Enterprise workspace behave the same way: as a managed unit inside the platform's UI, usually tied to a VCS repository, with its own variables, its own run history, and its own access controls attached directly to it.\n\nWhere a CLI workspace is just a name that changes which state file gets read, an HCP Terraform or Terraform Enterprise workspace is closer to a project record. [...] What a workspace does not do is change how that state is stored, or how it's locked once more than one person needs to touch it. Each workspace still produces its own separate state file, sitting behind whatever backend the team chose when they set up the configuration, most commonly a remote backend such as an object store.\n\nOnce workspace count and resource count both grow, managing multiple workspaces can become a challenge.\n\n#### Observation",
+   "domain": "stategraph.com",
+   "source": "web_search",
+   "query": "HCP Terraform workspaces remote runs for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38769087,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 52, score 0.388"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://rebash.in/terraform/terraform-cloud-and-hcp-terraform",
+   "url_canonical": "https://rebash.in/terraform/terraform-cloud-and-hcp-terraform",
+   "title": "Terraform Cloud and HCP Terraform - REBASH Academy",
+   "snippet": "By the end of this tutorial, you will be able to: Contrast HCP Terraform workspaces with CLI terraform workspace commands; Describe remote execution",
+   "domain": "rebash.in",
+   "source": "web_search",
+   "query": "HCP Terraform workspaces remote runs for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-08-03T00:00:00+00:00",
+   "word_count": 2718,
+   "rerank_score": 0.48191768,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces",
+     "Connect workspaces to version control"
+    ],
+    "reason": "Clearly explains HCP Terraform organisations, workspaces, runs, execution modes, variable sets, teams, the cloud block and VCS-triggered runs, and has a hands-on lab, challenge exercise and interview questions. Sentinel/OPA policies get only a brief mention and the private registry is not covered. The lab simulates remote runs locally rather than using HCP itself."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Terraform Cloud and HCP Terraform\u00b6",
+    "Overview\u00b6",
+    "Prerequisites\u00b6",
+    "Learning Objectives\u00b6",
+    "Architecture\u00b6",
+    "Theory\u00b6",
+    "What it is\u00b6",
+    "Why it matters\u00b6",
+    "How it works\u00b6",
+    "Key concepts and comparisons\u00b6",
+    "Teams and access patterns\u00b6",
+    "Common pitfalls\u00b6",
+    "Hands-on Lab\u00b6",
+    "Objective\u00b6",
+    "Prerequisites\u00b6",
+    "Lab environment\u00b6",
+    "Real-world scenario\u00b6",
+    "Step-by-step tasks\u00b6",
+    "Task 1 \u2013 Author root module and HCP workspace templates\u00b6",
+    "Task 2 \u2013 Produce and review a saved plan (remote-run artefact)\u00b6",
+    "Task 3 \u2013 Apply the saved plan and capture run metadata\u00b6",
+    "Task 4 \u2013 Document workspace variable mapping\u00b6",
+    "Validation steps\u00b6",
+    "Common errors and fixes\u00b6",
+    "Challenge exercise\u00b6",
+    "Learning outcomes\u00b6",
+    "Cleanup\u00b6",
+    "Validation\u00b6",
+    "Code Walkthrough\u00b6",
+    "Security Considerations\u00b6"
+   ],
+   "excerpt": "Terraform Cloud and HCP Terraform\u00b6 Overview\u00b6 Platform teams outgrow laptop applies and self-managed state buckets. HCP Terraform (HashiCorp Cloud Platform Terraform; historically Terraform Cloud) is HashiCorp\u2019s managed control plane for remote state, remote execution, team permissions, variable sets, and policy gates. You bind a root module with a cloud block, queue runs (plan and apply) on managed workers, and review history in a UI instead of chasing log files in CI. This is Tutorial 13 in Module 13: Terraform Cloud & Enterprise of the REBASH Academy Terraform for Cloud & DevOps Engineers series \u2014 written for Cloud, DevOps, Platform, and SRE engineers who need to explain when to adopt HCP Terraform versus a self-managed backend. Beginners learn the vocabulary: organisation, workspace, run, variable set, team. Practitioners learn how VCS-driven workflows and remote execution reduce credential sprawl. Production judgement covers blast radius \u2014 HCP workspaces are not a substitute for separate cloud accounts \u2014 and why cloud and backend blocks cannot coexist. Prerequisites\u00b6 - Workspaces and Environment Strategies - Remote State and Backends - Terraform CLI 1.9+ - HashiCorp account optional (the lab runs locally; no paid organisation required) Learning Objectives\u00b6 By the end of this tutorial, you will be able to: - Contrast HCP Terraform workspaces with CLI terraform workspace commands - Describe remote execution runs (plan, apply, policy evaluation) - Map teams, variable sets, and policy stages to a review workflow - Explain when a cloud block replaces a backend block - Mirror a remote-run artefact workflow locally with"
+  },
+  {
+   "index": 9,
+   "url": "https://sailor.sh/blog/terraform-cloud-hcp-terraform-associate-guide",
+   "url_canonical": "https://sailor.sh/blog/terraform-cloud-hcp-terraform-associate-guide",
+   "title": "HCP Terraform (Terraform Cloud) for the Terraform Associate Exam ...",
+   "snippet": "The HashiCorp Terraform Associate (003) exam expects you to know what HCP Terraform does, how its remote backend and remote runs work, the difference between",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "HCP Terraform workspaces remote runs for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-07-26T00:00:00+00:00",
+   "word_count": 2288,
+   "rerank_score": 0.7500592,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces",
+     "Connect workspaces to version control",
+     "Enforce policies with Sentinel or OPA and share modules in the private registry"
+    ],
+    "reason": "A clear, accurate beginner-friendly guide covering remote state and runs, HCP vs CLI workspaces, VCS-driven workflow, the private module registry and Sentinel/OPA enforcement levels, with config examples. It has FAQs but no practice exercises, and it is original content, not exam dumps."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "\u201dTerraform Cloud\u201d and \u201cHCP Terraform\u201d Are the Same Product",
+    "The Problem HCP Terraform Solves",
+    "The Remote Backend: Managed, Locked, Encrypted State",
+    "Remote Runs: Where plan and apply Execute",
+    "HCP Terraform Workspaces \u2260 CLI Workspaces",
+    "The Three Workflows",
+    "Variables and Secrets",
+    "The Private Module Registry",
+    "Governance: Policy as Code with Sentinel",
+    "What the Terraform Associate Exam Actually Asks",
+    "Common Terraform Associate Traps",
+    "Frequently Asked Questions",
+    "Is HCP Terraform the same as Terraform Cloud?",
+    "How does HCP Terraform manage state?",
+    "What\u2019s the difference between a CLI workspace and an HCP Terraform workspace?",
+    "What are the three HCP Terraform workflows?",
+    "What is Sentinel and when does it run?",
+    "Do I need a paid plan to use HCP Terraform?",
+    "Conclusion"
+   ],
+   "excerpt": "Everything about Terraform you learn first \u2014 init, plan, apply, a terraform.tfstate file on your laptop \u2014 works beautifully for one person on one project. It falls apart the moment a team shares infrastructure: state files drift out of sync, two people apply at once, secrets end up in plaintext on disk, and nobody can see who changed what. HCP Terraform is HashiCorp\u2019s answer to that problem, and it\u2019s a testable objective on the exam: understand HCP Terraform capabilities. The HashiCorp Terraform Associate (003) exam expects you to know what HCP Terraform does, how its remote backend and remote runs work, the difference between its workspaces and the CLI workspaces you already know, and how it enables collaboration and governance. This guide walks all of that with copy-ready config. If you want the full blueprint first, start with the Terraform Associate exam guide for 2026 and the 30-day study plan. Because this is fundamentally about state, it also pays to be solid on state management before diving in. \u201dTerraform Cloud\u201d and \u201cHCP Terraform\u201d Are the Same Product First, clear up the naming, because it trips people up. In 2024, HashiCorp renamed Terraform Cloud to HCP Terraform (HCP = HashiCorp Cloud Platform). The product, workflows, and concepts are identical \u2014 only the name changed. Older study material, and some exam-adjacent wording, still says \u201cTerraform Cloud.\u201d For the exam, treat the two names as interchangeable and focus on capabilities, not branding. There\u2019s also Terraform Enterprise, the self-hosted version you run in your"
+  },
+  {
+   "index": 10,
+   "url": "https://www.hashicorp.com/en/blog/using-terraform-cloud-and-version-control-systems",
+   "url_canonical": "https://hashicorp.com/en/blog/using-terraform-cloud-and-version-control-systems",
+   "title": "Using Terraform Cloud and Version Control Systems",
+   "snippet": "Linking your Terraform Cloud workspace to a VCS repository automatically establishes a connection which notifies Terraform Cloud of any commits, pull requests, and merges to your repository. This notification can invoke automated plans that show you the potential impact of your changes, or can even begin a deployment to ensure that your running infrastructure always represents the most current declared state of your code. [...] Terraform Cloud can integrate directly to popular on-premises and SaaS distributions of GitHub, GitLab, Atlassian BitBucket, and Azure DevOps. This integration provides a streamlined and seamless workflow for practitioners to store and manage their code directly in the VCS of their choice, while bringing a new level of automated functionality to their process. [...] Once you\u2019ve established the integration between your Terraform Cloud workspace and your VCS repository, Terraform will be notified any time the repository sees committed code, and will automatically produce a speculative plan. These speculative plans present as integrated checks, let you see at a glance exactly what will happen if you merge the request, as well as what, if any, policy violations may have occurred. All this without any risk to your existing infrastructure!",
+   "domain": "hashicorp.com",
+   "source": "web_search",
+   "query": "Terraform Cloud version control VCS integration for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12801217,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 52, score 0.128"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://www.youtube.com/watch?v=smNJmSWubSs",
+   "url_canonical": "https://youtube.com/watch?v=smNJmSWubSs",
+   "title": "Azure DevOps Version Control (VCS) Workspace in Terraform Cloud -  Tutorial",
+   "snippet": "all right now that the azure devops provider has been configured let's go to workspaces then click on new workspace choose the version control workflow then select the azure devops provider that we just created now we should be able to see a list of repositories from azure devops if everything connected appropriately for this demo i'm going to use my tfc test repository this repository contains a small sample terraform configuration we're going to take a look at that in a moment next choose a [...] cloud we're going to click on settings then on the left hand side of the page click on providers under version control now click on add a vcs provider for this video we're going to be choosing azure devops and under the azure devops drop down select azure devops services on the next page we have some instructions on how to connect to azure devops click on the link in step 1 to go to your azure devops service profile to register a new application you may be prompted to log into azure devops if [...] # Azure DevOps Version Control (VCS) Workspace in Terraform Cloud - Tutorial\n\nIn this video, I walk through the steps for configuring an Azure DevOps organization as a Version Control System (VCS) provider in Terraform Cloud. Then we create a new Version Control Workflow workspace and connect it to a repository in Azure DevOps.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Terraform Cloud version control VCS integration for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://www.youtube.com/watch?v=75Y0B7vsBPg",
+   "url_canonical": "https://youtube.com/watch?v=75Y0B7vsBPg",
+   "title": "GitHub Version Control (VCS) Workspace in Terraform Cloud - Tutorial",
+   "snippet": "### Chapters\n[0:00] Intro\n[0:27] Workspace Options\n[1:07] Setting up the GitHub VCS Provider\n[4:00] Create a Version Control Workspace\n[5:19] Start a New Terraform Plan\n[5:47] Apply the Configuration\n[6:10] Trigger a new run from repo changes\n[7:33] More VCS Workspace Settings [...] [0:59] files from a remote git repository and trigger runs automatically when changes are made to those files so let's go ahead and dive right in\n[1:07] before we can set up this workspace we need to set up the integration between terraform cloud and github which is where my repository is located\n[1:16] scroll up to the top of terraform cloud and we're going to click on settings on the left hand side of the page click\n[1:25] on providers under version control now click on add a vcs provider [...] [4:10] then click on new workspace click on the version control workflow option to get started\n[4:17] on the next screen we need to connect to a version control provider choose the github provider that we just created\n[4:25] now i can see a list of available repositories from my github account i'm going to select the tfc test repository that i've already set up for this demo",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Terraform Cloud version control VCS integration for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://blogs.oracle.com/cloud-infrastructure/terraform-cloud-with-version-control-workflow",
+   "url_canonical": "https://blogs.oracle.com/cloud-infrastructure/terraform-cloud-with-version-control-workflow",
+   "title": "Terraform Cloud with Version Control Workflow | cloud-infrastructure",
+   "snippet": "We\u2019ll create a new workspace within Terraform Cloud. The difference is that this time it will be of the VCS-driven variety, where it must be linked to a specific Git (or other) repo. In the previous step that was created. Following the wizard for a new workspace, create a VCS-based workspace and link it to the repository that was forked. In my case I am using the original repository, but your fork will behave the same.\n\nCreate Workspace\n\nVCS-Driven Workspace\n\nSelect Repository [...] 1. You can take the terraform code generated in the first post, and simply add that to a new Git Repo. Follow the steps here to create a repo online, then commit and push your code to it. This Git Repo can then be added to Terraform Cloud.\n2. Fork my repository HERE. Your fork of my code is free for you to make changes to, such as what we may do later on.\n\n## Creating a New Workspace [...] Specifically, this post covers using Version Control (Github) workflows. The idea being that most pre-existing Terraform packages you will find are maintained either in existing repositories, or as Terraform modules. I\u2019ll cover some of both, and combine it with some of what was introduced in part 1.\n\n## Preparation",
+   "domain": "blogs.oracle.com",
+   "source": "web_search",
+   "query": "Terraform Cloud version control VCS integration for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12735954,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 52, score 0.127"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://github.com/hashicorp/web-unified-docs/blob/main/content/terraform-enterprise/v202302-1/docs/enterprise/vcs/index.mdx",
+   "url_canonical": "https://github.com/hashicorp/web-unified-docs/blob/main/content/terraform-enterprise/v202302-1/docs/enterprise/vcs/index.mdx",
+   "title": "web-unified-docs/content/terraform-enterprise/v202302-1/docs/enterprise/vcs/index.mdx at main \u00b7 hashicorp/web-unified-docs \u00b7 GitHub",
+   "snippet": "| On your VCS | On Terraform Cloud |\n---|\n| Register your Terraform Cloud organization as a new app. Get ID and key. |  |\n|  | Tell Terraform Cloud how to reach VCS, and provide ID and key. Get callback URL. |\n| Provide callback URL. |  |\n|  | Request VCS access. |\n| Approve access request. |  |\n\nFor complete details, click the link for your VCS provider: [...] Use the links above to see details on configuring VCS access for each supported provider. If you use another VCS that is not supported, you can build an integration via the API-driven run workflow.\n\nMost workspaces in Terraform Cloud are associated with a VCS repository, which provides Terraform configurations for that workspace. To find out which repos are available, access their contents, and create webhooks, Terraform Cloud needs access to your VCS provider. [...] - When workspaces are linked to a VCS repository, Terraform Cloud can automatically initiate Terraform runs when changes are committed to the specified branch.\n- Terraform Cloud makes code review easier by automatically predicting how pull requests will affect infrastructure.\n- Publishing new versions of a private Terraform module is as easy as pushing a tag to the module's repository.",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "Terraform Cloud version control VCS integration for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29272214,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 52, score 0.293"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings/vcs",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings/vcs",
+   "title": "Configure workspace VCS connections in HCP Terraform | Terraform | HashiCorp Developer",
+   "snippet": "- To add a new VCS connection, click Connect to version control. Select Version control workflow and follow the steps to select a VCS provider and repository.\n- To edit an existing VCS connection, click Change source. Choose the Version control workflow and follow the steps to select VCS provider and repository. [...] 1. Sign in to HCP Terraform or Terraform Enterprise and find the workspace you want to update.\n2. Choose Settings from the sidebar, then Version Control.\n3. Choose the settings you want, then click Update VCS settings.\n\nYou can update the following types of VCS settings for the workspace.\n\n### VCS Connection\n\nYou can take one of the following actions: [...] - Manual apply: Terraform will ask for approval before applying changes from a successful plan. A push to the default branch of your repository will trigger a plan, and then Terraform will wait for confirmation.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "Terraform Cloud version control VCS integration for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.39480802,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 52, score 0.395"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/vcs",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/vcs",
+   "title": "Connect to VCS providers | Terraform | HashiCorp Developer",
+   "snippet": "You can configure which projects can use repositories from a VCS connection. By default each VCS connection is enabled for all workspaces and Stacks in the organization. If you need to limit which projects can use repositories from a given VCS connection, you can change this setting to enable the connection for only workspaces or Stacks in the selected projects.\n\n## Configuring VCS access\n\nHCP Terraform uses the OAuth protocol to authenticate with VCS providers. [...] We recommend configuring VCS access when first setting up an organization, and you might need to add additional VCS providers later depending on how your organization grows.\n\nConfiguring a new VCS provider requires permission to manage VCS settings for the organization. Refer to Permissions model for more information.\n\n## Supported VCS providers\n\nYou can connect to the following providers. To build custom integrations with other VCS providers for workspaces, refer to API-driven run workflow: [...] - Access a list of repositories, to let you search for repositories.\n- Register webhooks with your VCS provider, to get notified of new commits to a chosen branch.\n- Download the contents of a repository at a specific commit in order to run Terraform with that code.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "Terraform Cloud version control VCS integration for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.43108177,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 52, score 0.431"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://rafaelmedeiros94.medium.com/terraform-cloud-connecting-to-github-and-deploying-your-first-iac-991f5376b2a3",
+   "url_canonical": "https://rafaelmedeiros94.medium.com/terraform-cloud-connecting-to-github-and-deploying-your-first-iac-991f5376b2a3",
+   "title": "Medium",
+   "snippet": "### Connecting to a Version Control System (VCS) Provider\n\nIn this tutorial we will be using Github as our VCS provider. Terraform also supports Gitlab, Bitbucket and Azure Devops.\n\nContinuing with the workspace set up, we now have to connect to our VCS, but you also have 02 other options at the time of this writing:\n\nCLI driven \u2014 Allows you to run Terraform from your command line on your own machine. It will use variables from the appropriate workspace; More about this option here. [...] When you click on the state file link, you have the exact state file like you would have in your local machine, but this time being managed by Terraform Cloud, which is pretty neat:\n\n### Committing New Change in the Code\n\nLet\u2019s see how Terraform Cloud behaves when we make a new commit to the repo that the workspace is linked to.\n\nHere I\u2019m removing 15 vms and leaving only 05 in the code:\n\nWhen I commit it:\n\nIt automatically triggered a plan: [...] API-driven \u2014 Allows you to connect to a CI Pipeline and you don\u2019t necessarily need to connect to a VCS provider; More about this here.\n\nFor the sake of demonstration, we will go with the VCS option:\n\nSelect the Github.com version, which is the public one:\n\nGive Terraform permission to work with your github account:",
+   "domain": "rafaelmedeiros94.medium.com",
+   "source": "web_search",
+   "query": "Terraform Cloud version control VCS integration for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21760382,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 52, score 0.218"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/cloud-get-started/cloud-create-vcs-workspace",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/cloud-get-started/cloud-create-vcs-workspace",
+   "title": "Trigger HCP Terraform runs from VCS changes | Terraform | HashiCorp Developer",
+   "snippet": "To use the VCS-driven workflow, you must configure a VCS connection in HCP Terraform and associate a workspace with the repository containing your Terraform configuration. You can then configure your workspace to create speculative plans for any pull requests, which allows your team to review how the changes would modify infrastructure. Any merges to your main branch then trigger Terraform runs to implement your changes. [...] In this tutorial, you will configure GitHub as a VCS provider so that you can connect workspaces to repositories in your GitHub account. Then, you will create a new VCS repository and a VCS-driven workspace. After you apply the configuration, you will also create a new pull request to see how you can use speculative plans to do code reviews.\n\n## Prerequisites\n\nTo follow this tutorial, you will need: [...] + Terraform\n\nOn this page:\n\n1. Trigger HCP Terraform runs from VCS changes\n2. Prerequisites\n3. Configure VCS provider\n4. Create example repository\n5. Create VCS-driven workspace\n6. Configure workspace variables\n7. Configure AWS authentication\n8. Apply the configuration\n9. Update configuration\n10. Next steps",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "Terraform Cloud version control VCS integration for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.39585853,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 52, score 0.396"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://grasp.study/courses/7e64bc22-ee1b-41bd-bee8-2d584c33a492/modules/14f1ad6b-8535-454b-baf6-b7e8717cc443/lessons/f422ae93-5ee1-45b5-b007-dd3137c322b7",
+   "url_canonical": "https://grasp.study/courses/7e64bc22-ee1b-41bd-bee8-2d584c33a492/modules/14f1ad6b-8535-454b-baf6-b7e8717cc443/lessons/f422ae93-5ee1-45b5-b007-dd3137c322b7",
+   "title": "Terraform Cloud VCS Integration for Remote Operations - grasp.study",
+   "snippet": "In this lesson, you will learn to configure a Terraform Cloud workspace with VCS integration for remote plan and apply operations. We will shift the",
+   "domain": "grasp.study",
+   "source": "web_search",
+   "query": "Terraform Cloud version control VCS integration for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.20004182,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 52, score 0.200"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://spacelift.io/blog/terraform-policy-as-code",
+   "url_canonical": "https://spacelift.io/blog/terraform-policy-as-code",
+   "title": "Enforcing Policy as Code in Terraform with Sentinel & OPA",
+   "snippet": "1. One or more policies expressed in Rego (These are your rules.)\n2. Input data to make policy decisions on (for example your Terraform plan file)\n3. A query that should result in an allow or deny decision\n\nTo clarify these steps, we\u2019ll provide examples in other sections.\n\nWatch the video below to learn more about the Rego policy language:\n\n### Why use OPA for policy as code? [...] - It configures two policies, business\\_hours and security\\_groups. For each policy, we specify where the policy body can be read and how to configure an enforcement level. Note that the enforcement level is not automatically enforced when you run Sentinel in GitHub Actions, you will need to parse the output from the Sentinel run and take actions based on the results. [...] - It enables the Terraform feature for Sentinel.\n- It configures an import of the plugin type for Terraform plans. You must configure where the plan file can be found. This requires you to know beforehand where your plan file will be located relative to the Sentinel configuration file. Note that you are responsible for creating the state file in JSON format.",
+   "domain": "spacelift.io",
+   "source": "web_search",
+   "query": "Sentinel policy as code Terraform enforcement for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29556578,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 52, score 0.296"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/policy/policy-quickstart",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/policy/policy-quickstart",
+   "title": "Enforce a policy | Terraform | HashiCorp Developer",
+   "snippet": "The `sentinel.hcl` file defines the policy set. This configuration declares a policy named `allowed-terraform-version` and sets a soft-mandatory enforcement level. You can define multiple `policy` blocks in the `sentinel.hcl` file to configure more policies.\n\nsentinel.hcl\n\n`policy \"allowed-terraform-version\" { enforcement_level = \"soft-mandatory\" }`\n\nEnforcement levels establish whether or not an operation can proceed if a policy fails. Sentinel provides three enforcement levels: [...] # Enforce a policy\n\nSentinel is an embedded policy-as-code framework integrated with various HashiCorp products. It enables fine-grained, logic-based policy decisions, and can use information from external sources. HCP Terraform lets users enforce Sentinel policies as part of the run workflow.\n\nA policy consists of:\n\n- The policy controls defined as code.\n- An enforcement level that determines run behavior in the event of policy failure. [...] 1. Select Sentinel as the policy framework.\n2. In the Name field, enter `learn-terraform-enforce-policies`.\n3. Under Scope of Policies, select Policies enforced on select projects and workspaces.\n4. Specify the workspaces you want this policy set to apply to.\n5. Under Execution mode, select Agent.\n6. Click the Runtime version dropdown and choose `~>0.40.0 latest`.\n7. Click the Next button.\n\nOn the Connect to VCS page:",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "Sentinel policy as code Terraform enforcement for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": "2023-05-16T00:00:00+00:00",
+   "word_count": 750,
+   "rerank_score": 0.56661874,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2023-05-16 (from the page), max age 730 days (high)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Enforce a policy",
+    "Prerequisites",
+    "Fork GitHub Repository",
+    "Explore a policy set",
+    "Explore a policy",
+    "Connect the Policy to HCP Terraform",
+    "Next steps"
+   ],
+   "excerpt": "Enforce a policy Sentinel is an embedded policy-as-code framework integrated with various HashiCorp products. It enables fine-grained, logic-based policy decisions, and can use information from external sources. HCP Terraform lets users enforce Sentinel policies as part of the run workflow. A policy consists of: - The policy controls defined as code. - An enforcement level that determines run behavior in the event of policy failure. Policy sets are a named grouping of policies and their enforcement levels. To apply a policy to a workspace and it's run, you must first add it to a policy set. Each policy set can apply to specific workspaces, or to all workspaces within an organization. Policy sets are the mapping between policies and workspaces. In this tutorial, you will define a policy set in a Version Control System (VCS), then connect it to HCP Terraform to verify that the Terraform version is 1.1.0 or above. Prerequisites This tutorial assumes that you are familiar with HCP Terraform and you have an existing HCP Terraform workspace configured with AWS access credentials. If you do not, refer to the Trigger HCP Terraform runs from VCS changes and Create a Variable Set tutorials for guidance. You must be in the \"owners\" team or have \"Manage Policies\" organization-level permissions to create new policy sets and policies. Fork GitHub Repository To create a policy set, you will need a VCS repository to host the policy configuration. Fork the example Enforce Policy repository. In the repository, you will find two files"
+  },
+  {
+   "index": 22,
+   "url": "https://hashicorp-terraform.awsworkshop.io/060_sentinel/6-policy-quickstart.html",
+   "url_canonical": "https://hashicorp-terraform.awsworkshop.io/060_sentinel/6-policy-quickstart.html",
+   "title": "Enforce a Policy :: MP DevOps Series",
+   "snippet": "`allowed-terraform-version.sentinel` defines the policy declared in the policy set. Sentinel code files must follow the naming convention of `.sentinel`.\n\nThis policy will pass and return a value of `true` when the Terraform version is 0.14.0 and above. You can experiment with this policy and trigger a failure by changing the regular expression from `^0\\\\.14\\\\.\\\\d+$` to `^0\\\\.11\\\\.\\\\d+$`.\n\n```\nimport \"tfplan\" = rule tfplan terraform_version matches\"^(0\\\\.1(4|5)|1\\\\.0)\\\\.\\d+$\"\n``` [...] AWS Modernization Workshop > Sentinel > Enforce a Policy\n\n# Enforce a Policy\n\nSentinel is an embedded policy-as-code framework integrated with various HashiCorp products. It enables fine-grained, logic-based policy decisions, and can be extended to use information from external sources. Terraform Cloud enables users to enforce policies during runs.\n\nA policy consists of:\n\n The policy controls defined as code\n An enforcement level that changes how a policy affects the run lifecycle [...] In the repository, you will find two files - `sentinel.hcl` and `allowed-terraform-version.sentinel`.\n\n## Explore a policy set\n\n`sentinel.hcl` defines the policy set. This configuration declares a policy named `allowed-terraform-version` and sets a soft-mandatory enforcement level. You can define multiple `policy` blocks in the `sentinel.hcl` file to configure more policies.\n\n```\npolicy\"allowed-terraform-version\" =\"soft-mandatory\"\n```",
+   "domain": "hashicorp-terraform.awsworkshop.io",
+   "source": "web_search",
+   "query": "Sentinel policy as code Terraform enforcement for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.39796236,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 52, score 0.398"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://www.youtube.com/watch?v=3C9sMUgULvY",
+   "url_canonical": "https://youtube.com/watch?v=3C9sMUgULvY",
+   "title": "Sentinel in action: Policy as code for secure Terraform workflows in HCP",
+   "snippet": "where centil comes in picture. So what is sentel policy as a code? So sentinel is a policy as a code framework. So it will be enabled in that fine grain and logic based policies. You can return that sentinel policies in with the code and it will be it will be integrated with that SCP terapform workflows. So you you can define that the policies in that code. It can be reused. It can be uh it can be reused. So without Sentinel we need to manage that manually check everything. We need to do the [...] HashiCorp Terraform\u2019s ephemeral resources and write-only arguments allow teams to manage short-lived infrastructure and sensitive inputs without persistent state. Meanwhile, Sentinel provides policy as code enforcement to ensure security and compliance throughout these dynamic workflows. This session explores how Terraform\u2019s ephemeral resources and write-only arguments enhance security, with Sentinel enforcing policy as code and prewritten AWS policies for fast and compliant infrastructure [...] mandatory but it should be passed. So if not so you can't able to proceed the terapform apply. So next thing is that policy set. So we have a multiple sentinel policies. So the multiple sentinel policies groups are that policy sets. So in that policy set you can use the different policy enforcement. So for example if one one policies you can use that advisory and other policies you can use that soft mandatory. So in that policy policy sets you can directly integrate with that SEP terapform. So",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Sentinel policy as code Terraform enforcement for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://aws.amazon.com/blogs/apn/scale-securely-with-hashicorp-terraform-and-sentinel-policy-as-code",
+   "url_canonical": "https://aws.amazon.com/blogs/apn/scale-securely-with-hashicorp-terraform-and-sentinel-policy-as-code",
+   "title": "Scale Your AWS Environment Securely with HashiCorp Terraform and Sentinel Policy as Code | AWS Partner Network (APN) Blog",
+   "snippet": "Sentinel is an embedded policy as code framework that provides fine-grained, logic-based policy enforcement over infrastructure configurations modeled in Terraform. Customers can use Sentinel to define policies in the form of code using Sentinel\u2019s own language to govern resource provisioning, access controls, and other behaviors. This gives customers an automated and scalable way to enforce security, compliance, and cost management policies. Customers can lean on Sentinel\u2019s native integration [...] Customers can access the pre-written policies from Terraform Registry Policy Libraries. In this library, customers can find the specific policy framework of interest as per their particular use case. Using the provided Terraform module helpers, customers can quickly deploy the policy sets into their HCP Terraform organization. Sentinel policy will inspect the Terraform configuration plan and block resource provisioning if it fails the policy checks as shown below in Figure 2. [...] Customers also have the ability to consume these pre-written policies as a policy set into their HCP Terraform or Terraform Enterprise environments. As a result, customers can enforce different policy levels across multiple workspaces within the organizations. For example, teams can apply policy sets on an advisory/soft-mandatory/hard-mandatory enforcement level per project, per workspace or even at a global scale. Such granularity allows the organization to scale the implementation of Sentinel",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "Sentinel policy as code Terraform enforcement for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.43237552,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 52, score 0.432"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://medium.com/hashicorp-engineering/automating-terraform-policy-enforcement-with-sentinel-and-servicenow-830fad580bfa",
+   "url_canonical": "https://medium.com/hashicorp-engineering/automating-terraform-policy-enforcement-with-sentinel-and-servicenow-830fad580bfa",
+   "title": "Automating Terraform Policy Enforcement with Sentinel and ServiceNow",
+   "snippet": "Title: Automating Terraform Policy Enforcement with Sentinel and ServiceNow\n## HashiCorp Solutions Engineering Blog. # Automating Terraform Policy Enforcement with Sentinel and ServiceNow. Terraform is an incredible tool for automating the provisioning of infrastructure via the concept of Infrastructure-as-Code (IaC) and Providers. IaC allows practitioners to declare the desired state for an environment in a way that is repeatable, testable, and even idempotent in many cases. This declarative approach to infrastructure allows teams to move faster and provides an agnostic workflow that can be used across any environment. In this post, we\u2019ll follow the story of Spa Ghetti, Las Agna, Fett Uccine, and Pen Ne as they integrate Sentinel and ServiceNow with Terraform Cloud, which is a SaaS offering from HashiCorp that offers an effortless way to get started with Terraform and other enterprise features like Sentinel, Cost Estimation, and Workspaces. A short demo of Sentinel triggering a policy exception and generating an approval in SNOW, manually approving the request and using the TF API to trigger a policy override in TF. HashiCorp recently created a Terraform ServiceNow Integration, which provides essential building blocks for integrating Terraform Cloud and ServiceNow. While we implemented this blog post on Terraform Cloud, the integration is primarily intended for use with Terraform Enterprise, which is the self-hosted implementation of Terraform Cloud. A Sentinel policy failure requires an override due to the Terraform plan having a monthly cost of more than $20/month. 5.   A manual approval request is created for Spa Ghetti in ServiceNow. 6. A REST request is made to the Terraform Policy Override API which overrides the failed Sentinel policy. Now, if you\u2019ve used ServiceNow, you\u2019ll probably be asking yourself how a manual ticketing system for humans integrates with an automated provisioning and policy enforcement tool like Sentinel. Image 6: Pen Ne is able to iterate quickly while still abiding by policies from the rest of the team. Pen Ne is able to iterate faster while still abiding by policies from the rest of the team. This policy will inspect Terraform Cloud\u2019s Cost Estimates and will inject a manual approval into the Terraform Run if the proposed monthly cost is above $20.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Sentinel policy as code Terraform enforcement for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29204023,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 52, score 0.292"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://www.youtube.com/watch?v=lZMkAZz1ZvQ",
+   "url_canonical": "https://youtube.com/watch?v=lZMkAZz1ZvQ",
+   "title": "Terraform Policy Enforcement: A Practical Guide to Sentinel and OPA",
+   "snippet": "let's talk about comparations let's put them side by side and do some comparations terraform form support both Sentinels and OPA right this is great because it gives the team flexibility in how the team could implement policy as code you can use both and also you can write them side by side within the same HCP terraform workspace I'll give you show you some screenshots this is a workspace that I created I adopted both Sentinel policies and open policies so from the space you can say that after [...] you will include both policies policy set and terraform configurations so you get everything in set I would say it works really the best for the um self-service scenarios when imagine you have the no code module to publish in the registries. Whoever want to provision workspaces browse those private registries find out you no code modules you want to use my code great follow my rules and those are policies. So you don't have to delegate the policy attachment to another team or another processes [...] can say that after I run my Terraform client finished. It triggers the sentinel policy to check on my um code my terraform client status and also followed by that will be the op policies. If I everything goes you know all right thumbs up and then I go all the way to the terraform apply and this is just a peak of how those policy looks like. I have defined several rules in both Sentinel policy and opa policies. Each frameworks comes with its own strengths and trade-offs. So when you pick on",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Sentinel policy as code Terraform enforcement for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://developer.hashicorp.com/validated-designs/terraform/administration-guide/policy-as-code-sentinel-management",
+   "url_canonical": "https://developer.hashicorp.com/validated-designs/terraform/administration-guide/policy-as-code-sentinel-management",
+   "title": "Policy as code and Sentinel management | Validated Designs | HashiCorp Developer",
+   "snippet": "- Typical policies customers start with include governance of maintenance windows protecting software components from adverse change at the wrong time, and enforcement of metadata tagging of cloud resources, and infrastructure-as-code style such as ensuring Terraform module versions are pinned and usable only from your organization's private registry.\n- The next step is to code the policy using the Sentinel language. See below for more on how code repositories are structured. [...] ### Enforcement level\n\nThe assignment of enforcement levels to policies is recorded in a configuration file named `sentinel.hcl`, residing in the same repository as the policies. The example below illustrates how this is applied.\n\n`policy \"restrict-expensive-workspaces\" { source = \"./restrict-expensive-workspaces/restrict-expensive-workspaces.sentinel\" enforcement_level = \"hard-mandatory\" }` [...] - Policies are arranged in sets.\n  - Policy sets are scoped to an entire organization or to one or more projects and/or workspaces in your HCP Terraform organization.\n  - Scoping policy sets at the project level allows policy enforcement to be integrated into self-service workflows, which typically create new workspaces on the fly then run them immediately. Any new self-service workspace will inherit the policy sets that are scoped to the parent project.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "Sentinel policy as code Terraform enforcement for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": "2026-07-06T00:00:00+00:00",
+   "word_count": 3978,
+   "rerank_score": 0.4959723,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "too_hard",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Enforce policies with Sentinel or OPA and share modules in the private registry"
+    ],
+    "reason": "HashiCorp validated design covering Sentinel/OPA policy enforcement in HCP Terraform, including policy sets scoped to org/projects/workspaces and enforcement levels (advisory, soft/hard-mandatory), but it is an enterprise administration guide focused on organizational ownership, repo structure, testing and SDLC rather than beginner exam concepts."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.499; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Policy as code and Sentinel management",
+    "Benefits of using Sentinel",
+    "Explanation of the policy enforcement workflow",
+    "Key people and their responsibilities",
+    "Sentinel policy authoring best practices",
+    "Repository organization",
+    "Writing policies",
+    "Enforcement level",
+    "Testing policies",
+    "Unit test",
+    "Integration test",
+    "Policy Sets",
+    "Boundaries",
+    "Policy Set structure",
+    "Sentinel Policy Set management",
+    "Sentinel SDLC",
+    "General points",
+    "Dev-Test-Prod",
+    "Summary"
+   ],
+   "excerpt": "Policy as code and Sentinel management HashiCorp Sentinel is a robust policy as code framework. By integrating with HCP Terraform, Sentinel advances infrastructure lifecycle management by enabling the codification and automation of policies, governance, risk management and compliance directly into the process. Please note that HashiCorp supports Sentinel and Open Policy Agent (OPA) as frameworks for implementing policy as languages. Sentinel or OPA can be used in workflows. If trying to decide between Sentinel and OPA, we recommend that Sentinel is leveraged because of its established performance characteristics. OPA is recommended when an organization has standardized with OPA and has existing policies that can be brought into the platform. Hybrid situations where sentinel and OPA are jointly used because of the availability of policies in both languages are also encouraged. Benefits of using Sentinel - Mitigate risk - Reducing risks is a key driver for all organizations and especially those with regulatory requirements. Sentinel mitigates risk by automating policy provisions. - Sentinel actively works to lower the chances of errors and vulnerabilities. By enforcing rules during the planning and execution phases, it acts as a shield against unwanted surprises, ensuring the stability and security of your digital assets. - Regulatory governance and policy enforcement - Sentinel ensures that every action aligns with the established organizational policies, regulatory guidelines, and security standards. - Large scale policy and governance can be managed in a cohesive and concise manner. - Auditing becomes straightforward, and reduces company time spent by Platform Team staff with"
+  },
+  {
+   "index": 28,
+   "url": "https://developer.hashicorp.com/sentinel/docs/concepts/enforcement-levels",
+   "url_canonical": "https://developer.hashicorp.com/sentinel/docs/concepts/enforcement-levels",
+   "title": "Enforcement Levels | Sentinel | HashiCorp Developer",
+   "snippet": "Enforcement levels are a first class concept in Sentinel allowing pass/fail behavior to be associated separately from the policy logic. This enables any policy to be a warning, allow overrides, or be absolutely mandatory. Because this level is not part of the policy body itself, different uses of the same policy can have different enforcement levels.\n\nSentinel has three enforcement levels: [...] Enforcement levels are not configured and are not known by the policy body itself. All policies should be written to describe exactly the behavior they're attempting to control. For example, a policy that restricts deploys to business hours should be written exactly like so. When that policy is configured on an application, the operator may specify that it is advisory, soft, or hard mandatory.\n\nEdit this page on GitHub [...] Soft Mandatory: The policy must pass unless an override is specified. The semantics of \"override\" are specific to each Sentinel-enabled application. The purpose of this level is to provide a level of privilege separation for a behavior. Additionally, the override provides non-repudiation since at least the primary actor was explicitly overriding a failed policy.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "Sentinel policy as code Terraform enforcement for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26019013,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 52, score 0.260"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://alexmarket.medium.com/policy-as-code-pac-with-terraform-sentinel-and-aws-d34f6ac036d3",
+   "url_canonical": "https://alexmarket.medium.com/policy-as-code-pac-with-terraform-sentinel-and-aws-d34f6ac036d3",
+   "title": "Medium",
+   "snippet": "Member-only story\n\n# Policy as Code (PaC) with Terraform, Sentinel, and AWS.\n\n## If you are not doing Policy as Code, you are losing money.\n\nAlex\n\nPolicy as Code (PaC) is a DevOps practice that utilizes code to manage and enforce policies, rather than relying on manual processes. PaC can help improve security, compliance, and operational efficiency.\n\nIn another article, I provided an introduction to the same topic, utilizing tools such as AWS CloudFormation Guard and cfn\\_nag. [...] Policy as code is the idea of writing code in a high-level language to manage and automate policies.\n\nFinOps is about changing how a company manages its cloud resources and costs. Together with a healthy PaC practice, it can help us avoid the lack of centralized governance, resulting in a fragmented cloud environment, with duplicate resources, overlapping services, and inconsistent policies (if any) scattered across providers. [...] > Without proper oversight and management, the \u201cpay-as-you-go\u201d model can quickly turn into \u201cpay-for-what-you-forgot\u201d as companies struggle to handle what they\u2019re spending and why.",
+   "domain": "alexmarket.medium.com",
+   "source": "web_search",
+   "query": "Sentinel policy as code Terraform enforcement for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.0842289,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 52 of 52, score 0.084"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://oneuptime.com/blog/post/2026-02-23-private-module-registry-hcp-terraform/view",
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-23-private-module-registry-hcp-terraform/view",
+   "title": "How to Use Private Module Registry in HCP Terraform",
+   "snippet": "Publishing steps:\n\n1. Navigate to your organization's Registry\n2. Click Publish &gt; Module\n3. Select GitHub (or your VCS provider)\n4. Choose the repository `terraform-aws-vpc`\n5. Choose tag-based or branch-based publishing, and enter the module name and provider\n6. Click Publish module\n\nHCP Terraform reads the repository and creates a module entry. It looks for Git tags following semantic versioning (e.g., `v1.0.0`, `v1.1.0`) and publishes each tag as a module version. [...] ```\nHcl# Exact version module \"vpc\" { source = \"app.terraform.io/acme-infrastructure/vpc/aws\" version = \"1.2.3\" } # Compatible versions (>= 1.2.0, < 2.0.0) module \"vpc\" { source = \"app.terraform.io/acme-infrastructure/vpc/aws\" version = \"~> 1.2\" } # Range module \"vpc\" { source = \"app.terraform.io/acme-infrastructure/vpc/aws\" version = \">= 1.2.0, < 1.5.0\" }\n```\n\n### Authentication for Private Modules\n\nFor CLI-driven and local workflows, authentication happens through `terraform login`: [...] \"vpc\" { source = \"app.terraform.io/acme-infrastructure/vpc/aws\" version = \"~> 1.0\" cidr_block = \"10.0.0.0/16\" availability_zones = [\"us-east-1a\", \"us-east-1b\"] environment = \"dev\" } output \"vpc_id\" { value = module.vpc.vpc_id } Wrapping Up The private module registry transforms how your organization shares and consumes Terraform modules. Publish modules from VCS repositories with semantic versioning, consume them with clean registry source references, and leverage the built-in documentation for",
+   "domain": "oneuptime.com",
+   "source": "web_search",
+   "query": "HCP Terraform private module registry setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4526091,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 52, score 0.453"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://spacelift.io/blog/terraform-private-registry",
+   "url_canonical": "https://spacelift.io/blog/terraform-private-registry",
+   "title": "Terraform Private Registry: Setup, Publishing & Best Practices",
+   "snippet": "To publish a module to the private registry on HCP Terraform, create a Git repository following the basic structure for a Terraform module:\n\n`. \u251c\u2500\u2500 README.md \u251c\u2500\u2500 main.tf # (or possibly split into other .tf files) \u251c\u2500\u2500 outputs.tf \u2514\u2500\u2500 variables.tf`\n\nNext, go to the private registry of your HCP Terraform organization, select the publish module button, and follow the steps. [...] To use a published module from your HCP Terraform module registry, specify the hostname app.terraform.io together with the string, following the naming convention for Terraform modules.\n\nHere is an example of referencing a private AWS VPC module located in your HCP Terraform module registry:\n\n`module \"network\" { source = \"app.terraform.io/my-organization/vpc/aws\" version = \"1.0.0\" cidr_block = \"10.0.0.0/18\" }`\n\n### 4. Other third-party options [...] 1. Build and host the private registry yourself.\n2. Use a managed private registry on your infrastructure automation platform (e.g., Spacelift or HCP Terraform).\n3. Use a third-party implementation of a private registry.\n\nIn the following sections, we discuss these options.\n\n### 1. Self-hosted private registry",
+   "domain": "spacelift.io",
+   "source": "web_search",
+   "query": "HCP Terraform private module registry setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.41435426,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 52, score 0.414"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/registry/publish-modules",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/registry/publish-modules",
+   "title": "Publish private modules to the HCP Terraform private registry | Terraform | HashiCorp Developer",
+   "snippet": "01. Sign in to\n    \n    HCP Terraform or Terraform Enterprise and navigate to the organization where you want to publish a module.\n02. Select\n    \n    Registry from the sidebar.\n03. Choose\n    \n    Module from the Publish and drop-down menu. The Add Module page appears with a list of available repositories.\n04. Click on a VCS connection. The screen advances to the\n    \n    Configure VCS Settings step.\n05. In the [...] - You must configure a VCS provider connection. Refer to Connect to VCS Providers for more information.\n- The source directory settings in your VCS must specify the path to the module configuration files.\n\n### Repository configuration\n\nThe registry automatically detects module names and versions in the repository. Your module repository must meet all of the following requirements before adding it to the registry. [...] - In the Module Tag Prefix field, specify a Git tag prefix. The registry uses the prefix and a release version as a unique identifier when sourcing code for multiple modules in a single repository. Refer to Release tag prefixes for more information about setting up tags.\n    - In the Source Directory field, specify the path to the module source code.\n    \n    When\n    \n    Branch is enabled:",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "HCP Terraform private module registry setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": "2026-03-31T00:00:00+00:00",
+   "word_count": 2001,
+   "rerank_score": 0.50241756,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Enforce policies with Sentinel or OPA and share modules in the private registry"
+    ],
+    "reason": "Official HashiCorp docs on publishing modules to the HCP Terraform private registry: tag- vs branch-based publishing, VCS requirements and release versioning. It covers only the registry half of one objective, and some details go beyond what the Associate exam needs, but it is accurate and clearly structured.\n"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.726; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Publish private modules to the private registry",
+    "Introduction",
+    "Access to private modules",
+    "Publishing workflows",
+    "Requirements",
+    "Permissions",
+    "VCS provider settings",
+    "Repository configuration",
+    "Release tag prefixes",
+    "Publish a new module",
+    "Tag-based publishing considerations",
+    "Branch-based publishing considerations",
+    "Add project tags",
+    "Release new module versions",
+    "Tag-based publishing workflow",
+    "Branch-based publishing workflow",
+    "Update publish settings",
+    "Delete versions and modules",
+    "Restore a deleted module or version",
+    "Share modules across organizations",
+    "Generate module tests"
+   ],
+   "excerpt": "Publish private modules to the private registry This topic describes how to publish private modules to an organization's private registry. For instructions on adding modules from the public registry, refer to Add modules from the Terraform registry. Hands-on: Try the Share Modules in the Private Module Registry tutorial. Introduction When publishing modules to the private registry, the registry downloads the module source code. The registry handles downloads and controls access with HCP Terraform API tokens, so consumers do not need access to the module's source repository, even when running Terraform from the command line. The private registry uses your version control system (VCS) integrations and delegates management tasks, such as handling new version releases, to your VCS provider. The only manual tasks are adding a new module and deleting module versions. Access to private modules Private modules are only available to members of the organization that owns the private registry. In Terraform Enterprise, they are also available to organizations that you configure to share modules with that organization. Publishing workflows You can publish modules according to VCS tags or branches. Refer to Tag-based publishing considerations and Branch-based publishing considerations for more information. Requirements Verify that you have met the following requirements before completing these instructions. Permissions You must be a member of the owners team and teams with Manage private registry permissions enabled to publish and delete modules from the private registry. VCS provider settings - You must configure a VCS provider connection. Refer to Connect to VCS Providers for"
+  },
+  {
+   "index": 33,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/registry/using",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/registry/using",
+   "title": "Use artifacts from the HCP Terraform private registry | Terraform | HashiCorp Developer",
+   "snippet": "01. In HCP Terraform, navigate to your organization.\n02. Select Registry from the sidebar, then Private Library.\n03. Click the name of the component configuration you want to use.\n04. Copy the `stack` code block snippet from Usage instructions. The `stack` block includes the source address, version constraint, and any required input variables.\n05. Create a file and paste the .tfcomponent.hcl`stack` block snippet. [...] > Hands-on: Try the Use Modules from the Registry tutorial.\n\nFor Terraform configurations, the syntax to define public providers in a private registry is the same as for providers that you use directly from the public Terraform Registry. The syntax for the provider block `source` argument is .\n\n`terraform { required_providers { google = { source = \"hashicorp/google\" version = \"4.0.0\" } } }`\n\nThe syntax for referencing public modules in the module block `source` argument is . [...] The syntax for referencing a module from the HCP Terraform private registry is `app.terraform.io/`. The following example sources a module named `demo-module` from the private registry:\n\n`component \"demo\" { source = \"app.terraform.io/my-cool-org/demo-module\" version = \"~> 2.32.0\" # ... }`\n\nTo learn more about components syntax, refer to the `component` block reference.\n\n## Use a Stack component configuration",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "HCP Terraform private module registry setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": "2026-09-03T00:00:00+00:00",
+   "word_count": 2014,
+   "rerank_score": 0.54695654,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Enforce policies with Sentinel or OPA and share modules in the private registry"
+    ],
+    "reason": "Official HashiCorp docs on using the HCP Terraform private registry, covering how to find artifacts, the private module and provider source syntax (app.terraform.io/ORG/NAME/PROVIDER), version requirements and authentication. That matches the module-sharing part of one objective. The Stacks material goes beyond what the exam asks, it has no Sentinel/OPA content, and it has no practice tasks."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.739; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Use artifacts from the HCP Terraform private registry",
+    "Find artifacts",
+    "Filters",
+    "View artifact details and versions",
+    "View nested modules and examples",
+    "Provision infrastructure from no-code ready modules",
+    "Use providers and modules in workspaces",
+    "Use private providers and modules",
+    "Generic Hostname",
+    "Version Requirements",
+    "Use providers and modules in Stack components",
+    "Providers",
+    "Modules",
+    "Use a Stack component configuration",
+    "Provider and module availability",
+    "Authentication configurations with private providers and modules",
+    "Configure authentication"
+   ],
+   "excerpt": "Use artifacts from the HCP Terraform private registry All users in an organization can view the private registry and use the available providers, Stack component configurations, and modules. A private registry has some key requirements and differences from the public Terraform Registry: - Location: Search for providers, modules, Stacks, and usage examples in the HCP Terraform private registry UI. - Stacks support: The private registry supports publishing and using Stack component configurations. - Provider and Module block source argument: Private providers and modules use a different format. - Terraform version: HCP Terraform workspaces and Stacks using version 0.11 and higher can automatically access private modules during Terraform runs. Workspaces and Stacks using version 0.13 and higher can also automatically access private providers. - Authentication: If you run Terraform on the command line, you must authenticate to HCP Terraform or your instance to use artifacts in your organization\u2019s private registry. HCP Terraform supports using modules in written configuration or through the no-code provisioning workflow. Find artifacts To find available providers, Stack component configurations, and modules, select Registry from the side navigation in your organization. Click Providers, Stack component configurations, or Modules to toggle between lists of available artifacts in the private registry. You can also use the search field to filter for titles that contain a specific keyword. The search does not include READMEs or resource details. Use the search bar to filter for artifacts that contain a specific keyword in their titles. The search does not include README files or"
+  },
+  {
+   "index": 34,
+   "url": "https://developer.hashicorp.com/terraform/registry/private",
+   "url_canonical": "https://developer.hashicorp.com/terraform/registry/private",
+   "title": "Private registry in HCP Terraform | Terraform | HashiCorp Developer",
+   "snippet": "HCP Terraform includes a private registry that is available to all accounts, including free organizations. Unlike the public registry, the private registry can import modules and providers from your private VCS repositories on any of HCP Terraform's supported VCS providers. It also lets you upload and manage private, custom providers through the HCP Terraform API and curate a list of commonly-used public providers and modules. [...] Terraform can use versioned modules from any service that implements the registry API. The Terraform Community edition project does not provide a server implementation, but we welcome community members to create their own private registries by following the published protocol.\n\nEdit this page on GitHub\n\nOn this page:\n\n1. Private registry in HCP Terraform\n2. HCP Terraform Private Registry\n3. Other Private Registries [...] You can load private modules directly from version control and other sources, but those methods do not support version constraints or a browsable marketplace, both of which are important for enabling a producers-and-consumers content model in a large organization. You will benefit from a private registry if your teams need access to a common set of providers, modules, or policies.\n\n## HCP Terraform Private Registry",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "HCP Terraform private module registry setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 232,
+   "rerank_score": 0.585789,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "232 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Private registry in HCP Terraform",
+    "HCP Terraform Private Registry",
+    "Other Private Registries"
+   ],
+   "excerpt": "Private registry in HCP Terraform The Terraform Registry at registry.terraform.io is public, but many organizations use modules, providers, or Sentinel policies that cannot or do not need to be publicly available. You can load private modules directly from version control and other sources, but those methods do not support version constraints or a browsable marketplace, both of which are important for enabling a producers-and-consumers content model in a large organization. You will benefit from a private registry if your teams need access to a common set of providers, modules, or policies. HCP Terraform Private Registry HCP Terraform includes a private registry that is available to all accounts, including free organizations. Unlike the public registry, the private registry can import modules and providers from your private VCS repositories on any of HCP Terraform's supported VCS providers. It also lets you upload and manage private, custom providers through the HCP Terraform API and curate a list of commonly-used public providers and modules. You can seamlessly reference private modules and providers in your Terraform configurations, and the HCP Terraform UI provides a searchable marketplace to help users find the components they need. Other Private Registries Terraform can use versioned modules from any service that implements the registry API. The Terraform Community edition project does not provide a server implementation, but we welcome community members to create their own private registries by following the published protocol."
+  },
+  {
+   "index": 35,
+   "url": "https://scalr.com/learning-center/explaining-a-terraform-private-module-registry",
+   "url_canonical": "https://scalr.com/learning-center/explaining-a-terraform-private-module-registry",
+   "title": "Terraform Private Module Registry: Complete Guide",
+   "snippet": "There are two paths. A managed platform (Scalr, HCP Terraform, or GitLab) syncs modules from your VCS automatically when you tag a release with SemVer and handles the registry protocol for you. A self-hosted option such as Terrakube gives you maximum control but requires you to run and maintain the registry API and module storage yourself.\n\n### Do I have to use the platform's registry, or can I point to any private repository? [...] - Terraform Cloud / HCP Terraform: It automatically syncs private modules from your VCS (GitHub, GitLab, etc.) when your Platform team tags a release with SemVer (e.g., `v1.2.3`). It offers zero infrastructure to manage and integrates with role-based access control and workspace execution. This is included on their free tier (though HCP Terraform's free tier is being discontinued), and only Terraform is supported. [...] There are two ways to set up a private module registry: a managed solution or a self-hosted one.\n\n### Option 1: Managed Solution (Recommended for Enterprise)\n\nThe easiest and most common path is to use a platform with a built-in private registry. These handle native VCS integration and the API protocol Terraform expects, so you don\u2019t have to. The main native options:",
+   "domain": "scalr.com",
+   "source": "web_search",
+   "query": "HCP Terraform private module registry setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.45900398,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 52, score 0.459"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://www.hashicorp.com/en/blog/enforce-private-module-registry-usage-in-terraform-with-sentinel",
+   "url_canonical": "https://hashicorp.com/en/blog/enforce-private-module-registry-usage-in-terraform-with-sentinel",
+   "title": "Enforce private module registry usage in Terraform with Sentinel",
+   "snippet": "The code below enforces module sourcing from approved Terraform organizations. It requires two parameters:\n\n`address`: The domain where your Terraform service is hosted. Defaults to \"app.terraform.io\". Leave unchanged when using HCP Terraform. For Terraform Enterprise, either update this default value to your deployment's domain or set this parameter explicitly when creating the Sentinel policy.\n\n`address` [...] The workspace run shows that the Sentinel policy failed with a message clearly indicating which modules were sourced from unauthorized locations, providing developers immediate guidance on how to meet organizational standards.\n\n`All modules called from the root module must come from a private module registry in one of these organizations: [\"glenn-hcp-org\"] on server app.terraform.io\nThe module vpc called from the root module has source GlennChia/vpc-glenn/aws`\nPublic module [...] Scenario 3: Resources and data sources are used without any modules. The Sentinel policy passes with a run status of Needs Confirmation to confirm the `terraform apply`.\n\n`terraform apply`\nWorkspaces list\n\n### \u00bbWorkspace that only uses the private module\n\nThe code for this workspace uses the private module from the allowed Terraform organization. Replace <YOUR\\_ORGANIZATION\\_NAME> with your HCP Terraform organization name.",
+   "domain": "hashicorp.com",
+   "source": "web_search",
+   "query": "HCP Terraform private module registry setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.507251,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 429"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/registry/test",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/registry/test",
+   "title": "Test private modules in the HCP Terraform private registry | Terraform | HashiCorp Developer",
+   "snippet": "1. On the module overview screen, click Configure Tests.\n2. In the Variables section on the Tests Settings screen, click + Add variable.\n3. Provide a Key and Value for your environment variable, and if you want to protect the variable's value, click the Sensitive checkbox. `TF_VAR_x` variables of a string type that are not defined in a config must be wrapped in double-quotes.\n4. Click Add variable to save it.\n\n## Configure dynamic credentials\n\nNote [...] - No static credentials: Eliminates the need to store long-lived cloud credentials as environment variables\n- Automatic rotation: Each test run receives a new token that expires automatically\n- Granular permissions: Use subject claims to grant permissions to specific modules\n- Audit trail: Token generation events are logged for security monitoring\n- Reduced attack surface: Compromised tokens are only valid for a limited time [...] Note\n\nDynamic credentials for module testing is available in HCP Terraform Standard, Plus, and Enterprise tiers. Refer to the pricing page for details.\n\nInstead of using static credentials stored as environment variables to test modules, we recommend configuring HCP Terraform to use OpenID Connect (OIDC) to generate dynamic, short-lived credentials.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "HCP Terraform private module registry setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.31945089,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 52, score 0.319"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://www.youtube.com/watch?v=axPsEfJSXBg",
+   "url_canonical": "https://youtube.com/watch?v=axPsEfJSXBg",
+   "title": "Publishing Private Modules to the Terraform Private Registry",
+   "snippet": "a naming convention what should be the name of our repository so we have to follow this naming convention first terraform hyphone provider name so if you are using the Google provider you can give Google provider and the name this is up to you whatever you can mention but still there are some naming convention that these you can rule you can follow but it should be start with terraform hyphen then provider name hyph name okay so what I will do I will create the repository with the same naming [...] registry from that repository okay so there are some standard for that even if I go and create a repository what should be the name of that repository so that is again a standard naming convention we should follow so I have open documentation from the GitHub as well as uh not GitHub it is terraform hhic cop Cloud documentation okay okay and here we have [...] the same naming convention so I'll give the naming convention terraform hyphone name my provider is Google hyph and name I will give GCS because I have to create a GCS bucket okay and I want to use a private repository not a public okay so I'll use a private repository I'll just add a readme file okay and I will create my Repository okay so that's it for this now I will I will use vs code this time because I will be creating a very standard module which all required files so I'll be use a vs",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "HCP Terraform private module registry setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://github.com/hashicorp/terraform-registry-support/issues/41",
+   "url_canonical": "https://github.com/hashicorp/terraform-registry-support/issues/41",
+   "title": "[Bug Report]: HCP Terraform private module registry ...",
+   "snippet": "The support guide \"How to create a Terraform API token with read-only access to the private module registry\" explicitly instructs creating a",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "HCP Terraform private module registry setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21668245,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 52, score 0.217"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://scalr.com/learning-center/enforcing-policy-as-code-in-terraform-a-comprehensive-guide",
+   "url_canonical": "https://scalr.com/learning-center/enforcing-policy-as-code-in-terraform-a-comprehensive-guide",
+   "title": "OPA vs Sentinel vs Scalr: Policy as Code for Terraform",
+   "snippet": "A common authoring mistake is assuming the policy engine will load arbitrary data files sitting next to your `.rego` code. One customer building workspace-level access policies kept a `workspace_configs.json` file (an `allow_users`/`deny_users` map per workspace) in the policy repository alongside the Rego, expecting to reference it as external data. It never loaded: a hosted OPA integration typically evaluates only the policy input document, not repository data files, so the JSON sat there [...] Policy purpose and rationale documents\n Remediation guides for common violations\n Examples of compliant and non-compliant configurations\n FAQ addressing common questions\n\n### Starting Small and Iterating\n\nAvoid Boiling the Ocean Don't try to implement comprehensive governance immediately: [...] Address Concerns Proactively address common objections:\n\n \"Will policies slow down development?\" \u2192 Show pre-commit integration speeds up feedback\n \"Are policies too restrictive?\" \u2192 Present override/exception mechanisms\n \"Do we need another tool?\" \u2192 Demonstrate cost of non-compliance\n \"Who manages policies?\" \u2192 Clarify governance model and ownership\n\nStart with Pilot Launch PaC with a single team or environment to:",
+   "domain": "scalr.com",
+   "source": "web_search",
+   "query": "Terraform Cloud OPA policy common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.22968243,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 52, score 0.230"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://medium.com/@anshumiui58/policy-as-code-controlling-terraform-auto-apply-with-sentinel-in-hcp-terraform-65dd2a47ae62",
+   "url_canonical": "https://medium.com/@anshumiui58/policy-as-code-controlling-terraform-auto-apply-with-sentinel-in-hcp-terraform-65dd2a47ae62",
+   "title": "Policy as Code: Controlling Terraform Auto-Apply with Sentinel in HCP Terraform",
+   "snippet": "Image 7\n\n> _Common Mistake: Engineers attach a hard-mandatory policy globally and then wonder why their dev and staging workspaces are blocked from doing routine updates. Always start with workspace-specific scope._\n\n## Policy Set Kind \u2014 Sentinel vs OPA\n\nHCP Terraform supports both Sentinel and OPA (Open Policy Agent) policy sets. Make sure you are creating the right kind: [...] tfplan.variables \u2014 Access Terraform variable values in your policy\n   tfplan.providers \u2014 Inspect which providers are being used\n   tfplan.terraform_version \u2014 Check the Terraform version running the plan\n   tfplan.workspace.name \u2014 Get the workspace name for environment-based logic\n\n## 4. Writing the Policy \u2014 Every Mistake Engineers Make\n\nLet us walk through the evolution of this policy from broken to production-ready.\n\n## Version 1: The Naive Approach (Broken) [...] Writing the policy is only half the work. Attaching it correctly is where teams make costly mistakes.\n\n## sentinel.hcl \u2014 The Policy Configuration File\n\npolicy \"conditional-auto-apply\" {  \n source = \"./policies/conditional-auto-apply.sentinel\"  \n enforcement_level = \"hard-mandatory\" # or advisory \u2014 choose deliberately  \n}\nThings engineers must check in this file:",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Terraform Cloud OPA policy common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38588423,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 52, score 0.386"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://stategraph.com/blog/open-policy-agent-terraform",
+   "url_canonical": "https://stategraph.com/blog/open-policy-agent-terraform",
+   "title": "What is Open Policy Agent (OPA) and how to implement it with Terraform",
+   "snippet": "Security groups are another place where human error is common, and policy enforcement is essential.\n\nA single ingress rule with `0.0.0.0/0` for SSH can open an environment to the internet, and those mistakes are easy to miss in large diffs. With Open Policy Agent (OPA) wired into Terrateam, you can define policies that scan every planned change to `aws_security_group` resources and block any rule that exposes sensitive ports or protocols to the wrong CIDR ranges. [...] That `tfplan.json` file is the policy input you will feed into OPA. To run OPA on this input with the S3 encryption policy from above in a `policy` directory, you can use the CLI.\n\n`opaeval\\ --inputtfplan.json\\ --datapolicy\\ \"data.terraform.s3_encryption.deny\"`\n\nIf the deny rule returns an empty array, there are no policy violations. If it returns messages, you treat that as a failed policy decision and stop the pipeline. [...] If you run the plan and convert it to JSON, then run OPA as shown earlier, the deny rule will fire and return a message telling you that `aws_s3_bucket.logs` has no server-side encryption configured. That is a clean example of a policy decision where OPA evaluates a simple rule over cloud infrastructure described as code and prevents a problem before it ever reaches AWS.\n\nIf you then update the configuration to include encryption, OPA will pass the plan.",
+   "domain": "stategraph.com",
+   "source": "web_search",
+   "query": "Terraform Cloud OPA policy common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.106309816,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 52, score 0.106"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://codingprotocols.com/blog/terraform-policy-as-code-opa-sentinel-checkov",
+   "url_canonical": "https://codingprotocols.com/blog/terraform-policy-as-code-opa-sentinel-checkov",
+   "title": "Terraform Policy as Code: OPA vs Sentinel vs Checkov | Coding Protocols",
+   "snippet": "The one-line framing:\n\n- Checkov/Trivy is a corpus of known bad patterns you get for free.\n- OPA/Conftest is a blank policy engine you teach your rules \u2014 portable everywhere.\n- Sentinel is a built-in gate you get if (and only if) you pay for HCP Terraform.\n\n## Which should you use?\n\nThis is genuinely segmented \u2014 the right answer depends on where you are. [...] 2. Need org-specific governance, or you're on OpenTofu? Add OPA/Conftest. Once \"no public buckets\" is handled by the scanner, your real gaps are the rules only your organization has \u2014 naming, tagging, allowed regions and instance types, cost guardrails. Write those in Rego against the plan JSON. This is also your only real option for pipeline governance if you've moved to OpenTofu, since Sentinel won't run there. Bonus: if you already run OPA for Kubernetes admission, you're reusing one engine [...] Both, ideally \u2014 they solve different problems. Checkov ships thousands of built-in security and compliance checks with almost no setup, catching misconfigurations like public buckets or unencrypted volumes fast. OPA/Conftest ships with no rules; you write your own in Rego for org-specific governance (naming, tagging, regions, cost guardrails) against the plan JSON. Start with Checkov for instant coverage, then add OPA for custom policy \u2014 the common mature stack runs both.",
+   "domain": "codingprotocols.com",
+   "source": "web_search",
+   "query": "Terraform Cloud OPA policy common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.30176362,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 52, score 0.302"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://controlmonkey.io/news/controlmonkey-adds-native-support-for-opa-policies",
+   "url_canonical": "https://controlmonkey.io/news/controlmonkey-adds-native-support-for-opa-policies",
+   "title": "Native Support for OPA Terraform Policies in ControlMonkey",
+   "snippet": "8 Cloud Backup Mistakes and How to Fix Them ... Many organizations have already standardized on Open Policy Agent (OPA) for enforcing cloud and infrastructure",
+   "domain": "controlmonkey.io",
+   "source": "web_search",
+   "query": "Terraform Cloud OPA policy common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.13613708,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 52, score 0.136"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://www.youtube.com/watch?v=x_IfmWXlHbI",
+   "url_canonical": "https://youtube.com/watch?v=x_IfmWXlHbI",
+   "title": "OPA Rego Tutorial: Write and Test Policy as Code",
+   "snippet": "the same goes for the primary web one. Of course, we want to test something else like saying T2.micro and clicking again on simulate. We're going to see that the deny array is empty because our instances actually match this policy. So my actual workflow is this. I grab a policy from the library. I open the workbench with a real sample input. Use an LLM to draft the rule changes, debug it live in the workbench, then write the OPA test and commit it through the Terapform provider with a spacelift [...] having to write a for loop per se. The cleaner and modern way to write that same iteration is using the sum in form. So sum server and input.servers it reads like English and it's the style you want in the new v1 policies. The bracket underscore still works. You'll just see it a lot in older code. Then there's also the difference between a complete rule and a partial rule because this is where the contains keyword comes in. A complete rule returns a single value such as whether allow is true or [...] language. You're not writing step-by-step instructions. You describe what should be true. An OPA figures out the evaluation. The feeling is similar to SQL or JQ. So, let's go through the building blocks. Every reggo file starts with a package declaration. It's just a name space for your rules. So, you'll write something like package and the name of that particular package. Next rule. So, a rule is a logical assertion about your data. Here's the part that confuses people coming from imperative",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Terraform Cloud OPA policy common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://blog.gitguardian.com/what-is-policy-as-code-an-introduction-to-open-policy-agent",
+   "url_canonical": "https://blog.gitguardian.com/what-is-policy-as-code-an-introduction-to-open-policy-agent",
+   "title": "What is Policy-as-Code? An Introduction to Open Policy Agent",
+   "snippet": "The example above is very simple and only useful to grasp the basics of how OPA works. But OPA is much more powerful and can be integrated with many of today's mainstream tools and platforms, like:\n\n Kubernetes\n Envoy\n AWS CloudFormation\n Docker\n Terraform\n Kafka\n Ceph\n\nAnd more.\n\nTo quickly demonstrate OPA's capabilities, here is an example of Terraform code defining an auto-scaling group and a server on AWS: [...] > For servers accessible from the Internet on a public subnet, it's not a good practice to expose a port using the non-secure \"HTTP\" protocol.\n\nHow do we enforce it?\n\n If we create infrastructure manually, a four-eye principle may help. Always have a second guy together when doing something critical.\n If we do Infrastructure as Code and create our infrastructure automatically with tools like Terraform, a code review could help. [...] With this Rego code, we can calculate a score based on the Terraform plan and return a decision according to the policy. It's super easy to automate the process:\n\n `terraform plan -out tfplan` to create the Terraform plan\n `terraform show -json tfplan | jq > tfplan.json` to convert the plan into JSON format\n `opa exec --decision terraform/analysis/authz --bundle policy/ tfplan.json` to get the result.",
+   "domain": "blog.gitguardian.com",
+   "source": "web_search",
+   "query": "Terraform Cloud OPA policy common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.1153716,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 52, score 0.115"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://github.com/hashicorp/terraform-policy-agent/blob/main/USER_GUIDE.md",
+   "url_canonical": "https://github.com/hashicorp/terraform-policy-agent/blob/main/USER_GUIDE.md",
+   "title": "terraform-policy-agent/USER_GUIDE.md at main \u00b7 hashicorp/terraform-policy-agent \u00b7 GitHub",
+   "snippet": "- Policy Overview: What the policy checks\n- Conversion Details: How the Sentinel or OPA policy was translated to TFPolicy\n- Test Results: Validation status\n- Implementation Notes: Important considerations\n\nThis guide uses coding agents (OpenCode or GitHub Copilot CLI), but you can also run the pipeline manually for more advanced control. See README.md for details.\n\nIf you take a break and return later, run the following to restore the required services: [...] > Review required: the output is generated by a large language model and may be incomplete or wrong. Always review the generated policies and run `tfpolicy test` on them before use. See Supported inputs and limits for the supported policy languages (Sentinel, OPA/Rego), the tested cloud providers (AWS, Azure, GCP) and known limits.\n\nWorkflow Overview: [...] The Terraform Policy Agent is a tool that automatically converts Sentinel and OPA (Rego) policies to Terraform Policy (TFPolicy) format. This guide will walk you through the complete setup and usage process, by using a coding agent like OpenCode or GitHub Copilot CLI.\n\nWhat Terraform Policy Agent does:",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "Terraform Cloud OPA policy common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23061678,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 52, score 0.231"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://www.reddit.com/r/Terraform/comments/135bo4b/how_are_you_using_opa_with_terraform",
+   "url_canonical": "https://reddit.com/r/Terraform/comments/135bo4b/how_are_you_using_opa_with_terraform",
+   "title": "How are you using OPA with Terraform?",
+   "snippet": "Just recently introduced our Terraform configuration workflow to OPA with a couple different policies. We are leveraging Atlantis and using the built in",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "Terraform Cloud OPA policy common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.1881751,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 52, score 0.188"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://developer.hashicorp.com/validated-designs/terraform/administration-guide/policy-as-code-sentinel-management",
+   "url_canonical": "https://developer.hashicorp.com/validated-designs/terraform/administration-guide/policy-as-code-sentinel-management",
+   "title": "Policy as code and Sentinel management | Validated Designs | HashiCorp Developer",
+   "snippet": "- Be aware that applying a new policy set, or updating an existing policy set, may block workspace runs that were previously successful, thus affecting application provisioning. Ideally workspace owners should be given the opportunity to review the effect of any proposed policy changes, and adapt their Terraform code if necessary to make it compliant, before the policy change is implemented. There are various strategies to manage this: [...] - Soft Mandatory: Failure of a configuration to conform to a soft mandatory policy causes the Terraform workflow to stop and provides a meaningful output. It lets an organization owner or a user with override privileges proceed with the run in the event of failure.They are suitable for providing guidance and best practices to users without preventing them from proceeding with their Terraform actions. [...] If trying to decide between Sentinel and OPA, we recommend that Sentinel is leveraged because of its established performance characteristics. OPA is recommended when an organization has standardized with OPA and has existing policies that can be brought into the platform. Hybrid situations where sentinel and OPA are jointly used because of the availability of policies in both languages are also encouraged.\n\n## Benefits of using Sentinel",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "Terraform Cloud OPA policy common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://developer.hashicorp.com/validated-designs/terraform/administration-guide/policy-as-code-sentinel-management (query 'Sentinel policy as code Terraform enforcement for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/users-teams-organizations/permissions/workspace",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/users-teams-organizations/permissions/workspace",
+   "title": "Workspace Permissions | Terraform | HashiCorp Developer",
+   "snippet": "| Permission Category | HCP Terraform workspace permission | Admin | Contributor | Viewer |\n ---  --- \n| Run access | Read runs | \u2705 | \u2705 | \u2705 |\n| Plan runs | \u2705 | \u2705 | \u274c |\n| Apply runs | \u2705 | \u2705 | \u274c |\n| Variable access | Read variables | \u2705 | \u2705 | \u2705 |\n| Read and write variables | \u2705 | \u2705 | \u274c |\n| State access | Read outputs only | \u2705 | \u2705 | \u2705 |\n| Read state | \u2705 | \u2705 | \u2705 |\n| Read and write state | \u2705 | \u2705 | \u274c |\n| Other controls | Download Sentinel mocks | \u2705 | \u2705 | \u274c |\n| Lock/unlock workspace | \u2705 | \u2705 | \u274c | [...] ### Workspace write\n\nThe Write permission set is for people who do most of the day-to-day work of provisioning and modifying managed infrastructure. Write access grants the following workspace permissions:\n\n Plan and apply workspace runs.\n Read and write the workspace has access to.\n Read and write to the state of a workspace.\n Lock and unlock the workspace.\n Download Sentinel mocks.\n\nRefer to Workspace roles and permissions for details about specific permissions.\n\n### Workspace plan [...] ### Manage workspace Run Tasks\n\nAllows users to associate or dissociate run tasks with the workspace. HCP Terraform creates run tasks at the organization level, where you can manually associate or dissociate them with specific workspaces.\n\n## HCP group roles\n\nIn an HCP Europe organization, you manage user access through groups. To learn how to set up groups and assign users to them in HCP, refer to Groups. To learn more about HCP Terraform in Europe, refer to Use HCP Terraform in Europe.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "HCP Terraform workspace capabilities documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.43929082,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 52, score 0.439"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 51,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces",
+   "title": "HCP Terraform workspaces | Terraform | HashiCorp Developer",
+   "snippet": "HCP Terraform workspaces are required. They represent all of the collections of infrastructure in an organization. They are also a major component of role-based access in HCP Terraform. You can grant individual users and user groups permissions for one or more workspaces that dictate whether they can manage variables, perform runs, etc. You cannot manage resources in HCP Terraform without creating at least one workspace. [...] | Component | Local Terraform | HCP Terraform |\n --- \n| Terraform configuration | On disk | In linked version control repository, or periodically uploaded via API/CLI |\n| Variable values | As `.tfvars` files, as CLI arguments, or in shell environment | In workspace |\n| State | On disk or in remote backend | In workspace |\n| Credentials and secrets | In shell environment or entered at prompts | In workspace, stored as sensitive variables | [...] Drift detection determines whether your real-world infrastructure matches your Terraform configuration.\n Continuous validation determines whether custom conditions in the workspace\u2019s configuration continue to pass after Terraform provisions the infrastructure.\n\nYou can enforce health assessments for all eligible workspaces or let each workspace opt in to health assessments through workspace settings. Refer to Health in the workspaces documentation for more details.\n\nEdit this page on GitHub",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "HCP Terraform workspace capabilities documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://developer.hashicorp.com/terraform/cloud-docs/workspaces (query 'HCP Terraform workspaces remote runs for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings",
+   "title": "Workspaces settings in HCP Terraform | Terraform | HashiCorp Developer",
+   "snippet": "General: Settings that determine how the workspace functions, including its name, description, associated project, Terraform version, and execution mode.\n Health: Settings that let you configure health assessments, including drift detection and continuous validation.\n Locking: Locking a workspace temporarily prevents new plans and applies.\n Notifications: Settings that let you configure run notifications.\n Policies: Settings that let you toggle between Sentinel policy evaluation experiences. [...] Run Triggers: Settings that let you configure run triggers. Run triggers allow runs to queue automatically in your workspace when runs in other workspaces are successful.\n SSH Key: Set a private SSH key for downloading Terraform modules from Git-based module sources.\n Team Access: Settings that let you manage which teams can view the workspace and use it to provision infrastructure.\n Version Control: Manage the workspace\u2019s VCS integration. [...] To move a workspace, you must have the \"Manage all Projects\" organization permission or explicit team admin privileges on both the source and destination projects. Remember that moving a workspace to another project may affect user visibility for that project's workspaces. Refer to Project Permissions for details on workspace access.\n\n### Description (Optional)\n\nEnter a brief description of the workspace's purpose or types of infrastructure.\n\n### Execution Mode",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "HCP Terraform workspace capabilities documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-02-04T00:00:00+00:00",
+   "word_count": 2027,
+   "rerank_score": 0.531672,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces",
+     "Connect workspaces to version control"
+    ],
+    "reason": "Official HashiCorp reference on HCP Terraform workspace settings, covering execution modes (remote/local/agent), auto-apply, remote state sharing, locking, plus Version Control and Policies sections in the outline. It is accurate and clear, but it is a dense settings reference rather than a beginner tutorial, and policy coverage appears limited to a toggle."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.735; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Workspace settings",
+    "General",
+    "ID",
+    "Name",
+    "Project",
+    "Description (Optional)",
+    "Execution Mode",
+    "Change the execution mode",
+    "Auto-apply",
+    "Terraform Version",
+    "Terraform Working Directory",
+    "Default Run Trigger Filtering",
+    "Parent Directory Uploads",
+    "Remote State Sharing",
+    "User Interface",
+    "Locking",
+    "Notifications",
+    "Policies",
+    "Run Triggers",
+    "SSH Key",
+    "Team Access",
+    "Version Control",
+    "Destruction and Deletion"
+   ],
+   "excerpt": "Workspace settings You can change a workspace\u2019s settings after creation. Workspace settings are separated into several pages. - General: Settings that determine how the workspace functions, including its name, description, associated project, Terraform version, and execution mode. - Health: Settings that let you configure health assessments, including drift detection and continuous validation. - Locking: Locking a workspace temporarily prevents new plans and applies. - Notifications: Settings that let you configure run notifications. - Policies: Settings that let you toggle between Sentinel policy evaluation experiences. - Run Triggers: Settings that let you configure run triggers. Run triggers allow runs to queue automatically in your workspace when runs in other workspaces are successful. - SSH Key: Set a private SSH key for downloading Terraform modules from Git-based module sources. - Team Access: Settings that let you manage which teams can view the workspace and use it to provision infrastructure. - Version Control: Manage the workspace\u2019s VCS integration. - Destruction and Deletion: Remove a workspace and the infrastructure it manages. Changing settings requires admin access to the relevant workspace. (More about permissions.) API: See the Update a Workspace endpoint (PATCH /organizations/:organization_name/workspaces/:name). General General settings let you change a workspace's name, description, the project it belongs to, and details about how Terraform runs operate. After changing these settings, click Save settings at the bottom of the page. ID Every workspace has a unique ID that you cannot change. You may need to reference the workspace's ID when using the HCP Terraform API. Click the"
+  },
+  {
+   "index": 53,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/api-docs/workspaces",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/api-docs/workspaces",
+   "title": "/workspaces API reference for HCP Terraform | Terraform | HashiCorp Developer",
+   "snippet": "| Method | Path | Action |\n---\n| `POST` | `/organizations/:organization_name/workspaces` | Call this endpoint to create a workspace. You can apply tags stored as key-value pairs when creating the workspace. |\n| `POST` | `/organizations/:organization_name/workspaces/:name/actions/safe-delete` | Call this endpoint to safely delete a workspace by querying the organization and workspace names. | [...] | Parameter | Description |\n---|\n| `:organization_name` | The name of the organization the workspace belongs to. |\n| `:name` | The name of the workspace to show details for, which can only include letters, numbers, `-`, and `_`. |\n\n### Workspace performance attributes\n\nThe following attributes are helpful in determining the overall health and performance of your workspace configuration. These metrics refer to the past 30 runs that have either resulted in an error or successfully applied. [...] Refer to Workspace Permissions for additional information.\n\n## Create a Workspace\n\nUse the following endpoint to create a new workspace:\n\n`POST /organizations/:organization_name/workspaces`\n\n| Parameter | Description |\n---|\n| `:organization_name` | The name of the organization to create the workspace in. The organization must already exist in the system, and the user must have permissions to create new workspaces. |\n\n### Request Body",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "HCP Terraform workspace capabilities documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4098117,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 52, score 0.410"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://developer.hashicorp.com/terraform/cli/workspaces",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/workspaces",
+   "title": "Manage workspaces | Terraform | HashiCorp Developer",
+   "snippet": "## Interactions with HCP Terraform Workspaces\n\nHCP Terraform organizes infrastructure using workspaces, but its workspaces act more like completely separate working directories. Each HCP Terraform workspace has its own Terraform configuration, set of variable values, state data, run history, and settings. [...] When you integrate Terraform CLI with HCP Terraform, you can associate the current CLI working directory with one or more remote HCP Terraform workspaces. Then, use the `terraform workspace` commands to select the remote workspace you want to use for each run.\n\nRefer to CLI-driven Runs in the HCP Terraform documentation for more details.\n\n## Workspace Internals [...] Use the `terraform workspace list`, `terraform workspace new`, and `terraform workspace delete` commands to manage the available workspaces in the current working directory.\n\nUse the `terraform workspace select` command to change the currently selected workspace. For a given working directory, you can only select one workspace at a time. Most Terraform commands only interact with the currently selected workspace. This includes provisioning and state manipulation.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "HCP Terraform workspace capabilities documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 1130,
+   "rerank_score": 0.5408517,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces"
+    ],
+    "reason": "Official docs mainly on CLI workspaces, with one section contrasting them with HCP Terraform workspaces and describing CLI-driven runs against remote workspaces; useful for distinguishing the two but only partially covers the HCP domain. No VCS, Sentinel/OPA or private registry content."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.662; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Manage Workspaces Overview",
+    "Managing CLI Workspaces",
+    "Use Cases",
+    "When Not to Use Multiple Workspaces",
+    "Alternatives to Workspaces",
+    "Interactions with HCP Terraform Workspaces",
+    "Workspace Internals"
+   ],
+   "excerpt": "Manage Workspaces Overview Workspaces in the Terraform CLI refer to separate instances of state data inside the same Terraform working directory. They are distinctly different from workspaces in HCP Terraform, which each have their own Terraform configuration and function as separate working directories. Terraform relies on state to associate resources with real-world objects. When you run the same configuration multiple times with separate state data, Terraform can manage multiple sets of non-overlapping resources. Workspaces can be helpful for specific use cases, but they are not required to use the Terraform CLI. We recommend using alternative approaches for complex deployments requiring separate credentials and access controls. Managing CLI Workspaces Every initialized working directory starts with one workspace named default. Use the terraform workspace list, terraform workspace new, and terraform workspace delete commands to manage the available workspaces in the current working directory. Use the terraform workspace select command to change the currently selected workspace. For a given working directory, you can only select one workspace at a time. Most Terraform commands only interact with the currently selected workspace. This includes provisioning and state manipulation. When you provision infrastructure in each workspace, you usually need to manually specify different input variables to differentiate each collection. For example, you might deploy test infrastructure to a different region. Use Cases You can create multiple working directories to maintain multiple instances of a configuration with completely separate state data. However, Terraform installs a separate cache of plugins and modules for each working directory, so maintaining"
+  },
+  {
+   "index": 55,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state",
+   "title": "Manage workspace state in HCP Terraform | Terraform | HashiCorp Developer",
+   "snippet": "By default, new workspaces in HCP Terraform do not allow other workspaces to access their state. We recommend that you follow the principle of least privilege and only enable state access between workspaces that specifically need information from each other.\n\n### Data source configuration\n\nTo configure a `tfe_outputs` data source that references an HCP Terraform workspace, specify the organization and workspace in the `config` argument. [...] Setting the workspace execution mode to Local lets you use the workspace's state by configuring the CLI integration. In this mode, you must present a user token that has permission to read and write state versions for the relevant workspace. When using a Terraform configuration that references outputs from another workspace, the authentication token must also have permission to read state outputs for that workspace. Refer to Permissions overview for more information about setting permissions [...] Depending on which version of Terraform your HCP Terraform workspace is configured to use, you can implement Terraform configuration language constructs, such as `moved` blocks and `import` blocks, or use HCP Terraform features, such as the Replace resources option, to update the state to match the actual infrastructure.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "HCP Terraform workspace capabilities documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3667717,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 52, score 0.367"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/api-docs",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/api-docs",
+   "title": "API documentation for HCP Terraform | Terraform | HashiCorp Developer",
+   "snippet": "- `global-run-tasks` \u2014 Allows an organization to apply run tasks to every workspace. Affects the \\[run tasks]\\[] endpoints. This feature is currently in beta.\n- `groups` - Allows an organization to manage access to its workspaces with groups for a HCP Europe organization. To learn more about HCP Europe, refer to the HCP Europe documentation.\n- `module-tests-generation` - Allows an organization to generate tests for private registry modules. This feature is currently in beta. [...] - `sso` \u2014 Allows an organization to manage and authenticate users with single sign on.\n- `teams` \u2014 Allows an organization to manage access to its workspaces with teams. Without this entitlement, an organization only has an owners team. Affects the teams, team members, team access, and team tokens endpoints.\n- `user-limit` \u2014 An integer value representing the maximum number of users allowed for the organization. If blank, there is no limit.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "HCP Terraform workspace capabilities documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42362547,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 52, score 0.424"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/import",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/import",
+   "title": "Search and import resources | Terraform | HashiCorp Developer",
+   "snippet": "An HCP Terraform workspace with Terraform 1.14 or newer configured\n Cloud provider credentials for the providers you wish to query configured for your workspace\n Read and write permissions for the workspace\n\nHCP Terraform identifies resources managed by other workspaces when the workspace uses Terraform v1.12 and newer.\n\n### HCP Terraform agents [...] 1. Add `list` blocks to your workspace's Terraform configuration to create the search queries you want to run against your existing infrastructure. Refer to Import resources in bulk for instructions on how to define queries.\n2. If your workspace uses the VCS-driven workflow, commit and push your changes to the branch configured in your workspace settings.\n3. If your workspace uses the CLI-driven workflow, apply your changes from your terminal.\n4. Navigate to your workspace in HCP Terraform. [...] 1. Navigate to your workspace in HCP Terraform.\n2. Select Search & Import from the left navigation.\n3. Click the + New query dropdown in the upper right.\n4. Select the Build query via UI button.\n5. On the New query page, select the providers you wish to import resources for. Remember that your workspace must have credentials configured for the providers you select.\n6. Click the Select provider button to continue.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "HCP Terraform workspace capabilities documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29349607,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 52, score 0.293"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/best-practices",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/best-practices",
+   "title": "Best Practices - Workspaces - HCP Terraform | Terraform | HashiCorp Developer",
+   "snippet": "An HCP Terraform workspace manages a single state file and the lifecycle of its resources. It is the smallest collection of HCP Terraform-managed infrastructure. Any operation on a resource can potentially affect other resources managed in the same state file, so it is best to keep the potential blast radius of your operations small. To do so, manage resources in separate workspaces when possible, grouping together only necessary and logically-related resources. For example, even though your [...] On this page:\n\n1. Workspace Best Practices\n2. Name your Workspace\n3. Group by volatility\n4. Determine stateful vs stateless infrastructure\n5. Separate privileges and responsibilities\n6. Avoid large Terraform plans and applies\n7. Determine workspace concurrency vs Terraform parallelism\n8. Next steps [...] In this setup, only the networking team needs permissions to manage the resources in the networking workspaces, and others cannot manage those workspace resources. If a workspace's scope is too large, a user might need more permissions than appropriate in order to perform operations the workspace.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "HCP Terraform workspace capabilities documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36711195,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 52, score 0.367"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/overview",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/overview",
+   "title": "HCP Terraform subscription plans | Terraform | HashiCorp Developer",
+   "snippet": "You can use projects to organize your workspaces and Stacks into groups. Organizations with HCP Terraform Essentials edition can assign teams permissions for specific projects.\n\nProjects let you grant access to collections of workspaces and Stacks, instead of using workspace or organization-wide permissions, making it easier to limit access to only the resources required for a team member's job function.\n\nRefer to Projects for more details.\n\n### Remote state management and data storage [...] ### Notifications\n\nHCP Terraform can send notifications about workspace runs to other systems, including Slack and any other service that accepts webhooks. Notifications are configured per-workspace.\n\nRefer to Notifications for more information.\n\n### Run tasks\n\nRun tasks let workspaces execute tasks in external systems at specific points in the HCP Terraform run lifecycle.\n\nThere are several partner integrations already available for workspaces, or you can create your own based on the API. [...] #### Workspace support for local execution\n\nYou can disable remote execution for specific workspaces by changin the Execution mode setting. The workspace still hosts remote state, and Terraform CLI can use that state for local runs using the HCP Terraform CLI integration.\n\n### Organize infrastructure with projects",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "HCP Terraform workspace capabilities documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42348245,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 52, score 0.423"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/cli",
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/cli",
+   "rank": 1,
+   "final_score": 0.8997,
+   "score_parts": {
+    "rerank": 0.1997,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://sailor.sh/blog/terraform-cloud-hcp-terraform-associate-guide",
+   "url": "https://sailor.sh/blog/terraform-cloud-hcp-terraform-associate-guide",
+   "rank": 2,
+   "final_score": 0.785,
+   "score_parts": {
+    "rerank": 0.225,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces",
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces",
+   "rank": 3,
+   "final_score": 0.754,
+   "score_parts": {
+    "rerank": 0.179,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://wintelguy.com/2025/terraform-associate-004-hcp-terraform.html",
+   "url": "https://wintelguy.com/2025/terraform-associate-004-hcp-terraform.html",
+   "rank": 4,
+   "final_score": 0.6709,
+   "score_parts": {
+    "rerank": 0.1609,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://rebash.in/terraform/terraform-cloud-and-hcp-terraform",
+   "url": "https://rebash.in/terraform/terraform-cloud-and-hcp-terraform",
+   "rank": 5,
+   "final_score": 0.5796,
+   "score_parts": {
+    "rerank": 0.1446,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [],
+ "retrieval_errors": []
+}

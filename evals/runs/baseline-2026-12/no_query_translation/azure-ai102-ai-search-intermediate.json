@@ -1,0 +1,853 @@
+{
+ "case": "azure-ai102-ai-search-intermediate",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "4feefd53-24a7-4499-b766-83abe36e49af",
+  "input": {
+   "certification_id": 3,
+   "certification_slug": "azure-ai-102",
+   "certification_name": "Microsoft Azure AI Engineer Associate (AI-102)",
+   "exam_domain_id": 28,
+   "exam_domain_name": "Implement an Azure AI Search solution",
+   "learning_objectives": [
+    "Create indexes, indexers and data sources in Azure AI Search",
+    "Enrich content with AI skillsets and a knowledge store",
+    "Improve results with semantic ranking and vector search"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "high",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:16:28.528056Z",
+  "finished_at": "2026-12-03T05:16:42.942888Z",
+  "queries": [
+   {
+    "text": "Microsoft Azure AI Engineer Associate (AI-102) Implement an Azure AI Search solution tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "Implement an Azure AI Search solution",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 18,
+   "after_rerank": 15,
+   "after_fetch": 13,
+   "after_extract": 10,
+   "after_near_dup": 10,
+   "after_judge": 3,
+   "selected": 2
+  },
+  "rejections": {
+   "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-102": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is the official AI-102 study guide (now marked retired). It only lists skills measured, and the Azure AI Search section is one bullet list of objectives among many domains. It doesn't teach how to create indexes, skillsets, semantic ranking or vector search."
+   },
+   "https://sailor.sh/blog/ai-102-exam-guide-2026": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A general AI-102 exam overview and study-plan blog that mentions Azure AI Search indexes, indexers, skillsets, semantic ranking and vector search only as bullet points, without teaching them. It is partly marketing for Sailor.sh mock exams and includes salary claims and some questionable details, such as describing 'Implement an agentic solution' as a separate domain."
+   },
+   "https://github.com/kennethleungty/Azure-AI-Engineer-Associate-Notes": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This GitHub README is mostly an index of study-note PDFs across all AI-102 learning paths. It gives only a one-line description of the knowledge mining with Azure AI Search path and does not itself teach indexes, skillsets or semantic and vector search."
+   },
+   "https://www.youtube.com/watch?v=scJ4mobwjBQ": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.coursera.org/learn/ai-102-microsoft-azure-ai-engineer-associate-course": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2023-06-29 (from the page), max age 730 days (high)"
+   },
+   "https://www.udemy.com/course/ai102-azure": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.joinleland.com/library/a/azure-ai-engineer-certification": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A career/exam-overview guide about AI-102's retirement and AI-103 logistics and worth; it only mentions Azure AI Search in passing (a rename note) and does not teach indexes, skillsets, or semantic/vector search. Readable but marketing-adjacent, with coach promotion in the outline."
+   },
+   "https://learn.microsoft.com/en-us/questions/5923061/ai-102-microsoft-certified-azure-ai-engineer-assoc": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A Microsoft Q&A forum thread giving career and study-path advice for AI-102. It mentions Azure AI Search only in passing and teaches nothing about indexes, skillsets or semantic and vector search."
+   },
+   "https://medium.akshaykokane.com/becoming-a-microsoft-certified-azure-ai-engineer-associate-a-comprehensive-guide-to-ai-102-exam-ad13a71e3126": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a certification overview page for a different exam (AI-103 Apps and Agents Developer), listing exam logistics and skill areas. It does not teach Azure AI Search indexes, skillsets or semantic/vector search."
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/5570316/how-to-automate-promotion-of-azure-ai-search-index": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A short forum answer about promoting an index schema between environments with CI/CD and the REST API. It is DevOps-focused rather than teaching the exam objectives. It also contains inaccuracies: it says the data source lives inside the index schema, and it presents an 'az search index create' command that is not a standard CLI command."
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/5701411/azure-ai-agent-ignoring-ai-search-tool-and-halluci": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 18, score 0.155"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/2154885/azure-ai-search-index-management": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.539; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/training/modules/ai-knowldge-mining": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "113 words, need 300"
+   },
+   "https://learn.microsoft.com/en-nz/answers/questions/1693619/handling-search-queries-in-azure-ai-search": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2024-06-10 (from the page), max age 730 days (high)"
+   },
+   "https://learn.microsoft.com/en-nz/answers/questions/5808668/azure-ai-search-doesnt-work-with-agents-in-foundry": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 18, score 0.128"
+   },
+   "https://learn.microsoft.com/en-us/azure/search/whats-new": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 18, score 0.171"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/azure/search/search-multi-region",
+   "https://learn.microsoft.com/en-us/answers/questions/2154884/azure-ai-search-index-management"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 3 more resources (minimum 5)",
+   "objectives not covered: Enrich content with AI skillsets and a knowledge store; Improve results with semantic ranking and vector search"
+  ],
+  "llm_input_tokens": 36555,
+  "llm_output_tokens": 1713,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.1229112,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-102",
+   "url_canonical": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-102",
+   "title": "Study guide for Exam AI-102: Designing and Implementing a Microsoft Azure AI Solution | Microsoft Learn",
+   "snippet": "Provision an Azure AI Search resource, create an index, and define a skillset\n Create data sources and indexers\n Implement custom skills and include them in a skillset\n Create and run an indexer\n Query an index, including syntax, sorting, filtering, and wildcards\n Manage Knowledge Store projections, including file, object, and table projections\n Implement semantic and vector store solutions\n\n#### Implement an Azure Document Intelligence in Foundry Tools solution [...] ### Implement knowledge mining and information extraction solutions (15\u201320%)\n\n#### Implement an Azure AI Search solution [...] Plan for a solution that meets Responsible AI principles\n Create an Azure AI resource\n Choose the appropriate AI models for your solution\n Deploy AI models using the appropriate deployment options\n Install and utilize the appropriate SDKs and APIs\n Determine a default endpoint for a service\n Integrate Microsoft Foundry Services into a continuous integration and continuous delivery (CI/CD) pipeline\n Plan and implement a container deployment",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an Azure AI Search solution tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2025-12-23T00:00:00+00:00",
+   "word_count": 2273,
+   "rerank_score": 0.81524754,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is the official AI-102 study guide (now marked retired). It only lists skills measured, and the Azure AI Search section is one bullet list of objectives among many domains. It doesn't teach how to create indexes, skillsets, semantic ranking or vector search."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is the official AI-102 study guide (now marked retired). It only lists skills measured, and the Azure AI Search section is one bullet list of objectives among many domains. It doesn't teach how to create indexes, skillsets, semantic ranking or vector search."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Purpose of this document",
+    "Updates to the exam",
+    "Note",
+    "Note",
+    "Skills measured as of December 23, 2025",
+    "Audience profile",
+    "Skills at a glance",
+    "Plan and manage an Azure AI solution (20-25%)",
+    "Select the appropriate Microsoft Foundry Services",
+    "Plan, create and deploy a Microsoft Foundry Service",
+    "Manage, monitor, and secure a Microsoft Foundry Service",
+    "Implement AI solutions responsibly",
+    "Implement generative AI solutions (15\u201320%)",
+    "Build generative AI solutions with Microsoft Foundry",
+    "Use Azure OpenAI in Foundry Models to generate content",
+    "Optimize and operationalize a generative AI solution",
+    "Implement an agentic solution (5-10%)",
+    "Create custom agents",
+    "Implement computer vision solutions (10-15%)",
+    "Analyze images",
+    "Implement custom vision models",
+    "Analyze videos",
+    "Implement natural language processing solutions (15\u201320%)",
+    "Analyze and translate text",
+    "Process and translate speech",
+    "Implement custom language models",
+    "Implement knowledge mining and information extraction solutions (15\u201320%)",
+    "Implement an Azure AI Search solution",
+    "Implement an Azure Document Intelligence in Foundry Tools solution",
+    "Extract information with Azure Content Understanding in Foundry Tools"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Purpose of this document Warning This exam was retired on June 30, 2026, at 11:59 PM Central Standard Time. Learn more. This study guide should help you understand what to expect on the exam and includes a summary of the topics the exam might cover and links to additional resources. The information and materials in this document should help you focus your studies as you prepare for the exam. | Useful links | Description | |---|---| | How to earn the certification | Some certifications only require passing one exam, while others require passing multiple exams. | | Certification renewal | Microsoft associate, expert, and specialty certifications expire annually. You can renew by passing a free online assessment on Microsoft Learn. | | Your Microsoft Learn profile | Connecting your certification profile to Microsoft Learn allows you to schedule and renew exams and share and print certificates. | | Exam scoring and score reports | A score of 700 or greater is required to pass. | | Exam sandbox | You can explore the exam environment by visiting our exam sandbox. | | Request accommodations | If you use assistive devices, require extra time, or need modification to any part of the exam experience, you can request an accommodation. | | Take a free Practice Assessment | Test your skills with practice questions to"
+  },
+  {
+   "index": 1,
+   "url": "https://sailor.sh/blog/ai-102-exam-guide-2026",
+   "url_canonical": "https://sailor.sh/blog/ai-102-exam-guide-2026",
+   "title": "AI-102 Exam Guide 2026: Microsoft Azure AI Engineer Associate Certification - Sailor.sh Blog",
+   "snippet": "1. End-to-end RAG application using Azure OpenAI + Azure AI Search with hybrid + semantic ranker\n2. Function/tool-calling chat app invoking at least 3 functions including one that queries an external API\n3. Document Intelligence pipeline processing invoices and indexing extracted fields into AI Search\n4. Computer Vision app combining the Read API and a Custom Vision object detection model\n5. Speech-to-text translation pipeline that handles real-time and batch inputs [...] - Azure AI Search: indexes, vector search, hybrid, semantic ranker\n- Embedding model choice and chunking strategy\n- Document Intelligence (prebuilt + custom)\n- Full RAG pipeline construction\n\nWeeks 7: Computer Vision and Speech\n\n- AI Vision (Read API, image analysis)\n- Custom Vision (classification, detection)\n- Speech services and Translator\n\nWeek 8: NLP and Agents\n\n- Azure AI Language services\n- Conversational Language Understanding\n- Azure AI Foundry Agent Service [...] - Azure AI Search: indexes, indexers, skillsets, projections, semantic ranking, vector search\n- Azure AI Document Intelligence: prebuilt models (receipts, invoices, IDs), custom layout and template models, custom neural models, classification models\n- End-to-end pipelines: Document Intelligence \u2192 AI Search \u2192 RAG\n\n## What Makes AI-102 Hard",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an Azure AI Search solution tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-05-25T00:00:00+00:00",
+   "word_count": 1691,
+   "rerank_score": 0.7491794,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A general AI-102 exam overview and study-plan blog that mentions Azure AI Search indexes, indexers, skillsets, semantic ranking and vector search only as bullet points, without teaching them. It is partly marketing for Sailor.sh mock exams and includes salary claims and some questionable details, such as describing 'Implement an agentic solution' as a separate domain."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A general AI-102 exam overview and study-plan blog that mentions Azure AI Search indexes, indexers, skillsets, semantic ranking and vector search only as bullet points, without teaching them. It is partly marketing for Sailor.sh mock exams and includes salary claims and some questionable details, such as describing 'Implement an agentic solution' as a separate domain."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Introduction",
+    "Who AI-102 Is For",
+    "AI-102 Exam Specifications",
+    "AI-102 Domains (Current 2026 Objectives)",
+    "Domain 1: Plan and Manage an Azure AI Solution (15\u201320%)",
+    "Domain 2: Implement Generative AI Solutions (20\u201325%)",
+    "Domain 3: Implement an Agentic Solution (5\u201310%)",
+    "Domain 4: Computer Vision Solutions (10\u201315%)",
+    "Domain 5: NLP Solutions (15\u201320%)",
+    "Domain 6: Knowledge Mining and Information Extraction (10\u201315%)",
+    "What Makes AI-102 Hard",
+    "Prerequisites and Hands-On Skills",
+    "Recommended 8\u201312 Week Study Plan",
+    "Salary Impact",
+    "AI-102 vs. Other AI/ML Certifications",
+    "Most Common Reasons People Fail AI-102",
+    "After You Pass",
+    "Frequently Asked Questions",
+    "Ready to Start?"
+   ],
+   "excerpt": "Introduction The AI-102 (Designing and Implementing a Microsoft Azure AI Solution) is Microsoft\u2019s flagship AI engineering certification. It validates that you can build AI solutions using Azure AI services, Azure OpenAI, Azure AI Search, and Azure AI Foundry \u2014 including computer vision, natural language processing, knowledge mining, decision support, and modern generative AI applications. The exam has evolved significantly in the last two years to reflect the dominance of generative AI. If you\u2019re an AI engineer, ML engineer, full-stack developer, or solutions architect building AI-powered features, AI-102 is the credential that proves you can ship them on Azure. This guide covers the 2026 AI-102 objectives, exam logistics, prerequisites, hands-on coding requirements, and a realistic 8\u201312 week prep plan. Who AI-102 Is For AI-102 is the right exam if you: - Have 1+ year of software development experience in Python or C# - Know REST APIs, JSON, and at least one Azure SDK - Have basic ML concepts (training, inference, embeddings) \u2014 but not necessarily formal ML/data-science training - Are building or planning to build AI-powered apps (chatbots, search, vision, audio, RAG) - Want a credible signal for AI engineering roles, not data-science roles AI-102 is an engineering exam, not a data-science exam. You don\u2019t train models from scratch \u2014 you consume managed Azure services and Azure OpenAI deployments. AI-102 Exam Specifications | Attribute | Detail | |---|---| | Exam code | AI-102 | | Title | Designing and Implementing a Microsoft Azure AI Solution | | Format | Multi-choice, multi-select,"
+  },
+  {
+   "index": 2,
+   "url": "https://github.com/kennethleungty/Azure-AI-Engineer-Associate-Notes",
+   "url_canonical": "https://github.com/kennethleungty/Azure-AI-Engineer-Associate-Notes",
+   "title": "GitHub - kennethleungty/Azure-AI-Engineer-Associate-Notes: Study Notes for Microsoft Azure AI Engineer Associate Examination (AI-102) \u00b7 GitHub",
+   "snippet": "Learning Path 4: Implement knowledge mining solutions with Azure AI Search\n  + Do you have information locked up in structured and unstructured data sources? Using Azure AI Search, you can extract key insights from this data, and enable applications to search and analyze them.\n Learning Path 5: Develop solutions with Azure AI Document Intelligence [...] | 4 - Implement knowledge mining solutions with Azure AI Search | 4 - Implement knowledge mining solutions with Azure AI Search |  |  |\n| 5 - Develop solutions with Azure AI Document Intelligence | 5 - Develop solutions with Azure AI Document Intelligence |  |  |\n| 6 - Develop Generative AI solutions with Azure OpenAI Service | 6 - Develop Generative AI solutions with Azure OpenAI Service |  |  |\n| images | images |  |  |\n| LICENSE | LICENSE |  |  |\n| README.md | README.md |  |  |\n|  | [...] ## Course Synopsis\n\nThis course was designed for software engineers concerned with building, managing and deploying AI solutions that leverage Azure AI Services, Azure AI Search, and Azure OpenAI.\n\nThey are familiar with C# or Python and have knowledge on using REST-based APIs to build computer vision, language analysis, knowledge mining, intelligent search, and generative AI solutions on Azure.\n\n## To-Do",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an Azure AI Search solution tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-04-10T00:00:00+00:00",
+   "word_count": 523,
+   "rerank_score": 0.75723875,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This GitHub README is mostly an index of study-note PDFs across all AI-102 learning paths. It gives only a one-line description of the knowledge mining with Azure AI Search path and does not itself teach indexes, skillsets or semantic and vector search."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This GitHub README is mostly an index of study-note PDFs across all AI-102 learning paths. It gives only a one-line description of the knowledge mining with Azure AI Search path and does not itself teach indexes, skillsets or semantic and vector search."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Study Notes for Microsoft Azure AI Engineer Associate Examination (AI-102) - Sharing the notes that I used as part of my revision for the AI-102 exam (passed on first attempt in Jan 2025) - Compilations based on self-directed lessons from Microsoft Learn - Designing and Implementing a Microsoft Azure AI Solution - Learning Path 1: Get started with Azure AI Services - Azure AI Services is a collection of services that are building blocks of AI functionality you can integrate into your applications. - In this learning path, you'll learn how to provision, secure, monitor, and deploy Azure AI Services resources and use them to build intelligent solutions. - Learning Path 2: Create computer vision solutions with Azure AI Vision - Computer vision is an area of artificial intelligence that deals with visual perception. Azure AI Vision includes multiple services that support common computer vision scenarios. - Learning Path 3: Develop natural language processing solutions with Azure AI Services - Natural language processing (NLP) solutions use language models to interpret the semantic meaning of written or spoken language. You can use the Language Understanding service to build language models for your applications. - Learning Path 4: Implement knowledge mining solutions with Azure AI Search - Do you have information locked up in structured and unstructured data sources? Using Azure AI Search, you can extract key insights from this data, and enable applications to search and analyze them. - Learning Path 5: Develop solutions with Azure AI Document Intelligence - In"
+  },
+  {
+   "index": 3,
+   "url": "https://www.youtube.com/watch?v=scJ4mobwjBQ",
+   "url_canonical": "https://youtube.com/watch?v=scJ4mobwjBQ",
+   "title": "Azure AI Engineer Associate Certification (AI-102) \u2013 Full Course to PASS the Exam",
+   "snippet": "[9:31:45] AI um search we're going to add our data so we'll create or select a project oh we're not in a project right now let's\n[9:31:53] make sure we're in a project first there we go and then we'll go over to chat and from here we'll add our data\n[9:32:01] and we'll add a data source and we'll say Azure AI search we're going to go ahead and hit next um we'll connect to Azure AI search [...] [8:14:38] AI search run a series of vector and H hybrid queries including meta data filtering and hybrid so you know I I\n[8:14:47] guess you can do like traditional search with uh Azure AI search but most likely what we're probably going to use it for is a rag so getting experience with\n[8:14:56] vectorizing things makes more sense sense because that's how we're probably going to work with it so let's just go through and see what we're doing here so [...] # Azure AI Engineer Associate Certification (AI-102) \u2013 Full Course to PASS the Exam\n## Channel: freeCodeCamp.org (verified)\n12M subscribers\n4.6K likes\n\n### Description\n266,671 views\nPosted: 2024-09-09\nPrepare for the Azure AI Engineer Associate Certification and pass! Learn to design and implement an Azure AI solution using Azure AI services, Azure AI Search, and Azure Open AI.\n\nCourse page: https://www.exampro.co/ai-102\n\n\u270f\ufe0f Course developed by Andrew Brown of ExamPro.  @ExamProChannel",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an Azure AI Search solution tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://www.coursera.org/learn/ai-102-microsoft-azure-ai-engineer-associate-course",
+   "url_canonical": "https://coursera.org/learn/ai-102-microsoft-azure-ai-engineer-associate-course",
+   "title": "Microsoft Azure AI Engineer Associate: Designing and Implementing AI Solutions | Coursera",
+   "snippet": "In this section, we\u2019ll explore the concepts of Implementing Azure AI Search Solutions. Then we learn how to Explore the concepts of Document Intelligence. By the end of this course, we will learn to demonstrate the concepts of Azure AI Document Intelligence with pre-built Models and Explore the concepts of how to implement Build an Azure AI Document Intelligence custom skill for Azure AI Search.\n\n#### What's included\n\n10 videos1 reading2 assignments\n\n##### 10 videos\u2022Total 73 minutes [...] Demo: Build an Azure AI Document Intelligence custom skill for Azure AI Search - Part 2\u20225 minutes\n Query an index, including syntax, sorting, filtering, and wildcards - Demo\u20227 minutes\n Define projections in a knowledge store - Demo\u20228 minutes [...] Azure AI Search - Overview\u20229 minutes\n Azure AI Document Intelligence Overview\u202211 minutes\n Azure AI Search - Custom skill interface\u20226 minutes\n Demo: Azure AI Search Skillset Concepts \u20229 minutes\n Azure AI Document Intelligence with Pre Built Models - Demo\u20227 minutes\n Azure AI Document Intelligence - Custom Model\u20226 minutes\n Demo: Build an Azure AI Document Intelligence custom skill for Azure AI Search - Part 1\u20225 minutes",
+   "domain": "coursera.org",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an Azure AI Search solution tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": "2023-06-29T00:00:00+00:00",
+   "word_count": 1789,
+   "rerank_score": 0.6844544,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2023-06-29 (from the page), max age 730 days (high)"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": "The AI-102: Designing and Implementing a Microsoft Azure AI Solution certification exam tests the candidate\u2019s experience and knowledge of the AI solutions that make the most of Azure Cognitive Services and Azure services. In addition, the exam also tests the candidate's ability to implement this knowledge by participating in all phases of AI solutions development\u2014from defining requirements, and design to development, deployment, integration, maintenance, performance tuning, and monitoring. Take this Designing and Implementing a Microsoft Azure AI Solution: AI-102 exam and become a part of the futuristic world of Artificial Intelligence and grow your career by attaining Azure AI-102 certification. Azure AI engineers have experience developing solutions that use languages such as Python or C# and should be able to use REST-based APIs and software development kits (SDKs) to build secure image processing, video processing, natural language processing (NLP), knowledge mining, and conversational AI solutions on Azure. They should be familiar with all methods of implementing AI solutions. Plus, they understand the components that make up the Azure AI portfolio and the available data storage options. Azure AI engineers also need to understand and be able to apply responsible AI principles. This course contains 5+ hours of training videos. Learners could find a total of 90+ lectures in the training course with comprehensive coverage of all topics regarding the exam AI-102: Designing and Implementing a Microsoft Azure AI Solution. These lectures are divided into 5 Modules and each module is further split into lessons. The entire course includes Assessments to"
+  },
+  {
+   "index": 5,
+   "url": "https://www.udemy.com/course/ai102-azure",
+   "url_canonical": "https://udemy.com/course/ai102-azure",
+   "title": "AI-102 Microsoft Azure AI Solution Complete Exam Prep",
+   "snippet": "Learn to manage cognitive services endpoints and keys, and secure access with selected networks, ip filters, and private endpoints, including a custom domain for speech service.\n\nExplore how cognitive search uses Azure Active Directory authentication with role-based access control to assign roles like owner or search service contributor, and compare keys with role-based access control. [...] Covers the requirements of the AI-102 Exam, Designing and Implementing a Microsoft Azure AI Solution.\n\nCandidates for Exam AI-102 should have subject-matter expertise in building, managing, and deploying AI solutions that leverage Azure Cognitive Services, Azure Cognitive Search, and Microsoft Bot Framework. [...] Explore the responsible AI principles guiding Azure cognitive services, including fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability.\n\nIdentify the default endpoint for a service by recognizing current domains such as cognitiveservices.azure.com, search.windows.net, and cognitive.microsoft.com, and note that older services use regional endpoints like eastus2.api.cognitive.microsoft.com.",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an Azure AI Search solution tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.60245985,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://www.joinleland.com/library/a/azure-ai-engineer-certification",
+   "url_canonical": "https://joinleland.com/library/a/azure-ai-engineer-certification",
+   "title": "Azure AI Engineer Certification: Exam Guide, Cost & How to Prep | Leland",
+   "snippet": "classification and object detection. Knowledge mining got reframed as grounding, where Azure AI Search feeds retrieval-augmented generation rather than standing on its own. You are still expected to work fluently with the underlying REST APIs and SDKs across all of these, but Python is now the stated development language in the audience profile, where AI-102 was comfortable with either C# or Python. [...] | Implement computer vision solutions | 10-15% | Azure AI Vision, plus image and video generation | Formerly classification and OCR only, now includes generation |\n| Implement text analysis solutions | 10-15% | Azure AI Language, LLM-driven extraction | Classical NLP such as intent recognition largely gone |\n| Implement information extraction solutions | 10-15% | Azure AI Search, Azure AI Document Intelligence | Reframed around retrieval-augmented generation and grounding | [...] quickstarts, the Foundry agent tutorials, the Azure AI Search index configuration pages, and the Document Intelligence model reference actually sit.",
+   "domain": "joinleland.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an Azure AI Search solution tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-08-11T00:00:00+00:00",
+   "word_count": 4790,
+   "rerank_score": 0.5971152,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A career/exam-overview guide about AI-102's retirement and AI-103 logistics and worth; it only mentions Azure AI Search in passing (a rename note) and does not teach indexes, skillsets, or semantic/vector search. Readable but marketing-adjacent, with coach promotion in the outline."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A career/exam-overview guide about AI-102's retirement and AI-103 logistics and worth; it only mentions Azure AI Search in passing (a rename note) and does not teach indexes, skillsets, or semantic/vector search. Readable but marketing-adjacent, with coach promotion in the outline."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Azure AI Engineer Certification: Exam Guide, Cost & How to Prep",
+    "Table of Contents",
+    "What the Azure AI Engineer Certification Is Called in 2026",
+    "Is the Azure AI Engineer Certification Actually Worth It?",
+    "A manager mandated it for a client engagement",
+    "It is a \"preferred qualification\" on a posting you want",
+    "No specific trigger; you are positioning for a future move",
+    "What the Exam Actually Tests (Domains, Services, and Logistics)",
+    "Exam logistics for AI-103:",
+    "Real-World Insights From People Who Sat the Exam",
+    "How Long It Takes to Prepare (If You Already Know Azure Basics)",
+    "The Study Plan: Which Resources Are Current and Which to Skip",
+    "The Bottom Line",
+    "Build the skills behind the certification with Leland",
+    "Top Coaches",
+    "FAQs"
+   ],
+   "excerpt": "Azure AI Engineer Certification: Exam Guide, Cost & How to Prep AI-102 retired in 2026. Get the current Azure AI Engineer certification guide: what AI-103 covers, real exam-day tips, cost, and how to prepare. Posted August 11, 2026 Table of Contents You saw \"Azure AI Engineer Associate\" on a job posting, or a manager said the words \"AI-102,\" and now you are trying to figure out what to actually study before you burn a weekend on it. Here is the thing nobody updated the old guides to tell you. The exam most of those guides teach, AI-102, retired on June 30, 2026. You cannot book it, sit it, or earn the Azure AI Engineer Associate certification through it anymore. The live path is a different, newer exam called AI-103, and it is not a renamed AI-102. It tests different material, on a different platform, at a different level of hands-on depth. Where the old exam leaned on classic machine learning and standalone services, the new one is about whether you can build, deploy, and maintain AI solutions that lean on generative AI and agents. That single fact reshapes everything about how you prepare, which is exactly why so much of what you will find online is now quietly wrong. This guide gives you five things: what the credential is actually called in 2026 and how the old and new exams differ, whether it is worth your time versus building agent projects, what the current exam tests including the exam domains"
+  },
+  {
+   "index": 7,
+   "url": "https://learn.microsoft.com/en-us/questions/5923061/ai-102-microsoft-certified-azure-ai-engineer-assoc",
+   "url_canonical": "https://learn.microsoft.com/en-us/questions/5923061/ai-102-microsoft-certified-azure-ai-engineer-assoc",
+   "title": "AI-102 Microsoft Certified: Azure AI Engineer Associate - Microsoft Q&A",
+   "snippet": "- Reinforce learning by building small end-to-end solutions: for example, a simple web or console app that calls Azure AI services for text analysis, image analysis, or a generative AI use case, then deploys it on Azure.\n   \n   This means nothing critical is being skipped; the key additions are:\n   \n   - Strengthening general Azure/cloud fundamentals alongside Python. [...] Becoming an Azure AI engineer from a network engineering background is a realistic path, and the current direction aligns well with the skills expected for the AI-102 / Azure AI Engineer Associate role.\n   \n   Based on the certification and exam description, an Azure AI engineer is expected to:\n   \n   - Build, manage, and deploy AI solutions that leverage Azure AI services, Azure AI Search, and Azure OpenAI. [...] - Use the official study guide and study resources to structure preparation, including self-paced learning paths and documentation for Azure AI services, Azure AI Vision, Azure AI Language, Azure AI Speech, Azure AI Search, Azure OpenAI, and Azure AI Document Intelligence.\n   4. Focus on the skills measured for Exam AI-102:\n   5. Structured training for AI-102",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an Azure AI Search solution tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-06-17T00:00:00+00:00",
+   "word_count": 670,
+   "rerank_score": 0.65914243,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A Microsoft Q&A forum thread giving career and study-path advice for AI-102. It mentions Azure AI Search only in passing and teaches nothing about indexes, skillsets or semantic and vector search."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A Microsoft Q&A forum thread giving career and study-path advice for AI-102. It mentions Azure AI Search only in passing and teaches nothing about indexes, skillsets or semantic and vector search."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Tag not monitored by Microsoft. AI-102 is retiring at the end of this month and is being replaced by AI-103 Skip to main content This browser is no longer supported. Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support. Abdul Sabir 5 Reputation points I'm am interested in obtaining the certification AI-102 Microsoft Certified: Azure AI Engineer Associate. However, I am new to AI. I am a network engineer for 15 plus years with no coding or programing experience. I just started the process of learning Python to help me in this new journey. My question is, to become an AI engineer, am I on the right or best path or am I skipping/missing something to help in my journey to become an AI engineer? Abdul Community Center | Not monitored Tag not monitored by Microsoft. - Julian Sharp 48,871 Reputation points2026-06-17T22:18:05.42+00:00 AI-102 is retiring at the end of this month and is being replaced by AI-103 - Abdul Sabir 5 Reputation points2026-06-17T23:28:36.83+00:00 what if I have no experience at all in the IT field, is this still a good path? - AI answer 2026-06-17T19:39:55.2433333+00:00 Becoming an Azure AI engineer from a network engineering background is a realistic path, and the current direction aligns well with the skills expected for the AI-102 / Azure AI Engineer Associate role. Based on the certification and exam description, an Azure AI engineer is expected to: - Build, manage, and deploy AI solutions that leverage Azure AI"
+  },
+  {
+   "index": 8,
+   "url": "https://medium.akshaykokane.com/becoming-a-microsoft-certified-azure-ai-engineer-associate-a-comprehensive-guide-to-ai-102-exam-ad13a71e3126",
+   "url_canonical": "https://medium.akshaykokane.com/becoming-a-microsoft-certified-azure-ai-engineer-associate-a-comprehensive-guide-to-ai-102-exam-ad13a71e3126",
+   "title": "Medium",
+   "snippet": "## #Tip: Read until the end to understand the 5-step plan for successfully passing this exam.\n\n## What is the Exam About?\n\nThe \u201cExam AI-102: Designing and Implementing a Microsoft Azure AI Solution\u201d exam is designed to assess the knowledge and proficiency of individuals in deploying artificial intelligence (AI) solutions on Microsoft Azure.\n\n## Skills measured [...] Read the guide for all services under Azure AI: Azure AI Search, Azure Vision, Azure AI Speech, Azure AI Face, Azure Bot Service, Azure AI Language Service, Azure Open AI, Azure Document Intelligence, etc. Follow the tips below while reading the documentation. [...] and platforms. In this blog, I am gone share the Prep guide for AI-102 Exam. This is Associate level exam in Azure AI, there is also fundamental level exam:",
+   "domain": "medium.akshaykokane.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an Azure AI Search solution tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6625569,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate",
+   "url_canonical": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate",
+   "title": "Microsoft Certified: Azure AI Apps and Agents Developer Associate - Certifications | Microsoft Learn",
+   "snippet": "Assessed on this exam\n\n- Plan and manage an Azure AI solution\n- Implement generative AI and agentic solutions\n- Implement computer vision solutions\n- Implement text analysis solutions\n- Implement information extraction solutions\n\nThis browser is no longer supported.\n\nUpgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.\n\nCertification [...] Certification\n\nThis certification validates your expertise in designing, developing, and deploying advanced Azure AI solutions using Python and Microsoft Foundry.\n\nLevel\n\nProduct\n\nRole\n\nSubject\n\nAs a candidate for this Microsoft Certification, you\u2019re an Azure AI engineer who builds, manages, and deploys agents and AI solutions that take advantage of Microsoft Foundry. [...] For this certification, you should have experience developing apps by using Python, and you need to be familiar with the capabilities of general AI, generative AI, and Azure services.\n\nYour responsibilities include:\n\nIn this role, you collaborate with business stakeholders, solution architects, data scientists, DevOps engineers, and cloud security engineers to design, implement, and maintain AI solutions.\n\nTip",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an Azure AI Search solution tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-12-02T00:00:00+00:00",
+   "word_count": 445,
+   "rerank_score": 0.37696764,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a certification overview page for a different exam (AI-103 Apps and Agents Developer), listing exam logistics and skill areas. It does not teach Azure AI Search indexes, skillsets or semantic/vector search."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a certification overview page for a different exam (AI-103 Apps and Agents Developer), listing exam logistics and skill areas. It does not teach Azure AI Search indexes, skillsets or semantic/vector search."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Assessed on this exam - Plan and manage an Azure AI solution - Implement generative AI and agentic solutions - Implement computer vision solutions - Implement text analysis solutions - Implement information extraction solutions This browser is no longer supported. Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support. Certification This certification validates your expertise in designing, developing, and deploying advanced Azure AI solutions using Python and Microsoft Foundry. Level Product Role Subject As a candidate for this Microsoft Certification, you\u2019re an Azure AI engineer who builds, manages, and deploys agents and AI solutions that take advantage of Microsoft Foundry. For this certification, you should have experience developing apps by using Python, and you need to be familiar with the capabilities of general AI, generative AI, and Azure services. Your responsibilities include: In this role, you collaborate with business stakeholders, solution architects, data scientists, DevOps engineers, and cloud security engineers to design, implement, and maintain AI solutions. Tip A new Practice Assessment experience is available on AI Skills Navigator that more closely aligns with the exam experience. Exam Sandbox Experience demo Experience the look and feel of the exam before taking it. You'll be able to interact with different question types in the same user interface you'll use during the exam. Video Exam AI-103 prep videos Join our experts as they provide tips, tricks, and strategies for preparing for this Microsoft Certification exam. You will have 100 minutes to complete this assessment. Exam"
+  },
+  {
+   "index": 10,
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-102",
+   "url_canonical": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-102",
+   "title": "Study guide for Exam AI-102: Designing and Implementing a Microsoft Azure AI Solution | Microsoft Learn",
+   "snippet": "Provision an Azure AI Search resource, create an index, and define a skillset\n Create data sources and indexers\n Implement custom skills and include them in a skillset\n Create and run an indexer\n Query an index, including syntax, sorting, filtering, and wildcards\n Manage Knowledge Store projections, including file, object, and table projections\n Implement semantic and vector store solutions\n\n#### Implement an Azure Document Intelligence in Foundry Tools solution [...] ### Implement knowledge mining and information extraction solutions (15\u201320%)\n\n#### Implement an Azure AI Search solution",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an Azure AI Search solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-102 (query 'Microsoft Azure AI Engineer Associate (AI-102) Implement an Azure AI Search solution tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5570316/how-to-automate-promotion-of-azure-ai-search-index",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5570316/how-to-automate-promotion-of-azure-ai-search-index",
+   "title": "How to Automate Promotion of Azure AI Search Index from Non-Prod to Prod? - Microsoft Q&A",
+   "snippet": "this approach of templating your infrastructure is vendor agnostic. you would do the same thing for elasticsearch or any other search technology. the core idea is to never manually configure something in a non prod environment that you need in prod.\n\ndefine your index as a json template. use a deployment pipeline to take that template, replace the data source connection string with the prod one, and then run a script to create the index in your prod azure ai search service. [...] REDDY hi,\n\nthe most robust way to automate this is to treat your index schema as code. you can define your index structure, including fields, analyzers, and suggesters, in a json file or a code template. then, use a script in your deployment pipeline to create or update the prod index using this template, but pointing it to your prod storage account. [...] another thing worth looking into is the azure search rest api. you can get the index definition from your non prod service using the get index api, modify the data source in the json response, and then use the create index api to post it to your prod service. this gives you full control in a script.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an Azure AI Search solution",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2025-09-30T00:00:00+00:00",
+   "word_count": 383,
+   "rerank_score": 0.17775409,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A short forum answer about promoting an index schema between environments with CI/CD and the REST API. It is DevOps-focused rather than teaching the exam objectives. It also contains inaccuracies: it says the data source lives inside the index schema, and it presents an 'az search index create' command that is not a standard CLI command."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A short forum answer about promoting an index schema between environments with CI/CD and the REST API. It is DevOps-focused rather than teaching the exam objectives. It also contains inaccuracies: it says the data source lives inside the index schema, and it presents an 'az search index create' command that is not a standard CLI command."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "An Azure search service with built-in artificial intelligence capabilities that enrich information to help identify and explore relevant content at scale. REDDY hi, the most robust way to automate this is to treat your index schema as code. you can define your index structure, including fields, analyzers, and suggesters, in a json file or a code template. then, use a script in your deployment pipeline to create or update the prod index using this template, but pointing it to your prod storage account. since you are already using databricks, you can extend your workflow. your databricks job can output the index schema as a json file. then, in your release pipeline, perhaps using azure devops or github actions, you can use the azure cli or powershell to run a script that takes this schema file and creates the index in your prod search service, but with the prod storage account connection string. a rough outline for the script in your prod deployment stage. az search index create --name your-prod-index-name --resource-group your-prod-rg --service-name your-prod-search-service --schema @your-index-schema.json but wait, you also need to update the data source inside that schema to point to the prod storage account and its specific container. you will need to use a token replacement task in your pipeline to swap the non prod connection string for the prod one before running the create command. another thing worth looking into is the azure search rest api. you can get the index definition from your non prod service using"
+  },
+  {
+   "index": 12,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5701411/azure-ai-agent-ignoring-ai-search-tool-and-halluci",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5701411/azure-ai-agent-ignoring-ai-search-tool-and-halluci",
+   "title": "Azure AI Agent ignoring AI Search tool and hallucinating despite strict prompts (Medical Use Case) - Microsoft Q&A",
+   "snippet": "`conn = await project_client.connections.get_default(ConnectionType.AZURE_AI_SEARCH) conn_id = conn.id # Initialize Azure AI Search tool ai_search = AzureAISearchTool( index_connection_id=conn_id, index_name=settings.AZURE_AI_SEARCH_INDEX_NAME, query_type=AzureAISearchQueryType.VECTOR, top_k=3, ) # Add AI Search tool definitions and resources tool_definitions.extend(ai_search.definitions) tool_resources = ai_search.resources # Create agent with optional response format and description [...] Foundry Tools\n\nFormerly known as Azure AI Services or Azure Cognitive Services is a unified collection of prebuilt AI capabilities within the Microsoft Foundry platform\n\nThis browser is no longer supported.\n\nUpgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.\n\nHi everyone,\n\nI am building 4 agents using the Azure AI Projects SDK (Python). Each agent is connected to an Azure AI Search index via the `AzureAISearchTool`. [...] What I have tried (based on previous threads):\n\nSet `temperature` to `0.0`.\n\nVerified the index has Vector Search enabled and semantic configuration set.\n\nAdded \"CRITICAL\" and \"MUST\" instructions in the system prompt to force grounding.\n\n`tool_resources` are passed correctly in the SDK.`tool_choice` to strictly `AzureAISearchTool` in the `agents_client.create_agent` , I got an error that it's not an acceptable parameter.\n\nMy Questions:\n\nConfiguration Snippets:\n\nCode (Agent Creation):\n\nPython",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an Azure AI Search solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15475914,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 18, score 0.155"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/2154885/azure-ai-search-index-management",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/2154885/azure-ai-search-index-management",
+   "title": "[Azure AI Search] Index Management - Microsoft Q&A",
+   "snippet": "2.In Azure AI Search, you need to create separate vector fields for embeddings with different dimensions (e.g., one for 512 dimensions and another for 1024). You cannot store mixed dimensions in a single field. Additionally, hybrid search can combine vector and keyword queries, improving result comprehensiveness. When defining your schema, optimizing for retrieval patterns will enhance performance and accuracy. [...] Monitor usage and adjust the plan if storage is underutilized.  \nService limits in Azure AI Search  \n4.To meet your service requirements, consider structuring your index to accommodate the different categories and metadata. Ensure that you define appropriate vector fields for your embedding models and utilize filtering and faceting capabilities effectively. Additionally, Note the limitations of your current service tier when planning your index design.  \nreferences: [...] Azure AI Search\n\nAn Azure search service with built-in artificial intelligence capabilities that enrich information to help identify and explore relevant content at scale.\n\nThis browser is no longer supported.\n\nUpgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.\n\nHello! I have some questions about implementing a search service through Azure AI Search.\n\n\\[Requirements for the service to be developed]\n\n\\\n\n\\[Inquiry]\\",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an Azure AI Search solution",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2025-02-06T00:00:00+00:00",
+   "word_count": 307,
+   "rerank_score": 0.46395484,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Create indexes, indexers and data sources in Azure AI Search"
+    ],
+    "reason": "A short Microsoft Q&A answer touching on index schema design, separate vector fields per embedding dimension, and tier index limits. It is thin, lacks the original question context, and the tier-limit guidance is muddled, so it is of limited self-study value."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.539; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "An Azure search service with built-in artificial intelligence capabilities that enrich information to help identify and explore relevant content at scale. Hi @\uc774\uc18c\uc601 Thanks for the question and using MS Q&A platform. 1.Azure AI Search does not allow multiple schemas in one index. However, you can add all necessary metadata fields (like title, owner) and use filters and facets to search by them. 2.In Azure AI Search, you need to create separate vector fields for embeddings with different dimensions (e.g., one for 512 dimensions and another for 1024). You cannot store mixed dimensions in a single field. Additionally, hybrid search can combine vector and keyword queries, improving result comprehensiveness. When defining your schema, optimizing for retrieval patterns will enhance performance and accuracy. 3.The Standard S1 plan gives you 160GB of storage and allows up to 50 indexes. If you need more indexes but less storage, your only option is upgrading to a higher tier like Standard S3. To manage smaller storage and more indexes Explore other pricing tiers like Basic (up to 15 indexes) or Standard S3 for higher limits. Consolidate data into fewer indexes to stay within current limits. Monitor usage and adjust the plan if storage is underutilized. Service limits in Azure AI Search 4.To meet your service requirements, consider structuring your index to accommodate the different categories and metadata. Ensure that you define appropriate vector fields for your embedding models and utilize filtering and faceting capabilities effectively. Additionally, Note the limitations of your current service tier when"
+  },
+  {
+   "index": 14,
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-multi-region",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/search/search-multi-region",
+   "title": "Multi-Region Solutions - Azure AI Search | Microsoft Learn",
+   "snippet": "Although Azure AI Search is a single-region service, you can achieve higher reliability by deploying multiple search services with identical configurations and content across multiple regions.\n\nThis article describes the components of a multi-region solution, which relies on your custom script or code to handle failover if a service becomes unavailable. [...] Push content into an index using Documents - Index (REST API) or an equivalent API in the Azure SDKs.\n Pull content into an index using an indexer.\n\n Push APIs\n Pull APIs (Indexers)\n\nIf you use the REST APIs to push content into your index, you can synchronize multiple search services by sending updates to each service whenever changes occur. Ensure that your code handles cases in which an update fails for one service but succeeds for other services. [...] The following diagram illustrates a geo-distributed set of search services:\n\nDiagram that shows a cross-tab view of services by region.\n\n## Multi-region Bicep sample\n\nTry running this sample to see how to deploy Azure AI Search services in multiple regions with failover handled by Azure Front Door: Azure-Samples/azure-search-multiple-regions.\n\nThe deployment creates identical Azure AI Search services in two regions and exposes them through Azure Functions APIs.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an Azure AI Search solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 781,
+   "rerank_score": 0.18369643,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Official Microsoft docs on multi-region Azure AI Search deployments covering push/pull synchronization, data residency and failover with Front Door/Traffic Manager. It is accurate but tangential to the listed objectives (indexes, skillsets, semantic/vector search), touching indexers only in passing."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Why use multiple regions?",
+    "Multi-region architecture",
+    "Multi-region Bicep sample",
+    "Data synchronization",
+    "Data residency",
+    "Request failover and redirection"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Note Foundry IQ (Azure AI Search) provides direct indexing and query APIs alongside higher-level knowledge source and knowledge base APIs for managed retrieval. Use the Azure portal, REST APIs, or Azure SDKs to configure these capabilities, or connect agents to knowledge bases in the Microsoft Foundry portal. Although Foundry IQ (Azure AI Search) is a single-region service, you can achieve higher reliability by deploying multiple Foundry IQ services with identical configurations and content across multiple regions. This article describes the components of a multi-region solution, which relies on your custom script or code to handle failover if a service becomes unavailable. For more information about the reliability features of Foundry IQ, including intra-regional resiliency via availability zones, see Reliability in Foundry IQ. Why use multiple regions? If you need two or more Foundry IQ services, creating them in different regions can meet the following operational requirements: - Resiliency to region outages. If there's an outage, Foundry IQ doesn't provide instant failover to another region. - Fast performance for a globally distributed application. If indexing and query requests come from around the world, users who are closest to the host data center experience faster performance. Creating more services in regions with close proximity to these users can equalize performance for everyone. Multi-region architecture In a multi-region setup, two or more Foundry IQ services are located"
+  },
+  {
+   "index": 15,
+   "url": "https://learn.microsoft.com/en-us/training/modules/ai-knowldge-mining",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/modules/ai-knowldge-mining",
+   "title": "Create a knowledge mining solution with Azure AI Search - Training | Microsoft Learn",
+   "snippet": "- Implement indexing with Azure AI Search\n- Use AI skills to enrich data in an index\n- Search an index to find relevant information\n- Persist extracted information in a knowledge store\n\n## Prerequisites\n\nBefore starting this module, you should already have:\n\n- Familiarity with Azure\n- Some knowledge of AI concepts\n\nTake the module assessment [...] # Create a knowledge mining solution with Azure AI Search\n\nIntermediate\n\nAI Engineer\n\nDeveloper\n\nFoundry Tools\n\nUnlock the hidden insights in your data with Azure AI Search. In this module, you'll learn how to implement a knowledge mining solution that extracts and enriches data, making it searchable and ready for deeper analysis.\n\n## Learning objectives\n\nAfter completing this module, you'll be able to:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an Azure AI Search solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 113,
+   "rerank_score": 0.7498395,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "113 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Create a knowledge mining solution with Azure AI Search",
+    "Learning objectives",
+    "Prerequisites"
+   ],
+   "excerpt": "Create a knowledge mining solution with Azure AI Search Intermediate AI Engineer Developer Foundry Tools Unlock the hidden insights in your data with Azure AI Search. In this module, you'll learn how to implement a knowledge mining solution that extracts and enriches data, making it searchable and ready for deeper analysis. Learning objectives After completing this module, you'll be able to: - Implement indexing with Azure AI Search - Use AI skills to enrich data in an index - Search an index to find relevant information - Persist extracted information in a knowledge store Prerequisites Before starting this module, you should already have: - Familiarity with Azure - Some knowledge of AI concepts"
+  },
+  {
+   "index": 16,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/2154884/azure-ai-search-index-management",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/2154884/azure-ai-search-index-management",
+   "title": "[Azure AI Search] Index Management - Microsoft Q&A",
+   "snippet": "- Union Schema: Create a single index whose schema is the union of all possible fields across your categories. Documents that don\u2019t use a field can simply leave it empty.\n- Separate Indexes: Alternatively, you might decide to maintain separate indexes per category if the schemas are drastically different. This approach can simplify filtering and faceting since each index contains a consistent set of fields. [...] - Multi-Service Approach: If you need to stay on a lower-cost plan like S1 but want to effectively support more indexes with smaller sizes, you can run multiple search service instances. This way, you can distribute your indexes across services, each with its own quota. [...] - Multiple Vector Fields: Define separate vector fields in the same index for each embedding model/dimension. For example, if one model outputs 768-dimensional vectors and another 1024-dimensional vectors, you would add two fields accordingly. When indexing a document, you populate only the vector field that corresponds to its embedding.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an Azure AI Search solution",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2025-02-06T00:00:00+00:00",
+   "word_count": 522,
+   "rerank_score": 0.30167103,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Create indexes, indexers and data sources in Azure AI Search"
+    ],
+    "reason": "A Microsoft Q&A answer giving practical advice on index schema design (union vs separate indexes), multiple vector fields for different dimensions, and tier quotas. It is accurate but brief, Q&A-style guidance rather than a structured tutorial, and it touches only partly on index creation and vector fields.."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "An Azure search service with built-in artificial intelligence capabilities that enrich information to help identify and explore relevant content at scale. Hi \uc774\uc18c\uc601, Please find insights based on inquiry points, - Multiple Schemas in a Single Index - Union Schema: Create a single index whose schema is the union of all possible fields across your categories. Documents that don\u2019t use a field can simply leave it empty. - Separate Indexes: Alternatively, you might decide to maintain separate indexes per category if the schemas are drastically different. This approach can simplify filtering and faceting since each index contains a consistent set of fields. - Considerations for Filtering and Faceting: Any field you want to use for filtering or faceting must be explicitly defined in the index schema. If you choose a union schema, you must ensure that the fields you plan to filter on (such as title, owner, etc.) are consistently defined even if some documents do not use them. - Managing Vector Data with Various Dimensions - Multiple Vector Fields: Define separate vector fields in the same index for each embedding model/dimension. For example, if one model outputs 768-dimensional vectors and another 1024-dimensional vectors, you would add two fields accordingly. When indexing a document, you populate only the vector field that corresponds to its embedding. - Preprocessing to a Common Dimension: As an alternative, you might consider using a post-processing step (e.g., dimensionality reduction, zero-padding, or truncation) to standardize the output vectors to a common dimension. This approach would allow"
+  },
+  {
+   "index": 17,
+   "url": "https://learn.microsoft.com/en-nz/answers/questions/1693619/handling-search-queries-in-azure-ai-search",
+   "url_canonical": "https://learn.microsoft.com/en-nz/answers/questions/1693619/handling-search-queries-in-azure-ai-search",
+   "title": "Handling Search Queries in Azure AI Search - Microsoft Q&A",
+   "snippet": "``API Implementation: Developed an API function `web_search()` for querying the Azure AI Search Index. Combined citations from unstructured PDF data (which returns the answer, 3 documents, and product keywords) and the `web_search()` (which returns URL and keywords if matched). Problem: The index fails to return the correct URL and keywords every time a question is asked. The unstructured data API returns the correct results consistently.`` [...] > How can we improve the search capability to handle queries with special characters, no spaces, hyphens, mixed cases, and alphanumeric combinations?\n\nTo improve the search capability to handle queries with special characters, no spaces, hyphens, mixed cases, and alphanumeric combinations in Azure AI Search, you can employ a combination of custom analyzers, query preprocessing, synonym maps, scoring profiles, and continuous monitoring. [...] Azure AI Search\n\nAn Azure search service with built-in artificial intelligence capabilities that enrich information to help identify and explore relevant content at scale.\n\nThis browser is no longer supported.\n\nUpgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.\n\nHello,\n\nI'm working on a project where we've implemented a document processing RAG like pipeline using Azure AI Search service. Here's a brief overview of our setup:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an Azure AI Search solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2024-06-10T00:00:00+00:00",
+   "word_count": 525,
+   "rerank_score": 0.32015187,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2024-06-10 (from the page), max age 730 days (high)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Solution",
+    "Q1:",
+    "Q2:",
+    "Q3:",
+    "References",
+    "Accept Answer"
+   ],
+   "excerpt": "An Azure search service with built-in artificial intelligence capabilities that enrich information to help identify and explore relevant content at scale. Hello Aakash Bhaikatti, Welcome to the Microsoft Q&A and thank you for posting your questions here. I understand that you are working on a project and seeking assistance on how to handle Search Queries in Azure AI Search with those three questions. Solution I will provide the solution based on the scenario given and your questions. Q1: How can we improve the search capability to handle queries with special characters, no spaces, hyphens, mixed cases, and alphanumeric combinations? To improve the search capability to handle queries with special characters, no spaces, hyphens, mixed cases, and alphanumeric combinations in Azure AI Search, you can employ a combination of custom analyzers, query preprocessing, synonym maps, scoring profiles, and continuous monitoring. Flexible filtering, faceting, and sorting in Azure Cognitive Search. https://techcommunity.microsoft.com/t5/ai-azure-ai-services-blog/flexible-filtering-faceting-and-sorting-in-azure-cognitive/ba-p/3038442. Q2: Are there specific settings or configurations in Azure AI Search that can help in normalizing such queries before processing? Yes, there are specific settings and configurations in Azure Cognitive Search that can help in normalizing queries before processing. These include custom analyzers, tokenizers, token filters, and synonym maps. Normalizers can achieve light text transformations that improve results such as consistent casing, normalize accents and diacritics to ASCII equivalent characters, and map characters like - and whitespace into a user-specified character. Partial terms, patterns, and special characters. https://learn.microsoft.com/en-us/azure/search/search-query-partial-matching. Q3: What are the best practices for pre-processing or transforming user queries to"
+  },
+  {
+   "index": 18,
+   "url": "https://learn.microsoft.com/en-nz/answers/questions/5808668/azure-ai-search-doesnt-work-with-agents-in-foundry",
+   "url_canonical": "https://learn.microsoft.com/en-nz/answers/questions/5808668/azure-ai-search-doesnt-work-with-agents-in-foundry",
+   "title": "Azure AI Search doesn't work with agents in Foundry Classic - Microsoft Q&A",
+   "snippet": "Set Query Type to Semantic\n    Ensure the semanticConfiguration name exactly matches the configuration defined in the search index\n    Set an appropriate Top-K retrieval value (for example 3\u20135) so the agent receives stable and relevant documents\n   1. Confirm Semantic Configuration on the Search Index\n\n   Please check the configuration in the \\\\Azure Cognitive Search index:\n\n   Open the Azure portal\n\n   Navigate to your search service and open the index [...] Under Semantic Search, confirm that:\n\n   A semantic configuration is defined\n\n   ```\n    It is enabled It includes the correct fields (for example the policy/content field used for grounding) \n   ```\n\n   If this configuration is missing or misconfigured, semantic queries may fall back to lexical search and return inconsistent results.\n\n   1. Review Agent Connector / Plugin Version\n\n   Agents created in Foundry Classic rely on the older Azure Cognitive Search connector or plugin. [...] Currently, there are no broadly documented platform issues indicating that \\\\Azure AI Search integrations fail in Foundry Classic. However, the behavior you are seeing can sometimes occur due to differences in how retrieval pipelines and agent orchestration are implemented between the Classic and the New Foundry experiences.\n\n   Below are a few areas that may help identify or improve the retrieval consistency.\n\n   1. Differences Between Foundry Classic and New Foundry",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an Azure AI Search solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12775077,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 18, score 0.128"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://learn.microsoft.com/en-us/azure/search/whats-new",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/search/whats-new",
+   "title": "What's New - Foundry IQ (Azure AI Search) | Microsoft Learn",
+   "snippet": "MayAgentic retrievalAgentic retrieval (preview) creates a conversational search experience powered by large language models (LLMs) and your proprietary data. Agentic retrieval breaks down complex user queries into subqueries, runs the subqueries in parallel, and extracts grounding data from documents indexed in Azure AI Search. The output is intended for agents and custom chat solutions. A new knowledge agent object is introduced in this preview. Its response payload is designed for downstream [...] MayMultimodal searchMultimodal search (preview). Ingest, understand, and retrieve documents that contain text and images, enabling you to perform searches that combine various modalities, such as querying with text to find information embedded in relevant complex images. See Quickstart: Search for multimodal content for portal wizard support and Azure AI Search Multimodal RAG Demo for a code-first approach. [...] | Auto-generated DNS labels (preview) | Use the 2026-09-01-preview management REST API to choose a label reuse scope when you create an Azure AI Search service. Read `properties.endpoint` from the service response instead of constructing the endpoint from the service name. |",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an Azure AI Search solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.17050831,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 18, score 0.171"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/search/search-multi-region",
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-multi-region",
+   "rank": 1,
+   "final_score": 0.5551,
+   "score_parts": {
+    "rerank": 0.0551,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/2154884/azure-ai-search-index-management",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/2154884/azure-ai-search-index-management",
+   "rank": 2,
+   "final_score": 0.5405,
+   "score_parts": {
+    "rerank": 0.0905,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 3 more resources (minimum 5)",
+  "objectives not covered: Enrich content with AI skillsets and a knowledge store; Improve results with semantic ranking and vector search"
+ ],
+ "retrieval_errors": []
+}

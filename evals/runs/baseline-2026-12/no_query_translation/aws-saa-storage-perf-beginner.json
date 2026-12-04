@@ -1,0 +1,914 @@
+{
+ "case": "aws-saa-storage-perf-beginner",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "dca6f352-d6f9-4206-a6cd-2be999aff6bf",
+  "input": {
+   "certification_id": 1,
+   "certification_slug": "aws-saa-c03",
+   "certification_name": "AWS Certified Solutions Architect - Associate (SAA-C03)",
+   "exam_domain_id": 8,
+   "exam_domain_name": "Determine high-performing storage solutions",
+   "learning_objectives": [
+    "Choose between S3, EBS and EFS for a workload",
+    "Choose an EBS volume type (gp3, io2, st1, sc1)",
+    "Speed up S3 transfers with multipart upload and Transfer Acceleration"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:13:57.282023Z",
+  "finished_at": "2026-12-03T05:14:09.752100Z",
+  "queries": [
+   {
+    "text": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine high-performing storage solutions for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Determine high-performing storage solutions",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 19,
+   "after_rerank": 15,
+   "after_fetch": 10,
+   "after_extract": 10,
+   "after_near_dup": 10,
+   "after_judge": 5,
+   "selected": 4
+  },
+  "rejections": {
+   "https://docs.aws.amazon.com/pdfs/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.pdf": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "https://stormwindstudios.com/blog/aws-solutions-architect-associate-saa-c03-2026-guide": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A general SAA-C03 exam overview and study plan (fees, domain weights, 8-week schedule, exam tactics). It mentions storage only in passing and does not teach S3/EBS/EFS selection, EBS volume types or S3 transfer optimization. It ends with a promotional section for the vendor's course."
+   },
+   "https://www.skillsoft.com/course/aws-solutions-architect-associate-saa-c03-high-performing-storage-architecture-5d70201f-07d4-4eaa-b51d-a8094f088b46": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.youtube.com/watch?v=zTShN0b11Sg": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.codecademy.com/learn/ext-paths/saa-c03-aws-certified-solutions-architect-associate-v1-1": {
+    "stage": "fetch",
+    "reason": "paywall",
+    "detail": "isAccessibleForFree: false"
+   },
+   "https://portal.tutorialsdojo.com/courses/aws-certified-solutions-architect-associate-practice-exams": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a sales page for a paid practice-exam course: feature lists, FAQs and marketing claims. It teaches nothing about S3, EBS or EFS storage choices, and the practice questions themselves are behind the paywall rather than on the page."
+   },
+   "https://www.ucertify.com/p/saa-c03.html": {
+    "stage": "fetch",
+    "reason": "paywall",
+    "detail": "isAccessibleForFree: false"
+   },
+   "https://www.reddit.com/r/AWSCertifications/comments/1r73smm/cleared_aws_solutions_architect_associate_saac03": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "https://aws.amazon.com/certification/certified-solutions-architect-associate": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is the official AWS exam landing page covering logistics (duration, cost, format), a prep plan and FAQs. It does not teach storage services, EBS volume types or S3 transfer optimization."
+   },
+   "https://preporato.com/blog/aws-saa-c03-certification-complete-guide-2026": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: The excerpt is a general SAA-C03 FAQ about difficulty, exam logistics and study tips, and it plugs Preporato practice exams. It only names EBS and EFS in a list of services and teaches nothing about choosing storage, EBS volume types or S3 transfer speed."
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/high-performance-computing-lens/storage-architecture.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.612; already 2 from docs.aws.amazon.com"
+   },
+   "https://aws.amazon.com/what-is/block-storage": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 19, score 0.208"
+   },
+   "https://aws.amazon.com/products/storage": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An AWS marketing landing page with generic benefits and use cases for cloud storage. It does not explain how to choose between S3, EBS and EFS, compare EBS volume types, or cover S3 transfer optimization."
+   },
+   "https://aws.amazon.com/what-is/object-storage": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 19, score 0.213"
+   },
+   "https://aws.amazon.com/blogs/apn/breaking-cloud-barriers-weka-cloud-storage": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 19, score 0.102"
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/best-practice-9.2-identify-evaluate-available-storage-options.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 19, score 0.188"
+   }
+  },
+  "selected_urls": [
+   "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html",
+   "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+   "https://aws.amazon.com/compare/the-difference-between-block-file-object-storage",
+   "https://aws.amazon.com/what-is/cloud-storage"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 1 more resources (minimum 5)",
+   "objectives not covered: Choose an EBS volume type (gp3, io2, st1, sc1); Speed up S3 transfers with multipart upload and Transfer Acceleration"
+  ],
+  "llm_input_tokens": 40517,
+  "llm_output_tokens": 1573,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.1354944,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://docs.aws.amazon.com/pdfs/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.pdf",
+   "url_canonical": "https://docs.aws.amazon.com/pdfs/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.pdf",
+   "title": "AWS Certified Solutions Architect - Associate - Exam Guide ...",
+   "snippet": "scalable network architectures \u2022 Task 3.5: Determine high-performing data ingestion and transformation solutions Task 3.1: Determine high-performing and/or scalable storage solutions Knowledge of: \u2022 Hybrid storage solutions to meet business requirements \u2022 Storage services with appropriate use cases (for example, Amazon S3, Amazon EFS, Amazon EBS) \u2022 Storage types with associated characteristics (for example, object, \ufb01le, block) Skills in: \u2022 Determining storage services and con\ufb01gurations that [...] of legacy applications and applications not built for the cloud (for example, when application changes are not possible) \u2022 Using purpose-built AWS services for workloads Content Domain 3: Design High-Performing Architectures Tasks \u2022 Task 3.1: Determine high-performing and/or scalable storage solutions \u2022 Task 3.2: Design high-performing and elastic compute solutions \u2022 Task 3.3: Determine high-performing database solutions \u2022 Task 3.4: Determine high-performing and/or scalable network [...] highly available and/or fault-tolerant architectures ......................................... 7 Content Domain 3: Design High-Performing Architectures ................................................................. 8 Task 3.1: Determine high-performing and/or scalable storage solutions ................................... 8 Task 3.2: Design high-performing and elastic compute solutions ................................................ 8 Task 3.3: Determine high-performing database solutions",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine high-performing storage solutions for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.75659186,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://stormwindstudios.com/blog/aws-solutions-architect-associate-saa-c03-2026-guide",
+   "url_canonical": "https://stormwindstudios.com/blog/aws-solutions-architect-associate-saa-c03-2026-guide",
+   "title": "AWS Solutions Architect Associate (SAA-C03): 2026 Guide - StormWind Studios",
+   "snippet": "| Domain | Weight | What it tests |\n---\n| 1. Design Secure Architectures | 30% | IAM, least privilege, VPC security (security groups vs network ACLs), encryption with KMS, securing S3 |\n| 2\\. Design Resilient Architectures | 26% | Multi-AZ and multi-Region design, decoupling with SQS/SNS, Auto Scaling, disaster recovery strategies |\n| 3\\. Design High-Performing Architectures | 24% | Choosing the right compute, storage and database; caching with CloudFront and ElastiCache | [...] | Weeks | Focus | Hands-on task |\n---\n| 1 to 2 | IAM, VPC fundamentals, EC2, EBS | Build a VPC with public and private subnets and a NAT gateway |\n| 3 | S3 (storage classes, lifecycle, policies), CloudFront | Host a static site on S3 behind CloudFront with a bucket policy |\n| 4 | Databases: RDS, Aurora, DynamoDB, ElastiCache | Deploy RDS Multi-AZ and test failover |\n| 5 | Decoupling and serverless: SQS, SNS, Lambda, API Gateway, EventBridge | Build an SQS-triggered Lambda | [...] | 4\\. Design Cost-Optimized Architectures | 20% | Pricing models (On-Demand, Savings Plans, Spot), S3 storage classes, right-sizing |",
+   "domain": "stormwindstudios.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine high-performing storage solutions for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-26T00:00:00+00:00",
+   "word_count": 1194,
+   "rerank_score": 0.57952,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A general SAA-C03 exam overview and study plan (fees, domain weights, 8-week schedule, exam tactics). It mentions storage only in passing and does not teach S3/EBS/EFS selection, EBS volume types or S3 transfer optimization. It ends with a promotional section for the vendor's course."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A general SAA-C03 exam overview and study plan (fees, domain weights, 8-week schedule, exam tactics). It mentions storage only in passing and does not teach S3/EBS/EFS selection, EBS volume types or S3 transfer optimization. It ends with a promotional section for the vendor's course."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AWS Solutions Architect Associate (SAA-C03): 2026 Guide",
+    "SAA-C03 Exam Facts",
+    "The Four Domains",
+    "Who Should Take It, and When",
+    "A Realistic 8-Week Study Plan",
+    "Exam-Day Tactics",
+    "Is SAA-C03 Worth It?",
+    "How StormWind Studios Approaches SAA-C03",
+    "Frequently Asked Questions"
+   ],
+   "excerpt": "AWS Solutions Architect Associate (SAA-C03): 2026 Guide \u2022 Nathaniel Miller The AWS Certified Solutions Architect Associate exam (SAA-C03) costs $150. It has 65 questions in 130 minutes, you need 720 out of 1,000 to pass, and the certification is valid for three years. It is the most popular AWS certification and the one most cloud job postings ask for by name. Below: what the exam covers, how it is weighted, who should take it and in what order, and a realistic study plan. Fifteen of the 65 questions are unscored. You cannot tell which, so treat every question as if it counts. SAA-C03 Exam Facts | Detail | SAA-C03 | |---|---| | Exam fee | $150 (50% off with a voucher from a previous AWS pass) | | Questions | 65 (50 scored, 15 unscored), multiple choice and multiple response | | Time | 130 minutes | | Passing score | 720 / 1,000 (scaled) | | Delivery | Pearson VUE test center or online proctored | | Validity | 3 years | | Prerequisites | None. AWS recommends about a year of hands-on experience designing on AWS | The unscored questions are AWS testing new items. You cannot tell which ones they are, so treat every question as if it counts. Security is the heaviest domain, and it shows up inside the other three. The Four Domains SAA-C03 is organized around the AWS Well-Architected Framework. Each domain asks the same underlying question: given these requirements, which design is best?"
+  },
+  {
+   "index": 2,
+   "url": "https://www.skillsoft.com/course/aws-solutions-architect-associate-saa-c03-high-performing-storage-architecture-5d70201f-07d4-4eaa-b51d-a8094f088b46",
+   "url_canonical": "https://skillsoft.com/course/aws-solutions-architect-associate-saa-c03-high-performing-storage-architecture-5d70201f-07d4-4eaa-b51d-a8094f088b46",
+   "title": "AWS Solutions Architect Associate (SAA-C03): High-Performing ...",
+   "snippet": "In this course, explore Amazon S3 performance patterns, including prefix parallelism, multipart uploads, and transfer acceleration.",
+   "domain": "skillsoft.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine high-performing storage solutions for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.8088086,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://www.youtube.com/watch?v=zTShN0b11Sg",
+   "url_canonical": "https://youtube.com/watch?v=zTShN0b11Sg",
+   "title": "AWS Solutions Architect Full Course 2027 | Complete SAA Prep | Simplilearn",
+   "snippet": "in the AWS environ. Now the next service is called storage services. storage services. So folks, storage services which offers secure, reliable and scalable storage solution for the data in the AWS cloud. Right? So here it provides high efficiency, availability, durability and even performance also. So now this storage in AWS environment it's categorized into three types. The first one is object storage. Object storage right. So here in AWS environment object storage one of the popular storage [...] here. If you want to store the data from EC2 to S3 or if you want to retrieve the data from EC2 to S3, always you are using HTTP APIs. Here EC2 is not directly connected with S3 machine. Always you are making a HTTP API to store or retrieve the data. Right? So this is all about the EC2 storage options. Now let me take a complete comparison with all these four fine. Okay. So now folks the first one EBS it's a block level storage and it's a empirmal block storage. ALE block storage. Emperor means [...] the popular storage is S3 simple storage service. A cage it's like a container where you can store any kind of a data and that to any number of like uh you can say that n amount of a data you can store actually this is a object level storage which provides unlimited storage where you can create a buckets. Let me tell you folks, it provides scalable and durable storage for wide range of use cases. For example, backuping purpose, archiving purpose. At that time, this is very much important. What",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine high-performing storage solutions for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://www.codecademy.com/learn/ext-paths/saa-c03-aws-certified-solutions-architect-associate-v1-1",
+   "url_canonical": "https://codecademy.com/learn/ext-paths/saa-c03-aws-certified-solutions-architect-associate-v1-1",
+   "title": "SAA-C03: AWS Certified Solutions Architect - Associate v1.1 Certification Prep | Codecademy",
+   "snippet": "# SAA-C03: AWS Certified Solutions Architect - Associate v1.1\n\nPrepare for the SAA-C03 exam by designing secure, resilient, high-performing, and cost-optimized AWS solutions using the AWS Well-Architected Framework.\n\nLearn more about certification prep.\n\n- Skill level\n  \n  Intermediate\n- Time to complete\n  \n  Approx. 33 hours\n- Certification exam\n  \n  Delivered by AWS\n\n## About this certification path [...] This updated Certification Path is intended to help exam candidates prepare for the AWS Certified Solutions Architect - Associate (SAA-C03) exam. The exam validates a candidate\u2019s ability to design solutions based on the AWS Well-Architected Framework as well as their ability to perform the following tasks: - Design solutions that incorporate AWS services to meet current business requirements and future projected needs - Design architectures that are secure, resilient, high-performing, and [...] and cost-optimized - Review existing solutions and determine improvements Exam candidates should have at least 1 year of hands-on experience designing cloud solutions that use AWS services.",
+   "domain": "codecademy.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine high-performing storage solutions for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6016175,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "paywall",
+    "detail": "isAccessibleForFree: false"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://portal.tutorialsdojo.com/courses/aws-certified-solutions-architect-associate-practice-exams",
+   "url_canonical": "https://portal.tutorialsdojo.com/courses/aws-certified-solutions-architect-associate-practice-exams",
+   "title": "AWS Certified Solutions Architect Associate Practice Exams SAA-C03 2026",
+   "snippet": "Practice Exams - Section-Based   1 Topic  |  4 Quizzes\n\nExpand\n\nLesson Content\n\n0% Complete 0/1 Steps\n\nAWS Certified Solutions Architect Associate Practice Exam (Section-Based) \u2013 Instructions\n\nSection-Based \u2013 Design Resilient Architectures (SA-Associate)\n\nSection-Based \u2013 Design High-Performing Architectures (SA-Associate)\n\nSection-Based \u2013 Design Secure Architectures (SA-Associate)\n\nSection-Based \u2013 Design Cost-Optimized Architectures (SA-Associate)\n\n\ud83d\udccc TOPIC-BASED MODE [...] The complete list of AWS services covered in the new SAA-C03 exam can be found in the official Exam Guide. You can view the complete list in our AWS Certified Solutions Architect \u2013 Associate Study Guide.\n The SAA-C03 exam is focused on security so make sure that your focus on this particular domain. Learn AWS Network Firewall, AWS Security Hub, MFA, Data Encryption (At Rest and In-Flight), IPSec, S3 Object Lock, Security Groups, and other AWS Security Services. [...] IMPORTANT NOTE:\n\nThe content of this practice tests reviewer is continuously updated to conform with the new SAA-C03 version. Our team has taken the latest SAA-C03 and we have already added the new concepts and services for the new exam release.\n\n\u2714  Each question contains detailed explanations that will help you gain a deeper understanding of the AWS services.",
+   "domain": "portal.tutorialsdojo.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine high-performing storage solutions for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-04-13T00:00:00+00:00",
+   "word_count": 1675,
+   "rerank_score": 0.39733082,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a sales page for a paid practice-exam course: feature lists, FAQs and marketing claims. It teaches nothing about S3, EBS or EFS storage choices, and the practice questions themselves are behind the paywall rather than on the page."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a sales page for a paid practice-exam course: feature lists, FAQs and marketing claims. It teaches nothing about S3, EBS or EFS storage choices, and the practice questions themselves are behind the paywall rather than on the page."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AWS Certified Solutions Architect Associate Practice Exams SAA-C03 2026",
+    "Course Description",
+    "PRODUCT FEATURES:",
+    "FREQUENTLY ASKED QUESTIONS:",
+    "Is this updated to the new SAA-C03 exam version?",
+    "Can I take the SAA-C03 exam online at my home?",
+    "How can I schedule my SAA-C03 exam?",
+    "Is this an exam dump for the AWS Certified Solutions Architect \u2013 Associate SAA-C03 exam?",
+    "What are the Exam Topics for the new AWS Certified Solutions Architect \u2013 Associate SAA-C03 exam?",
+    "What\u2019s the best way to pass my AWS Certified Solutions Architect \u2013 Associate SAA-C03 exam?",
+    "How different is the previous SAA-C02 exam compared with the new SAA-C03 version?",
+    "Course Content",
+    "About Instructor",
+    "Jon-Bonso",
+    "Course Includes"
+   ],
+   "excerpt": "AWS Certified Solutions Architect Associate Practice Exams SAA-C03 2026 AWS Certified Solutions Architect - Associate SAA-C03 Questions in TIMED mode, REVIEW mode, SECTION-BASED, TOPIC-BASED, and RANDOMIZED TEST mode with Explanations, Reference Links, Score Tracking, Plus BONUS Flashcards Course Description These AWS Certified Solutions Architect Associate Practice Exams ( SAA-C03 ) practice tests are patterned after the latest exam format and were crafted based on the feedback of our 300,000+ students on what appeared in the actual exam. Our AWS Certified Solutions Architect practice tests are TOP-NOTCH and the CLOSEST to the actual exam, as demonstrated by over 40,000++ reviews on our course (on Udemy). IMPORTANT NOTE: The content of this practice tests reviewer is continuously updated to conform with the new SAA-C03 version. Our team has taken the latest SAA-C03 and we have already added the new concepts and services for the new exam release. \u2714 Each question contains detailed explanations that will help you gain a deeper understanding of the AWS services. \u2714 The explanation provides an overview of the topic, reference links to AWS docs and a rationale on why the option is correct or incorrect \u2714 MOBILE-COMPATIBLE \u2013 so you can conveniently review everywhere, anytime with your smartphone! The AWS Certified Solutions Architect Associate is consistently among the top-paying IT certifications, considering that Amazon Web Services (AWS) is the leading cloud services platform in the world with almost 50% market share! Earn over $150,000 per year with an AWS Solutions Architect certification! But before you become an"
+  },
+  {
+   "index": 6,
+   "url": "https://www.ucertify.com/p/saa-c03.html",
+   "url_canonical": "https://ucertify.com/p/saa-c03.html",
+   "title": "AWS Solutions Architect Training (Hands-On Labs)",
+   "snippet": "03 / Exam details\n\n## AWS Certified Solutions Architect: Associate Training (SAA-C03) Details\n\nGain the hands-on experience to pass the AWS SAA-C03 exam with the AWS Certified Solutions Architect Study Guide: Associate (SAA-C03) course. The AWS training comprehensively covers AWS SAA-C03 certification exam objectives. It provides knowledge in areas such as cloud computing and AWS, compute services, AWS storage, VPC, AWS IAM, CloudTrail, Cloud Watch, AWS config, and many more. [...] - Deploy EC2 instances, use auto-scaling, and secure and optimize compute resources.\n- Implement and manage various AWS storage services like S3, Glacier, and EFS.\n- Design and configure VPCs, subnets, security groups, and advanced networking features.\n- Launch, manage, and monitor AWS database services including RDS, Redshift, and DynamoDB.\n- Implement and manage IAM roles, policies, and security credentials. [...] - Introduction\n- S3 Service Architecture\n- S3 Durability and Availability\n- S3 Object Life Cycle\n- Accessing S3 Objects\n- Amazon S3 Glacier\n- Other Storage-Related Services\n- AWS CLI Example\n- Summary\n- Exam Essentials\n\n3 LiveLab in this lesson \u2014 see the labs panel \u2192\n\n### 05 Amazon Virtual Private Cloud (VPC) 20 topics \u00b7 11 LiveLab +",
+   "domain": "ucertify.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine high-performing storage solutions for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.59089786,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "paywall",
+    "detail": "isAccessibleForFree: false"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://www.reddit.com/r/AWSCertifications/comments/1r73smm/cleared_aws_solutions_architect_associate_saac03",
+   "url_canonical": "https://reddit.com/r/AWSCertifications/comments/1r73smm/cleared_aws_solutions_architect_associate_saac03",
+   "title": "Cleared AWS Solutions Architect Associate (SAA-C03) Here's What ...",
+   "snippet": "It tests how you think about architecture under constraints cost, security, high availability, scalability, and performance. Almost every",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine high-performing storage solutions for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7092009,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://aws.amazon.com/certification/certified-solutions-architect-associate",
+   "url_canonical": "https://aws.amazon.com/certification/certified-solutions-architect-associate",
+   "title": "AWS Certified Solutions Architect \u2013 Associate",
+   "snippet": "AWS Certified Solutions Architect - Associate is focused on the design of cost and performance optimized solutions. This is an ideal starting point for candidates with AWS Cloud or strong on-premises IT experience. This exam does not require deep hands-on coding experience, although familiarity with basic programming concepts would be an advantage.\n\nSchedule an exam\n\nMissing alt text value\n\n## Exam overview\n\nAWS Certified Solutions Architect - Associate\n\n### Category\n\nAssociate [...] Validate your ability to solve real-world problems using AWS technologies, going beyond theoretical knowledge to prove what you can actually do. Through timed, hands-on challenges, you'll demonstrate practical job readiness and build a portfolio of verified technical abilities that complement your AWS Certifications.\n\nAWS Serverless Demonstrated\n\nMissing alt text value\n\n## Additional resources\n\n### Learn more about AWS Certification exams [...] ## Key FAQs to help you get started\n\nPer the exam guide, the recommended experience prior to taking this exam is at least 1 year of hands-on experience designing cloud solutions that use AWS services. However, candidates with 1-3 years of IT experience have been able to prepare for and earn this certification as a starting point on their AWS Cloud learning and certification journey.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine high-performing storage solutions for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 694,
+   "rerank_score": 0.6044228,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is the official AWS exam landing page covering logistics (duration, cost, format), a prep plan and FAQs. It does not teach storage services, EBS volume types or S3 transfer optimization."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is the official AWS exam landing page covering logistics (duration, cost, format), a prep plan and FAQs. It does not teach storage services, EBS volume types or S3 transfer optimization."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AWS Certified Solutions Architect - Associate",
+    "AWS Certified Solutions Architect - Associate",
+    "Exam overview",
+    "Category",
+    "Exam duration",
+    "Exam format",
+    "Cost",
+    "Testing options",
+    "Languages offered",
+    "Prepare for the exam",
+    "1. Get to know the exam with exam-style questions",
+    "2. Refresh your AWS Knowledge and skills",
+    "3. Review and practice for your exam",
+    "4. Assess your exam readiness",
+    "Key FAQs to help you get started",
+    "Additional resources",
+    "Did you find what you were looking for today?"
+   ],
+   "excerpt": "AWS Certified Solutions Architect - Associate Validate your technical knowledge and skills across the breadth of AWS services AWS Certified Solutions Architect - Associate AWS Certified Solutions Architect - Associate is focused on the design of cost and performance optimized solutions. This is an ideal starting point for candidates with AWS Cloud or strong on-premises IT experience. This exam does not require deep hands-on coding experience, although familiarity with basic programming concepts would be an advantage. Exam overview AWS Certified Solutions Architect - Associate Category Associate Exam duration 130 minutes Exam format 65 questions; either multiple choice or multiple response Cost 150 USD. Visit Exam pricing for additional cost information, including foreign exchange rates Testing options Pearson VUE testing center or online proctored exam Languages offered English, French (France), Italian, Japanese, Korean, Portuguese (Brazil), Spanish (Latin America), Spanish (Spain), Simplified Chinese, and Traditional Chinese The AWS Certified Solutions Architect - Associate exam in Italian will be retired after December 31, 2026. Prepare for the exam Gain confidence by following AWS Skill Builder's 4-step exam prep plan. Enroll in the complete plan or choose specific courses tailored to your needs, ensuring you're ready for exam day. 1. Get to know the exam with exam-style questions Follow the 4-step plan. This exam uses short names of some AWS services. A list of short names and corresponding full names will be available through the Help button in the exam. You can familiarize yourself with the list of service names before your exam. This"
+  },
+  {
+   "index": 9,
+   "url": "https://preporato.com/blog/aws-saa-c03-certification-complete-guide-2026",
+   "url_canonical": "https://preporato.com/blog/aws-saa-c03-certification-complete-guide-2026",
+   "title": "SAA-C03 Complete Guide 2026: AWS Solutions Architect Associate | Preporato",
+   "snippet": "AWSSAA-C03Solutions ArchitectCloud Certification\n\n# SAA-C03 Complete Guide 2026: AWS Solutions Architect Associate\n\nSAA-C03 Complete Guide 2026: AWS Solutions Architect Associate\n\nSAA-C03\n\n6 Practice Exams\n\nDetailed Explanations\n\nPerformance Analytics\n\nGet Full Access - $19.99\n\nSee what's included \u2192\n\nSAA-C03\n\n6 Practice Exams\n\nDetailed Explanations\n\nPerformance Analytics\n\nGet Full Access - $19.99\n\nSee what's included \u2192\n\nSAA-C03 \u00b7 6 practice exams\n\n$19.99one-time\n\nGet full access",
+   "domain": "preporato.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Determine high-performing storage solutions for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-09-07T00:00:00+00:00",
+   "word_count": 401,
+   "rerank_score": 0.53590065,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "The excerpt is a general SAA-C03 FAQ about difficulty, exam logistics and study tips, and it plugs Preporato practice exams. It only names EBS and EFS in a list of services and teaches nothing about choosing storage, EBS volume types or S3 transfer speed."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: The excerpt is a general SAA-C03 FAQ about difficulty, exam logistics and study tips, and it plugs Preporato practice exams. It only names EBS and EFS in a list of services and teaches nothing about choosing storage, EBS volume types or S3 transfer speed."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "SAA-C03 is intermediate difficulty. More challenging than Cloud Practitioner (foundational) but easier than Solutions Architect Professional (advanced). With 1+ year of AWS experience and 8-12 weeks of focused study, most candidates pass. AWS does not publish an official pass rate, so treat any specific percentage with caution; what is clear is that consistent practice-exam scores in the 80s translate well to exam day. Effective practice exams should match real exam difficulty and format. Key features to look for: realistic 130-minute timed mode, 65 questions per exam matching the real test, detailed explanations linking to AWS documentation, domain-level performance tracking to identify weak areas, and content updated for 2026 (including re:Invent 2025 services). Preporato offers 24 full-length practice exams with all these features. Programming is not required, but basic code reading helps. SAA-C03 focuses on architecture, not development. However, understanding Lambda functions, SDK usage, and Infrastructure as Code (CloudFormation, CDK) at a conceptual level is beneficial. Possible but challenging. If you lack production experience, compensate with intensive hands-on labs using AWS Free Tier. Build 3-5 projects: VPC with public/private subnets, EC2 + RDS multi-tier app, S3 static hosting, Lambda functions, and load-balanced auto-scaling setup. No. The exam is closed-book with no reference materials allowed. You can use blank scratch paper (shown to proctor before exam for online proctoring). Priority services: EC2, S3, RDS, DynamoDB, Lambda, VPC, IAM, CloudFormation, CloudWatch, Route 53, ELB, Auto Scaling, SQS, SNS, CloudFront, EBS, EFS, ElastiCache, and KMS. For 2026, also study VPC Lattice, AWS App Composer,"
+  },
+  {
+   "index": 10,
+   "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html",
+   "url_canonical": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html",
+   "title": "Choosing an AWS storage service - AWS Decision Guides",
+   "snippet": "- Block storage offers high-performance storage that is direct-attached to a compute instance with low-latency access, making it suitable for applications that require fast and consistent I/O operations.\n- File-based storage is natively mountable from virtually any operating system using industry-standard protocols like NFS and SMB. It provides simple storage for workloads that need access to shared data across multiple compute instances. [...] Amazon FSx for Lustre (for high-performance file systems) is designed for use with Unix/Linux-based file systems. FSx for Lustre is optimized for workloads where speed matters, such as machine learning, high-performance computing (HPC), video processing, and financial modeling. [...] BlockApplications requiring low-latency, high-performance durable storage attached to single Amazon EC2 instances or containers, such as databases and general-purpose local instance storage.\n\nAmazon EBS\n\nAmazon EC2 instance store\n\nFile system",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine high-performing storage solutions",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 5244,
+   "rerank_score": 0.54985875,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose between S3, EBS and EFS for a workload"
+    ],
+    "reason": "This official AWS decision guide explains block, file and object storage and the criteria for choosing among AWS storage services, which directly supports picking S3, EBS or EFS. The excerpt does not detail EBS volume types or S3 transfer acceleration, and it spends a lot of space on newer S3 features (Tables, Vectors, Files) that are beyond the exam scope."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Choosing an AWS storage service",
+    "Introduction",
+    "Understand",
+    "How storage categories overlap",
+    "Definitions",
+    "Migration options",
+    "Consider",
+    "Choose",
+    "Use",
+    "Explore"
+   ],
+   "excerpt": "Choosing an AWS storage service Taking the first step | Purpose | Help determine which AWS storage services fit your organization and workloads. | | Last updated | November 24, 2026 | | Covered services | | Introduction AWS offers a broad portfolio of reliable, scalable, and secure storage services for storing, accessing, protecting, and analyzing your data. This makes it easier to match your storage methods with your needs, and provides storage options that are not easily achievable with on-premises infrastructure. When selecting a storage service, ensuring that it aligns with your access patterns will be critical to achieving the performance, cost, efficiency, security, and resiliency you want. You can select from block, file, and object storage services as well as cloud data migration options for your workload. Choosing the right storage service for your workload requires you to make a series of decisions based on your business needs. This decision guide will help you ask the right questions, provide a clear path for implementation, and help you migrate from your existing on-premises or cloud storage. The guide also covers new applications and AI workloads, including storage for vector embeddings, tabular data, and AI agents that need to find and use data. Understand Data is a cornerstone of successful application deployments, analytics workflows, and machine learning innovations. Well-architected workloads frequently use multiple storage services and enable different features to improve performance. In many cases, however, choosing the right storage service will start with how well it aligns with what"
+  },
+  {
+   "index": 11,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/high-performance-computing-lens/storage-architecture.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/high-performance-computing-lens/storage-architecture.html",
+   "title": "Storage architecture - High Performance Computing Lens",
+   "snippet": "- Amazon FSx is a suite of AWS managed services designed to help customers to deploy and manage file systems in the cloud. It supports a wide range of workloads with its reliability, security, scalability, and broad set of capabilities. In particular, Amazon FSx for Lustre is a managed service that provides a cost effective and performant solution for HPC architectures requiring a high-performance parallel file system. Similarly, Amazon FSx for OpenZFS is a fully managed file storage service [...] When selecting your storage solution, you can use EBS for either or both of your local and shared storages disks. EBS volumes are often the basis for an HPC storage solution. Various types of EBS volumes are available including magnetic hard disk drives (HDDs), general-purpose solid-state drives (SSDs), and provisioned IOPS SSDs for high IOPS solutions. They differ in throughput, IOPS performance, and cost. [...] # Storage architecture\n\n| HPCPERF04: How do you select your storage solution? |\n\nAWS offers a wide range of storage services. The right storage choice for optimal performance is specific to your HPC application rather than a one-size-fits-all approach. We recommend testing different configurations to find the most cost-effective solution that meets your performance needs.\n\n## HPCPERF04-BP01 Select the optimal HPC storage solution based on your targeted individual application",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine high-performing storage solutions",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 624,
+   "rerank_score": 0.5393963,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose between S3, EBS and EFS for a workload"
+    ],
+    "reason": "AWS Well-Architected HPC Lens page on storage selection: mentions FSx, EFS, EBS volume categories and EBS-optimized instances, but only at a general level with no specific volume types (gp3/io2/st1/sc1) or S3 transfer coverage. It is HPC-focused, so it serves as partial background for the domain."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.612; already 2 from docs.aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Storage architecture",
+    "HPCPERF04-BP01 Select the optimal HPC storage solution based on your targeted individual application",
+    "Implementation guidance"
+   ],
+   "excerpt": "Storage architecture | HPCPERF04: How do you select your storage solution? | |---| AWS offers a wide range of storage services. The right storage choice for optimal performance is specific to your HPC application rather than a one-size-fits-all approach. We recommend testing different configurations to find the most cost-effective solution that meets your performance needs. HPCPERF04-BP01 Select the optimal HPC storage solution based on your targeted individual application The optimal storage solution for a particular HPC architecture depends largely on the individual applications targeted for that architecture. Workload deployment method, degree of automation, and desired data lifecycle patterns are also factors. AWS offers a wide range of storage options. As with compute, the best performance is obtained when targeting the specific storage needs of an application. AWS does not require you to over-provision your storage for a one-size-fits-all approach, and large, high-speed, shared file systems are not always required. Optimizing the compute choice is important for optimizing HPC performance and many HPC applications will not benefit from the fastest storage solution possible. HPC deployments often require a shared or high-performance file system that is accessed by the cluster compute nodes. There are several architecture patterns you can use to implement these storage solutions from AWS Managed Services, AWS Marketplace offerings, APN Partner solutions, and open-source configurations deployed on EC2 instances. Implementation guidance - Amazon FSx is a suite of AWS managed services designed to help customers to deploy and manage file systems in the cloud. It supports a wide range"
+  },
+  {
+   "index": 12,
+   "url": "https://aws.amazon.com/what-is/block-storage",
+   "url_canonical": "https://aws.amazon.com/what-is/block-storage",
+   "title": "What is Block Storage? - Block Storage Explained - AWS",
+   "snippet": "Both storage solutions are beneficial depending on the use case. Block storage provides low latency and high-performance values in various use cases. Its features are primarily useful for structured database storage, VM file system volumes, and high volumes of read and write loads.\n\nObject storage is best used for large amounts of unstructured data, especially when durability, unlimited storage, scalability, and complex metadata management are relevant factors for overall performance. [...] Block storage architecture provides multiple paths to the data whereas file storage only provides one path, this is why block storage is preferred for high performance applications.\n\n### Flexibility and scalability [...] Developers gain a high degree of control over storing data on block storage. For example, they can optimize performance by grouping fast-changing data on specific blocks and storing static files on others. This improves system performance as ongoing updates only affect a small number of data blocks instead of an entire file. For example, block storage gives you the flexibility to tier fast-changing data on solid state disk (SSD) for the highest performance, and store warm or cold data on lower",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine high-performing storage solutions",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.20822757,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 19, score 0.208"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://aws.amazon.com/compare/the-difference-between-block-file-object-storage",
+   "url_canonical": "https://aws.amazon.com/compare/the-difference-between-block-file-object-storage",
+   "title": "Block vs File vs Object Storage - Difference Between Data Storage Services - AWS",
+   "snippet": "Amazon Elastic Block Store (Amazon EBS) is an easy-to-use, scalable, high-performance block storage service designed for Amazon Elastic Compute Cloud (Amazon EC2) workloads. It provides a highly scalable storage solution for mission-critical and I/O-intensive applications.\n\nAmazon Elastic File System (Amazon EFS) is a serverless, fully elastic file storage that automatically grows and shrinks as you add and remove files, with no need for management or provisioning. [...] Block storage offers high performance, low latency, and quick data transfer rates. As it operates on a block level, you can directly access data and achieve a high I/O performance. You use block storage for applications that need fast access to data you have stored, like a virtual machine or database. [...] Block storage offers high-speed data processing, low latency, and high-performance storage. Any service that requires fast access to data works well with block storage. For example, real-time analytics, high-performance computing, and systems with many rapid transactions all benefit from block storage.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine high-performing storage solutions",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1792,
+   "rerank_score": 0.32257983,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose between S3, EBS and EFS for a workload"
+    ],
+    "reason": "AWS's own conceptual comparison of object, block and file storage, with use-case guidance and a summary table. It maps to choosing between S3, EBS and EFS, but mostly generically: AWS services appear only in a closing section, and there is nothing on EBS volume types or S3 transfer acceleration.</br>No practice exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What\u2019s the Difference Between Block, Object, and File Storage?",
+    "What's the difference between block, object, and file storage?",
+    "What are the similarities between object storage, block storage, and file storage?",
+    "Availability",
+    "Accessibility",
+    "Scalability",
+    "Data security",
+    "Metadata management",
+    "How do object storage, block storage, and file storage work?",
+    "Object storage",
+    "Block storage",
+    "Cloud file storage",
+    "What are the key differences between object storage, block storage, and file storage?",
+    "File management",
+    "Metadata management",
+    "Performance",
+    "Physical storage systems",
+    "Scalability",
+    "When should one use object storage, block storage, and file storage?",
+    "Summary of differences: object vs. block vs. file storage",
+    "How can AWS support your object, block, and file storage requirements?",
+    "Browse all cloud computing concepts",
+    "Did you find what you were looking for today?"
+   ],
+   "excerpt": "What\u2019s the Difference Between Block, Object, and File Storage? What's the difference between block, object, and file storage? Block, object, and cloud file storage are three ways of storing data in the cloud so that users and applications can access it remotely over a network connection. Object storage stores and manages all data in an unstructured format and in units called objects. Block storage takes any data, like a file or database entry, and divides it into blocks of equal sizes. It then stores the data block on underlying physical storage in a way that\u2019s optimized for fast access and retrieval. Cloud file storage is another data storage method that provides servers and applications access to data through shared file systems. Each type offers its own unique advantages for various use cases. What are the similarities between object storage, block storage, and file storage? Object, block, and file storage are cloud storage services that users and applications can use to store and share data. They have many similarities, which we discuss next. Availability Data persistence is the ability of data to remain within a storage system for an extended period. Block, object, and file storage systems provide data availability and reliability through various data persistence mechanisms. For instance, all three use data replication. By storing data in multiple locations, you can access it even if one location fails. All three systems also use checksums and error detection codes to verify data and detect corruption during storage. Accessibility You can access"
+  },
+  {
+   "index": 14,
+   "url": "https://aws.amazon.com/products/storage",
+   "url_canonical": "https://aws.amazon.com/products/storage",
+   "title": "Cloud Storage Services on AWS",
+   "snippet": "Learn more\n\nBlock storage\n\n### Amazon Elastic Block Store (EBS)\n\nEasy to use, high-performance block storage service for both throughput and transaction-intensive workloads at any scale.\n\nLearn more\n\nFile storage\n\n### Amazon File Cache\n\nHigh-speed cache for datasets stored anywhere, accelerate cloud bursting workloads.\n\nLearn more\n\nDisaster recovery and backup\n\n### AWS Backup [...] Enable generative AI with secure, scalable data lakes, high-performance storage for model training, and integration with AWS data services for generative AI to customize foundation model responses and differentiate applications with your data.\n\n## AWS Storage Services\n\nDisplaying 1-8 (11)\n\nDisplaying 1-8 (11)\n\nObject storage\n\n### Amazon Simple Storage Service (S3) [...] Object storage with industry-leading scalability, availability, and security for you to store and retrieve any amount of data from anywhere.\n\nLearn more\n\nFile storage\n\n### Amazon Elastic File System (EFS)\n\nA simple, serverless, elastic, set-and-forget file system for you to share file data without managing storage.\n\nLearn more\n\nFile storage\n\n### Amazon FSx\n\nFully managed, cost-effective file storage offering the capabilities and performance of popular commercial and open-source file systems.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine high-performing storage solutions",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 438,
+   "rerank_score": 0.45464227,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "An AWS marketing landing page with generic benefits and use cases for cloud storage. It does not explain how to choose between S3, EBS and EFS, compare EBS volume types, or cover S3 transfer optimization."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An AWS marketing landing page with generic benefits and use cases for cloud storage. It does not explain how to choose between S3, EBS and EFS, compare EBS volume types, or cover S3 transfer optimization."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Why Cloud Storage on AWS?",
+    "Benefits of Cloud Storage on AWS",
+    "AWS Storage Services",
+    "Use cases",
+    "AWS Storage Blogs",
+    "Read AWS Storage blogs for the latest technical guidance and best practices",
+    "AWS Summit Hamburg 2026: Experience tomorrow's cloud today"
+   ],
+   "excerpt": "Why Cloud Storage on AWS? Millions of customers use AWS cloud storage services to transform their business, increase agility, reduce costs, and accelerate innovation. Choose from a broad portfolio of storage solutions with deep functionality for storing, accessing, protecting, and analyzing your data. Benefits of Cloud Storage on AWS Make resources available in minutes, not weeks. Speed time to market, avoid complex capacity planning, and reduce over-provisioning with just a few clicks. Minimize your total cost of ownership (TCO) with managed services that eliminate infrastructure maintenance. Optimize your storage costs based on how frequently and quickly you need to access your data. Safeguard your data with unmatched security and storage designed for 99.999999999 (11 9s) of durability and multi Availability Zone resilience. Keep data available to your applications with data resilience provided through options from granular restore to recovery across AWS and on-premises environments. Choose from a variety of tools to get more from your data and accelerate new product and service delivery. Run big data analytics, artificial intelligence (AI), machine learning (ML), high-performance computing (HPC), and media processing applications on all your cloud data. Enable generative AI with secure, scalable data lakes, high-performance storage for model training, and integration with AWS data services for generative AI to customize foundation model responses and differentiate applications with your data. AWS Storage Services Use cases Lift and shift your existing workloads to AWS quickly using like-for-like storage for simple cloud migration. Move your network-attached storage (NAS), storage area network (SAN), and Hadoop"
+  },
+  {
+   "index": 15,
+   "url": "https://aws.amazon.com/what-is/object-storage",
+   "url_canonical": "https://aws.amazon.com/what-is/object-storage",
+   "title": "What is Object Storage? - Object Storage Explained - AWS",
+   "snippet": "Object storage is best used for large amounts of unstructured data, especially when durability, unlimited storage, scalability, and complex metadata management are relevant factors for overall performance.\n\nBlock storage provides low latency and high-performance values in various use cases. Its features are primarily useful for structured database storage, VM file system volumes, and high volumes of read and write loads.\n\n## How can AWS help with your cloud object storage needs? [...] ### Block storage\n\nEnterprise applications like databases or ERP systems often require dedicated, low-latency storage for each host. This is analogous to direct-attached storage (DAS) or a storage area network (SAN). Block-based cloud storage solutions are provisioned with each virtual server and offer the ultra-low latency required for high-performance workloads.\n\n#### Comparing object storage and block storage [...] ### Data lake\n\nA data lake uses cloud object storage as its foundation because it has virtually unlimited scalability and high durability. You can seamlessly and nondisruptively increase storage from gigabytes to petabytes of content, paying only for what you use. It has scalable performance, ease-of-use features, native encryption, and access control capabilities.\n\n### Cloud-native application data",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine high-performing storage solutions",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21309902,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 19, score 0.213"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+   "url_canonical": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+   "title": "Content Domain 3: Design High-Performing Architectures - AWS Certified Solutions Architect - Associate",
+   "snippet": "# Content Domain 3: Design High-Performing Architectures\n\n## Task 3.1: Determine high-performing and/or scalable storage solutions\n\nKnowledge of:\n\n- Hybrid storage solutions to meet business requirements\n- Storage services with appropriate use cases (for example, Amazon S3, Amazon EFS, Amazon EBS)\n- Storage types with associated characteristics (for example, object, file, block)\n\nSkills in: [...] Skills in:\n\n- Determining storage services and configurations that meet performance demands\n- Determining storage services that can scale to accommodate future needs\n\n## Task 3.2: Design high-performing and elastic compute solutions\n\nKnowledge of:",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine high-performing storage solutions",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 636,
+   "rerank_score": 0.77137923,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Official AWS exam guide page listing Task 3.1 knowledge and skills (S3, EFS, EBS, object/file/block storage types), but it only enumerates topics and does not teach how to choose services, EBS volume types or S3 transfer optimizations. It is useful for scoping study, not as instruction."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Content Domain 3: Design High-Performing Architectures",
+    "Tasks",
+    "Task 3.1: Determine high-performing and/or scalable storage solutions",
+    "Task 3.2: Design high-performing and elastic compute solutions",
+    "Task 3.3: Determine high-performing database solutions",
+    "Task 3.4: Determine high-performing and/or scalable network architectures",
+    "Task 3.5: Determine high-performing data ingestion and transformation solutions"
+   ],
+   "excerpt": "Content Domain 3: Design High-Performing Architectures Tasks - Task 3.1: Determine high-performing and/or scalable storage solutions - Task 3.2: Design high-performing and elastic compute solutions - Task 3.3: Determine high-performing database solutions - Task 3.4: Determine high-performing and/or scalable network architectures - Task 3.5: Determine high-performing data ingestion and transformation solutions Task 3.1: Determine high-performing and/or scalable storage solutions Knowledge of: - Hybrid storage solutions to meet business requirements - Storage services with appropriate use cases (for example, Amazon S3, Amazon EFS, Amazon EBS) - Storage types with associated characteristics (for example, object, file, block) Skills in: - Determining storage services and configurations that meet performance demands - Determining storage services that can scale to accommodate future needs Task 3.2: Design high-performing and elastic compute solutions Knowledge of: - AWS compute services with appropriate use cases (for example, AWS Batch, Amazon EMR, AWS Fargate) - Distributed computing concepts supported by AWS global infrastructure and edge services - Queuing and messaging concepts (for example, publish/subscribe) - Scalability capabilities with appropriate use cases (for example, Amazon EC2 Auto Scaling, AWS Auto Scaling) - Serverless technologies and patterns (for example, AWS Lambda, Fargate) - The orchestration of containers (for example, Amazon ECS, Amazon EKS) Skills in: - Decoupling workloads so that components can scale independently - Identifying metrics and conditions to perform scaling actions - Selecting the appropriate compute options and features (for example, EC2 instance types) to meet business requirements - Selecting the appropriate resource type and size (for example, the amount"
+  },
+  {
+   "index": 17,
+   "url": "https://aws.amazon.com/blogs/apn/breaking-cloud-barriers-weka-cloud-storage",
+   "url_canonical": "https://aws.amazon.com/blogs/apn/breaking-cloud-barriers-weka-cloud-storage",
+   "title": "Breaking Cloud Barriers: WEKA Redefines Cloud Storage Performance | AWS Partner Network (APN) Blog",
+   "snippet": "Built on Amazon Web Services (AWS), Weka\u2019s storage infrastructure solution is designed as a software-only, highly scalable, and easy-to-manage storage solution. Weka\u2019s file system combines the performance of all-flash arrays, the simplicity and feature set of Network-Attached Storage (NAS), and the scalability and economics of the cloud, making it a versatile and powerful choice for data-intensive technical computing. [...] ## Conclusion\n\nWEKA\u2019s results in SPECstorage 2020 demonstrate that the cloud is not only practical but also superior for organizations seeking cutting-edge performance. Benchmarks across five workloads (AI, EDA, GENOMICS, VDA, SWBUILD) highlight the power of Weka on AWS, showing that cloud environments can rival and often surpass expensive hardware-based storage arrays. [...] SPECstorage 2020 is the touchstone benchmark for storage performance, assessing storage performance across high-demand workloads. The benchmarking is across five workloads, AI, Electronic Design Automation (EDA), GENOMICS, Video Data Acquisition (VDA), and SWBUILD. WEKA\u2019s recent cloud results in the industry standard SPECstorage 2020 benchmarks prove the value of cloud storage in the realm of storage for AI and HPC against traditional siloed storage solutions.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine high-performing storage solutions",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.10226007,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 19, score 0.102"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://aws.amazon.com/what-is/cloud-storage",
+   "url_canonical": "https://aws.amazon.com/what-is/cloud-storage",
+   "title": "What is Cloud Storage? - Cloud Storage Explained - AWS",
+   "snippet": "Because block storage has high performance and is readily updatable, many organizations use it for transactional databases. With its limited metadata, block storage is able to deliver the ultra-low latency required for high-performance workloads and latency sensitive applications like databases. [...] Cloud storage has several use cases in application management, data management, and business continuity. Let\u2019s consider some examples below.\n\n### Analytics and data lakes\n\nTraditional on-premises storage solutions can be inconsistent in their cost, performance, and scalability \u2014 especially over time. Analytics demand large-scale, affordable, highly available, and secure storage pools that are commonly referred to as data lakes. [...] Backup and disaster recovery are critical for data protection and accessibility, but keeping up with increasing capacity requirements can be a constant challenge. Cloud storage brings low cost, high durability, and extreme scale to data backup and recovery solutions. Embedded data management policies can automatically migrate data to lower-cost storage based on frequency or timing settings, and archival vaults can be created to help comply with legal or regulatory requirements. These benefits",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine high-performing storage solutions",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 2615,
+   "rerank_score": 0.22139315,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "An AWS marketing-style explainer that introduces object, file and block storage generically. It never compares S3, EBS and EFS by name and does not cover EBS volume types or S3 transfer acceleration, so it is only useful background for a beginner."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What is Cloud Storage?",
+    "What is cloud storage?",
+    "Why is cloud storage important?",
+    "Cost effectiveness",
+    "Increased agility",
+    "Faster deployment",
+    "Efficient data management",
+    "Virtually unlimited scalability",
+    "Business continuity",
+    "How does cloud storage work?",
+    "What are the types of cloud storage?",
+    "Object storage",
+    "File storage",
+    "Block storage",
+    "What cloud storage requirements should you consider?",
+    "Durability and availability",
+    "Security",
+    "What are cloud storage use cases?",
+    "Analytics and data lakes",
+    "Backup and disaster recovery",
+    "Software test and development",
+    "Cloud data migration",
+    "Compliance",
+    "Cloud-native application storage",
+    "Archive",
+    "Hybrid cloud storage",
+    "Database storage",
+    "ML and IoT",
+    "Is cloud storage secure?",
+    "How can AWS help with your cloud storage needs?"
+   ],
+   "excerpt": "What is Cloud Storage? What is cloud storage? Cloud storage is a cloud computing model that enables storing data and files on the internet through a cloud computing provider that you access either through the public internet or a dedicated private network connection. The provider securely stores, manages, and maintains the storage servers, infrastructure, and network to ensure you have access to the data when you need it at virtually unlimited scale, and with elastic capacity. Cloud storage removes the need to buy and manage your own data storage infrastructure, giving you agility, scalability, and durability, with any time, anywhere data access. Why is cloud storage important? Cloud storage delivers cost-effective, scalable storage. You no longer need to worry about running out of capacity, maintaining storage area networks (SANs), replacing failed devices, adding infrastructure to scale up with demand, or operating underutilized hardware when demand decreases. Cloud storage is elastic, meaning you scale up and down with demand and pay only for what you use. It is a way for organizations to save data securely online so that it can be accessed anytime from any location by those with permission. Whether you are a small business or a large enterprise, cloud storage can deliver the agility, cost savings, security, and simplicity to focus on your core business growth. For small businesses, you no longer have to worry about devoting valuable resources to manage storage yourself, and cloud storage gives you the ability to scale as the business grows. For large"
+  },
+  {
+   "index": 19,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/best-practice-9.2-identify-evaluate-available-storage-options.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/best-practice-9.2-identify-evaluate-available-storage-options.html",
+   "title": "Best practice 9.2 \u2013 Identify and evaluate the available storage options for your compute solution - Data Analytics Lens",
+   "snippet": "# Best practice 9.2 \u2013 Identify and evaluate the available storage options for your compute solution\n\nMany AWS data analytics services allow you to use more than one type of storage. For example, Amazon Redshift allows access to data stored in the compute nodes in addition to data stored in Amazon S3. When performing research on each data analytics service, evaluate relevant storage options to determine the most performance efficient solution that meets business requirements. [...] ## Suggestion 9.2.1 \u2013 Review the available storage options for the analytics services being considered\n\nThere are often multiple storage options available for each service, each offering different characteristics and potentially performance benefits. It is important to review these available options and determine which may best fit your requirements.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Determine high-performing storage solutions",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.18768327,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 19, score 0.188"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html",
+   "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html",
+   "rank": 1,
+   "final_score": 0.74,
+   "score_parts": {
+    "rerank": 0.165,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+   "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+   "rank": 2,
+   "final_score": 0.6814,
+   "score_parts": {
+    "rerank": 0.2314,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/compare/the-difference-between-block-file-object-storage",
+   "url": "https://aws.amazon.com/compare/the-difference-between-block-file-object-storage",
+   "rank": 3,
+   "final_score": 0.6718,
+   "score_parts": {
+    "rerank": 0.0968,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/what-is/cloud-storage",
+   "url": "https://aws.amazon.com/what-is/cloud-storage",
+   "rank": 4,
+   "final_score": 0.5164,
+   "score_parts": {
+    "rerank": 0.0664,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 1 more resources (minimum 5)",
+  "objectives not covered: Choose an EBS volume type (gp3, io2, st1, sc1); Speed up S3 transfers with multipart upload and Transfer Acceleration"
+ ],
+ "retrieval_errors": []
+}

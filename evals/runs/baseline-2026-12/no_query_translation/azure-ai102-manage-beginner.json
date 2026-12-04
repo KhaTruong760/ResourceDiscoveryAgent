@@ -1,0 +1,860 @@
+{
+ "case": "azure-ai102-manage-beginner",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "c659db6d-efb9-4bdd-931b-94dda44572d3",
+  "input": {
+   "certification_id": 3,
+   "certification_slug": "azure-ai-102",
+   "certification_name": "Microsoft Azure AI Engineer Associate (AI-102)",
+   "exam_domain_id": 20,
+   "exam_domain_name": "Manage, monitor and secure an Azure AI service",
+   "learning_objectives": [
+    "Provision an Azure AI services resource and manage its keys",
+    "Authenticate with Microsoft Entra ID and managed identities",
+    "Monitor an AI service with diagnostic logs and Azure Monitor"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:16:57.582562Z",
+  "finished_at": "2026-12-03T05:17:12.229609Z",
+  "queries": [
+   {
+    "text": "Microsoft Azure AI Engineer Associate (AI-102) Manage, monitor and secure an Azure AI service for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Manage, monitor and secure an Azure AI service",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 19,
+   "after_rerank": 15,
+   "after_fetch": 11,
+   "after_extract": 8,
+   "after_near_dup": 8,
+   "after_judge": 4,
+   "selected": 2
+  },
+  "rejections": {
+   "https://futureacad.com/certifications/microsoft-certified-azure-ai-engineer-associate-ai-102": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "https://www.pluralsight.com/courses/azure-ai-engineer-associate-ai-102-azure-ai-fundamentals-planning-and-management": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "https://www.sendowl.com/s/ai-102-microsoft-azure-ai-engineer-associate": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A course-listing marketing page advertising paid practice tests that boast \"350+ latest exam questions\" closely mirroring the real exam. Its sample questions look like reproduced real exam items (exam-dump style), which violates certification agreements. It does not teach key management, Entra ID authentication or monitoring."
+   },
+   "https://github.com/kennethleungty/Azure-AI-Engineer-Associate-Notes": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a GitHub README that lists the Microsoft Learn learning paths and links to PDF notes. It only mentions provisioning, securing and monitoring in passing and does not itself teach keys, Entra ID authentication or diagnostic logging."
+   },
+   "https://kloudsaga.com/2024/10/04/ai-102-microsoft-azure-ai-engineer-associate-guide": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a general AI-102 exam overview: roles, salary claims, the skills outline, exam details and FAQs, plus a link to a paid practice test. It only lists the 'manage, monitor and secure' skills as bullet points and doesn't teach provisioning, key management, Entra ID authentication or monitoring."
+   },
+   "https://pluralsight.com/paths/azure-ai-engineer-associate-ai-102": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "https://www.pluralsight.com/paths/azure-ai-engineer-associate-ai-102": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://pluralsight.com/paths/azure-ai-engineer-associate-ai-102 (query 'Microsoft Azure AI Engineer Associate (AI-102) Manage, monitor and secure an Azure AI service for beginners')"
+   },
+   "https://github.com/mkader/Azure-AI-Engineer-Associate": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "82 words, need 300"
+   },
+   "https://certwizard.com/microsoft/azure-ai-engineer": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://pluralsight.com/courses/ai-102-azure-ai-engineer-exam-preparation": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "246 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-artificial-intelligence-security": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 19, score 0.160"
+   },
+   "https://learn.microsoft.com/en-us/training/modules/protect-govern-ai-ready-infrastructure-azure": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "199 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/azure/defender-for-cloud/recommendations-reference-ai": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.584; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/foundry/concepts/observability": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 19, score 0.116"
+   },
+   "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Vendor overview of Azure AI Content Safety features, which belong to a different AI-102 domain (responsible AI and content moderation). It has only a brief Security section mentioning Entra ID, managed identity and role assignment, too thin to teach the authentication objective, and nothing on keys or Azure Monitor diagnostic logs."
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/5966351/azure-ai-foundry-modified-abuse-monitoring-eu-data": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 19, score 0.069"
+   },
+   "https://learn.microsoft.com/en-us/azure/foundry/responsible-use-of-ai-overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 19, score 0.153"
+   },
+   "https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-compliance-security": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.600; already 2 from learn.microsoft.com"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/azure/security/fundamentals/ai-security-best-practices",
+   "https://learn.microsoft.com/en-sg/answers/questions/5935995/how-do-i-secure-my-azure-ai-foundry-deployed-model"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 3 more resources (minimum 5)"
+  ],
+  "llm_input_tokens": 37186,
+  "llm_output_tokens": 1421,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.132492,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://futureacad.com/certifications/microsoft-certified-azure-ai-engineer-associate-ai-102",
+   "url_canonical": "https://futureacad.com/certifications/microsoft-certified-azure-ai-engineer-associate-ai-102",
+   "title": "Microsoft Certified Azure AI Engineer Associate AI-102",
+   "snippet": "Design and Implement a Microsoft Azure AI Solution. * Microsoft Certified: Azure AI Engineer Associate - AI 102 aligned training. The Azure AI certification course prepares you for Microsoft\u2019s Azure AI Engineer Associate exam AI-102. It covers Azure services like language, speech and translation, OpenAI, prompt engineering, responsible generative AI, and more. * Microsoft Certified: Azure AI Engineer Associate - AI-102 aligned training. * Azure AI Solution Design & Deployment. * Generative AI with Azure OpenAI & AI Foundry. 1. Plan and manage an Azure AI solution (20\u201325%). * **Select the appropriate Azure AI services**. + Select the appropriate service for a generative AI solution. * **Plan, create and deploy an Azure AI service**. + Create an Azure AI resource. * **Manage, monitor, and secure an Azure AI service**. + Monitor an Azure AI resource. + Manage costs for Azure AI services. + Manage authentication for an Azure AI Service resource. 2. Implement generative AI solutions (15\u201320%). * **Build generative AI solutions with Azure AI Foundry**. + Deploy the appropriate generative AI model for your use case. + Implement orchestration of multiple generative AI models. + Create an agent with the Azure AI Agent Service. + Extract text from images using Azure AI Vision. + Translate text and documents by using the Azure AI Translator service. + Implement text-to-speech and speech-to-text using Azure AI Speech. + Implement custom speech solutions with Azure AI Speech. + Implement intent and keyword recognition with Azure AI Speech. + Translate speech-to-speech and speech-to-text by using the Azure AI Speech service. * **Implement an Azure AI Search solution**. * **Implement an Azure AI Document Intelligence solution**. * **Extract information with Azure AI Content Understanding**. + Process and ingest documents, images, videos, and audio with Azure AI Content Understanding. ## Azure AI Certification FAQs. Do I need prior AI knowledge to join this course? No, the course starts with foundational concepts and gradually progresses to advanced Azure AI implementations. Yes, the course includes lab-based learning with real Azure tools and SDKs. Can non-AI professionals take this course? Yes, the curriculum includes building with Azure OpenAI, prompt engineering, and deploying generative models like GPT and DALL-E.",
+   "domain": "futureacad.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Manage, monitor and secure an Azure AI service for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.81025416,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://www.pluralsight.com/courses/azure-ai-engineer-associate-ai-102-azure-ai-fundamentals-planning-and-management",
+   "url_canonical": "https://pluralsight.com/courses/azure-ai-engineer-associate-ai-102-azure-ai-fundamentals-planning-and-management",
+   "title": "Azure AI Engineer Associate (AI-102): Azure AI Fundamentals, Planning, and Management",
+   "snippet": "Title: Azure AI Engineer Associate (AI-102): Azure AI Fundamentals, Planning, and Management\n# Azure AI Engineer Associate (AI-102): Azure AI Fundamentals, Planning, and Management. Learn the key concepts and technologies required to pass the Azure AI Fundamentals, Planning and Management module of the AI-102 exam. Access this course and other top-rated tech content with one of our business plans. Access this course and other top-rated tech content with one of our individual plans. ##### Azure AI Engineer Associate (AI-102): Azure AI Fundamentals, Planning, and Management. # Azure AI Engineer Associate (AI-102): Azure AI Fundamentals, Planning, and Management. Learn the key concepts and technologies required to pass the Azure AI Fundamentals, Planning and Management module of the AI-102 exam. Access this course and other top-rated tech content with one of our business plans. Access this course and other top-rated tech content with one of our individual plans. ###### Azure AI Engineer Associate (AI-102): Azure AI Fundamentals, Planning, and Management. Azure AI Engineer Associate (AI-102): Azure AI Fundamentals, Planning, and Management. Azure AI Engineer Associate (AI-102): Decision Support Solutions. Azure AI Engineer Associate (AI-102): Computer Vision Solutions. Azure AI Engineer Associate (AI-102): Natural Language Processing Solutions. Azure AI Engineer Associate (AI-102): Knowledge Mining and Document Intelligence Solutions. Azure AI Engineer Associate (AI-102): Generative AI Solutions. Azure AI Engineer Associated (AI-102): Exam Preparation. In this course, Azure AI Engineer Associate (AI-102): Azure AI Fundamentals, Planning, and Management, you\u2019ll learn to prepare yourself for the AI-102 exam and the skills required. First, you\u2019ll explore the different AI services and how to select the right one for your use case. Next, you\u2019ll discover how to plan and deploy AI services. Finally, you\u2019ll learn how to manage and monitor AI services. When you\u2019re finished with this course, you\u2019ll have the skills and knowledge of Azure AI fundamentals needed to successfully pass the Azure AI Fundamentals, Planning and Management module of the AI 102 exam. ### Select the Appropriate Azure AI Service 1h 1m 43s. ### Plan, Create, and Deploy an Azure AI Service 43m 17s. ### Manage, Monitor, and Secure an Azure AI Service 1h 13m 8s. John Savill - Pluralsight course - Azure AI Engineer Associate (AI-102): Azure AI Fundamentals, Planning, and Management.",
+   "domain": "pluralsight.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Manage, monitor and secure an Azure AI service for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7286136,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://www.sendowl.com/s/ai-102-microsoft-azure-ai-engineer-associate",
+   "url_canonical": "https://sendowl.com/s/ai-102-microsoft-azure-ai-engineer-associate",
+   "title": "The best Ai 102 Microsoft Azure Ai Engineer Associate courses on the web",
+   "snippet": "Integrate Azure AI services into a continuous integration and continuous delivery (CI/CD) pipeline  Plan and implement a container deployment Manage, monitor, and secure an Azure AI service  Monitor an Azure AI resource  Manage costs for Azure AI services  Manage and protect account keys  Manage authentication for an Azure AI Service resource Implement AI solutions responsibly  Implement content moderation solutions  Configure responsible AI insights, including content safety  Implement [...] deployment Manage, monitor, and secure an Azure AI service  Configure diagnostic logging  Monitor an Azure AI resource  Manage costs for Azure AI services  Manage account keys  Protect account keys by using Azure Key Vault  Manage authentication for an Azure AI Service resource  Manage private communications Implement content moderation solutions (10\u201315%) Create solutions for content delivery  Implement a text moderation solution with Azure AI Content Safety  Implement an image moderation [...] security for a Cognitive Services solution \uf0b7 manage Cognitive Services account keys \uf0b7 manage authentication for a resource \uf0b7 secure Cognitive Services by using Azure Virtual Network \uf0b7 plan for a solution that meets responsible AI principles Create a Cognitive Services resource \uf0b7 create a Cognitive Services resource \uf0b7 configure diagnostic logging for a Cognitive Services resource \uf0b7 manage Cognitive Services costs \uf0b7 monitor a cognitive service \uf0b7 implement a privacy policy in Cognitive Services",
+   "domain": "sendowl.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Manage, monitor and secure an Azure AI service for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 13932,
+   "rerank_score": 0.818055,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A course-listing marketing page advertising paid practice tests that boast \"350+ latest exam questions\" closely mirroring the real exam. Its sample questions look like reproduced real exam items (exam-dump style), which violates certification agreements. It does not teach key management, Entra ID authentication or monitoring."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A course-listing marketing page advertising paid practice tests that boast \"350+ latest exam questions\" closely mirroring the real exam. Its sample questions look like reproduced real exam items (exam-dump style), which violates certification agreements. It does not teach key management, Entra ID authentication or monitoring."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "*** Course has been updated as per the latest official exam update of 30th April, 2025 *** NOTE: Most of the code samples in the course are in C#. Welcome to the Azure AI Engineer Associate AI-102 - Practice Test Course! Are you preparing for the Azure AI Engineer Associate (AI-102) certification exam? This course is designed to help you succeed by providing high-quality practice tests that closely mirror the real exam. What You'll Get: * 350+ Latest exam questions with detailed explanations to each answer (includes case study questions) * Realistic Exam Simulation: My practice tests are designed to reflect the format, style, and difficulty of the official Azure AI Engineer Associate exam. This ensures you get a realistic testing experience. * Comprehensive Coverage: The practice tests cover all the domains and objectives of the AI-102 exam, including : * Plan and manage an Azure AI solution * Implement generative AI solutions * Implement an agentic solution * Implement computer vision solutions * Implement natural language processing solutions * Implement knowledge mining and information extraction solutions * Detailed Explanations: Each question comes with a detailed explanation to help you understand the concepts and reasoning behind the correct answers. This is crucial for deepening your knowledge and ensuring you're fully prepared. For each question, I have explained why an answer is correct and have also explained why other options are incorrect. You will also find supporting reference links for a quick read. * Variety of Questions: You'll find a mix"
+  },
+  {
+   "index": 3,
+   "url": "https://github.com/kennethleungty/Azure-AI-Engineer-Associate-Notes",
+   "url_canonical": "https://github.com/kennethleungty/Azure-AI-Engineer-Associate-Notes",
+   "title": "GitHub - kennethleungty/Azure-AI-Engineer-Associate-Notes: Study Notes for Microsoft Azure AI Engineer Associate Examination (AI-102) \u00b7 GitHub",
+   "snippet": "Learning Path 1: Get started with Azure AI Services\n  + Azure AI Services is a collection of services that are building blocks of AI functionality you can integrate into your applications.\n  + In this learning path, you'll learn how to provision, secure, monitor, and deploy Azure AI Services resources and use them to build intelligent solutions.\n Learning Path 2: Create computer vision solutions with Azure AI Vision [...] ## Course Synopsis\n\nThis course was designed for software engineers concerned with building, managing and deploying AI solutions that leverage Azure AI Services, Azure AI Search, and Azure OpenAI.\n\nThey are familiar with C# or Python and have knowledge on using REST-based APIs to build computer vision, language analysis, knowledge mining, intelligent search, and generative AI solutions on Azure.\n\n## To-Do [...] ### Overview\n\nAs a Microsoft Azure AI engineer, you build, manage, and deploy AI solutions that leverage Azure AI.\n\nYour responsibilities include participating in all phases of AI solutions development, including:\n\n Requirements definition and design\n Development\n Deployment\n Integration\n Maintenance\n Performance tuning\n Monitoring",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Manage, monitor and secure an Azure AI service for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-04-10T00:00:00+00:00",
+   "word_count": 523,
+   "rerank_score": 0.81979275,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a GitHub README that lists the Microsoft Learn learning paths and links to PDF notes. It only mentions provisioning, securing and monitoring in passing and does not itself teach keys, Entra ID authentication or diagnostic logging."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a GitHub README that lists the Microsoft Learn learning paths and links to PDF notes. It only mentions provisioning, securing and monitoring in passing and does not itself teach keys, Entra ID authentication or diagnostic logging."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Study Notes for Microsoft Azure AI Engineer Associate Examination (AI-102) - Sharing the notes that I used as part of my revision for the AI-102 exam (passed on first attempt in Jan 2025) - Compilations based on self-directed lessons from Microsoft Learn - Designing and Implementing a Microsoft Azure AI Solution - Learning Path 1: Get started with Azure AI Services - Azure AI Services is a collection of services that are building blocks of AI functionality you can integrate into your applications. - In this learning path, you'll learn how to provision, secure, monitor, and deploy Azure AI Services resources and use them to build intelligent solutions. - Learning Path 2: Create computer vision solutions with Azure AI Vision - Computer vision is an area of artificial intelligence that deals with visual perception. Azure AI Vision includes multiple services that support common computer vision scenarios. - Learning Path 3: Develop natural language processing solutions with Azure AI Services - Natural language processing (NLP) solutions use language models to interpret the semantic meaning of written or spoken language. You can use the Language Understanding service to build language models for your applications. - Learning Path 4: Implement knowledge mining solutions with Azure AI Search - Do you have information locked up in structured and unstructured data sources? Using Azure AI Search, you can extract key insights from this data, and enable applications to search and analyze them. - Learning Path 5: Develop solutions with Azure AI Document Intelligence - In"
+  },
+  {
+   "index": 4,
+   "url": "https://kloudsaga.com/2024/10/04/ai-102-microsoft-azure-ai-engineer-associate-guide",
+   "url_canonical": "https://kloudsaga.com/2024/10/04/ai-102-microsoft-azure-ai-engineer-associate-guide",
+   "title": "AI 102 \u2013 Microsoft Azure AI Engineer Associate Master Guide \u2013 KloudSaga",
+   "snippet": "Title: AI 102 \u2013 Microsoft Azure AI Engineer Associate Master Guide \u2013 KloudSaga\nAI 102 - Microsoft Azure AI Engineer Associate Master Guide. AI 102 Certification | AI-102 | Azure. This article includes all the necessary information you need to know before taking the AI 102 \u2013 Microsoft Azure AI Engineer Associate Certification exam. The **AI 102\u00a0certification** exam\u00a0evaluates\u00a0the candidate**\u2018**s knowledge in Designing and Implementing Microsoft Azure AI Solutions. Preparing for **Microsoft AI-102 Certification** helps you to expand your real-world knowledge of diverse machine learning (ML) and **artificial intelligence (AI)** workloads, and how that can be implemented with Azure AI. What are Azure AI Engineer\u2019s roles and responsibilities? * As a Microsoft Azure AI engineer, You need to use the Microsoft Bot Framework, Azure Cognitive Search and Azure Cognitive Services, you develop, manage, and deploy AI solutions. * You collaborate with solution architects, using your skills to bring their vision to life. * You use REST-based APIs and SDKs to develop your natural language processing (NLP), computer vision, knowledge mining, and conversational AI solutions on Azure. According to a recent survey, the global Artificial Intelligence (AI) market is predicted to cross $1812 billion by 2030, indicating that the world is preparing for an AI-driven future. The Microsoft Certified \u2013 Azure AI Engineer Associate course is ideal for experienced programmers who wish to develop AI-infused applications leveraging Azure services. * You will learn how to plan, build, and manage knowledge mining, conversational AI, computer vision, and natural language processing solutions on Azure by obtaining the certification. * By earning the AI-102 certification, you can demonstrate to employers your capability to develop AI solutions on Azure. * This will qualify you with the skills to land high-paying positions as a Microsoft-certified Azure AI Engineer Associate. ### **AI-102 Azure Exam** Skills. Azure AI 102 Certification Learning Path. * ***Plan and manage an Azure AI solution (15\u201320%)***. - Select the proper service for a computer vision solution. - Find the appropriate service for a document intelligence solution. - Choose the right service, to implement a knowledge-mining solution. + **Plan, create and deploy an Azure AI service**. - Create an Azure AI resource. + **Implement and manage a language understanding model by using Azure AI-Language**.",
+   "domain": "kloudsaga.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Manage, monitor and secure an Azure AI service for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2024-10-04T00:00:00+00:00",
+   "word_count": 2005,
+   "rerank_score": 0.74652773,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a general AI-102 exam overview: roles, salary claims, the skills outline, exam details and FAQs, plus a link to a paid practice test. It only lists the 'manage, monitor and secure' skills as bullet points and doesn't teach provisioning, key management, Entra ID authentication or monitoring."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a general AI-102 exam overview: roles, salary claims, the skills outline, exam details and FAQs, plus a link to a paid practice test. It only lists the 'manage, monitor and secure' skills as bullet points and doesn't teach provisioning, key management, Entra ID authentication or monitoring."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AI 102 \u2013 Microsoft Azure AI Engineer Associate Master Guide",
+    "What are Azure AI Engineer\u2019s roles and responsibilities?",
+    "Why is learning AI important?",
+    "Key Advantages of AI 102 Certification",
+    "AI-102 Azure Exam Skills",
+    "What are the prerequisites of the AI-102 Exam?",
+    "Exam Details Microsoft Azure AI Engineer Certification",
+    "How to Prepare for the AI-102 Exam?",
+    "Who Should Get AI102 Certification?",
+    "Frequently Asked Questions",
+    "What is the passing score for the AI102 certification exam?",
+    "Are the AI-102 exam objectives subject to change?",
+    "Is hands-on experience necessary to pass the AI102 exam?",
+    "Is the AI 102 exam hard?",
+    "What is difference between AI-100 and AI-102?",
+    "Should I take AI 900 before AI 102?",
+    "What is the exam Retake Policy?"
+   ],
+   "excerpt": "AI 102 \u2013 Microsoft Azure AI Engineer Associate Master Guide This article includes all the necessary information you need to know before taking the AI 102 \u2013 Microsoft Azure AI Engineer Associate Certification exam. The AI 102 certification exam evaluates the candidate\u2018s knowledge in Designing and Implementing Microsoft Azure AI Solutions. Preparing for Microsoft AI-102 Certification helps you to expand your real-world knowledge of diverse machine learning (ML) and artificial intelligence (AI) workloads, and how that can be implemented with Azure AI. What are Azure AI Engineer\u2019s roles and responsibilities? - As a Microsoft Azure AI engineer, You need to use the Microsoft Bot Framework, Azure Cognitive Search and Azure Cognitive Services, you develop, manage, and deploy AI solutions. - You are involved in all stages from requirements definition and design down to an AI solution\u2019s development, maintenance, deployment, monitoring, and performance optimization. - You collaborate with solution architects, using your skills to bring their vision to life. - You work with IoT experts, data scientists, data engineers, and AI developers on end-to-end AI projects to design full-fledged AI solutions. - You use REST-based APIs and SDKs to develop your natural language processing (NLP), computer vision, knowledge mining, and conversational AI solutions on Azure. Why is learning AI important? According to a recent survey, the global Artificial Intelligence (AI) market is predicted to cross $1812 billion by 2030, indicating that the world is preparing for an AI-driven future. The future demand for Artificial Intelligence (AI) is expected to grow exponentially,"
+  },
+  {
+   "index": 5,
+   "url": "https://pluralsight.com/paths/azure-ai-engineer-associate-ai-102",
+   "url_canonical": "https://pluralsight.com/paths/azure-ai-engineer-associate-ai-102",
+   "title": "Microsoft Certified: Azure AI Engineer Associate (AI-102)",
+   "snippet": "Title: Microsoft Certified: Azure AI Engineer Associate (AI-102)\n* Courses Learn from the best with 6,500+ expert-led courses. * Learning paths Go from foundation to expert with curated learning journeys. * Certification prep Get test-ready with practice exams and certification paths. * Hands-on labs Test skills with 2,500+ real-world scenarios. * Sandboxes Practice skills freely and explore tools in a secure virtual environment. * Iris AI Your AI assistant throughout the learning journey. * ProServ for Pluralsight Set your org up for success with expert service consultants. * AI Academy Pragmatic AI skills for business professionals. * AI Ready Production-ready AI skills for software and DevOps teams. * Cloud Ready Structured cloud learning, from fundamentals to specialization. A Cloud Guru courses and labs. Hands-on labs   Sandboxes   Iris AI. AI Academy   AI Ready   Cloud Ready   Secure Ready   Instructor-led training. A Cloud Guru courses and labs   Security+   Data+   Complete. To access this path, purchase a license for the corresponding library.* AI. # Microsoft Certified: Azure AI Engineer Associate (AI-102). Design and implement an Azure AI solution using Azure AI services, Azure AI Search, and Azure Open AI. ###### Azure AI Engineering Associate (AI-102). There are 7 courses in this path: - Azure AI Engineer Associate (AI-102): Azure AI Fundamentals, Planning, and Management - Azure AI Engineer Associate (AI-102): Content Moderation Solutions - Azure AI Engineer Associate (AI-102): Computer Vision Solutions - Azure AI Engineer Associate (AI-102): Natural Language Processing Solutions - Azure AI Engineer Associate (AI-102): Knowledge Mining and Document Intelligence Solutions - Azure AI Engineer Associate (AI-102): Generative AI Solutions - Azure AI Engineer Associate (AI-102): Exam Preparation. ###### Azure AI Engineer Associate (AI-102): Computer Vision Solutions. ###### Microsoft Certified: Azure Azure AI Engineer Associate (AI-102): Exam Preparation. ##### Try this certification path for free. Access this certification path and other top-rated tech content with a free trial. Build confidence to ace your certification exam with a variety of prep tools, including video courses, labs, and practice exams. * Implement generative AI solutions (10\u201315%). * You should be able to use Representational State Transfer (REST) APIs and SDKs to build secure image processing, video processing, natural language processing, knowledge mining, and generative AI solutions on Azure. * Microsoft Certified: Azure AI Fundamentals (AI-900).",
+   "domain": "pluralsight.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Manage, monitor and secure an Azure AI service for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6690754,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://www.pluralsight.com/paths/azure-ai-engineer-associate-ai-102",
+   "url_canonical": "https://pluralsight.com/paths/azure-ai-engineer-associate-ai-102",
+   "title": "Microsoft Certified: Azure AI Engineer Associate (AI-102)",
+   "snippet": "Exam domains:\n Plan and manage an Azure AI solution (15\u201320%)\n Implement content moderation solutions (10\u201315%)\n Implement computer vision solutions (15\u201320%)\n Implement natural language processing solutions (30\u201335%)\n Implement knowledge mining and document intelligence solutions (10\u201315%)\n Implement generative AI solutions (10\u201315%)\n\nPrerequisites [...] Prerequisites\n\n As an Azure AI engineer, you have experience developing solutions that use languages such as:\n Python\n C#\n You should be able to use Representational State Transfer (REST) APIs and SDKs to build secure image processing, video processing, natural language processing, knowledge mining, and generative AI solutions on Azure. You should:\n Understand the components that make up the Azure AI portfolio and the available data storage options.\n Be able to apply responsible AI principles. [...] Practice exam\n\nDesign and implement an Azure AI solution using Azure AI services, Azure AI Search, and Azure Open AI.\n\nGet started\n\n##### Content in this path\n\n###### Azure AI Engineering Associate (AI-102)",
+   "domain": "pluralsight.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Manage, monitor and secure an Azure AI service for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://pluralsight.com/paths/azure-ai-engineer-associate-ai-102 (query 'Microsoft Azure AI Engineer Associate (AI-102) Manage, monitor and secure an Azure AI service for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://github.com/mkader/Azure-AI-Engineer-Associate",
+   "url_canonical": "https://github.com/mkader/Azure-AI-Engineer-Associate",
+   "title": "GitHub - mkader/Azure-AI-Engineer-Associate: Microsoft Certified: Azure AI Engineer Associate Exam AI-102: Designing and Implementing a Microsoft Azure AI Solution \u00b7 GitHub",
+   "snippet": "Title: GitHub - mkader/Azure-AI-Engineer-Associate: Microsoft Certified: Azure AI Engineer Associate Exam AI-102: Designing and Implementing a Microsoft Azure AI Solution \u00b7 GitHub\n## Navigation Menu. You signed in with another tab or window. Reload to refresh your session. You switched accounts on another tab or window. mkader   /  **Azure-AI-Engineer-Associate**  Public. * Notifications  You must be signed in to change notification settings. ## Latest commit. ## History. ## Folders and files. | Name | Name | Last commit message | Last commit date |. | 01.Prepare for AI engineering.MD | 01.Prepare for AI engineering.MD |  |  |. | 02.Provision and manage Azure AI Services.MD | 02.Provision and manage Azure AI Services.MD |  |  |. | 03.Process and translate text with Azure AI Services.MD | 03.Process and translate text with Azure AI Services.MD |  |  |. | 03.exercise.PNG | 03.exercise.PNG |  |  |. | 04.Process and Translate Speech with Azure AI Speech Services.MD | 04.Process and Translate Speech with Azure AI Speech Services.MD |  |  |. | 05.1.Model performance.PNG | 05.1.Model performance.PNG |  |  |. | 05.1.Testing performance.PNG | 05.1.Testing performance.PNG |  |  |. | 05.2.confusion\\_matrix.PNG | 05.2.confusion\\_matrix.PNG |  |  |. | 05.3.Testing\\_deployments.PNG | 05.3.Testing\\_deployments.PNG |  |  |. | 05.4\\_Production\\_url.PNG | 05.4\\_Production\\_url.PNG |  |  |. | 05.Create a Language Understanding solution with Azure AI Language.MD | 05.Create a Language Understanding solution with Azure AI Language.MD |  |  |. | 06.1.Location indent.PNG | 06.1.Location indent.PNG |  |  |. | 06.Build a question answering solution.MD | 06.Build a question answering solution.MD |  |  |. ## Repository files navigation. # Azure-AI-Engineer-Associate. * Microsoft Certified: Azure AI Engineer Associate. * Exam AI-102: Designing and Implementing a Microsoft Azure AI Solution. * Clone the repository for this course -. * Start VSC -> Open the palette (SHIFT+CTRL+P) and run a Git: Clone -> enter clone url -> Open the folder. * Create Azure AI Service Resource (for example Language service). 1. Portal -> search for language service -> create OR. 2. Portal -> search for Azure AI services -> Select language service -> create. Microsoft Certified: Azure AI Engineer Associate Exam AI-102: Designing and Implementing a Microsoft Azure AI Solution. ### Topics. ### Resources. ### Stars. ### Watchers. ### Forks. You can\u2019t perform that action at this time.",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Manage, monitor and secure an Azure AI service for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": 82,
+   "rerank_score": 0.63939893,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "82 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": "- Microsoft Certified: Azure AI Engineer Associate - Exam AI-102: Designing and Implementing a Microsoft Azure AI Solution - Clone the repository for this course - https://github.com/MicrosoftLearning/AI-102-AIEngineer - Start VSC -> Open the palette (SHIFT+CTRL+P) and run a Git: Clone -> enter clone url -> Open the folder - Create Azure AI Service Resource (for example Language service) - Portal -> search for language service -> create OR - Portal -> search for Azure AI services -> Select language service -> create"
+  },
+  {
+   "index": 8,
+   "url": "https://certwizard.com/microsoft/azure-ai-engineer",
+   "url_canonical": "https://certwizard.com/microsoft/azure-ai-engineer",
+   "title": "AI-102 Azure AI Engineer Associate \u2013 Guaranteed Pass Exam Help",
+   "snippet": "Title: AI-102 Azure AI Engineer Associate \u2013 Guaranteed Pass Exam Help\n# Microsoft Certified: Azure AI Engineer Associate. Why waste months studying when you can get **Microsoft Azure AI Engineer Associate (AI-102)** certified in just **3 days**? With **CertWizard\u2019s AI-102 exam proxy service**, certified experts take your **online proctored or test center exam** for you. **AI-102** Designing and Implementing a Microsoft Azure AI Solution. ## Microsoft Azure AI Engineer Associate (AI-102) \u2013 Guaranteed Pass in 3 Days. **Want to pass the Microsoft AI-102 exam quickly?** With CertWizard\u2019s *Azure AI Engineer Associate exam help*, you can achieve your **Azure AI Engineer certification** in just **3 days**. * \u2705 100% AI-102 pass guarantee \u2013 or full refund. * \ud83d\udcbb Secure *AI-102 proxy exam* (**online proctored** or Microsoft test center). #### Get Certified Now \u2013 AI-102 Guaranteed Pass. ## Why Choose the Microsoft AI-102 Certification? The **Azure AI Engineer Associate (AI-102)** credential demonstrates your ability to *build, manage, and deploy AI-powered applications* using Microsoft Azure Cognitive Services, Azure Machine Learning, and knowledge mining. AI-102 certified professionals are trusted to:. * Safe and confidential **AI-102 proxy exam service**. ## How Our AI-102 Exam Pass Service Works. 1. **Submit your details** \u2013 exam code AI-102, your name, and contact info. 3. **Certified experts take the exam for you** (*pay someone to pass AI-102*). * \u2705 Secure *AI-102 proxy exam assistance*. ## AI-102 Certification Benefits \u2013 Career & Salary. With the AI-102 you can:. * Boost your resume with a **Microsoft AI certification**. Can I pass AI-102 without studying? Yes. With CertWizard\u2019s **AI-102 proxy exam service**, you can *pass AI-102 without training*. Can I pay someone to take my AI-102 exam? Yes. CertWizard provides a confidential **AI-102 proxy exam service** with certified experts. You need at least 700/1000 to pass the Microsoft Azure AI Engineer Associate exam. The AI-102 exam includes 40\u201360 multiple-choice questions, lasts ~120 minutes, and is available online proctored or at a Microsoft test center. CertWizard offers a **legitimate AI-102 exam pass service** with guaranteed results. **Why spend months studying when you can get Microsoft Azure AI Engineer Associate (AI-102) certified in just 3 days?**. * \ud83d\ude80 Fastest AI-102 certification \u2013 guaranteed quick pass. #### Start Today \u2013 Get AI-102 Certified with Guaranteed Pass.",
+   "domain": "certwizard.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Manage, monitor and secure an Azure AI service for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5608546,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://pluralsight.com/courses/ai-102-azure-ai-engineer-exam-preparation",
+   "url_canonical": "https://pluralsight.com/courses/ai-102-azure-ai-engineer-exam-preparation",
+   "title": "Microsoft Certified: Azure Azure AI Engineer Associate (AI-102): Exam Preparation",
+   "snippet": "Title: Microsoft Certified: Azure Azure AI Engineer Associate (AI-102): Exam Preparation\n* Courses Learn from the best with 6,500+ expert-led courses. * Learning paths Go from foundation to expert with curated learning journeys. * Certification prep Get test-ready with practice exams and certification paths. * Hands-on labs Test skills with 2,500+ real-world scenarios. * Sandboxes Practice skills freely and explore tools in a secure virtual environment. * Iris AI Your AI assistant throughout the learning journey. * ProServ for Pluralsight Set your org up for success with expert service consultants. * AI Academy Pragmatic AI skills for business professionals. * AI Ready Production-ready AI skills for software and DevOps teams. * Cloud Ready Structured cloud learning, from fundamentals to specialization. * Secure Ready Role-aligned security skill development and validation. 1,500+ tech insiders, business leaders, and Pluralsight Authors share their predictions on what\u2019s shifting fastest and how to stay ahead. A Cloud Guru courses and labs. Hands-on labs   Sandboxes   Iris AI. AI Academy   AI Ready   Cloud Ready   Secure Ready   Instructor-led training. Artificial intelligence   Cloud   Data   IT Ops   Security   Software development   Business & professional development. A Cloud Guru courses and labs   Security+   Data+   Complete. # Microsoft Certified: Azure Azure AI Engineer Associate (AI-102): Exam Preparation. The AI-102 certification exam is designed to test your ability to build, manage, and deploy AI solutions that leverage Azure AI. Access this course and other top-rated tech content with one of our business plans. ##### Try this course for free. Access this course and other top-rated tech content with one of our individual plans. Do you want to prepare for the Microsoft Azure AI Engineer Associate Exam? In this course, Microsoft Certified: Azure Azure AI Engineer Associate (AI-102): Exam Preparation, you'll learn more about the exam and gain insight into the test-taking experience. First, you\u2019ll explore factual information about the exam and how to best prepare for it. When you\u2019re finished with this course, you\u2019ll have the skills and knowledge of the AI-102 Microsoft Azure AI Fundamentals certification exam needed to be well-prepared for the testing experience. Matthew Ulasien - Pluralsight course - Microsoft Certified: Azure Azure AI Engineer Associate (AI-102): Exam Preparation. * Microsoft Certified: Azure AI Engineer... * Microsoft Certified Azure AI Fundamentals (AI-900).",
+   "domain": "pluralsight.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Manage, monitor and secure an Azure AI service for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": 246,
+   "rerank_score": 0.69622743,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "246 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Microsoft Certified: Azure Azure AI Engineer Associate (AI-102): Exam Preparation",
+    "Microsoft Certified: Azure Azure AI Engineer Associate (AI-102): Exam Preparation",
+    "Get started today",
+    "Try this course for free",
+    "What you'll learn"
+   ],
+   "excerpt": "- Course Microsoft Certified: Azure Azure AI Engineer Associate (AI-102): Exam Preparation The AI-102 certification exam is designed to test your ability to build, manage, and deploy AI solutions that leverage Azure AI. This course will help you understand what to expect when you take the exam. - Course Microsoft Certified: Azure Azure AI Engineer Associate (AI-102): Exam Preparation The AI-102 certification exam is designed to test your ability to build, manage, and deploy AI solutions that leverage Azure AI. This course will help you understand what to expect when you take the exam. Get started today Access this course and other top-rated tech content with one of our business plans. Try this course for free Access this course and other top-rated tech content with one of our individual plans. This course is included in the libraries shown below: - AI - Cloud What you'll learn Do you want to prepare for the Microsoft Azure AI Engineer Associate Exam? In this course, Microsoft Certified: Azure Azure AI Engineer Associate (AI-102): Exam Preparation, you'll learn more about the exam and gain insight into the test-taking experience. First, you\u2019ll explore factual information about the exam and how to best prepare for it. Next, you\u2019ll go over some sample questions that are similar to what you'll see on the exam. When you\u2019re finished with this course, you\u2019ll have the skills and knowledge of the AI-102 Microsoft Azure AI Fundamentals certification exam needed to be well-prepared for the testing experience."
+  },
+  {
+   "index": 10,
+   "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/ai-security-best-practices",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/security/fundamentals/ai-security-best-practices",
+   "title": "Azure AI security best practices | Microsoft Learn",
+   "snippet": "Monitor usage with diagnostic logs. Enable diagnostic logging to track API requests, token usage, content filtering results, and errors. Send logs to Azure Monitor for analysis and alerting. For more information, see Monitor Azure OpenAI. [...] Implement responsible AI controls. Follow Microsoft's responsible AI principles for fairness, transparency, privacy, and accountability. For more information, see Microsoft Responsible AI Standard.\n Maintain audit trails. Enable auditing for AI services: Microsoft Purview Audit captures Copilot interactions, Azure Monitor tracks Azure AI service usage, and Defender for Cloud Apps monitors SaaS AI activity. For more information, see Audit log activities.\n\n## Next steps [...] Deploy only approved AI models. Use Azure Machine Learning model registry to track model provenance, verification status, and approval history. Configure automated scanning to validate model integrity and test against adversarial inputs before deployment. Deploy the \"[Preview]: Azure Machine Learning Deployments should only use approved Registry Models\" Azure Policy to enforce governance. For more information, see Model management and deployment.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage, monitor and secure an Azure AI service",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-08-24T00:00:00+00:00",
+   "word_count": 1293,
+   "rerank_score": 0.42477044,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Authenticate with Microsoft Entra ID and managed identities",
+     "Monitor an AI service with diagnostic logs and Azure Monitor"
+    ],
+    "reason": "Microsoft's own best-practice checklist for securing Azure AI workloads. It briefly recommends managed identity over API keys and diagnostic logs sent to Azure Monitor, but mostly links out rather than teaching how. Much of it covers Defender, Purview and red teaming, which are beyond the objectives, so it works as an accurate overview rather than a how-to."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Enable visibility into AI workloads and usage",
+    "Secure Azure OpenAI Service deployments",
+    "Secure Azure AI Foundry and Azure Machine Learning",
+    "Implement AI-specific threat protection",
+    "Protect sensitive data in AI interactions",
+    "Govern AI for compliance",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. This article provides best practices for securing artificial intelligence (AI) workloads specifically in Azure. As organizations adopt AI capabilities at an unprecedented rate, security teams must proactively gain visibility into AI usage and implement appropriate controls to mitigate risks. This article focuses on Azure-specific AI security considerations. For comprehensive, platform-agnostic AI security guidance, including organizational strategy, governance frameworks, and the full AI security lifecycle, see Security for AI in the Microsoft Security documentation. This article is a companion to the AI shared responsibility model and the AI agent shared responsibility model, which explain the division of security responsibilities between you and Microsoft for AI workloads and autonomous agents. For prescriptive security controls with Azure Policy enforcement, see Microsoft Cloud Security Benchmark v2 - Artificial Intelligence Security. Enable visibility into AI workloads and usage Before you can secure AI workloads, you need visibility into what AI applications are being used and built in your organization. - Use Microsoft Defender for Cloud to discover AI workloads in your Azure environment. The Defender Cloud Security Posture Management (CSPM) plan provides AI security posture management capabilities, including discovering the generative AI Bill of Materials (AI BOM), built-in security recommendations, and attack path analysis. For more information, see AI security posture management with Defender for Cloud. - Use Microsoft Defender for Cloud Apps to discover SaaS AI applications. The"
+  },
+  {
+   "index": 11,
+   "url": "https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-artificial-intelligence-security",
+   "url_canonical": "https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-artificial-intelligence-security",
+   "title": "Microsoft cloud security benchmark v2 - Artificial Intelligence Security | Microsoft Learn",
+   "snippet": "- Internal processing validation layer: Enable AML model monitoring to track intermediate outputs and detect anomalies during inference. Integrate Azure Defender for Cloud to scan runtime environments for adversarial behavior.\n- Output filtering layer: Deploy Azure AI Content Safety to block harmful responses. Implement validation rules in Azure Functions to cross-check outputs against safety criteria. Log all inputs and outputs in Azure Monitor for traceability and compliance audits. [...] - Monitoring and governance: Configure Azure Monitor to log all agent activities (API calls, data access, execution context) in a centralized Log Analytics workspace with Azure Monitor Alerts detecting anomalies like unexpected API calls or excessive query rates. Establish security team review of the agent's manifest and permissions before deployment using Azure Policy enforcement. Schedule quarterly reviews via Azure Automation to reassess permissions. [...] - Establish approval workflows: Design multi-stage approval processes requiring security team review of model scanning results, validation of training data provenance, and business owner sign-off before production deployment authorization.\n- Maintain audit trails: Enable comprehensive logging of all model-related activities including registration attempts, approval decisions, deployment actions, and access events in Azure Monitor for compliance auditing and incident investigation.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage, monitor and secure an Azure AI service",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15972821,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 19, score 0.160"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://learn.microsoft.com/en-sg/answers/questions/5935995/how-do-i-secure-my-azure-ai-foundry-deployed-model",
+   "url_canonical": "https://learn.microsoft.com/en-sg/answers/questions/5935995/how-do-i-secure-my-azure-ai-foundry-deployed-model",
+   "title": "how do i secure my Azure AI Foundry deployed models. - Microsoft Q&A",
+   "snippet": "Securing Azure AI Foundry deployed models accessed through APIs is best handled through a layered approach. The most effective path is to begin with identity and access controls, then add network protection, monitoring, content safety and API governance based on workload sensitivity and production requirements.\n\nFollowing are the suggested approaches-\n\nAs for included vs additional-cost options\n\nFor token usage and prompt/response visibility [...] Azure Monitor can show operational and token metrics such as:\n\nThese metrics help with usage tracking and consumption analysis.\n\nHowever, Azure AI Foundry deployment metrics do not automatically provide a built-in portal view of every historical prompt and completion sent through a resource API key. Metrics show usage and performance data, not full request and response bodies by default [...] For environments that require automated key management, API keys can also be regenerated by using:\n\nIt is also worth noting that Azure AI resource API keys do not have a built-in expiration date. As a security best practice, consider:\n\nThese practices help reduce reliance on long-lived shared secrets while strengthening the overall security posture.\n\nIf the Regenerate option is still not available after following the above steps, the following checks may help identify the cause:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage, monitor and secure an Azure AI service",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2026-07-02T00:00:00+00:00",
+   "word_count": 594,
+   "rerank_score": 0.33209428,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Provision an Azure AI services resource and manage its keys"
+    ],
+    "reason": "A Microsoft Q&A answer that clearly explains regenerating and rotating Key 1/Key 2 on the underlying Azure AI Services resource. It only mentions Entra ID, managed identity and Key Vault as bullet-point best practices and does not cover monitoring. It is accurate but narrow forum content rather than a structured tutorial."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "A catalog of AI models in Microsoft Foundry that you can discover, compare, and deploy using Azure\u2019s built\u2011in tools for evaluation, fine\u2011tuning, and inference Hello @Sen0299 , Thank you for your patience while we were working on this Please check if the following response helps- API keys can be regenerated without deleting or recreating the Azure AI Foundry resource or the deployed model endpoint. The endpoint URL remains unchanged throughout the process, and only the selected API key is replaced. Azure AI resources provide two API keys (Key 1 and Key 2) specifically to support secure key rotation with minimal or no service interruption. If the Regenerate option is not visible, it is important to note that API key management is performed on the underlying Azure AI Services or Azure OpenAI resource that backs the Azure AI Foundry project. In many scenarios, the Azure AI Foundry portal allows viewing or copying the endpoint and existing API key, while key regeneration is managed from the associated Azure resource in the Azure portal. Please follow the below steps to regenerate an API key - Sign in to the Azure portal. - Open the Azure AI Services or Azure OpenAI resource associated with the Azure AI Foundry project. - Navigate to Resource Management > Keys and Endpoint. - Locate Key 1 and Key 2. - Select Regenerate for the key that needs to be rotated. The deployment, endpoint, and model remain available throughout this process. Only the selected API key changes. To help"
+  },
+  {
+   "index": 13,
+   "url": "https://learn.microsoft.com/en-us/training/modules/protect-govern-ai-ready-infrastructure-azure",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/modules/protect-govern-ai-ready-infrastructure-azure",
+   "title": "Protect and Govern AI Ready Infrastructure with Azure - Training | Microsoft Learn",
+   "snippet": "- Evaluate AI governance requirements and align them with Microsoft Foundry capabilities\n- Configure Azure Policy and role-based access controls for AI workloads\n- Implement content filtering and responsible AI safeguards using Azure AI services\n- Establish monitoring and audit trails for AI operations using Azure Monitor and Microsoft Purview\n- Apply governance best practices for model lifecycle management and data protection\n\n## Prerequisites [...] ## Prerequisites\n\n- Familiarity with Azure fundamentals, including subscriptions, resource groups, and Azure role-based access control (RBAC)\n- Basic understanding of Azure AI services and Microsoft Foundry concepts and deployment models\n- Awareness of AI governance, security, and compliance principles such as data residency and policy enforcement\n- Experience navigating the Azure portal and reviewing resource configurations, logs, and monitoring data\n\n## Get started with Azure [...] # Protect and govern AI ready infrastructure with Azure\n\nIntermediate\n\nAdministrator\n\nAI Engineer\n\nAzure\n\nDesign and deploy governed AI infrastructure by understanding governance frameworks, enforcing policies and access controls, implementing responsible AI safeguards, and completing hands-on exercises to ensure compliant, secure AI workloads.\n\n## Learning objectives\n\nIn this module, you learn to:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage, monitor and secure an Azure AI service",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 199,
+   "rerank_score": 0.42076674,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "199 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Protect and govern AI ready infrastructure with Azure",
+    "Learning objectives",
+    "Prerequisites",
+    "Get started with Azure"
+   ],
+   "excerpt": "Protect and govern AI ready infrastructure with Azure Intermediate Administrator AI Engineer Azure Design and deploy governed AI infrastructure by understanding governance frameworks, enforcing policies and access controls, implementing responsible AI safeguards, and completing hands-on exercises to ensure compliant, secure AI workloads. Learning objectives In this module, you learn to: - Evaluate AI governance requirements and align them with Microsoft Foundry capabilities - Configure Azure Policy and role-based access controls for AI workloads - Implement content filtering and responsible AI safeguards using Azure AI services - Establish monitoring and audit trails for AI operations using Azure Monitor and Microsoft Purview - Apply governance best practices for model lifecycle management and data protection Prerequisites - Familiarity with Azure fundamentals, including subscriptions, resource groups, and Azure role-based access control (RBAC) - Basic understanding of Azure AI services and Microsoft Foundry concepts and deployment models - Awareness of AI governance, security, and compliance principles such as data residency and policy enforcement - Experience navigating the Azure portal and reviewing resource configurations, logs, and monitoring data Get started with Azure Choose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up."
+  },
+  {
+   "index": 14,
+   "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/recommendations-reference-ai",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/recommendations-reference-ai",
+   "title": "Reference table for all AI security recommendations in Microsoft Defender for Cloud - Microsoft Defender for Cloud | Microsoft Learn",
+   "snippet": "Severity: Low\n\n### Diagnostic logs in Azure AI services resources should be enabled\n\nDescription: Enable logs for Azure AI services resources. This enables you to recreate activity trails for investigation purposes, when a security incident occurs or your network is compromised. [...] Severity: Medium\n\n### (Enable if required) Azure AI Services resources should encrypt data at rest with a customer-managed key (CMK)\n\nDescription: Using customer-managed keys to encrypt data at rest provides more control over the key lifecycle, including rotation and management. This is particularly relevant for organizations with related compliance requirements. [...] Description: By restricting network access, you can ensure that only allowed networks can access the service. This can be achieved by configuring network rules so that only applications from allowed networks can access the Azure AI service resource.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage, monitor and secure an Azure AI service",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-06-16T00:00:00+00:00",
+   "word_count": 2884,
+   "rerank_score": 0.44680908,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Authenticate with Microsoft Entra ID and managed identities",
+     "Monitor an AI service with diagnostic logs and Azure Monitor"
+    ],
+    "reason": "Microsoft Defender for Cloud reference listing AI security recommendations. Several touch the domain: disable key access in favour of Entra ID, restrict network access, Private Link, CMK, and enabling diagnostic logs. Each entry is only a short description with no how-to steps, so it is partial background rather than a tutorial."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.584; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Azure recommendations",
+    "Foundry AI Agent with Indirect prompt Injection risk should require human in the loop control for MCP tool actions (Preview)",
+    "Foundry AI Agent with Indirect prompt Injection risk should use enhanced guardrails controls (Preview)",
+    "Microsoft Entra ID should be used when connecting Microsoft Foundry to default storage account (Preview)",
+    "Microsoft Entra ID should be used when connecting to data stores on Microsoft Foundry project (Preview)",
+    "Security findings should be resolved on AI models within Azure Machine Learning resources (Preview)",
+    "Application Insights should be used on Microsoft Foundry (Preview)",
+    "Azure AI Agent should be configured with operational instructions (Preview)",
+    "Azure AI Services resources should have key access disabled (disable local authentication)",
+    "Azure AI Services resources should restrict network access",
+    "Azure AI Services resources should use Azure Private Link",
+    "Azure Databricks Clusters should disable public IP (Preview)",
+    "Azure Databricks Workspaces should be in a virtual network (Preview)",
+    "Azure Databricks Workspaces should disable public network access (Preview)",
+    "Azure Databricks Workspaces should use private link (Preview)",
+    "Azure Machine Learning Computes should be in a virtual network (Preview)",
+    "Azure Machine Learning Computes should have local authentication methods disabled (Preview)",
+    "Azure Machine Learning Workspaces should disable public network access (Preview)",
+    "Azure Machine Learning compute instances should be recreated to get the latest software updates (Preview)",
+    "Connected AI agents should be configured with instructions on how to invoke them (Preview)",
+    "Foundry AI Agent's Guardrails should include Jailbreak control (Preview)",
+    "Foundry Agent's MCP tool should be configured with allowed tools list (Preview)",
+    "Network connections should be limited on Microsoft Foundry (Preview)",
+    "Resource logs in Azure Databricks Workspaces should be enabled (Preview)",
+    "Resource logs in Azure Machine Learning Workspaces should be enabled (Preview)",
+    "[Enable if required] Customer-managed keys should be used to encrypt data on Microsoft Foundry (Preview)",
+    "(Enable if required) Azure AI Services resources should encrypt data at rest with a customer-managed key (CMK)",
+    "Content filtering should be used on model deployed in Microsoft Foundry (Preview)",
+    "Diagnostic logs in Azure AI services resources should be enabled",
+    "AWS AI recommendations"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. This article lists all the AI security recommendations you might see in Microsoft Defender for Cloud. The recommendations that appear in your environment are based on the resources that you're protecting and on your customized configuration. You can see the recommendations in the portal that apply to your resources. To learn about actions that you can take in response to these recommendations, see Remediate recommendations in Defender for Cloud. Azure recommendations Foundry AI Agent with Indirect prompt Injection risk should require human in the loop control for MCP tool actions (Preview) Description: Microsoft Defender has identified agent that is susceptible to Indirect prompt injection that does not require user approval MCP tools actions. This increases the risk of successful XPIA attacks, where attackers hidden instructions trick an agent to execute harmful actions or leaking sensitive information. Adding 'human in the loop' control, like requiring user approval for MCP tool actions, could help protect the agent and block such attacks. Severity: High Foundry AI Agent with Indirect prompt Injection risk should use enhanced guardrails controls (Preview) Description: Microsoft Defender has identified an agent that is susceptible to indirect prompt injection (XPIA) based on its tool configuration and guardrails, which are insufficiently enforced. In an XPIA attack, malicious instructions are hidden inside an agent's external data source, such as websites, to make the agent interpret this"
+  },
+  {
+   "index": 15,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/observability",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry/concepts/observability",
+   "title": "Observability in Generative AI - Microsoft Foundry | Microsoft Learn",
+   "snippet": "### Monitoring\n\nProduction monitoring ensures your deployed AI applications maintain quality and performance in real-world conditions. Integrated with Azure Monitor Application Insights, Microsoft Foundry delivers real-time dashboards tracking operational metrics, token consumption, latency, error rates, and quality scores. You can set up alerts when outputs fail quality thresholds or produce harmful content, enabling rapid issue resolution. [...] - Operational metrics: Regular measurement of key AI agent operational metrics\n- Continuous evaluation: Quality and safety evaluation of production traffic at a sampled rate\n- Scheduled evaluation: Scheduled quality and safety evaluation using test datasets to detect system drift\n- Scheduled red teaming: Scheduled adversarial testing to probe for safety and security vulnerabilities\n- Azure Monitor alerts: Notifications when outputs fail quality thresholds or produce harmful content [...] Distributed tracing captures the execution flow of AI applications, providing visibility into LLM calls, tool invocations, agent decisions, and inter-service dependencies. Built on OpenTelemetry standards and integrated with Azure Monitor Application Insights, tracing enables debugging complex agent behaviors, identifying performance bottlenecks, and understanding multi-step reasoning chains. Microsoft Foundry supports tracing for popular frameworks including LangChain, LangGraph, the OpenAI",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage, monitor and secure an Azure AI service",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.11561101,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 19, score 0.116"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "title": "What is Azure AI Content Safety? - Azure AI services | Microsoft Learn",
+   "snippet": "- Monitor Online Activity: The powerful monitoring page allows you to easily track your moderation API usage and trends across different modalities. With this feature, you can access detailed response information, including category and severity distribution, latency, error, and blocklist detection. This information provides you with a complete overview of your content moderation performance, enabling you to optimize your workflow and ensure that your content is always moderated to your exact [...] ### Encryption of data at rest\n\nLearn how Azure AI Content Safety handles the encryption and decryption of your data. Customer-managed keys (CMK), also known as Bring Your Own Key (BYOK), offer greater flexibility to create, rotate, disable, and revoke access controls. You can also audit the encryption keys used to protect your data.\n\n## Pricing\n\nAzure AI Content Safety has an F0 and S0 pricing tier. See the Azure pricing page for more information.\n\n## Service limits\n\nImportant [...] ## Security\n\n### Microsoft Entra ID or Managed Identity\n\nFor enhanced security, you can use Microsoft Entra ID or Managed Identity (MI) to manage access to your resources.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage, monitor and secure an Azure AI service",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-06T00:00:00+00:00",
+   "word_count": 1903,
+   "rerank_score": 0.48982134,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Vendor overview of Azure AI Content Safety features, which belong to a different AI-102 domain (responsible AI and content moderation). It has only a brief Security section mentioning Entra ID, managed identity and role assignment, too thin to teach the authentication objective, and nothing on keys or Azure Monitor diagnostic logs."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Vendor overview of Azure AI Content Safety features, which belong to a different AI-102 domain (responsible AI and content moderation). It has only a brief Security section mentioning Entra ID, managed identity and role assignment, too thin to teach the authentication objective, and nothing on keys or Azure Monitor diagnostic logs."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Choose how to build with Azure AI Content Safety",
+    "Use guardrails in Microsoft Foundry when",
+    "Use guardrails in Azure AI Content Safety Studio and APIs when",
+    "Prerequisites",
+    "Content moderation features",
+    "AI safety and prompt protection",
+    "Content analysis",
+    "Custom detection",
+    "Where it's used",
+    "Content Safety Studio",
+    "Content Safety Studio features",
+    "Security",
+    "Microsoft Entra ID or Managed Identity",
+    "Encryption of data at rest",
+    "Pricing",
+    "Service limits",
+    "Input requirements",
+    "Language support",
+    "Region availability",
+    "Query rates",
+    "Contact us",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Important The following Azure AI Content Safety public preview capabilities retire on April 30, 2027: See the linked feature pages for migration guidance and recommended alternatives. Microsoft provides safety and security guardrails for core models and agents, powered by Azure AI Content Safety. This AI service detects harmful user- and AI-generated content in models, agents, and services. Guardrails are made up of controls that specify the risk to detect, where to scan for it, and how the model or agent should respond when it is found. Choose how to build with Azure AI Content Safety You can access guardrails in Microsoft Foundry for both Foundry Models sold by Azure and Foundry Models from partners and community, or as a standalone offering through Azure AI Content Safety Studio and APIs. The same AI service supports each access point, the difference is how and where you choose to use it. Use guardrails in Microsoft Foundry when - Your models and agents are hosted in Foundry. - You want to use built-in services during model and agent calls. - You want free moderation on the first 1000 text characters. See details on how to use guardrails in Microsoft Foundry. Use guardrails in Azure AI Content Safety Studio and APIs when - Your models and agents are outside Foundry - or span multiple platforms - and you want"
+  },
+  {
+   "index": 17,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5966351/azure-ai-foundry-modified-abuse-monitoring-eu-data",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5966351/azure-ai-foundry-modified-abuse-monitoring-eu-data",
+   "title": "Azure AI Foundry: Modified Abuse Monitoring, EU data residency, retention, and least-privilege RBAC for runtime agent - Microsoft Q&A",
+   "snippet": "\"When abuse monitoring is modified and human review isn't performed, detection of potential abuse may be less accurate. Customers are notified of potential abuse detection as described above, and should be prepared to respond to such notification to avoid service interruption if possible.\" You would be removing a human appeal layer from a single production workflow.\n\nHow to verify once approved. Foundry resource \u2192 Overview \u2192 JSON view, or:\n\n`az cognitiveservices account show -n -g` [...] To prevent regression: apply the Azure Policy described in Disable access to global deployments in your subscription on the deployment-types page. To verify: confirm the deployment SKU reads DataZoneStandard and the parent Foundry resource sits in an EU region.\n\n2. Data retention, storage, and human review [...] Finally, one item I'd rank above everything else in this section: your role design is only enforced if key-based authentication is off. API keys remain active on the resource until explicitly disabled, and a key bypasses role assignments entirely. Please set disableLocalAuth on the Foundry account, then confirm with az cognitiveservices account show that it reads true and that a key-based request is rejected.\n\nThanks,  \nManish.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage, monitor and secure an Azure AI service",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.06924549,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 19, score 0.069"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-use-of-ai-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry/responsible-use-of-ai-overview",
+   "title": "Responsible AI for Microsoft Foundry - Microsoft Foundry | Microsoft Learn",
+   "snippet": "## View and respond to security alerts\n\nYou can view Defender for Cloud security alerts and recommendations to improve your security posture in the Risks + alerts section. Security alerts are the notifications generated by Defender for Foundry Tools plan when threats are identified in your AI workloads. You can take action in Azure portal or in the Defender portal to address these alerts.\n\nTo view security alerts: [...] Security researchers and customers play a crucial role in protecting AI. To report security vulnerabilities or safety problems in Foundry Models sold by Azure, go to the Microsoft Security Response Center (MSRC). Examples of vulnerabilities include prompt injection, unsafe output, and data exposure. When reporting a problem, include the model name and version, the steps that led to the problem, and the potential impact.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage, monitor and secure an Azure AI service",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15323243,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 19, score 0.153"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-compliance-security",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-compliance-security",
+   "title": "Manage compliance and security in Microsoft Foundry - Microsoft Foundry | Microsoft Learn",
+   "snippet": "This feature requires a Microsoft Purview license in the tenant. To learn about Microsoft Purview, see Microsoft Purview data security and compliance protections for generative AI apps.\n\n### Enable Microsoft Purview in Foundry\n\nTo enable Microsoft Purview, you need the Azure AI Account Owner role. [...] ## Enable enterprise-grade data security and compliance for Foundry with Microsoft Purview\n\nWhen a Foundry admin enables Microsoft Purview on their Azure subscription, AI interaction data from all applications and agents in that subscription flows into Microsoft Purview for centralized compliance, governance, and AI data posture management. This integration supports key data security and compliance scenarios, such as: [...] Microsoft Purview Data Security Policies apply to interactions that use Microsoft Entra ID user-context authentication against Foundry's managed inference endpoint (`/chat/completions`). To learn more, see AzureUserSecurityContext.\n For all other authentication scenarios, user interactions are visible in Microsoft Purview Audit and DSPM for AI activity explorer classifications, but aren't enforced by data security policies.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage, monitor and secure an Azure AI service",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1471,
+   "rerank_score": 0.33359057,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Official Microsoft Learn how-to on the Foundry Compliance view (Azure Policy, Defender for Cloud, Purview). It is relevant to securing AI services but does not cover key management, Entra ID/managed identity authentication, or diagnostic logs and Azure Monitor, so it is only partial background for this domain."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.600; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Prerequisites",
+    "Open Compliance",
+    "Review policies and violations",
+    "Understand the policy areas",
+    "Continue in Azure Policy",
+    "Review policy impact by asset",
+    "Review security posture",
+    "Review data security and governance",
+    "Bring the views together",
+    "Related content"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Use Compliance in Microsoft Foundry to review the policies and protections that apply to your agents, models, and tools. Identify policy violations, affected assets, and governance gaps that need attention. Compliance brings policy information, asset compliance, Microsoft Defender for Cloud recommendations, and Microsoft Purview insights into one experience. Start with a policy to understand its impact, or start with an asset to review its compliance with policies. Then use security and data governance information to guide further investigation. This centralized view complements the underlying services. Policy configuration, evaluation, investigation, and enforcement remain with the relevant service or control. Available information depends on your selected scope, permissions, and configured integrations. Prerequisites - An Azure account with an active subscription. If you don't have one, create a free Azure account, which includes a free trial subscription. - A Foundry project. If you don't have one, create a project. - Permission to view the relevant resources, policy assignments, and compliance information. - Appropriate access and configuration for Microsoft Defender for Cloud or Microsoft Purview when reviewing their information. Viewing governance information doesn't necessarily grant permission to change policies, enable integrations, or remediate resources. Follow the access requirements in the linked configuration documentation for those tasks. Note This capability is available only in the Foundry (new) portal. Look for in the portal banner to confirm you're using Foundry"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/security/fundamentals/ai-security-best-practices",
+   "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/ai-security-best-practices",
+   "rank": 1,
+   "final_score": 0.6274,
+   "score_parts": {
+    "rerank": 0.1274,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-sg/answers/questions/5935995/how-do-i-secure-my-azure-ai-foundry-deployed-model",
+   "url": "https://learn.microsoft.com/en-sg/answers/questions/5935995/how-do-i-secure-my-azure-ai-foundry-deployed-model",
+   "rank": 2,
+   "final_score": 0.6246,
+   "score_parts": {
+    "rerank": 0.0996,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 3 more resources (minimum 5)"
+ ],
+ "retrieval_errors": []
+}

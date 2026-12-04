@@ -1,0 +1,885 @@
+{
+ "case": "tf-core-workflow-beginner",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "c3dacebc-fdf5-47ac-a49c-1d07a5b3a648",
+  "input": {
+   "certification_id": 5,
+   "certification_slug": "terraform-associate-003",
+   "certification_name": "HashiCorp Certified: Terraform Associate (003)",
+   "exam_domain_id": 40,
+   "exam_domain_name": "Use the core Terraform workflow",
+   "learning_objectives": [
+    "Run the write, plan, apply workflow (terraform init, plan, apply, destroy)",
+    "Check configurations with terraform fmt and terraform validate"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:18:23.382794Z",
+  "finished_at": "2026-12-03T05:18:32.825825Z",
+  "queries": [
+   {
+    "text": "HashiCorp Certified: Terraform Associate (003) Use the core Terraform workflow for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Use the core Terraform workflow",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 18,
+   "after_rerank": 15,
+   "after_fetch": 12,
+   "after_extract": 7,
+   "after_near_dup": 7,
+   "after_judge": 5,
+   "selected": 3
+  },
+  "rejections": {
+   "https://teacherfutures.colvee.org/mod/forum/discuss.php?d=22267": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: The page promotes PassQuestion \"TA-003-P Real Questions\" and reproduces purported actual exam questions with answers, which is an exam dump that violates certification agreements. Beyond that it only lists the exam objectives and teaches nothing about the workflow commands."
+   },
+   "https://www.youtube.com/watch?v=SPcwo0Gq9T8": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://mattias.engineer/courses/terraform": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "58 words, need 300"
+   },
+   "https://developer.hashicorp.com/certifications/terraform-associate": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: The official exam overview page lists the exam details and objectives, including the core workflow items 3a-3g, but teaches none of them. It also describes the newer 004 exam (Terraform 1.12) rather than 003, so it is useful only as orientation."
+   },
+   "https://medium.com/@anshumaansingh10jan/comprehensive-guide-to-pass-the-terraform-associate-exam-003-bbe0bdc47131": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.udemy.com/course/hashicorp-terraform-associate-003-practice-exams-n": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.opensesame.com/c/hashicorp-certified-terraform-associate-hcta0-003-02-terraform-basics-1394965": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "https://www.reddit.com/r/Terraform/comments/pcrvk6/i_passed_the_hashicorp_terraform_certification": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "https://developer.hashicorp.com/terraform/intro/core-workflow": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.797; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/cli/apply": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2022-07-28 (from the page), max age 1460 days (medium)"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/cli/init": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2022-07-28 (from the page), max age 1460 days (medium)"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/cli/plan": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2022-07-28 (from the page), max age 1460 days (medium)"
+   },
+   "https://developer.hashicorp.com/terraform/intro": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.701; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/recommended-practices/part1": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 18, score 0.569"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 18, score 0.611"
+   },
+   "https://developer.hashicorp.com/terraform/cli/run": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 18, score 0.620"
+   }
+  },
+  "selected_urls": [
+   "https://www.freecodecamp.org/news/terraform-certified-associate-003-study-notes",
+   "https://developer.hashicorp.com/terraform/cli/commands",
+   "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 2 more resources (minimum 5)"
+  ],
+  "llm_input_tokens": 30198,
+  "llm_output_tokens": 1158,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.1064996,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.freecodecamp.org/news/terraform-certified-associate-003-study-notes",
+   "url_canonical": "https://freecodecamp.org/news/terraform-certified-associate-003-study-notes",
+   "title": "Terraform Certified Associate (003) \u2013 How to Study for the Exam",
+   "snippet": "- code - create or edit your terraform config file\n- `terraform init` - Initialize workspace, pull providers and modules\n- `terraform plan` - see what changes will be made (or generate an execution plan) also known as a \"dry-run\"\n- `terraform validate` - ensure types, values, and required attributes are valid and present\n- `terraform apply` - make the things!\n- `terraform destroy` - unmake the things! \ud83d\ude31\n\nDiagram showing a basic Terraform workflow\n\n### HCL Syntax: [...] - Terraform Core: a statically compiled binary (written in Go). When you type `terraform` in the CLI you are invoking the core functionality:\n  \n  - reading and interpolating config files and modules\n  - state mgmt\n  - building a resource graph\n  - plan execution\n  - talking to plugins\n\nTerraform Plugins: executable binaries invoked by Terraform Core over RPC. [...] Domain 6 gets much more granular into the core Terraform workflow. In the real world, this is the process that you will do again and again and again (and again!), so it's important that you understand all of the little details.\n\nEspecially pay attention to how the processes interact with each other and exactly WHAT is happening when you use a particular command.\n\n### Describe Terraform workflow (write -&gt; plan -&gt; create)\n\nWrite:",
+   "domain": "freecodecamp.org",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Use the core Terraform workflow for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2023-09-11T00:00:00+00:00",
+   "word_count": 5908,
+   "rerank_score": 0.72348577,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run the write, plan, apply workflow (terraform init, plan, apply, destroy)",
+     "Check configurations with terraform fmt and terraform validate"
+    ],
+    "reason": "A full-exam study guide for Terraform Associate 003, with a dedicated 'Use the Core Terraform Workflow' section covering init, validate, plan, apply, destroy and fmt. It is clear and accurate but notes-style and spread across all domains, so the core workflow is only one part of it, and it has no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Preparation Materials",
+    "How to Use this Guide",
+    "Understand Infrastructure as Code (IaC) concepts",
+    "Explain what IaC is:",
+    "Mutable vs Immutable infrastructure",
+    "Describe advantages of IaC patterns:",
+    "Understand the Purpose of Terraform (vs other IaC tools)",
+    "Explain multi-cloud and provider agnostic benefits:",
+    "Explain the benefits of state",
+    "Understand Terraform Basics",
+    "Terraform lifecycle:",
+    "HCL Syntax:",
+    "Install and version Terraform providers",
+    "Describe plugin-based architecture",
+    "Write a Terraform configuration using multiple providers",
+    "Describe how Terraform finds and fetches providers",
+    "Use Terraform Outside the Core Workflow",
+    "Describe when to use terraform import to import existing infra into your Terraform state (note: can only import 1 resource at a time)",
+    "Use terraform state to view Terraform state",
+    "Describe when to enable verbose logging and what the outcome/value is",
+    "Interact with Terraform Modules",
+    "Contrast & use different module source options including the public Terraform Registry",
+    "Interact with module inputs and outputs",
+    "Describe variable scope w/in modules/child modules",
+    "Set module version",
+    "Use the Core Terraform Workflow",
+    "Describe Terraform workflow (write -> plan -> create)",
+    "Initialize a Terraform directory (terraform init)",
+    "Validate a Terraform config (terraform validate)",
+    "Generate & review an execution plan ([terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan))"
+   ],
+   "excerpt": "By Chris Williams I've been meaning to get my Terraform associates certification for some time now, but something always got in the way. Finally I was able to sit down and work my way through the study materials. Currently Andrew Brown and I are creating two Terraform Bootcamps: one for beginners and the other one for intermediate practitioners. These bootcamps will be similar to Andrew's AWS Cloud Project Bootcamp (YouTube playlist here). In this guide, I've compiled my live study notes that I've used for prepping to sit the Terraform Certified Associate Exam to help you know what to study. Here's what I'll cover: Preparation Materials In getting ready for any exam, I like to list out the study materials and reference resources that I'm going to be using ahead of time. This allows me to schedule my study time with a bit more discipline. Here are the materials I've used: This site has a wealth of information: https://developer.hashicorp.com/certifications - The Terraform Associate Prep Tutorials (Free) https://developer.hashicorp.com/terraform/tutorials/certification-003 - The newly updated freeCodeCamp course by Andrew Brown (Free) \ud83d\ude01 - Jumppad.dev and their Terraform-workshop repository (Free) - The Terraform Hands On Labs Udemy course by Bryan Krausen (Paid) How to Use this Guide Each of the below sections will cover one of the nine domains specified in the Terraform Review Guide. Read through the documentation, complete the tutorials, and dig into the additional links I've provided. The sections below are the large, important bits of information that I've culled for each"
+  },
+  {
+   "index": 1,
+   "url": "https://teacherfutures.colvee.org/mod/forum/discuss.php?d=22267",
+   "url_canonical": "https://teacherfutures.colvee.org/mod/forum/discuss.php?d=22267",
+   "title": "HashiCorp Certified: Terraform Associate (003) TA ... - TeacherFutures",
+   "snippet": "Use the core Terraform workflow. Describe Terraform workflow ( Write -> Plan -> Create ); Initialize a Terraform working directory (terraform init); Validate a",
+   "domain": "teacherfutures.colvee.org",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Use the core Terraform workflow for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2024-01-25T00:00:00+00:00",
+   "word_count": 1100,
+   "rerank_score": 0.8405867,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [],
+    "reason": "The page promotes PassQuestion \"TA-003-P Real Questions\" and reproduces purported actual exam questions with answers, which is an exam dump that violates certification agreements. Beyond that it only lists the exam objectives and teaches nothing about the workflow commands."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: The page promotes PassQuestion \"TA-003-P Real Questions\" and reproduces purported actual exam questions with answers, which is an exam dump that violates certification agreements. Beyond that it only lists the exam objectives and teaches nothing about the workflow commands."
+   },
+   "reached": "vetted",
+   "outline": [
+    "HashiCorp Certified: Terraform Associate (003)",
+    "TA-003-P Exam Information",
+    "HashiCorp Certified: Terraform Associate (003) Exam Objectives",
+    "Understand infrastructure as code (IaC) concepts",
+    "Understand the purpose of Terraform (vs other IaC)",
+    "Understand Terraform basics",
+    "Use Terraform outside of core workflow",
+    "Interact with Terraform modules",
+    "Use the core Terraform workflow",
+    "Implement and maintain state",
+    "Read, generate, and modify configuration",
+    "Understand Terraform Cloud capabilities",
+    "View Online HashiCorp Certified: Terraform Associate (003) TA-003-P Free Questions"
+   ],
+   "excerpt": "To ensure that you are thoroughly prepared for the TA-003-P HashiCorp Certified: Terraform Associate (003) exam, PassQuestion offers you the comprehensive resources of PassQuestion HashiCorp Certified: Terraform Associate (003) TA-003-P Real Questions. These resources consist of a wide range of study materials that are designed to help you succeed in your exam preparation journey. By utilizing these HashiCorp Certified: Terraform Associate (003) TA-003-P Real Questions, you will not only gain a deep understanding of the exam topics but also be able to identify any weak areas in your knowledge. This will allow you to allocate more attention and focus on each topic covered in the syllabus, ensuring that you are well-equipped to tackle any question that comes your way during the exam. With these comprehensive resources at your disposal, your readiness for the exam will be significantly enhanced, giving you a greater chance of achieving success in your certification journey. HashiCorp Certified: Terraform Associate (003) The Terraform Associate certification is for cloud engineers specializing in operations, IT, or development who know the basic concepts and skills of HashiCorp Terraform. While experience using Terraform in production is helpful, performing the exam objectives in a demo environment can be sufficient to pass the exam. This person understands the difference in functionality between Terraform Cloud, Terraform Enterprise, and Terraform Community. TA-003-P Exam Information Assessment Type: Multiple choice Format: Online proctored Duration: 1 hour Price: $70.50 USD Language: English Expiration: 2 years HashiCorp Certified: Terraform Associate (003) Exam Objectives Understand infrastructure as code (IaC)"
+  },
+  {
+   "index": 2,
+   "url": "https://www.youtube.com/watch?v=SPcwo0Gq9T8",
+   "url_canonical": "https://youtube.com/watch?v=SPcwo0Gq9T8",
+   "title": "HashiCorp Terraform Associate Certification Course (003) - Pass the Exam!",
+   "snippet": "[6:36] terraform outside core workflows interact with terraform modules use the core terraform workflow Implement and maintain State regenerate\n[6:45] and modify configuration and understand terraform Cloud capabilities so yeah nine domains uh something that's different about uh the\n[6:53] hashicorp certifications is they do not provide distribution of domains what do I mean by that well they're not weighted right so it's not like uh we know that [...] \u2601\ufe0f 0:56:33 Terraform Basics\nTerraform Lifecycle\nChange Automation\nExecution Plans\nVisualizing Execution Plans\nResource Graph\nUse Cases\nCore and Plugins\nUp and Running\nBest Practices\nInstall\nCLI and Configuration\nInit\nPlan and Apply\nApply Update\nInputs Variables\nLocal Values\nOutputs\nModules\nDivide Files\nDestroy\nCloud\nCloud Updated\nCleanup [...] [3:11:23] [Music]\n[3:11:24] let's talk about core terraform workflows and these have three steps write plan and apply so write plan and apply we saw this kind of in the\n[3:11:33] terraform life cycle and the idea here is that you know it's just to try to describe what it's going to be for your\n[3:11:42] team and requirements as you grow and you're utilizing this workflow so if you're talking about individual practitioners so a single person a team",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Use the core Terraform workflow for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://mattias.engineer/courses/terraform",
+   "url_canonical": "https://mattias.engineer/courses/terraform",
+   "title": "HashiCorp Certified: Terraform Associate (003) \u00b7 mattias.engineer",
+   "snippet": "## Use Terraform outside the core workflow\n\n\u00b7\u00b71611 words\u00b78 mins\n\n## State\n\n\u00b7\u00b71802 words\u00b79 mins\n\n## Modules\n\n\u00b7\u00b71984 words\u00b710 mins\n\n## Configuration \"leftovers\"\n\n\u00b7\u00b71020 words\u00b75 mins\n\n## Data sources\n\n\u00b7\u00b7912 words\u00b75 mins\n\n## Resources\n\n\u00b7\u00b72460 words\u00b712 mins\n\n## Outputs\n\n\u00b7\u00b71541 words\u00b78 mins\n\n## Variables\n\n\u00b7\u00b71848 words\u00b79 mins\n\n## Core Terraform Workflow\n\n\u00b7\u00b73482 words\u00b717 mins\n\n## Providers\n\n\u00b7\u00b72773 words\u00b714 mins\n\n## The Terraform Landscape\n\n\u00b7\u00b71418 words\u00b77 mins\n\n## Getting Started\n\n\u00b7\u00b71111 words\u00b76 mins [...] mattias.engineer\n\n# HashiCorp Certified: Terraform Associate (003)\n\nFrom the official website:\n\n> This certification is for Cloud Engineers specializing in operations, IT, or development who know the basic concepts and skills associated with HashiCorp Terraform. This person understands the difference in functionality between HCP Terraform, Terraform Enterprise, and Terraform Community.\n\nBelow are all the parts of my series covering this certification.\n\n## Terraform Cloud\n\n\u00b7\u00b71395 words\u00b77 mins [...] ## Introduction\n\n\u00b7\u00b7944 words\u00b75 mins",
+   "domain": "mattias.engineer",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Use the core Terraform workflow for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": 58,
+   "rerank_score": 0.81097376,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "58 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Terraform Cloud"
+   ],
+   "excerpt": "Terraform Cloud \u00b7\u00b71395 words\u00b77 mins From the official website: This certification is for Cloud Engineers specializing in operations, IT, or development who know the basic concepts and skills associated with HashiCorp Terraform. This person understands the difference in functionality between HCP Terraform, Terraform Enterprise, and Terraform Community. Below are all the parts of my series covering this certification."
+  },
+  {
+   "index": 4,
+   "url": "https://developer.hashicorp.com/certifications/terraform-associate",
+   "url_canonical": "https://developer.hashicorp.com/certifications/terraform-associate",
+   "title": "Terraform Associate | HashiCorp Developer",
+   "snippet": "<!--THE END-->\n\n- 3a Describe the Terraform workflow\n- 3b Initialize a Terraform working directory\n- 3c Validate a Terraform configuration\n- 3d Generate and review an execution plan for Terraform\n- 3e Apply changes to infrastructure with Terraform\n- 3f Destroy Terraform-managed infrastructure\n- 3g Apply formatting and style adjustments to a configuration\n\n<!--THE END--> [...] <!--THE END-->\n\n- 2a Install and version Terraform providers\n- 2b Describe how Terraform uses providers\n- 2c Write Terraform configuration using multiple providers\n- 2d Explain how Terraform uses and manages state\n\n<!--THE END--> [...] <!--THE END-->\n\n- 4a Use and differentiate `resource` and `data` blocks\n- 4b Refer to resource attributes and create cross-resource references\n- 4c Use variables and outputs\n- 4d Understand and use complex types\n- 4e Write dynamic configuration using expressions and functions\n- 4f Define resource dependencies in configuration\n- 4g Validate configuration using custom conditions\n- 4h Understand best practices for managing sensitive data, including secrets management with Vault\n\n<!--THE END-->",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Use the core Terraform workflow for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 644,
+   "rerank_score": 0.6599319,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "The official exam overview page lists the exam details and objectives, including the core workflow items 3a-3g, but teaches none of them. It also describes the newer 004 exam (Terraform 1.12) rather than 003, so it is useful only as orientation."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: The official exam overview page lists the exam details and objectives, including the core workflow items 3a-3g, but teaches none of them. It also describes the newer 004 exam (Terraform 1.12) rather than 003, so it is useful only as orientation."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "You should take the Terraform Associate certification exam if you are a Cloud Engineer with foundational Terraform knowledge and skills, who can identify Terraform Enterprise features and distinguish them from Community edition. Exam Details Assessment Type Multiple choice Format Online Proctored Credential Expiration 2 years Language English Duration 1 hour Version tested Terraform 1.12 Price $70.50 USD, plus locally applicable taxes and fees. Free retake not included. Prerequisites Basic terminal skills Understanding of on-premises and cloud architecture While professional experience is recommended, you can also prepare by practicing the exam objectives in a personal demo setup Exam Objectives 1. Infrastructure as Code (IaC) with Terraform 1a Explain what IaC is 1b Describe the advantages of IaC patterns 1c Explain how Terraform manages multi-cloud, hybrid cloud, and service-agnostic workflows 2. Terraform fundamentals 2a Install and version Terraform providers 2b Describe how Terraform uses providers 2c Write Terraform configuration using multiple providers 2d Explain how Terraform uses and manages state 3. Core Terraform workflow 3a Describe the Terraform workflow 3b Initialize a Terraform working directory 3c Validate a Terraform configuration 3d Generate and review an execution plan for Terraform 3e Apply changes to infrastructure with Terraform 3f Destroy Terraform-managed infrastructure 3g Apply formatting and style adjustments to a configuration 4. Terraform configuration 4a Use and differentiate resource and data blocks 4b Refer to resource attributes and create cross-resource references 4c Use variables and outputs 4d Understand and use complex types 4e Write dynamic configuration using expressions and functions 4f Define resource dependencies"
+  },
+  {
+   "index": 5,
+   "url": "https://medium.com/@anshumaansingh10jan/comprehensive-guide-to-pass-the-terraform-associate-exam-003-bbe0bdc47131",
+   "url_canonical": "https://medium.com/@anshumaansingh10jan/comprehensive-guide-to-pass-the-terraform-associate-exam-003-bbe0bdc47131",
+   "title": "Medium",
+   "snippet": "## Conclusion\n\nTo pass the Terraform Associate exam, focus on mastering the fundamentals of Terraform\u2019s core workflow, state management, and modular reusability. Ensure you understand the difference between the Enterprise features (HCP Terraform) and the Community Edition. Hands-on experience is essential, so practice writing Terraform configurations and using different commands.\n\nBest of luck with your Terraform Associate Certification exam! [...] 1. Hands-On Practice: Set up a simple project with a few Terraform configurations. Try working with AWS free tieror GCP.\n2. Focus on Core Workflow: The exam heavily emphasizes the core Terraform workflow. Know it inside and out.\n3. Version Control: Practice setting up version control for your providers and modules.\n4. Understand Providers: Terraform uses providers to interact with cloud platforms. Be familiar with provider configuration and versioning. [...] - The main workflow consists of\n\n<!--THE END-->\n\n1. Write: Write your configuration files (`.tf` files).\n2. Plan: Generate an execution plan using `terraform plan`.\n3. Apply: Apply the configuration using `terraform apply`.\n\n<!--THE END-->",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Use the core Terraform workflow for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7161595,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004",
+   "title": "Learning Path - Terraform Associate 004 | Terraform | HashiCorp Developer",
+   "snippet": "The core Terraform workflow consists of writing configuration, initializing a workspace in a local working directory, planning infrastructure changes, and then applying them. The Terraform CLI also offers subcommands to validate and format your configuration as you develop it. Review the following resources to learn about the core Terraform workflow, which cover Objective #3 of the exam. [...] - The core Terraform workflow documentation\n- Initialize Terraform configuration tutorial\n- `terraform init` command documentation\n- `terraform fmt` command documentation\n- `terraform validate` command documentation\n- Create a Terraform plan tutorial\n- `terraform plan` command documentation\n- Apply Terraform configuration tutorial\n- `terraform apply` command documentation\n- `terraform destroy` command documentation [...] - Manage Terraform versions tutorial\n- Lock and upgrade provider versions tutorial\n- `terraform` block reference documentation\n- Provider requirements documentation\n- Dependency lock file documentation\n\n### Use the core Terraform workflow",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Use the core Terraform workflow for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-01-08T00:00:00+00:00",
+   "word_count": 1561,
+   "rerank_score": 0.7636429,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "An official HashiCorp study-guide page (for the 004 exam) that mostly lists links. Its 'Use the core Terraform workflow' section names init, plan, apply, destroy, fmt and validate but only points to other resources rather than teaching them. Useful as a roadmap, but thin as instructional content."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Learning Path - Terraform Associate 004",
+    "Assessment details",
+    "Prerequisites",
+    "Study for the exam",
+    "Learn about Infrastructure as Code (IaC)",
+    "Review Terraform fundamentals",
+    "Use the core Terraform workflow",
+    "Read and write configuration",
+    "Use and create modules",
+    "Learn about Terraform state management",
+    "Maintain infrastructure with Terraform",
+    "Use HCP Terraform",
+    "Continue studying"
+   ],
+   "excerpt": "Learning Path - Terraform Associate 004 The Terraform Associate certification is for cloud engineers who know fundamental Terraform Community Edition and HCP Terraform concepts and skills. You will be best prepared for this exam if you have professional experience using Terraform in production, but performing the exam objectives in a personal demo environment may be sufficient. Assessment details This exam tests on Terraform 1.12. Prerequisites - Basic terminal skills - Basic understanding of on-premises and cloud architecture To learn more about the exam, visit the HashiCorp Product Certifications page. - Tests on Terraform version 1.12 - Includes HCP Terraform content Study for the exam This guide lists resources you should study if you are preparing for the Terraform Associate certification exam. The resources are ordered by level of complexity. We recommend studying them in the order that they appear. For resources related to a particular test objective, refer to the exam content list instead. Visit the HashiCorp Cloud Engineer Certification page for information on the exam and to sign up. Learn about Infrastructure as Code (IaC) Terraform is a tool that lets you define infrastructure in human and machine-readable code. Review the following resources to learn about the advantages of Infrastructure as Code (IaC), and the advantages of Terraform specifically, which covers Objective #1 in the exam. - Infrastructure as Code introduction video - How Terraform helps you manage Infrastructure as Code - Introduction to Infrastructure as Code with Terraform - Infrastructure as Code in a private or public cloud"
+  },
+  {
+   "index": 7,
+   "url": "https://www.udemy.com/course/hashicorp-terraform-associate-003-practice-exams-n",
+   "url_canonical": "https://udemy.com/course/hashicorp-terraform-associate-003-practice-exams-n",
+   "title": "HashiCorp Terraform Associate 003 Practice Exams - Udemy",
+   "snippet": "The certification focuses on the Terraform workflow, state management, module usage, and the fundamental syntax of HashiCorp Configuration Language (HCL).",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Use the core Terraform workflow for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7734393,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://www.opensesame.com/c/hashicorp-certified-terraform-associate-hcta0-003-02-terraform-basics-1394965",
+   "url_canonical": "https://opensesame.com/c/hashicorp-certified-terraform-associate-hcta0-003-02-terraform-basics-1394965",
+   "title": "HashiCorp Certified: Terraform Associate (HCTA0-003)",
+   "snippet": "The HashiCorp Certified Terraform Associate elearning course prepares you to use Terraform to build, change, and manage infrastructure in.",
+   "domain": "opensesame.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Use the core Terraform workflow for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.82795376,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://www.reddit.com/r/Terraform/comments/pcrvk6/i_passed_the_hashicorp_terraform_certification",
+   "url_canonical": "https://reddit.com/r/Terraform/comments/pcrvk6/i_passed_the_hashicorp_terraform_certification",
+   "title": "I passed the HashiCorp Terraform Certification with a 84 ... - Reddit",
+   "snippet": "The exam is easy, but also unbalanced, The exam is $70.50 USD. Understand Terraform basics: 4.0 83% Use the Terraform CLI (outside of core",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Use the core Terraform workflow for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.64128816,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://developer.hashicorp.com/terraform/intro/core-workflow",
+   "url_canonical": "https://developer.hashicorp.com/terraform/intro/core-workflow",
+   "title": "Overview of the core Terraform workflow | Terraform | HashiCorp Developer",
+   "snippet": "# Core Terraform Workflow Overview\n\nThe core Terraform workflow has three steps:\n\n1. Write - Author infrastructure as code.\n2. Plan - Preview changes before applying.\n3. Apply - Provision reproducible infrastructure.\n\nThis guide walks through how each of these three steps plays out in the context of working as an individual practitioner, how they evolve when a team is collaborating on infrastructure, and how HCP Terraform enables this workflow to run smoothly for entire organizations. [...] `# Create repository $ git init my-infra && cd my-infra Initialized empty Git repository in /.../my-infra/.git/ # Write initial config $ vim main.tf # Initialize Terraform $ terraform init Initializing provider plugins... # ... Terraform has been successfully initialized!`\n\nAs you make progress on authoring your config, repeatedly running plans can help flush out syntax errors and ensure that your config is coming together as you expect. [...] `# Make edits to config $ vim main.tf # Review plan $ terraform plan # Make additional edits, and repeat $ vim main.tf`\n\nThis parallels working on application code as an individual, where a tight feedback loop between editing code and running test commands is useful.\n\n### Plan\n\nWhen the feedback loop of the Write step has yielded a change that looks good, it's time to commit your work and review the final plan.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Use the core Terraform workflow",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 1781,
+   "rerank_score": 0.7409441,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run the write, plan, apply workflow (terraform init, plan, apply, destroy)"
+    ],
+    "reason": "Official HashiCorp overview of the write/plan/apply loop with init, plan and apply command examples for individuals, teams and HCP Terraform. It is conceptual and does not cover destroy, fmt or validate in depth, and it has no exercises."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.797; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Core Terraform Workflow Overview",
+    "Working as an Individual Practitioner",
+    "Write",
+    "Plan",
+    "Apply",
+    "Working as a Team",
+    "Write",
+    "Plan",
+    "Apply",
+    "The Core Workflow Enhanced by HCP Terraform",
+    "Write",
+    "Plan",
+    "Apply",
+    "Conclusion"
+   ],
+   "excerpt": "Core Terraform Workflow Overview The core Terraform workflow has three steps: - Write - Author infrastructure as code. - Plan - Preview changes before applying. - Apply - Provision reproducible infrastructure. This guide walks through how each of these three steps plays out in the context of working as an individual practitioner, how they evolve when a team is collaborating on infrastructure, and how HCP Terraform enables this workflow to run smoothly for entire organizations. Working as an Individual Practitioner Let's first walk through how these parts fit together as an individual working on infrastructure as code. Write You write Terraform configuration just like you write code: in your editor of choice. It's common practice to store your work in a version controlled repository even when you're just operating as an individual. # Create repository $ git init my-infra && cd my-infra Initialized empty Git repository in /.../my-infra/.git/ # Write initial config $ vim main.tf # Initialize Terraform $ terraform init Initializing provider plugins... # ... Terraform has been successfully initialized! As you make progress on authoring your config, repeatedly running plans can help flush out syntax errors and ensure that your config is coming together as you expect. # Make edits to config $ vim main.tf # Review plan $ terraform plan # Make additional edits, and repeat $ vim main.tf This parallels working on application code as an individual, where a tight feedback loop between editing code and running test commands is useful. Plan When the feedback loop"
+  },
+  {
+   "index": 11,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/cli/apply",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/cli/apply",
+   "title": "Apply Terraform configuration | Terraform | HashiCorp Developer",
+   "snippet": "# Apply Terraform configuration\n\nThe core Terraform workflow consists of three main steps after you have written your Terraform configuration:\n\n- Initialize prepares your workspace so Terraform can apply your configuration.\n- Plan allows you to preview the changes Terraform will make before you apply them.\n- Apply makes the changes defined by your plan to create, update, or destroy resources. [...] When you apply changes to your infrastructure, Terraform uses the providers and modules it installed during initialization to execute the steps stored in an execution plan. These steps create, update, and delete infrastructure to match your resource configuration.\n\nIn this tutorial, you will apply example configuration and review the steps that Terraform takes to apply changes. You will also learn how Terraform recovers from errors during apply, and some common ways to use the `apply` command. [...] In order to generate your execution plan, Terraform needs to install any providers and modules referenced by your configuration. Then, it will reference them to create your plan.\n\nInitialize the Terraform configuration with `terraform init`.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Use the core Terraform workflow",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2022-07-28T00:00:00+00:00",
+   "word_count": 3288,
+   "rerank_score": 0.7116118,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2022-07-28 (from the page), max age 1460 days (medium)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Apply Terraform configuration",
+    "Prerequisites",
+    "Clone the example repository",
+    "Review configuration",
+    "Initialize your configuration",
+    "Apply configuration",
+    "Errors during apply",
+    "Replace Resources",
+    "Clean up infrastructure",
+    "Next steps"
+   ],
+   "excerpt": "Apply Terraform configuration The core Terraform workflow consists of three main steps after you have written your Terraform configuration: - Initialize prepares your workspace so Terraform can apply your configuration. - Plan allows you to preview the changes Terraform will make before you apply them. - Apply makes the changes defined by your plan to create, update, or destroy resources. When you apply changes to your infrastructure, Terraform uses the providers and modules it installed during initialization to execute the steps stored in an execution plan. These steps create, update, and delete infrastructure to match your resource configuration. In this tutorial, you will apply example configuration and review the steps that Terraform takes to apply changes. You will also learn how Terraform recovers from errors during apply, and some common ways to use the apply command. Prerequisites You can complete this tutorial using the same workflow with either Terraform Community Edition or HCP Terraform. HCP Terraform is a platform that you can use to manage and execute your Terraform projects. It includes features like remote state and execution, structured plan output, workspace resource summaries, and more. Select the HCP Terraform tab to complete this tutorial using HCP Terraform. This tutorial assumes that you are familiar with the Terraform workflow. If you are new to Terraform, complete the Get Started tutorials first. In order to complete this tutorial, you will need the following: - Terraform v1.6+ installed locally. - An AWS account with local credentials configured for use with Terraform. -"
+  },
+  {
+   "index": 12,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/cli/init",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/cli/init",
+   "title": "Initialize Terraform configuration | Terraform | HashiCorp Developer",
+   "snippet": "# Initialize Terraform configuration\n\n 16min\n |\n Terraform\n\nThe core Terraform workflow consists of three main steps after you have written your Terraform configuration:\n\n Initialize prepares your workspace so Terraform can apply your configuration.\n Plan allows you to preview the changes Terraform will make before you apply them.\n Apply makes the changes defined by your plan to create, update, or destroy resources. [...] You create new Terraform configuration and are ready to use it to create a workspace and provision infrastructure.\n You clone a version control repository containing Terraform configuration, and are ready to use it to create a workspace and provision infrastructure.\n You add, remove, or change the version of a module or provider in an existing workspace.\n You add, remove, or change the `backend` or `cloud` blocks within the `terraform` block of an existing workspace.\n\n## Next steps [...] In this tutorial, you will initialize a Terraform workspace that uses both local and remote modules, explore the `.terraform` directory that Terraform uses to store your providers and modules, and update your provider and module versions. In the process, you will learn more about the `terraform init` command's integral role in the Terraform workflow.\n\n## Prerequisites",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Use the core Terraform workflow",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2022-07-28T00:00:00+00:00",
+   "word_count": 2536,
+   "rerank_score": 0.69024646,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2022-07-28 (from the page), max age 1460 days (medium)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Initialize Terraform configuration",
+    "Prerequisites",
+    "Clone the example repository",
+    "Review configuration",
+    "Initialize your workspace",
+    "Validate your configuration",
+    "Review initialization artifacts",
+    "Explore the lock file",
+    "Explore the .terraform directory",
+    "Update provider and module versions",
+    "Reinitialize configuration",
+    "Update module arguments",
+    "Next steps"
+   ],
+   "excerpt": "Initialize Terraform configuration The core Terraform workflow consists of three main steps after you have written your Terraform configuration: - Initialize prepares your workspace so Terraform can apply your configuration. - Plan allows you to preview the changes Terraform will make before you apply them. - Apply makes the changes defined by your plan to create, update, or destroy resources. When you initialize a Terraform workspace, Terraform configures the backend, installs all providers and modules referred to in your configuration, and creates a version lock file if one doesn't already exist. In addition, you can use the terraform init command to change your workspace's backend and upgrade your workspace's providers and modules. In this tutorial, you will initialize a Terraform workspace that uses both local and remote modules, explore the .terraform directory that Terraform uses to store your providers and modules, and update your provider and module versions. In the process, you will learn more about the terraform init command's integral role in the Terraform workflow. Prerequisites You can complete this tutorial using the same workflow with either Terraform Community Edition or HCP Terraform. HCP Terraform is a platform that you can use to manage and execute your Terraform projects. It includes features like remote state and execution, structured plan output, workspace resource summaries, and more. Select the HCP Terraform tab to complete this tutorial using HCP Terraform. This tutorial assumes that you are familiar with the Terraform workflow. If you are new to Terraform, complete the Get Started tutorials"
+  },
+  {
+   "index": 13,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/cli/plan",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/cli/plan",
+   "title": "Create a Terraform plan | Terraform | HashiCorp Developer",
+   "snippet": "23min\n |\n Terraform\n\nThe core Terraform workflow consists of three main steps after you have written your Terraform configuration:\n\n Initialize prepares your workspace so Terraform can apply your configuration.\n Plan allows you to preview the changes Terraform will make before you apply them.\n Apply makes the changes defined by your plan to create, update, or destroy resources. [...] In this tutorial, you will review how Terraform generates an execution plan, what the plan contains, and the role of the `terraform plan` command in your Terraform workflow. To do so, you will create and apply a saved Terraform plan, review its contents, and analyze how a plan reflects changes to your configuration. You will also learn how to target specific resources when you create a Terraform plan.\n\n## Prerequisites [...] ## Apply a saved plan\n\nIn your terminal, apply your saved plan.\n\nNote\n\nWhen you apply a saved plan file, Terraform will not prompt you for approval and instead immediately execute the changes. This workflow is primarily used in automation.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Use the core Terraform workflow",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2022-07-28T00:00:00+00:00",
+   "word_count": 3306,
+   "rerank_score": 0.6615081,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2022-07-28 (from the page), max age 1460 days (medium)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Create a Terraform plan",
+    "Prerequisites",
+    "Clone the example repository",
+    "Review configuration",
+    "Initialize your configuration",
+    "Create a plan",
+    "Review the plan",
+    "Review plan configuration",
+    "Review planned resource changes",
+    "Review planned values",
+    "Apply a saved plan",
+    "Modify configuration",
+    "Create a new plan",
+    "Review new plan",
+    "Review plan input variables",
+    "Review plan prior_state",
+    "Review plan resource changes",
+    "Clean up infrastructure",
+    "Next steps"
+   ],
+   "excerpt": "Create a Terraform plan The core Terraform workflow consists of three main steps after you have written your Terraform configuration: - Initialize prepares your workspace so Terraform can apply your configuration. - Plan allows you to preview the changes Terraform will make before you apply them. - Apply makes the changes defined by your plan to create, update, or destroy resources. When you provision infrastructure, Terraform creates an execution plan before it applies any changes. Terraform creates the plan by comparing your Terraform configuration to the state of your infrastructure. The execution plan consists of a set of changes that create, update, or destroy resources. You can use the terraform plan command to compare your configuration to your resource's state, review changes before you apply them, or to refresh your workspace's state. Terraform plan supports automation workflows in CI/CD pipelines by guaranteeing that the infrastructure changes Terraform applies match the ones you or your team approve, even if the deploy process completes across different machines or at different times. In this tutorial, you will review how Terraform generates an execution plan, what the plan contains, and the role of the terraform plan command in your Terraform workflow. To do so, you will create and apply a saved Terraform plan, review its contents, and analyze how a plan reflects changes to your configuration. You will also learn how to target specific resources when you create a Terraform plan. Prerequisites You can complete this tutorial using the same workflow with either Terraform"
+  },
+  {
+   "index": 14,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004",
+   "title": "Learning Path - Terraform Associate 004 | Terraform | HashiCorp Developer",
+   "snippet": "The core Terraform workflow consists of writing configuration, initializing a workspace in a local working directory, planning infrastructure changes, and then applying them. The Terraform CLI also offers subcommands to validate and format your configuration as you develop it. Review the following resources to learn about the core Terraform workflow, which cover Objective #3 of the exam. [...] - The core Terraform workflow documentation\n- Initialize Terraform configuration tutorial\n- `terraform init` command documentation\n- `terraform fmt` command documentation\n- `terraform validate` command documentation\n- Create a Terraform plan tutorial\n- `terraform plan` command documentation\n- Apply Terraform configuration tutorial\n- `terraform apply` command documentation\n- `terraform destroy` command documentation [...] - Manage Terraform versions tutorial\n- Lock and upgrade provider versions tutorial\n- `terraform` block reference documentation\n- Provider requirements documentation\n- Dependency lock file documentation\n\n### Use the core Terraform workflow",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Use the core Terraform workflow",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004 (query 'HashiCorp Certified: Terraform Associate (003) Use the core Terraform workflow for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://developer.hashicorp.com/terraform/intro",
+   "url_canonical": "https://developer.hashicorp.com/terraform/intro",
+   "title": "What is Terraform | Terraform | HashiCorp Developer",
+   "snippet": "HashiCorp and the Terraform community have already written thousands of providers to manage many different types of resources and services. You can find all publicly available providers on the Terraform Registry, including Amazon Web Services (AWS), Azure, Google Cloud Platform (GCP), Kubernetes, Helm, GitHub, Splunk, DataDog, and many more.\n\nThe core Terraform workflow consists of three stages:\n\nThe Terraform workflow has three steps: Write, Plan, and Apply [...] The Terraform workflow has three steps: Write, Plan, and Apply\n\n## Why Terraform?\n\nTerraform lets you define and manage your infrastructure in a consistent, repeatable way using human-readable configuration files that you can version, reuse, and share.\n\n### Manage any infrastructure [...] Terraform configuration files are declarative, meaning that they describe the end state of your infrastructure. You do not need to write step-by-step instructions to create resources because Terraform handles the underlying logic. Terraform builds a resource graph to determine resource dependencies and creates or modifies non-dependent resources in parallel. This allows Terraform to provision resources efficiently.\n\n### Standardize configurations",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Use the core Terraform workflow",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 663,
+   "rerank_score": 0.67166495,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run the write, plan, apply workflow (terraform init, plan, apply, destroy)"
+    ],
+    "reason": "Official HashiCorp intro page that briefly describes the write/plan/apply core workflow along with general Terraform concepts. It doesn't cover the specific commands (init, destroy, fmt, validate), so it serves as useful but partial background for this domain."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.701; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "What is Terraform?",
+    "How does Terraform work?",
+    "Why Terraform?",
+    "Manage any infrastructure",
+    "Track your infrastructure",
+    "Automate changes",
+    "Standardize configurations",
+    "Collaborate",
+    "Community"
+   ],
+   "excerpt": "What is Terraform? Terraform is an infrastructure as code tool that lets you build, change, and version cloud and on-prem resources safely and efficiently. HashiCorp Terraform is an infrastructure as code tool that lets you define both cloud and on-prem resources in human-readable configuration files that you can version, reuse, and share. You can then use a consistent workflow to provision and manage all of your infrastructure throughout its lifecycle. Terraform can manage low-level components like compute, storage, and networking resources, as well as high-level components like DNS entries and SaaS features. Hands On: Try the Get Started tutorials to start managing infrastructure on popular cloud providers: Amazon Web Services, Azure, Google Cloud Platform, Oracle Cloud Infrastructure, and Docker. HashiCorp co-founder Armon Dadgar explains how Terraform solves infrastructure challenges. How does Terraform work? Terraform creates and manages resources on cloud platforms and other services through their application programming interfaces (APIs). Providers enable Terraform to work with virtually any platform or service with an accessible API. HashiCorp and the Terraform community have already written thousands of providers to manage many different types of resources and services. You can find all publicly available providers on the Terraform Registry, including Amazon Web Services (AWS), Azure, Google Cloud Platform (GCP), Kubernetes, Helm, GitHub, Splunk, DataDog, and many more. The core Terraform workflow consists of three stages: - Write: You define resources, which may be across multiple cloud providers and services. For example, you might create a configuration to deploy an application on virtual machines"
+  },
+  {
+   "index": 16,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/recommended-practices/part1",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/recommended-practices/part1",
+   "title": "Part 1: Overview of our recommended workflow | Terraform | HashiCorp Developer",
+   "snippet": "Terraform addresses this complexity by separating the provisioning workload. It uses a single core engine to read infrastructure as code configurations and determine the relationships between resources, then uses many provider plugins to create, modify, and destroy resources on the infrastructure providers. These provider plugins can talk to IaaS (e.g. AWS, GCP, Microsoft Azure, OpenStack), PaaS (e.g. Heroku), or SaaS services (e.g. GitHub, DNSimple, Cloudflare). [...] In other words, Terraform uses a model of workflow-level abstraction, rather than resource-level abstraction. It lets you use a single workflow for managing infrastructure, but acknowledges the uniqueness of each provider instead of imposing generic concepts on non-equivalent resources. [...] HCP Terraform's main unit of organization is a workspace. A workspace is a collection of everything Terraform needs to run: a Terraform configuration (usually from a VCS repo), values for that configuration's variables, and state data to keep track of operations between runs.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Use the core Terraform workflow",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5694942,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 18, score 0.569"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform",
+   "title": "Running Terraform in automation | Terraform | HashiCorp Developer",
+   "snippet": "## Automated Terraform CLI Workflow\n\nWhen running Terraform in automation, the focus is usually on the core plan/apply cycle. The main path, then, is broadly the same as for CLI usage:\n\n1. Initialize the Terraform working directory.\n2. Produce a plan for changing resources to match the current configuration.\n3. Have a human operator review that plan, to ensure it is acceptable.\n4. Apply the changes described by the plan. [...] 1. The Deploy Terraform infrastructure with CircleCI tutorial guides you through automating the standard Terraform workflow using AWS S3 as a backend. This approach uses the `hashicorp/terraform:light` Docker image to run Terraform locally in each CircleCI job. [...] While manual review of plans is strongly recommended for production use-cases, it is sometimes desirable to take a more automatic approach when deploying in pre-production or development situations.\n\nWhere manual approval is not required, a simpler sequence of commands can be used:\n\n `terraform init -input=false`\n `terraform apply -input=false -auto-approve`",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Use the core Terraform workflow",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6108487,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 18, score 0.611"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands",
+   "title": "Terraform CLI overview | Terraform | HashiCorp Developer",
+   "snippet": "Usage: terraform [global options]  [args]  The available commands for execution are listed below. The primary workflow commands are given first, followed by less common or more advanced commands.  Main commands:  init Prepare your working directory for other commands  validate Check whether the configuration is valid  plan Show changes required by the current configuration  apply Create or update infrastructure  destroy Destroy previously-created infrastructure  All other commands:  console Try [...] are listed below. The available commands for execution are listed below.The available commands for execution are listed below.The primary workflow commands are given first, followed by The primary workflow commands are given first, followed byThe primary workflow commands are given first, followed byless common or more advanced commands. less common or more advanced commands.less common or more advanced commands.  Main commands: Main commands:Main commands:  init Prepare your working directory",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Use the core Terraform workflow",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 974,
+   "rerank_score": 0.6211049,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Official CLI overview listing the main workflow commands (init, validate, plan, apply, destroy, fmt) with one-line descriptions, plus -chdir, tab-completion and Checkpoint. It is useful orientation but does not actually teach the write/plan/apply workflow or fmt/validate in depth."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Terraform CLI Overview",
+    "Introduction",
+    "Switching working directory with -chdir",
+    "Shell Tab-completion",
+    "Upgrade and Security Bulletin Checks"
+   ],
+   "excerpt": "Terraform CLI Overview This topic provides an overview of the Terraform command line interface. Hands-on: Try the Terraform: Get Started tutorials. Introduction The command line interface to Terraform is the terraform command, which accepts a variety of subcommands such as terraform init or terraform plan. We refer to the terraform command line tool as \"Terraform CLI\" elsewhere in the documentation. This terminology is often used to distinguish it from other components you might use in the Terraform product family, such as HCP Terraform or the various Terraform providers, which are developed and released separately from Terraform CLI. To view a list of the commands available in your current Terraform version, run terraform with no additional arguments: Usage: terraform [global options] <subcommand> [args] The available commands for execution are listed below. The primary workflow commands are given first, followed by less common or more advanced commands. Main commands: init Prepare your working directory for other commands validate Check whether the configuration is valid plan Show changes required by the current configuration apply Create or update infrastructure destroy Destroy previously-created infrastructure All other commands: console Try Terraform expressions at an interactive command prompt fmt Reformat your configuration in the standard style force-unlock Release a stuck lock on the current workspace get Install or upgrade remote Terraform modules graph Generate a Graphviz graph of the steps in an operation import Associate existing infrastructure with a Terraform resource login Obtain and save credentials for a remote host logout Remove locally-stored credentials for a remote"
+  },
+  {
+   "index": 19,
+   "url": "https://developer.hashicorp.com/terraform/cli/run",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/run",
+   "title": "Terraform workflow for provisioning infrastructure | Terraform | HashiCorp Developer",
+   "snippet": "## Workflows\n\nYou can use Terraform to create, modify, and destroy infrastructure resources to match the desired state described in a Terraform configuration. The Terraform binary includes commands and subcommands for a wide variety of infrastructure lifecycle management actions, but the following commands provide basic provisioning tasks:\n\nAll of these commands require an initialized working directory, and all of them act only upon the currently selected workspace.\n\n### Plan [...] ### Apply\n\nThe `terraform apply` command performs a plan just like `terraform plan` does, but then actually carries out the planned changes to each resource using the relevant infrastructure provider's API. It asks for confirmation from the user before making any changes, unless it was explicitly told to skip approval. [...] Plans are usually run to validate configuration changes and confirm that the resulting actions are as expected. However, `terraform plan` can also save its plan as a runnable artifact, which `terraform apply` can use to carry out those exact changes.\n\nFor details, see the `terraform plan` command.\n\n### Apply",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Use the core Terraform workflow",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.62000114,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 18, score 0.620"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://freecodecamp.org/news/terraform-certified-associate-003-study-notes",
+   "url": "https://www.freecodecamp.org/news/terraform-certified-associate-003-study-notes",
+   "rank": 1,
+   "final_score": 0.732,
+   "score_parts": {
+    "rerank": 0.217,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.14,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands",
+   "url": "https://developer.hashicorp.com/terraform/cli/commands",
+   "rank": 2,
+   "final_score": 0.6863,
+   "score_parts": {
+    "rerank": 0.1863,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004",
+   "url": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004",
+   "rank": 3,
+   "final_score": 0.6791,
+   "score_parts": {
+    "rerank": 0.2291,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 2 more resources (minimum 5)"
+ ],
+ "retrieval_errors": []
+}

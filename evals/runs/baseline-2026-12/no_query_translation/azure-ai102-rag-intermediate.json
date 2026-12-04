@@ -1,0 +1,866 @@
+{
+ "case": "azure-ai102-rag-intermediate",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "02796c30-e4b7-49e4-955a-2d3042bb38d1",
+  "input": {
+   "certification_id": 3,
+   "certification_slug": "azure-ai-102",
+   "certification_name": "Microsoft Azure AI Engineer Associate (AI-102)",
+   "exam_domain_id": 23,
+   "exam_domain_name": "Use your own data with Azure OpenAI (RAG)",
+   "learning_objectives": [
+    "Ground Azure OpenAI responses in your own data",
+    "Build a vector or hybrid search index in Azure AI Search for RAG",
+    "Chunk and embed documents for retrieval"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "high",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:16:03.622960Z",
+  "finished_at": "2026-12-03T05:16:16.888237Z",
+  "queries": [
+   {
+    "text": "Microsoft Azure AI Engineer Associate (AI-102) Use your own data with Azure OpenAI (RAG) tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "Use your own data with Azure OpenAI (RAG)",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 20,
+   "after_rerank": 15,
+   "after_fetch": 12,
+   "after_extract": 10,
+   "after_near_dup": 10,
+   "after_judge": 6,
+   "selected": 3
+  },
+  "rejections": {
+   "https://www.udemy.com/course/skilltech-ai-102-azure-ai-engineer-associate-c": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.sendowl.com/s/ai-102-microsoft-azure-ai-engineer-associate": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketplace listing of paid AI-102 practice-test courses that advertises \"350+ latest exam questions\" mirroring the real exam, and its sample questions closely resemble actual exam items. It does not teach RAG, Azure AI Search indexing, or chunking and embedding."
+   },
+   "https://www.udemy.com/course/microsoft-certified-azure-ai-engineer-associate-ai-102-q": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://careery.pro/blog/ai-careers/azure-ai-engineer-certification-guide": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A career and study-plan blog post about AI-102 that only mentions RAG with Azure AI Search and Azure OpenAI as list items, without teaching grounding, indexing or chunking. The exam topic table also looks inaccurate or outdated against the current skills outline."
+   },
+   "https://learn.kodekloud.com/user/courses/ai-102-microsoft-certified-azure-ai-engineer-associate": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "https://www.udemy.com/course/microsoft-azure-ai-engineer-associate-practice-exams-2025": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://github.com/tertiarycourses/TGS-2023036651---Microsoft-Certified-Azure-AI-Engineer-Associate-AI-102-Training": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a course repository README advertising a WSQ training course and listing its labs and artifacts. It mentions RAG and search only in passing and teaches none of the grounding, indexing or chunking content itself. The labs are linked elsewhere rather than included on the page."
+   },
+   "https://riskprofs.com/microsoft-azure-ai-102-certification": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a sales page for a paid US$499 AI-102 bootcamp. It only lists course topics such as Cognitive Search and OpenAI and teaches nothing about RAG, grounding, indexing or chunking."
+   },
+   "https://www.eccentrix.ca/en/courses/microsoft/azure/microsoft-certified-azure-ai-engineer-associate-ai102": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.238"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/5617003/azure-openai-using-your-own-data-what-is-the-proce": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.584; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-openai-demo/azure-search-openai-demo": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.452"
+   },
+   "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-openai-demo-java/azure-search-openai-demo-java": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.624; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/files/artificial-intelligence/retrieval-augmented-generation/overview": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.632; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/dotnet/ai/get-started-app-chat-template": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.285"
+   },
+   "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/on-your-data-best-practices": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.429"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/1684311/azure-openai-chat-rag-with-own-tabular-data-not-wo": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2024-05-21 (from the page), max age 730 days (high)"
+   },
+   "https://learn.microsoft.com/en-us/azure/documentdb/rag": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.228"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data",
+   "https://learn.microsoft.com/en-us/dotnet/ai/vector-stores/tutorial-vector-search",
+   "https://notes.kodekloud.com/docs/AI-102-Microsoft-Certified-Azure-AI-Engineer-Associate/Implement-Retrieval-Augmented-Generation-RAG-with-Azure-OpenAI-Service/How-Azure-OpenAI-Can-Use-Your-Data/page"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 2 more resources (minimum 5)"
+  ],
+  "llm_input_tokens": 41531,
+  "llm_output_tokens": 1909,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.146536,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.udemy.com/course/skilltech-ai-102-azure-ai-engineer-associate-c",
+   "url_canonical": "https://udemy.com/course/skilltech-ai-102-azure-ai-engineer-associate-c",
+   "title": "AI-102: Azure AI Engineer Associate",
+   "snippet": "In this practical lab, you\u2019ll build an AI application using the Azure AI Foundry SDK. You\u2019ll work through integrating models, configuring services, and testing the app flow, reinforcing skills required for the AI-102 exam.\n\nIn this lecture, you\u2019ll learn how to build a Retrieval-Augmented Generation (RAG) solution using your own data with Azure AI Foundry. You\u2019ll understand data ingestion, retrieval, and grounding model responses\u2014key skills tested in the AI-102 exam [...] In this practical lab, you\u2019ll start building a Retrieval-Augmented Generation (RAG) solution using Azure AI Foundry. You\u2019ll focus on setting up data sources, indexing content, and preparing retrieval workflows, aligned with AI-102 implementation scenarios.\n\nIn this lab, you\u2019ll continue building the RAG solution by connecting retrieval results to generative models, grounding responses, and testing end-to-end behavior using Azure AI Foundry, as required for AI-102 scenarios. [...] The course focuses on practical implementation, not just theory. You\u2019ll explore how to call Azure AI services using APIs and SDKs, apply prompt engineering with Azure OpenAI models, and manage AI resources throughout their lifecycle. Special attention is given to Responsible AI, including security, monitoring, content safety, and compliance\u2014key areas tested in the AI-102 exam.",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Use your own data with Azure OpenAI (RAG) tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.75723875,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://www.sendowl.com/s/ai-102-microsoft-azure-ai-engineer-associate",
+   "url_canonical": "https://sendowl.com/s/ai-102-microsoft-azure-ai-engineer-associate",
+   "title": "The best Ai 102 Microsoft Azure Ai Engineer Associate courses on the web",
+   "snippet": "flow solution  Implement a RAG pattern by grounding a model in your data  Evaluate models and flows  Integrate your project into an application with Azure AI Foundry SDK  Utilize prompt templates in your generative AI solution Use Azure OpenAI Service to generate content  Provision an Azure OpenAI Service resource  Select and deploy an Azure OpenAI model  Submit prompts to generate code and natural language responses  Use the DALL-E model to generate images  Integrate Azure OpenAI into your own [...] for your use case  Implement a prompt flow solution  Implement a RAG pattern by grounding a model in your data  Evaluate models and flows  Integrate your project into an application with Azure AI Foundry SDK  Utilize prompt templates in your generative AI solution Use Azure OpenAI in Foundry Models to generate content  Provision an Azure OpenAI in Foundry Models resource  Select and deploy an Azure OpenAI model  Submit prompts to generate code and natural language responses  Use the DALL-E [...] OpenAI Models: ChatGPT, DALL\u00b7E, embeddings for LLMs, and image generation.  Building custom AI models and containerizing services for on-premises/edge deployment.  MLOps & CI/CD: Automating deployment and lifecycle management of AI solutions.  Fine tuning OpenAI Models  Bringing your own data to Models  Manage, monitor, and secure an Azure AI service  Each lesson is followed by a QUIZ to help you consolidate your learning. Chapter 3 contains new updated topics based on 2025 Updates:  Agentic AI",
+   "domain": "sendowl.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Use your own data with Azure OpenAI (RAG) tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 13932,
+   "rerank_score": 0.6549173,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketplace listing of paid AI-102 practice-test courses that advertises \"350+ latest exam questions\" mirroring the real exam, and its sample questions closely resemble actual exam items. It does not teach RAG, Azure AI Search indexing, or chunking and embedding."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketplace listing of paid AI-102 practice-test courses that advertises \"350+ latest exam questions\" mirroring the real exam, and its sample questions closely resemble actual exam items. It does not teach RAG, Azure AI Search indexing, or chunking and embedding."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "*** Course has been updated as per the latest official exam update of 30th April, 2025 *** NOTE: Most of the code samples in the course are in C#. Welcome to the Azure AI Engineer Associate AI-102 - Practice Test Course! Are you preparing for the Azure AI Engineer Associate (AI-102) certification exam? This course is designed to help you succeed by providing high-quality practice tests that closely mirror the real exam. What You'll Get: * 350+ Latest exam questions with detailed explanations to each answer (includes case study questions) * Realistic Exam Simulation: My practice tests are designed to reflect the format, style, and difficulty of the official Azure AI Engineer Associate exam. This ensures you get a realistic testing experience. * Comprehensive Coverage: The practice tests cover all the domains and objectives of the AI-102 exam, including : * Plan and manage an Azure AI solution * Implement generative AI solutions * Implement an agentic solution * Implement computer vision solutions * Implement natural language processing solutions * Implement knowledge mining and information extraction solutions * Detailed Explanations: Each question comes with a detailed explanation to help you understand the concepts and reasoning behind the correct answers. This is crucial for deepening your knowledge and ensuring you're fully prepared. For each question, I have explained why an answer is correct and have also explained why other options are incorrect. You will also find supporting reference links for a quick read. * Variety of Questions: You'll find a mix"
+  },
+  {
+   "index": 2,
+   "url": "https://www.udemy.com/course/microsoft-certified-azure-ai-engineer-associate-ai-102-q",
+   "url_canonical": "https://udemy.com/course/microsoft-certified-azure-ai-engineer-associate-ai-102-q",
+   "title": "Microsoft Certified Azure AI Engineer Associate : AI-102",
+   "snippet": "Learn to implement retrieval augmented generation by uploading data to Azure AI Foundry, creating a vector index with AI search, and querying GPT-4 against the Bitcoin white paper.\n\nExplore best practices for RAG applications in Azure, including document preparation, chunking with Azure Cognitive Search, embeddings, vector search, grounding, prompt engineering, secure access with RBAC, and Azure Blob Storage. [...] Demonstrates building a chat client with Azure CLI in Cloud Shell, configuring a venv and dot env, and using a GPT-4 deployment via Azure OpenAI with a DevOps prompt.\n\nExplore what rag is, learn key terminologies, see a demonstration of implementing rag in Azure AI Foundry, and review best practices for rag applications in Azure. [...] Understand how the Azure AI foundry sdk simplifies building with Azure hosted resources, including foundation models, providing Python APIs, authentication, deployment, and monitoring; enables Rag workflows and vector search.\n\nLearn to set up Azure OpenAI GPT-4 in VS Code, authenticate with a subscription key, and run a Python script that chats the model, using dot env for secure keys.",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Use your own data with Azure OpenAI (RAG) tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.780947,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://careery.pro/blog/ai-careers/azure-ai-engineer-certification-guide",
+   "url_canonical": "https://careery.pro/blog/ai-careers/azure-ai-engineer-certification-guide",
+   "title": "Azure AI Engineer Certification Guide (AI-102): Azure OpenAI, Study Plan & Is It Worth It? (2026) | Careery Blog",
+   "snippet": "Complete the Microsoft Learn path: \"Develop Generative AI solutions with Azure OpenAI Service\"\n Build a prompt engineering workflow: system prompts, few-shot, chain-of-thought\n Implement a RAG pipeline using Azure AI Search + Azure OpenAI\n Learn text analytics: entity recognition, sentiment analysis, key phrase extraction\n Practice with Azure AI Language (custom NER, custom text classification)\n\nHands-on: Build a working RAG system that answers questions about a document collection.\n\n03 [...] Deploying GPT and embedding models on Azure\n Prompt engineering: system messages, few-shot examples, temperature, max tokens\n Implementing RAG patterns using Azure AI Search + Azure OpenAI\n Content filtering and responsible AI controls\n Fine-tuning models on Azure OpenAI Service\n\nKey Takeaway\n\nThe exam is weighted toward NLP and GenAI (40-50%). Azure OpenAI Service questions test real implementation knowledge \u2014 deploying models, engineering prompts, building RAG pipelines on Azure. [...] RAG on Azure is a common enterprise pattern. Azure AI Search + Azure OpenAI is one of the most deployed RAG architectures in enterprise. The exam tests this exact pattern \u2014 embedding documents, building search indexes, generating grounded answers.\n\nMicrosoft shops filter for this cert. Companies invested in the Microsoft ecosystem (and there are thousands) use AI-102 as a hiring filter for AI engineering roles. It's a direct signal that the candidate knows their AI stack.",
+   "domain": "careery.pro",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Use your own data with Azure OpenAI (RAG) tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-02-19T00:00:00+00:00",
+   "word_count": 2250,
+   "rerank_score": 0.65676886,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A career and study-plan blog post about AI-102 that only mentions RAG with Azure AI Search and Azure OpenAI as list items, without teaching grounding, indexing or chunking. The exam topic table also looks inaccurate or outdated against the current skills outline."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A career and study-plan blog post about AI-102 that only mentions RAG with Azure AI Search and Azure OpenAI as list items, without teaching grounding, indexing or chunking. The exam topic table also looks inaccurate or outdated against the current skills outline."
+   },
+   "reached": "vetted",
+   "outline": [
+    "What Is the Azure AI Engineer Associate (AI-102)?",
+    "Who Is This Certification For?",
+    "Who Should Skip It",
+    "Exam Format and Topics",
+    "Exam Topic Breakdown",
+    "What \"Azure OpenAI Service\" Covers on the Exam",
+    "8-Week Study Plan",
+    "Step 01: Weeks 1-2: Azure AI Fundamentals + Setup",
+    "Step 02: Weeks 3-4: Azure OpenAI Service + NLP Deep Dive",
+    "Step 03: Weeks 5-6: Vision, Document Intelligence, Content Safety",
+    "Step 04: Weeks 7-8: Practice Exams + Review",
+    "Best Study Resources",
+    "Free Resources (Start Here)",
+    "Paid Resources (Optional)",
+    "Cost Breakdown",
+    "Why AI-102 Matters for GenAI Engineers",
+    "Career Impact and ROI",
+    "Who Values This Certification",
+    "Salary Context",
+    "Is It Worth It?",
+    "The Verdict",
+    "What is the passing score for AI-102?",
+    "Can I take AI-102 without Azure experience?",
+    "How often is AI-102 updated?",
+    "Should I get AI-102 or the AWS AI Practitioner?",
+    "Is AI-102 harder than AZ-900?",
+    "Do I need to know Python for AI-102?"
+   ],
+   "excerpt": "Eight weeks of studying. Passed the exam. Added the badge to LinkedIn. Six months later \u2014 still no Azure AI role. This is the story of every second AI-102 holder who treated the certification as a finish line instead of a starting weapon. The Azure AI Engineer Associate certification became a completely different beast when Microsoft redesigned it around Azure OpenAI Service. The old exam tested Cognitive Services trivia. The new exam tests whether you can build production GenAI applications on the Microsoft stack \u2014 RAG pipelines, prompt engineering with GPT models, content safety at scale. But here's what the Microsoft marketing page won't tell you: passing AI-102 is the easy part. The $165 exam fee buys a badge. What happens in the 8 weeks of preparation \u2014 and the 8 weeks after \u2014 determines whether that badge translates to interviews or collects digital dust. What Is the Azure AI Engineer Associate (AI-102)? Microsoft's most updated AI exam targets one thing: can you build GenAI applications on their platform? Not theoretical ML \u2014 production AI with Azure OpenAI Service. Who Is This Certification For? - AI engineers building with Azure OpenAI Service (GPT, embeddings, fine-tuning) - Software developers adding AI capabilities to Azure-hosted applications - Career changers targeting enterprise AI roles at Microsoft-stack companies - Cloud engineers expanding from infrastructure into AI/ML services Who Should Skip It - Engineers not targeting Azure-specific companies \u2014 consider AWS AI Practitioner instead - AI engineers focused exclusively on startups \u2014 most startups don't"
+  },
+  {
+   "index": 4,
+   "url": "https://learn.kodekloud.com/user/courses/ai-102-microsoft-certified-azure-ai-engineer-associate",
+   "url_canonical": "https://learn.kodekloud.com/user/courses/ai-102-microsoft-certified-azure-ai-engineer-associate",
+   "title": "AI-102: Microsoft Certified Azure AI Engineer Associate",
+   "snippet": "# AI-102: Microsoft Certified Azure AI Engineer Associate | KodeKloud. #### AI-102: Microsoft Certified Azure AI Engineer Associate. Design, build, and deploy intelligent solutions using Microsoft Azure\u2019s AI\u2014and ace the AI-102 certification. The Microsoft Certified: Azure AI Engineer Associate (AI-102) course is your comprehensive pathway to mastering Azure\u2019s powerful suite of AI technologies and acing the AI-102 certification exam. Organizations worldwide rely on Azure AI to drive innovation, analyze complex data, and deliver real-time business insights in areas like healthcare and customer service. Explore computer vision with Azure AI Vision. Harness Azure\u2019s NLP services to analyze text, translate languages, detect sentiment, and build conversational AI bots. **Generative AI with Azure OpenAI Service:**. Streamline business workflows with Azure AI Document Intelligence. This course is ideal for developers, data analysts, IT professionals, or anyone ready to specialize in AI using the Microsoft Azure platform\u2014no prior experience in AI required. ### Introduction to AI and Azure AI Services. Azure AI Services 03:24. Azure AI Search 03:10. ### Get Started with Azure AI Services. Deploying Azure AI Services 08:31. Working with Azure AI Services 07:54. Quiz: Get Started with Azure AI Services. ### Using Azure AI Services for Enterprise Applications. Securing Azure AI Services 03:47. Monitoring Azure AI Services 04:21. Containerizing Azure AI Services 06:55. Image Analysis Using Azure AI Vision 06:08. OCR Using Azure AI Vision 03:24. Quiz: Analyze and Manipulate Images (Azure AI Vision). ### Detecting Faces with the Azure AI Vision. Face Detection Using Azure AI Vision 07:19. Quiz: Detecting Faces with Azure AI Vision. ### Custom Vision Models with Azure AI Custom Vision. Quiz: Custom Vision Models with Azure AI Custom Vision. Azure AI Language Services 02:44. Working with Azure AI Language Services 23:10. Azure AI Language Capabilities 14:44. ### Get Started with Azure OpenAI Service. Quiz: Get Started with Azure OpenAI Service. ### Develop Apps with Azure OpenAI Service. Quiz: Develop Apps with Azure OpenAI Service. Quiz: Implement Retrieval Augmented Generation (RAG) with Azure OpenAI Service. Azure AI Search 05:15. ### Create a Custom Skill for Azure AI Search. Quiz: Create a Custom Skill for Azure AI Search.",
+   "domain": "learn.kodekloud.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Use your own data with Azure OpenAI (RAG) tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.68798697,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://notes.kodekloud.com/docs/AI-102-Microsoft-Certified-Azure-AI-Engineer-Associate/Implement-Retrieval-Augmented-Generation-RAG-with-Azure-OpenAI-Service/How-Azure-OpenAI-Can-Use-Your-Data/page",
+   "url_canonical": "https://notes.kodekloud.com/docs/AI-102-Microsoft-Certified-Azure-AI-Engineer-Associate/Implement-Retrieval-Augmented-Generation-RAG-with-Azure-OpenAI-Service/How-Azure-OpenAI-Can-Use-Your-Data/page",
+   "title": "How Azure OpenAI Can Use Your Data - KodeKloud",
+   "snippet": "- Grounded responses: Use RAG to ground Azure OpenAI outputs in your private documents without fine-tuning.\n- Build the pipeline: Index your content (Azure AI Search), connect it with Azure AI Foundry and/or your app, and inject retrieved passages into prompts.\n- Control behavior: Use system messages and prompt design to enforce strict grounding or allow hybrid responses. [...] - Keeps data private and traceable.\n- Produces domain-specific answers that use company vocabulary.\n- Reduces hallucination by providing the model concrete source content.\n\nFundamentals of RAGThe process to build a grounded AI system Step 1 \u2014 Establish a trusted, searchable data source You need an indexed data source the model can query. Common approaches: [...] 1. The client calls an Azure OpenAI model via chat, REST API, or SDK.\n2. If configured, the system queries the linked index to retrieve and semantically rank relevant documents.\n3. Retrieved passages are injected into the model\u2019s prompt context so the response is informed by your documents.\n4. You choose grounding behavior: strict grounding (use only retrieved content), hybrid (combine with model knowledge), or fallback responses.",
+   "domain": "notes.kodekloud.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Use your own data with Azure OpenAI (RAG) tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-03-19T00:00:00+00:00",
+   "word_count": 579,
+   "rerank_score": 0.6301622,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Ground Azure OpenAI responses in your own data"
+    ],
+    "reason": "Short KodeKloud note explaining how Azure OpenAI On Your Data grounds responses via an Azure AI Search index, with a brief Blob Storage + index setup walkthrough. It is thin, with stripped images and some loose claims (e.g. the search returning embeddings, 'hybrid' used to mean grounding behavior), and does not really cover chunking, embedding or vector/hybrid index design."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "Learn how Azure OpenAI can safely use your private data to produce domain-specific answers by retrieving and grounding responses at request time. In this article we walk through a practical scenario and a short demo to show how Retrieval-Augmented Generation (RAG) patterns let you use Azure OpenAI to extract insights from company documents without fine-tuning the base model. Scenario overview Datagenix is a fictional company that wants to generate intelligent business insights using Azure OpenAI. They have internal reports, product documents, customer feedback, and other business data. The objective is to ground model responses in Datagenix\u2019s own data at query time so answers reflect company terminology and precise facts. - Keeps data private and traceable. - Produces domain-specific answers that use company vocabulary. - Reduces hallucination by providing the model concrete source content. NOAA \u2014 the internal assistant Datagenix deployed a virtual assistant called NOAA. When NOAA used only the base model (no grounding), responses were generic and missed company-specific terms. Grounding NOAA with Datagenix\u2019s documents improved answer accuracy and traceability, illustrating why RAG matters in production assistants. Where RAG fits in: Fundamentals of RAG The process to build a grounded AI system Step 1 \u2014 Establish a trusted, searchable data source You need an indexed data source the model can query. Common approaches: The critical requirement is that content be retrievable and structured so the search/indexing service can compute semantic embeddings and relevance scores. - Azure AI Foundry: Link a prompt flow to a specific data source so prompt"
+  },
+  {
+   "index": 6,
+   "url": "https://www.udemy.com/course/microsoft-azure-ai-engineer-associate-practice-exams-2025",
+   "url_canonical": "https://udemy.com/course/microsoft-azure-ai-engineer-associate-practice-exams-2025",
+   "title": "AI-102 Azure AI Engineer Associate - Practice Exams 2026",
+   "snippet": "Title: AI-102 Azure AI Engineer Associate - Practice Exams 2026\nAI-102 Azure AI Engineer Associate - Practice Exams 2026. AI-102 Azure AI Engineer Associate - Practice Exams 2026. IT & SoftwareIT CertificationsAI-102: Microsoft Azure AI Engineer Associate. AI-102 Azure AI Engineer Associate - Practice Exams 2026. 360 questions to pass the Microsoft Azure AI Engineer Associate certification for the first time. *   Plan and manage an Azure AI solution. Image 5: Microsoft Certified: Azure AI Engineer Associate #### Microsoft Certified: Azure AI Engineer Associate Issued by Microsoft. *   AI-102: Microsoft Azure AI Engineer Associate. This course aligns with all objectives of the **AI-102 exam: Designing and Implementing a Microsoft Azure AI Solution**. The **AI-102 certification** is intended for professionals who specialize in creating, deploying, and maintaining AI-driven applications using services such as **Azure Cognitive Services**, **Azure Cognitive Search**, and the **Microsoft Bot Framework**. *   **Planning and managing Azure AI solutions (15\u201320%)**. B. Utilize Azure AI Foundry to deploy a foundational generative AI model, implement a Retrieval Augmented Generation (RAG) pattern by grounding the model in client-specific brand guidelines and product catalogs, and leverage Prompt Flow for iterative development and evaluation. C. Develop a custom machine learning model from scratch using Azure Machine Learning, fine-tune it with a large dataset of marketing content, and deploy it as a managed endpoint, integrating feedback through a separate manual review process. A. While provisioning an Azure OpenAI resource and deploying a base LLM is a starting point, relying solely on basic prompt engineering without advanced techniques like RAG or dedicated tools like Prompt Flow for iteration and evaluation would be inefficient for achieving high relevance, creativity, and brand consistency, especially when needing to ground the model in specific data and ensure content safety. Deploying a foundational generative AI model within Azure AI Foundry allows leveraging powerful pre-trained models. C. Developing a custom LLM from scratch or even fine-tuning a generic one would be a significantly more resource-intensive and time-consuming endeavor compared to leveraging and adapting powerful foundational models available through Azure AI Foundry and Azure OpenAI. *   IT professionals, developers, and others who design, implement, and manage AI solutions on Azure.",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Use your own data with Azure OpenAI (RAG) tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.67063034,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://github.com/tertiarycourses/TGS-2023036651---Microsoft-Certified-Azure-AI-Engineer-Associate-AI-102-Training",
+   "url_canonical": "https://github.com/tertiarycourses/TGS-2023036651---Microsoft-Certified-Azure-AI-Engineer-Associate-AI-102-Training",
+   "title": "GitHub - tertiarycourses/TGS-2023036651---Microsoft-Certified-Azure-AI-Engineer-Associate-AI-102-Training: 10 hands-on Azure AI Engineer labs covering Microsoft Foundry services, responsible AI, content safety, Azure OpenAI, generative AI, prompt flow, RAG, agents, computer vision, NLP, speech, tran...",
+   "snippet": "ion, Azure AI Search, Document Intelligence, Content Understanding, monitoring, security, and course review. \u00b7 GitHub\nTitle: GitHub - tertiarycourses/TGS-2023036651---Microsoft-Certified-Azure-AI-Engineer-Associate-AI-102-Training: 10 hands-on Azure AI Engineer labs covering Microsoft Foundry services, responsible AI, content safety, Azure OpenAI, generative AI, prompt flow, RAG, agents, computer vision, NLP, speech, translation, Azure AI Search, Document Intelligence, Content Understanding, monitoring, security, and course review. \u00b7 GitHub\nYou signed in with another tab or window. You switched accounts on another tab or window. tertiarycourses   /  **TGS-2023036651---Microsoft-Certified-Azure-AI-Engineer-Associate-AI-102-Training**  Public. * Notifications  You must be signed in to change notification settings. ## Folders and files. | Name | Name | Last commit message | Last commit date |. | Latest commit   History7 Commits 7 Commits |. | .codex/skills/courseware-build | .codex/skills/courseware-build |  |  |. | LG-Microsoft-Certified-Azure-AI-Engineer-Associate-AI-102-Training.md | LG-Microsoft-Certified-Azure-AI-Engineer-Associate-AI-102-Training.md |  |  |. ## Repository files navigation. # TGS-2023036651 - Microsoft Certified Azure AI Engineer Associate (AI-102) Training. > Course: Microsoft Certified Azure AI Engineer Associate (AI-102) Training. Hands-on Azure AI Engineer labs for learners building practical AI solutions with Microsoft Azure and Microsoft Foundry services. The labs cover Azure AI solution planning, responsible AI, Microsoft Foundry resources, generative AI, Azure OpenAI, prompt flow, RAG, agents, computer vision, custom vision, video insights, NLP, speech, translation, Azure AI Search, Document Intelligence, Content Understanding, monitoring, security, and course review. ## Courseware. | Labs Index | Quick links to all hands-on labs. | Tools Guide | Free and built-in tools used throughout the labs. 1. Read the learner guide before starting the first lab. 2. Complete the labs in order because later exercises reuse the same Azure AI solution architecture. 3. Use Microsoft Learn, an Azure free account, or an instructor-provided Azure subscription. ### Planning, Responsible AI, and Generative AI. | Lab 01 | Plan, Manage, Monitor, and Secure an Azure AI Solution |. | Lab 02 | Responsible AI, Content Safety, Governance |. | Lab 03 | Generative AI, Foundry, Azure OpenAI, Prompt Flow, RAG |. ### Vision, Language, Speech, and Knowledge. | Lab 06 | NLP, Language, Speech, Translation |. | Lab 08 | Azure AI Search, Knowledge Mining, Vector Search |. | Lab 09 | Document Intelligence and Content Understanding |. | Lab 10 | AI-102 Capstone and Course Review |. * Microsoft AI-102 Study Guide. * Azure AI Foundry SDK concepts. 10 hands-on Azure AI Engineer labs covering Microsoft Foundry services, responsible AI, content safety, Azure OpenAI, generative AI, prompt flow, RAG, agents, computer vision, NLP, speech, translation, Azure AI Search, Document Intelligence, Content Understanding, monitoring, security, and course review. www.tertiarycourses.com.sg/wsq-microsoft-certified-azure-ai-engineer-associate-ai-102-training.html.",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Use your own data with Azure OpenAI (RAG) tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-07-06T00:00:00+00:00",
+   "word_count": 483,
+   "rerank_score": 0.59796065,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a course repository README advertising a WSQ training course and listing its labs and artifacts. It mentions RAG and search only in passing and teaches none of the grounding, indexing or chunking content itself. The labs are linked elsewhere rather than included on the page."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a course repository README advertising a WSQ training course and listing its labs and artifacts. It mentions RAG and search only in passing and teaches none of the grounding, indexing or chunking content itself. The labs are linked elsewhere rather than included on the page."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "A two-day WSQ course on building, evaluating, and operating Azure AI apps and agents with Microsoft Foundry. | Course detail | Information | |---|---| | Course code | TGS-2023036651 | | Programme | WSQ | | Duration | 2 days / 16 hours, including assessment | | Registration | View course details and register | | Funding | Up to 70% WSQ course-fee funding for eligible learners. Eligibility and terms apply \u2014 see the course page. | Learners use Microsoft Foundry and Azure AI services to design secure AI solutions, build grounded generative apps and agents, work with image, text, and document content, and evaluate quality, safety, latency, and cost. The materials retain the approved WSQ learning outcomes and assessment criteria while reflecting the current AI-103 skills guide. - Analyse Azure AI application algorithms and their relationship to efficiency. - Evaluate the strengths and limitations of Azure AI applications. - Assess feasibility and improvements in product and maintenance processes. - Support decisions with architecture, runtime, metric, safety, and acceptance evidence. - Foundry projects, model selection, identity, networking, monitoring, and responsible AI. - Generative AI, RAG, search, tools, agent orchestration, and evaluation. - Computer vision, image generation, multimodal understanding, and video. - Text analysis, speech, translation, document intelligence, and content understanding. | Artifact | Open | |---|---| | Trainer slides | PPTX \u00b7 PDF | | Learner Guide | DOCX \u00b7 PDF \u00b7 Markdown | | Lesson Plan | DOCX \u00b7 PDF | | QA | Structural and alignment report |"
+  },
+  {
+   "index": 8,
+   "url": "https://riskprofs.com/microsoft-azure-ai-102-certification",
+   "url_canonical": "https://riskprofs.com/microsoft-azure-ai-102-certification",
+   "title": "Microsoft Certified Azure AI Engineer Associate: AI 102",
+   "snippet": "US$499.00\n\nThis Azure AI certification course equips you to confidently clear Microsoft\u2019s Azure AI Engineer Associate exam (AI-102). You\u2019ll gain hands-on expertise in Azure services such as Language, Speech, and Translation, along with OpenAI, prompt engineering, and responsible Generative AI. The program also helps you master Azure Cognitive Services, Cognitive Search, and the Microsoft Bot Framework to build real-world AI solutions.\n\n| Choose an Option | Online Bootcamp |\n---| [...] Azure OpenAI Service\n\nAzure Cognitive Search\n\nBot Framework\n\nTranslation Services\n\nDevelop, manage, and deploy AI solutions using Microsoft Azure services\n\nDesign and implement Natural Language Processing, Speech, and Vision solutions\n\nBuild intelligent bots with Azure Bot Framework and Cognitive Services\n\nApply Generative AI tools and prompt engineering for real-world use cases\n\nIntegrate REST APIs and Azure Cognitive Search into AI-driven applications [...] Prepare effectively to clear the Microsoft AI-102 certification exam\n\nIntroduction to Azure AI\n\nNatural Language Processing (NLP)\n\nSpeech & Vision AI\n\nAzure Cognitive Search & REST APIs\n\nBot Framework & Conversational AI\n\nGenerative AI & OpenAI on Azure\n\nHands-on Labs & Projects\n\nExam Preparation & Certification Readiness\n\nAI & Data Science professionals aiming to specialize in Azure AI\n\nSoftware developers & engineers interested in building AI-powered apps",
+   "domain": "riskprofs.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Use your own data with Azure OpenAI (RAG) tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-09-01T00:00:00+00:00",
+   "word_count": 302,
+   "rerank_score": 0.6175132,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a sales page for a paid US$499 AI-102 bootcamp. It only lists course topics such as Cognitive Search and OpenAI and teaches nothing about RAG, grounding, indexing or chunking."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a sales page for a paid US$499 AI-102 bootcamp. It only lists course topics such as Cognitive Search and OpenAI and teaches nothing about RAG, grounding, indexing or chunking."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "US$499.00 This Azure AI certification course equips you to confidently clear Microsoft\u2019s Azure AI Engineer Associate exam (AI-102). You\u2019ll gain hands-on expertise in Azure services such as Language, Speech, and Translation, along with OpenAI, prompt engineering, and responsible Generative AI. The program also helps you master Azure Cognitive Services, Cognitive Search, and the Microsoft Bot Framework to build real-world AI solutions. | Choose an Option | Online Bootcamp | |---|---| Online Bootcamp: Online self-paced video-based learning and live virtual classroom conducted by the industry\u2019s leading coaches. Knowledge of Microsoft Azure portal and services, along with proficiency in programming languages like Python or C#, is preferred for enrolling in the AI-102 certification. Familiarity with REST APIs and JSON, and a willingness to learn Azure Cognitive Services, will enable you to progress through this course more quickly. Azure Cognitive Services Azure OpenAI Service Azure Cognitive Search Bot Framework Translation Services Develop, manage, and deploy AI solutions using Microsoft Azure services Design and implement Natural Language Processing, Speech, and Vision solutions Build intelligent bots with Azure Bot Framework and Cognitive Services Apply Generative AI tools and prompt engineering for real-world use cases Integrate REST APIs and Azure Cognitive Search into AI-driven applications Prepare effectively to clear the Microsoft AI-102 certification exam Introduction to Azure AI Natural Language Processing (NLP) Speech & Vision AI Azure Cognitive Search & REST APIs Bot Framework & Conversational AI Generative AI & OpenAI on Azure Hands-on Labs & Projects Exam Preparation & Certification Readiness AI & Data Science"
+  },
+  {
+   "index": 9,
+   "url": "https://www.eccentrix.ca/en/courses/microsoft/azure/microsoft-certified-azure-ai-engineer-associate-ai102",
+   "url_canonical": "https://eccentrix.ca/en/courses/microsoft/azure/microsoft-certified-azure-ai-engineer-associate-ai102",
+   "title": "Azure AI Apps Developer Training | AI-103 | Eccentrix",
+   "snippet": "| Implement Knowledge Mining and Document Intelligence Solutions | 15-20% | Azure Cognitive Search, document processing | High |\n| Implement Generative AI Solutions | 10-15% | Azure OpenAI, prompt engineering | Medium | [...] - Don\u2019t confuse Azure OpenAI with Azure Cognitive Services \u2013 understand when to use each AI service and their capabilities\n- Custom Vision vs. Computer Vision API \u2013 know when to train custom models vs. using pre-built vision services\n- Language Understanding (LUIS) vs. Conversational Language Understanding \u2013 distinguish between legacy and modern language services\n- Form Recognizer vs. OCR capabilities \u2013 understand document intelligence vs. basic text extraction [...] - Practice with Azure portal, REST APIs, and SDKs \u2013 know multiple ways to implement AI solutions\n- Master prompt engineering and model fine-tuning \u2013 understand how to optimize AI model performance\n- Understand responsible AI implementation \u2013 this is increasingly important and often tested\n- Review monitoring and troubleshooting techniques \u2013 know how to debug and optimize AI applications\n\n### Final Week Preparation",
+   "domain": "eccentrix.ca",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Use your own data with Azure OpenAI (RAG) tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2383467,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.238"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5617003/azure-openai-using-your-own-data-what-is-the-proce",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5617003/azure-openai-using-your-own-data-what-is-the-proce",
+   "title": "Azure OpenAI using your own data - What is the process at the back? - Microsoft Q&A",
+   "snippet": "When you connect your own data (via blob storage, files upload, or an existing AI Search index) and use\n   \n   `data_sources`, the service follows a workflow:\n   \n   1. Ingestion/Indexing: Your data is broken down into chunks, embedded (if configured), and indexed in Azure AI Search.\n   2. Intent generation & retrieval: When you send a user prompt, the system determines the intent, queries the index (using keyword/semantic or vector search) to retrieve relevant data chunks. [...] 3. Filtration & reranking: The retrieved chunks are filtered and reranked to pick the most relevant items for your prompt.\n   4. Response generation: The selected data chunks are then passed as context to the model (along with your prompt and possibly chat history) to generate a response that leverages your data.\n   \n   you saw improved results using [...] `data_sources` because you shifted from a custom retrieval-pipeline to the built-in data-source integration, you allowed the system to automate intent generation, retrieval, and the injection of your indexed data into the model prompt. That can improve relevancy and reduce the manual overhead of constructing the retrieval prompt.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Use your own data with Azure OpenAI (RAG)",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2025-11-11T00:00:00+00:00",
+   "word_count": 1417,
+   "rerank_score": 0.614464,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Ground Azure OpenAI responses in your own data"
+    ],
+    "reason": "A Microsoft Q&A forum thread on how Azure OpenAI On Your Data uses data_sources with Azure AI Search. It includes a brief, useful outline of the pipeline: chunking, intent generation, retrieval, reranking and generation. Much of the thread is confused, contradictory moderator advice about the Responses API (extra_body vs top-level fields) that the asker says was wrong, so it is unreliable for self-study."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.584; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "I reviewed the Microsoft Learn guide on using your data with Azure OpenAI, which instructs adding data_sources (Azure AI Search) into the extra_body of the request. Previously, I tried a custom RAG approach: First, I used an LLM to rewrite the user\u2019s question into a better search query. Then, I queried Azure AI Search with that rewritten query, retrieved chunks from the index, and combined them with the chat history before sending everything to the LLM for an answer. However, the answer quality was poor. After switching to the method in the guide, the results improved significantly. I\u2019m curious: what happens behind the scenes when using data_sources? How does the Azure OpenAI SDK interact with Azure AI Search in this setup? Hi @Anshika Varshney , thanks for the explanation. How can I preserve the data_sources field when using the Responses API? I\u2019m migrating from Chat Completions to Responses. I\u2019m using Azure AI Search as the data source. Any guidance would be greatly appreciated. When you migrate from Chat Completions to the new Responses API, you can still use your Azure AI Search data by including the data_sources field in the extra_body section of your request. The data_sources parameter works the same way it allows you to attach your Azure AI Search index so the model can ground its responses using your indexed data In the Responses API, you can specify this field just like before: POST https://{your-resource-name}.openai.azure.com/openai/responses?api-version=2024-10-01-preview { \"model\": \"gpt-4o-mini\", \"input\": \"What are the support policies for my service?\", \"extra_body\":"
+  },
+  {
+   "index": 11,
+   "url": "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-openai-demo/azure-search-openai-demo",
+   "url_canonical": "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-openai-demo/azure-search-openai-demo",
+   "title": "RAG chat app with your data (Python) - Code Samples | Microsoft Learn",
+   "snippet": "This sample demonstrates a few approaches for creating ChatGPT-like experiences over your own data using the Retrieval Augmented Generation pattern. It uses Azure OpenAI Service to access a GPT model (gpt-5.4-mini), and Azure AI Search for data indexing and retrieval. [...] Browse code\n\nThis solution creates a ChatGPT-like frontend experience over your own documents using RAG (Retrieval Augmented Generation). It uses Azure OpenAI Service to access GPT models, and Azure AI Search for data indexing and retrieval.\n\nThis solution's backend is written in Python. There are also JavaScript, .NET, and Java samples based on this one. Learn more about developing AI apps using Azure AI Services.\n\nOpen in GitHub Codespaces Open in Dev Containers Open in VS Code for the Web [...] ### Resources\n\n \ud83d\udcd6 Docs: Get started using the chat with your data sample\n \ud83d\udcd6 Blog: Revolutionize your Enterprise Data with ChatGPT: Next-gen Apps w/ Azure OpenAI and AI Search\n \ud83d\udcd6 Docs: Azure AI Search\n \ud83d\udcd6 Docs: Azure OpenAI Service\n \ud83d\udcd6 Docs: Comparing Azure OpenAI and OpenAI\n \ud83d\udcd6 Blog: Access Control in Generative AI applications with Azure AI Search\n \ud83d\udcfa Talk: Quickly build and deploy OpenAI apps on Azure, infused with your own data\n \ud83d\udcfa Video: RAG Deep Dive Series\n\n### Getting help",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Use your own data with Azure OpenAI (RAG)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.45159313,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.452"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-openai-demo-java/azure-search-openai-demo-java",
+   "url_canonical": "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-openai-demo-java/azure-search-openai-demo-java",
+   "title": "RAG chat app with Azure OpenAI and Azure AI Search with Java and Langchain4J - Code Samples | Microsoft Learn",
+   "snippet": "It demonstrates best practices for creating ChatGPT-like experiences over your own data using the Retrieval Augmented Generation pattern. It uses Azure OpenAI Service to access the ChatGPT model `gpt-4o-mini`, and Azure 0AI Search for data indexing and retrieval and Azure Document Intelligence for document structured text parsing. [...] - The indexer APP is implemented as springboot 2.7.x app using the Microsoft JDK.It implement the Ingestion/Indexing flow in RAG pattern and it's responsible for indexing the data into Azure AI Search.It's asynchnously triggered by new BlobUploaded messages from serviceBus or synchrnously called by API to handle User document upload request from the web app. The indexer is also responsible for chunking the documents into smaller pieces, embed them and store them in the index. Azure Document [...] - Explores various retrievial options to help users evaluate search results: search score, search top results, text/vector/hybrid retrievial strategy, semantic caption and ranking (Azure AI search specific features).\n- Chat history with Azure CosmosDB or browser local database (for unauthenticated users).\n- Login and documents access control with EntraID.\n- Paged document text extraction with table data support with Azure Document Intelligence.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Use your own data with Azure OpenAI (RAG)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-04-11T00:00:00+00:00",
+   "word_count": 812,
+   "rerank_score": 0.5798055,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Ground Azure OpenAI responses in your own data",
+     "Build a vector or hybrid search index in Azure AI Search for RAG",
+     "Chunk and embed documents for retrieval"
+    ],
+    "reason": "Microsoft Learn code-sample landing page that describes a Java RAG reference architecture: an indexer that chunks and embeds documents, Azure AI Search with text, vector and hybrid retrieval, and grounded chat with citations. It is a high-level overview with typos and links out to the repo, without explaining how to configure indexes or chunking."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.624; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "RAG chat app with Azure OpenAI and Azure AI Search with Java and Langchain4J",
+    "Features",
+    "Solution architecture and deployment options",
+    "Getting Started",
+    "Guidance"
+   ],
+   "excerpt": "RAG chat app with Azure OpenAI and Azure AI Search with Java and Langchain4J This repo is the Java version of the well known ChatGPT + Enterprise data code sample originally written in python. It demonstrates best practices for creating ChatGPT-like experiences over your own data using the Retrieval Augmented Generation pattern. It uses Azure OpenAI Service to access the ChatGPT model gpt-4o-mini, and Azure 0AI Search for data indexing and retrieval and Azure Document Intelligence for document structured text parsing. This repository includes sample data so it's ready to try end to end. In this sample application we use a fictitious company called Contoso Electronics, and the experience allows its employees to ask questions about the benefits, internal policies, as well as job descriptions and roles. Features - Chat interface with search result citations and follow-up questions. - Documents uploads and management. - Response streaming. - Response metadata with source content and grounded prompt tracking, search keywords, token usages. - Citation panel with page level detail (pdf, html, markdown). - Several documents formats supported: pdf, html, markdown, Office (docx,xslx,pptx). - Explores various retrievial options to help users evaluate search results: search score, search top results, text/vector/hybrid retrievial strategy, semantic caption and ranking (Azure AI search specific features). - Chat history with Azure CosmosDB or browser local database (for unauthenticated users). - Login and documents access control with EntraID. - Paged document text extraction with table data support with Azure Document Intelligence. Solution architecture and deployment options This sample supports"
+  },
+  {
+   "index": 13,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data",
+   "title": "Using your data with Azure OpenAI in Microsoft Foundry Models (classic) - Microsoft Foundry (classic) portal | Microsoft Learn",
+   "snippet": "## Token usage estimation for Azure OpenAI On Your Data\n\nAzure OpenAI On Your Data Retrieval Augmented Generation (RAG) combines a retrieval service such as Foundry IQ with generation using Azure OpenAI models to let users get answers based on their data.\n\nAs part of this RAG pipeline, there are three steps at a high-level: [...] ## Supported data sources\n\nYou need to connect to a data source to upload your data. When you want to use your data to chat with an Azure OpenAI model, your data is chunked in a search index so that relevant data can be found based on user queries.\n\nNote [...] ### Limit responses to your data\n\nThis option encourages the model to respond using your data only, and is selected by default. If you unselect this option, the model might more readily apply its internal knowledge to respond. Determine the correct selection based on your use case and scenario.\n\n### Interacting with the model\n\nUse the following practices for best results when chatting with the model.\n\nConversation history",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Use your own data with Azure OpenAI (RAG)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 6315,
+   "rerank_score": 0.49231076,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Ground Azure OpenAI responses in your own data",
+     "Build a vector or hybrid search index in Azure AI Search for RAG",
+     "Chunk and embed documents for retrieval"
+    ],
+    "reason": "Official Microsoft docs on Azure OpenAI On Your Data covering the ingest/retrieve/generate flow, data sources, search types (keyword, semantic, vector, hybrid), chunk size, strictness and system messages, which maps directly to the objectives. However, the page states the feature is retired and kept for historical reference, and much of the opening is migration guidance, which lowers its value as current study material."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Identify affected applications",
+    "Plan your migration",
+    "Migration acceptance checklist",
+    "What is Azure OpenAI On Your Data",
+    "Developing with Azure OpenAI On Your Data",
+    "Azure Role-based access controls (Azure RBAC) for adding data sources",
+    "Data formats and file types",
+    "Supported data sources",
+    "Search types",
+    "Intelligent search",
+    "Document-level access control",
+    "Index field mapping",
+    "Search filter (API)",
+    "How data is ingested into Foundry IQ (Azure AI Search)",
+    "Data connection",
+    "Deploy to a copilot (preview), Teams app (preview), or web app",
+    "Configure access and networking for Azure OpenAI On Your Data",
+    "Best practices",
+    "Ingestion parameter",
+    "Chunk size (preview)",
+    "Setting chunk size for your use case",
+    "Runtime parameters",
+    "Uncited references",
+    "System message",
+    "Potential usage patterns",
+    "Limit responses to your data",
+    "Interacting with the model",
+    "Streaming data",
+    "Conversation history for better results",
+    "Function Calling"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Applies only to: Foundry (classic) portal. This article isn't available for the new Foundry portal. Learn more about the new portal. Note Links in this article might open content in the new Microsoft Foundry documentation instead of the Foundry (classic) documentation you're viewing now. Important Azure OpenAI On Your Data retired on October 14, 2026, and is no longer supported by Microsoft. For a Foundry IQ (Azure AI Search)-backed application, follow Migrate Azure OpenAI On Your Data to Foundry IQ. This sample reuses your existing index and demonstrates application changes for retrieval, answers, and citations. Migration isn't automatic. See also the notebook source on GitHub. The sample's auto retrieval and answer synthesis (answerSynthesis) use 2026-08-01-preview. Review its prerequisites and access-control requirements and the Foundry IQ preview terms. Preview features aren't recommended for production. For generally available alternatives, use minimal, extractive knowledge base retrieval with 2026-10-01 or classic RAG, with application-managed answer generation. These paths aren't feature-equivalent replacements. Before retirement, Azure OpenAI On Your Data supported the following models: - GPT\u20114o (versions 2024\u201105\u201113, 2024\u201108\u201106, and 2024\u201111\u201120) - GPT-4o-mini (version 2024-07-18) For corpus Q&A, call a Foundry IQ knowledge base directly. Add Foundry Agent Service for additional tools, actions, or workflows. See Choose the migration path. For the agent-based path, see Connect agents to Foundry IQ knowledge bases. Azure OpenAI On Your Data retired on October"
+  },
+  {
+   "index": 14,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/files/artificial-intelligence/retrieval-augmented-generation/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/files/artificial-intelligence/retrieval-augmented-generation/overview",
+   "title": "Retrieval-Augmented Generation (RAG) with Azure Files | Microsoft Learn",
+   "snippet": "- Converts your documents into vector embeddings\n- Stores those embeddings in a searchable vector database\n- At query time, retrieves the most relevant chunks for a user's question and passes them to an LLM, which generates an answer grounded in the retrieved content\n\nThe result is natural-language search over your own documents, with answers grounded in the retrieved content.\n\n## Enable Azure Files for RAG workloads [...] The workflow has two phases: \\\\indexing\\\\, which loads documents from an Azure file share, chunks them, embeds the chunks with an Azure OpenAI model, and stores the vectors in a vector database; and \\\\querying\\\\, which embeds a user's question, retrieves the top-K matching chunks from the vector database, and passes them with the question to an Azure OpenAI chat model to generate a grounded answer.\n\nIndexing: [...] Indexing:\n\n1. Azure file share. Enumerate and download source documents. See Prepare Azure Files data for a reference implementation.\n2. Orchestration. Use a framework to parse each file into text with Azure Files metadata, then split it into overlapping chunks for embedding.\n3. Azure OpenAI embedding model. Send each chunk to an Azure OpenAI embedding deployment to produce a vector.\n4. Vector database. Upsert the vectors, along with their text and source metadata, into a vector database.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Use your own data with Azure OpenAI (RAG)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-04-23T00:00:00+00:00",
+   "word_count": 643,
+   "rerank_score": 0.6058229,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Ground Azure OpenAI responses in your own data",
+     "Chunk and embed documents for retrieval"
+    ],
+    "reason": "A short Microsoft overview of the RAG indexing and querying workflow (chunking, embedding with Azure OpenAI, retrieving top-K chunks for grounded answers) for data on Azure Files. It relies on third-party vector databases (Pinecone, Weaviate, Qdrant) rather than Azure AI Search or Azure OpenAI On Your Data, and mostly links out to tutorials, so it covers the exam domain only partially."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.632; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Enable Azure Files for RAG workloads",
+    "Common RAG scenarios",
+    "Tutorials in this section"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Retrieval-augmented generation (RAG) is a technique for grounding a large language model's responses in your own content. Instead of relying only on what the model learned during training, a RAG pipeline: - Converts your documents into vector embeddings - Stores those embeddings in a searchable vector database - At query time, retrieves the most relevant chunks for a user's question and passes them to an LLM, which generates an answer grounded in the retrieved content The result is natural-language search over your own documents, with answers grounded in the retrieved content. Enable Azure Files for RAG workloads Organizations often store large document collections on Azure file shares. The tutorials in this section show how to layer a RAG pipeline on top of an existing Azure file share, so you can add natural-language search over your documents without changing how the share is provisioned or configured. Every tutorial in this section follows the same workflow, which can scale from local experimentation to an automated production pipeline: The workflow has two phases: **indexing**, which loads documents from an Azure file share, chunks them, embeds the chunks with an Azure OpenAI model, and stores the vectors in a vector database; and **querying**, which embeds a user's question, retrieves the top-K matching chunks from the vector database, and passes them with the question to an Azure OpenAI chat"
+  },
+  {
+   "index": 15,
+   "url": "https://learn.microsoft.com/en-us/dotnet/ai/get-started-app-chat-template",
+   "url_canonical": "https://learn.microsoft.com/en-us/dotnet/ai/get-started-app-chat-template",
+   "title": "Get started with the 'chat using your own data sample' for .NET - .NET | Microsoft Learn",
+   "snippet": "## In this article\n\nThis article shows you how to deploy and run the Chat with your own data sample for .NET. This sample implements a chat app using C#, Azure OpenAI Service, and Retrieval Augmented Generation (RAG) in Azure AI Search to get answers about employee benefits at a fictitious company. The employee benefits chat app is seeded with PDF files including an employee handbook, a benefits document and a list of company roles and expectations.\n\nIn this article, you: [...] Once you complete this procedure, start modifying the new project with your custom code.\n\nThis article is part of a collection of articles that show you how to build a chat app using Azure OpenAI service and Azure AI Search.\n\nOther articles in the collection include:\n\n## Architectural overview [...] Run the following `azd` command to clone the GitHub repository to your local computer.\n\n`azd`\n`azd init -t azure-search-openai-demo-csharp`\n\nOpen the Command Palette, and then search for and select Dev Containers: Open Folder in Container to open the project in a dev container. Wait until the dev container opens before continuing.\n\nSign in to Azure with the Azure Developer CLI.\n\n`azd auth login`",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Use your own data with Azure OpenAI (RAG)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28485492,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.285"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/on-your-data-best-practices",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/on-your-data-best-practices",
+   "title": "Best practices for using Azure OpenAI On Your Data (classic) - Microsoft Foundry (classic) portal | Microsoft Learn",
+   "snippet": "This article can help guide you through common problems in developing a solution by using Azure OpenAI in Microsoft Foundry Models On Your Data, a feature that allows you to use the power of OpenAI models with your own data. By following the best practices and tips in this article, you can optimize your output with Azure OpenAI On Your Data and achieve the best AI quality possible.\n\n## Azure OpenAI On Your Data: Workflow\n\nThe workflow for Azure OpenAI On Your Data has two major parts: [...] - Data ingestion: This is the stage where you connect your data with Azure OpenAI On Your Data. In this stage, user documents are processed and broken down into smaller chunks and then indexed. The chunks are 1,024 tokens by default, but more chunking options are available. [...] 2. Retrieval: By using the search type provided during the ingestion, Azure OpenAI On Your Data retrieves a list of relevant document chunks that correspond to each of the search intents.\n3. Filtration: Azure OpenAI On Your Data uses the strictness setting to filter out the retrieved documents that are considered irrelevant according to the strictness threshold. The `strictness` parameter controls how aggressive the filtration is.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Use your own data with Azure OpenAI (RAG)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4292146,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.429"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/1684311/azure-openai-chat-rag-with-own-tabular-data-not-wo",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/1684311/azure-openai-chat-rag-with-own-tabular-data-not-wo",
+   "title": "Azure OpenAI Chat RAG with Own Tabular Data not working at all - Microsoft Q&A",
+   "snippet": "I'm building an Azure AI Search + OpenAI chatbot to \"talk/speak\" with my own data. I'm in the sports field, and we need to create a chatbot capable of retrieving actual data from Excel files that we have and performing basic summary, sorting, and filtering tasks. Our data is mainly historical data on athletes. This is a quick look into what we have: [...] > \"What is the scoring of Jane Smith?\" instead of retrieving 92, it says, \"Sorry, I don't have sufficient data to answer that question.\"\n\n> When I ask it, \"Who are the top 3 athletes with the highest net worth?\" instead of giving a list sorted by player and their net worth, it just retrieves, \"Sorry, I don't have sufficient data to answer that question.\" [...] I have successfully created an index and semantic ranker with AI search, dividing our data into chunks to make it easier and more manageable for the search algorithm. We have also decided to include a file with the definitions of each feature. For instance, 'Net-Worth' is the value in US dollars of the athlete for business and financial purposes.\n\nBut when I ask my chatbot basic queries or questions like:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Use your own data with Azure OpenAI (RAG)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2024-05-21T00:00:00+00:00",
+   "word_count": 541,
+   "rerank_score": 0.5253938,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2024-05-21 (from the page), max age 730 days (high)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Azure OpenAI Chat RAG with Own Tabular Data not working at all",
+    "Azure AI Search",
+    "Azure OpenAI in Foundry Models"
+   ],
+   "excerpt": "An Azure search service with built-in artificial intelligence capabilities that enrich information to help identify and explore relevant content at scale. Azure OpenAI Chat RAG with Own Tabular Data not working at all I'm building an Azure AI Search + OpenAI chatbot to \"talk/speak\" with my own data. I'm in the sports field, and we need to create a chatbot capable of retrieving actual data from Excel files that we have and performing basic summary, sorting, and filtering tasks. Our data is mainly historical data on athletes. This is a quick look into what we have: | Player | Scoring | Games-In | Red-Flags | Net-Worth | League | |---|---|---|---|---|---| | John Doe | 87 | 150 | 2 | 12,500,000 | Alpha League | | Jane Smith | 92 | 200 | 1 | 25,000,000 | Beta League | | Max Powers | 75 | 180 | 3 | 10,000,000 | Gamma League | | Lucy Heart | 68 | 210 | 4 | 15,000,000 | Delta League | | Jack Hunter | 80 | 170 | 2 | 8,000,000 | Epsilon League | | Emma Stone | 95 | 220 | 1 | 30,000,000 | Zeta League | | Liam Knight | 78 | 160 | 2 | 11,500,000 | Eta League | | Ava Strong | 85 | 190 | 3 | 14,000,000 | Theta League | | Noah Swift | 90 | 230 | 1 | 20,000,000 | Iota League | | Mia Quick | 83"
+  },
+  {
+   "index": 18,
+   "url": "https://learn.microsoft.com/en-us/dotnet/ai/vector-stores/tutorial-vector-search",
+   "url_canonical": "https://learn.microsoft.com/en-us/dotnet/ai/vector-stores/tutorial-vector-search",
+   "title": "Tutorial - Integrate OpenAI with the RAG pattern and vector search using Azure DocumentDB - .NET | Microsoft Learn",
+   "snippet": "1. Upload sample data to an Azure DocumentDB database.\n2. Create embeddings and a vector index for the uploaded sample data using the Azure OpenAI\n   \n   `text-embedding-3-small` model.\n3. Perform vector similarity search based on the user prompts.\n4. Use the Azure OpenAI\n   \n   `gpt-35-turbo` completions model to compose more meaningful answers based on the search results data.A screenshot showing the running sample app.\n\n## Get started [...] This tutorial explores integration of the RAG pattern using OpenAI models and vector search capabilities in a .NET app. The sample application performs vector searches on custom data stored in Azure DocumentDB and further refines the responses using generative AI models, such as gpt-5. In the sections that follow, you'll set up a sample application and explore key code examples that demonstrate these concepts.\n\n## Prerequisites [...] 3. In the\n   \n   appsettings.json file, replace the following config values with your Azure OpenAI and Azure DocumentDB values:`\"OpenAIEndpoint\": \" \"OpenAIKey\": \"<your-API-key>\", \"OpenAIEmbeddingDeployment\": \"<your-ADA-deployment-name>\", \"OpenAIcompletionsDeployment\": \"<your-GPT-deployment-name>\", \"MongoVcoreConnection\": \"<your-Mongo-connection-string>\"`\n4. Launch the app by pressing the\n   \n   Start button at the top of Visual Studio.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Use your own data with Azure OpenAI (RAG)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-10-16T00:00:00+00:00",
+   "word_count": 1162,
+   "rerank_score": 0.5415791,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Ground Azure OpenAI responses in your own data"
+    ],
+    "reason": "Microsoft Learn tutorial showing a manual RAG pattern with Azure OpenAI embeddings and chat completions over Azure DocumentDB vector search, not Azure AI Search or the On Your Data feature, so it only partially matches the exam domain. The code uses older SDK patterns and mismatched model names, and there is no chunking discussion."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Prerequisites",
+    "App overview",
+    "Get started",
+    "Explore the app"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. This tutorial explores integration of the RAG pattern using OpenAI models and vector search capabilities in a .NET app. The sample application performs vector searches on custom data stored in Azure DocumentDB and further refines the responses using generative AI models, such as gpt-5. In the sections that follow, you'll set up a sample application and explore key code examples that demonstrate these concepts. Prerequisites - .NET 8.0 - An Azure account - An Azure DocumentDB service - An Azure OpenAI service - Deploy text-embedding-ada-002 model for embeddings - Deploy gpt-35-turbo model for chat completions App overview The Cosmos Recipe Guide app lets you perform vector and AI-driven searches against a set of recipe data. Search directly for available recipes or prompt the app with ingredient names to find related recipes. The app and the sections ahead guide you through the following workflow to demonstrate this type of functionality: - Upload sample data to an Azure DocumentDB database. - Create embeddings and a vector index for the uploaded sample data using the Azure OpenAI text-embedding-3-small model. - Perform vector similarity search based on the user prompts. - Use the Azure OpenAI gpt-35-turbo completions model to compose more meaningful answers based on the search results data. Get started - Clone the following GitHub repository: git clone https://github.com/microsoft/AzureDataRetrievalAugmentedGenerationSamples.git - In the C#/CosmosDB-MongoDBvCore folder, open the CosmosRecipeGuide.sln"
+  },
+  {
+   "index": 19,
+   "url": "https://learn.microsoft.com/en-us/azure/documentdb/rag",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/documentdb/rag",
+   "title": "Retrieval-Augmented Generation with LangChain and OpenAI - Azure DocumentDB | Microsoft Learn",
+   "snippet": "This tutorial demonstrates how RAG can be implemented using Azure DocumentDB to build a question-answering application tailored to your data.\n\n## Application architecture overview\n\nThe following architecture diagram illustrates the key components of our RAG implementation:\n\nDiagram that shows the architecture of a retrieval augmented generation implementation.\n\nDiagram that shows the architecture of a retrieval augmented generation implementation.\n\n## Key components and frameworks [...] ### Conclusion\n\nIn this tutorial, we explored how to build a question-answering app that interacts with your private data using Azure DocumentDB as a vector store. By using RAG architecture with LangChain and Azure OpenAI, we demonstrated how vector stores are essential for LLM applications.\n\nRAG is a significant advancement in AI, particularly in natural language processing, and combining these technologies allows for the creation of powerful AI-driven applications for various use cases. [...] This tutorial explores how to use Azure DocumentDB, LangChain, and OpenAI to implement retrieval-augmented generation (RAG) for superior AI performance, alongside discussing LLMs and their limitations. We explore the rapidly adopted paradigm of RAG, and briefly discuss the LangChain framework and Azure OpenAI models. Finally, we integrate these concepts into a real-world application. By the end, readers will have a solid understanding of these concepts.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Use your own data with Azure OpenAI (RAG)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2276929,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.228"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data",
+   "rank": 1,
+   "final_score": 0.7227,
+   "score_parts": {
+    "rerank": 0.1477,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/dotnet/ai/vector-stores/tutorial-vector-search",
+   "url": "https://learn.microsoft.com/en-us/dotnet/ai/vector-stores/tutorial-vector-search",
+   "rank": 2,
+   "final_score": 0.6125,
+   "score_parts": {
+    "rerank": 0.1625,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://notes.kodekloud.com/docs/AI-102-Microsoft-Certified-Azure-AI-Engineer-Associate/Implement-Retrieval-Augmented-Generation-RAG-with-Azure-OpenAI-Service/How-Azure-OpenAI-Can-Use-Your-Data/page",
+   "url": "https://notes.kodekloud.com/docs/AI-102-Microsoft-Certified-Azure-AI-Engineer-Associate/Implement-Retrieval-Augmented-Generation-RAG-with-Azure-OpenAI-Service/How-Azure-OpenAI-Can-Use-Your-Data/page",
+   "rank": 3,
+   "final_score": 0.574,
+   "score_parts": {
+    "rerank": 0.189,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 2 more resources (minimum 5)"
+ ],
+ "retrieval_errors": []
+}

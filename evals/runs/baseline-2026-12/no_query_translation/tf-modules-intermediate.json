@@ -1,0 +1,848 @@
+{
+ "case": "tf-modules-intermediate",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "c501ccfc-9764-41ca-9666-e686b889db76",
+  "input": {
+   "certification_id": 5,
+   "certification_slug": "terraform-associate-003",
+   "certification_name": "HashiCorp Certified: Terraform Associate (003)",
+   "exam_domain_id": 39,
+   "exam_domain_name": "Interact with Terraform modules",
+   "learning_objectives": [
+    "Use modules from the Terraform Registry with version constraints",
+    "Pass input variables to modules and read their outputs",
+    "Structure a configuration with child modules"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:18:13.980783Z",
+  "finished_at": "2026-12-03T05:18:23.341507Z",
+  "queries": [
+   {
+    "text": "HashiCorp Certified: Terraform Associate (003) Interact with Terraform modules tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "Interact with Terraform modules",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 19,
+   "after_rerank": 15,
+   "after_fetch": 11,
+   "after_extract": 9,
+   "after_near_dup": 8,
+   "after_judge": 4,
+   "selected": 2
+  },
+  "rejections": {
+   "http://www.informit.com/store/hashicorp-certified-terraform-associate-003-video-course-9780138195397": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://pearsonitcertification.com/store/hashicorp-certified-terraform-associate-003-video-course-9780138195397"
+   },
+   "https://pearsonitcertification.com/store/hashicorp-certified-terraform-associate-003-video-course-9780138195397": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a paid video course store page that only markets the product and lists lesson titles, such as \"Lesson 8: Terraform Modules\". It teaches nothing about modules itself."
+   },
+   "https://www.sendowl.com/s/hashicorp-certified-terraform-associate": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketplace listing of paid course descriptions with marketing copy. It only mentions modules in passing and teaches nothing about Registry versions, module inputs/outputs or child module structure."
+   },
+   "https://techexamlexicon.com/hashicorp/terraform-associate-003": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "https://techexamlexicon.com/robots.txt unreachable (ConnectError)"
+   },
+   "https://www.informit.com/store/hashicorp-certified-terraform-associate-003-video-course-9780138195397": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as http://www.informit.com/store/hashicorp-certified-terraform-associate-003-video-course-9780138195397 (query 'HashiCorp Certified: Terraform Associate (003) Interact with Terraform modules tutorial')"
+   },
+   "https://mattias.engineer/courses/terraform": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "58 words, need 300"
+   },
+   "https://www.udemy.com/course/hashicorp-certified-terraform-associate-003-exams": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://blog.certifhub.com/terraform-associate-003-guide": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "https://www.myexamcloud.com/onlineexam/hashicorp-certified-terraform-associate-practice-tests.course": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a sales page for paid practice tests. It has only a one-sentence mention of modules with inputs and outputs and does not teach Registry sources, version constraints or child module structure. The practice questions sit behind a paywall and are not on the page itself.\"}"
+   },
+   "https://www.credly.com/org/hashicorp/badge/hashicorp-certified-terraform-associate-003": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/modules/module-create": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2022-07-28 (from the page), max age 1460 days (medium)"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/cli/init": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 19, score 0.431"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/modules/module": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 19, score 0.533"
+   },
+   "https://developer.hashicorp.com/terraform/language/modules": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.470; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/cloud/no-code-provisioning": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.712; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/cli/commands": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 19, score 0.477"
+   },
+   "https://developer.hashicorp.com/terraform/intro": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: HashiCorp's general introduction to Terraform. It only mentions modules in passing under 'Standardize configurations' and does not teach registry version constraints, module inputs and outputs, or child module structure. It is too basic for an intermediate learner."
+   },
+   "https://developer.hashicorp.com/validated-patterns/terraform/upgrade-and-refactor-terraform-modules": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 19, score 0.528"
+   }
+  },
+  "selected_urls": [
+   "https://developer.hashicorp.com/terraform/language/modules/configuration",
+   "https://developer.hashicorp.com/terraform/language/values"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 3 more resources (minimum 5)"
+  ],
+  "llm_input_tokens": 29399,
+  "llm_output_tokens": 1214,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.0979208,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "http://www.informit.com/store/hashicorp-certified-terraform-associate-003-video-course-9780138195397",
+   "url_canonical": "https://informit.com/store/hashicorp-certified-terraform-associate-003-video-course-9780138195397",
+   "title": "HashiCorp Certified Terraform Associate (003) (Video Course) | InformIT",
+   "snippet": "Title: HashiCorp Certified Terraform Associate (003) (Video Course) | InformIT\n# HashiCorp Certified Terraform Associate (003) (Video Course). Your browser doesn't support playback of this video. Please download the file to view it. ### Online Video. Video accessible from your Account page after purchase. Register your product to gain access to bonus material or receive a coupon. 19+ Hours of Video Instruction. **Learn how to use Infrastructure as Code Using Terraform.**. *HashiCorp Certified Terraform Associate (003)* is your full resource to successfully study for this popular exam. With over 19 hours of training, you get comprehensive coverage of all exam objectives outlined by HashiCorp, from fundamentals to configuration, Terraform Cloud, and advanced concepts. It covers how to use Terraform with AWS and other providers. Highlights include learning how to set up Terraform configurations and how to work with variables and modules. Author and instructor Dave Prowse will show you how to install and use Terraform to build cloud-based infrastructure efficiently. Included throughout are demos so you can see Terraform in action, a Final Lab section, and quiz breakdown at the end of each lesson to test your skills as you move ahead in the course and prepare for the exam. Sign up for Hashicorp Terraform live training with Dave Prowse:. * HashiCorp Terraform Associate Exam Cram:. * Exam Preparation and Final Quiz. * Understand Terraform Fundamentals including Terraform Cloud, Terraform Language. * Configure AWS with Security Groups, SSH and Outputs. * Set up Infrastructure as Code Using Terraform. * Recommended: An AWS account with a separate IAM user that has administrative permissions. * Anyone interested in studying for and passing the Certified Terraform Associate exam. Pearson publishes expert-led video tutorials covering a wide selection of technology topics designed to teach you the skills you need to succeed. Learn more about Pearson Video training at \u00a0http://www.informit.com/video. *Video Lessons are available for download for offline viewing within the streaming format. **Lesson 3:** First Terraform Configuration with AWS. **Lesson 4:** AWS Configuration with Security Groups. **Lesson 5:** AWS Configuration with SSH and Outputs. **Lesson 6:** Terraform with Cloud-Init and Viewing Resources. **Lesson 15:** Exam Preparation and Final Quiz. I would like to receive exclusive offers and hear about products from InformIT and its family of brands.",
+   "domain": "informit.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Interact with Terraform modules tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": "2023-09-15T00:00:00+00:00",
+   "word_count": 374,
+   "rerank_score": 0.78670514,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://pearsonitcertification.com/store/hashicorp-certified-terraform-associate-003-video-course-9780138195397"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": "Video accessible from your Account page after purchase. Register your product to gain access to bonus material or receive a coupon. 19+ Hours of Video Instruction Learn how to use Infrastructure as Code Using Terraform. HashiCorp Certified Terraform Associate (003) is your full resource to successfully study for this popular exam. With over 19 hours of training, you get comprehensive coverage of all exam objectives outlined by HashiCorp, from fundamentals to configuration, Terraform Cloud, and advanced concepts. It covers how to use Terraform with AWS and other providers. Highlights include learning how to set up Terraform configurations and how to work with variables and modules. Author and instructor Dave Prowse will show you how to install and use Terraform to build cloud-based infrastructure efficiently. Included throughout are demos so you can see Terraform in action, a Final Lab section, and quiz breakdown at the end of each lesson to test your skills as you move ahead in the course and prepare for the exam. Related Learning: Sign up for Hashicorp Terraform live training with Dave Prowse: Topics include: Skill Level: Learn How To: Course requirement: Who Should Take This Course: About Pearson Video Training: Pearson publishes expert-led video tutorials covering a wide selection of technology topics designed to teach you the skills you need to succeed. These professional and personal technology videos feature world-leading author instructors published by your trusted technology brands: Addison-Wesley, Cisco Press, Pearson IT Certification, Prentice Hall, Sams, and Que Topics include: IT Certification, Network Security, Cisco"
+  },
+  {
+   "index": 1,
+   "url": "https://pearsonitcertification.com/store/hashicorp-certified-terraform-associate-003-video-course-9780138195397",
+   "url_canonical": "https://pearsonitcertification.com/store/hashicorp-certified-terraform-associate-003-video-course-9780138195397",
+   "title": "HashiCorp Certified Terraform Associate (003) (Video Course) | Pearson IT Certification",
+   "snippet": "Title: HashiCorp Certified Terraform Associate (003) (Video Course) | Pearson IT Certification\n# HashiCorp Certified Terraform Associate (003) (Video Course). HashiCorp Certified Terraform Associate (003) (Video Course). * Lesson 5: AWS Configuration with SSH and Outputs. Video accessible from your Account page after purchase. **Learn how to use Infrastructure as Code Using Terraform.**. *HashiCorp Certified Terraform Associate (003)* is your full resource to successfully study for this popular exam. With over 19 hours of training, you get comprehensive coverage of all exam objectives outlined by HashiCorp, from fundamentals to configuration, Terraform Cloud, and advanced concepts. It covers how to use Terraform with AWS and other providers. Highlights include learning how to set up Terraform configurations and how to work with variables and modules. Author and instructor Dave Prowse will show you how to install and use Terraform to build cloud-based infrastructure efficiently. Included throughout are demos so you can see Terraform in action, a Final Lab section, and quiz breakdown at the end of each lesson to test your skills as you move ahead in the course and prepare for the exam. Sign up for Hashicorp Terraform live training with Dave Prowse:. * HashiCorp Terraform Associate Exam Cram:. * Exam Preparation and Final Quiz. * Understand Terraform Fundamentals including Terraform Cloud, Terraform Language. * Set up Infrastructure as Code Using Terraform. * Anyone interested in studying for and passing the Certified Terraform Associate exam. * Cloud engineers, software developers, DevOps, Sys Admins or someone else interested in learning key Terraform skills. These professional and personal technology videos feature world-leading author instructors published by your trusted technology brands: Addison-Wesley, Cisco Press, Pearson IT Certification, Prentice Hall, Sams, and Que Topics include: IT Certification, Network Security, Cisco Technology, Programming, Web Development, Mobile Development, and more. Learn more about Pearson Video training at \u00a0http://www.informit.com/video. *Video Lessons are available for download for offline viewing within the streaming format. **Lesson 3:** First Terraform Configuration with AWS. **Lesson 4:** AWS Configuration with Security Groups. **Lesson 5:** AWS Configuration with SSH and Outputs. **Lesson 6:** Terraform with Cloud-Init and Viewing Resources. **Lesson 9:** Terraform Logging and Troubleshooting. Exam AB-900 Microsoft 365 Copilot and Agent Administration Fundamentals (Video)_3219628). Exam AB-900 Microsoft 365 Copilot and Agent Administration Fundamentals (Video).",
+   "domain": "pearsonitcertification.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Interact with Terraform modules tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2023-09-15T00:00:00+00:00",
+   "word_count": 374,
+   "rerank_score": 0.81204927,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a paid video course store page that only markets the product and lists lesson titles, such as \"Lesson 8: Terraform Modules\". It teaches nothing about modules itself."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a paid video course store page that only markets the product and lists lesson titles, such as \"Lesson 8: Terraform Modules\". It teaches nothing about modules itself."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Video accessible from your Account page after purchase. Register your product to gain access to bonus material or receive a coupon. 19+ Hours of Video Instruction Learn how to use Infrastructure as Code Using Terraform. HashiCorp Certified Terraform Associate (003) is your full resource to successfully study for this popular exam. With over 19 hours of training, you get comprehensive coverage of all exam objectives outlined by HashiCorp, from fundamentals to configuration, Terraform Cloud, and advanced concepts. It covers how to use Terraform with AWS and other providers. Highlights include learning how to set up Terraform configurations and how to work with variables and modules. Author and instructor Dave Prowse will show you how to install and use Terraform to build cloud-based infrastructure efficiently. Included throughout are demos so you can see Terraform in action, a Final Lab section, and quiz breakdown at the end of each lesson to test your skills as you move ahead in the course and prepare for the exam. Related Learning: Sign up for Hashicorp Terraform live training with Dave Prowse: Topics include: Skill Level: Learn How To: Course requirement: Who Should Take This Course: About Pearson Video Training: Pearson publishes expert-led video tutorials covering a wide selection of technology topics designed to teach you the skills you need to succeed. These professional and personal technology videos feature world-leading author instructors published by your trusted technology brands: Addison-Wesley, Cisco Press, Pearson IT Certification, Prentice Hall, Sams, and Que Topics include: IT Certification, Network Security, Cisco"
+  },
+  {
+   "index": 2,
+   "url": "https://www.sendowl.com/s/hashicorp-certified-terraform-associate",
+   "url_canonical": "https://sendowl.com/s/hashicorp-certified-terraform-associate",
+   "title": "The best Hashicorp Certified Terraform Associate courses on the web",
+   "snippet": "Title: The best Hashicorp Certified Terraform Associate courses on the web\nFor Sellers About Us Contact Us All. ## Please sign in to continue:. # Top online courses for Hashicorp Certified Terraform Associate. We have curated the best courses online on the topic of Hashicorp Certified Terraform Associate. Go from beginner to expert today with one of the courses below. Exam Objectives 1 Understand infrastructure as code (IaC) concepts 2 Understand Terraform's purpose (vs other IaC) 3 Understand Terraform basics 4 Use the Terraform CLI (outside of core workflow) 5 Interact with Terraform modules 6 Navigate Terraform workflow 7 Implement and maintain state 8 Read, generate and modify the configuration 9 Understand Terraform Cloud and Enterprise capabilities Enjoy Terraforming!! The HashiCorp Certified: Terraform Associate (003) certification course with a focus on Google Cloud Platform (GCP) provides participants with the knowledge and skills necessary to effectively use Terraform for infrastructure provisioning and management in a GCP environment. This course will equip you with the knowledge and skills to pass the Terraform Associate certification exam. The HashiCorp Terraform Associate certification is not just a test; it's a gateway to unlocking the full potential of your Infrastructure as Code expertise. Are you preparing for the HashiCorp Certified: Terraform Associate (003) exam? What You\u2019ll Get in This Course \\* 6 Full-Length Terraform Associate Practice Tests (400+ questions) \\* Real-world scenario-based questions covering all exam objectives \\* Detailed explanations for every question to reinforce your learning \\* Exam-focused study approach to maximize your chances of passing \\* Lifetime access, allowing you to study at your own pace If you're serious about passing the Terraform Associate (003) certification, this course will give you the exam experience, knowledge, and confidence needed to succeed. This comprehensive course is designed to equip you with the in-depth knowledge and practical skills necessary to pass the Terraform Associate certification exam with confidence. By the end of this course, you\u2019ll have a deep understanding of Terraform\u2019s core functionalities, hands-on experience, and a clear pathway to passing the Terraform Associate exam. Prepare for your HashiCorp Certified: Terraform Associate (003) exam with our suite of Exam Practice Tests. About the Terraform Associate Exam The HashiCorp Certified: Terraform Associate certification is ideal for operations, IT, and DevOps professionals who are familiar with basic Terraform concepts.",
+   "domain": "sendowl.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Interact with Terraform modules tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 9708,
+   "rerank_score": 0.8335554,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketplace listing of paid course descriptions with marketing copy. It only mentions modules in passing and teaches nothing about Registry versions, module inputs/outputs or child module structure."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketplace listing of paid course descriptions with marketing copy. It only mentions modules in passing and teaches nothing about Registry versions, module inputs/outputs or child module structure."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Discover the power of Infrastructure as Code (IaC) with our comprehensive Terraform Associate Exam Prep Course. This course will equip you with the knowledge and skills to pass the Terraform Associate certification exam. This course's aim is to not only help you ace the examination but also to enable you to apply these skills effectively in real-world scenarios. This Terraform Associate Exam Preparation course covers a broad range of topics, including: * Understanding Infrastructure as Code (IaC): Gain a comprehensive understanding of IaC and how it revolutionizes the provisioning and management of infrastructure. * Reviewing Terraform Fundamentals: Dive deep into the basics of Terraform, including its purpose, architecture, and primary use cases. * Navigating the Core Workflow: Learn about the core workflow of Terraform, from writing configuration files to deploying and managing infrastructure. * Exploring Subcommands: Understand and practice using more advanced Terraform CLI subcommands to enhance your infrastructure management. * Module Creation and Usage: Learn how to utilize existing modules from the Terraform registry and how to create your own for reusable infrastructure components. * Reading and Writing Configuration: Master the HCL (HashiCorp Configuration Language), the language used for writing Terraform configuration files. * State Management: Understand the importance of the state in Terraform and how to manage and manipulate it effectively to avoid conflicts and maintain consistency. * Understanding Terraform Cloud: Get to grips with Terraform Cloud, HashiCorp's managed service offering, and learn how it can be used to collaboratively manage and deploy infrastructure. What is the Terraform"
+  },
+  {
+   "index": 3,
+   "url": "https://techexamlexicon.com/hashicorp/terraform-associate-003",
+   "url_canonical": "https://techexamlexicon.com/hashicorp/terraform-associate-003",
+   "title": "HashiCorp Terraform Associate (003) | HashiCorp Certification Guides | Tech Exam Lexicon",
+   "snippet": "Title: HashiCorp Terraform Associate (003) | HashiCorp Certification Guides | Tech Exam Lexicon\nStudy Terraform Associate 003 with a legacy-transfer guide focused on Terraform workflow, configuration, modules, state, maintenance, and HCP Terraform crossover. This guide targets **HashiCorp Certified: Terraform Associate (`003`)** as a **legacy-transfer guide** rather than as a current live blueprint. Instead, this guide uses the **durable Terraform Associate skill lanes** that still survive in HashiCorp\u2019s current associate prep materials: **Terraform basics**, **core workflow**, **configuration**, **modules**, **state and maintenance**, and **HCP Terraform crossover**. HashiCorp\u2019s current certification page and surviving associate-prep routes point to a durable Terraform Associate skill map even though `003` is no longer the active exam version. Learn the durable Terraform Associate 003 basics that still transfer cleanly into current Terraform prep. Learn the Terraform Associate 003 concepts that still transfer cleanly into current Terraform expectations. Learn the Terraform Associate 003 transfer lane for init, plan, apply, destroy, formatting, validation, and safe review. Learn the Terraform Associate 003 transfer lane for resources, data sources, expressions, variables, outputs, and sensitive values. Learn the Terraform Associate 003 transfer lane for module sources, interfaces, versioning, and reuse discipline. Learn the durable module concepts from Terraform Associate 003: sources, inputs, outputs, and interface design. Learn the Terraform Associate 003 transfer lane for backends, locking, workspaces, import, drift, replacement, and repair. Learn the Terraform Associate 003 state concepts that still matter: backends, locking, and workspace separation. Learn the HCP Terraform crossover lane that now matters when translating older Terraform Associate 003 material into current prep. + Study Remote Runs and Workspace Behavior for Terraform Associate 003 Transfer. Learn the HCP Terraform remote-run and workspace concepts older Terraform Associate 003 material usually needs to add. + Study HCP Terraform Variables, Policy, and Integrations for Terraform Associate 003 Transfer. Learn the HCP Terraform variables, policy, and integration concepts older Terraform Associate 003 prep usually needs to add. Bookmarkable Terraform Associate 003 transfer cheat sheet for workflow, providers, modules, state, drift, and HCP Terraform crossover. Key Terraform Associate 003 answers on current 004 status, legacy-holder paths, transfer study strategy, and durable Terraform concepts. Official HashiCorp resources for Terraform Associate 003 legacy-transfer prep: the current certification page, surviving certification-003 routes, and core Terraform docs.",
+   "domain": "techexamlexicon.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Interact with Terraform modules tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.79022324,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "https://techexamlexicon.com/robots.txt unreachable (ConnectError)"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://www.informit.com/store/hashicorp-certified-terraform-associate-003-video-course-9780138195397",
+   "url_canonical": "https://informit.com/store/hashicorp-certified-terraform-associate-003-video-course-9780138195397",
+   "title": "HashiCorp Certified Terraform Associate (003) (Video Course) | InformIT",
+   "snippet": "Title: HashiCorp Certified Terraform Associate (003) (Video Course) | InformIT\n# HashiCorp Certified Terraform Associate (003) (Video Course). Your browser doesn't support playback of this video. Please download the file to view it. * Lesson 5: AWS Configuration with SSH and Outputs. Register your product to gain access to bonus material or receive a coupon. 19+ Hours of Video Instruction. **Learn how to use Infrastructure as Code Using Terraform.**. *HashiCorp Certified Terraform Associate (003)* is your full resource to successfully study for this popular exam. With over 19 hours of training, you get comprehensive coverage of all exam objectives outlined by HashiCorp, from fundamentals to configuration, Terraform Cloud, and advanced concepts. It covers how to use Terraform with AWS and other providers. Highlights include learning how to set up Terraform configurations and how to work with variables and modules. Author and instructor Dave Prowse will show you how to install and use Terraform to build cloud-based infrastructure efficiently. Included throughout are demos so you can see Terraform in action, a Final Lab section, and quiz breakdown at the end of each lesson to test your skills as you move ahead in the course and prepare for the exam. Sign up for Hashicorp Terraform live training with Dave Prowse:. * HashiCorp Terraform Associate Exam Cram:. * Exam Preparation and Final Quiz. * Understand Terraform Fundamentals including Terraform Cloud, Terraform Language. * Configure AWS with Security Groups, SSH and Outputs. * Set up Infrastructure as Code Using Terraform. * Anyone interested in studying for and passing the Certified Terraform Associate exam. Pearson publishes expert-led video tutorials covering a wide selection of technology topics designed to teach you the skills you need to succeed. These professional and personal technology videos feature world-leading author instructors published by your trusted technology brands: Addison-Wesley, Cisco Press, Pearson IT Certification, Prentice Hall, Sams, and Que Topics include: IT Certification, Network Security, Cisco Technology, Programming, Web Development, Mobile Development, and more. Learn more about Pearson Video training at \u00a0http://www.informit.com/video. **Lesson 3:** First Terraform Configuration with AWS. **Lesson 4:** AWS Configuration with Security Groups. **Lesson 6:** Terraform with Cloud-Init and Viewing Resources. **Lesson 15:** Exam Preparation and Final Quiz. HashiCorp Certified Terraform Associate (004) (Video Course)+(Video+Course)_3218842).",
+   "domain": "informit.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Interact with Terraform modules tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as http://www.informit.com/store/hashicorp-certified-terraform-associate-003-video-course-9780138195397 (query 'HashiCorp Certified: Terraform Associate (003) Interact with Terraform modules tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://mattias.engineer/courses/terraform",
+   "url_canonical": "https://mattias.engineer/courses/terraform",
+   "title": "HashiCorp Certified: Terraform Associate (003) \u00b7 mattias.engineer",
+   "snippet": "## Use Terraform outside the core workflow\n\n\u00b7\u00b71611 words\u00b78 mins\n\n## State\n\n\u00b7\u00b71802 words\u00b79 mins\n\n## Modules\n\n\u00b7\u00b71984 words\u00b710 mins\n\n## Configuration \"leftovers\"\n\n\u00b7\u00b71020 words\u00b75 mins\n\n## Data sources\n\n\u00b7\u00b7912 words\u00b75 mins\n\n## Resources\n\n\u00b7\u00b72460 words\u00b712 mins\n\n## Outputs\n\n\u00b7\u00b71541 words\u00b78 mins\n\n## Variables\n\n\u00b7\u00b71848 words\u00b79 mins\n\n## Core Terraform Workflow\n\n\u00b7\u00b73482 words\u00b717 mins\n\n## Providers\n\n\u00b7\u00b72773 words\u00b714 mins\n\n## The Terraform Landscape\n\n\u00b7\u00b71418 words\u00b77 mins\n\n## Getting Started\n\n\u00b7\u00b71111 words\u00b76 mins [...] mattias.engineer\n\n# HashiCorp Certified: Terraform Associate (003)\n\nFrom the official website:\n\n> This certification is for Cloud Engineers specializing in operations, IT, or development who know the basic concepts and skills associated with HashiCorp Terraform. This person understands the difference in functionality between HCP Terraform, Terraform Enterprise, and Terraform Community.\n\nBelow are all the parts of my series covering this certification.\n\n## Terraform Cloud\n\n\u00b7\u00b71395 words\u00b77 mins [...] ## Introduction\n\n\u00b7\u00b7944 words\u00b75 mins",
+   "domain": "mattias.engineer",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Interact with Terraform modules tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": 58,
+   "rerank_score": 0.80698997,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "58 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Terraform Cloud"
+   ],
+   "excerpt": "Terraform Cloud \u00b7\u00b71395 words\u00b77 mins From the official website: This certification is for Cloud Engineers specializing in operations, IT, or development who know the basic concepts and skills associated with HashiCorp Terraform. This person understands the difference in functionality between HCP Terraform, Terraform Enterprise, and Terraform Community. Below are all the parts of my series covering this certification."
+  },
+  {
+   "index": 6,
+   "url": "https://www.udemy.com/course/hashicorp-certified-terraform-associate-003-exams",
+   "url_canonical": "https://udemy.com/course/hashicorp-certified-terraform-associate-003-exams",
+   "title": "HashiCorp Certified: Terraform Associate (003) Exams : 2026",
+   "snippet": "HashiCorp Certified: Terraform Associate (003) Exams : 2026. IT & SoftwareIT CertificationsHashiCorp Certified: Terraform Associate. # HashiCorp Certified: Terraform Associate (003) Exams : 2026. HashiCorp Certified: Terraform Associate (003) Certification Practice Exam, high-quality relevant exam questions. * Anyone planning to take the HashiCorp Certified: Terraform Associate (003) Exams. * Anyone Wanting to Learn HashiCorp Certified: Terraform Associate (003) Exams. HashiCorp Certified: Terraform Associate (003) exam is designed for professionals who work with Terraform in cloud engineering, development, or operational roles. This Terraform Associate (003) exam prep Practice Exam is designed to help you master the core concepts of Terraform and equip you with the knowledge to confidently pass the HashiCorp Certified: Terraform Associate (003) certification exam. The course includes detailed lessons, practice questions, and hands-on exercises covering Terraforms syntax, configuration files, state management, modules, and integration with cloud services. Whether you are new to Terraform or looking to refine your skills, this course will provide you with the practical knowledge and understanding needed for the certification exam and real-world scenarios. Whether you are new to Terraform or have hands-on experience, this course will help you master the key concepts, workflows, and best practices essential for certification success. **HashiCorp Certified: Terraform Associate 003 *Exam details:***. **HashiCorp Certified: Terraform Associate 003 Practice tests cover:**. * Write Terraform configuration using multiple providers. * Describe when to use terraform import to import existing infrastructure into your Terraform state. **Use the core Terraform workflow**. * Manage resource drift and Terraform state. * Use HCL and Terraform functions to write configuration. **Understand Terraform Cloud and Enterprise capabilities**. * Explain how Terraform Cloud helps to manage infrastructure. Start your journey toward becoming a HashiCorp Certified Terraform Associate and open doors to new opportunities in cloud infrastructure and automation. Overall, our HashiCorp Certified: Terraform Associate practice tests are a valuable resource for anyone preparing to take the HashiCorp Certified: Terraform Associate exam. With our comprehensive practice tests and support resources, you can feel confident and prepared as you work towards your HashiCorp Certified: Terraform Associate certification. * Anyone planning to take the HashiCorp Certified: Terraform Associate (003) Exams. * Anyone Wanting to Learn HashiCorp Certified: Terraform Associate (003) Exams.",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Interact with Terraform modules tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7915799,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://blog.certifhub.com/terraform-associate-003-guide",
+   "url_canonical": "https://blog.certifhub.com/terraform-associate-003-guide",
+   "title": "HashiCorp Certified Terraform Associate (003) \u2013 2025 Guide",
+   "snippet": "Title: HashiCorp Certified Terraform Associate (003) \u2013 2025 Guide\n# HashiCorp Certified Terraform Associate (003) \u2013 2025 Guide. The **Terraform Associate (003)** certification is your entry point into the world of infrastructure as code (IaC) using Terraform by HashiCorp. This exam validates your foundational skills for writing configuration, managing state, modules and workflow. If you\u2019re gearing up for cloud engineering or DevOps roles, this guide gives you the full rundown on the exam structure, cost, domains and preparation strategy. The **Terraform Associate (003)** exam assesses your core understanding of Terraform \u2014 including writing configurations in HCL, managing state, leveraging modules, and working with Terraform Cloud and Terraform Enterprise features. It\u2019s aimed at cloud engineers specializing in operations, IT or development who know the basic Terraform concepts. If you are working (or planning to work) in cloud infrastructure, DevOps or SRE roles where you use or plan to use Terraform, this certification is a strong fit. You should already have basic terminal/CLI skills and a foundational understanding of on-premises or cloud architecture. The official domains as defined by HashiCorp cover the following major areas: infrastructure as code concepts; Terraform purpose; Terraform basics; Terraform CLI and workflow; modules; state management; configuration and HCP Terraform capabilities. Use a combination of reading the official documentation, hands-on labs, and timed practice tests. Focus on the official exam content list for version 003. * Under-preparing for the questions on HCP Terraform and collaboration/governance features. At CertifHub, our practice tests simulate the exam environment, provide detailed explanations for each answer, and help you identify weak areas aligned with the official domain breakdown. Once you feel confident in your skills and have completed your hands-on preparation and timed practice tests, schedule your exam via the official HashiCorp certification portal. ### What is the Terraform Associate (003) exam? It\u2019s the associate-level certification from HashiCorp validating fundamental Terraform skills aligned with version 003 objectives. ### How much does the Terraform Associate (003) exam cost? ### How long is the Terraform Associate (003) exam and how many questions? How to Pass the CCSP Certification in 2025 \u2013 Study Guide & Exam Details. ## Cloud Digital Leader Exam Guide 2025: How to Pass on First Try. SAP ABAP Cloud Certification Guide 2025.",
+   "domain": "blog.certifhub.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Interact with Terraform modules tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.8455478,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://www.myexamcloud.com/onlineexam/hashicorp-certified-terraform-associate-practice-tests.course",
+   "url_canonical": "https://myexamcloud.com/onlineexam/hashicorp-certified-terraform-associate-practice-tests.course",
+   "title": "HashiCorp Certified Terraform Associate (003) Practice Tests | Mock Exam Questions MyExamCloud Study Plan",
+   "snippet": "# HashiCorp Certified Terraform Associate (003) Practice Tests | Mock Exam Questions. * HashiCorp Terraform Associate (003) Free Practice Test. * HashiCorp Terraform Associate (003) Practice Test 1. * HashiCorp Terraform Associate (003) Practice Test 2. * HashiCorp Terraform Associate (003) Practice Test 3. * HashiCorp Terraform Associate (003) Practice Test 4. * HashiCorp Terraform Associate (003) Practice Test 5. * HashiCorp Terraform Associate (003) Practice Test 6. * HashiCorp Terraform Associate (003) Practice Test 7. * HashiCorp Terraform Associate (003) Practice Test 8. * HashiCorp Terraform Associate (003) Practice Test 9. * HashiCorp Terraform Associate (003) Practice Test 10. * HashiCorp Terraform Associate (003) Practice Test 11. * HashiCorp Terraform Associate (003) Practice Test 12. * HashiCorp Terraform Associate (003) Practice Test 13. * HashiCorp Terraform Associate (003) Practice Test 14. * HashiCorp Terraform Associate (003) Practice Test 15. * Understand the purpose of Terraform (vs other IaC) - Objective Exam. * Understand Terraform basics - Objective Exam. * Use Terraform outside the core workflow - Objective Exam. * Interact with Terraform modules - Objective Exam. * Use the core Terraform workflow - Objective Exam. * Understand HCP Terraform capabilities - Objective Exam. **The MyExamCloud online study course for the HashiCorp Certified: Terraform Associate (003) certification exam preparation** comes with a **100% Unconditional Test Pass Guarantee**. The training simulator includes online mock tests and a comprehensive study guide designed to help you prepare effectively for the **Terraform Associate Certification**. This **Terraform Certification Exam** package at MyExamCloud.com comes with a standard lifetime license\u2014no subscription or renewal charges after a one-time payment. The **HashiCorp Certified: Terraform Associate (003)** certification assesses an individual\u2019s knowledge of **Terraform fundamentals and Infrastructure as Code (IaC) principles**. * **Certification Name:** HashiCorp Certified: Terraform Associate (003). The **HashiCorp Certified: Terraform Associate (003)** certification exam covers the following domains:. The MyExamCloud **Terraform Associate Certification Preparation Course** is designed to **cover 100% of the official exam syllabus**. ### **Benefits of Completing the Terraform Associate Certification**. Earning the **HashiCorp Certified: Terraform Associate (003)** certification sets you apart as someone capable of implementing Infrastructure as Code principles effectively across multi-cloud and hybrid environments.",
+   "domain": "myexamcloud.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Interact with Terraform modules tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 440,
+   "rerank_score": 0.8047902,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a sales page for paid practice tests. It has only a one-sentence mention of modules with inputs and outputs and does not teach Registry sources, version constraints or child module structure. The practice questions sit behind a paywall and are not on the page itself.\"}"
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a sales page for paid practice tests. It has only a one-sentence mention of modules with inputs and outputs and does not teach Registry sources, version constraints or child module structure. The practice questions sit behind a paywall and are not on the page itself.\"}"
+   },
+   "reached": "vetted",
+   "outline": [
+    "HashiCorp Certified Terraform Associate (003) Practice Tests \u2013 26 Mock Exams",
+    "About this Study Plan",
+    "HashiCorp Terraform Associate 003 Practice Tests",
+    "Who Should Use This Course?",
+    "What Is Included?",
+    "Terraform Topics to Review",
+    "Configuration and Providers",
+    "Plan and Apply Workflows",
+    "State and Drift",
+    "Modules and Dependencies",
+    "Safe Automation",
+    "A Practical Study Routine",
+    "Related DevOps Study",
+    "Frequently Asked Questions",
+    "Is this automatically aligned with a successor exam?",
+    "Does the course include cloud credits?",
+    "Does sensitive mean a value cannot appear in state?",
+    "Should I apply every generated plan?"
+   ],
+   "excerpt": "HashiCorp Certified Terraform Associate (003) Practice Tests \u2013 26 Mock Exams Price $39.95 $7.99 (80% OFF) Save: $31.96 Cyber Monday Offer ( 80% discount )+ (80% Off) About this Study Plan HashiCorp Terraform Associate 003 Practice Tests Strengthen Infrastructure as Code reasoning with 26 mock exams and 1500+ practice questions for Terraform Associate 003. This MyExamCloud course provides explanations for Terraform workflows, configuration, providers, state, modules, and infrastructure automation. Terraform preparation requires understanding the relationship among configuration, state, and actual infrastructure. Editing a configuration does not immediately change a resource, and a plan should be reviewed before applying its proposed actions. Version note: This record targets exam version 003. Confirm current availability, successor versions, objectives, and product terminology with HashiCorp before planning certification. Who Should Use This Course? This resource suits cloud engineers, administrators, developers, and DevOps learners with basic infrastructure knowledge. Familiarity with command-line tools and resource provisioning is helpful. What Is Included? - 26 mock exams associated with version 003 preparation. - 1500+ practice questions with explanations. - Practice subjects including HCL, CLI workflows, providers, state, modules, provisioning, and automation. Terraform Topics to Review Configuration and Providers Distinguish resources, data sources, variables, outputs, and provider configuration. A provider connects Terraform to an external API; it does not make every API operation risk-free. Plan and Apply Workflows Review initialisation, validation, planning, and applying. Examine creates, updates, replacements, and deletions rather than assuming that every proposed change is an in-place modification. State and Drift Understand the role of state in"
+  },
+  {
+   "index": 9,
+   "url": "https://www.credly.com/org/hashicorp/badge/hashicorp-certified-terraform-associate-003",
+   "url_canonical": "https://credly.com/org/hashicorp/badge/hashicorp-certified-terraform-associate-003",
+   "title": "HashiCorp Certified: Terraform Associate (003) - Credly",
+   "snippet": "Title: HashiCorp Certified: Terraform Associate (003) - Credly\nHashiCorp Certified: Terraform Associate (003). # HashiCorp Certified: Terraform Associate (003). Earners of the HashiCorp Certified: Terraform Associate certification know the basic concepts, skills, and use cases associated with open source HashiCorp Terraform. They understand and can utilize Terraform according to the certification objectives. Additionally, they understand why enterprises choose to extend Terraform Community with Terraform Enterprise to solve business critical objectives. # Skills. # Earning Criteria.",
+   "domain": "credly.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Interact with Terraform modules tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.80089486,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://developer.hashicorp.com/terraform/language/modules/configuration",
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/modules/configuration",
+   "title": "Use modules in your configuration | Terraform | HashiCorp Developer",
+   "snippet": "- Add a `module` block to your configuration and configure the source, version, and required inputs.\n- If necessary, configure resources in the root module to reference outputs from the child module.\n- Initialize the workspace to install the module. Terraform clones the module source configurations into a hidden subdirectory of the workspace\u2019s working directory.\n- Apply the configuration to provision the module's resources.\n\nYou can also perform the following actions when integrating modules: [...] After configuring the `module` block in the root or calling module, run `terraform init` to download the module files into the local working directory. Refer to the `terraform init` command reference for details.\n\nIf you change the `source` argument or change the `version` argument for a module in a registry, you must rerun `terraform init`. For modules that are already installed, include the `-upgrade` flag to upgrade the module to the latest version allowed by the version constraint. [...] # Use modules in your configuration\n\nThis page describes how to integrate modules into your configuration so that you can reuse collections of resource definitions. For information about the module workflow and key concepts, refer to Modules overview. For instruction on how to create reusable child modules, refer to Develop modules.\n\n> Hands-on: Try the Reuse Configuration with Modules tutorials.\n\n## Overview",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Interact with Terraform modules",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 1653,
+   "rerank_score": 0.62495816,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Use modules from the Terraform Registry with version constraints",
+     "Pass input variables to modules and read their outputs",
+     "Structure a configuration with child modules"
+    ],
+    "reason": "Official HashiCorp docs covering the module block, registry version constraints, input values, referencing outputs via module.<name>.<output>, terraform init -upgrade, and refactoring into child modules, with code examples. It links to hands-on tutorials but has no practice on the page itself."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Use modules in your configuration",
+    "Overview",
+    "Add a module block",
+    "Install a specific version of the module",
+    "Variables in module source and versions",
+    "Use a shallow clone",
+    "Specify input values",
+    "Create multiple copies of modules",
+    "Set dependencies",
+    "Use an alternate provider configuration",
+    "Reference module output values",
+    "Transfer resource state into modules",
+    "Install a module",
+    "Provision modules",
+    "Reprovision module resources",
+    "Remove modules from your configuration",
+    "Source and Version Expressions"
+   ],
+   "excerpt": "Use modules in your configuration This page describes how to integrate modules into your configuration so that you can reuse collections of resource definitions. For information about the module workflow and key concepts, refer to Modules overview. For instruction on how to create reusable child modules, refer to Develop modules. Hands-on: Try the Reuse Configuration with Modules tutorials. Overview You can provision collections of resources defined in reusable configurations called modules. After identifying the module you want to use, complete the following steps to integrate modules into your configuration: - Add a module block to your configuration and configure the source, version, and required inputs. - If necessary, configure resources in the root module to reference outputs from the child module. - Initialize the workspace to install the module. Terraform clones the module source configurations into a hidden subdirectory of the workspace\u2019s working directory. - Apply the configuration to provision the module's resources. You can also perform the following actions when integrating modules: - Transfer resource state into modules - Reprovision resources within a module - Remove modules from your configuration Add a module block Add the module block to your configuration and configure the source argument, which tells Terraform where to get the child module's configuration files. You can specify modules hosted on the public or a private Terraform registry, Git repositories, object storage services, and the local file system. Depending on the module source, you can also configure how Terraform installs the module. Refer to the source argument"
+  },
+  {
+   "index": 11,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/modules/module-create",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/modules/module-create",
+   "title": "Build and use a local module | Terraform | HashiCorp Developer",
+   "snippet": "## Install the local module\n\nWhenever you add a new module to a configuration, Terraform must install the module before it can be used. Both the `terraform get` and `terraform init` commands will install and update modules. The `terraform init` command will also initialize backends and install plugins.\n\nNow install the module by running `terraform get`.\n\n`$ terraform get`\n\nNote [...] Like variables, outputs in modules perform the same function as they do in the root module but are accessed in a different way. You can access a module's output from the configuration that calls the module through the following syntax: `module.`. Module outputs are read-only attributes.\n\nNow that you have created your module, return to the `main.tf` in your root module and add a reference to the new module:\n\nmain.tf [...] As you may already know, Terraform treats every configuration as a module. When you run `terraform` commands, or use HCP Terraform or Terraform Enterprise to remotely run Terraform, the target directory containing Terraform configuration is treated as the root module.\n\nIn this tutorial, you will create a module to manage AWS S3 buckets used to host static websites.\n\n## Prerequisites",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Interact with Terraform modules",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2022-07-28T00:00:00+00:00",
+   "word_count": 2695,
+   "rerank_score": 0.5746579,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2022-07-28 (from the page), max age 1460 days (medium)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Build and use a local module",
+    "Prerequisites",
+    "Module structure",
+    "Create a module",
+    "Create a README.md and LICENSE",
+    "Add module configuration",
+    "Define outputs",
+    "Install the local module",
+    "Upload files to the bucket",
+    "Clean up the website and infrastructure",
+    "Next steps"
+   ],
+   "excerpt": "Build and use a local module In the last tutorial, you used modules from the Terraform Registry to create a VPC and an EC2 instance in AWS. While using existing Terraform modules correctly is an important skill, every Terraform practitioner will also benefit from learning how to create modules. In fact, we recommend that every Terraform configuration be created with the assumption that it may be used as a module, because doing so will help you design your configurations to be flexible, reusable, and composable. As you may already know, Terraform treats every configuration as a module. When you run terraform commands, or use HCP Terraform or Terraform Enterprise to remotely run Terraform, the target directory containing Terraform configuration is treated as the root module. In this tutorial, you will create a module to manage AWS S3 buckets used to host static websites. Prerequisites Although the concepts in this tutorial apply to any module creation workflow, this tutorial uses Amazon Web Services (AWS) modules. To follow this tutorial you will need: - An AWS account Configure one of the authentication methods described in our AWS Provider Documentation. The examples in this tutorial assume that you are using the shared credentials file method with the default AWS credentials file and default profile. - The AWS CLI - The Terraform CLI Module structure Terraform treats any local directory referenced in the source argument of a module block as a module. A typical file structure for a new module is: . \u251c\u2500\u2500 LICENSE"
+  },
+  {
+   "index": 12,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/cli/init",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/cli/init",
+   "title": "Initialize Terraform configuration | Terraform | HashiCorp Developer",
+   "snippet": "Because the `hello` module is remote, Terraform downloaded the module from its source and saved a local copy in the `.terraform/modules/hello` directory when you initialized your workspace. Open the files in `.terraform/modules/hello` to view the module's configuration. These files are intended to be read-only, like the other contents in `.terraform`. Do not modify them. Terraform only updates a remote module when you run `terraform init -upgrade` or `terraform get`. [...] ```\n$ tree .terraform -L 1 .terraform \u251c\u2500\u2500 modules \u2514\u2500\u2500 providers $ tree .terraform -L 1 $ tree .terraform -L 1 $ tree .terraform -L 1.terraform .terraform.terraform \u251c\u2500\u2500 modules \u251c\u2500\u2500 modules \u251c\u2500\u2500 modules \u2514\u2500\u2500 providers \u2514\u2500\u2500 providers \u2514\u2500\u2500 providers\n```\n\nNotice that the `.terraform` directory contains two sub-directories: `modules` and `providers`. These two directories contain the modules and providers used by your Terraform workspace. [...] 1. The `.terraform/modules` directory contains a `modules.json` file, and a local copy of the remote module, \"hello\".\n\n   ```\n   $ tree .terraform/modules \u251c\u2500\u2500 hello \u2502 \u251c\u2500\u2500 README.md \u2502 \u2514\u2500\u2500 random.tf \u2514\u2500\u2500 modules.json $ tree .terraform/modules $ tree .terraform/modules $ tree .terraform/modules \u251c\u2500\u2500 hello \u251c\u2500\u2500 hello \u251c\u2500\u2500 hello\u2502 \u251c\u2500\u2500 README.md \u2502 \u251c\u2500\u2500 README.md\u2502 \u251c\u2500\u2500 README.md\u2502 \u2514\u2500\u2500 random.tf \u2502 \u2514\u2500\u2500 random.tf\u2502 \u2514\u2500\u2500 random.tf\u2514\u2500\u2500 modules.json \u2514\u2500\u2500 modules.json\u2514\u2500\u2500 modules.json\n   ```",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Interact with Terraform modules",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.43122545,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 19, score 0.431"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://developer.hashicorp.com/terraform/language/values",
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/values",
+   "title": "Manage values in modules | Terraform | HashiCorp Developer",
+   "snippet": "## Background\n\nTerraform modules communicate with each other through inputs and outputs. Add variables to parameterize your module so that other users can provide custom input values at runtime. Outputs expose data from a module, letting you export information about your infrastructure. Locals let you define and reuse expressions within a module. [...] In the following example, the `instance_ip` output exports the private IP address of the `web` EC2 instance:\n\n`output \"instance_ip\" { description = \"Private IP address of the EC2 instance\" value = aws_instance.web.private_ip } resource \"aws_instance\" \"web\" { # \u2026 }`\n\nTo learn more about exposing data from modules and accessing those values, refer to Use outputs to expose module data. To learn more about the `output` block and its arguments, refer to the `output` block reference. [...] Defining clear interfaces for your modules creates boundaries between them, letting you compose infrastructure from reusable components while keeping each module's implementation independent.\n\n## Define variables to input module arguments\n\nVariables define the input interface of your module by specifying the values your module accepts as arguments.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Interact with Terraform modules",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 438,
+   "rerank_score": 0.5634506,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Pass input variables to modules and read their outputs"
+    ],
+    "reason": "Official HashiCorp overview page explaining variables, locals and outputs as the module interface, with short HCL examples. It is brief and mostly links to deeper pages. It does not show calling a child module or reading module.<name>.<output>."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Manage values in modules",
+    "Background",
+    "Define variables to input module arguments",
+    "Define locals to reuse expressions",
+    "Define outputs to expose module data"
+   ],
+   "excerpt": "Manage values in modules Make your Terraform modules flexible, composable, and reusable by defining input variable values, local values, and output values. Background Terraform modules communicate with each other through inputs and outputs. Add variables to parameterize your module so that other users can provide custom input values at runtime. Outputs expose data from a module, letting you export information about your infrastructure. Locals let you define and reuse expressions within a module. Defining clear interfaces for your modules creates boundaries between them, letting you compose infrastructure from reusable components while keeping each module's implementation independent. Define variables to input module arguments Variables define the input interface of your module by specifying the values your module accepts as arguments. For example, the following variable block defines an input variable named instance_type, letting a module consumer specify an EC2 instance type for web at runtime: variable \"instance_type\" { type = string description = \"EC2 instance type for the web server\" default = \"t2.micro\" } resource \"aws_instance\" \"web\" { instance_type = var.instance_type # ... } To learn more about defining variables, assigning values to them, and managing variables in HCP Terraform, refer to Use variables to input module arguments. To learn more about the variable block and its arguments, refer to the variable block reference. Define locals to reuse expressions Locals define temporary values scoped to your module, letting you name and reuse expressions in your configuration. For example, the following locals block defines a local value for the name of an"
+  },
+  {
+   "index": 14,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/modules/module",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/modules/module",
+   "title": "Modules overview | Terraform | HashiCorp Developer",
+   "snippet": "Terraform commands will only directly use the configuration files in one directory, which is usually the current working directory. However, your configuration can use module blocks to call modules in other directories. When Terraform encounters a module block, it loads and processes that module's configuration files.\n\nA module that is called by another configuration is sometimes referred to as a \"child module\" of that configuration.\n\n### Local and remote modules [...] 5. Publish and share modules with your team. Most infrastructure is managed by a team of people, and modules are important way that teams can work together to create and maintain infrastructure. As mentioned earlier, you can publish modules either publicly or privately. Module users can reference published child modules in a root module, or deploy no-code ready modules through the HCP Terraform UI. [...] ## What is a Terraform module?\n\nA Terraform module is a set of Terraform configuration files in a single directory. Even a simple configuration consisting of a single directory with one or more `.tf` files is a module. When you run Terraform commands directly from such a directory, it is considered the root module. So in this sense, every Terraform configuration is part of a module. You may have a simple set of Terraform configuration files such as:",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Interact with Terraform modules",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.532839,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 19, score 0.533"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://developer.hashicorp.com/terraform/language/modules",
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/modules",
+   "title": "Modules overview | Terraform | HashiCorp Developer",
+   "snippet": "The public Terraform registry hosts a broad collection of publicly-available Terraform modules for configuring many kinds of common infrastructure. Modules on the public registry are created and maintained by HashiCorp, our partners, and the Terraform community. They are free to use and Terraform can download them automatically if you specify the appropriate source and version in a `module` block. [...] 1. Develop: Module developers collect resource configurations into a module. Modules follow a standard structure and should include documentation. Refer to Develop modules for more information.\n2. Distribute : Terraform lets users access modules from several kinds of sources, including S3 buckets and GitHub repositories. The most common method is to publish your module to the public Terraform registry or to a private registry. Refer to Publishing modules for more information. [...] You can configure the root module to call child modules multiple times within the same configuration. The root module can also call a child module that calls its own nested child module.\n\n### Sources\n\nTerraform can load modules from multiple sources, including the local file system, a Terraform registry, and VCS repositories.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Interact with Terraform modules",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 401,
+   "rerank_score": 0.56517935,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Structure a configuration with child modules"
+    ],
+    "reason": "Official HashiCorp overview that explains the root/child module hierarchy, module sources and the develop/distribute/provision workflow. It is conceptual only, with no code examples, version constraint syntax or detail on inputs and outputs, so it is thin for an intermediate learner."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.470; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Modules overview",
+    "Introduction",
+    "Hierarchy",
+    "Sources",
+    "Workflows"
+   ],
+   "excerpt": "Modules overview A module is a collection of resources that Terraform manages together. This page provides an overview of module concepts and phases for adopting modules. For information about creating and distributing modules, refer to Develop modules. Introduction When you repeatedly provision collections of resources with similar configuration, such as networking resources for new development environments, you should write reusable modules to codify them. Modularizing and sharing configurations helps you standardize how you provision infrastructure and lets you quickly and predictably provision the resources you need. Hierarchy Every Terraform workspace includes configuration files in its root directory. Terraform refers to this configuration as the root module. Modules you configure using module blocks are called child modules. When you apply a configuration, the root module calls the child module. As a result, Terraform adds the child module's resources to your workspace and manages them as part of the configuration. You can configure the root module to call child modules multiple times within the same configuration. The root module can also call a child module that calls its own nested child module. Sources Terraform can load modules from multiple sources, including the local file system, a Terraform registry, and VCS repositories. The public Terraform registry hosts a broad collection of publicly-available Terraform modules for configuring many kinds of common infrastructure. Modules on the public registry are created and maintained by HashiCorp, our partners, and the Terraform community. They are free to use and Terraform can download them automatically if you specify the"
+  },
+  {
+   "index": 16,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/cloud/no-code-provisioning",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/cloud/no-code-provisioning",
+   "title": "Create and use no-code modules | Terraform | HashiCorp Developer",
+   "snippet": "Because you cannot interact with the Terraform configuration for the workspace, you can only change the infrastructure by editing the variable values or by updating to a different version of the module. You cannot directly apply configuration changes to existing no-code workspaces.\n\n## Update the no-code module [...] No-code modules must follow standard module structure and define all resources in the root repository of the directory. This lets HCP Terraform inspect the module, generate documentation, track resource usage, and parse submodules and examples. It will display this data in your HCP Terraform registry. [...] In this tutorial, you will review a no-code module that complies with our architectural recommendations. Then, you will publish it to your HCP Terraform private registry and use it to deploy resources. Finally, you will publish a new version of the module and update the resources in your HCP Terraform workspace. In the process, you will review the no-code workflow from the perspective of two personas: the module author, and the module user.\n\n## Prerequisites",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Interact with Terraform modules",
+   "intent": "official_docs",
+   "resource_type": "interactive",
+   "published_at": "2024-04-22T00:00:00+00:00",
+   "word_count": 2414,
+   "rerank_score": 0.5385227,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "interactive",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Pass input variables to modules and read their outputs"
+    ],
+    "reason": "Official HashiCorp hands-on tutorial on HCP Terraform no-code modules: it covers module structure, input variables, registry publishing with semver tags and module versions, but it centres on an HCP Terraform-specific workflow rather than core module usage in configuration. The excerpt is accurate and clear, with a guided lab the learner works through."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.712; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Create and use no-code modules",
+    "Prerequisites",
+    "Fork example repository",
+    "Review module design recommendations",
+    "Declare provider blocks within module",
+    "Limit configurable variables and attributes",
+    "Publish no-code ready module",
+    "Create a project",
+    "Create provider credentials variable set",
+    "Deploy no-code ready module",
+    "Review no-code workspace",
+    "Update the no-code module",
+    "Clean up your infrastructure",
+    "Next steps"
+   ],
+   "excerpt": "Create and use no-code modules No-code provisioning in HCP Terraform lets users deploy infrastructure resources without writing Terraform configuration. This lets organizations adopt a self-service model by giving developers with limited infrastructure knowledge a way to deploy the resources they need. Modules can codify your infrastructure standards and architecture requirements, making it easier for Terraform configuration authors to deploy infrastructure that complies with best practices. No-code provisioning lets users deploy infrastructure in modules without writing any Terraform configuration, which makes your standards even easier to comply with, and removes the dependency on infrastructure teams or ticketing systems to give developers their required resources. In this tutorial, you will review a no-code module that complies with our architectural recommendations. Then, you will publish it to your HCP Terraform private registry and use it to deploy resources. Finally, you will publish a new version of the module and update the resources in your HCP Terraform workspace. In the process, you will review the no-code workflow from the perspective of two personas: the module author, and the module user. Prerequisites This tutorial assumes that you are familiar with the Terraform and HCP Terraform workflows. If you are new to Terraform, complete the Get Started collection first. If you are new to HCP Terraform, complete the HCP Terraform Get Started tutorials first. In order to complete this tutorial, you will need the following: - An HCP Terraform account with Standard edition features. - An AWS account. Fork example repository Fork the example repository for"
+  },
+  {
+   "index": 17,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands",
+   "title": "Terraform CLI overview | Terraform | HashiCorp Developer",
+   "snippet": "declared modules in a working directory  modules Show all declared modules in a working directory  output Show output values from your root module  output Show output values from your root module  output Show output values from your root module  providers Show the providers required for this configuration  providers Show the providers required for this configuration  providers Show the providers required for this configuration  refresh Update the state to match remote systems  refresh Update [...] metadata Metadata related commands  modules Show all declared modules in a working directory  output Show output values from your root module  providers Show the providers required for this configuration  refresh Update the state to match remote systems  show Show the current state or a saved plan  state Advanced state management  taint Mark a resource instance as not fully functional  untaint Remove the 'tainted' state from a resource instance  version Show the current Terraform version [...] console Try Terraform expressions at an interactive command prompt  fmt Reformat your configuration in the standard style  force-unlock Release a stuck lock on the current workspace  get Install or upgrade remote Terraform modules  graph Generate a Graphviz graph of the steps in an operation  import Associate existing infrastructure with a Terraform resource  login Obtain and save credentials for a remote host  logout Remove locally-stored credentials for a remote host  metadata Metadata",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Interact with Terraform modules",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47694567,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 19, score 0.477"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://developer.hashicorp.com/terraform/intro",
+   "url_canonical": "https://developer.hashicorp.com/terraform/intro",
+   "title": "What is Terraform | Terraform | HashiCorp Developer",
+   "snippet": "Terraform supports reusable configuration components called modules that define configurable collections of infrastructure, saving time and encouraging best practices. You can use publicly available modules from the Terraform Registry, or write your own.\n\n### Collaborate",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Interact with Terraform modules",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 663,
+   "rerank_score": 0.6301622,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "HashiCorp's general introduction to Terraform. It only mentions modules in passing under 'Standardize configurations' and does not teach registry version constraints, module inputs and outputs, or child module structure. It is too basic for an intermediate learner."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: HashiCorp's general introduction to Terraform. It only mentions modules in passing under 'Standardize configurations' and does not teach registry version constraints, module inputs and outputs, or child module structure. It is too basic for an intermediate learner."
+   },
+   "reached": "vetted",
+   "outline": [
+    "What is Terraform?",
+    "How does Terraform work?",
+    "Why Terraform?",
+    "Manage any infrastructure",
+    "Track your infrastructure",
+    "Automate changes",
+    "Standardize configurations",
+    "Collaborate",
+    "Community"
+   ],
+   "excerpt": "What is Terraform? Terraform is an infrastructure as code tool that lets you build, change, and version cloud and on-prem resources safely and efficiently. HashiCorp Terraform is an infrastructure as code tool that lets you define both cloud and on-prem resources in human-readable configuration files that you can version, reuse, and share. You can then use a consistent workflow to provision and manage all of your infrastructure throughout its lifecycle. Terraform can manage low-level components like compute, storage, and networking resources, as well as high-level components like DNS entries and SaaS features. Hands On: Try the Get Started tutorials to start managing infrastructure on popular cloud providers: Amazon Web Services, Azure, Google Cloud Platform, Oracle Cloud Infrastructure, and Docker. HashiCorp co-founder Armon Dadgar explains how Terraform solves infrastructure challenges. How does Terraform work? Terraform creates and manages resources on cloud platforms and other services through their application programming interfaces (APIs). Providers enable Terraform to work with virtually any platform or service with an accessible API. HashiCorp and the Terraform community have already written thousands of providers to manage many different types of resources and services. You can find all publicly available providers on the Terraform Registry, including Amazon Web Services (AWS), Azure, Google Cloud Platform (GCP), Kubernetes, Helm, GitHub, Splunk, DataDog, and many more. The core Terraform workflow consists of three stages: - Write: You define resources, which may be across multiple cloud providers and services. For example, you might create a configuration to deploy an application on virtual machines"
+  },
+  {
+   "index": 19,
+   "url": "https://developer.hashicorp.com/validated-patterns/terraform/upgrade-and-refactor-terraform-modules",
+   "url_canonical": "https://developer.hashicorp.com/validated-patterns/terraform/upgrade-and-refactor-terraform-modules",
+   "title": "Upgrade and refactor Terraform modules | HashiCorp Developer",
+   "snippet": "given constraints 3.69.0, >= 3.75.0 \u2502 \u2502 To see which modules are currently depending on hashicorp/aws and what versions are specified, run the following command: \u2502 terraform providers \u2575 $ terraform init -upgrade $ terraform init -upgrade $ terraform init -upgradeInitializing the backend... Initializing the backend...Initializing the backend...Upgrading modules... Upgrading modules...Upgrading modules...Downloading registry.terraform.io/terraform-aws-modules/s3-bucket/aws 3.0.0 for s3_bucket... [...] $ terraform init -upgrade  Initializing the backend... Upgrading modules... Downloading registry.terraform.io/terraform-aws-modules/s3-bucket/aws 3.0.0 for s3_bucket... - s3_bucket in .terraform/modules/s3_bucket Initializing provider plugins... - Finding hashicorp/aws versions matching \">= 3.75.0, 4.0.0\"... - Installing hashicorp/aws v4.0.0... - Installed hashicorp/aws v4.0.0 (signed by HashiCorp) Terraform has made some changes to the provider dependency selections recorded in the [...] $ terraform init -upgrade  Initializing the backend...  Upgrading modules... Downloading registry.terraform.io/terraform-aws-modules/s3-bucket/aws 3.0.0 for s3_bucket... - s3_bucket in .terraform/modules/s3_bucket Initializing provider plugins... - Finding hashicorp/aws versions matching \">= 3.75.0, 3.75.0\"... - Installing hashicorp/aws v3.75.0... - Installed hashicorp/aws v3.75.0 (signed by HashiCorp) Terraform has made some changes to the provider dependency selections recorded in the",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Interact with Terraform modules",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.52773094,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 19, score 0.528"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/modules/configuration",
+   "url": "https://developer.hashicorp.com/terraform/language/modules/configuration",
+   "rank": 1,
+   "final_score": 0.8875,
+   "score_parts": {
+    "rerank": 0.1875,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/values",
+   "url": "https://developer.hashicorp.com/terraform/language/values",
+   "rank": 2,
+   "final_score": 0.694,
+   "score_parts": {
+    "rerank": 0.169,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 3 more resources (minimum 5)"
+ ],
+ "retrieval_errors": []
+}

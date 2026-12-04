@@ -1,0 +1,2108 @@
+{
+ "case": "aws-saa-storage-perf-beginner",
+ "variant": "no_judge",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "98aabe77-26c7-4f67-b5a3-26e654efd839",
+  "input": {
+   "certification_id": 1,
+   "certification_slug": "aws-saa-c03",
+   "certification_name": "AWS Certified Solutions Architect - Associate (SAA-C03)",
+   "exam_domain_id": 8,
+   "exam_domain_name": "Determine high-performing storage solutions",
+   "learning_objectives": [
+    "Choose between S3, EBS and EFS for a workload",
+    "Choose an EBS volume type (gp3, io2, st1, sc1)",
+    "Speed up S3 transfers with multipart upload and Transfer Acceleration"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:29:24.434891Z",
+  "finished_at": "2026-12-03T05:29:29.348197Z",
+  "queries": [
+   {
+    "text": "choose between S3 EBS EFS workload comparison for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "EBS volume types gp3 io2 st1 sc1 performance for beginners",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "S3 multipart upload Transfer Acceleration setup for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "when to use EBS vs EFS vs S3 common mistakes for beginners",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "EBS volume provisioning hands on lab for beginners",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "AWS storage options comparison S3 EBS EFS documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 52,
+   "after_rerank": 15,
+   "after_fetch": 12,
+   "after_extract": 11,
+   "after_near_dup": 11,
+   "after_judge": 11,
+   "selected": 8
+  },
+  "rejections": {
+   "https://www.missioncloud.com/blog/resource-amazon-ebs-vs-efs-vs-s3-picking-the-best-aws-storage-option-for-your-business": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.491; set full at 8"
+   },
+   "https://aws.amazon.com/efs/when-to-choose-efs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 52, score 0.464"
+   },
+   "https://www.msp360.com/resources/blog/amazon-s3-vs-ebs-vs-efs": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.netapp.com/de/blog/ebs-efs-amazons3-best-cloud-storage-system": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 52, score 0.279"
+   },
+   "https://stackoverflow.com/questions/29575877/aws-efs-vs-ebs-vs-s3-differences-when-to-use": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 52, score 0.501"
+   },
+   "https://medium.com/awsfullstack/aws-ebs-vs-efs-vs-s3-75bd5f3ce94d": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 52, score 0.464"
+   },
+   "https://blogs.businesscompassllc.com/2026/09/aws-storage-architecture-how-to-choose.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 52, score 0.520"
+   },
+   "https://medium.com/@TheVega.ai/amazon-ebs-volume-types-explained-gp3-vs-io2-vs-st1-vs-sc1-537d2cc8c38f": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://hidekazu-konishi.com/entry/aws_history_and_timeline_amazon_ebs.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 52, score 0.574"
+   },
+   "https://aws.amazon.com/ebs/volume-types": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 52, score 0.561"
+   },
+   "https://n2ws.com/blog/aws-ebs-snapshot/which-ebs-volume-types-do-you-need-a-cost-performance-based-comparison": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.amazonaws.cn/en/ebs/volume-types": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.495; set full at 8"
+   },
+   "https://www.youtube.com/shorts/QNlwgHrWVSg": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=f3wp7ZGe2VU": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://medium.com/@evaGachirwa/improving-s3-upload-performance-with-boto3-standard-multipart-and-acceleration-5544c8b7989c": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 52, score 0.466"
+   },
+   "https://repost.aws/knowledge-center/s3-upload-large-files": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 52, score 0.313"
+   },
+   "https://aws.amazon.com/blogs/compute/uploading-large-objects-to-amazon-s3-using-multipart-upload-and-transfer-acceleration": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 52, score 0.378"
+   },
+   "https://github.com/aws-samples/amazon-s3-multipart-upload-transfer-acceleration": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 52, score 0.238"
+   },
+   "https://www.geeksforgeeks.org/devops/aws-s3-transfer-acceleration": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.485; set full at 8"
+   },
+   "https://dev.to/adamthedeveloper/efficient-s3-file-uploads-speed-large-file-handling-in-spring-boot-gil": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 52, score 0.171"
+   },
+   "https://www.youtube.com/watch?v=OLseZW0auPM": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 52, score 0.366"
+   },
+   "https://preporato.com/study-guide/solutions-architect-associate/module-3/topic-3-1/3-1-2": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "https://www.reddit.com/r/aws/comments/1art5ty/multipart_uploads_please_explain_like_im_5": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 52, score 0.348"
+   },
+   "https://blog.cloudshim.com/2025/09/ebs-vs-efs-vs-s3-practical-take-on-aws.html?m=1": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 52, score 0.575"
+   },
+   "https://cloudshim.medium.com/ebs-vs-efs-vs-s3-a-practical-take-on-aws-storage-cbf54b2894db": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 52, score 0.572"
+   },
+   "https://www.codewithvenu.com/blog/Interview-Tracks/cloud-Interview/Storage/03-S3-vs-EBS-vs-EFS-QA": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 52, score 0.398"
+   },
+   "https://tutorialsdojo.com/amazon-s3-vs-ebs-vs-efs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 52, score 0.573"
+   },
+   "https://www.youtube.com/watch?v=C9StEK6EMQY": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://designgurus.substack.com/p/block-vs-file-vs-object-storage-the": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 52, score 0.318"
+   },
+   "https://aws.amazon.com/efs/faq": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 52, score 0.458"
+   },
+   "https://aws.plainenglish.io/from-confusion-to-clarity-how-i-learned-when-to-use-ebs-efs-and-s3-storage-in-aws-679bd1401cbc": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 52, score 0.272"
+   },
+   "https://builder.aws.com/content/3JcUNSSZyYGWOdpwNKOvd0D2taB/understanding-core-aws-storage-when-to-use-s3-ebs-and-efs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 52, score 0.569"
+   },
+   "https://www.devopsschool.com/tutorials/aws-amazon-elastic-block-store-amazon-ebs-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-storage": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 52, score 0.212"
+   },
+   "https://www.youtube.com/watch?v=bkagBEg5MrA": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://amiryunas.medium.com/upgrading-your-ebs-volumes-a-primer-4f78b0269a5b?source=---------7----------------------------": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 52, score 0.175"
+   },
+   "https://www.eksworkshop.com/docs/fastpaths/developer/ebs/deployment-with-ebs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 52, score 0.087"
+   },
+   "https://aws.plainenglish.io/kubernetes-volumes-pvs-pvcs-and-storageclasses-a-practical-hands-on-guide-with-kops-aws-3c90c30bacc0": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 52, score 0.135"
+   },
+   "https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html/storage/configuring-persistent-storage": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 52 of 52, score 0.086"
+   },
+   "https://aws.amazon.com/ebs/features": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 52, score 0.251"
+   },
+   "https://tutorialsdojo.com/amazon-ebs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 52, score 0.266"
+   },
+   "https://digitalcloud.training/amazon-ebs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 52, score 0.366"
+   },
+   "https://www.whizlabs.com/blog/aws-training": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 52, score 0.231"
+   },
+   "https://aws.amazon.com/blogs/compute/optimizing-storage-performance-for-amazon-eks-on-aws-outposts": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 52, score 0.309"
+   },
+   "https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-storage-for-vmware-professionals/overview.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 52, score 0.265"
+   },
+   "https://aws.amazon.com/compare/the-difference-between-block-file-object-storage": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 52, score 0.338"
+   },
+   "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Storage.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 52, score 0.495"
+   },
+   "https://aws.amazon.com/s3/features/files": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 52, score 0.170"
+   },
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 52, score 0.248"
+   }
+  },
+  "selected_urls": [
+   "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+   "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html",
+   "https://digitalcloud.training/amazon-s3-vs-ebs-vs-efs-comparing-aws-storage-services",
+   "https://red9.com/blog/amazon-aws-cloud-storage-selection-guide-when-to-use-s3-vs-ebs-vs-efs-and-comparison",
+   "https://oneuptime.com/blog/post/2026-02-12-choose-between-ebs-volume-types/view",
+   "https://builder.aws.com/content/3Ldr0XLhzOGtt42elaASONIvUjW/aws-storage-s3-ebs-efs-and-fsx",
+   "https://jeevisoft.com/blogs/2025/11/efs-vs-ebs-vs-s3",
+   "https://builder.aws.com/content/3KZWMuyWveJdDCjvwTZcNjfDS6R/choosing-the-right-amazon-ebs-volume-gp3-vs-io2-vs-st1-vs-sc1"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "objectives not covered: Choose between S3, EBS and EFS for a workload; Choose an EBS volume type (gp3, io2, st1, sc1); Speed up S3 transfers with multipart upload and Transfer Acceleration"
+  ],
+  "llm_input_tokens": 0,
+  "llm_output_tokens": 0,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.0,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://red9.com/blog/amazon-aws-cloud-storage-selection-guide-when-to-use-s3-vs-ebs-vs-efs-and-comparison",
+   "url_canonical": "https://red9.com/blog/amazon-aws-cloud-storage-selection-guide-when-to-use-s3-vs-ebs-vs-efs-and-comparison",
+   "title": "AWS Storage Types Comparison: When To Use S3, EBS, Or EFS",
+   "snippet": "EBS is your database disk. Provisioned IOPS SSD (io1) hits 64,000 IOPS and 1,000 MiB/s per volume for high-transaction workloads, but it's pricey, so benchmark first. gp2/gp3 handles most databases fine.\n S3 is the cheap, durable home for backups (99.999999999% durability). Offload full backups and logs there, with Glacier for long-term retention. [...] However, there are various other pricing parameters in S3, including cost per number of requests made, S3 Analytics, and data transfer out of S3 per gigabyte. More details about pricing can be found here.\n\nEBS and EFS provide lower latency and high IOPS, which in turn makes them better for transactional workloads, while, on the other hand, S3 excels in massive parallel reads/writes.\n\n> EBS is scalable up or down with a single API call (stopping instance). [...] S3 encrypts files with KMS keys. Access controls restrict unauthorized entry. It meets compliance needs for SQL Server data. Security remains a core strength.\n\n### Can I use AWS EFS for high-performance SQL Server workloads?\n\nAWS EFS scales well for shared file systems, not high-performance tasks. EBS, with provisioned IOPS, outperforms it for SQL Server needs. Transaction-heavy workloads demand EBS\u2019s speed. EFS fits collaborative use better.\n\n### Can I switch between AWS storage types easily?",
+   "domain": "red9.com",
+   "source": "web_search",
+   "query": "choose between S3 EBS EFS workload comparison for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-13T00:00:00+00:00",
+   "word_count": 2002,
+   "rerank_score": 0.69249696,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Storage Options",
+    "1. S3 or Simple Storage Service",
+    "AWS S3 key features:",
+    "2. EBS or Amazon Elastic Block Store",
+    "Key Factors for Choosing the Right EBS Volume",
+    "3. EFS or Amazon Elastic File System",
+    "Which Amazon AWS Storage Service Is Right for You?",
+    "Choose the Right AWS Storage for SQL Server"
+   ],
+   "excerpt": "TL;DR For SQL Server on AWS, match the storage to the job: EBS for live data and log drives, S3 for cheap durable backups and archives, EFS for files shared across EC2 instances. Don't put database files on EFS. - EBS is your database disk. Provisioned IOPS SSD (io1) hits 64,000 IOPS and 1,000 MiB/s per volume for high-transaction workloads, but it's pricey, so benchmark first. gp2/gp3 handles most databases fine. - S3 is the cheap, durable home for backups (99.999999999% durability). Offload full backups and logs there, with Glacier for long-term retention. - EFS is a shared network drive. Use it for app logs, configs, and media that several EC2 instances read, and keep database files off it. It scales on its own and drops untouched files to Infrequent Access after 30 days, cutting cost up to 85%. Were you aware that 80% of enterprise workloads depend on choosing the right storage solution? AWS offers S3, EBS, and EFS for different needs. Pick the wrong one, and you\u2019re stuck with sluggish performance or soaring costs. This comparison analyzes AWS storage options with an emphasis on SQL Server applications. S3 offers 99.999999999% durability, EBS delivers up to 64,000 IOPS, and EFS ensures seamless scalability. These insights equip you to make an informed decision. Let\u2019s dive in and explore which option is right for you. AWS Storage Options When choosing the right AWS storage solution for your needs, it\u2019s important to understand the different types of storage available and how they"
+  },
+  {
+   "index": 1,
+   "url": "https://digitalcloud.training/amazon-s3-vs-ebs-vs-efs-comparing-aws-storage-services",
+   "url_canonical": "https://digitalcloud.training/amazon-s3-vs-ebs-vs-efs-comparing-aws-storage-services",
+   "title": "Differences between Amazon S3 vs Amazon EBS vs Amazon EFS",
+   "snippet": "You can customize your EBS volumes with the configuration best suited for the workload. For example, if you have a workload that requires greater throughput, then you could choose a Throughput Optimized HDD EBS volume. If you don\u2019t have any specific needs for your workload then you could choose an EBS General Purpose SSD. If you need a high-performance volume then an EBS Provisioned IOPS SSD volume would do the trick. If you don\u2019t understand yet, that\u2019s okay! There\u2019s a lot to learn about these [...] Max File SizeOne object: 5 TBMax file size = max volume sizeSingle file: 47.9 TB\n\nLatencyLow for varying request types,\n\nCan integrate with CloudFront for lower latency\n\nLower latency than EFS and S3\n\nSSD = lowest latency type\n\nLow, uses Max I/O mode for higher performance\n\nThroughputMultiple GBs per second;\n\nSupports multi-part upload\n\nUp to 2 GB per second;\n\nHDD = high throughput workloads\n\n10+ GB per second;\n\nBursting Throughput mode scales with the size of the file system [...] Defining FeaturesCan be accessible to any service or personHigh performance for workloads of a single EC2 instanceStrong consistency, concurrent accessibility, and file locking features\n\nUse CasesWeb applications, content management, photos, videos, backups, big dataBoot volumes, transactional and NoSQL databases, data warehousing & ETLHome directories, database backups, developer tools, container storage, big data analytics\n\nMax Storage StyleUnlimitedOne volume: 16 TB or 64 TBUnlimited",
+   "domain": "digitalcloud.training",
+   "source": "web_search",
+   "query": "choose between S3 EBS EFS workload comparison for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-12-18T00:00:00+00:00",
+   "word_count": 1692,
+   "rerank_score": 0.6708892,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Amazon S3 Benefits",
+    "Amazon S3 Use Cases",
+    "Amazon EBS Benefits",
+    "Amazon EBS Use Cases",
+    "Amazon EFS Benefits",
+    "Amazon EFS Use Cases",
+    "S3 vs EBS vs EFS Comparison Table",
+    "AWS Storage Summed Up",
+    "Take Your Tech Career to the Next Level"
+   ],
+   "excerpt": "AWS offers many services, so many that it can often get pretty confusing for beginners and experts alike. This is especially true when it comes to the many storage options AWS provides its users. Knowing the benefits and use cases of AWS storage services will help you design the best solution. In this article, we\u2019ll be looking at S3 vs EBS vs EFS. So, what are these services and what do they do? Let\u2019s start with S3. Amazon S3 Benefits The Amazon Simple Storage Service (Amazon S3) is AWS\u2019s object storage solution. If you\u2019ve ever used a service like Google Drive or Dropbox, you\u2019ll know generally what S3 can do. At first glance, S3 is simply a place to store files, photos, videos, and other documents. However, after digging deeper, you\u2019ll uncover the many functionalities of S3, making it much more than the average object storage service. Some of these functionalities include scalable solutions, which essentially means that if your project gets bigger or smaller than originally expected, S3 can grow or shrink to easily meet your needs in a cost-effective manner. S3 also helps you to easily manage data, giving you the ability to control who accesses your content. With S3 you have data protection against all kinds of threats. It also replicates your data for increased durability and lets you choose between different storage classes to save you money. S3 is incredibly powerful, so powerful, in fact, that even tech-giant Netflix uses S3 for its services. If you"
+  },
+  {
+   "index": 2,
+   "url": "https://www.missioncloud.com/blog/resource-amazon-ebs-vs-efs-vs-s3-picking-the-best-aws-storage-option-for-your-business",
+   "url_canonical": "https://missioncloud.com/blog/resource-amazon-ebs-vs-efs-vs-s3-picking-the-best-aws-storage-option-for-your-business",
+   "title": "Amazon EBS vs EFS vs S3: Picking the Best AWS Storage Option for Your Business",
+   "snippet": "EFS is the best choice for running any application that has a high workload, requires scalable storage, and must produce output quickly. It scales automatically, even to meet the most abrupt workload spikes. After the period of high-volume storage demand has passed, EFS will automatically scale back down. EFS can be mounted to different AWS services and accessed from all your virtual machines. Use it for running shared volumes, or for big data analysis. You\u2019ll always pay for the storage you [...] Performance that scales to support any workload: EFS offers the throughput changing workloads need. It can provide higher throughput in spurts that match sudden file system growth, even for workloads up to 500,000 IOPS or 10 GB per second.\n Energetic elasticity: Automatically scale your file system storage up or down. Remove or add files and never disturb applications. Once you make your EFS file system you can add files without worrying about storage provisioning. [...] Rapid up- or down-scaling: EBS can quickly scale volumes, ensuring you get the right performance and capacity for changing computing needs.\n Potential cost savings: Although you must pre-allocate your entire disk upfront, if you know how much space you need and only access your storage from one EC2 instance at a time, EBS costs about a third as much as EFS per GB.\n \u200d",
+   "domain": "missioncloud.com",
+   "source": "web_search",
+   "query": "choose between S3 EBS EFS workload comparison for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2024-02-26T00:00:00+00:00",
+   "word_count": 2451,
+   "rerank_score": 0.6030211,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.491; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "What\u2019s the Difference Between Amazon EBS vs EFS vs S3?",
+    "Amazon Elastic Block Store (Amazon EBS)",
+    "Amazon EBS Benefits",
+    "Amazon EBS Use Cases",
+    "Amazon Elastic File System (Amazon EFS)",
+    "Amazon EFS Benefits",
+    "Amazon EFS Use Cases",
+    "Amazon S3",
+    "Amazon S3 Benefits",
+    "Amazon S3 Use Cases",
+    "Getting Started",
+    "FAQ"
+   ],
+   "excerpt": "The storage strategy you choose plays a major role in the performance you receive, as well as the costs you\u2019ll expend. To achieve peak efficiency, you must match your computing, application, and processing needs to the appropriate storage technology. But which option is right for you? To answer this question, we\u2019ll explore the differences between Amazon Elastic Block Store (Amazon EBS), Amazon Elastic File System (Amazon EFS), and Amazon Simple Storage Service (Amazon S3). We'll explore each solution\u2019s unique benefits and uses. This will make it easier to pick the best solution to support your business objectives and storage needs. What\u2019s the Difference Between Amazon EBS vs EFS vs S3? Amazon EFS, Amazon EBS, and Amazon S3 are AWS\u2019 three different storage types that can be applicable for different types of workload needs. Let\u2019s take a closer look at the key features of each option, as well as the similarities and differences. AmazonEBS delivers high-availability block-level storage volumes for Amazon Elastic Compute Cloud (EC2) instances. It stores data on a filesystem which is retained after the EC2 instance is shut down. Amazon EFS offersscalable file storage, also optimized for EC2. It can be used as a common datasource for any application or workload that runs on numerous instances. Using an EFS file system, you can configure instances to mount the file system. Finally, Amazon S3 is an object store good at storing vast numbers of backups or user files. Unlike EBS or EFS, S3 is not limited to EC2. Files"
+  },
+  {
+   "index": 3,
+   "url": "https://aws.amazon.com/efs/when-to-choose-efs",
+   "url_canonical": "https://aws.amazon.com/efs/when-to-choose-efs",
+   "title": "When to Choose EFS | Amazon Elastic File System (EFS) | Amazon Web Services",
+   "snippet": "|  |  | File Amazon EFS | Object Amazon S3 | Block Amazon EBS |\n ---  --- \n| Performance | |  |  | Per-operation latency | | Throughput scale | | |  |  | Low, consistent | | Multiple GBs per second | | |  |  | Low, for mixed request types, and integration with CloudFront | | Multiple GBs per second | | |  |  | Lowest, consistent | | Single GB per second | | [...] When deciding if you should be using file, object, or block storage for your cloud application deployment, there are many factors to consider. Here, we compare Amazon EFS to Amazon S3 and Amazon EBS to help you understand when to choose Amazon EFS.  \n  \nLearn more about cloud file storage and the benefits compared to other cloud storage solutions. [...] ## Comparing Amazon Cloud Storage\n\nThe table below compares performance and storage characteristics for Amazon\u2019s highest performing file, object, and block cloud storage offerings.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "choose between S3 EBS EFS workload comparison for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46424627,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 52, score 0.464"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://builder.aws.com/content/3Ldr0XLhzOGtt42elaASONIvUjW/aws-storage-s3-ebs-efs-and-fsx",
+   "url_canonical": "https://builder.aws.com/content/3Ldr0XLhzOGtt42elaASONIvUjW/aws-storage-s3-ebs-efs-and-fsx",
+   "title": "AWS Storage S3, EBS, EFS, and FSx | AWS Builder Center",
+   "snippet": "Now that we've covered the storage models and major AWS services, let's make the decision practical.\n\nImagine four workloads.\n\n### Scenario 1: A video-processing application\n\nYour application receives large video uploads, processes them, and stores the completed videos for future retrieval.\n\nRecommended: Amazon S3\n\nWhy? The workload needs scalable object storage for large media files and long-term retention.\n\n### Scenario 2: A MySQL database on EC2 [...] | Service | Storage model | Best suited for |\n---\n| Amazon S3 | Object | Media, backups, data lakes, archives |\n| Amazon EBS | Block | EC2 boot volumes, databases |\n| EC2 Instance Store | Block | Temporary data, caches, scratch space |\n| Amazon EFS | File | Shared NFS storage |\n| Amazon FSx | File | Specialized file-system workloads |\n\n\ufeff\n\n\ufeff\n\nTHE BEST STORAGE SERVICE IS THE ONE THAT FITS THE WORKLOAD.\n\n\ufeff\n\n## 11. Hands-On: Create an Amazon S3 Bucket and Connect It to an EC2 Application [...] EFS also supports storage options designed for different access patterns.\n\n### When should you use EFS?\n\nConsider EFS when your workload needs a shared Linux-compatible file system, NFS access, elastic capacity, or multiple compute instances accessing common directories.\n\nA typical example is a multi-instance web application that needs shared uploads or application files.\n\n\ufeff\n\n\ufeff\n\n\ufeff\n\n## 3. Amazon FSx: Managed Storage for Specialized File Systems\n\nNot every application uses the same file system.",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "choose between S3 EBS EFS workload comparison for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-04T00:00:00+00:00",
+   "word_count": 3665,
+   "rerank_score": 0.666736,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Storage S3, EBS, EFS, and FSx",
+    "Series: Skill Builder Digital Classroom - AWS Cloud Technical Essentials (11 articles)",
+    "AWS Storage Explained: S3 vs EBS vs EFS vs FSx How to Choose the Right Service",
+    "1. The Three Types of Cloud Storage",
+    "File storage: Organize and share",
+    "Block storage: Fast, granular access",
+    "Object storage: Store and retrieve complete objects",
+    "2. Amazon EFS: Shared File Storage That Grows With Your Application",
+    "Why EFS matters",
+    "EFS storage choices",
+    "When should you use EFS?",
+    "3. Amazon FSx: Managed Storage for Specialized File Systems",
+    "Amazon FSx for Windows File Server",
+    "Amazon FSx for NetApp ONTAP",
+    "Amazon FSx for OpenZFS",
+    "Amazon FSx for Lustre",
+    "EFS vs FSx: What's the difference?",
+    "4. Amazon EC2 Instance Store: Speed Without Long-Term Persistence",
+    "When is instance store useful?",
+    "5. Amazon EBS: Persistent Block Storage for EC2",
+    "Why EBS is important",
+    "SSD vs HDD EBS volumes",
+    "EBS snapshots: Your recovery mechanism",
+    "6. Amazon S3: Object Storage Built for Massive Scale",
+    "Buckets and objects",
+    "Durability and availability",
+    "Common S3 use cases",
+    "7. S3 Security: Accessible From Anywhere Doesn't Mean Accessible to Everyone",
+    "IAM policies",
+    "Bucket policies"
+   ],
+   "excerpt": "AWS Storage S3, EBS, EFS, and FSx Learn how to choose the right AWS storage service for databases, applications, backups, and shared files. Explore real-world use cases, performance, security, costs, and Amazon S3 tutorial. Series: Skill Builder Digital Classroom - AWS Cloud Technical Essentials (11 articles) - \u2026 - 6AWS Storage S3, EBS, EFS, and FSx This article AWS Storage Explained: S3 vs EBS vs EFS vs FSx How to Choose the Right Service Your cloud architecture can have powerful compute, clean code, and excellent networking. But choose the wrong storage, and everything becomes harder. Your database slows down. Your application loses files. Your infrastructure costs increase. Or worse, your critical data disappears when an instance is terminated. The problem isn't that AWS lacks storage options. The problem is knowing which one to use. AWS offers several storage services because different workloads have different requirements. A database doesn't store and access data the same way as a photo gallery. A shared application directory doesn't behave like a temporary cache. Understanding those differences is one of the foundations of good cloud architecture. In this guide, we'll move from storage fundamentals to AWS services, then build a practical Amazon S3 example. By the end, you'll understand not only what each service does, but why you would choose it. 1. The Three Types of Cloud Storage Imagine you're building an employee directory application. Your application needs to store three things: - Operating system files and application software. - Employee profile photos. - Employee"
+  },
+  {
+   "index": 5,
+   "url": "https://www.msp360.com/resources/blog/amazon-s3-vs-ebs-vs-efs",
+   "url_canonical": "https://msp360.com/resources/blog/amazon-s3-vs-ebs-vs-efs",
+   "title": "EBS vs S3 vs EFS: When You Need Which AWS Storage Option?",
+   "snippet": "Amazon EFS is automatically scalable - which means your running applications won't have any problems if the workload suddenly increases - storage will scale accordingly. If the workload decreases - the amount of storage will be reduced, so you won't pay for the unused storage. [...] | Amazon S3 | Amazon EBS | Amazon EFS |\n---\n| Can be publicly accessible Web interface Object Storage Scalable Slower than EBS and EFS | Accessible only via the given EC2 Machine File System interface Block Storage Hardly scalable Faster than S3 and EFS | Accessible via several EC2 machines and AWS services Web and file system interface Object storage Scalable Faster than S3, slower than EBS | [...] You can mount EFS to various AWS services and access it from various virtual machines. Amazon EFS is especially helpful for running servers, shared volumes (like NAS devices), big data analysis, and any scalable workload you can think of.\n\n## Amazon S3 vs EFS vs EBS Comparison\n\nIn summary, we distinguished a few specific features of all three storage services to help you choose between them:\n\n\\[hubspot type=cta portal=5442029 id=aa07fdb8-7776-46a5-9fa0-ec6e93f0f0a6]",
+   "domain": "msp360.com",
+   "source": "web_search",
+   "query": "choose between S3 EBS EFS workload comparison for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5829428,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://www.netapp.com/de/blog/ebs-efs-amazons3-best-cloud-storage-system",
+   "url_canonical": "https://netapp.com/de/blog/ebs-efs-amazons3-best-cloud-storage-system",
+   "title": "EBS Pricing and Performance: A Comparison with AWS EFS and S3",
+   "snippet": "Because of Amazon S3's eventual consistency problem, Amazon S3 might be little slow when compared to Amazon EFS, which has Max I/O performance",
+   "domain": "netapp.com",
+   "source": "web_search",
+   "query": "choose between S3 EBS EFS workload comparison for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27880672,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 52, score 0.279"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://stackoverflow.com/questions/29575877/aws-efs-vs-ebs-vs-s3-differences-when-to-use",
+   "url_canonical": "https://stackoverflow.com/questions/29575877/aws-efs-vs-ebs-vs-s3-differences-when-to-use",
+   "title": "amazon web services - AWS EFS vs EBS vs S3 (differences & when to use?) - Stack Overflow",
+   "snippet": "Why choose S3 over EFS? They both store files, scale and are replicated. I guess with S3 you have to use the SDK where as with EFS being a file system you can use standard I/O methods from your programming language of choice to create files. But is that the only real difference? [...] As per the title of this question, what are the practical differences between AWS EFS, EBS and S3?\n\nMy understanding of each:\n\n- S3 is a storage facility accessible any where\n- EBS is a device you can mount onto EC2\n- EFS is a file system you can mount onto EC2 [...] So why would I use EBS over EFS? Seem like they have the same use cases but minor semantic differences? Although EFS is replicated across AZs where as EBS is just a mounted device. I guess my understanding of EBS is lacking hence I'm unable to distinguish.",
+   "domain": "stackoverflow.com",
+   "source": "web_search",
+   "query": "choose between S3 EBS EFS workload comparison for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5008063,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 52, score 0.501"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://medium.com/awsfullstack/aws-ebs-vs-efs-vs-s3-75bd5f3ce94d",
+   "url_canonical": "https://medium.com/awsfullstack/aws-ebs-vs-efs-vs-s3-75bd5f3ce94d",
+   "title": "AWS EBS vs EFS vs S3",
+   "snippet": "S3 (simple storage service) is the most used storage type in AWS. Unlike EBS and EFS, S3 is not bound to EC2 instances. S3 organizes data in a",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "choose between S3 EBS EFS workload comparison for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46424627,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 52, score 0.464"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://blogs.businesscompassllc.com/2026/09/aws-storage-architecture-how-to-choose.html",
+   "url_canonical": "https://blogs.businesscompassllc.com/2026/09/aws-storage-architecture-how-to-choose.html",
+   "title": "AWS Storage Architecture: How to Choose Between S3, EBS, ...",
+   "snippet": "This guide breaks down exactly how each service works, where it shines, and where it falls flat. You'll walk away knowing the real differences between Amazon S3",
+   "domain": "blogs.businesscompassllc.com",
+   "source": "web_search",
+   "query": "choose between S3 EBS EFS workload comparison for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.51969254,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 52, score 0.520"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://oneuptime.com/blog/post/2026-02-12-choose-between-ebs-volume-types/view",
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-12-choose-between-ebs-volume-types/view",
+   "title": "How to Choose Between EBS Volume Types (gp3, io2, st1, sc1)",
+   "snippet": "| Type | Category | Max IOPS | Max Throughput | Price (GB/month) | Best For |\n ---  ---  --- |\n| gp3 | SSD | 80,000 | 2,000 MB/s | $0.08 | Most workloads |\n| gp2 | SSD | 16,000 | 250 MB/s | $0.10 | Legacy (prefer gp3) |\n| io2 (Block Express) | SSD | 256,000 | 4,000 MB/s | $0.125 + IOPS | Databases, latency-critical |\n| io1 | SSD | 64,000 | 1,000 MB/s | $0.125 + IOPS | Legacy (prefer io2) |\n| st1 | HDD | 500 | 500 MB/s | $0.045 | Sequential read/write | [...] | Type | Monthly Cost | IOPS | Throughput |\n ---  --- |\n| gp3 | $8.00 | 3,000 | 125 MB/s |\n| gp2 | $10.00 | 300 (burst 3,000) | 128 MB/s |\n| io2 (3,000 IOPS) | $207.50 | 3,000 | 125 MB/s |\n\nWinner: gp3, by a large margin.\n\n### Production Database (500 GB, 10,000 IOPS)\n\n| Type | Monthly Cost | IOPS | Notes |\n ---  --- |\n| gp3 | $75.00 | 10,000 | Good for most databases |\n| io2 | $712.50 | 10,000 | Guaranteed, higher durability |\n\nWinner: gp3 unless you need io2's guarantees. [...] 1. Start with gp3. It's the right answer for 80% of workloads.\n2. Use io2 only when you need it. The cost premium is substantial, so make sure you're getting value from it.\n3. Don't forget HDD types. For sequential workloads, st1 costs less and can outperform SSD in throughput.\n4. Migrate from gp2 to gp3. It's a free performance upgrade with lower cost.",
+   "domain": "oneuptime.com",
+   "source": "web_search",
+   "query": "EBS volume types gp3 io2 st1 sc1 performance for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-02-12T00:00:00+00:00",
+   "word_count": 1499,
+   "rerank_score": 0.69099766,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "The Quick Answer",
+    "Volume Types at a Glance",
+    "gp3: The Default Choice",
+    "gp2: The Legacy General Purpose",
+    "io2: For Databases and Latency-Critical Workloads",
+    "io2 Block Express",
+    "st1: Throughput-Optimized HDD",
+    "sc1: Cold HDD",
+    "Decision Flowchart",
+    "Comparing Costs for Common Scenarios",
+    "Web Server (100 GB, moderate I/O)",
+    "Production Database (500 GB, 10,000 IOPS)",
+    "Data Processing (5 TB, sequential)",
+    "Monitoring and Optimization",
+    "Key Takeaways",
+    "Nawaz Dhandala",
+    "Help improve this post"
+   ],
+   "excerpt": "AWS offers several EBS volume types, and picking the right one makes a real difference in both performance and cost. The wrong choice can mean paying 10x more than you need to, or getting 10x less performance than you expected. Each type is designed for specific access patterns, and understanding those patterns is the key to choosing well. The Quick Answer If you're in a hurry: - Most workloads: gp3. It's the best general purpose option. - Databases needing guaranteed IOPS: io2. - Big data, streaming, logs: st1. - Archival, infrequent access: sc1. Now let's dig into why. Volume Types at a Glance | Type | Category | Max IOPS | Max Throughput | Price (GB/month) | Best For | |---|---|---|---|---|---| | gp3 | SSD | 80,000 | 2,000 MB/s | $0.08 | Most workloads | | gp2 | SSD | 16,000 | 250 MB/s | $0.10 | Legacy (prefer gp3) | | io2 (Block Express) | SSD | 256,000 | 4,000 MB/s | $0.125 + IOPS | Databases, latency-critical | | io1 | SSD | 64,000 | 1,000 MB/s | $0.125 + IOPS | Legacy (prefer io2) | | st1 | HDD | 500 | 500 MB/s | $0.045 | Sequential read/write | | sc1 | HDD | 250 | 250 MB/s | $0.015 | Cold storage | gp3: The Default Choice gp3 is the newest general purpose SSD type and should be your go-to for most workloads. Here's why: Baseline performance without gimmicks. Every gp3 volume gets 3,000"
+  },
+  {
+   "index": 11,
+   "url": "https://medium.com/@TheVega.ai/amazon-ebs-volume-types-explained-gp3-vs-io2-vs-st1-vs-sc1-537d2cc8c38f",
+   "url_canonical": "https://medium.com/@TheVega.ai/amazon-ebs-volume-types-explained-gp3-vs-io2-vs-st1-vs-sc1-537d2cc8c38f",
+   "title": "Medium",
+   "snippet": "`| Volume Type | Storage | Best For |  -------  | gp3 | SSD | General-purpose applications | | io2 | SSD | Mission-critical databases | | st1 | HDD | Large sequential workloads | | sc1 | HDD | Cold data and archives |`\n\nNotice the pattern:\n\n- gp3 focuses on balanced performance.\n- io2 focuses on consistent low latency.\n- st1 focuses on throughput.\n- sc1 focuses on minimizing storage costs.\n\n## Choosing the Right Volume\n\nHere\u2019s a simple decision guide.\n\n## Choose gp3 if: [...] `| Workload | Recommended EBS Volume Type | Why It's a Good Fit |  ---------------------------  | EC2 Web Servers | gp3 | Balanced SSD performance with cost efficiency for general-purpose applications. | | Database Cluster | io2 | High IOPS, low latency, and strong durability for mission-critical databases. | | Log Analytics | st1 | Optimized throughput for large sequential reads and writes on frequently accessed logs. | | Archived Logs | sc1 | Lowest-cost HDD storage for infrequently accessed [...] > Use gp3 as the default choice for general-purpose workloads.\n> \n> Reserve io2 for mission-critical databases and latency-sensitive applications.\n> \n> Use st1 for large sequential workloads such as analytics and log processing.\n> \n> Store infrequently accessed data on sc1 to reduce costs.\n> \n> Monitor storage metrics using Amazon CloudWatch to identify bottlenecks.\n> \n> Regularly review storage performance and resize volumes as workloads evolve.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "EBS volume types gp3 io2 st1 sc1 performance for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6649108,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://builder.aws.com/content/3KZWMuyWveJdDCjvwTZcNjfDS6R/choosing-the-right-amazon-ebs-volume-gp3-vs-io2-vs-st1-vs-sc1",
+   "url_canonical": "https://builder.aws.com/content/3KZWMuyWveJdDCjvwTZcNjfDS6R/choosing-the-right-amazon-ebs-volume-gp3-vs-io2-vs-st1-vs-sc1",
+   "title": "Choosing the Right Amazon EBS Volume: gp3 vs. io2 vs. st1 vs. sc1 | AWS Builder Center",
+   "snippet": "It provides a baseline of 3,000 IOPS and 125 MiB/s of throughput, with options to provision additional performance independently of storage capacity.\n\nTypical use cases: Web applications, boot volumes, development environments, and general-purpose databases.\n\nWhat I learned: For many common applications, gp3 is an excellent starting point because it provides predictable SSD performance without requiring expensive storage configurations.\n\n2\\. io2 \u2013 Provisioned IOPS SSD [...] What I learned: When an application has strict storage latency and performance requirements that gp3 cannot satisfy, io2 becomes an important option to evaluate.\n\nHowever, higher performance should always be justified by actual workload requirements.\n\n3\\. st1 \u2013 Throughput Optimized HDD\n\nThe st1 volume type uses HDD-based storage and is optimized for large, sequential read-and-write operations.\n\nUnlike SSD volumes, where IOPS is often the primary consideration, st1 focuses on throughput. [...] It offers lower throughput than st1 and is suitable for workloads that do not require frequent access or low latency.\n\nTypical use cases: Infrequently accessed datasets and cost-sensitive sequential storage workloads.\n\nWhat I learned: Choosing storage based on access frequency is just as important as choosing it based on performance.\n\nAn important limitation is that neither st1 nor sc1 supports boot volumes.\n\nA Practical Architecture Example",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "EBS volume types gp3 io2 st1 sc1 performance for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-10-12T00:00:00+00:00",
+   "word_count": 853,
+   "rerank_score": 0.65940565,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Choosing the Right Amazon EBS Volume: gp3 vs. io2 vs. st1 vs. sc1"
+   ],
+   "excerpt": "Choosing the Right Amazon EBS Volume: gp3 vs. io2 vs. st1 vs. sc1 Cybersecurity Technician & Final-Year Cybersecurity Engineering Student As I continue preparing for the AWS Certified Solutions Architect \u2013 Associate (SAA-C03) certification, one important lesson has become clear: designing a reliable cloud architecture is not only about computing power, networking, or security. Choosing the right storage solution is equally important. In this final article of my four-part AWS learning series, I want to share what I learned about Amazon Elastic Block Store (Amazon EBS) and how to select the appropriate volume type based on performance, workload requirements, and cost optimization. Understanding Amazon EBS Amazon EBS provides persistent block-level storage for Amazon EC2 instances. Unlike temporary instance store volumes, EBS volumes can preserve data independently of the lifecycle of an EC2 instance, depending on their configuration. An EBS volume is created within a specific Availability Zone and can be attached to compatible EC2 instances in that same Availability Zone. AWS provides several EBS volume types, each designed for different workloads. 1. gp3 \u2013 General Purpose SSD The gp3 volume type offers a balance between performance and cost. It provides a baseline of 3,000 IOPS and 125 MiB/s of throughput, with options to provision additional performance independently of storage capacity. Typical use cases: Web applications, boot volumes, development environments, and general-purpose databases. What I learned: For many common applications, gp3 is an excellent starting point because it provides predictable SSD performance without requiring expensive storage configurations. 2. io2 \u2013 Provisioned"
+  },
+  {
+   "index": 13,
+   "url": "https://hidekazu-konishi.com/entry/aws_history_and_timeline_amazon_ebs.html",
+   "url_canonical": "https://hidekazu-konishi.com/entry/aws_history_and_timeline_amazon_ebs.html",
+   "title": "AWS History and Timeline regarding Amazon EBS - Overview, Volume Types, Features, Summary of Updates, and Introduction | hidekazu-konishi.com",
+   "snippet": "gp2 and gp3 are General Purpose SSD volumes for a broad range of transactional workloads; gp3 is the recommended default and provisions IOPS/throughput independently of size. io1, io2, and io2 Block Express are Provisioned IOPS SSD volumes for I/O-intensive, latency-sensitive workloads \u2014 io2 and io2 Block Express offer 99.999% durability, and Block Express reaches up to 256,000 IOPS with sub-millisecond latency. st1 (Throughput Optimized HDD) and sc1 (Cold HDD) are throughput-oriented HDD [...] | io1 | Provisioned IOPS SSD (previous generation) | I/O-intensive workloads needing consistent performance | Up to 64,000 IOPS and 1,000 MiB/s; 50 IOPS/GiB; 99.8\u201399.9% durability |\n| st1 | Throughput Optimized HDD | Large, sequential, throughput-intensive workloads (big data, logs) | Up to 500 MiB/s; cannot be a boot volume |\n| sc1 | Cold HDD | Infrequently accessed, cost-sensitive cold data | Up to 250 MiB/s; cannot be a boot volume | [...] - io1 and io2 share the same maximum of 64,000 IOPS and 1,000 MiB/s, but io2 offers a far lower annual failure rate (99.999% durability) and a higher 1,000 IOPS/GiB ratio on Block Express.\n- st1 and sc1 (HDD) cannot be used as boot volumes and are measured in throughput (MB/s) rather than IOPS.",
+   "domain": "hidekazu-konishi.com",
+   "source": "web_search",
+   "query": "EBS volume types gp3 io2 st1 sc1 performance for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5737984,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 52, score 0.574"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://aws.amazon.com/ebs/volume-types",
+   "url_canonical": "https://aws.amazon.com/ebs/volume-types",
+   "title": "Amazon EBS Volume Types - Amazon Web Services",
+   "snippet": "Latency: single digit millisecond  \nStorage Price: $0.08/GB-month\n\nProvisioned Performance Price: 3,000 IOPS free and $0.005/provisioned IOPS-month over 3,000 IOPS; 125 MB/s free and $0.04/provisioned MB/s-month over 125 MiBps  \nDominant Performance Attribute: $/IOPS  \n  \n \\io1/io2 Block Express/gp2/gp3 based on 16K I/O size, st1/sc1 based on 1 MB I/O size  \n \\\\volume throughput is calculated as MB = 1024^2 bytes [...] Latency: single digit millisecond  \nPrice: $0.10/GB-month  \nDominant Performance Attribute: IOPS\n\n\\io1/io2 Block Express/gp2/gp3 based on 16K I/O size, st1/sc1 based on 1 MB I/O size  \n \\\\volume throughput is calculated as MB = 1024^2 bytes\n\n### HDD-based volumes\n\nOpen all [...] Durability: 99.8% - 99.9%  \nMax IOPS\\/Volume: 64,000  \nMax Throughput\\\\/Volume: 1,000 MB/s  \nMax IOPS/Instance: 420,000\n\nMax IOPS/GB: 50 IOPS/GB  \nMax Throughput/Instance: 12,500 MB/s\n\nLatency: single digit millisecond  \nPrice: $0.125/GB-month + $0.065/provisioned IOPS-month  \nDominant Performance Attribute: IOPS\n\n\\io1/io2 Block Express/gp2/gp3 based on 16K I/O size, st1/sc1 based on 1 MB I/O size  \n \\\\volume throughput is calculated as MB = 1024^2 bytes",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "EBS volume types gp3 io2 st1 sc1 performance for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.560566,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 52, score 0.561"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://n2ws.com/blog/aws-ebs-snapshot/which-ebs-volume-types-do-you-need-a-cost-performance-based-comparison",
+   "url_canonical": "https://n2ws.com/blog/aws-ebs-snapshot/which-ebs-volume-types-do-you-need-a-cost-performance-based-comparison",
+   "title": "5 AWS EBS Volume Types: Cost-Performance Based Comparison [2026] - N2W",
+   "snippet": "Performance: sc1 volumes provide up to 250 IOPS and 250MiB/s of throughput per volume. sc1, just like st1, cannot be used as a boot volume and relies on burstable performance.\n\nCost: sc1 volumes are the cheapest option available, costing only $0.025 per GB per month of provisioned storage.\n\n### 5. EBS GP3 Volumes [...] EBS volume selection is becoming more workload-specific rather than relying on one default volume type. AWS separates SSD-backed volumes, which are optimized for small, random I/O and IOPS-heavy workloads, from HDD-backed volumes, which are better for large, sequential throughput workloads. This means gp3 is often used for general-purpose applications, io2 Block Express for critical databases, st1 for throughput-heavy workloads, and sc1 for cold or infrequently accessed data. [...] General Purpose SSD (gp2) volumes offer up to 16,000 IOPS, balancing performance and cost for a wide range of applications. HDD volumes, such as st1 and sc1, are designed for lower IOPS requirements, providing up to 500 and 250 IOPS, respectively, and are more suited for sequential workloads.\n\n### Maximum throughput per volume",
+   "domain": "n2ws.com",
+   "source": "web_search",
+   "query": "EBS volume types gp3 io2 st1 sc1 performance for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.60666215,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://www.amazonaws.cn/en/ebs/volume-types",
+   "url_canonical": "https://amazonaws.cn/en/ebs/volume-types",
+   "title": "Amazon EBS Volume Types - Amazon Web Services",
+   "snippet": "Dominant Performance Attribute: IOPS, throughput, latency, capacity, and volume durability\n\n\\io1/io2 Block Express/gp2/gp3 based on 16K I/O size, st1/sc1 based on 1 MB I/O size\n\n\\\\volume throughput is calculated as MB = 1024^2 bytes [...] sc1 is backed by hard disk drives (HDDs) and provides the lowest cost per GB of all EBS volume types. It is ideal for less frequently accessed workloads with large, cold datasets. Similar to st1, sc1 provides a burst model. These volumes can burst up to 80 MB/s per TB, with a baseline throughput of 12 MB/s per TB and a maximum throughput of 250 MB/s per volume. For infrequently accessed data, sc1 provides extremely inexpensive storage. sc1 is designed to deliver the expected throughput [...] SSD-based volumes include the highest performance EBS volumes (io2 Block Express) for your most demanding transactional applications including SAP HANA, Microsoft SQL Server and IBM DB2, and General Purpose SSD volumes (gp3) that balance price and performance for transactional applications, including virtual desktops, test and development environments, and interactive gaming applications. HDD-based volumes include Throughput Optimized HDD (st1) for frequently accessed, throughput intensive",
+   "domain": "amazonaws.cn",
+   "source": "web_search",
+   "query": "EBS volume types gp3 io2 st1 sc1 performance for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1737,
+   "rerank_score": 0.61668247,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.495; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Amazon EBS volume types",
+    "Overview",
+    "SSD-based volumes",
+    "HDD-based volumes"
+   ],
+   "excerpt": "Amazon EBS volume types Overview Amazon EBS provides multiple volume types that allow you to optimize storage performance and cost for a broad range of applications. These volume types are divided into two major categories: SSD-backed storage for transactional workloads, such as databases, virtual desktops and boot volumes, and HDD-backed storage for throughput intensive workloads, such as MapReduce and log processing. SSD-based volumes include the highest performance EBS volumes (io2 Block Express) for your most demanding transactional applications including SAP HANA, Microsoft SQL Server and IBM DB2, and General Purpose SSD volumes (gp3) that balance price and performance for transactional applications, including virtual desktops, test and development environments, and interactive gaming applications. HDD-based volumes include Throughput Optimized HDD (st1) for frequently accessed, throughput intensive workloads and the lowest cost Cold HDD (sc1) for less frequently accessed data. The following tables show use cases and performance characteristics of each EBS volume: SSD-based volumes Open all - \u00a50.858/GB-month - \u00a50.448/provisioned IOPS-month up to 32,000 IOPS - \u00a50.3136/provisioned IOPS-month from 32,001 to 64,000 IOPS - \u00a50.2195/provisioned IOPS-month for greater than 64,000 IOPS Amazon EBS io2 Block Express offers the highest performance block storage in the cloud with 4x higher throughput, IOPS, and capacity than gp3 volumes, along with sub-millisecond latency. Block Express is the latest generation of Amazon EBS storage server architecture purpose-built to meet the performance and latency requirements of the most demanding applications. io2 Block Express is designed to provide 4,000 MB/s throughput per volume, 256,000 IOPS/volume, up to 64 TiB"
+  },
+  {
+   "index": 17,
+   "url": "https://www.youtube.com/shorts/QNlwgHrWVSg",
+   "url_canonical": "https://youtube.com/shorts/QNlwgHrWVSg",
+   "title": "AWS EBS Volume Types Explained: GP3, IO2, ST1 & SC1 #shorts",
+   "snippet": "Compare AWS EBS volume types: GP3 offers baseline performance with separately configurable IOPS and throughput, while provisioned IOPS SSDs",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "EBS volume types gp3 io2 st1 sc1 performance for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://www.youtube.com/watch?v=f3wp7ZGe2VU",
+   "url_canonical": "https://youtube.com/watch?v=f3wp7ZGe2VU",
+   "title": "Amazon EBS volume types: How to choose the right one(s) for your use case",
+   "snippet": "separately from the volume size at an additional cost so just to keep in mind gp3 will actually perform higher true put and it actually cost 20% less so gp3 is 20% lower price per gigabit than your existing GP P2 volumes so in our provisioned iops SSD volumes we have our io1 and io2 and they provide high performance for your mission critical or low latency or high true put workloads and the io1 and ir2 these are designed to meet the needs of IO intensive workloads again such as databases that [...] these are designed to support frequently accessed data so the SC1 volume this is a good fit for large sequential workloads such as your data warehouses log processing and any ETL workloads so so SC On's and you can provision an SC1 from between 125 GB all the way up to 16 terab and the maximum true put that an st 1 volume will provide is 500 megab per second which your called HD which your called HDD volumes your SC1 they're designed for Less frequently access workloads so this would be your [...] \ud83d\udc49 EBS volume types: SSD-based (gp2, gp3, io1, io2) and HDD-based (st1, sc1)\n\ud83d\udc49 Performance characteristics: IOPS, throughput, and volume size relationships\n\ud83d\udc49 Comparative analysis of similar volume types: gp2 vs gp3 and io1 vs io2\n\ud83d\udc49 Understanding the EBS Burst Bucket model and its impact on gp2 volume performance\n\ud83d\udc49 Step-by-step guide to selecting the optimal volume type based on workload requirements (IOPS vs Throughput intensive)\n\nCatch the entire Amazon EBS training series:",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "EBS volume types gp3 io2 st1 sc1 performance for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+   "url_canonical": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+   "title": "Amazon EBS volume types - Amazon EBS",
+   "snippet": "| Throughput Optimized HDD volumes | Cold HDD volumes |  |\n---\n| Volume type | `st1` | `sc1` |\n| Durability | 99.8% - 99.9% durability (0.1% - 0.2% annual failure rate) |  |\n| Use cases |  |  |\n| Volume size | 125 GiB - 16 TiB |  |\n| Max IOPS per volume (1 MiB I/O) | 500 | 250 |\n| Max throughput per volume | 500 MiB/s | 250 MiB/s |\n| TRIM | Supported |  |\n| Amazon EBS Multi-attach | Not supported |  |\n| Boot volume | Not supported |  | [...] 4 Represents the required I/O size to reach maximum IOPS within the volume's throughput limit.\n\n5 `io2` and `io2a` volumes are designed to deliver an average latency of under 500 microseconds for 16KiB I/O operations.\n\n6 On Outposts, gp3 volumes support sizes up to 16 TiB, IOPS up to 16,000, and throughput up to 1,000 MiB/s.\n\nFor more information about the SSD-backed volume types, see the following:\n\n### Multi-AZ volumes [...] SSD-backed volumes are optimized for transactional workloads involving frequent read/write operations with small I/O size, where the dominant performance attribute is IOPS. SSD-backed volume types include General Purpose SSD (`gp3`, `gp3a`, and `gp2`) and Provisioned IOPS SSD (`io2a`, `io2`, and `io1`). Both volume type categories offer Amazon EBS Adaptive Volumes (`gp3a` and `io2a`), which charge only for the storage you use. You can provision volume sizes for future storage growth while",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "EBS volume types gp3 io2 st1 sc1 performance for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 1840,
+   "rerank_score": 0.61695945,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Amazon EBS volume types",
+    "Solid state drive (SSD) volumes",
+    "Amazon EBS Adaptive Volumes",
+    "Considerations",
+    "Multi-AZ volumes",
+    "Hard disk drive (HDD) volumes",
+    "Previous generation volumes"
+   ],
+   "excerpt": "Amazon EBS volume types Amazon EBS provides the following volume types, which differ in performance characteristics and price, so that you can tailor your storage performance and cost to the needs of your applications. There are several factors that can affect the performance of EBS volumes, such as instance configuration, I/O characteristics, and workload demand. To fully use the IOPS provisioned on an EBS volume, use EBS\u2013optimized instances. For more information about getting the most out of your EBS volumes, see Amazon EBS volume performance. For more information about pricing, see Amazon EBS Pricing. Volume types Solid state drive (SSD) volumes SSD-backed volumes are optimized for transactional workloads involving frequent read/write operations with small I/O size, where the dominant performance attribute is IOPS. SSD-backed volume types include General Purpose SSD (gp3, gp3a, and gp2) and Provisioned IOPS SSD (io2a, io2, and io1). Both volume type categories offer Amazon EBS Adaptive Volumes (gp3a and io2a), which charge only for the storage you use. You can provision volume sizes for future storage growth while paying only for the storage you actually use. For more information, see Amazon EBS Adaptive Volumes. Amazon EBS Adaptive Volumes Amazon EBS Adaptive Volumes are SSD-backed volumes that charge only for the data you store, not for the full provisioned volume size. They're available in both the General Purpose SSD and Provisioned IOPS SSD categories, as General Purpose Adaptive SSD (gp3a) and Provisioned IOPS Adaptive SSD (io2a) volumes. You can set a volume size for the peak storage"
+  },
+  {
+   "index": 20,
+   "url": "https://medium.com/@evaGachirwa/improving-s3-upload-performance-with-boto3-standard-multipart-and-acceleration-5544c8b7989c",
+   "url_canonical": "https://medium.com/@evaGachirwa/improving-s3-upload-performance-with-boto3-standard-multipart-and-acceleration-5544c8b7989c",
+   "title": "Medium",
+   "snippet": "'adaptive'} ) # Configure multipart upload settings transfer_config = TransferConfig( multipart_threshold=1024  25, # 25MB - start multipart for files > 25MB max_concurrency=10, # 10 concurrent threads multipart_chunksize=1024  25, # 25MB per part use_threads=True # Enable threading ) s3_client = boto3.client('s3', config=client_config) file_size = os.path.getsize(file_path) print(f\"Uploading {file_size / (10241024):.2f} MB file...\") print(f\"Using S3 Transfer Acceleration: Yes\") print(f\"Using [...] `import boto3 from boto3.s3.transfer import TransferConfig from botocore.config import Config import os import time def optimized_s3_upload(file_path, bucket_name, key_name): \"\"\" Modern S3 upload using boto3's built-in multipart capabilities with S3 Transfer Acceleration enabled AWS handles all the multipart logic automatically \"\"\" # Configure S3 client with transfer acceleration client_config = Config( s3={'use_accelerate_endpoint': True}, retries={'max_attempts': 5, 'mode': 'adaptive'} ) # [...] ### Transfer Acceleration\n\nIf your clients are located far from the region of the bucket, S3 Transfer Acceleration can further speed up the process. This uses Amazon CloudFront\u2019s edge network to optimize routing. The transfer acceleration is configured in the client, not on the TransferConfig object.\n\nEnabling it requires two steps:\n\n1. Turn on Transfer Acceleration in the S3 bucket settings.\n2. Configure the S3 client with `use_accelerate_endpoint=True`.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "S3 multipart upload Transfer Acceleration setup for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46599558,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 52, score 0.466"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://repost.aws/knowledge-center/s3-upload-large-files",
+   "url_canonical": "https://repost.aws/knowledge-center/s3-upload-large-files",
+   "title": "Optimize uploads of large files to Amazon S3 | AWS re:Post",
+   "snippet": "1. Turn on S3 Transfer Acceleration for your bucket.\n2. Specify the accelerated endpoint for a single file transfer:\n\n   ```\n\n   ```\n   aws s3 cp large-file.zip s3://your-bucket-name/ --endpoint-url \n   ```\n\n   ```\n\n   Or, configure the endpoint in your CLI config file to apply to all file transfers:\n\n   ```\n\n   ```\n   [default] s3 =     use_accelerate_endpoint = true\n   ```\n\n   ```\n\n## Related information\n\nAWS CLI S3 Configuration\n\nWhat is the AWS Command Line Interface? [...] I had to switch the AWS CLI to use the CRT (AWS Common Runtime) library for S3 that has better performance than the Python library. This is explained in more detail in  . It would be nice to have a link to that article here.\n\nThe following 2 commands helped me improve the performance significantly:\n\n```\naws configure set default.s3.preferred_transfer_client crt aws configure set default.s3.target_bandwidth 100Gb/s \n```\n\nAdjusting the `multipart_chunksize` variable can help as well.\n\nAWS [...] Note: Check that your machine has enough resources to support the maximum number of concurrent requests that you require.\n\n### Option 2: Activate S3 Transfer Acceleration\n\nAmazon S3 Transfer Acceleration provides fast and secure transfers over long distances between your client and Amazon S3. Transfer Acceleration uses the globally distributed edge locations of Amazon CloudFront.",
+   "domain": "repost.aws",
+   "source": "web_search",
+   "query": "S3 multipart upload Transfer Acceleration setup for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3126118,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 52, score 0.313"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://aws.amazon.com/blogs/compute/uploading-large-objects-to-amazon-s3-using-multipart-upload-and-transfer-acceleration",
+   "url_canonical": "https://aws.amazon.com/blogs/compute/uploading-large-objects-to-amazon-s3-using-multipart-upload-and-transfer-acceleration",
+   "title": "Uploading large objects to Amazon S3 using multipart upload and transfer acceleration | AWS Compute Blog",
+   "snippet": "1. Initiate the multipart upload and obtain an upload id via the CreateMultipartUpload API call.\n2. Divide the large object into multiple parts, get a presigned URL for each part, and upload the parts of a large object in parallel via the UploadPart API call.\n3. Complete the upload by calling the CompleteMultipartUpload API call. [...] After activating transfer acceleration on the S3 bucket, the backend application can generate transfer acceleration-enabled presigned URLs. by initializing the S3 SDK:\n\n```\ns3 = new AWS.S3({useAccelerateEndpoint: true});\n```\n\nThe web or mobile application then use the presigned URLs to upload file parts.\n\nSee S3 transfer acceleration for more information.\n\n## Deploying the test solution\n\nTo set up and run the tests outlined in this blog, you need: [...] Transfer acceleration must be enabled on the S3 bucket. It can be accessed using the endpoint bucketname.s3-acceleration.amazonaws.com or bucketname.s3-accelerate.dualstack.amazonaws.com to connect to the enabled bucket over IPv6.\n\nUse the speed comparison tool to test the benefits of the transfer acceleration from your location.\n\nYou can use transfer acceleration with multipart uploads and presigned URLs to allow a web or mobile application to upload large objects securely and efficiently.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "S3 multipart upload Transfer Acceleration setup for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.37800032,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 52, score 0.378"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://github.com/aws-samples/amazon-s3-multipart-upload-transfer-acceleration",
+   "url_canonical": "https://github.com/aws-samples/amazon-s3-multipart-upload-transfer-acceleration",
+   "title": "GitHub - aws-samples/amazon-s3-multipart-upload-transfer-acceleration: Uploading large objects to S3 using multipart upload, and transfer acceleration \u00b7 GitHub",
+   "snippet": "An additional context variable called \"urlExpiry\" can be used to set specific expiration time on the S3 presigned URL. The default value is set at 300 seconds (5 min). A new S3 bucket with the name \"document-upload-bucket-randnumber\" is created for storing the uploaded files, and the whitelistip value is used to allow API Gateway access from this IP address only. [...] - For Step 2 and Step 3, pick a baseline number. Use your available bandwidth, TCP window size, and retry time requirements to determine the optimal part size. This needs to be a minimum of 5 MB though. Web browsers have a limit on the number of concurrent connections to the same server. In Firefox, the default is 6 connections. Specifying a larger number of concurrent connections will result in blocking on the web browser side. [...] This prototype project is intended to show a way to implement multipart upload and transfer acceleration directly from the browser using presigned URLs.\n\n- Clone this repository to your local computer.\n- From the backendv2 folder, run \"npm install\" to install all dependencies. Use \"npm audit\" to check for known vulnerabilites on the dependent packages.\n- Use CDK to deploy the backend to AWS. For example,\n\n`cdk deploy --context env=\"randnumber\" --context whitelistip=\"xx.xx.xxx.xxx\"`",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "S3 multipart upload Transfer Acceleration setup for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23762943,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 52, score 0.238"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://www.geeksforgeeks.org/devops/aws-s3-transfer-acceleration",
+   "url_canonical": "https://geeksforgeeks.org/devops/aws-s3-transfer-acceleration",
+   "title": "AWS S3 Transfer Acceleration - GeeksforGeeks",
+   "snippet": "Multipart Upload:\n\nMultipart Upload is a mechanism designed for large object uploads, enabling improved performance, reliability, and the ability to pause and resume uploads.\n\n### Perform Multipart Upload:\n\nPerform Multipart Upload:\n\n1. Use the AWS CLI, SDKs, or Console to initiate a multipart upload.\n2. Upload parts of the object in parallel.\n3. Complete the multipart upload to consolidate the parts into a complete object.\n\n### Benefits:\n\nBenefits: [...] 1. Sign in to the AWS Management Console: Go to the AWS Management Console and sign in to your AWS account.\n2. Navigate to Amazon S3: From the services menu, select S3 under the Storage category.\n3. Select the Bucket: Choose the S3 bucket for which you want to enable Transfer Acceleration.\n4. Open Bucket Properties: Click on the \"Properties\" tab. [...] 5. Enable Transfer Acceleration: Scroll down to the Transfer Acceleration section and click on the \"Transfer Acceleration\" tab. Then, click on the \"Edit\" button.\n6. Enable Acceleration: Select \"Enabled\" from the dropdown menu and click \"Save\" to enable Transfer Acceleration for the bucket.",
+   "domain": "geeksforgeeks.org",
+   "source": "web_search",
+   "query": "S3 multipart upload Transfer Acceleration setup for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-02-04T00:00:00+00:00",
+   "word_count": 919,
+   "rerank_score": 0.5837973,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.485; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "AWS S3 Transfer Acceleration",
+    "Working Of AWS S3 Transfer Acceleration",
+    "Benefits of S3 Transfer Acceleration:",
+    "1. Global Reach:",
+    "2. Low Latency:",
+    "3. Cost-Effective:",
+    "4. Seamless Integration:",
+    "5. Secure Transfers:",
+    "Use Cases for S3 Transfer Acceleration:",
+    "Multipart Upload:",
+    "Perform Multipart Upload:",
+    "Benefits:",
+    "Lab : Enabling Transfer Acceleration",
+    "Pricing"
+   ],
+   "excerpt": "Amazon Simple Storage Service (S3) stands at the core of AWS storage solutions, offering reliable and scalable object storage. One of the key features enhancing the performance of data transfers to and from S3 is AWS S3 Transfer Acceleration. AWS S3 Transfer Acceleration AWS S3 Transfer Acceleration is a feature designed to expedite the process of uploading and downloading objects to and from Amazon S3. By leveraging Amazon CloudFront's globally distributed content delivery network (CDN), S3 Transfer Acceleration optimizes data transfer speeds, offering a consistent and efficient experience for users worldwide. Working Of AWS S3 Transfer Acceleration - Edge Locations: AWS CloudFront utilizes a network of globally distributed edge locations strategically positioned to reduce latency and improve data transfer speeds. - Optimized Routes: S3 Transfer Acceleration automatically selects the fastest and most optimized routes for data transfer based on the geographical location of the user and the nearest edge location. - Parallelization: Transfer Acceleration works optimally when used with multipart upload, maximizing bandwidth usage and minimizing transfer times. Benefits of S3 Transfer Acceleration: 1. Global Reach: - Accelerates data transfers globally, ensuring consistent performance for users across various geographical locations. 2. Low Latency: - Utilizes CloudFront's edge locations to minimize latency, delivering a faster and more responsive experience. 3. Cost-Effective: - Optimizes data transfer costs by efficiently utilizing the global network of edge locations. 4. Seamless Integration: - Integrates seamlessly with existing S3 workflows, requiring no changes to applications or the way objects are accessed. 5. Secure Transfers: - Maintains"
+  },
+  {
+   "index": 25,
+   "url": "https://dev.to/adamthedeveloper/efficient-s3-file-uploads-speed-large-file-handling-in-spring-boot-gil",
+   "url_canonical": "https://dev.to/adamthedeveloper/efficient-s3-file-uploads-speed-large-file-handling-in-spring-boot-gil",
+   "title": "Efficient S3 File Uploads: Speed & Large File Handling in Spring Boot - DEV Community",
+   "snippet": "Setup: Enable in S3 bucket settings \u2192 Properties \u2192 Transfer Acceleration\n\n### 2. Optimal Chunk Sizes\n\n| File Size | Recommended Chunk Size | Reason |\n --- \n| < 100MB | Single upload | Overhead not worth it |\n| 100MB - 1GB | 10MB chunks | Balance speed/reliability |\n| 1GB - 5GB | 25MB chunks | Fewer API calls |\n| > 5GB | 100MB chunks | Maximum efficiency | [...] `// S3Config.java - Updated\n@Bean\npublic S3Client s3Client() {\nreturn S3Client.builder()\n.region(Region.of(region))\n.credentialsProvider(StaticCredentialsProvider.create(\nAwsBasicCredentials.create(accessKeyId, secretAccessKey)))\n.accelerate(true) // Enable Transfer Acceleration\n.httpClient(ApacheHttpClient.builder()\n.connectionTimeout(Duration.ofSeconds(5))\n.socketTimeout(Duration.ofSeconds(5))\n.maxConnections(50)\n.build())\n.build();\n}\n@Bean\npublic S3Presigner s3Presigner() { [...] return S3Presigner.builder()\n.region(Region.of(region))\n.credentialsProvider(StaticCredentialsProvider.create(\nAwsBasicCredentials.create(accessKeyId, secretAccessKey)))\n.accelerate(true) // Enable Transfer Acceleration\n.build();\n}`",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "S3 multipart upload Transfer Acceleration setup for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.1712139,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 52, score 0.171"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://www.youtube.com/watch?v=OLseZW0auPM",
+   "url_canonical": "https://youtube.com/watch?v=OLseZW0auPM",
+   "title": "Improve Upload Speeds with Amazon S3 Transfer Acceleration",
+   "snippet": "choose the US West one Northern California region here and then I'm going to head over to the S3 console here and you'll want to just create a new bucket so I'll call this Trevor SG and we'll just call it transfer acceleration usw one and we'll go ahead and just create this bucket when you create a new bucket in Amazon S3 the default configuration is for transfer acceleration not to be enabled so if we just search for the bucket that we just created which has acceleration in the name right here [...] the name right here and then go over to the properties tab right here and then scroll down to the section that talks about transfer acceleration which is right here you can see that the default on this brand new bucket is for that feature to be disabled now enabling it is really easy all you have to do is say edit and then enable and then click on Save changes keep in mind that there is an additional charge for using this particular feature so familiarize yourself with the pricing on that but [...] the dh- endpoint D URL parameter in our Command here and then what we'll do is specify the https scheme followed by this DNS endpoint right here that you can just copy directly from the console here and then we'll specify that as our custom endpoint and that'll tell the AWS CLI that we want to use transfer acceleration as you can see it took about 48 seconds to upload this wi-fi driver into the bucket but if we change this command and say AWS S3 and then I think I can put it right here we'll",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "S3 multipart upload Transfer Acceleration setup for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+   "title": "Uploading and copying objects using multipart upload in Amazon S3 - Amazon Simple Storage Service",
+   "snippet": "The following\nsections in the Amazon Simple Storage Service API Reference describe the REST API for\nmultipart upload.\n\nFor a multipart upload walkthrough that uses AWS Lambda functions, see Uploading large objects to Amazon S3 using multipart upload and transfer acceleration.\n\nCreate Multipart\nUpload\n\nUpload Part\n\nUpload Part (Copy)\n\nComplete Multipart\nUpload\n\nAbort Multipart Upload\n\nList Parts\n\nList Multipart\nUploads\n\n## AWS Command Line Interface support for multipart upload [...] Create Multipart Upload\n\nYou must be allowed to perform the `s3:PutObject` action on an object\nto create a multipart upload request.\n\n`s3:PutObject`\n\nThe bucket owner can allow other principals to perform the\n`s3:PutObject` action.\n\n`s3:PutObject`\n\nInitiate Multipart Upload\n\nYou must be allowed to perform the `s3:PutObject` action on an object\nto initiate a multipart upload.\n\n`s3:PutObject`\n\nThe bucket owner can allow other principals to perform the\n`s3:PutObject` action.\n\n`s3:PutObject` [...] `x-amz-checksum-xxhash64`\n\n`x-amz-checksum-xxhash3`\n\n`x-amz-checksum-xxhash3`\n\n`x-amz-checksum-xxhash128`\n\n`x-amz-checksum-xxhash128`\n\n`x-amz-checksum-sha512`\n\n`x-amz-checksum-sha512`\n\n###### Topics\n\nConfiguring a bucket lifecycle configuration to delete incomplete multipart uploads\n\nUploading an object using multipart upload\n\nUploading a directory using the high-level .NET TransferUtility class\n\nListing multipart uploads\n\nTracking a multipart upload with the AWS SDKs",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "S3 multipart upload Transfer Acceleration setup for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36575165,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 52, score 0.366"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://preporato.com/study-guide/solutions-architect-associate/module-3/topic-3-1/3-1-2",
+   "url_canonical": "https://preporato.com/study-guide/solutions-architect-associate/module-3/topic-3-1/3-1-2",
+   "title": "S3 Transfer Acceleration & Multipart Upload \u00b7 SAA-C03",
+   "snippet": "This topic covers five key performance optimization techniques: Transfer Acceleration for global uploads, Multipart Upload for large files, Byte-Range Fetches",
+   "domain": "preporato.com",
+   "source": "web_search",
+   "query": "S3 multipart upload Transfer Acceleration setup for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6729558,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://www.reddit.com/r/aws/comments/1art5ty/multipart_uploads_please_explain_like_im_5",
+   "url_canonical": "https://reddit.com/r/aws/comments/1art5ty/multipart_uploads_please_explain_like_im_5",
+   "title": "Multi-part uploads - Please explain like I'm 5 : r/aws",
+   "snippet": "* AWS File storage/Storage gateway can be used to ease the tedium of uploads, allow you to interface with S3 like a regular file system.",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "S3 multipart upload Transfer Acceleration setup for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34800282,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 52, score 0.348"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://blog.cloudshim.com/2025/09/ebs-vs-efs-vs-s3-practical-take-on-aws.html?m=1",
+   "url_canonical": "https://blog.cloudshim.com/2025/09/ebs-vs-efs-vs-s3-practical-take-on-aws.html?m=1",
+   "title": "EBS vs EFS vs S3 \u2014 A Practical Take on AWS Storage",
+   "snippet": "Title: EBS vs EFS vs S3 \u2014 A Practical Take on AWS Storage\n# EBS vs EFS vs S3 \u2014 A Practical Take on AWS Storage. If you\u2019ve ever stared at an AWS pricing page wondering whether to pick\u00a0EBS,\u00a0EFS, or\u00a0S3\u00a0for your application, you\u2019re not alone. So here\u2019s a real-world breakdown of how these services differ, when to use each, and how to avoid the most common mistakes teams make. It\u2019s\u00a0block storage, so it\u2019s fast, low-latency, and great for single-server applications \u2014 like a database that needs consistent IOPS or an app server with a local working set. ## \ud83d\udcc2 EFS \u2014 Shared File Storage. It\u2019s\u00a0file storage, so it behaves like a traditional network drive perfect for apps that expect POSIX compliance, file locking, or just a normal folder structure. * Slightly higher latency than EBS \u2014 it\u2019s over the network. Amazon S3 (Simple Storage Service)\u00a0is AWS\u2019s object storage built for scale, cost-efficiency, and durability. You access it via HTTP APIs or SDKs. It\u2019s designed to store everything: images, logs, backups, videos, documents and serve it to anything: web apps, mobile apps, data pipelines, you name it. * If it\u2019s tied to a single server and needs high performance \u2192 use EBS. * If it\u2019s shared across EC2s and needs a file system \u2192 use EFS (with lifecycle). * If you can access it via API and don\u2019t need POSIX \u2192 use S3. Do multiple EC2s need to access the same files? Yes \u2192 Use\u00a0EFS, but enable lifecycle rules immediately. Do you need low-latency, disk-like storage for a single server? TL;DR still applies: S3 crushes on cost for most scalable needs, EFS for shared file convenience, EBS for raw single-instance performance. * Don\u2019t use EFS just because you \u201cneed a shared folder\u201d\u00a0\u2014 unless your app really needs file semantics, you\u2019re better off with S3. * Don\u2019t keep cold data on EBS or EFS\u00a0\u2014 snapshot to S3 or archive aggressively. * Don\u2019t overlook request/transfer costs on S3\u00a0\u2014 especially with chatty workloads. Hybrid Wins: Combine them \u2014 e.g., EBS for hot DB data, S3 for cold archives via snapshots. Common Pitfalls: Teams still forget S3\u2019s minimum duration fees (e.g., 30 days for IA) \u2014 early deletes cost full price.",
+   "domain": "blog.cloudshim.com",
+   "source": "web_search",
+   "query": "when to use EBS vs EFS vs S3 common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5749443,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 52, score 0.575"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://cloudshim.medium.com/ebs-vs-efs-vs-s3-a-practical-take-on-aws-storage-cbf54b2894db",
+   "url_canonical": "https://cloudshim.medium.com/ebs-vs-efs-vs-s3-a-practical-take-on-aws-storage-cbf54b2894db",
+   "title": "Medium",
+   "snippet": "Mixing workloads?\n\nUse all three, but offload aggressively:\n\n- Boot disks \u2192 EBS\n- Shared configs \u2192 EFS (with IA tier)\n- Logs, uploads, backups \u2192 S3 (with lifecycle)\n\n## \ud83e\udde0 What Teams Get Wrong (And How It Adds Up)\n\n- Using EFS for stuff that could sit on S3 \u2014 a few cents vs a few dollars per GB.\n- Leaving EBS volumes provisioned with way more IOPS or space than needed.\n- No lifecycle policies \u2014 especially S3 buckets holding years of cold logs or media. [...] - Don\u2019t use EFS just because you \u201cneed a shared folder\u201d \u2014 unless your app really needs file semantics, you\u2019re better off with S3.\n- Don\u2019t keep cold data on EBS or EFS \u2014 snapshot to S3 or archive aggressively.\n- Don\u2019t overlook request/transfer costs on S3 \u2014 especially with chatty workloads.\n\nThe right choice depends on your access pattern first, and cost second. But if you\u2019re mindful of both, you can design storage that scales, performs, and stays lean.\n\n## Extra Optimization Tips [...] When teams optimize storage spend, here\u2019s how to frame the decision:\n\n- If it\u2019s tied to a single server and needs high performance \u2192 use EBS.\n- If it\u2019s shared across EC2s and needs a file system \u2192 use EFS (with lifecycle).\n- If you can access it via API and don\u2019t need POSIX \u2192 use S3. Always.\n\nAnd honestly, most modern architectures can design around S3. You just need to structure your code to upload/download via SDKs or signed URLs and the cost savings speak for themselves.",
+   "domain": "cloudshim.medium.com",
+   "source": "web_search",
+   "query": "when to use EBS vs EFS vs S3 common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.572078,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 52, score 0.572"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://jeevisoft.com/blogs/2025/11/efs-vs-ebs-vs-s3",
+   "url_canonical": "https://jeevisoft.com/blogs/2025/11/efs-vs-ebs-vs-s3",
+   "title": "EFS Vs EBS Vs S3: When To Use Each AWS Storage Service.",
+   "snippet": "Title: EFS Vs EBS Vs S3: When To Use Each AWS Storage Service.\nEFS vs EBS vs S3: When to Use Each AWS Storage Service. In today\u2019s cloud-driven world, choosing the right storage service is one of the most important architectural decisions you can make, especially when building applications that need to balance performance, scalability, availability, security, and cost efficiency all at once. Amazon Web Services offers a wide range of storage solutions, but three services Amazon Elastic File System (EFS), Amazon Elastic Block Store (EBS), and Amazon Simple Storage Service (S3) stand out as the most commonly used and most essential to understand. Even though they all serve the purpose of storing data, each one is designed for a very different type of workload, and selecting the wrong one can lead to unnecessary performance bottlenecks, avoidable costs, and major operational challenges as your system grows. EFS provides a fully managed, cloud-native file system that can scale automatically and support simultaneous access from multiple compute instances, making it a popular choice for shared workloads, distributed applications, and containerized environments. EBS, by contrast, is block-level storage optimized for high performance, low latency, and tight integration with a single EC2 instance, making it ideal for databases, transactional systems, and workloads that depend on predictable I/O operations. S3, meanwhile, is AWS\u2019s object storage solution, offering unmatched durability, virtually unlimited scalability, and incredible cost efficiency, making it the backbone of data lakes, backups, media repositories, static website hosting, and long-term archival solutions across countless industries. Whether you\u2019re deploying cloud-native applications for the first time, migrating legacy workloads, designing high-availability systems, or looking to optimize your existing AWS infrastructure, learning when to use EFS, when to use EBS, and when to use S3 can enable you to make smarter decisions, reduce operational overhead, and unlock the full potential of cloud storage at scale, preventing costly mistakes and ensuring your application is architected with the right foundations from the start. ## **What Is Amazon EFS (Elastic File System)?**. **Amazon EFS** is a fully managed, serverless **NFS file system** that can be accessed by multiple EC2 instances simultaneously. **Amazon EBS** provides block-level storage designed for a **single EC2 instance**. **Amazon S3** is an object storage service designed for large-scale, durable, and cost-efficient data storage.",
+   "domain": "jeevisoft.com",
+   "source": "web_search",
+   "query": "when to use EBS vs EFS vs S3 common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2025-12-04T00:00:00+00:00",
+   "word_count": 902,
+   "rerank_score": 0.6654328,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Introduction.",
+    "What Is Amazon EFS (Elastic File System)?",
+    "Key Features",
+    "Ideal Use Cases",
+    "What Is Amazon EBS (Elastic Block Store)?",
+    "Key Features",
+    "Ideal Use Cases",
+    "What Is Amazon S3 (Simple Storage Service)?",
+    "Key Features",
+    "Ideal Use Cases",
+    "EFS vs EBS vs S3: Key Differences (Simple Comparison)",
+    "When to Use Which AWS Storage Service",
+    "Use EFS when:",
+    "Use EBS when:",
+    "Use S3 when:",
+    "Example Scenarios",
+    "Scenario 1: WordPress on EC2 (autoscaling)",
+    "Scenario 2: High-performance database",
+    "Scenario 3: Application assets + backups",
+    "Conclusion"
+   ],
+   "excerpt": "Introduction. In today\u2019s cloud-driven world, choosing the right storage service is one of the most important architectural decisions you can make, especially when building applications that need to balance performance, scalability, availability, security, and cost efficiency all at once. Amazon Web Services offers a wide range of storage solutions, but three services Amazon Elastic File System (EFS), Amazon Elastic Block Store (EBS), and Amazon Simple Storage Service (S3) stand out as the most commonly used and most essential to understand. Even though they all serve the purpose of storing data, each one is designed for a very different type of workload, and selecting the wrong one can lead to unnecessary performance bottlenecks, avoidable costs, and major operational challenges as your system grows. EFS provides a fully managed, cloud-native file system that can scale automatically and support simultaneous access from multiple compute instances, making it a popular choice for shared workloads, distributed applications, and containerized environments. EBS, by contrast, is block-level storage optimized for high performance, low latency, and tight integration with a single EC2 instance, making it ideal for databases, transactional systems, and workloads that depend on predictable I/O operations. S3, meanwhile, is AWS\u2019s object storage solution, offering unmatched durability, virtually unlimited scalability, and incredible cost efficiency, making it the backbone of data lakes, backups, media repositories, static website hosting, and long-term archival solutions across countless industries. Because these three services address fundamentally different storage paradigms file, block, and object understanding how they work, what their strengths are, and where"
+  },
+  {
+   "index": 33,
+   "url": "https://www.codewithvenu.com/blog/Interview-Tracks/cloud-Interview/Storage/03-S3-vs-EBS-vs-EFS-QA",
+   "url_canonical": "https://codewithvenu.com/blog/Interview-Tracks/cloud-Interview/Storage/03-S3-vs-EBS-vs-EFS-QA",
+   "title": "Amazon S3 vs Amazon EBS vs Amazon EFS Interview Questions ...",
+   "snippet": "Common Mistakes. Using S3 as a database disk; Using EBS for shared storage; Using EFS for high-performance databases; Forgetting EBS snapshots; Making S3",
+   "domain": "codewithvenu.com",
+   "source": "web_search",
+   "query": "when to use EBS vs EFS vs S3 common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.39831337,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 52, score 0.398"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://tutorialsdojo.com/amazon-s3-vs-ebs-vs-efs",
+   "url_canonical": "https://tutorialsdojo.com/amazon-s3-vs-ebs-vs-efs",
+   "title": "Amazon S3 vs EBS vs EFS",
+   "snippet": "## Additional notes:\n\n S3 is cheaper than EBS and EFS in pure storage costs\n EBS and EFS has higher performance than S3\n EBS is meant to be used as volumes for EC2 instances\n\nTutorials dojo strip\n\n S3 does not have a hierarchy (flat environment) for files unlike EFS\n S3 has a built-in query feature\n S3 offers strong consistency for all types of requests, except listing all buckets immediately after deleting a bucket, which is eventually consistent. [...] | Scalability | Highly scalable | Manually increase/decrease your memory size. Attach and detach additional volumes to and from your EC2 instance to scale. | EFS file systems are elastic, and automatically grow and shrink as you add and remove files. | [...] | Backup and Restoration | Use versioning or cross-region replication | All EBS volume types offer durable snapshot capabilities. | EFS to EFS replication through third party tools or AWS DataSynch |",
+   "domain": "tutorialsdojo.com",
+   "source": "web_search",
+   "query": "when to use EBS vs EFS vs S3 common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.57293844,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 52, score 0.573"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://www.youtube.com/watch?v=C9StEK6EMQY",
+   "url_canonical": "https://youtube.com/watch?v=C9StEK6EMQY",
+   "title": "AWS Storage Explained | EBS vs EFS vs S3 | AWS Training",
+   "snippet": "[9:22] expensive than S3 standard. So you definitely want to make sure that you don't have to access it too frequently or make sure that the files aren't too small. um because if they're too small,\n[9:30] you're going to be you're going to be charged for um a larger price based off of that minimum size charge of 128 kilobytes per object. Or make sure [...] [7:58] applications or anything that needs your data accessed immediately. Now if you don't need to access your data as frequently you can make use of S3\n[8:07] standard IA storage class which stands for infrequent access. And so the idea is if the data doesn't need to be accessed as frequently, we can make use\n[8:13] of this cheaper storage class. Now S3 standard IIA um has the same resiliency. [...] [15:30] immediately? If that is yes then you go down this chart and then you take a look and you see how frequently should it be accessed? If you're going to access it frequently use S3 standard. Remember\n[15:39] that's the most expensive one but that's because that's for the most frequent of data. If you don't need to access them too frequently in an infrequent manner,",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "when to use EBS vs EFS vs S3 common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://designgurus.substack.com/p/block-vs-file-vs-object-storage-the",
+   "url_canonical": "https://designgurus.substack.com/p/block-vs-file-vs-object-storage-the",
+   "title": "AWS S3 vs. EBS vs. EFS: Understanding the 3 Pillars of Data ...",
+   "snippet": "One of the most common pitfalls for developers transitioning to large-scale system design is treating all storage as equal.",
+   "domain": "designgurus.substack.com",
+   "source": "web_search",
+   "query": "when to use EBS vs EFS vs S3 common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3177019,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 52, score 0.318"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://aws.amazon.com/efs/faq",
+   "url_canonical": "https://aws.amazon.com/efs/faq",
+   "title": "Amazon Elastic File System (EFS) | Cloud File Storage | FAQs",
+   "snippet": "EFS One Zone storage classes are ideal for workloads such as development, build, and staging environments. They are also ideal for analytics, simulation, and media transcoding, and for backups or replicas of on-premises data that don\u2019t require Multi-AZ resilience.\n\n#### When should I use Amazon EFS vs. Amazon Elastic Block Store (Amazon EBS) vs. Amazon S3?\n\nAWS offers cloud storage services to support a wide range of storage workloads. [...] EFS is a file storage service  for use with Amazon compute (EC2, containers, serverless) and on-premises servers. EFS provides a file system interface, file system access semantics (such as strong consistency and file locking), and concurrently accessible storage for up to thousands of EC2 instances.\n\nAmazon EBS  is a block-level storage service for use with EC2. EBS can deliver performance for workloads that require the lowest-latency access to data from a single EC2 instance. [...] Amazon EFS is a fully managed service, so all of the file storage infrastructure is managed for you. When you use Amazon EFS, you avoid the complexity of deploying and maintaining complex file system infrastructure. An Amazon EFS file system grows and shrinks automatically as you add and remove files, so you don\u2019t need to manage storage procurement or provisioning.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "when to use EBS vs EFS vs S3 common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.45769477,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 52, score 0.458"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://aws.plainenglish.io/from-confusion-to-clarity-how-i-learned-when-to-use-ebs-efs-and-s3-storage-in-aws-679bd1401cbc",
+   "url_canonical": "https://aws.plainenglish.io/from-confusion-to-clarity-how-i-learned-when-to-use-ebs-efs-and-s3-storage-in-aws-679bd1401cbc",
+   "title": "Medium",
+   "snippet": "Member-only story\n\n# How I Learned When to Use EBS, EFS, and S3 Storage in AWS.\n\nAbdullah Kashif\n\nEvery engineer starting with AWS hits the same wall: four storage services: EBS, S3, EFS, and S3 Glacier, and nothing clearly explains why all four exist. They seem redundant. They aren\u2019t. [...] The confusion comes from learning them as a list of features instead of as solutions to fundamentally different problems. Once you see the problem each one solves, the features stop being things to memorize and start being obviously true.\n\n## Three Ways Data Can Live\n\nBefore touching AWS, understand that all data storage falls into three categories: [...] 1. Block storage: raw chunks of data stored by address. Fast, low-level, managed by the OS. Your laptop\u2019s SSD is block storage.\n2. Object storage: files wrapped in a container with metadata and a key, stored in a flat namespace. No OS, no hierarchy. Just: give me the key, I\u2019ll give the object.\n3. File storage: the classic folders and files, with directories, paths, and permissions. Designed to be shared across multiple machines.",
+   "domain": "aws.plainenglish.io",
+   "source": "web_search",
+   "query": "when to use EBS vs EFS vs S3 common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27166256,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 52, score 0.272"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://builder.aws.com/content/3JcUNSSZyYGWOdpwNKOvd0D2taB/understanding-core-aws-storage-when-to-use-s3-ebs-and-efs",
+   "url_canonical": "https://builder.aws.com/content/3JcUNSSZyYGWOdpwNKOvd0D2taB/understanding-core-aws-storage-when-to-use-s3-ebs-and-efs",
+   "title": "Understanding Core AWS Storage: When to Use S3, EBS, and EFS",
+   "snippet": "A beginner-friendly comparison of AWS storage services-S3, EBS, and EFS-explaining their core differences and practical use cases for the",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "when to use EBS vs EFS vs S3 common mistakes for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.568632,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 52, score 0.569"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://www.devopsschool.com/tutorials/aws-amazon-elastic-block-store-amazon-ebs-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-storage",
+   "url_canonical": "https://devopsschool.com/tutorials/aws-amazon-elastic-block-store-amazon-ebs-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-storage",
+   "title": "AWS Amazon Elastic Block Store (Amazon EBS) Tutorial: Architecture, Pricing, Use Cases, and Hands-On Guide for Storage \u2013 Tutorials",
+   "snippet": "### Lab Overview\n\nYou will: 1. Launch a small EC2 instance. 2. Create an EBS gp3 volume in the same Availability Zone. 3. Attach the volume to the instance and configure it in Linux. 4. Create an EBS snapshot. 5. Restore a new volume from the snapshot and verify data recovery. 6. Clean up all resources to avoid ongoing charges.\n\nThis lab is designed to be low-cost, but EBS volumes and snapshots are billed. Keep sizes small and perform cleanup. [...] Console steps: 1. EC2 console \u2192 Volumes (under \u201cElastic Block Store\u201d). 2. Click Create volume. 3. Volume type: gp3 4. Size: 8 GiB (small for lab) 5. Availability Zone: match your instance AZ exactly 6. Encryption: enable (if not already enforced by account settings) 7. Tags: \u2013 `Name = ebs-lab-data` \u2013 `Environment = lab` 8. Click Create volume.\n\nExpected outcome: \u2013 Volume appears in the Volumes list with state Available.\n\nVerify: \u2013 Confirm: \u2013 Volume state: `available` \u2013 AZ matches your instance [...] ### Step 3: Attach the EBS volume to the EC2 instance\n\nConsole steps: 1. Select the volume `ebs-lab-data`. 2. Actions \u2192 Attach volume. 3. Instance: select `ebs-lab-ec2`. 4. Device name: keep default (Linux often shows NVMe device names regardless). 5. Click Attach volume.\n\nExpected outcome: \u2013 Volume state changes to In-use.\n\nVerify: \u2013 Volume details show it attached to your instance ID.\n\n### Step 4: Connect to the instance and find the new block device\n\nUse one of these connection methods.",
+   "domain": "devopsschool.com",
+   "source": "web_search",
+   "query": "EBS volume provisioning hands on lab for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21206917,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 52, score 0.212"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://www.youtube.com/watch?v=bkagBEg5MrA",
+   "url_canonical": "https://youtube.com/watch?v=bkagBEg5MrA",
+   "title": "Getting started using Amazon Elastic Block Store (Amazon EBS) | Amazon Web Services",
+   "snippet": "hello everyone welcome to my demonstration of creating an Amazon EBS volume let's get started there will be three portions to this demonstration number one how do you launch a new ec2 instance and attach an EPS volume to it number two how do you add more EBS volumes to an ec2 instance and finally number three how do you remove EBS volumes and ec2 instances to clean up your demo environment let us start with section one how do you launch a new ec2 instance and attach EPS volume to it log into [...] selecting the add new volume button you can select from any volume type and specify a size that is permitted for the selected volume type once done make sure that you select an appropriate key pair that will be used to log into the instance in this case a new key pair named demo underscore key was created once that is done select on launch instance to launch the instance and create the ABS volumes once the instance is launched select the instance ID as shown here you are then taken to the [...] this page now select create volume in the upper right corner of the page here select the volume type and input the size of the volume you want to create make sure that the availability Zone selected is the same where the ec2 instance was previously launched once done scroll down and select on create volume your newly created volume is displayed on the volumes page in the available state available volumes have been created but are not attached to an ec2 instance to attach the volume to an ec2",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "EBS volume provisioning hands on lab for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://amiryunas.medium.com/upgrading-your-ebs-volumes-a-primer-4f78b0269a5b?source=---------7----------------------------",
+   "url_canonical": "https://amiryunas.medium.com/upgrading-your-ebs-volumes-a-primer-4f78b0269a5b?source=---------7----------------------------",
+   "title": "Upgrading Your EBS Volumes \u2014 A Primer - Amir Yunas",
+   "snippet": "First we create snapshot of the XVDF volume in the AWS console: \u00b7 Then we create a new SSD Provisioned IOPS EBS Volume from the snapshot.",
+   "domain": "amiryunas.medium.com",
+   "source": "web_search",
+   "query": "EBS volume provisioning hands on lab for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.1749456,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 52, score 0.175"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://www.eksworkshop.com/docs/fastpaths/developer/ebs/deployment-with-ebs",
+   "url_canonical": "https://eksworkshop.com/docs/fastpaths/developer/ebs/deployment-with-ebs",
+   "title": "Using persistent EBS volumes | Amazon EKS Workshop",
+   "snippet": "The `accessModes` specifies ReadWriteOnce, allowing the volume to be mounted by a single node\n\nThe `storageClassName` specifies the ebs-sc StorageClass for dynamic provisioning\n\nWe are requesting a 30GB EBS volume\n\nApply the configuration, and restart the catalog pod to ensure initialization of the database:\n\n## Verify the PersistentVolumeClaim\u200b\n\nThe recreated catalog MySQL StatefulSet now has an associated PersistentVolumeClaim.\n\n```\nName: catalog-mysql\n```\n\n```\nNamespace: catalog\n``` [...] # Using persistent EBS volumes\n\nNow let's update the catalog MySQL database to use persistent EBS storage. With EKS Auto Mode, the EBS CSI Driver is already installed and managed by AWS.\n\n## Create the StorageClass\u200b\n\nThe StorageClass defines how EKS Auto Mode will provision EBS volumes. While EKS Auto Mode includes the EBS CSI Driver, you need to create a StorageClass that references `ebs.csi.eks.amazonaws.com` to use the storage capability. [...] ```\ndata-catalog-mysql-0 Bound pvc-abc123... 30Gi RWO ebs-sc 2m\n```\n\nInspect the PVC details:\n\n```\nName: data-catalog-mysql-0\n```\n\n```\nNamespace: catalog\n```\n\n```\nStorageClass: ebs-sc\n```\n\n```\nStatus: Bound\n```\n\n```\nVolume: pvc-abc123...\n```\n\n```\nAnnotations: pv.kubernetes.io/bind-completed: yes\n```\n\n```\npv.kubernetes.io/bound-by-controller: yes\n```\n\n```\nvolume.beta.kubernetes.io/storage-provisioner: ebs.csi.aws.com\n```\n\n```\nCapacity: 30Gi\n```\n\n```\nAccess Modes: RWO\n```",
+   "domain": "eksworkshop.com",
+   "source": "web_search",
+   "query": "EBS volume provisioning hands on lab for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.08735358,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 52, score 0.087"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://aws.plainenglish.io/kubernetes-volumes-pvs-pvcs-and-storageclasses-a-practical-hands-on-guide-with-kops-aws-3c90c30bacc0",
+   "url_canonical": "https://aws.plainenglish.io/kubernetes-volumes-pvs-pvcs-and-storageclasses-a-practical-hands-on-guide-with-kops-aws-3c90c30bacc0",
+   "title": "Kubernetes Volumes, PVs, PVCs, and StorageClasses: A Practical ...",
+   "snippet": "This guide explains the concepts clearly and then walks through a practical lab using kOps and AWS EBS. ... Hands-On Step-by-Step Lab.",
+   "domain": "aws.plainenglish.io",
+   "source": "web_search",
+   "query": "EBS volume provisioning hands on lab for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.1349015,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 52, score 0.135"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html/storage/configuring-persistent-storage",
+   "url_canonical": "https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html/storage/configuring-persistent-storage",
+   "title": "Chapter 4. Configuring persistent storage | Storage | Red Hat OpenShift Service on AWS | 4 | Red Hat Documentation",
+   "snippet": "High-availability of storage in the infrastructure is left to the underlying storage provider.\n\n### 4.1.1. About the EBS storage classCopy linkLink copied to clipboard!\n\nTo enable dynamic provisioning of persistent volumes, create a storage class that defines storage characteristics and allows users to automatically provision volumes on-demand.\n\n### 4.1.2. Creating the persistent volume claimCopy linkLink copied to clipboard! [...] The Kubernetes persistent volume framework allows administrators to provision a cluster with persistent storage and gives users a way to request those resources without having any knowledge of the underlying infrastructure. You can dynamically provision Amazon EBS volumes. Persistent volumes are not bound to a single project or namespace; they can be shared across the Red Hat OpenShift Service on AWS cluster. Persistent volume claims are specific to a project or namespace and can be requested [...] 1. Create a storage class:\n   \n   `$ cat << EOF | oc create -f - apiVersion: storage.k8s.io/v1 kind: StorageClass metadata: name: <storage-class-name> parameters: fsType: ext4 encrypted: \"true\" kmsKeyId: keyvalue provisioner: ebs.csi.aws.com reclaimPolicy: Delete volumeBindingMode: WaitForFirstConsumer EOF`\n   \n   where:\n   \n   `metadata.name`\n   \n   Specifies the name of the storage class.\n   \n   `parameters.fsType`\n   \n   Specifies the file system that is created on provisioned volumes.",
+   "domain": "docs.redhat.com",
+   "source": "web_search",
+   "query": "EBS volume provisioning hands on lab for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.085778356,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 52 of 52, score 0.086"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://aws.amazon.com/ebs/features",
+   "url_canonical": "https://aws.amazon.com/ebs/features",
+   "title": "Amazon EBS Features - Amazon Web Services",
+   "snippet": "With Provisioned Rate for Volume Initialization, you can launch hundreds of EC2 instances from EBS-backed Amazon Machine Images or EBS volumes from EBS Snapshots at the same time, knowing that the attached EBS volumes will be fully performant within a predictable amount of time. You can use the feature by setting the volume initialization rate, and the snapshot blocks are downloaded from Amazon S3 and written to the volume at the specified rate after creation. [...] With Amazon EBS Volume Clones, you can instantly create volume copies within the same Availability Zone, allowing fast access to point-in-time production data with single-digit millisecond latency. You can use the feature to rapidly spin up test and development environments, accelerating your software development workflows and improving your operational agility.\n\nTo learn more, visit the Volume Clones technical documentation.\n\n## Amazon EBS volume types [...] Simply create a volume with the capacity and performance needed today knowing you have the ability to modify your volume configuration in the future, saving hours of planning cycles.\n\nBy using Amazon CloudWatch with AWS Lambda, you can automate volume changes to meet the changing needs of your applications.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "EBS volume provisioning hands on lab for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.25086278,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 52, score 0.251"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://tutorialsdojo.com/amazon-ebs",
+   "url_canonical": "https://tutorialsdojo.com/amazon-ebs",
+   "title": "Amazon EBS Cheat Sheet",
+   "snippet": "1. Directly attach multiple Instance Store volumes in an EC2 instance to deliver maximum IOPS performance.\n2. Launch a Nitro-based EC2 instance and attach a Provisioned IOPS SSD EBS volume (io1) with 64,000 IOPS.\n3. Launch an Amazon EFS file system and mount it to a Nitro-based Amazon EC2 instance and set the performance mode to Max I/O.\n4. Launch any type of Amazon EC2 instance and attach a Provisioned IOPS SSD EBS volume (io1) with 64,000 IOPS.\n\n#### Show me the answer!\n\nCorrect Answer: 2 [...] Provisioned IOPS SSD (io1/io2)\n  + Designed for I/O-intensive workloads, particularly database workloads, which are sensitive to storage performance and consistency.\n  + Allows you to specify a consistent IOPS rate when you create the volume\n  + EBS Provisioned IOPS io2 features higher durability of 99.999%, and supports provisioning 1000 IOPS for every provisioned GB. EBS io2 has 100x better volume durability and a 10x higher IOPS to storage ratio than io1, for the same price as io1. [...] Amazon EBS is a persistent block storage volume. It can persist independently from the life of an instance. Since the scenario requires you to have an EBS volume with up to 64,000 IOPS, you have to launch a Nitro-based EC2 instance.\n\nHence, the correct answer in this scenario is:Launch a Nitro-based EC2 instance and attach a Provisioned IOPS SSD EBS volume (io1) with 64,000 IOPS.",
+   "domain": "tutorialsdojo.com",
+   "source": "web_search",
+   "query": "EBS volume provisioning hands on lab for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26573324,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 52, score 0.266"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://digitalcloud.training/amazon-ebs",
+   "url_canonical": "https://digitalcloud.training/amazon-ebs",
+   "title": "Amazon EBS | AWS Cheat Sheet",
+   "snippet": "You can also attach additional EBS volumes to a running instance.\n\nYou cannot decrease an EBS volume size.\n\nWhen changing volumes the new volume must be at least the size of the current volume\u2019s snapshot.\n\nImages can be made public but not if they\u2019re encrypted.\n\nAMIs can be shared with other accounts.\n\nYou can have up to 5,000 EBS volumes by default.\n\nYou can have up to 10,000 snapshots by default.\n\n## Instance Store [...] By default, both root volumes will be deleted on termination unless you configured otherwise.\n\n## EBS Volume Types\n\nSSD, General Purpose \u2013 gp2/gp3:\n\n Volume size from 1 GiB to 16 TiB.\n Up to 16,000 IOPS per volume.\n Performance:\n  + 3 IOPS/GiB for gp2.\n  + Up to 500 IOPS/GiB for gp3.\n Can be a boot volume.\n EBS multi-attach not supported.\n Use cases:\n  + Low-latency interactive apps.\n  + Development and test environments.\n\nSSD, Provisioned IOPS \u2013 io1/io2: [...] The root device is created under /dev/sda1 or /dev/xvda.\n\nMagnetic EBS is for workloads that need throughput rather than IOPS.\n\nThroughput optimized EBS volumes cannot be a boot volume.\n\nEach instance that you launch has an associated root device volume, either an Amazon EBS volume or an instance store volume.\n\nYou can use block device mapping to specify additional EBS volumes or instance store volumes to attach to an instance when it\u2019s launched.",
+   "domain": "digitalcloud.training",
+   "source": "web_search",
+   "query": "EBS volume provisioning hands on lab for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36629558,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 52, score 0.366"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://www.whizlabs.com/blog/aws-training",
+   "url_canonical": "https://whizlabs.com/blog/aws-training",
+   "title": "Amazon Web Services (AWS) \u2013 An Ultimate Guide for Beginners",
+   "snippet": "How to create EC2 (EBS) automated backup? How to resize EBS Volumes and extend the filesystem? Resize EBS Volume on AWS console; A Beginners Guide to Amazon RDS",
+   "domain": "whizlabs.com",
+   "source": "web_search",
+   "query": "EBS volume provisioning hands on lab for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23100689,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 52, score 0.231"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html",
+   "url_canonical": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html",
+   "title": "Choosing an AWS storage service - AWS Decision Guides",
+   "snippet": "AWS Storage Gateway Volume Gateway\n\nChoose S3 Files when the data already lives in Amazon S3 and needs file-path access alongside object access. Choose Amazon EFS when the file system is the main home for the data.\n\nThe following table provides a detailed look at your online and offline options.\n\nMigration optionsWhen speed is the priorityWhen bandwidth is importantStorage services or tools [...] - For cold, rarely accessed file data, use the Amazon EFS Archive storage class. This class provides lower-cost storage for data that you access only a few times a year. You enable it through Amazon EFS Lifecycle Management, whose default policy transitions data to Archive after 90 days without access.\n- Amazon S3 no longer applies a 30-day minimum storage duration for transitions to Amazon S3 Standard-Infrequent Access and Amazon S3 One Zone-Infrequent Access. [...] - Getting started with Amazon EBS\n  \n  Amazon EBS is recommended for data that must be quickly accessible and requires long-term persistence.\n  \n  Explore the guide\n- Create an Amazon EBS volume\n  \n  An Amazon EBS volume is a durable, block-level storage device that you can attach to your instances.\n  \n  Get started with the tutorial\n- Use Amazon EBS direct APIs to access the contents of an Amazon EBS snapshot",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS storage options comparison S3 EBS EFS documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 5244,
+   "rerank_score": 0.60498303,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Choosing an AWS storage service",
+    "Introduction",
+    "Understand",
+    "How storage categories overlap",
+    "Definitions",
+    "Migration options",
+    "Consider",
+    "Choose",
+    "Use",
+    "Explore"
+   ],
+   "excerpt": "Choosing an AWS storage service Taking the first step | Purpose | Help determine which AWS storage services fit your organization and workloads. | | Last updated | November 24, 2026 | | Covered services | | Introduction AWS offers a broad portfolio of reliable, scalable, and secure storage services for storing, accessing, protecting, and analyzing your data. This makes it easier to match your storage methods with your needs, and provides storage options that are not easily achievable with on-premises infrastructure. When selecting a storage service, ensuring that it aligns with your access patterns will be critical to achieving the performance, cost, efficiency, security, and resiliency you want. You can select from block, file, and object storage services as well as cloud data migration options for your workload. Choosing the right storage service for your workload requires you to make a series of decisions based on your business needs. This decision guide will help you ask the right questions, provide a clear path for implementation, and help you migrate from your existing on-premises or cloud storage. The guide also covers new applications and AI workloads, including storage for vector embeddings, tabular data, and AI agents that need to find and use data. Understand Data is a cornerstone of successful application deployments, analytics workflows, and machine learning innovations. Well-architected workloads frequently use multiple storage services and enable different features to improve performance. In many cases, however, choosing the right storage service will start with how well it aligns with what"
+  },
+  {
+   "index": 51,
+   "url": "https://aws.amazon.com/efs/when-to-choose-efs",
+   "url_canonical": "https://aws.amazon.com/efs/when-to-choose-efs",
+   "title": "When to Choose EFS | Amazon Elastic File System (EFS) | Amazon Web Services",
+   "snippet": "|  |  | File Amazon EFS | Object Amazon S3 | Block Amazon EBS |\n ---  --- \n| Performance | |  |  | Per-operation latency | | Throughput scale | | |  |  | Low, consistent | | Multiple GBs per second | | |  |  | Low, for mixed request types, and integration with CloudFront | | Multiple GBs per second | | |  |  | Lowest, consistent | | Single GB per second | | [...] Amazon EFS provides simple, scalable, elastic file storage for use with compute instances on the AWS Cloud and on-premises servers. Amazon EFS is easy to use offering a simple interface that allows you to create and configure file systems quickly and easily.   \n  \n While Amazon EFS supports file storage, Amazon Web Services also provides support object storage with Amazon S3 and block storage with Amazon EBS. [...] When deciding if you should be using file, object, or block storage for your cloud application deployment, there are many factors to consider. Here, we compare Amazon EFS to Amazon S3 and Amazon EBS to help you understand when to choose Amazon EFS.  \n  \nLearn more about cloud file storage and the benefits compared to other cloud storage solutions.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS storage options comparison S3 EBS EFS documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://aws.amazon.com/efs/when-to-choose-efs (query 'choose between S3 EBS EFS workload comparison for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://aws.amazon.com/blogs/compute/optimizing-storage-performance-for-amazon-eks-on-aws-outposts",
+   "url_canonical": "https://aws.amazon.com/blogs/compute/optimizing-storage-performance-for-amazon-eks-on-aws-outposts",
+   "title": "Optimizing storage performance for Amazon EKS on AWS Outposts | AWS Compute Blog",
+   "snippet": "Optimizing performance starts with selecting the right storage type for your workload: Amazon EBS for low-latency, high-throughput block storage; Amazon EFS for shared POSIX-compliant file systems; and Amazon S3 for scalable object storage with API compatibility. Ensure proper volume sizing, monitor usage proactively, and configure CPU and memory requests accurately to balance performance and efficiency\u2014auto scaling and QoS classes can further optimize resource management. Improve data locality",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS storage options comparison S3 EBS EFS documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.30928493,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 52, score 0.309"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://aws.amazon.com/efs/faq",
+   "url_canonical": "https://aws.amazon.com/efs/faq",
+   "title": "Amazon Elastic File System (EFS) | Cloud File Storage | FAQs",
+   "snippet": "EFS One Zone storage classes are ideal for workloads such as development, build, and staging environments. They are also ideal for analytics, simulation, and media transcoding, and for backups or replicas of on-premises data that don\u2019t require Multi-AZ resilience.\n\n#### When should I use Amazon EFS vs. Amazon Elastic Block Store (Amazon EBS) vs. Amazon S3?\n\nAWS offers cloud storage services to support a wide range of storage workloads. [...] EFS is a file storage service  for use with Amazon compute (EC2, containers, serverless) and on-premises servers. EFS provides a file system interface, file system access semantics (such as strong consistency and file locking), and concurrently accessible storage for up to thousands of EC2 instances.\n\nAmazon EBS  is a block-level storage service for use with EC2. EBS can deliver performance for workloads that require the lowest-latency access to data from a single EC2 instance. [...] Compared to the EFS Standard class, EFS IA and Archive offer the same throughput and IOPS scalability but with higher first-byte latencies (i.e., low double-digit millisecond read latencies vs. sub-millisecond read latencies on EFS Standard). For more information, see the Amazon EFS performance documentation.\n\n#### Is there a minimum storage duration for EFS\u2019s cost-optimized storage classes, EFS IA and EFS Archive?",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS storage options comparison S3 EBS EFS documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://aws.amazon.com/efs/faq (query 'when to use EBS vs EFS vs S3 common mistakes for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-storage-for-vmware-professionals/overview.html",
+   "url_canonical": "https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-storage-for-vmware-professionals/overview.html",
+   "title": "Storage - AWS Prescriptive Guidance",
+   "snippet": "| Aspect | VMware | AWS |\n---\n| Provisioning | Static provisioning of storage datastores or volumes based on capacity requirements, such as VMFS and vSAN | Dynamic provisioning with auto-scaling capabilities (S3 and EFS) and resizing (EBS) |\n| Storage type | Uses underlying block storage through VMFS or vSAN | Object storage (S3), block storage (EBS), and file storage (EFS) | [...] | On-premises storage type | AWS storage service equivalent | Description |\n---\n| Block storage (for example, SAN) | Amazon Elastic Block Store (Amazon EBS) | On-premises storage area network (SAN) maps to EBS, which provides persistent block-level storage volumes for use with EC2 instances. EBS offers multiple volume types for different performance needs, allowing organizations to match their on-premises SAN performance requirements. | [...] | Cost Structure | On-premises VMware requires upfront costs for hardware and long-term management | Pay-as-you-go model with costs tied to usage, data transfer, and storage class |\n| Scaling | Requires careful planning and manual scaling of storage | S3 and EFS scale automatically as data grows, with minimal intervention |\n| Elasticity | Fixed physical storage allocations | Elastic storage that can automatically scale with demand |",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS storage options comparison S3 EBS EFS documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26477686,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 52, score 0.265"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://aws.amazon.com/compare/the-difference-between-block-file-object-storage",
+   "url_canonical": "https://aws.amazon.com/compare/the-difference-between-block-file-object-storage",
+   "title": "Block vs File vs Object Storage - Difference Between Data Storage Services - AWS",
+   "snippet": "Amazon Elastic Block Store (Amazon EBS) is an easy-to-use, scalable, high-performance block storage service designed for Amazon Elastic Compute Cloud (Amazon EC2) workloads. It provides a highly scalable storage solution for mission-critical and I/O-intensive applications.\n\nAmazon Elastic File System (Amazon EFS) is a serverless, fully elastic file storage that automatically grows and shrinks as you add and remove files, with no need for management or provisioning. [...] ## How can AWS support your object, block, and file storage requirements?\n\nAmazon Web Services (AWS) has various storage resources to meet your needs.\n\nAmazon Simple Storage Service (Amazon S3) provides unlimited object storage in the cloud. With cost-effective storage classes and easy-to-use management features, you can optimize costs, organize data, and configure fine-tuned access controls to meet specific business, organizational, and compliance requirements.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS storage options comparison S3 EBS EFS documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3375752,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 52, score 0.338"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Storage.html",
+   "url_canonical": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Storage.html",
+   "title": "Storage options for your Amazon EC2 instances - Amazon Elastic Compute Cloud",
+   "snippet": "Amazon EBS \u2014\nAmazon EBS provides durable, block-level storage volumes that you can attach and detach\nfrom your instances. You can attach multiple EBS volumes to an instance. An EBS volume\npersists independently from the life of its associated instance. You can encrypt your\nEBS volumes. To keep a backup copy of your data, you can create snapshots from your\nEBS volumes. Snapshots are stored in Amazon S3. You can create an EBS volume from a snapshot. [...] Amazon EFS (Linux instances only) \u2014\nAmazon EFS provides scalable file storage for use with Amazon EC2. You can create an EFS file system\nand configure your instances to mount the file system. You can use an EFS file system as a\ncommon data source for workloads and applications running on multiple instances. [...] Amazon S3 \u2014 Amazon S3 provides\naccess to reliable and inexpensive data storage infrastructure. It is designed to make\nweb-scale computing easier by enabling you to store and retrieve any amount of data,\nat any time, from within Amazon EC2 or anywhere on the web. For example, you can use Amazon S3\nto store backup copies of your data and applications. Amazon EC2 uses Amazon S3 to store EBS\nsnapshots and Amazon S3-backed AMIs.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS storage options comparison S3 EBS EFS documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49450764,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 52, score 0.495"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://aws.amazon.com/s3/features/files",
+   "url_canonical": "https://aws.amazon.com/s3/features/files",
+   "title": "Amazon S3 Files",
+   "snippet": "S3 Files works like a traditional high-performance file system that can be accessed by any Linux-based compute resource, but its view of files and folders reflects what's in your S3 bucket. S3 Files is built using Amazon EFS, which intelligently loads your active working set onto high-performance storage. This delivers low latencies for frequently accessed data while keeping costs proportional to what you're actively using. When you read files, S3 Files lazily loads portions of file metadata [...] S3 Files delivers up to 90% lower costs compared to cycling data between S3 and separate file systems. It keeps costs proportional to your active working set by intelligently loading only the data you\u2019re actively using onto high-performance storage. You configure the file size threshold and retention window, and S3 Files automatically manages what stays on high-performance storage versus what\u2019s read directly from S3. For large reads (1 MiB or larger), data is streamed directly from S3 even if [...] ## Data Points\n\nup to 90% lower costs compared to cycling data between S3 and separate file systems\n\n:   90%\n\nfile system IOPS per bucket\n\n:   10M+\n\nmultiple terabytes per second of aggregate read throughput\n\n:   4TB/s+\n\ncompute resources can simultaneously access the same S3 file system\n\n:   25K\n\n## How S3 Files works",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS storage options comparison S3 EBS EFS documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.16997032,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 52, score 0.170"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html",
+   "title": "AWS Storage category iconStorage - Overview of Amazon Web Services",
+   "snippet": "For long-lived data that is accessed only a few times a year or less, consider Amazon EFS\nArchive, a cost-effective way to retain even your coldest data so that it's always available to\npower new business insights. Amazon EFS Archive supports the same intelligent tiering experience as\nexisting EFS storage classes. This means that you can combine the sub-millisecond SSD latencies\nof Amazon EFS Standard for your active frequently-accessed data with the lower costs of Amazon EFS IA and [...] Amazon S3 storage classes are a range of storage classes that you can choose from based on the data access, resiliency, and cost requirements of your workloads. S3 storage classes are purpose-built to provide the lowest cost storage for different access patterns. S3 storage classes are ideal for virtually any use case, including those with demanding performance needs, data residency requirements, unknown or changing access patterns, or archival storage.\n\nThe S3 storage classes include: [...] thousands of Amazon EC2 instances, enabling your applications to achieve high levels of aggregate\nthroughput and IOPS with consistent low latencies. Amazon EFS is a fully managed service that requires\nno changes to your existing applications and tools, providing access through a standard file\nsystem interface for seamless integration. Amazon EFS is a regional service storing data within and\nacross multiple Availability Zones (AZs) for high availability and durability. You can access",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS storage options comparison S3 EBS EFS documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.24818826,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 52, score 0.248"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+   "url_canonical": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+   "title": "Amazon EBS volume types - Amazon EBS",
+   "snippet": "| Volume size | 1 GiB - 64 TiB | 1 GiB - 16 TiB | 4 GiB - 64 TiB | 4 GiB - 16 TiB |  |  |\n| Max IOPS | 80,000 3 (25.6 KiB I/O 4) | 16,000 (16 KiB I/O 4) | 256,000 3 (16 KiB I/O 4) | 64,000 (16 KiB I/O 4) |  |  |\n| Max throughput | 2,000 MiB/s | 250 MiB/s 1 | 4,000 MiB/s | 1,000 MiB/s 2 |  |  |\n| Amazon EBS Multi-attach | Not supported | Supported |  |  |  |  |\n| TRIM | Supported |  |  |  |  |  |\n| NVMe reservations | Not supported | Supported |  |  |  |  | [...] TRIM, Adaptive Volumes release the unused space and you no longer pay for the deleted data. Thus, your storage bill adjusts automatically as you add or delete data. Adaptive Volumes are a good fit for workloads whose storage needs fluctuate, are hard to predict, or would otherwise need large storage headroom. Examples include growing databases, log and analytics data, and development and test environments. You provision and pay for IOPS and throughput separately from storage, so you can scale [...] `io2a` delivers faster data services operations than `gp3a`. If you're migrating from `gp3` or `io2`, test against your workloads first to confirm it fits your data services needs.\n- Adaptive Volumes are available in all commercial AWS Regions and the AWS GovCloud (US) Regions.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS storage options comparison S3 EBS EFS documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html (query 'EBS volume types gp3 io2 st1 sc1 performance for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+   "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+   "rank": 1,
+   "final_score": 0.6351,
+   "score_parts": {
+    "rerank": 0.1851,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html",
+   "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html",
+   "rank": 2,
+   "final_score": 0.6315,
+   "score_parts": {
+    "rerank": 0.1815,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://digitalcloud.training/amazon-s3-vs-ebs-vs-efs-comparing-aws-storage-services",
+   "url": "https://digitalcloud.training/amazon-s3-vs-ebs-vs-efs-comparing-aws-storage-services",
+   "rank": 3,
+   "final_score": 0.5913,
+   "score_parts": {
+    "rerank": 0.2013,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.14,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://red9.com/blog/amazon-aws-cloud-storage-selection-guide-when-to-use-s3-vs-ebs-vs-efs-and-comparison",
+   "url": "https://red9.com/blog/amazon-aws-cloud-storage-selection-guide-when-to-use-s3-vs-ebs-vs-efs-and-comparison",
+   "rank": 4,
+   "final_score": 0.5177,
+   "score_parts": {
+    "rerank": 0.2077,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-12-choose-between-ebs-volume-types/view",
+   "url": "https://oneuptime.com/blog/post/2026-02-12-choose-between-ebs-volume-types/view",
+   "rank": 5,
+   "final_score": 0.5173,
+   "score_parts": {
+    "rerank": 0.2073,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://builder.aws.com/content/3Ldr0XLhzOGtt42elaASONIvUjW/aws-storage-s3-ebs-efs-and-fsx",
+   "url": "https://builder.aws.com/content/3Ldr0XLhzOGtt42elaASONIvUjW/aws-storage-s3-ebs-efs-and-fsx",
+   "rank": 6,
+   "final_score": 0.51,
+   "score_parts": {
+    "rerank": 0.2,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://jeevisoft.com/blogs/2025/11/efs-vs-ebs-vs-s3",
+   "url": "https://jeevisoft.com/blogs/2025/11/efs-vs-ebs-vs-s3",
+   "rank": 7,
+   "final_score": 0.5096,
+   "score_parts": {
+    "rerank": 0.1996,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://builder.aws.com/content/3KZWMuyWveJdDCjvwTZcNjfDS6R/choosing-the-right-amazon-ebs-volume-gp3-vs-io2-vs-st1-vs-sc1",
+   "url": "https://builder.aws.com/content/3KZWMuyWveJdDCjvwTZcNjfDS6R/choosing-the-right-amazon-ebs-volume-gp3-vs-io2-vs-st1-vs-sc1",
+   "rank": 8,
+   "final_score": 0.5078,
+   "score_parts": {
+    "rerank": 0.1978,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "objectives not covered: Choose between S3, EBS and EFS for a workload; Choose an EBS volume type (gp3, io2, st1, sc1); Speed up S3 transfers with multipart upload and Transfer Acceleration"
+ ],
+ "retrieval_errors": []
+}

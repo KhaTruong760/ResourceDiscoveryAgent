@@ -1,0 +1,2072 @@
+{
+ "case": "tf-core-workflow-beginner",
+ "variant": "no_judge",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "085d1895-0c19-4feb-a8fb-f651c642e71d",
+  "input": {
+   "certification_id": 5,
+   "certification_slug": "terraform-associate-003",
+   "certification_name": "HashiCorp Certified: Terraform Associate (003)",
+   "exam_domain_id": 40,
+   "exam_domain_name": "Use the core Terraform workflow",
+   "learning_objectives": [
+    "Run the write, plan, apply workflow (terraform init, plan, apply, destroy)",
+    "Check configurations with terraform fmt and terraform validate"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:30:38.042931Z",
+  "finished_at": "2026-12-03T05:30:39.364477Z",
+  "queries": [
+   {
+    "text": "terraform init plan apply destroy workflow steps for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "terraform fmt validate configuration syntax checking for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "terraform workflow commands quick reference cheatsheet for beginners",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "common terraform apply mistakes state file issues for beginners",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "terraform workflow hands on lab demo project for beginners",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "terraform CLI commands documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 51,
+   "after_rerank": 15,
+   "after_fetch": 11,
+   "after_extract": 10,
+   "after_near_dup": 10,
+   "after_judge": 10,
+   "selected": 7
+  },
+  "rejections": {
+   "https://medium.com/@alokrahuldevops/day-121-understanding-the-stages-of-terraform-execution-from-init-to-destroy-095fcdaf4e03": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 51, score 0.426"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/cli/plan": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2022-07-28 (from the page), max age 1460 days (medium)"
+   },
+   "https://blog.devops.dev/understanding-terraform-workflow-plan-apply-and-destroy-75b5f64c58b1": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://stackoverflow.com/questions/37464875/is-terraform-destroy-needed-before-terraform-apply": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 51, score 0.325"
+   },
+   "https://developer.hashicorp.com/terraform/cli/commands/plan": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 51, score 0.378"
+   },
+   "https://developer.hashicorp.com/terraform/cli/commands/apply": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 51, score 0.474"
+   },
+   "https://developer.hashicorp.com/terraform/cli/run": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.617; already 2 from developer.hashicorp.com"
+   },
+   "https://www.youtube.com/watch?v=rDZ1bup3vQE": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://github.com/dflook/terraform-fmt-check": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 51, score 0.166"
+   },
+   "https://medium.com/@shadabansari2615/the-terraform-fmtcommand-a-beginners-guide-24f13e320525": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://developer.hashicorp.com/terraform/cli/commands/fmt": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 51, score 0.515"
+   },
+   "https://stackoverflow.com/questions/71232303/terraform-validate-to-check-only-for-syntax-and-not-rest-things": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 51, score 0.275"
+   },
+   "https://dev.to/lechnerc77/terraform-lets-keep-the-quality-up-1abg": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 51, score 0.354"
+   },
+   "https://developer.hashicorp.com/terraform/cli/commands/validate": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.618; already 2 from developer.hashicorp.com"
+   },
+   "https://www.youtube.com/watch?v=o6u72Z7yhBU": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://stategraph.com/blog/terraform-commands-cheat-sheet": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 51, score 0.470"
+   },
+   "https://www.itwonderlab.com/terraform-cheat-sheet": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 51, score 0.255"
+   },
+   "https://github.com/atulkamble/Terraform-Cheat-Sheet/blob/main/README.md": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 51, score 0.404"
+   },
+   "https://www.skillveris.com/study-notes/terraform-iac/terraform-quick-reference": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 51, score 0.161"
+   },
+   "https://www.whizlabs.com/blog/terraform-cheat-sheet": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 51, score 0.137"
+   },
+   "https://www.etsy.com/uk/listing/4543402129/terraform-cheat-sheet-core-workflow": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 51, score 0.279"
+   },
+   "https://blog.matrixpost.net/cheat-sheet-git-terraform": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 51, score 0.161"
+   },
+   "https://medium.com/@mariammbello/terraform-beginner-cheat-sheet-understanding-the-basics-and-structure-881a496d6211": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 51, score 0.401"
+   },
+   "https://medium.com/@piyushkumar3318/the-most-common-terraform-mistakes-and-how-to-avoid-them-c374f47323af": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 51, score 0.096"
+   },
+   "https://oneuptime.com/blog/post/2026-02-12-terraform-state-conflicts-locking-issues/view": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 51, score 0.113"
+   },
+   "https://dev.to/mediocredevops/terraform-state-nightmare-25b0": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 51, score 0.076"
+   },
+   "https://aws.plainenglish.io/our-terraform-state-got-corrupted-infrastructure-was-unmanageable-ce0ea6fbef41": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 51, score 0.095"
+   },
+   "https://encore.dev/articles/terraform-state-lock-error": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 51, score 0.120"
+   },
+   "https://woodruff.dev/blog/terraform-troubleshooting-fixing-fails-errors-and-cloud-chaos": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 51, score 0.094"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/configuration-language/troubleshooting-workflow": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 51, score 0.368"
+   },
+   "https://discuss.hashicorp.com/t/apply-previous-state-file-or-undo-plan/57833": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 51, score 0.374"
+   },
+   "https://www.reddit.com/r/Terraform/comments/170f80b/terraform_state_error_beginner": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 51, score 0.312"
+   },
+   "https://www.devopsschool.com/tutorials/terraform-lab-azure-hands-on-terraform-modules": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 51, score 0.220"
+   },
+   "https://www.udemy.com/course/terraform-for-beginners-with-labs": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://github.com/conmurphy/hands-on-lab-terraform": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 51, score 0.113"
+   },
+   "https://medium.com/@Vikaskumar_Dane/from-manual-clicking-to-terraform-magic-my-journey-into-infrastructure-as-code-841792eccce0": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 51, score 0.404"
+   },
+   "https://www.reddit.com/r/devops/comments/12yjmm3/fastterraform_terraform_tutorial_howto_handson": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 51, score 0.106"
+   },
+   "https://www.classcentral.com/report/best-terraform-courses": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.youtube.com/watch?v=nX61d6_YZUg": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=7xngnjfIlK4": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://developer.hashicorp.com/terraform": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 51, score 0.418"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.616; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 51, score 0.487"
+   },
+   "https://developer.hashicorp.com/terraform/cli": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 51, score 0.466"
+   },
+   "https://developer.hashicorp.com/terraform/cli/commands/init": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 51, score 0.468"
+   },
+   "https://developer.hashicorp.com/terraform/cli/commands/get": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 51, score 0.211"
+   },
+   "https://developer.hashicorp.com/terraform/cli/commands/modules": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 51, score 0.205"
+   },
+   "https://developer.hashicorp.com/terraform/cli/commands/console": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 51, score 0.231"
+   }
+  },
+  "selected_urls": [
+   "https://developer.hashicorp.com/terraform/cli/code",
+   "https://developer.hashicorp.com/terraform/cli/commands",
+   "https://sailor.sh/blog/terraform-workflow-init-plan-apply-destroy",
+   "https://stategraph.com/blog/terraform-fmt",
+   "https://grasp.study/courses/8b567c74-6214-4ed6-a775-65315a5bc3ba/modules/0995b5fb-e76d-48aa-a9fd-df8e3e7d4a7a/lessons/9a2cf642-11dc-4eaf-ac22-ffa76752c4d9",
+   "https://notes.kodekloud.com/docs/Terraform-On-Azure/Terraform-CLI/Terraform-Validate-and-fmt/page",
+   "https://spacelift.io/blog/terraform-commands-cheat-sheet"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "objectives not covered: Run the write, plan, apply workflow (terraform init, plan, apply, destroy); Check configurations with terraform fmt and terraform validate"
+  ],
+  "llm_input_tokens": 0,
+  "llm_output_tokens": 0,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.0,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://sailor.sh/blog/terraform-workflow-init-plan-apply-destroy",
+   "url_canonical": "https://sailor.sh/blog/terraform-workflow-init-plan-apply-destroy",
+   "title": "The Terraform Core Workflow Explained: init, plan, apply & destroy for the Terraform Associate Exam - Sailor.sh Blog",
+   "snippet": "## The Workflow at a Glance\n\nHashiCorp describes the core workflow as three steps \u2014 Write, Plan, Apply \u2014 but in practice you interact with four CLI commands plus `destroy`:\n\n`terraform init # prepare the working directory terraform plan # preview the changes Terraform would make terraform apply # create/update/delete real infrastructure terraform destroy # tear down everything this configuration manages`\n\nHere\u2019s the mental model to lock in for the exam: [...] | Scenario | The trap | The right call |\n---\n| Show reviewers a change safely | Running `apply` | Run `plan` (or `plan -out`) \u2014 it never modifies infra |\n| Added a new provider or module | Jumping straight to `plan` | Re-run `terraform init` first |\n| Apply what was reviewed, unchanged | Re-running `apply` from config | `plan -out=tfplan` then `apply tfplan` |\n| Skipping the confirmation prompt | Assuming `apply` always prompts | `-auto-approve` (or a saved plan file) skips it | [...] ## Frequently Asked Questions\n\n### What is the core Terraform workflow?\n\nIt\u2019s the standard loop of Write \u2192 Init \u2192 Plan \u2192 Apply, plus `destroy` to tear down. You write HCL configuration, run `terraform init` to prepare the directory and install providers, `terraform plan` to preview the changes, and `terraform apply` to create or modify the real infrastructure and record it in state. `terraform destroy` deletes everything the configuration manages.",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "terraform init plan apply destroy workflow steps for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-07-14T00:00:00+00:00",
+   "word_count": 3001,
+   "rerank_score": 0.7927375,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "The Workflow at a Glance",
+    "Stage 0: Write",
+    "Stage 1: terraform init \u2014 Prepare the Directory",
+    "Stage 2: terraform plan \u2014 Preview Before You Touch Anything",
+    "The Dependency Graph",
+    "Saved Plan Files",
+    "Stage 3: terraform apply \u2014 Make It Real",
+    "Changing Something",
+    "Stage 4: terraform destroy \u2014 Tear It Down",
+    "Targeting and Refresh: the Escape Hatches",
+    "How the Loop Maps to a Real Team",
+    "Common Workflow Traps on the Exam",
+    "Practice the Workflow Until It\u2019s Muscle Memory",
+    "Frequently Asked Questions",
+    "What is the core Terraform workflow?",
+    "Does terraform plan change my infrastructure?",
+    "What\u2019s the difference between terraform apply and applying a saved plan file?",
+    "When do I need to run terraform init again?",
+    "What does -/+ mean in a plan?",
+    "In what order does Terraform create resources?",
+    "How do I skip the \u201cyes\u201d confirmation on apply?"
+   ],
+   "excerpt": "Terraform has exactly one workflow, and almost everything else on the HashiCorp Terraform Associate exam hangs off it. Providers, state, variables, modules \u2014 they all exist to serve a single repeating loop: write configuration, init the directory, plan the change, apply it, and eventually destroy it. Candidates who lose points on this objective usually know the commands but not what each one does to your infrastructure and your state file. That gap is exactly what the scenario questions probe. This guide walks the core workflow end to end \u2014 not as a list of commands, but as a lifecycle. We\u2019ll follow one small configuration from an empty directory to running infrastructure and back to nothing, explaining what Terraform is actually doing at each stage and calling out the exam cues along the way. If you want the quick-reference version of every flag, keep the Terraform commands cheat sheet open in another tab; this article is the why behind it. And if you\u2019re still mapping out your prep, start with the Terraform Associate exam guide for 2026 and the 30-day study plan. The Workflow at a Glance HashiCorp describes the core workflow as three steps \u2014 Write, Plan, Apply \u2014 but in practice you interact with four CLI commands plus destroy: terraform init # prepare the working directory terraform plan # preview the changes Terraform would make terraform apply # create/update/delete real infrastructure terraform destroy # tear down everything this configuration manages Here\u2019s the mental model to lock in for the"
+  },
+  {
+   "index": 1,
+   "url": "https://medium.com/@alokrahuldevops/day-121-understanding-the-stages-of-terraform-execution-from-init-to-destroy-095fcdaf4e03",
+   "url_canonical": "https://medium.com/@alokrahuldevops/day-121-understanding-the-stages-of-terraform-execution-from-init-to-destroy-095fcdaf4e03",
+   "title": "Medium",
+   "snippet": "A simple way to think about Terraform is this:\n\n`terraform init = Prepare the workspace terraform validate = Check the code structure terraform plan = Preview the proposed changes terraform apply = Execute the approved changes terraform destroy = Remove the managed infrastructure`\n\nAnd the resource graph is Terraform\u2019s internal map of relationships.\n\nIt answers questions like:\n\n`What depends on what? What can be created in parallel? What must be created first? What must be destroyed last?` [...] In production, it should usually be protected by strong approval workflows.\n\n## 9. Typical Terraform Workflow\n\nA practical Terraform workflow often looks like this:\n\n`terraform init terraform validate terraform plan -out=tfplan terraform show tfplan terraform apply tfplan`\n\nFor cleanup in non-production environments:\n\n`terraform destroy`\n\nA CI/CD pipeline may follow this pattern: [...] For AI Engineers, DevOps Engineers, and Site Reliability Engineers, understanding the Terraform execution lifecycle is essential because modern AI platforms are expensive, interconnected, and operationally sensitive.\n\nThe key stages are:\n\n`init -> prepare Terraform validate -> check configuration plan -> preview changes apply -> execute changes destroy -> remove infrastructure`",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "terraform init plan apply destroy workflow steps for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42620277,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 51, score 0.426"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/cli/plan",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/cli/plan",
+   "title": "Create a Terraform plan | Terraform | HashiCorp Developer",
+   "snippet": "23min\n |\n Terraform\n\nThe core Terraform workflow consists of three main steps after you have written your Terraform configuration:\n\n Initialize prepares your workspace so Terraform can apply your configuration.\n Plan allows you to preview the changes Terraform will make before you apply them.\n Apply makes the changes defined by your plan to create, update, or destroy resources. [...] indicated with the following symbols:  - destroy  Terraform will perform the following actions:   # random_pet.instance will be destroyed  - resource \"random_pet\" \"instance\" { ## ... Plan: 0 to add, 0 to change, 4 to destroy.  \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500  Saved the plan to: tfplan-destroy  To perform exactly these actions, run the following command to apply:  terraform apply \"tfplan-destroy\" $ terraform plan -destroy -out \"tfplan-destroy\" $ [...] $ terraform apply \"tfplan-destroy\" ## ... Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:  - destroy  Terraform will perform the following actions:   # random_pet.instance will be destroyed  - resource \"random_pet\" \"instance\" { ## ... Plan: 0 to add, 0 to change, 4 to destroy.  Do you really want to destroy all resources?  Terraform will destroy all your managed infrastructure, as shown above.  There is",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "terraform init plan apply destroy workflow steps for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2022-07-28T00:00:00+00:00",
+   "word_count": 3306,
+   "rerank_score": 0.7023877,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2022-07-28 (from the page), max age 1460 days (medium)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Create a Terraform plan",
+    "Prerequisites",
+    "Clone the example repository",
+    "Review configuration",
+    "Initialize your configuration",
+    "Create a plan",
+    "Review the plan",
+    "Review plan configuration",
+    "Review planned resource changes",
+    "Review planned values",
+    "Apply a saved plan",
+    "Modify configuration",
+    "Create a new plan",
+    "Review new plan",
+    "Review plan input variables",
+    "Review plan prior_state",
+    "Review plan resource changes",
+    "Clean up infrastructure",
+    "Next steps"
+   ],
+   "excerpt": "Create a Terraform plan The core Terraform workflow consists of three main steps after you have written your Terraform configuration: - Initialize prepares your workspace so Terraform can apply your configuration. - Plan allows you to preview the changes Terraform will make before you apply them. - Apply makes the changes defined by your plan to create, update, or destroy resources. When you provision infrastructure, Terraform creates an execution plan before it applies any changes. Terraform creates the plan by comparing your Terraform configuration to the state of your infrastructure. The execution plan consists of a set of changes that create, update, or destroy resources. You can use the terraform plan command to compare your configuration to your resource's state, review changes before you apply them, or to refresh your workspace's state. Terraform plan supports automation workflows in CI/CD pipelines by guaranteeing that the infrastructure changes Terraform applies match the ones you or your team approve, even if the deploy process completes across different machines or at different times. In this tutorial, you will review how Terraform generates an execution plan, what the plan contains, and the role of the terraform plan command in your Terraform workflow. To do so, you will create and apply a saved Terraform plan, review its contents, and analyze how a plan reflects changes to your configuration. You will also learn how to target specific resources when you create a Terraform plan. Prerequisites You can complete this tutorial using the same workflow with either Terraform"
+  },
+  {
+   "index": 3,
+   "url": "https://blog.devops.dev/understanding-terraform-workflow-plan-apply-and-destroy-75b5f64c58b1",
+   "url_canonical": "https://blog.devops.dev/understanding-terraform-workflow-plan-apply-and-destroy-75b5f64c58b1",
+   "title": "Understanding Terraform Workflow: Plan, Apply, and Destroy",
+   "snippet": "1. Write configration file with . \u00b7 2. init : initialize your Terraform working directory using the terraform init command. \u00b7 3. plan : use the",
+   "domain": "blog.devops.dev",
+   "source": "web_search",
+   "query": "terraform init plan apply destroy workflow steps for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6063825,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://stackoverflow.com/questions/37464875/is-terraform-destroy-needed-before-terraform-apply",
+   "url_canonical": "https://stackoverflow.com/questions/37464875/is-terraform-destroy-needed-before-terraform-apply",
+   "title": "Is terraform destroy needed before terraform apply?",
+   "snippet": "make changes to `.tf` and `.tfvars` files\n   refresh state\n   plan changes\n   review the planned changes\n   apply those changes\n\nIf you wanted to completely destroy that infrastructure you'd use `terraform plan -destroy` to see what Terraform intends to destroy. If you are happy with that you'd then use `terraform destroy` to destroy it. [...] Viewed 23k times \n\nThis question shows research effort; it is useful and clear\n\n 18 \n\nThis question does not show any research effort; it is unclear or not useful\n\nSave this question.\n\n\n\n. \n3.   `apply` - Performs the changes laid out in the plan.\n\nBy executing these 3 commands in sequence terraform will only perform the changes necessary, in the order required, to bring your environments in line with any changes to your terraform file. [...] Add a comment\n\n Reading the current state of any already-existing remote objects to make sure that the Terraform state is up-to-date. b) Comparing the current configuration to the prior state and noting any differences. c) Proposing a set of change actions that should, if applied, make the remote objects match the configuration.\n\n3.   `terraform apply` command executes the actions proposed in a Terraform plan. (you can do an apply without plan however it's not a best practice)",
+   "domain": "stackoverflow.com",
+   "source": "web_search",
+   "query": "terraform init plan apply destroy workflow steps for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3254353,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 51, score 0.325"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+   "title": "terraform plan command reference | Terraform | HashiCorp Developer",
+   "snippet": "| Symbol | Action | Description |\n---\n| `+` | Create | This resource does not currently exist. Terraform will create it. |\n| `-` | Destroy | Terraform will destroy this resource. |\n| `~` | In-place update | Terraform will update this resource without destroying and recreating it. |\n| `-/+` | Replace | Terraform will destroy this resource and then recreate it. |\n\nThe following example shows a plan that creates, deletes, updates, and recreates resources: [...] `Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols: + create ~ update in-place - destroy -/+ destroy and then create replacement Terraform will perform the following actions: # aws_instance.api will be updated in-place ~ resource \"aws_instance\" \"api\" { ~ tags = { + \"Name\" = \"api\" } ##... } # aws_instance.web must be replaced -/+ resource \"aws_instance\" \"web\" { ~ ami = \"ami-02c98622c4c3f017d\" -> [...] - Destroy mode: creates a plan whose goal is to destroy all remote objects that currently exist, leaving an empty Terraform state. It is the same as running `terraform destroy`. Destroy mode can be useful for situations like transient development environments, where the managed objects cease to be useful once the development task is complete.\n  \n  Activate destroy mode using the\n  \n  `-destroy` command line option.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "terraform init plan apply destroy workflow steps for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.37779367,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 51, score 0.378"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands/apply",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands/apply",
+   "title": "terraform apply command reference | Terraform | HashiCorp Developer",
+   "snippet": "Planning Modes: These include `-destroy`, which creates a plan to destroy all remote objects, and `-refresh-only`, which creates a plan to update Terraform state and root module output values.\n Planning Options: These include specifying which resource instances Terraform should replace (`-replace`), setting Terraform input variables (`-var` and `-var-file`), etc.\n\n### Apply Options\n\nThe following options change how the apply command executes and reports on the apply operation. [...] `-auto-approve` - Skips interactive approval of the plan before applying. Terraform ignores this option when you pass a previously-saved plan file. This is because Terraform interprets the act of passing the plan file as the approval. Note that this includes destructive operations such as deleting resources. If you use this option in automation, we recommend you first perform a plan operation and review the proposed changes before you apply them. [...] When you pass a saved plan file to `terraform apply`, Terraform performs the operations in the saved plan without prompting you for confirmation. You may want to use this two-step workflow when running Terraform in automation.\n\nUse `terraform show` to inspect a saved plan file before applying it.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "terraform init plan apply destroy workflow steps for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47373086,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 51, score 0.474"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://developer.hashicorp.com/terraform/cli/run",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/run",
+   "title": "Terraform workflow for provisioning infrastructure | Terraform | HashiCorp Developer",
+   "snippet": "For details, see the `terraform apply` command.\n\n### Destroy\n\nThe `terraform destroy` command destroys all of the resources being managed by the current working directory and workspace, using state data to determine which real world objects correspond to managed resources. Like `terraform apply`, it asks for confirmation before proceeding. [...] A destroy behaves exactly like deleting every resource from the configuration and then running an apply, except that it doesn't require editing the configuration. This is more convenient if you intend to provision similar resources at a later date.\n\nFor details, see the `terraform destroy` command.\n\nEdit this page on GitHub [...] ## Workflows\n\nYou can use Terraform to create, modify, and destroy infrastructure resources to match the desired state described in a Terraform configuration. The Terraform binary includes commands and subcommands for a wide variety of infrastructure lifecycle management actions, but the following commands provide basic provisioning tasks:\n\nAll of these commands require an initialized working directory, and all of them act only upon the currently selected workspace.\n\n### Plan",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "terraform init plan apply destroy workflow steps for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 469,
+   "rerank_score": 0.5565207,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.617; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Terraform workflow for provisioning infrastructure",
+    "Workflows",
+    "Plan",
+    "Apply",
+    "Destroy"
+   ],
+   "excerpt": "Terraform workflow for provisioning infrastructure This topic provides overview information about the Terraform workflow for provisioning infrastructure using the Terraform CLI. Workflows You can use Terraform to create, modify, and destroy infrastructure resources to match the desired state described in a Terraform configuration. The Terraform binary includes commands and subcommands for a wide variety of infrastructure lifecycle management actions, but the following commands provide basic provisioning tasks: All of these commands require an initialized working directory, and all of them act only upon the currently selected workspace. Plan The terraform plan command evaluates a Terraform configuration to determine the desired state of all the resources it declares, then compares that desired state to the real infrastructure objects being managed with the current working directory and workspace. It uses state data to determine which real objects correspond to which declared resources, and checks the current state of each resource using the relevant infrastructure provider's API. Once it has determined the difference between the current state and the desired state, terraform plan presents a description of the changes necessary to achieve the desired state. It does not perform any actual changes to real world infrastructure objects; it only presents a plan for making changes. Plans are usually run to validate configuration changes and confirm that the resulting actions are as expected. However, terraform plan can also save its plan as a runnable artifact, which terraform apply can use to carry out those exact changes. For details, see the terraform plan command. Apply"
+  },
+  {
+   "index": 8,
+   "url": "https://grasp.study/courses/8b567c74-6214-4ed6-a775-65315a5bc3ba/modules/0995b5fb-e76d-48aa-a9fd-df8e3e7d4a7a/lessons/9a2cf642-11dc-4eaf-ac22-ffa76752c4d9",
+   "url_canonical": "https://grasp.study/courses/8b567c74-6214-4ed6-a775-65315a5bc3ba/modules/0995b5fb-e76d-48aa-a9fd-df8e3e7d4a7a/lessons/9a2cf642-11dc-4eaf-ac22-ffa76752c4d9",
+   "title": "Terraform Workflow Fundamentals | Grasp - grasp.study",
+   "snippet": "The goal of this lesson is to master the core Terraform workflow: init , plan , apply , and destroy . We will move beyond just running the commands and dive",
+   "domain": "grasp.study",
+   "source": "web_search",
+   "query": "terraform init plan apply destroy workflow steps for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 1664,
+   "rerank_score": 0.599087,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "The Core Workflow: A Repeatable Cycle",
+    "terraform init: Preparing the Workspace",
+    "terraform plan: The Critical \"Dry Run\"",
+    "Understanding the Plan Output",
+    "Test your understanding!",
+    "Show answer",
+    "terraform apply: Making It Real",
+    "terraform destroy: Tearing It Down",
+    "Hands-on Practice: The Full Cycle",
+    "Conclusion"
+   ],
+   "excerpt": "Hello and welcome back! In our last lesson, you got your hands dirty by writing your first Terraform configuration and using the basic commands to provision and destroy a cloud resource. You saw the init -> plan -> apply sequence in action. Today, we're going to solidify your understanding of this process. The goal of this lesson is to master the core Terraform workflow: init, plan, apply, and destroy. We will move beyond just running the commands and dive deeper into what each one does, why it's important, and how they work together to provide a safe, predictable, and repeatable method for managing infrastructure. A solid grasp of this workflow is fundamental for effective and safe IaC practices, especially when working in a team. The Core Workflow: A Repeatable Cycle The entire process of managing infrastructure with Terraform revolves around a simple, repeatable cycle. You've already experienced it, but let's formalize it. - Write: You author or modify your .tf configuration files to define your desired infrastructure. - Plan: You run terraform plan to see what changes Terraform will make to match your configuration. - Apply: You run terraform apply to execute the planned changes. This cycle is repeated every time you need to make a change. To tear down the infrastructure, you use destroy. Let's look at each command in detail. terraform init: Preparing the Workspace In the last lesson, you ran terraform init to get your project started. This command does more than just download the AWS or"
+  },
+  {
+   "index": 9,
+   "url": "https://www.youtube.com/watch?v=rDZ1bup3vQE",
+   "url_canonical": "https://youtube.com/watch?v=rDZ1bup3vQE",
+   "title": "Terraform Commands | Terraform Plan & Plan out | APPLY | DESTROY",
+   "snippet": "This session explained the terraform command & how and when to use also demonstrated plan and plan out the command.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "terraform init plan apply destroy workflow steps for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://stategraph.com/blog/terraform-fmt",
+   "url_canonical": "https://stategraph.com/blog/terraform-fmt",
+   "title": "What is terraform fmt? Command, Flags, Recursive, and CI",
+   "snippet": "`terraform fmt` handles layout. It rewrites indentation, spacing, alignment, and block structure into canonical format.\n\n`terraform validate` checks whether a configuration is syntactically valid and internally consistent, and that validation requires an initialized working directory with referenced plugins and modules installed.\n\nOne fixes how the code looks. The other checks whether the configuration makes sense. You want both, and neither replaces the other. [...] `terraform fmt` rewrites Terraform configuration files into HashiCorp's canonical format and style, applying a subset of the Terraform language style conventions and minor readability adjustments.\n\nWhat it doesn't do is validate the configuration against provider schemas, check whether the module is internally consistent, or change what `terraform plan` and `terraform apply` will do. It's formatting, not validation. [...] What you'll learn: `terraform fmt` rewrites Terraform configuration files into HashiCorp's style, but doesn't validate provider schemas, check internal consistency, or change how infrastructure behaves. Important flags in real repositories are `-check`, `-diff`, `-write=false`, `-list=false`, and `-recursive`. They turn local formatting into an enforceable workflow. `terraform fmt -check -recursive -diff` is the right CI/CD gate because it fails with a non-zero exit code when files are not",
+   "domain": "stategraph.com",
+   "source": "web_search",
+   "query": "terraform fmt validate configuration syntax checking for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-03-30T00:00:00+00:00",
+   "word_count": 2164,
+   "rerank_score": 0.6780931,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What is terraform fmt? Command, Flags, Recursive, and CI",
+    "How to keep Terraform code reviewable with terraform fmt",
+    "What is terraform fmt?",
+    "What does terraform fmt do?",
+    "terraform fmt flags are what turn it into a workflow",
+    "terraform fmt examples make the command obvious",
+    "terraform fmt -recursive is where most teams trip",
+    "CI is where terraform fmt becomes a contract",
+    "Formatting belongs at the front of the pipeline",
+    "Most terraform fmt failures are mundane and diagnosable",
+    "terraform validate vs. fmt: They solve different problems",
+    "The next problem is not formatting, it's state",
+    "terraform fmt FAQs",
+    "How do I run terraform fmt recursively?",
+    "How do I use terraform fmt in a CI pipeline?",
+    "Does terraform fmt change how my infrastructure behaves?"
+   ],
+   "excerpt": "What is terraform fmt? Command, Flags, Recursive, and CI What you'll learn: terraform fmt rewrites Terraform configuration files into HashiCorp's style, but doesn't validate provider schemas, check internal consistency, or change how infrastructure behaves. Important flags in real repositories are -check, -diff, -write=false, -list=false, and -recursive. They turn local formatting into an enforceable workflow. terraform fmt -check -recursive -diff is the right CI/CD gate because it fails with a non-zero exit code when files are not formatted, does not rewrite them, and can show the exact diff. -recursive matters the moment your repo has modules/ or environment directories, as terraform fmt only processes the current or explicitly targeted directory by default. terraform fmt is not a personal preference. It's the team rule that keeps Terraform code formatted the same way before anyone reviews, plans, or applies it, which means cleaner diffs and fewer pointless review comments. How to keep Terraform code reviewable with terraform fmt Terraform configurations age badly when every engineer formats them differently. The code may still apply, but reviews get noisy, diffs stop being trustworthy, and tiny edits become larger than they should be because nobody agrees on where arguments, nested blocks, and spacing should land. HashiCorp's own style guide exists for that reason, and terraform fmt is the built-in mechanism that applies a subset of those conventions automatically. That is the main job of terraform fmt: It solves the formatting layer, not the correctness layer. This guide covers the terraform fmt command, the flags that change"
+  },
+  {
+   "index": 11,
+   "url": "https://developer.hashicorp.com/terraform/cli/code",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/code",
+   "title": "Format and validate Terraform configuration using the Terraform CLI | Terraform | HashiCorp Developer",
+   "snippet": "The `terraform console` command starts an interactive shell for evaluating Terraform expressions, to quickly verify that a particular resource argument results in the value you expect.\n The `terraform fmt` command automatically rewrites Terraform configuration files to a canonical format and style, so you don't have to waste time making minor adjustments for readability and consistency. The `terraform fmt` command works well as a pre-commit hook in your version control system. [...] The `terraform validate` commands validates the syntax and arguments of the Terraform configuration files in a directory, including argument and attribute names and types for resources and modules. The `plan` and `apply` commands automatically validate a configuration before performing any other work. Running `validate` isn't a crucial part of the core workflow but can be very useful as a pre-commit hook or as part of a continuous integration pipeline. [...] ## Introduction\n\nThe Terraform language is Terraform's primary user interface, and all of Terraform's workflows rely on configurations written in the Terraform language.\n\n## Workflows\n\nTerraform CLI includes several commands to make Terraform code more convenient to work with. You can integrate the following commands into your editing workflow to test expressions and format and validate your configuration syntax:",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "terraform fmt validate configuration syntax checking for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 308,
+   "rerank_score": 0.6780931,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Write and modify Terraform configuration from the CLI",
+    "Introduction",
+    "Workflows"
+   ],
+   "excerpt": "Write and modify Terraform configuration from the CLI This topic provides an overview of the Terraform CLI commands you can use to develop, format, and validate your Terraform configuration. Introduction The Terraform language is Terraform's primary user interface, and all of Terraform's workflows rely on configurations written in the Terraform language. Workflows Terraform CLI includes several commands to make Terraform code more convenient to work with. You can integrate the following commands into your editing workflow to test expressions and format and validate your configuration syntax: - The terraform console command starts an interactive shell for evaluating Terraform expressions, to quickly verify that a particular resource argument results in the value you expect. - The terraform fmt command automatically rewrites Terraform configuration files to a canonical format and style, so you don't have to waste time making minor adjustments for readability and consistency. The terraform fmt command works well as a pre-commit hook in your version control system. - The terraform validate commands validates the syntax and arguments of the Terraform configuration files in a directory, including argument and attribute names and types for resources and modules. The plan and apply commands automatically validate a configuration before performing any other work. Running validate isn't a crucial part of the core workflow but can be very useful as a pre-commit hook or as part of a continuous integration pipeline. - The 0.13upgrade and 0.12upgrade commands modify the configuration files in a Terraform module automatically to help deal with major syntax changes"
+  },
+  {
+   "index": 12,
+   "url": "https://github.com/dflook/terraform-fmt-check",
+   "url_canonical": "https://github.com/dflook/terraform-fmt-check",
+   "title": "GitHub - dflook/terraform-fmt-check: GitHub action to check the formatting of terraform files \u00b7 GitHub",
+   "snippet": "This is one of a suite of Terraform related actions - find them at dflook/terraform-github-actions.\n\nThis action uses the `terraform fmt` command to check that all files in a Terraform configuration directory are in the canonical format. This can be used to check that files are properly formatted before merging.\n\nIf any files are not correctly formatted a failing GitHub check will be added for the file, and the job failed. [...] List of Terraform backend config values, one per line. This is used for discovering the Terraform version to use, if the version is not otherwise specified. See dflook/terraform-version for details.\n  \n  ```\n  with: backend_config: token=${{ secrets.BACKEND_TOKEN }}\n  ```\n  \n  - Type: string\n  - Optional\n- `backend_config_file` [...] List of Terraform backend config files to use, one per line. This is used for discovering the Terraform version to use, if the version is not otherwise specified. See dflook/terraform-version for details. Paths should be relative to the GitHub Actions workspace\n  \n  ```\n  with: backend_config_file: prod.backend.tfvars\n  ```\n  \n  - Type: string\n  - Optional",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "terraform fmt validate configuration syntax checking for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.16603917,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 51, score 0.166"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://medium.com/@shadabansari2615/the-terraform-fmtcommand-a-beginners-guide-24f13e320525",
+   "url_canonical": "https://medium.com/@shadabansari2615/the-terraform-fmtcommand-a-beginners-guide-24f13e320525",
+   "title": "Medium",
+   "snippet": "The `terraform fmt` command automatically formats Terraform configuration files (\u201c.tf\u201d and \u201c.tfvars\u201d) to match the standard style defined by HashiCorp. This includes:\n\n- Proper indentation.\n- Correct alignment of arguments and expressions.\n- Removing unnecessary whitespaces.\n\n## Using `terraform fmt`\n\nHere\u2019s how you can use the command in your projects:\n\n### 1. Format the Current Directory\n\nRun the following command to format all Terraform files in the current directory:\n\n`terraform fmt` [...] `terraform fmt -check`\n\nThis is particularly useful in CI/CD pipelines to enforce style consistency.\n\n### 5. Write Output to a Different Location\n\nUse the `-write=false` flag to see the changes without saving them:\n\n`terraform fmt -write=false`\n\n## Before and After Example\n\nHere\u2019s an example to show how `terraform fmt` improves formatting:\n\nBefore Formatting:\n\n`resource \"aws_instance\" \"example\" { ami= \"ami-123456\" instance_type= \"t2.micro\" tags = { Name= \"example-instance\" } }` [...] # The `terraform fmt`Command: A Beginner's Guide\n\nWhen working with Terraform to manage infrastructure as code, readability and consistency in your `.tf` files are crucial. The `terraform fmt` command is a handy tool that helps you format your Terraform files to follow HashiCorp\u2019s recommended style conventions. In this guide, we\u2019ll explore how to use this command effectively.\n\n## Why Use `terraform fmt`command?",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "terraform fmt validate configuration syntax checking for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5553635,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands/fmt",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands/fmt",
+   "title": "terraform fmt command reference | Terraform | HashiCorp Developer",
+   "snippet": "| `-check` | Checks if the input is formatted. The exit status is `0` if the command's input is properly formatted. Otherwise, the exit status is non-zero, and the command outputs a list of improperly formatted file names. | Optional |\n| `-no-color` | If specified, output won't contain any color. | Optional |\n| `-recursive` | Processes files in subdirectories in addition to the current directory. By default, the command only processes the specified, or current, directory. | Optional | [...] # terraform fmt command\n\nThe `terraform fmt` command formats Terraform configuration file contents so that it matches the canonical format and style. This command applies a subset of the Terraform language style conventions, along with other minor adjustments for readability.\n\n## Introduction\n\nTerraform commands that generate Terraform configuration produce configuration files that conform to the style imposed by `terraform fmt`. Follow this style in your files to ensure consistency. [...] ## Usage\n\nUsage: `terraform fmt [options] [target...]`\n\nBy default, the `terraform fmt` command scans your current directory for configuration files. You can also provide a `target` argument to tell `terraform fmt` to scan:\n\n- A directory\n- A specific file\n- Standard input by supplying a single dash (`-`).\n\nThe `terraform fmt` command accepts the following arguments.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "terraform fmt validate configuration syntax checking for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.51544976,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 51, score 0.515"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://stackoverflow.com/questions/71232303/terraform-validate-to-check-only-for-syntax-and-not-rest-things",
+   "url_canonical": "https://stackoverflow.com/questions/71232303/terraform-validate-to-check-only-for-syntax-and-not-rest-things",
+   "title": "terraform0.12+ - terraform validate to check only for syntax and not rest things - Stack Overflow",
+   "snippet": "currently I am running below shell command\n\n`@if [ -x \"$$(command -v terraform)\" ]; then \\ echo \"==> Checking terraform formatting of files\"; \\ (terraform validate ./test && echo \"Terraform format check passed successfully\") \\ || (echo \"validation failed\" && exit 1); \\ else \\ echo \"No terraform command found\"; \\ exit 1; \\ fi`\n\nhere I dont want to initialize the backend but it seems it does that and I also see error as [...] `? on test/policy.tf line 320: ? 320: module \"service_admin_policy\" { ? ? This module is not yet installed. Run \"terraform init\" to install all ? modules required by this configuration. terraform version = 1.1.6`\n\nusing terraform validate I just want to check if the .tf files in a directory are just syntactically correct like braces missing and comma kind of stuff. any help on how I can ignore these errors.",
+   "domain": "stackoverflow.com",
+   "source": "web_search",
+   "query": "terraform fmt validate configuration syntax checking for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27503404,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 51, score 0.275"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://dev.to/lechnerc77/terraform-lets-keep-the-quality-up-1abg",
+   "url_canonical": "https://dev.to/lechnerc77/terraform-lets-keep-the-quality-up-1abg",
+   "title": "Terraform - Let's keep the quality up! - DEV Community",
+   "snippet": "As for the formatting the Terraform CLI got us covered via the command `terraform validate`. In contrast to `terraform fmt` this command has some prerequisites before being applicable namely you must have a initialized workspace. The backend configuration can be omitted. Before executing the validation, you must therefore execute the following command in the directory where your Terraform configuration is located:\n\n`terraform init -backend=false` [...] As an example we use GitHub Actions to ensure that whenever a pull request is created the Terraform scripts are checked for proper formatting. If this is not the case we let the pipeline fail. For that we create a GitHub Action that is triggered by a PR and basically does two things:\n\n1. Check which directories contain changed files\n2. Run the `terraform fmt` command on these directories to check if the formatting is correct\n\nThe GitHub Action workflow looks like this: [...] This will check the syntax of the Terraform scripts in the directory it is executed in and will return errors if there are any. From a automation perspective it is great that the command can return the result of the validation in a machine-readable format namely JSON by using the `-json` flag.\n\n> Note - You can find more information about the command and in particular the fields of the JSON object in the official documentation.",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "terraform fmt validate configuration syntax checking for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.35400915,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 51, score 0.354"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands/validate",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands/validate",
+   "title": "terraform validate command reference | Terraform | HashiCorp Developer",
+   "snippet": "## Introduction\n\nValidate runs checks that verify whether a configuration is syntactically valid and internally consistent, regardless of any provided variables or existing state. It is thus primarily useful for general verification of reusable modules, including correctness of attribute names and value types.\n\nIt is safe to run this command automatically, for example as a post-save check in a text editor or as a test step for a reusable module in a CI system. [...] Validation requires an initialized working directory with any referenced plugins and modules installed. To initialize a working directory for validation without accessing any configured backend, use:\n\n`$ terraform init -backend=false`\n\nTo verify the configuration in the context of a particular run (a particular target workspace, input variable values, etc), use the `terraform plan` command instead, which includes an implied validation check.\n\n## Usage\n\nUsage: `terraform validate [options]` [...] # terraform validate command\n\nThe `terraform validate` command validates the configuration files in a directory. It does not validate remote services, such as remote state or provider APIs.\n\n## Introduction",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "terraform fmt validate configuration syntax checking for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 1520,
+   "rerank_score": 0.55912215,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.618; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "terraform validate command",
+    "Introduction",
+    "Usage",
+    "JSON Output Format",
+    "Source Position",
+    "Expression Value"
+   ],
+   "excerpt": "terraform validate command The terraform validate command validates the configuration files in a directory. It does not validate remote services, such as remote state or provider APIs. Introduction Validate runs checks that verify whether a configuration is syntactically valid and internally consistent, regardless of any provided variables or existing state. It is thus primarily useful for general verification of reusable modules, including correctness of attribute names and value types. It is safe to run this command automatically, for example as a post-save check in a text editor or as a test step for a reusable module in a CI system. Validation requires an initialized working directory with any referenced plugins and modules installed. To initialize a working directory for validation without accessing any configured backend, use: $ terraform init -backend=false To verify the configuration in the context of a particular run (a particular target workspace, input variable values, etc), use the terraform plan command instead, which includes an implied validation check. Usage Usage: terraform validate [options] This command accepts the following options: - -var 'NAME=VALUE' - Sets a value for a single input variable declared in the root module of the configuration. Use this option multiple times to set more than one variable. Refer to Input Variables on the Command Line for more information. - -var-file=FILENAME - Sets values for potentially many input variables declared in the root module of the configuration, using definitions from a .tfvars file. Use this option multiple times to include values from more than one"
+  },
+  {
+   "index": 18,
+   "url": "https://notes.kodekloud.com/docs/Terraform-On-Azure/Terraform-CLI/Terraform-Validate-and-fmt/page",
+   "url_canonical": "https://notes.kodekloud.com/docs/Terraform-On-Azure/Terraform-CLI/Terraform-Validate-and-fmt/page",
+   "title": "Terraform Validate and fmt - KodeKloud",
+   "snippet": "This lesson explains how to use terraform validate and terraform fmt to catch configuration errors early and enforce consistent HCL (HashiCorp Configuration",
+   "domain": "notes.kodekloud.com",
+   "source": "web_search",
+   "query": "terraform fmt validate configuration syntax checking for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-07-31T00:00:00+00:00",
+   "word_count": 544,
+   "rerank_score": 0.58721006,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Overview",
+    "terraform validate \u2014 static validation (syntax + provider schema)",
+    "terraform fmt \u2014 enforce consistent HCL formatting",
+    "Quick reference",
+    "Best practices",
+    "Links and references"
+   ],
+   "excerpt": "This lesson explains how to use terraform validate and terraform fmt to catch configuration errors early and enforce consistent HCL (HashiCorp Configuration Language) formatting. Overview - terraform validate performs static validation of Terraform configuration files. When run after terraform init, it loads provider schemas and checks configuration structure and types against those schemas. - terraform fmt reformats HCL files to the canonical style defined by HashiCorp. It changes only formatting (whitespace, indentation) and does not alter any configuration logic. Both commands are fast and lightweight and are ideal for local development checks and CI pipelines. terraform validate \u2014 static validation (syntax + provider schema) terraform validate parses your configuration, checks HCL syntax, and \u2014 if you previously ran terraform init \u2014 uses provider schemas to validate resource and argument names and types. Important: run terraform init first so Terraform can download provider plugins and schema information. Without initialization, terraform validate still checks basic HCL syntax but may not catch provider-specific schema errors. Example: an Azure Storage Account resource with a subtle argument-name typo account_replication_type (singular). The typo results in a missing required argument plus an unsupported unexpected argument. After running terraform init and terraform validate, Terraform will detect both issues and report file/line numbers with suggestions: terraform validate: - Validates HCL syntax and configuration structure. - When initialized, validates against provider schemas (argument names, types, required fields). - Does not make API calls to create or modify cloud resources \u2014 no infrastructure changes. - Excellent to use in pre-commit hooks"
+  },
+  {
+   "index": 19,
+   "url": "https://www.youtube.com/watch?v=o6u72Z7yhBU",
+   "url_canonical": "https://youtube.com/watch?v=o6u72Z7yhBU",
+   "title": "Format and Validate Terraform Configuration - YouTube",
+   "snippet": "This tutorial covers essential Terraform commands like terraform fmt and terraform validate, ensuring your code adheres to best practices",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "terraform fmt validate configuration syntax checking for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://stategraph.com/blog/terraform-commands-cheat-sheet",
+   "url_canonical": "https://stategraph.com/blog/terraform-commands-cheat-sheet",
+   "title": "Terraform commands cheat sheet: from first init to state management",
+   "snippet": "| terraform plan | Shows proposed changes without applying them, while -out saves a plan file | Read only | Only with -out |\n| terraform apply | Applies changes to real infrastructure, while -auto-approve skips confirmation | Writes | Yes |\n| terraform destroy | Destroys all infrastructure managed by the current configuration | Writes | Yes |\n| terraform output | Prints output values from current state, and -json returns JSON format | Read only | No | [...] | Command | What it does | Touches state | Locks state |\n------|\n| terraform init | Initializes working directory, installs providers and modules, and applies backend settings | No | No |\n| terraform validate | Checks configuration files for syntax errors and internal consistency | No | No |\n| terraform fmt | Formats tf files to canonical style, while -recursive covers subdirectories | No | No | [...] terraform apply executes the plan. Without a saved plan file, it runs a new plan and asks for confirmation before proceeding. The -auto-approve flag skips that confirmation, which is standard in automated pipelines but worth using carefully in interactive sessions.\n\n#### Observation\n\nApply is the command that writes to state. Everything else in this section is preparation. Apply is the moment Terraform commits.\n\n## State commands",
+   "domain": "stategraph.com",
+   "source": "web_search",
+   "query": "terraform workflow commands quick reference cheatsheet for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46993434,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 51, score 0.470"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://spacelift.io/blog/terraform-commands-cheat-sheet",
+   "url_canonical": "https://spacelift.io/blog/terraform-commands-cheat-sheet",
+   "title": "Terraform Cheat Sheet - 28 Terraform CLI Commands & Examples",
+   "snippet": "1. Get help\n2. Show your Terraform version\n3. Format your Terraform code\n4. Initialize your directory\n5. Download and install modules\n6. Validate your Terraform code\n7. Test your configuration\n8. Plan your infrastructure\n9. Deploy your infrastructure\n10. Destroy your infrastructure\n11. \u2018Taint\u2019 or \u2018untaint\u2019 your resources\n12. Refresh the state file\n13. View your state file\n14. Manipulate your state file\n15. Import existing Infrastructure into your Terraform state\n16. Get provider information [...] With the Terraform CLI, you also have the ability to check outputs, do state-related operations, and even test different expressions.\n ### What order should I run Terraform commands in?\n\n  A typical Terraform CLI workflow is: terraform init, then optionally terraform fmt and terraform validate, followed by terraform plan and terraform apply. Use terraform destroy only when you want to remove managed infrastructure.\n ### What\u2019s the difference between terraform plan and terraform apply? [...] `terraform apply -lock=false` \u2014 Do not hold a state lock during the Terraform apply operation. Use with caution if other engineers might run concurrent commands against the same workspace.\n\n`terraform apply -parallelism=` \u2014 Specify the number of operations run in parallel.\n\n`terraform apply -var=\"environment=dev\"` \u2014 Pass in a variable value.\n\n`terraform apply -var-file=\"varfile.tfvars\"` \u2014 Pass in variables contained in a file.",
+   "domain": "spacelift.io",
+   "source": "web_search",
+   "query": "terraform workflow commands quick reference cheatsheet for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-03-13T00:00:00+00:00",
+   "word_count": 2586,
+   "rerank_score": 0.5278769,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Terraform commands cheat sheet",
+    "Get help",
+    "Show your Terraform version",
+    "Format your Terraform code",
+    "Initialize your directory",
+    "Download and install modules",
+    "Validate your Terraform code",
+    "Test your configuration",
+    "Plan your infrastructure",
+    "Deploy your infrastructure",
+    "Destroy your infrastructure",
+    "\u2018Taint\u2019 or \u2018untaint\u2019 your resources",
+    "Refresh the state file",
+    "View your state file",
+    "Manipulate your state file",
+    "Import existing infrastructure into your Terraform state",
+    "Download Terraform Cheat Sheet for Free",
+    "Get provider information",
+    "Manage your workspaces",
+    "View your outputs",
+    "Release a lock on your workspace",
+    "Log in and out to a remote host (HCP Terraform / Terraform Cloud)",
+    "Produce a dependency diagram",
+    "Test your expressions",
+    "Switch working directory",
+    "Shell tab-completion",
+    "Why use Spacelift with Terraform?",
+    "Key points",
+    "Manage Terraform Better with Spacelift",
+    "Terraform CLI Commands Cheatsheet"
+   ],
+   "excerpt": "Sometimes you just want to get straight to the commands you need for a particular tool, without having to trawl through all the documentation. In this post, we\u2019ll highlight the most commonly used commands in the Terraform CLI so you can get straight into action without the pain! You will also find a Terraform Cheat Sheet PDF for download here. This Terraform command reference guide was tested against Terraform CLI 1.14.x. Most commands have been stable since Terraform 1.0, so they should work with any recent 1.x release. Terraform is updated frequently \u2013 check the official releases page for the latest version. Newer minor or patch versions are designed to be backward compatible with existing 1.x configurations. You can get the latest version of Terraform here. Note: HashiCorp moved future Terraform releases from MPL 2.0 to the Business Source License 1.1 (BSL, also called BUSL) in August 2023. OpenTofu is an open-source fork based on Terraform 1.5.6 and is designed to be largely compatible with existing Terraform workflows. Terraform commands cheat sheet Get help terraform -help \u2014 Get a list of available commands for execution with descriptions. Can be used with any other subcommand to get more information. terraform fmt -help \u2014 Display help options for the fmt command. Show your Terraform version terraform version \u2014 Show the current version of your Terraform and notifies you if there is a newer version available for download. Format your Terraform code This should be the first command you run after creating your"
+  },
+  {
+   "index": 22,
+   "url": "https://www.itwonderlab.com/terraform-cheat-sheet",
+   "url_canonical": "https://itwonderlab.com/terraform-cheat-sheet",
+   "title": "Terraform and OpenTofu Cheat Sheet: Commands and HCL Syntax",
+   "snippet": "A quick reference of the most used Terraform and OpenTofu commands (init, plan, apply, state, import, workspace) and HCL syntax,",
+   "domain": "itwonderlab.com",
+   "source": "web_search",
+   "query": "terraform workflow commands quick reference cheatsheet for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2546878,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 51, score 0.255"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://github.com/atulkamble/Terraform-Cheat-Sheet/blob/main/README.md",
+   "url_canonical": "https://github.com/atulkamble/Terraform-Cheat-Sheet/blob/main/README.md",
+   "title": "terraform-cheat-sheet/README.md at main - GitHub",
+   "snippet": "Terraform Cheatsheet (Commands, Codes & Steps). A fast, practical reference for everyday Terraform work \u2014 installation, init \u2192 plan \u2192 apply workflow,",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "terraform workflow commands quick reference cheatsheet for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40443742,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 51, score 0.404"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://www.skillveris.com/study-notes/terraform-iac/terraform-quick-reference",
+   "url_canonical": "https://skillveris.com/study-notes/terraform-iac/terraform-quick-reference",
+   "title": "Terraform Quick Reference \u2014 Study Notes | SkillVeris",
+   "snippet": "A condensed cheat sheet of the most-used Terraform CLI commands, HCL syntax patterns, and meta-arguments for fast lookup during real work.",
+   "domain": "skillveris.com",
+   "source": "web_search",
+   "query": "terraform workflow commands quick reference cheatsheet for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.16122806,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 51, score 0.161"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands",
+   "title": "Terraform CLI overview | Terraform | HashiCorp Developer",
+   "snippet": "Usage: terraform [global options]  [args]  The available commands for execution are listed below. The primary workflow commands are given first, followed by less common or more advanced commands.  Main commands:  init Prepare your working directory for other commands  validate Check whether the configuration is valid  plan Show changes required by the current configuration  apply Create or update infrastructure  destroy Destroy previously-created infrastructure  All other commands:  console Try [...] are listed below. The available commands for execution are listed below.The available commands for execution are listed below.The primary workflow commands are given first, followed by The primary workflow commands are given first, followed byThe primary workflow commands are given first, followed byless common or more advanced commands. less common or more advanced commands.less common or more advanced commands.  Main commands: Main commands:Main commands:  init Prepare your working directory [...] working directory for other commands  init Prepare your working directory for other commands  init Prepare your working directory for other commands  validate Check whether the configuration is valid  validate Check whether the configuration is valid  validate Check whether the configuration is valid  plan Show changes required by the current configuration  plan Show changes required by the current configuration  plan Show changes required by the current configuration  apply Create or update",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "terraform workflow commands quick reference cheatsheet for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 974,
+   "rerank_score": 0.5993685,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Terraform CLI Overview",
+    "Introduction",
+    "Switching working directory with -chdir",
+    "Shell Tab-completion",
+    "Upgrade and Security Bulletin Checks"
+   ],
+   "excerpt": "Terraform CLI Overview This topic provides an overview of the Terraform command line interface. Hands-on: Try the Terraform: Get Started tutorials. Introduction The command line interface to Terraform is the terraform command, which accepts a variety of subcommands such as terraform init or terraform plan. We refer to the terraform command line tool as \"Terraform CLI\" elsewhere in the documentation. This terminology is often used to distinguish it from other components you might use in the Terraform product family, such as HCP Terraform or the various Terraform providers, which are developed and released separately from Terraform CLI. To view a list of the commands available in your current Terraform version, run terraform with no additional arguments: Usage: terraform [global options] <subcommand> [args] The available commands for execution are listed below. The primary workflow commands are given first, followed by less common or more advanced commands. Main commands: init Prepare your working directory for other commands validate Check whether the configuration is valid plan Show changes required by the current configuration apply Create or update infrastructure destroy Destroy previously-created infrastructure All other commands: console Try Terraform expressions at an interactive command prompt fmt Reformat your configuration in the standard style force-unlock Release a stuck lock on the current workspace get Install or upgrade remote Terraform modules graph Generate a Graphviz graph of the steps in an operation import Associate existing infrastructure with a Terraform resource login Obtain and save credentials for a remote host logout Remove locally-stored credentials for a remote"
+  },
+  {
+   "index": 26,
+   "url": "https://www.whizlabs.com/blog/terraform-cheat-sheet",
+   "url_canonical": "https://whizlabs.com/blog/terraform-cheat-sheet",
+   "title": "Terraform Cheat Sheet - Whizlabs Blog",
+   "snippet": "1. Terraform CLI Help \u00b7 2. Show Version Command \u00b7 3. Initialise Infrastructure Commands \u00b7 4. Get Commands \u00b7 5. Provision Infrastructure Commands \u00b7 6. Terraform",
+   "domain": "whizlabs.com",
+   "source": "web_search",
+   "query": "terraform workflow commands quick reference cheatsheet for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.13655108,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 51, score 0.137"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://www.etsy.com/uk/listing/4543402129/terraform-cheat-sheet-core-workflow",
+   "url_canonical": "https://etsy.com/uk/listing/4543402129/terraform-cheat-sheet-core-workflow",
+   "title": "Terraform Cheat Sheet | Core Workflow, Blocks, State and Modules ...",
+   "snippet": "Linux Cheat Sheet PDF | 25 Pages of Linux Commands & DevOps Quick Reference.",
+   "domain": "etsy.com",
+   "source": "web_search",
+   "query": "terraform workflow commands quick reference cheatsheet for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27920455,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 51, score 0.279"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://blog.matrixpost.net/cheat-sheet-git-terraform",
+   "url_canonical": "https://blog.matrixpost.net/cheat-sheet-git-terraform",
+   "title": "Cheat Sheet \u2013 Git & Terraform - blog.matrixpost.net",
+   "snippet": "This cheat sheet provides a quick reference for commonly used Git and Terraform CLI commands, covering repository management,",
+   "domain": "blog.matrixpost.net",
+   "source": "web_search",
+   "query": "terraform workflow commands quick reference cheatsheet for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.16067418,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 51, score 0.161"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://medium.com/@mariammbello/terraform-beginner-cheat-sheet-understanding-the-basics-and-structure-881a496d6211",
+   "url_canonical": "https://medium.com/@mariammbello/terraform-beginner-cheat-sheet-understanding-the-basics-and-structure-881a496d6211",
+   "title": "Terraform Beginner Cheat sheet: Understanding the Basics and ...",
+   "snippet": "The key to mastering Terraform is understanding its core file structure and building blocks. This cheatsheet is designed for beginners to guide",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "terraform workflow commands quick reference cheatsheet for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40147716,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 51, score 0.401"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://medium.com/@piyushkumar3318/the-most-common-terraform-mistakes-and-how-to-avoid-them-c374f47323af",
+   "url_canonical": "https://medium.com/@piyushkumar3318/the-most-common-terraform-mistakes-and-how-to-avoid-them-c374f47323af",
+   "title": "Medium",
+   "snippet": "Here are the top mistakes I see engineers and teams make, with fixes for each.\n\n## 1. Storing State Files Locally\n\n- Mistake: Keeping `terraform.tfstate` on your laptop or committing it to Git.\n- Impact: Lost state, security leaks, overwritten changes.\n- Fix: Always use remote backends (S3 + DynamoDB lock, GCS, Azure Blob, Terraform Cloud).\n\n## 2. Hardcoding Values Instead of Using Variables [...] - Mistake: Writing region, AMI IDs, or instance types directly in `.tf` files.\n- Impact: No reusability, painful updates across environments.\n- Fix: Use variables and `terraform.tfvars`.\n\n## 3. Not Understanding State Drift\n\n- Mistake: Making manual infra changes outside Terraform.\n- Impact: Terraform overwrites or deletes those changes later.\n- Fix: Run `terraform plan` often, avoid \u201cclick ops,\u201d and update state via code or `terraform import`.\n\n## 4. Mixing All Environments in One State File [...] - Mistake: One big `main.tf` handling dev, stage, and prod.\n- Impact: A mistake in dev may break prod.\n- Fix: Separate state files per environment, use workspaces or directories.\n\n## 5. Overusing Provisioners\n\n- Mistake: Using `local-exec` or `remote-exec` for configuration tasks.\n- Impact: Not idempotent, hard to debug.\n- Fix: Use Ansible/Chef for config, or cloud-init for VM bootstrap.\n\n## 6. Not Pinning Provider or Module Versions",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "common terraform apply mistakes state file issues for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.09562799,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 51, score 0.096"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://oneuptime.com/blog/post/2026-02-12-terraform-state-conflicts-locking-issues/view",
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-12-terraform-state-conflicts-locking-issues/view",
+   "title": "How to Handle Terraform State Conflicts and Locking Issues",
+   "snippet": "Don't put all your infrastructure in one state file. Split by environment, service, or team:\n\n```\n# Each environment has its own state terraform { backend \"s3\" { bucket = \"mycompany-terraform-state\" key = \"production/networking/terraform.tfstate\" # Unique per config region = \"us-east-1\" use_lockfile = true } }\n```\n\nSmaller state files mean smaller blast radius. If one state file has a problem, it doesn't affect everything else.\n\n### Regular State Backups [...] ## Wrapping Up\n\nState management is the unglamorous but critical part of Terraform. Set up S3 versioning and state locking from day one. Use CI/CD to serialize operations. Split state files by environment and service. And when things do go wrong - because they will - approach recovery methodically. Check the lock, check the state, refresh from reality, and only force-unlock or manually edit state as a last resort. The worst thing you can do is panic and start making random changes. [...] After restoring, run `terraform plan` to see if the state matches reality. You may need to run a refresh to pick up changes that happened between the backup and now.\n\n## Preventing State Problems\n\n### Use CI/CD Pipelines\n\nDon't let developers run `terraform apply` from their laptops. Use a CI/CD pipeline that:\n\n Serializes all Terraform operations\n Runs plan as a PR check\n Applies only after review and merge\n Keeps an audit trail of all changes\n\n### Separate State Files",
+   "domain": "oneuptime.com",
+   "source": "web_search",
+   "query": "common terraform apply mistakes state file issues for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.11259057,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 51, score 0.113"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://dev.to/mediocredevops/terraform-state-nightmare-25b0",
+   "url_canonical": "https://dev.to/mediocredevops/terraform-state-nightmare-25b0",
+   "title": "Terraform State Nightmare - DEV Community",
+   "snippet": "Modified the `lineage` parameter in the tfstate file to match the file which terraform created in the s3 bucket. And that was it. Terraform agreed that the file was up to its standards and it got all the resources intact.\n\n### Takeaways from this.\n\n- Always enable object versioning in your S3 Bucket or object storage.\n- Always backup your state files.\n- Always try all sort of combinations when it comes to terraform, there is a workaround hidden almost somewhere. [...] Today my colleague and I were working on creating an S3 backend, but due to a `Resource Error` which was probably not caused by the state file we tried to do a `terraform init` but accidentally did a `terraform init -reconfigure`, instead of a `terraform init -migrate-state`(Mistakes happen, we're humans). Luckily the state file was backed up. Now I want to also document the steps taken here and what failed.\n\n> Disclaimer: I'm new to terraform, the following is my personal experience. [...] - We tried to upload the state file to S3 and tried to do `terraform init -migrate-state`(Spoiler Alert: It didn't work). Terraform just closed its eyes and was like I don't see the resources.\n- We tried switching back to local backend, but the statefile there too didn't work, we even replaced `.terraform/terraform.tfstate`\n- When we did a `terraform apply -state=backed.tfstate` it did recognize our resources, so we knew there was hope.",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "common terraform apply mistakes state file issues for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.0755372,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 51, score 0.076"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://aws.plainenglish.io/our-terraform-state-got-corrupted-infrastructure-was-unmanageable-ce0ea6fbef41",
+   "url_canonical": "https://aws.plainenglish.io/our-terraform-state-got-corrupted-infrastructure-was-unmanageable-ce0ea6fbef41",
+   "title": "Medium",
+   "snippet": "- CloudTrail for recent Terraform operations\n- Jenkins for running jobs\n- State file integrity before unlockingMistake #3: Version inconsistency across teamEveryone had different Terraform versions. Some 1.3.x, some 1.5.x.Terraform state format changes between versions. Mixing versions corrupts state.Mistake #4: No disaster recovery planWe had no runbook for:\n- State corruption\n- State loss\n- Lock failures [...] Corrupted state data.\n\nThose three words will haunt me forever.\n\n\u201cMaybe the state file is just\u2026 cached weirdly?\u201d Junior dev suggested.\n\nI pulled the state file from S3 directly.\n\nOpened it.\n\nJSON. Looked fine. 4,387 lines. All our resources. EC2, RDS, VPCs, everything.\n\nBut Terraform said it was corrupted.\n\nI did what any rational engineer does when panicking: I Googled \u201cterraform state corrupted how to fix.\u201d\n\nFirst result: \u201cDon\u2019t manually edit the state file.\u201d [...] The network disconnect happened during a write to S3. The state file was left in an inconsistent state \u2014 half-updated.\n\nTerraform has built-in protection against this. It\u2019s called state locking.\n\nWe disabled that protection when we ran `force-unlock`.\n\n## The Recovery: How We Unfucked Everything\n\nStep 1: Stop making it worse\n\nFirst rule of holes: when you\u2019re in one, stop digging.\n\n- No more Terraform commands\n- No manual AWS console changes\n- No \u201clet me just try one thing\u201d",
+   "domain": "aws.plainenglish.io",
+   "source": "web_search",
+   "query": "common terraform apply mistakes state file issues for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.09502164,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 51, score 0.095"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://encore.dev/articles/terraform-state-lock-error",
+   "url_canonical": "https://encore.dev/articles/terraform-state-lock-error",
+   "title": "Fixing Terraform State Lock Errors: How to Diagnose and Resolve Lock Issues \u2013 Encore",
+   "snippet": "What causes state locks and how to resolve them\n\nState lock errors are one of the most common Terraform issues, and they're a direct consequence of the state-file architecture. This guide covers how to fix them, when `force-unlock` is safe, and how to prevent them in CI/CD. Infrastructure-from-code tools like Encore avoid this entirely by not using state files, but if you're working within Terraform today, here's how to get unblocked.\n\nThe error typically looks like: [...] State file versioning. Always enable versioning on your state backend (S3 bucket versioning, GCS object versioning). This won't prevent locks, but it gives you a recovery path when things go wrong.\n\nSmaller blast radius. Split large Terraform configurations into smaller, independent workspaces. Fewer resources per state file means shorter apply times, which means a smaller window for lock collisions and interrupted operations. [...] Terraform uses a state file to track the mapping between your HCL configuration and real infrastructure resources. When you run `plan`, `apply`, or `destroy`, Terraform writes to this file. The state lock prevents two operations from modifying the state file simultaneously, which would corrupt it and potentially leave resources in an inconsistent state.",
+   "domain": "encore.dev",
+   "source": "web_search",
+   "query": "common terraform apply mistakes state file issues for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.11993307,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 51, score 0.120"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://woodruff.dev/blog/terraform-troubleshooting-fixing-fails-errors-and-cloud-chaos",
+   "url_canonical": "https://woodruff.dev/blog/terraform-troubleshooting-fixing-fails-errors-and-cloud-chaos",
+   "title": "Terraform Troubleshooting: Fixing Fails, Errors, and Cloud Chaos | Chris Woody Woodruff",
+   "snippet": "### Why?\n\n`terraform plan` shows what Terraform intends to do before applying changes. This helps you catch:\n\n- Unintended deletions (Terraform thinks a resource no longer exists).\n- Configuration issues (Invalid syntax, missing variables, etc.).\n- Dependency problems (Resources out of order).\n\n### Example: Running Terraform Plan\n\n`terraform plan`\n\nIf Terraform shows unexpected deletions, check if the state file is out of sync. [...] Fix: If Terraform wants to delete something that still exists, import it back into state:\n\n`terraform import azurerm_storage_account.example /subscriptions/xxxx/resourceGroups/myRG/providers/Microsoft.Storage/storageAccounts/mystorage`\n\nProblem solved!\n\n## 2. State File Conflicts? Lock It Down!\n\nTerraform\u2019s state file (`terraform.tfstate`) tracks everything about your infrastructure. If multiple people or processes modify it at the same time, you get conflicts like this: [...] `Error: Error acquiring the state lock`\n\n### Fix: Use Remote State with Locking\n\nUsing local state in a team environment is asking for trouble. Instead, store Terraform state remotely in Azure Blob Storage, AWS S3, or Terraform Cloud.\n\n#### Example: Remote State with Azure\n\n`terraform { backend \"azurerm\" { resource_group_name = \"myRG\" storage_account_name = \"mystorage\" container_name = \"tfstate\" key = \"terraform.tfstate\" } }`",
+   "domain": "woodruff.dev",
+   "source": "web_search",
+   "query": "common terraform apply mistakes state file issues for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.09391892,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 51, score 0.094"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/configuration-language/troubleshooting-workflow",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/configuration-language/troubleshooting-workflow",
+   "title": "Troubleshoot Terraform | Terraform | HashiCorp Developer",
+   "snippet": "2. State errors: The Terraform state file stores information on provisioned resources. It maps resources to your configuration and tracks all associated metadata. If state is out of sync, Terraform may destroy or change your existing resources. After you rule out configuration errors, review your state. Ensure your configuration is in sync by refreshing, importing, or replacing resources. [...] There are four potential types of issues that you could experience with Terraform: language, state, core, and provider errors. Starting from the type of error closest to the user: [...] 3. Core errors: The Terraform core application contains all the logic for operations. It interprets your configuration, manages your state file, constructs the resource dependency graph, and communicates with provider plugins. Errors produced at this level may be a bug. Later in this tutorial, you will learn best practices for opening a GitHub issue for the core development team.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "common terraform apply mistakes state file issues for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36772484,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 51, score 0.368"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://discuss.hashicorp.com/t/apply-previous-state-file-or-undo-plan/57833",
+   "url_canonical": "https://discuss.hashicorp.com/t/apply-previous-state-file-or-undo-plan/57833",
+   "title": "Apply previous state file or undo plan - Terraform - HashiCorp Discuss",
+   "snippet": "state and put the remote resources back to whats in the previously cached state file&lt;/li&gt; &lt;/ol&gt; &lt;p&gt;I dont have an issue with the state file collection\\\\cacheing but i have a couple of issues with the approach:&lt;/p&gt; &lt;ul&gt; &lt;li&gt;Cant seem to tell terraform to just apply whats in the state file&lt;/li&gt; &lt;li&gt;Terraform seems to require the local .tf files which potentially in this case has an issue so it needs to ignore these files and just apply whats in the [...] cases but there are some situations where it will not work. For example, if the latest commit added an entirely new provider and a resource for that provider, switching back to the old configuration will remove both the resource and the provider configuration, and so Terraform won\u2019t have the provider settings needed to destroy the remote object. There are other similar situations where rolling back will remove information Terraform would need to plan or apply. You should expect the rollback to [...] For example, if Terraform proposes to destroy an object and create a new replacement, there isn\u2019t any way to roll that back; the closest appropriation would be to again destroy the object and create a new one that is configured similarly to the original, but it would still not actually be the original object.&lt;/p&gt; &lt;p&gt;Instead when using Terraform it\u2019s more common to roll &lt;em&gt;forward&lt;/em&gt; by correcting whatever made the apply fail and then planning and applying again. One",
+   "domain": "discuss.hashicorp.com",
+   "source": "web_search",
+   "query": "common terraform apply mistakes state file issues for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3738078,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 51, score 0.374"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands/apply",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands/apply",
+   "title": "terraform apply command reference | Terraform | HashiCorp Developer",
+   "snippet": "Your infrastructure may be in an invalid state after a Terraform apply operation fails. Terraform does not automatically roll back a partially-completed apply. After you resolve the error, you must apply your configuration again to update your infrastructure to the desired state.\n\n## Examples\n\nThe following examples show how to use the `terraform apply` command for common use cases.\n\n### Pass values to input variables\n\nThe following command sets the `env` input variable to `prod` at runtime: [...] When Terraform or a Terraform provider encounters an error during an apply step, it performs the following steps:\n\n1. Logs the error and reports it to the console.\n2. Updates the state file with any changes to your resources.\n3. Unlocks the state file.\n4. Exits the apply operation. [...] For configurations using the `local` backend only, `terraform apply` also accepts the legacy options `-state`, `-state-out`, and `-backup`.\n\n## Passing a Different Configuration Directory\n\nTerraform v0.13 and earlier also accepted a directory path in place of the plan file argument to `terraform apply`, in which case Terraform would use that directory as the root module instead of the current working directory.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "common terraform apply mistakes state file issues for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://developer.hashicorp.com/terraform/cli/commands/apply (query 'terraform init plan apply destroy workflow steps for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://www.reddit.com/r/Terraform/comments/170f80b/terraform_state_error_beginner",
+   "url_canonical": "https://reddit.com/r/Terraform/comments/170f80b/terraform_state_error_beginner",
+   "title": "Terraform state error - beginner - Reddit",
+   "snippet": "I'm encountering a problem now whereby I am getting the following error when I run terraform apply. I have checked and double checked the",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "common terraform apply mistakes state file issues for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3118254,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 51, score 0.312"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://www.devopsschool.com/tutorials/terraform-lab-azure-hands-on-terraform-modules",
+   "url_canonical": "https://devopsschool.com/tutorials/terraform-lab-azure-hands-on-terraform-modules",
+   "title": "Terraform Lab \u2013 Azure Hands-On \u2013 Terraform Modules \u2013 Tutorials",
+   "snippet": "1. Start in `labs/07-environments/environments/dev` and copy `terraform.tfvars.example` to `terraform.tfvars`.\n2. Run the standard workflow from dev/; observe `rg-tfmod-dev` and `vm-tfmod-dev`.\n3. Independently change into `../prod`; copy its `.example` file and run its own `init` and `plan`.\n4. Compare the distinct environment names, address spaces, module `source = \"../../modules/linux-vm\"`, and separate state paths. [...] `cd labs/04-validation-sensitive cp terraform.tfvars.example terraform.tfvars export TF_VAR_training_secret=\"throwaway-training-value\" terraform init && terraform validate && terraform plan # After optional terraform apply: terraform output redacted_demo terraform output -raw redacted_demo # Explicitly prints ONLY disposable demo data.`\n\n## Module 4 \u2014 Reusable Modules in Practice [...] 1. Compare Lab 05 and Lab 06. The child module stays the same; only two independent module calls and root outputs change.\n2. Run the workflow, and check that the plan creates three shared network resources plus two resources inside each VM module: seven Azure resources total.\n3. After apply, run `terraform output vm_names` and `terraform output private_ips`.\n4. Check state addresses under `module.app.` and `module.worker.`.",
+   "domain": "devopsschool.com",
+   "source": "web_search",
+   "query": "terraform workflow hands on lab demo project for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.22018348,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 51, score 0.220"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://www.udemy.com/course/terraform-for-beginners-with-labs",
+   "url_canonical": "https://udemy.com/course/terraform-for-beginners-with-labs",
+   "title": "HashiCorp Terraform: The Ultimate Beginner's Guide with Labs",
+   "snippet": "What you\u2019ll be able to do by the end:\n\nWrite readable, reusable Terraform code in HCL\n\nUse providers, resources, variables, outputs, and data sources\n\nUnderstand and work with Terraform state (including best practices)\n\nCreate reusable modules and refactor code to reduce repetition using locals and DRY patterns\n\nApply the same core workflow across AWS, Azure, and GitHub without \u201cstarting over\u201d each time\n\nWhat\u2019s inside (high-level):\n\nTerraform and OpenTofu fundamentals (so you understand both) [...] Environment setup for AWS, Azure, and GitHub\n\nCore Terraform building blocks: providers, variables, outputs, and dependencies\n\nState and backends (what they are, why they matter, and how to use them)\n\nModules and reusable patterns for maintainable Infrastructure as Code\n\nReal-world demos that reflect practical DevOps workflows\n\nWho this course is for:\n\nBeginners to Terraform and Infrastructure as Code\n\nCloud/DevOps engineers who want a practical, lab-driven foundation [...] Demonstrate using the Terraform CLI to inspect commands with help, run validate and plan, produce JSON output, and manage variables with TF\\_VARs and environment variables for AWS and Vault.\n\nExplore terraform block types\u2014provider, data, resource, terraform, output, and variable blocks\u2014and learn how these building blocks define infrastructure as code, organize configurations, and support your first .tf file.",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "terraform workflow hands on lab demo project for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6133529,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://github.com/conmurphy/hands-on-lab-terraform",
+   "url_canonical": "https://github.com/conmurphy/hands-on-lab-terraform",
+   "title": "GitHub - conmurphy/hands-on-lab-terraform \u00b7 GitHub",
+   "snippet": "`ls -la`\n\n`dir`\n\nAs you can see we have two sub folders, `aci_access_policies` and `aci_tenant`. In our example, we configure the ACI Access Policies less frequently than the Tenant policies (AP, EPGs etc) and so it makes sense to split this into two separate directories.\n\n- Navigate to the access policies\n\n`cd hands-on-lab-terraform/lesson_06/structured/aci_access_policies/`\n\n- Intialise and apply the plan\n\n`terraform init`\n\n`terraform apply --auto-approve`\n\n### Click to see expected output [...] - Navigate to the folder containing the next lesson\n\n`cd hands-on-lab-terraform/lesson_06/all_in_one/`\n\n- Intialise and apply the plan\n\n`terraform init`\n\n`terraform apply --auto-approve`\n\n### Click to see expected output [...] <!--THE END-->\n\n- After registering, login to\n  \n  Terraform.io from the main page select the create a new workspace option.\n- You'll be presented with a number of workflows. We want to link our Terraform Cloud instance with a Version Control System, in this case Github. Follow the prompts to link both accounts.\n- After connecting both accounts, you'll be asked to choose a repository that hosts your Terraform source code. Choose the \"hands-on-lab-terraform\"\n\n<!--THE END-->",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "terraform workflow hands on lab demo project for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.11288363,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 51, score 0.113"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://medium.com/@Vikaskumar_Dane/from-manual-clicking-to-terraform-magic-my-journey-into-infrastructure-as-code-841792eccce0",
+   "url_canonical": "https://medium.com/@Vikaskumar_Dane/from-manual-clicking-to-terraform-magic-my-journey-into-infrastructure-as-code-841792eccce0",
+   "title": "Medium",
+   "snippet": "The Terraform workflow is beautifully simple:\n\n1. Write \ud83d\udcdd: Create `.tf` files describing your infrastructure\n2. Init \ud83d\ude80: Run `terraform init` to download providers\n3. Plan \ud83d\udccb: Run `terraform plan` to see what will happen\n4. Apply \u2705: Run `terraform apply` to make it happen\n5. Admire \ud83d\ude0d: Watch your infrastructure come to life\n6. Destroy \ud83d\udca5: Run `terraform destroy` when you're done (optional, but your wallet will appreciate it)\n\n## Chapter 8: The Learning Resources Goldmine \ud83c\udfc6 [...] ## \ud83d\udee0\ufe0f Hands-On Practice Platforms\n\n1\\. Collabnix Terraform Labs \u2b50\u2b50\u2b50\u2b50\u2b50\n\n- \ud83d\udd17 \n- Free hands-on labs\n- Covers AWS, Azure, GCP\n- Step-by-step tutorials\n- Community-driven content\n\n2\\. Whizlabs Hands-On Labs\n\n- \ud83d\udd17 \n- Professional lab environment\n- Real AWS environments\n- Guided exercises\n- Certification-focused\n\n3\\. K21Academy Practice Labs\n\n- \ud83d\udd17 \n- Comprehensive activity guides\n- Real-world scenarios\n- Multi-cloud coverage\n\n## \ud83d\udcd6 GitHub Resources (Community Power)\n\n1\\. Terraform AWS Examples [...] \ud83c\udfaf Real-World Project  \nWe\u2019ll build a complete web application infrastructure that includes:\n\n- Application Load Balancer\n- Auto Scaling Group with EC2 instances\n- RDS database in private subnet\n- CloudWatch monitoring and alarms\n- All managed through Terraform code!\n\nThis will be a completely hands-on tutorial where you can follow along and build real infrastructure. By the end, you\u2019ll have a portfolio-worthy project and the confidence to use Terraform in production environments.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "terraform workflow hands on lab demo project for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4041552,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 51, score 0.404"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://www.reddit.com/r/devops/comments/12yjmm3/fastterraform_terraform_tutorial_howto_handson",
+   "url_canonical": "https://reddit.com/r/devops/comments/12yjmm3/fastterraform_terraform_tutorial_howto_handson",
+   "title": "Terraform Tutorial, How-To: Hands-on LABs, and AWS ... - Reddit",
+   "snippet": "This repo covers Terraform with (How-To) HANDS-On LABs and AWS SAMPLEs (comprehensive, but simple): Resources, Data Sources, Variables, Meta",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "terraform workflow hands on lab demo project for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.106142916,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 51, score 0.106"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://www.classcentral.com/report/best-terraform-courses",
+   "url_canonical": "https://classcentral.com/report/best-terraform-courses",
+   "title": "10 Best Terraform Courses for 2026: Automate Cloud Infrastructure \u2014 Class Central",
+   "snippet": "- The core Terraform workflow, HCL, providers, variables,\n- Data sources, state, workspaces, modules, provisioners,\n- And enough AWS to make the labs concrete instead of abstract.\n\nHowever if you don\u2019t want to spend a single cent, then no worries \u2014 there are free labs for you to explore too! They cover the basics of Terraform step by step, so beginners can learn how it works, how to manage cloud resources, and how to organize real projects with confidence. [...] HashiCorp\u2019s own bite-sized tutorials are also fantastic at helping you get hands-on practice by making you work through short labs on real Terraform tasks. Its tutorial library is broad enough to support both exam prep and real-world skill building, so it is one of the few free resources worth keeping open the whole time you study.\n\n## Best Free Terraform Certification Video (freeCodeCamp)\n\n|  |\n\n| Take if: |\n|  |\n\n- Rating: 5.2K likes (337K views)\n- Duration: 7 hours\n- Cost: Free [...] The course covers:\n\n- Terraform basics and a first \u201cHello Terraform!\u201d workflow\n- HCL, providers, resources, dependencies, expressions, variables, outputs, and provisioners\n- modules and code reuse\n- AWS, GCP, Azure, and other provider demos\n- HCP Terraform, module registries, workspaces, and CI/CD-oriented workflows\n\n## Best Free Terraform Course for Azure Teams (Microsoft Learn)\n\n|  |\n\n| Take if: |\n|  |\n\n- Duration: &lt;1 hour\n- Cost: Free",
+   "domain": "classcentral.com",
+   "source": "web_search",
+   "query": "terraform workflow hands on lab demo project for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5617203,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://www.youtube.com/watch?v=nX61d6_YZUg",
+   "url_canonical": "https://youtube.com/watch?v=nX61d6_YZUg",
+   "title": "Mastering Terraform: A deep dive into essential workflows - YouTube",
+   "snippet": "... hands-on interactive labs, visit HashiCorp Developer \u2192 https://developer.hashicorp.com/ HashiCorp, an IBM company, helps organizations",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "terraform workflow hands on lab demo project for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://www.youtube.com/watch?v=7xngnjfIlK4",
+   "url_canonical": "https://youtube.com/watch?v=7xngnjfIlK4",
+   "title": "Complete Terraform Course - From BEGINNER to PRO! (Learn Infrastructure as Code)",
+   "snippet": "### Chapters\n[0:00] Introduction\n[0:56] What is Terraform?\n[1:26] Course Overview\n[2:47] Reference Architecture\n[4:11] Part 1: Evolution of Cloud + Infrastructure as Code\n[14:36] Part 2: Terraform Overview + Setup\n[20:13] Part 2 Demo\n[28:32] Part 3: Basic Terraform Usage\n[45:11] Part 3 Demo\n[58:23] Part 4: Variables and Outputs\n[1:05:14] Part 4 Demo\n[1:11:20] Part 5: Additional Language Features\n[1:20:02] Part 6: Project Organization + Modules\n[1:29:00] Part 6 Demo [...] Timestamps:\n00:00 - Introduction\n00:56 - What is Terraform?\n01:26 - Course Overview\n02:47 - Reference Architecture\n04:11 - Part 1: Evolution of Cloud + Infrastructure as Code\n14:36 - Part 2: Terraform Overview + Setup\n20:13 - Part 2 Demo\n28:32 - Part 3: Basic Terraform Usage\n45:11 - Part 3 Demo\n58:23 - Part 4: Variables and Outputs\n1:05:14 - Part 4 Demo\n1:11:20 - Part 5: Additional Language Features\n1:20:02 - Part 6: Project Organization + Modules\n1:29:00 - Part 6 Demo [...] [28:29] features as we start to build out our infrastructure using it now that you've seen that hello world example walked through let's take a look at some some\n[28:37] more basic terraform usage as we saw the sequence for interacting with terraform configurations is generally these four primary commands\n[28:46] there's the init command which initializes your project the plan command which takes your configuration checks it against the currently deployed",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "terraform workflow hands on lab demo project for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://developer.hashicorp.com/terraform",
+   "url_canonical": "https://developer.hashicorp.com/terraform",
+   "title": "Terraform | HashiCorp Developer",
+   "snippet": "Terraform is an infrastructure as code tool that lets you build, change, and version infrastructure safely and efficiently. This includes low-level components like compute instances, storage, and networking; and high-level components like DNS entries and SaaS features.\n\nLearn more\n\n## Get Started\n\nFollow a code-complete, hands-on tutorial to learn the Terraform basics with your favorite infrastructure provider. [...] Amazon Web Services\n Azure\n HCP Terraform\n Google Cloud Platform\n Oracle Cloud\n Docker\n\nHCP Terraform\n\nAutomate your infrastructure provisioning at any scale\n\nTry HCP Terraform for free\n\n## Sandbox\n\n Terraform sandbox\n\n  The Terraform sandbox contains preinstalled tools and services for you to experiment with Terraform.\n\n## Best Practices\n\n Terraform style guide\n\n  Learn recommended style conventions for Terraform configuration and workflows.\n Phases of Terraform adoption [...] Use Terraform to provision Kubernetes clusters in the Azure and AWS clouds, deploy Consul Helm charts enabling Consul federation, and deploy an example application on both clusters.\n\n  + Terraform\n  + Consul\n 25min\n\n  Create preview environments with Terraform, GitHub Actions, and Vercel",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "terraform workflow hands on lab demo project for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.41819844,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 51, score 0.418"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://developer.hashicorp.com/terraform/tutorials",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials",
+   "title": "Tutorials | Terraform | HashiCorp Developer",
+   "snippet": "# Overview\n\n## Try HCP Terraform\n\nSign up for HCP Terraform for free and start managing infrastructure with your team.\n\n## Get Started\n\nBuild, change, and destroy infrastructure with Terraform. Start here to learn the basics of Terraform with your favorite cloud provider.\n\n## New Tutorials\n\nTry the newest tutorials for common Terraform tasks and use cases.\n\n## Get Certified\n\nPrepare for Terraform certifications with our prep materials. [...] - 3 tutorialsPrepare for the Terraform Associate 004 Certification ExamPrepare for the Terraform Associate exam. Choose to follow an in-depth guide or to review select exam topics depending on the kind of preparation support you need. Then review sample questions to learn what to expect on exam day.\n\n## Build Providers\n\nUse the Terraform Plugin Framework to build providers that use common Go conventions.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "terraform workflow hands on lab demo project for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": "2024-04-29T00:00:00+00:00",
+   "word_count": 468,
+   "rerank_score": 0.5518883,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.616; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "Build, change, and destroy infrastructure with Terraform. Start here to learn the basics of Terraform with your favorite cloud provider. 6 tutorials Create, manage, and destroy AWS infrastructure using Terraform. Step-by-step, command-line tutorials will walk you through the Terraform basics for the first time. 8 tutorials Build, change, and destroy Azure infrastructure using Terraform. Step-by-step, command-line tutorials will walk you through the Terraform basics for the first time. 6 tutorials Collaborate on version-controlled configuration using HCP Terraform. Follow this track to build, change, and destroy infrastructure using remote runs and state. 7 tutorials Build, change, and destroy Docker infrastructure using Terraform. Step-by-step, command-line tutorials will walk you through the Terraform basics for the first time. 7 tutorials Build, change, and destroy Google Cloud Platform (GCP) infrastructure using Terraform. Step-by-step, command-line tutorials will walk you through the Terraform basics for the first time. 7 tutorials Build, change, and destroy a virtual cloud network and subnet on Oracle Cloud Infrastructure (OCI) using Terraform. Step-by-step, command-line tutorials will walk you through the Terraform basics for the first time. New Tutorials Try the newest tutorials for common Terraform tasks and use cases. 18min Write Terraform Tests Write tests to validate the behavior of your Terraform module configuration. 27min Enable self-service workflows with Vault-backed dynamic credentials Manage dynamic credentials with an HCP Terraform project. Create trust relationships for a single workspace, an entire project, and provision infrastructure with a no-code module. 11min Use health assessments to detect infrastructure drift Enable and use HCP Terraform health"
+  },
+  {
+   "index": 50,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands",
+   "title": "Terraform CLI overview | Terraform | HashiCorp Developer",
+   "snippet": "Usage: terraform [global options]  [args]  The available commands for execution are listed below. The primary workflow commands are given first, followed by less common or more advanced commands.  Main commands:  init Prepare your working directory for other commands  validate Check whether the configuration is valid  plan Show changes required by the current configuration  apply Create or update infrastructure  destroy Destroy previously-created infrastructure  All other commands:  console Try [...] metadata Metadata related commands  modules Show all declared modules in a working directory  output Show output values from your root module  providers Show the providers required for this configuration  refresh Update the state to match remote systems  show Show the current state or a saved plan  state Advanced state management  taint Mark a resource instance as not fully functional  untaint Remove the 'tainted' state from a resource instance  version Show the current Terraform version [...] (The output from your current Terraform version may be different than the above example.)\n\nTo get specific help for any specific command, use the `-help` option with the relevant subcommand. For example, to see help about the \"validate\" subcommand you can run `terraform validate -help`.\n\nThe inline help built in to Terraform CLI describes the most important characteristics of each command. For more detailed information, refer to each command's page for details.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "terraform CLI commands documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://developer.hashicorp.com/terraform/cli/commands (query 'terraform workflow commands quick reference cheatsheet for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 51,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli",
+   "title": "Install Terraform | Terraform | HashiCorp Developer",
+   "snippet": "$ terraform -help Usage: terraform [global options]  [args]  The available commands for execution are listed below. The primary workflow commands are given first, followed by less common or more advanced commands.  Main commands: ##... $ terraform -help $ terraform -help $ terraform -helpUsage: terraform [global options]  [args] Usage: terraform [global options]  [args]Usage: terraform [global options]  [args]  The available commands for execution are listed below. The available commands for [...] Add `-help` to any Terraform command to learn more about what it does and available options.\n\n```\n$ terraform plan -help $ terraform plan -help $ terraform plan -help $ terraform plan -help\n```\n\n### Enable tab completion\n\nIf you use either Bash or Zsh as your command line shell, you can enable tab completion for Terraform commands. To enable autocomplete, first ensure that a configuration file exists for your chosen shell.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "terraform CLI commands documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4874788,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 51, score 0.487"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://developer.hashicorp.com/terraform/cli",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli",
+   "title": "Terraform CLI Documentation | Terraform | HashiCorp Developer",
+   "snippet": "> Hands-on: Try the Terraform: Get Started tutorials.\n\nThis documentation provides reference information about Terraform CLI commands, as well as instructions for using commands to provision infrastructure and manage the infrastructure lifecyle. It is relevant to anyone working with Terraform's CLI-based workflows, including people who use Terraform CLI by itself, as well as those who use Terraform CLI in conjunction with HCTP Terraform or Terraform Enterprise.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "terraform CLI commands documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.466433,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 51, score 0.466"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands/init",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands/init",
+   "title": "terraform init command reference | Terraform | HashiCorp Developer",
+   "snippet": "`-input=true` Ask for input if necessary. If false, will error if input was required.\n `-lock=false` Disable locking of state files during state-related operations.\n `-lock-timeout=` Override the time Terraform will wait to acquire a state lock. The default is `0s` (zero seconds), which causes immediate failure if the lock is already held by another process.\n `-no-color` Disable color codes in the command output. [...] ## Terraform CLI\n\n Terraform CLI\n Basic CLI Features\n + Overview\n  + `init`\n  + `get`\n Terraform Internals\n\n ### Resources\n Tutorial Library\n Certifications\n Sandbox\n Community Forum(opens in new tab)\n Support(opens in new tab)\n GitHub(opens in new tab)\n Terraform Registry(opens in new tab)\n\n1. Developer\n2. Terraform\n3. Terraform CLI [...] `-upgrade` Opt to upgrade modules and plugins as part of their respective installation steps. See the sections below for more details.\n `-json` - Enables the machine readable JSON UI output.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "terraform CLI commands documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46818325,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 51, score 0.468"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands/apply",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands/apply",
+   "title": "terraform apply command reference | Terraform | HashiCorp Developer",
+   "snippet": "## Terraform CLI\n\n Terraform CLI\n Basic CLI Features\n + Overview\n  + `plan`\n  + `apply`\n  + `destroy`\n Terraform Internals\n\n ### Resources\n Tutorial Library\n Certifications\n Sandbox\n Community Forum(opens in new tab)\n Support(opens in new tab)\n GitHub(opens in new tab)\n Terraform Registry(opens in new tab)\n\n1. Developer\n2. Terraform\n3. Terraform CLI [...] ```\n$ terraform apply -var='env=prod' $ terraform apply -var='env=prod' $ terraform apply -var='env=prod' $ terraform apply -var='env=prod'\n```\n\nThe following command sets input variable values by using a local file named `my-vars.tfvars`:\n\n```\n$ terraform apply -var-file='my-vars.tfvars' $ terraform apply -var-file='my-vars.tfvars' $ terraform apply -var-file='my-vars.tfvars' $ terraform apply -var-file='my-vars.tfvars'\n```\n\n### Invoke actions [...] Planning Modes: These include `-destroy`, which creates a plan to destroy all remote objects, and `-refresh-only`, which creates a plan to update Terraform state and root module output values.\n Planning Options: These include specifying which resource instances Terraform should replace (`-replace`), setting Terraform input variables (`-var` and `-var-file`), etc.\n\n### Apply Options\n\nThe following options change how the apply command executes and reports on the apply operation.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "terraform CLI commands documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://developer.hashicorp.com/terraform/cli/commands/apply (query 'terraform init plan apply destroy workflow steps for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands/get",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands/get",
+   "title": "terraform get command reference | Terraform | HashiCorp Developer",
+   "snippet": "`-update` - If specified, modules that are already downloaded will be checked for updates and the updates will be downloaded if present.\n `-var 'NAME=VALUE'` - Sets a value for a single input variable declared in the root module of the configuration. Use this option multiple times to set more than one variable. Refer to Input Variables on the Command Line for more information. [...] `-var-file=FILENAME` - Sets values for potentially many input variables declared in the root module of the configuration, using definitions from a `.tfvars` file. Use this option multiple times to include values from more than one file. There are several other ways to set values for input variables in the root module, aside from the `-var` and `-var-file` options. Refer to Assign values to input variables for more information.\n `-no-color` - Disable text coloring in the output. [...] # terraform get command\n\nRun the `terraform get` command to download and update modules declared in the root module.\n\n## Usage\n\nUsage: `terraform get [options]`\n\nThe modules are downloaded into a `.terraform` subdirectory of the current working directory. Don't commit this directory to your version control repository.\n\nThe `get` command supports the following options:",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "terraform CLI commands documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21084791,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 51, score 0.211"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands/modules",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands/modules",
+   "title": "terraform modules command reference | Terraform | HashiCorp Developer",
+   "snippet": "- `-json` - Displays the module declarations in a machine-readable, JSON format.\n- `-var 'NAME=VALUE'` - Sets a value for a single input variable declared in the root module of the configuration. Use this option multiple times to set more than one variable. Refer to Input Variables on the Command Line for more information. [...] # Command: modules\n\nThe `terraform modules` command provides a holistic view of all Terraform modules declared in Terraform configuration for the current working directory. This command can be useful for auditing or setting policies on module consumption. The output of `terraform modules` includes a list of each declared module's key, source, and version.\n\nNote: The `terraform modules` command requires Terraform v1.10.0 or later.\n\n## Usage\n\nUsage: `terraform modules [options]` [...] ## Output Format\n\nThe `terraform modules` command returns a nested structure, representing module composition and hierarchy within your configuration.\n\nThe following example demonstrates what the `terraform modules` command returns without any additional flags:",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "terraform CLI commands documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.20496221,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 51, score 0.205"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands/console",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands/console",
+   "title": "terraform console command reference | Terraform | HashiCorp Developer",
+   "snippet": "`# If the module uses count, an index is provided terraform console -scope='module.child' # If the module uses for_each, a key is provided terraform console -scope='module.child[\"key\"]'`\n\n## Scripting\n\nThe `terraform console` command can be used in non-interactive scripts by piping newline-separated commands to it. Only the output from the final command is printed unless an error occurs earlier.\n\nFor example: [...] Expressions can be evaluated using variables, locals, resources, or other types that are defined in child modules by changing the evaluation scope; providing the `-scope` flag with the desired child module address, for example:\n\n`terraform console -scope='module.child'`\n\nChild modules that have multiple instances using the `count` or `for_each` argument can also be used as the evaluation scope, for example: [...] For example:\n\n`$ echo 'split(\",\", \"foo,bar,baz\")' | terraform console tolist([ \"foo\", \"bar\", \"baz\", ])`\n\n## Remote State\n\nIf remote state is used by the current backend, Terraform will read the state for the current workspace from the backend before evaluating any expressions.\n\n## Evaluation against a Plan",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "terraform CLI commands documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2313193,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 51, score 0.231"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+   "title": "terraform plan command reference | Terraform | HashiCorp Developer",
+   "snippet": "| Symbol | Action | Description |\n---\n| `+` | Create | This resource does not currently exist. Terraform will create it. |\n| `-` | Destroy | Terraform will destroy this resource. |\n| `~` | In-place update | Terraform will update this resource without destroying and recreating it. |\n| `-/+` | Replace | Terraform will destroy this resource and then recreate it. |\n\nThe following example shows a plan that creates, deletes, updates, and recreates resources: [...] ## Examples\n\nThe following examples show how to use the `terraform plan` command for common use cases.\n\n### Pass values to input variables\n\nThe following command sets the `env` input variable to `prod` so that Terraform uses that value when it creates the plan:\n\n`$ terraform plan -var='env=prod'`\n\nThe following command sets input variable values by using a local file named `my-vars.tfvars`:\n\n`$ terraform plan -var-file='my-vars.tfvars'`\n\n### Invoke actions [...] `# Unix-style shell terraform plan -var 'name=[\"a\", \"b\", \"c\"]' # Windows Command Prompt (do not use PowerShell on Windows) terraform plan -var \"name=[\\\"a\\\", \\\"b\\\", \\\"c\\\"]\"`\n\nSimilar constraints apply when setting input variables using environment variables. For more information on the various methods for setting root module input variables, see Assign values to input variables.\n\n### Resource Targeting\n\n> Hands-on: Try the Target resources tutorial.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "terraform CLI commands documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://developer.hashicorp.com/terraform/cli/commands/plan (query 'terraform init plan apply destroy workflow steps for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://developer.hashicorp.com/terraform/cli/commands/validate",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands/validate",
+   "title": "terraform validate command reference | Terraform | HashiCorp Developer",
+   "snippet": "- `-var 'NAME=VALUE'` - Sets a value for a single input variable declared in the root module of the configuration. Use this option multiple times to set more than one variable. Refer to Input Variables on the Command Line for more information.\n- `-var-file=FILENAME` - Sets values for potentially many input variables declared in the root module of the configuration, using definitions from a `.tfvars` file. Use this option multiple times to include values from more than one file. [...] Validation requires an initialized working directory with any referenced plugins and modules installed. To initialize a working directory for validation without accessing any configured backend, use:\n\n`$ terraform init -backend=false`\n\nTo verify the configuration in the context of a particular run (a particular target workspace, input variable values, etc), use the `terraform plan` command instead, which includes an implied validation check.\n\n## Usage\n\nUsage: `terraform validate [options]` [...] There are several other ways to set values for input variables in the root module, aside from the `-var` and `-var-file` options. Refer to Assign values to input variables for more information.\n\n- `-json` - Produce output in a machine-readable JSON format, suitable for use in text editor integrations and other automated systems. Always disables color.\n- `-no-color` - If specified, output won't contain any color.\n\n## JSON Output Format",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "terraform CLI commands documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://developer.hashicorp.com/terraform/cli/commands/validate (query 'terraform fmt validate configuration syntax checking for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/code",
+   "url": "https://developer.hashicorp.com/terraform/cli/code",
+   "rank": 1,
+   "final_score": 0.6534,
+   "score_parts": {
+    "rerank": 0.2034,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://developer.hashicorp.com/terraform/cli/commands",
+   "url": "https://developer.hashicorp.com/terraform/cli/commands",
+   "rank": 2,
+   "final_score": 0.6298,
+   "score_parts": {
+    "rerank": 0.1798,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://sailor.sh/blog/terraform-workflow-init-plan-apply-destroy",
+   "url": "https://sailor.sh/blog/terraform-workflow-init-plan-apply-destroy",
+   "rank": 3,
+   "final_score": 0.5478,
+   "score_parts": {
+    "rerank": 0.2378,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://stategraph.com/blog/terraform-fmt",
+   "url": "https://stategraph.com/blog/terraform-fmt",
+   "rank": 4,
+   "final_score": 0.5134,
+   "score_parts": {
+    "rerank": 0.2034,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://grasp.study/courses/8b567c74-6214-4ed6-a775-65315a5bc3ba/modules/0995b5fb-e76d-48aa-a9fd-df8e3e7d4a7a/lessons/9a2cf642-11dc-4eaf-ac22-ffa76752c4d9",
+   "url": "https://grasp.study/courses/8b567c74-6214-4ed6-a775-65315a5bc3ba/modules/0995b5fb-e76d-48aa-a9fd-df8e3e7d4a7a/lessons/9a2cf642-11dc-4eaf-ac22-ffa76752c4d9",
+   "rank": 5,
+   "final_score": 0.4897,
+   "score_parts": {
+    "rerank": 0.1797,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://notes.kodekloud.com/docs/Terraform-On-Azure/Terraform-CLI/Terraform-Validate-and-fmt/page",
+   "url": "https://notes.kodekloud.com/docs/Terraform-On-Azure/Terraform-CLI/Terraform-Validate-and-fmt/page",
+   "rank": 6,
+   "final_score": 0.4862,
+   "score_parts": {
+    "rerank": 0.1762,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://spacelift.io/blog/terraform-commands-cheat-sheet",
+   "url": "https://spacelift.io/blog/terraform-commands-cheat-sheet",
+   "rank": 7,
+   "final_score": 0.4684,
+   "score_parts": {
+    "rerank": 0.1584,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "objectives not covered: Run the write, plan, apply workflow (terraform init, plan, apply, destroy); Check configurations with terraform fmt and terraform validate"
+ ],
+ "retrieval_errors": []
+}

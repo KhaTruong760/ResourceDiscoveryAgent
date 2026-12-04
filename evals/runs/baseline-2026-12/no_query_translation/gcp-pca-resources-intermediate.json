@@ -1,0 +1,747 @@
+{
+ "case": "gcp-pca-resources-intermediate",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "66ddca4e-d91a-429a-9177-155816f1dfcd",
+  "input": {
+   "certification_id": 2,
+   "certification_slug": "gcp-pca",
+   "certification_name": "Google Cloud Professional Cloud Architect",
+   "exam_domain_id": 12,
+   "exam_domain_name": "Designing network, storage and compute resources",
+   "learning_objectives": [
+    "Choose a compute option (Compute Engine, GKE, Cloud Run, App Engine)",
+    "Choose a storage or database service (Cloud Storage, Cloud SQL, Spanner, Bigtable, Firestore)",
+    "Design VPC networks with Shared VPC and VPC peering"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:14:20.012717Z",
+  "finished_at": "2026-12-03T05:14:40.732233Z",
+  "queries": [
+   {
+    "text": "Google Cloud Professional Cloud Architect Designing network, storage and compute resources tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "Designing network, storage and compute resources",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 19,
+   "after_rerank": 15,
+   "after_fetch": 6,
+   "after_extract": 4,
+   "after_near_dup": 4,
+   "after_judge": 1,
+   "selected": 1
+  },
+  "rejections": {
+   "https://www.oreilly.com/videos/google-cloud-platform/9780138041106": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.youtube.com/watch?v=u43gJJrVa1I": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://books.google.com/books/about/Google_Cloud_Professional_Cloud_Architec.html?id=Ee4UEgAAQBAJ": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://books.google.com/robots.txt"
+   },
+   "https://cloud.google.com/learn/certification/cloud-architect": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Official certification overview page covering exam logistics (length, fee, format, case studies, renewal) and prep steps; it does not teach compute, storage, or VPC design content. Accurate but contains no domain instruction, only links to exam guides, learning paths and sample questions elsewhere."
+   },
+   "https://medium.com/@nithishreddy95/a-comprehensive-guide-to-clear-the-google-cloud-professional-cloud-architect-exam-in-2023-e392f7d0a448": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://docs.cloud.google.com/architecture": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "189 words, need 300"
+   },
+   "https://learning.oreilly.com/videos/google-professional-cloud/03032022VIDEOPAIML": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.skillsoft.com/journey/google-associate-cloud-engineer-to-google-professional-cloud-architect-7590e755-df11-41ac-80e2-f9192ca81a93": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.skills.google/paths/12": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "135 words, need 300"
+   },
+   "https://ftp.aopr.net/bulletin/NArn7V8FE149/Google-Cloud-Certified-Professional-Cloud-Architect-Study-Guide": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "https://ftp.aopr.net/robots.txt unreachable (ConnectError)"
+   },
+   "https://cloud.google.com/blog/products/compute/c4n-network-and-storage-optimized-vms": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 19, score 0.188"
+   },
+   "https://cloud.google.com/blog/products/networking/how-google-cloud-networking-supports-your-ai-workloads": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "https://cloud.google.com/blog/products/storage-data-transfer/maximizing-ai-accelerator-roi-with-purpose-built-storage": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 19, score 0.099"
+   },
+   "https://cloud.google.com/resources/report/content/an-it-leaders-encyclopedia-for-ai-infrastructure": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 19, score 0.069"
+   },
+   "https://cloud.google.com/blog/topics/developers-practitioners/10-considerations-help-you-design-cloud-networks": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "https://cloud.google.com/blog/topics/developers-practitioners/6-building-blocks-cloud-networking-networking-architecture": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 503"
+   },
+   "https://cloud.google.com/learn/what-is-cloud-architecture": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A generic introductory marketing-style overview of cloud architecture concepts (frontend/backend components, public/private/hybrid clouds, benefits). It does not cover choosing specific GCP compute or storage services or VPC design, so it is too basic for an intermediate PCA learner."
+   },
+   "https://cloud.google.com/learn/what-is-iaas": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A generic, marketing-leaning explainer of IaaS vs PaaS vs SaaS with benefits and use cases. It only names Compute Engine, Cloud Run and App Engine as examples and gives no guidance on choosing between compute, storage or networking services, which is too basic for an intermediate PCA learner."
+   },
+   "https://cloud.google.com/learn/what-is-cloud-computing": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 19, score 0.199"
+   }
+  },
+  "selected_urls": [
+   "https://cloud.google.com/spanner"
+  ],
+  "unmet_constraints": [
+   "need 1 more docs or text",
+   "need 1 more interactive",
+   "need 4 more resources (minimum 5)",
+   "objectives not covered: Choose a compute option (Compute Engine, GKE, Cloud Run, App Engine); Design VPC networks with Shared VPC and VPC peering"
+  ],
+  "llm_input_tokens": 17832,
+  "llm_output_tokens": 682,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.0666224,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.oreilly.com/videos/google-cloud-platform/9780138041106",
+   "url_canonical": "https://oreilly.com/videos/google-cloud-platform/9780138041106",
+   "title": "Google Cloud Platform Professional Cloud Architect [Video] - O'Reilly",
+   "snippet": "Lesson 4: Designing network, storage, and compute resources. You will also learn best practices for successful deployments and how to design network, storage,",
+   "domain": "oreilly.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing network, storage and compute resources tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.79484755,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://www.youtube.com/watch?v=u43gJJrVa1I",
+   "url_canonical": "https://youtube.com/watch?v=u43gJJrVa1I",
+   "title": "Professional Cloud Architect Certification Course \u2013 Pass the Exam!",
+   "snippet": "\u2b50\ufe0f Contents \u2b50\ufe0f\n00:00:00 Introduction\n00:26:36 Identity access and resource setup\n02:55:11 Billing configuration\n03:05:44 Serverless and app deployment\n03:52:21 Data storage options\n06:18:58 Compute engine deployment\n08:43:14 GKE deployment\n09:45:53 Networking resources\n11:32:09 Infrastructure as Code (IaC)\n11:40:15 Compute engine operations\n13:10:32 Storage and database solutions\n13:55:04 Monitoring and Logging\n15:09:29 Cloud identity and directory services\n15:16:19 Case Studies [...] load balancer. That might be one case that you do that and you're deploying workloads in multiple regions that are identical. Designing network storage and compute resources. So integration on premise multiloud environments. Yes, but they were pretty easy. Like mostly it was just like uh you know should you use interconnect if they're you know if they have like 1 Gbits per second and it needs to be high throughput use interconnect right or you need a remote connection that's strong between [...] its architecture. So data is in a regional instance and is distributed across multiple zones for fall tolerance. For each zone has compute nodes for query processing and data management. Uh compute handles queries ensures strong consistency using Google's true time. Stores data in a distributed way and durable way replicated across zones. Spanner um synchronously replicates data across zones while automatically scaling uh compute and storage based on demand. Okay. [Music] Hey, this is Andrew.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing network, storage and compute resources tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://books.google.com/books/about/Google_Cloud_Professional_Cloud_Architec.html?id=Ee4UEgAAQBAJ",
+   "url_canonical": "https://books.google.com/books/about/Google_Cloud_Professional_Cloud_Architec.html?id=Ee4UEgAAQBAJ",
+   "title": "Google Cloud Professional Cloud Architect Study Guide 2026\u20132027: Complete ... - Rita Schutte B.A. - Google Books",
+   "snippet": "Strengthen your knowledge of Virtual Private Cloud (VPC), subnets, firewall rules, Cloud Load Balancing, Cloud DNS, Cloud VPN, Cloud Interconnect and hybrid connectivity. Learn how to design secure, resilient and efficient network architectures.\n\nDATA ENGINEERING AND STORAGE [...] ### Contents\n\n|  |  |\n---|\n| Chapter Two Compute Application Platforms and Modern Cloud Workloads |  |\n| Practice Questions and Answers |  |\n| Chapter Three Networking Connectivity and Secure Hybrid Cloud Architecture |  |\n| Chapter Four Data Storage Databases and Analytics Architecture |  |\n| Practice Questions and Answers |  |\n| Chapter Five Security Identity Governance |  | [...] Develop the ability to evaluate cloud costs, select appropriate compute and storage options, optimize resource utilization and apply cost-management strategies. Understand how architectural decisions influence operational expenses and long-term efficiency.\n\nAPPLICATION MODERNIZATION AND MIGRATION",
+   "domain": "books.google.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing network, storage and compute resources tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.63397753,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://books.google.com/robots.txt"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://cloud.google.com/learn/certification/cloud-architect",
+   "url_canonical": "https://cloud.google.com/learn/certification/cloud-architect",
+   "title": "Professional Cloud Architect Certification | Learn | Google Cloud",
+   "snippet": "A Professional Cloud Architect is able to leverage Google Cloud technologies to design, develop, and manage robust, secure, scalable, efficient, cost-effective, highly available, and flexible solutions that drive business objectives. The Professional Cloud Architect should be proficient in enterprise cloud strategy, solution design, workload migration approaches, deployment and orchestration, optimization, and architectural best practices. This individual is also experienced with common [...] Familiarity with the Google Cloud Well-Architected Framework is a key requirement for this role. The Well-Architected Framework provides guidance and best practices on how to design, build, and operate reliable, secure, efficient, and cost-optimized workloads in Google Cloud. For a Professional Cloud Architect, understanding and applying the principles of the framework is paramount to designing and managing successful cloud solutions. The framework's pillars (operational excellence, security, [...] The Professional Cloud Architect certification exam assesses your ability to:\n\n- Design and plan a cloud solution architecture\n- Manage and provision the cloud solution infrastructure\n- Design for security and compliance\n- Analyze and optimize technical and business processes\n- Manage implementations of cloud architecture\n- Ensure solution and operations excellence\n\n## About this certification",
+   "domain": "cloud.google.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing network, storage and compute resources tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 802,
+   "rerank_score": 0.7663815,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Official certification overview page covering exam logistics (length, fee, format, case studies, renewal) and prep steps; it does not teach compute, storage, or VPC design content. Accurate but contains no domain instruction, only links to exam guides, learning paths and sample questions elsewhere."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Official certification overview page covering exam logistics (length, fee, format, case studies, renewal) and prep steps; it does not teach compute, storage, or VPC design content. Accurate but contains no domain instruction, only links to exam guides, learning paths and sample questions elsewhere."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Professional Cloud Architect",
+    "About this certification",
+    "Standard exam information",
+    "Renewal via Google Skills",
+    "Renewal exam information",
+    "Preparing for your exam",
+    "1. Review the exam guide",
+    "2. Start training",
+    "3. Review sample questions",
+    "4. Schedule your exam"
+   ],
+   "excerpt": "Professional Cloud Architect A Professional Cloud Architect is able to leverage Google Cloud technologies to design, develop, and manage robust, secure, scalable, efficient, cost-effective, highly available, and flexible solutions that drive business objectives. The Professional Cloud Architect should be proficient in enterprise cloud strategy, solution design, workload migration approaches, deployment and orchestration, optimization, and architectural best practices. This individual is also experienced with common open-source technologies and software development methodologies for designing multitiered distributed applications across legacy, multicloud, or hybrid environments. Familiarity with the Google Cloud Well-Architected Framework is a key requirement for this role. The Well-Architected Framework provides guidance and best practices on how to design, build, and operate reliable, secure, efficient, and cost-optimized workloads in Google Cloud. For a Professional Cloud Architect, understanding and applying the principles of the framework is paramount to designing and managing successful cloud solutions. The framework's pillars (operational excellence, security, reliability, performance optimization, cost optimization, and sustainability) are implicitly and explicitly woven throughout the exam objectives and should be a guiding principle in architectural decisions. The Professional Cloud Architect certification exam assesses your ability to: - Design and plan a cloud solution architecture - Manage and provision the cloud solution infrastructure - Design for security and compliance - Analyze and optimize technical and business processes - Manage implementations of cloud architecture - Ensure solution and operations excellence About this certification If this is your first time getting certified, or your certification has expired, you must take the standard exam. If you are renewing"
+  },
+  {
+   "index": 4,
+   "url": "https://medium.com/@nithishreddy95/a-comprehensive-guide-to-clear-the-google-cloud-professional-cloud-architect-exam-in-2023-e392f7d0a448",
+   "url_canonical": "https://medium.com/@nithishreddy95/a-comprehensive-guide-to-clear-the-google-cloud-professional-cloud-architect-exam-in-2023-e392f7d0a448",
+   "title": "A Comprehensive Guide to Clear the Google Cloud Professional Cloud Architect Exam in 2023!",
+   "snippet": "Google wants to test us on their major products and sometimes a mixer of architectural recipes, so it\u2019s good to check a few articles on Google Cloud best practice blogs.\n   Get a clear understanding of Monitoring, they always mix up with other GCP services like Compute, BQ, and storage.\n   Know how and when to use Cloud connectivity options like Cloud VPN, and Cloud Interconnect(partner and dedicated), and when not to use them. [...] Dataflow, Data Fusion, CloudSQL, Composer, GCS, Stackdriver, and DataProc. Also, some of the compute services like Compute Engine, Cloud Run, Cloud Functions, and a bit of understanding on GKE. So, while studying for the certification, the majority of the products(networking, Security, DevOps) are still unfamiliar to me. However, fortunately, things have slightly changed at my work, for the good part of the last 6 months I have been asked to propose and come up with solutions on GCP for a lot [...] 3.   Priyanka Vergadia\u2019s \u2014 Visualizing Google Cloud(Visual representation of all GCP services and its use-cases)\n4.   GCP articles on Medium \u2014  (I have a Medium Premium membership and never miss an article related to Google Cloud)\n5.   GCP Flowcharts \u2014  (for better decision-making on Networking, Storage, Database, and Data related products)\n6.   Case Studies \u2014 Review and break down by Sun, Sea & You, and, The Cloud Pilot\n7.   GCP PCA Cheatsheet by Ammett Williams",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing network, storage and compute resources tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.66777676,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://docs.cloud.google.com/architecture",
+   "url_canonical": "https://docs.cloud.google.com/architecture",
+   "title": "Cloud Architecture Guidance and Topologies \u00a0|\u00a0 Cloud Architecture Center \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "Learn about basic archetypes for cloud deployments: zonal, regional, multi-regional, global, hybrid, and multicloud.\n\n### Infrastructure reliability guide\n\nDesign and build infrastructure to run workloads reliably in Google Cloud.\n\n### Landing zone design\n\nBuild a landing zone that includes identity onboarding, resource hierarchy, network design, and security controls.\n\n### Enterprise foundations blueprint\n\nBuild a foundation for governance, security scale, visibility, and access. [...] Discover reference architectures, design guidance, and best practices for building, migrating, and managing your cloud workloads.\n\nSee what's new!\n\n## Review foundational architecture guidance for enterprise deployments in Google Cloud\n\n### Google Cloud Well-Architected Framework\n\nDesign cloud topologies that are secure, efficient, resilient, high-performing, cost-effective, and sustainable.\n\n### Deployment archetypes [...] ### Delivery Navigator open\\_in\\_new\n\nAccelerate cloud solution deployments with implementation plans and technical guides from Google Cloud Consulting.\n\n## Discover domain-specific architecture guidance\n\n## Explore other resources\n\n### Google Cloud certification\n\nDemonstrate your expertise and ability to transform businesses with Google Cloud technology.\n\n### Google Cloud security best practices center\n\nExplore best practices for security and compliance for workloads on Google Cloud.",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing network, storage and compute resources tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 189,
+   "rerank_score": 0.2173296,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "189 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Cloud Architecture Center",
+    "Review foundational architecture guidance for enterprise deployments in Google Cloud",
+    "Google Cloud Well-Architected Framework",
+    "Deployment archetypes",
+    "Agentic AI architecture guides",
+    "Landing zone design",
+    "Enterprise foundations blueprint",
+    "Delivery Navigator",
+    "Discover domain-specific architecture guidance",
+    "Explore other resources",
+    "Google Cloud certification",
+    "Google Cloud security best practices center",
+    "Google Cloud Migration Center",
+    "Google Cloud partner advantage"
+   ],
+   "excerpt": "Cloud Architecture Center Discover reference architectures, design guidance, and best practices for building, migrating, and managing your cloud workloads. See what's new! Review foundational architecture guidance for enterprise deployments in Google Cloud Google Cloud Well-Architected Framework Design cloud topologies that are secure, efficient, resilient, high-performing, cost-effective, and sustainable. Deployment archetypes Learn about basic archetypes for cloud deployments: zonal, regional, multi-regional, global, hybrid, and multicloud. Agentic AI architecture guides Design and build agentic AI systems in Google Cloud. Landing zone design Build a landing zone that includes identity onboarding, resource hierarchy, network design, and security controls. Enterprise foundations blueprint Build a foundation for governance, security scale, visibility, and access. Delivery Navigator Accelerate cloud solution deployments with implementation plans and technical guides from Google Cloud Consulting. Discover domain-specific architecture guidance Explore other resources Google Cloud certification Demonstrate your expertise and ability to transform businesses with Google Cloud technology. Google Cloud security best practices center Explore best practices for security and compliance for workloads on Google Cloud. Google Cloud Migration Center Accelerate your migration journey to Google Cloud. Google Cloud partner advantage Connect with a Google Cloud partner for your architecture needs."
+  },
+  {
+   "index": 6,
+   "url": "https://learning.oreilly.com/videos/google-professional-cloud/03032022VIDEOPAIML",
+   "url_canonical": "https://learning.oreilly.com/videos/google-professional-cloud/03032022VIDEOPAIML",
+   "title": "Google Professional Cloud Architect Certification Course 2023 [Video]",
+   "snippet": "1.0 Rough Draft Introduction \u00b7 Introduction to Google Professional Architect Course \u00b7 Onboarding to GCP Cloud \u00b7 Designing a solution infrastructure",
+   "domain": "learning.oreilly.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing network, storage and compute resources tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.55275756,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://www.skillsoft.com/journey/google-associate-cloud-engineer-to-google-professional-cloud-architect-7590e755-df11-41ac-80e2-f9192ca81a93",
+   "url_canonical": "https://skillsoft.com/journey/google-associate-cloud-engineer-to-google-professional-cloud-architect-7590e755-df11-41ac-80e2-f9192ca81a93",
+   "title": "Google Associate Cloud Engineer to Google Professional ... - Skillsoft",
+   "snippet": "In this course, discover the compute resources available from Google Cloud platform and the distinctive features and elements of control for each. Explore",
+   "domain": "skillsoft.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing network, storage and compute resources tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42105237,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://www.skills.google/paths/12",
+   "url_canonical": "https://skills.google/paths/12",
+   "title": "Professional Cloud Architect Certification | Google Skills",
+   "snippet": "Through a curated collection of on-demand courses, labs, and skill badges, you will gain real-world, applied experience with Google Cloud technologies. This path focuses on the essential skills for the Cloud Architect role, from designing and planning a cloud solution architecture to managing and provisioning the solution infrastructure. [...] A Cloud Architect designs, builds, and manages robust, secure, and scalable cloud solutions to solve business challenges. This certification learning path provides the advanced knowledge and practical skills required for this role, preparing you to successfully design and manage enterprise solutions on Google Cloud. [...] Google Skills\n\nWe are currently experiencing intermittent issues with the Gemini Enterprise labs. Please bear with us while we work on the resolution.\n\nLearning Path Icon Path\n\n# Professional Cloud Architect Certification\n\nManaged by Google Cloud\n\n24 activities\n\nLast updated 5 months\n\nLearning Path Shape\n\nSign in or join\n\nAdvance your career in cloud architecture and prepare for the Google Cloud Professional Cloud Architect certification exam with this program.",
+   "domain": "skills.google",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing network, storage and compute resources tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": 135,
+   "rerank_score": 0.643173,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "135 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Professional Cloud Architect Certification"
+   ],
+   "excerpt": "Professional Cloud Architect Certification A Cloud Architect designs, builds, and manages robust, secure, and scalable cloud solutions to solve business challenges. This certification learning path provides the advanced knowledge and practical skills required for this role, preparing you to successfully design and manage enterprise solutions on Google Cloud. Through a curated collection of on-demand courses, labs, and skill badges, you will gain real-world, applied experience with Google Cloud technologies. This path focuses on the essential skills for the Cloud Architect role, from designing and planning a cloud solution architecture to managing and provisioning the solution infrastructure. Upon completion, you will be equipped with the skills validated by the Professional Cloud Architect certification. Take the next step in your professional journey and demonstrate your expertise by preparing for the Google Cloud Professional Cloud Architect exam. #googlecloudcertified"
+  },
+  {
+   "index": 9,
+   "url": "https://ftp.aopr.net/bulletin/NArn7V8FE149/Google-Cloud-Certified-Professional-Cloud-Architect-Study-Guide",
+   "url_canonical": "https://ftp.aopr.net/bulletin/NArn7V8FE149/Google-Cloud-Certified-Professional-Cloud-Architect-Study-Guide",
+   "title": "GOOGLE CLOUD CERTIFIED PROFESSIONAL ... - ftp.aopr.net",
+   "snippet": "Google Cloud Certified Professional Cloud Architect Study Guide is an essential resource for anyone looking to validate their skills and knowledge in",
+   "domain": "ftp.aopr.net",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing network, storage and compute resources tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6429039,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "https://ftp.aopr.net/robots.txt unreachable (ConnectError)"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://cloud.google.com/blog/products/compute/c4n-network-and-storage-optimized-vms",
+   "url_canonical": "https://cloud.google.com/blog/products/compute/c4n-network-and-storage-optimized-vms",
+   "title": "C4N network and storage-optimized VMs | Google Cloud Blog",
+   "snippet": "Engineered specifically to deliver predictable, high-throughput I/O performance for networking, packets-per-second-bound and storage-optimized applications, C4N allows customers to scale network, storage, and compute resources more precisely to meet specific workload requirements, delivering significant TCO benefits by eliminating the need to over-provision resources just to meet I/O demands. \n\nC4N is powered by 5th Gen Intel\u00ae Xeon\u00ae Scalable processors (code-named Emerald Rapids). [...] At Google Cloud Next \u201826, we announced C4N in preview, our first network- and block-storage-optimized Google Compute Engine instance that\u2019s purpose-built to eliminate I/O bottlenecks for demanding enterprise applications, and today, it is generally available. Built on Google's custom-designed Titanium offload architecture, C4N instances offload network and storage tasks to dedicated hardware to unlock incredible performance and compute efficiency. C4N offers up to 400 Gbps of network bandwidth [...] \"Most Compute Engine instances ship with a single high-speed network interface. The new C4N doubles the bandwidth potential with two 200 GbE interfaces. That architectural shift is significant. It means we can dedicate both networks entirely to storage traffic, doubling the available bandwidth for data-intensive workloads, and achieving 2x storage performance over the previous generation. The C4N was announced just weeks ago and is already active in Sycomp's test environment, ensuring our",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing network, storage and compute resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.18821983,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 19, score 0.188"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://cloud.google.com/blog/products/networking/how-google-cloud-networking-supports-your-ai-workloads",
+   "url_canonical": "https://cloud.google.com/blog/products/networking/how-google-cloud-networking-supports-your-ai-workloads",
+   "title": "How Google Cloud networking supports your AI workloads | Google Cloud Blog",
+   "snippet": "Your AI models are only as good as the data they're trained on. This data needs to be stored, accessed, and retrieved efficiently. Google Cloud offers a variety of storage options, for example Google Cloud Storage, Hyperdisk ML and Managed Lustre. Networking is what connects your compute resources to your data. Whether you're accessing data directly or over the network, having a high-throughput, low-latency connection to your storage is essential for keeping your AI pipeline running smoothly. [...] To support this, the underlying network must be lossless and high-performance. Google has built out a non-blocking rail-aligned network topology in its data center architecture to support RDMA communication and node scaling. Several high-performance GPU VM families support RDMA over Converged Ethernet (RoCEv2), providing the speed and efficiency needed for demanding AI workloads.\n\n### #4 - Data ingestion and storage connectivity [...] Many enterprises have a hybrid cloud strategy, with sensitive data remaining on-premises. The Cross-Cloud Network allows you to architect your network to provide any-to-any connectivity. With design cases covering distributed applications, Global front end, and Cloud WAN, you can build your architecture securely from on-premises, other clouds or other VPCs to connect to your AI workloads. This hybrid connectivity allows you to leverage the scalability of Google Cloud's AI services while keeping",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing network, storage and compute resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28843427,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://cloud.google.com/blog/products/storage-data-transfer/maximizing-ai-accelerator-roi-with-purpose-built-storage",
+   "url_canonical": "https://cloud.google.com/blog/products/storage-data-transfer/maximizing-ai-accelerator-roi-with-purpose-built-storage",
+   "title": "Maximizing AI accelerator ROI with purpose-built storage | Google Cloud Blog",
+   "snippet": "When advising AI Infrastructure teams designing their stack today, our guidance is straightforward. First, evaluate your token economics rather than just legacy storage metrics. If your chips are waiting on data, optimizing storage is a cost-effective and efficient remedy. Second, avoid creating separate copies of data for every new workload; keep your primary data in a unified foundation and move it to the right tier as needed. Finally, while AI performance grabs the headlines, you can\u2019t [...] Organizations are eager to move their AI initiatives forward, but preventing idle compute requires a purpose-built approach to data I/O. With the demands of AI, standard enterprise storage \u2014 even a system optimized for fast analytics \u2014 will inevitably suffer from bottlenecks that leave compute resources twiddling their proverbial thumbs.\n\n### AI is not a monolithic workload [...] system, choking the network, and freezing the entire GPU cluster until the save is complete. Furthermore, saving the data is only one of the problems: If a server fails, slow storage turns a routine checkpoint recovery into a multi-hour delay, leaving expensive accelerators sitting completely idle.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing network, storage and compute resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.09881625,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 19, score 0.099"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://cloud.google.com/resources/report/content/an-it-leaders-encyclopedia-for-ai-infrastructure",
+   "url_canonical": "https://cloud.google.com/resources/report/content/an-it-leaders-encyclopedia-for-ai-infrastructure",
+   "title": "The encyclopedia of AI infrastructure | Google Cloud",
+   "snippet": "The architectural partitioning of cluster networks:\n\nThe frontend network handles external user queries, host management, and data ingestion.\n\nThe backend network is a private, ultra-high-bandwidth, low-latency fabric reserved exclusively for inter-accelerator collective synchronization.\n\nFrontend is the standard highway connecting users and storage to the AI cluster.\n\nBackend is the private, ultra-high-speed racetrack used exclusively by the AI chips to talk to each other.\n\nDRANET [...] Pods and clusters\n\nIn AI hardware topology, a pod is a tightly coupled physical group of accelerators interconnected via dedicated high-speed inter-chip links (such as TPU ICI) that acts as a single logical supercomputer.\n\nA cluster is the larger data center network aggregating multiple pods, host nodes, storage, and spine-leaf networking.\n\nA pod is a tightly wired group of AI chips acting as a single giant supercomputer. [...] Parallel file systems\n\nHigh-performance distributed file storage systems capable of delivering multiple terabytes per second of read/write throughput across thousands of training compute nodes simultaneously.\n\nAdvanced storage networks that blast massive datasets to thousands of chips simultaneously without creating data bottlenecks.\n\nPods and clusters",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing network, storage and compute resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.06917,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 19, score 0.069"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://cloud.google.com/blog/topics/developers-practitioners/10-considerations-help-you-design-cloud-networks",
+   "url_canonical": "https://cloud.google.com/blog/topics/developers-practitioners/10-considerations-help-you-design-cloud-networks",
+   "title": "10 considerations to help you design cloud networks | Google Cloud Blog",
+   "snippet": "+ Do you have equipment in the colocation facility or not?\n+ How much bandwidth do you need?\n+ Do you need a SLA?\n+ Where to terminate the connection in your VPC? e.g Terminate on a project dedicated to interconnects, or terminate directly on production VPC. This may be something to consider if you have a project that disappears quickly and you want to avoid having to reprovision a new connection everytime.\n\n Other tricky considerations [...] Organization policies are very helpful ways to administer activities within your cloud network. The organization policy service allows organization policy administrators the ability to configure constraints at all levels of the resource hierarchy. There are constraints that apply to compute engine and networking which can make security and administration much easier. An example of one such constraint is the `constraints/compute.vmExternalIpAccess`. This allows you to specify the VMs that can [...] You may have to do additional configuration using Cloud DNS, multiregion design and autoscaling options to meet these needs. A trade off for this can be cost but cost can be controlled in HA design architectures. There is a disaster recovery (DR) planning guide that can be helpful for review.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing network, storage and compute resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4066976,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://cloud.google.com/blog/topics/developers-practitioners/6-building-blocks-cloud-networking-networking-architecture",
+   "url_canonical": "https://cloud.google.com/blog/topics/developers-practitioners/6-building-blocks-cloud-networking-networking-architecture",
+   "title": "6 Building blocks for cloud networking - Networking Architecture | Google Cloud Blog",
+   "snippet": "### The concepts\n\nIn the document Designing networks for migrating enterprise workloads: Architectural approaches, we identify six fundamentals building blocks of cloud networking. The blocks are as follows:\n\nFigure 1. Building blocks cloud networking connectivity and security\n\nFor each of these building blocks, Google Cloud has several services which can be incorporated in your design to help achieve your requirements. Let\u2019s take a look at each of these.\n\n### Network connectivity [...] Moving to the cloud can be a complex endeavor and onboarding and designing your architecture is an important first step. Architecting a design that meets your needs is all about considering areas such as security, high availability, scalability, flexibility, ease of use and sector specific requirements. With a specific focus on cloud networking architecture, there are several building blocks that will be discussed below.\n\n### The concepts [...] Want to ask a question, find out more or share a thought? Please connect with me on Linkedin or Twitter: @ammettw.\n\n##### 10 considerations to help you design cloud networks\n\nIn this blog DevRel Ammett Williams and Solution Architect Jens Kuehlers, provide 10 tips to help users design better cloud networks for their environments.\n\nBy Ammett Williams \u2022 6-minute read\n\n##### Related articles\n\n### Experimenting with ClusterNetworkPolicy in GKE\n\nBy Ammett Williams \u2022 7-minute read",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing network, storage and compute resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33737868,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 503"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://cloud.google.com/spanner",
+   "url_canonical": "https://cloud.google.com/spanner",
+   "title": "Spanner: Always-on, virtually unlimited scale database | Google Cloud",
+   "snippet": "How It Works\n\nSpanner instances provide compute and storage in one or more regions. A distributed clock called TrueTime guarantees transactions are strongly consistent even across regions. Data is automatically \"split\" for scalability and replicated using a synchronous, Paxos-based scheme for availability.\n\nStreamline MySQL and Cassandra modernization [...] Data Boost\n\nOn-demand, isolated compute resources, including CPU, memory, and local data transfer\n\nStarting at\n\n$0.00117\n\nper serverless processing unit per hour\n\nDatabase storage\ufeff\n\nPrice is based on the amount of data stored in the database and includes the cost of storage in read-write replicas and read-only replicas; witness replicas are free of charge.\n\nSSD storage\n\nUse SSD storage when you require low latency and high throughput for your operational data.\n\nStarting at\n\n$0.10 [...] HDD storage\n\n$0.02\n\nper GB per month per replica for HDD\n\nBackup storage\n\nRegional configuration\n\nper GB per month (incl. all replicas)\n\nDual-region and multi-regional configuration\n\n$0.30\n\nIntra-region replication\n\nFree\n\nInter-region replication\n\n$0.04\n\nper GB\n\nNetwork\n\nIngress\n\nIntra-region egress\n\nInter-region egress\n\n$0.01\n\nBusiness Case\n\nExplore how other businesses built innovative apps to deliver great customer experiences, cut costs, and increase ROI with Spanner.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing network, storage and compute resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 2154,
+   "rerank_score": 0.26832926,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a storage or database service (Cloud Storage, Cloud SQL, Spanner, Bigtable, Firestore)"
+    ],
+    "reason": "This is Google's Spanner product marketing page. It is useful for database selection, with a comparison table against other relational and non-relational DBs, regional and multi-region configurations, the 99.999% SLA and use cases. It is heavily promotional, AI-feature focused and does not compare Spanner with Cloud SQL, Bigtable or Firestore in depth."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "Build intelligent, mission-critical apps on a single database that unifies relational, graph, key-value, and search. Run anywhere with Spanner Omni. Get started with a 90 day free trial instance. Features Spanner's multi-model capabilities empower you to build intelligent, AI-enabled applications on top of your operational relational and NoSQL data by leveraging native integration with Gemini Enterprise Agent Platform, Spanner Graph for querying complex relationships, vector search for semantic search, built-in full-text search, \u2014all with \"true ZeroETL\" interoperability. This unified approach eliminates data silos, saves costs, reduces operational and security touchpoints, and ensures data consistency across all models. Seamlessly integrate with Gemini Enterprise Agent Platform to harness the latest Gemini models. Maximize AI developer productivity to build autonomous agents that reason over real-time operational state using Agent Development Kit (ADK). Have natural language conversations with your data in Spanner with vibe coding platforms such as Gemini CLI using remote MCP servers. Leverage AI functions in Spanner allowing you to perform complex semantic operations directly in SQL bringing intelligence closer to your data. Chat with agents about your database data using natural language with conversational analytics for Spanner. The Data Agent Kit streamlines your workflows by bundling secure Model Context Protocol (MCP) tools, native IDE plugins, and pre-codified data engineering, data science, and data app developer skills into a single, open-source package. Spanner Omni is a downloadable version of Spanner, Google Cloud\u2019s globally distributed, multi-model database. It extends Spanner's industry-leading scale, high availability, and strong global consistency to your infrastructure\u2014 on-premises, across"
+  },
+  {
+   "index": 17,
+   "url": "https://cloud.google.com/learn/what-is-cloud-architecture",
+   "url_canonical": "https://cloud.google.com/learn/what-is-cloud-architecture",
+   "title": "What is cloud architecture? Benefits & Components | Google Cloud",
+   "snippet": "The back end contains all the cloud computing resources, services, data storage, and applications offered by a cloud service provider. A network is used to connect the frontend and backend cloud architecture components, enabling data to be sent back and forth between them. When users interact with the front end (or client-side interface), it sends queries to the back end using middleware where the service model carries out the specific task or request. [...] More innovation\n\nCloud architectures allow you to leverage the latest technologies for storage, security, analytics, and AI like machine learning.\n\nHigh availability\n\nApplications run and managed on cloud architectures benefit from high-performance computing resources that ensure continuous availability, regardless of fluctuating loads.\n\nStrong security [...] Storage: The storage component in the back end is where data to operate applications is stored. While cloud storage options vary by provider, most cloud service providers offer flexible scalable storage services that are designed to store and manage vast amounts of data in the cloud. Storage may include hard drives, solid-state drives, or persistent disks in server bays.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing network, storage and compute resources",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 1338,
+   "rerank_score": 0.2945603,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A generic introductory marketing-style overview of cloud architecture concepts (frontend/backend components, public/private/hybrid clouds, benefits). It does not cover choosing specific GCP compute or storage services or VPC design, so it is too basic for an intermediate PCA learner."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A generic introductory marketing-style overview of cloud architecture concepts (frontend/backend components, public/private/hybrid clouds, benefits). It does not cover choosing specific GCP compute or storage services or VPC design, so it is too basic for an intermediate PCA learner."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Cloud architecture is a key element of building in the cloud. It refers to the layout and connects all the necessary components and technologies required for cloud computing. Migrating to the cloud can offer many business benefits compared to on-premises environments, from improved agility and scalability to cost efficiency. While many organizations may start with a \u201clift-and-shift\u201d approach, where on-premises applications are moved over with minimal modifications, ultimately it will be necessary to construct and deploy applications according to the needs and requirements of cloud environments. Cloud architecture dictates how components are integrated so that you can pool, share, and scale resources over a network. Think of it as a building blueprint for running and deploying applications in cloud environments. Explore how Google Cloud helps you design cloud architecture to match your business needs. Use our Architecture Framework for guidance, recommendations, and best practices to build and migrate your workloads to the cloud. Use our Architecture Diagramming Tool for pre-built reference architectures and customizing them to your use cases. Cloud architecture refers to how various cloud technology components, such as hardware, virtual resources, software capabilities, and virtual network systems interact and connect to create cloud computing environments. It acts as a blueprint that defines the best way to strategically combine resources to build a cloud environment for a specific business need. In cloud computing, frontend platforms contain the client infrastructure\u2014user interfaces, client-side applications, and the client device or network that enables users to interact with and access cloud computing services."
+  },
+  {
+   "index": 18,
+   "url": "https://cloud.google.com/learn/what-is-iaas",
+   "url_canonical": "https://cloud.google.com/learn/what-is-iaas",
+   "title": "What is IaaS (Infrastructure as a Service)? | Google Cloud",
+   "snippet": "One of the primary reasons businesses choose IaaS is to reduce their capital expenditures and transform them into operational expenses. IaaS provides storage, compute, and networking options that don\u2019t require them to purchase and maintain vast private server rooms that take up a lot of energy and space.\n\nIf you have unpredictable workload volumes or the need to move swiftly in response to business fluctuations, you might also turn to IaaS as a cost-effective way to support your operations. [...] ### Cost savings\n\nIaaS helps reduce your upfront capital expenditures. Resources are used on demand, meaning you only have to pay for the compute, storage, and networking resources that you consume. IaaS costs are fairly predictable and can be easily contained and budgeted for.\n\n### Increased efficiency [...] It\u2019s economical\n\nBecause IaaS resources are used on demand and enterprises only have to pay for the compute, storage, and networking resources that are actually used, IaaS costs are fairly predictable and can be easily contained and budgeted for.\n\n### It\u2019s efficient\n\nIt\u2019s efficient\n\nIaaS resources are regularly available to businesses when they need them. As a result, enterprises reduce delays when expanding infrastructure and, alternatively, don\u2019t waste resources by overbuilding capacity.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing network, storage and compute resources",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 1411,
+   "rerank_score": 0.2117756,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A generic, marketing-leaning explainer of IaaS vs PaaS vs SaaS with benefits and use cases. It only names Compute Engine, Cloud Run and App Engine as examples and gives no guidance on choosing between compute, storage or networking services, which is too basic for an intermediate PCA learner."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A generic, marketing-leaning explainer of IaaS vs PaaS vs SaaS with benefits and use cases. It only names Compute Engine, Cloud Run and App Engine as examples and gives no guidance on choosing between compute, storage or networking services, which is too basic for an intermediate PCA learner."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "IaaS, or Infrastructure as a Service, is a cloud computing model that provides on-demand access to computing resources such as servers, storage, networking, and virtualization. IaaS is attractive because acquiring computing resources to run applications or store data the traditional way requires time and capital. Organizations must purchase equipment through procurement processes that can take months. They must invest in physical spaces, typically specialized rooms with power and cooling. And after deploying the systems, they need IT professionals to manage and maintain them. All this is challenging to scale when demand spikes or business grows. You run the risk of running out of capacity or overbuilding and paying for infrastructure that you never use. These challenges are why IaaS use is steadily growing. Learn more about Google Cloud IaaS products and solutions. Infrastructure as a service (IaaS) is the on-demand availability of highly scalable computing resources as services over the internet. It eliminates the need for enterprises to procure, configure, or manage infrastructure themselves, and they only pay for what they use. IaaS in cloud computing is when you rent access to cloud infrastructure resources as individual services from a cloud service provider (CSP), including servers, virtual machines, networking resources, and storage. IaaS helps eliminate much of the complexity and costs associated with building and maintaining physical infrastructure in an on-premises data center. The CSP is responsible for managing and maintaining the infrastructure, so you can concentrate on installing, configuring, and managing software and keeping your data secure. IaaS providers"
+  },
+  {
+   "index": 19,
+   "url": "https://cloud.google.com/learn/what-is-cloud-computing",
+   "url_canonical": "https://cloud.google.com/learn/what-is-cloud-computing",
+   "title": "What is Cloud Computing? | Google Cloud",
+   "snippet": "Private clouds are built, managed, and owned by a single organization and privately hosted in their own data centers, commonly known as \u201con-premises\u201d or \u201con-prem.\u201d They provide greater control, security, and management of data while still enabling internal users to benefit from a shared pool of compute, storage, and network resources.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing network, storage and compute resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.1993863,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 19, score 0.199"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://cloud.google.com/spanner",
+   "url": "https://cloud.google.com/spanner",
+   "rank": 1,
+   "final_score": 0.5305,
+   "score_parts": {
+    "rerank": 0.0805,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more docs or text",
+  "need 1 more interactive",
+  "need 4 more resources (minimum 5)",
+  "objectives not covered: Choose a compute option (Compute Engine, GKE, Cloud Run, App Engine); Design VPC networks with Shared VPC and VPC peering"
+ ],
+ "retrieval_errors": []
+}

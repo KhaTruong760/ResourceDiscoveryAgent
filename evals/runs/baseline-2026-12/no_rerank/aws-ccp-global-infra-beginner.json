@@ -1,0 +1,2094 @@
+{
+ "case": "aws-ccp-global-infra-beginner",
+ "variant": "no_rerank",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "2e654da3-a56d-46d0-9233-c04450e588f4",
+  "input": {
+   "certification_id": 101,
+   "certification_slug": "aws-certified-cloud-practitioner",
+   "certification_name": "AWS Certified Cloud Practitioner",
+   "exam_domain_id": 109,
+   "exam_domain_name": "AWS Global Infrastructure: Regions and Availability Zones",
+   "learning_objectives": [
+    "Explain Regions, Availability Zones and edge locations",
+    "Choose a Region by latency, compliance, service availability and cost"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "low",
+   "user_id": null
+  },
+  "status": "completed",
+  "started_at": "2026-12-03T05:28:35.470911Z",
+  "finished_at": "2026-12-03T05:28:47.014716Z",
+  "queries": [
+   {
+    "text": "AWS Regions Availability Zones edge locations explained for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "how to choose AWS Region latency compliance cost for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "AWS Regions Availability Zones quick reference comparison for beginners",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "common mistakes selecting AWS Region availability for beginners",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "AWS global infrastructure architecture hands on demo for beginners",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "AWS Regions Availability Zones edge locations documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 42,
+   "after_rerank": 15,
+   "after_fetch": 12,
+   "after_extract": 12,
+   "after_near_dup": 12,
+   "after_judge": 12,
+   "selected": 8
+  },
+  "rejections": {
+   "https://dev.to/deeppatel0311/what-are-aws-regions-availability-zones-and-edge-locations-a-simple-guide-for-beginners-2kbj": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.385; set full at 8"
+   },
+   "https://www.youtube.com/watch?v=RNOiGrsZpuI": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=Fi1KaVrWYTE": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.reddit.com/r/AWSCertifications/comments/g49c2w/whats_the_difference_between_aws_availability": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "https://aws.amazon.com/about-aws/global-infrastructure": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.400; already 2 from aws.amazon.com"
+   },
+   "https://khimananda.com/blog/choosing-the-right-aws-region-latency-cost-compliance": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.435; set full at 8"
+   },
+   "https://builder.aws.com/content/3JOsk1zvV303X6CXfH3h54XvRsX/aws-regions-and-availability-zones-explained-for-beginners": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.510; already 2 from builder.aws.com"
+   },
+   "https://aws.plainenglish.io/how-to-choose-a-region-for-your-cloud-platform-checklist-scenarios-4469f8b91e5a": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://blog.stackademic.com/aws-regions-availability-zones-and-latency-how-to-choose-where-to-host-your-app-3ee18e6a354c": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://aws.amazon.com/blogs/networking-and-content-delivery/measuring-network-latency-to-aws-region-before-deployment": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 42"
+   },
+   "https://controlplane.com/blog/post/aws-region-vs-availability-zone": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 42"
+   },
+   "https://www.youtube.com/watch?v=V4aIi-wjGBM": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://repost.aws/articles/AR1GH-hrZYQEu45zJxBosfsw/what-is-the-difference-between-a-region-and-an-availability-zone-az": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 42"
+   },
+   "https://portworx.com/blog/aws-availability-zones": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 42"
+   },
+   "https://www.youtube.com/watch?v=Kv3b48fKcUY": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://blog.consoleconnect.com/a-guide-to-aws-regions-zones": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 42"
+   },
+   "https://builder.aws.com/content/3LwGdC8s3PvDD30QFzHHup0kAcx": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 42"
+   },
+   "https://quizlet.com/study-guides/aws-concepts-availability-zones-edge-locations-and-security-4363ecb4-c1a8-41dd-8311-e3390f5ead12": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 42"
+   },
+   "https://www.reddit.com/r/aws/comments/zps77l/i_need_to_pick_one_region_to_serve_the_entire_usa": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 42"
+   },
+   "https://builder.aws.com/content/3KLwxevNWYvQt7VERhwdi1mMcN3/aws-regions-and-availability-zones-understanding-high-availability-for-beginners": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 42"
+   },
+   "https://quizlet.com/gb/837344119/module-3-aws-global-infrastructure-flash-cards": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 42"
+   },
+   "https://stackoverflow.com/questions/6339990/how-could-i-determine-which-aws-location-is-best-for-serving-customers-from-a-pa": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 42"
+   },
+   "https://aws.amazon.com/getting-started/hands-on": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 42"
+   },
+   "https://aws.amazon.com/blogs/infrastructure-sustainability/attendees-guide-to-aws-global-infrastructure-and-sustainability-at-aws-reinvent-2026": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 42"
+   },
+   "https://www.youtube.com/watch?v=KmsfUenqK4w": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.oracle.com/ols/course/oci-for-aws-architects/118071/145595": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 42"
+   },
+   "https://www.youtube.com/playlist?list=PLKBdGYyb6l1E": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://builder.aws.com/content/3IfK0Ai9QJyghGAi5ydjmEhHDi9/getting-started-with-aws-a-beginners-guide-to-cloud-computing": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 42"
+   },
+   "https://www.gruntwork.io/blog/a-crash-course-on-aws": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 42"
+   },
+   "https://www.oreilly.com/live-events/hands-on-aws-in-3-weeks/0636920057763": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 42"
+   },
+   "https://www.youtube.com/watch?v=Al9k-8pEipA": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://docs.aws.amazon.com": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 42"
+   },
+   "https://docs.aws.amazon.com/pdfs/global-infrastructure/latest/regions/regions-zones.pdf": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 42"
+   },
+   "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 42"
+   },
+   "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 42"
+   },
+   "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 42"
+   },
+   "https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 42"
+   },
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 42"
+   },
+   "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-aws-semicon-workloads/meeting-data-residency-requirements.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 42"
+   },
+   "https://docs.aws.amazon.com/local-zones/latest/ug/how-local-zones-work.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 42"
+   },
+   "https://docs.aws.amazon.com/wavelength/latest/developerguide/available-wavelength-zones.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 42"
+   }
+  },
+  "selected_urls": [
+   "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads",
+   "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+   "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+   "https://builder.aws.com/content/3Mfo9UenJtEQELicc7wt6eB23MU/aws-global-infrastructure-explained-regions-availability-zones-edge-locations",
+   "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_pricing_model_region_cost.html",
+   "https://luminousmen.com/post/understanding-aws-regions-and-availability-zones-a-guide-for-beginners",
+   "https://builder.aws.com/content/3KLucMNyE60DOgGkI2pJEjE7hjG/understanding-aws-regions-availability-zones-and-edge-locations-a-beginners-guide",
+   "https://www.concurrencylabs.com/blog/choose-your-aws-region-wisely"
+  ],
+  "unmet_constraints": [],
+  "llm_input_tokens": 50173,
+  "llm_output_tokens": 2500,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "none",
+  "cost_usd": 0.18071999999999996,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://builder.aws.com/content/3Mfo9UenJtEQELicc7wt6eB23MU/aws-global-infrastructure-explained-regions-availability-zones-edge-locations",
+   "url_canonical": "https://builder.aws.com/content/3Mfo9UenJtEQELicc7wt6eB23MU/aws-global-infrastructure-explained-regions-availability-zones-edge-locations",
+   "title": "AWS Global Infrastructure Explained: Regions, Availability Zones & Edge Locations | AWS Builder Center",
+   "snippet": "| Feature | Region | Availability Zone | Edge Location |\n------|\n| Meaning | Geographical area | Isolated location within a Region | Content delivery location |\n| Main purpose | Deploy cloud infrastructure | Improve availability | Deliver content closer to users |\n| Relationship | Contains multiple AZs | Belongs to a Region | Part of AWS's global edge network |\n| Example | Mumbai | One AZ in Mumbai Region | CloudFront edge location | [...] Easy way to remember:\n\n- Region = Where your cloud infrastructure is located.\n\n<!--THE END-->\n\n- Availability Zone = Where you distribute workloads for higher availability.\n\n<!--THE END-->\n\n- Edge Location = Where content can be delivered closer to users.\n\n## 6. How Do These Three Components Work Together?\n\nLet's take a real-world example.\n\nImagine you are developing a global e-commerce website.\n\nYour requirements:\n\n- Host your application.\n\n<!--THE END-->\n\n- Store product information. [...] Remember:Edge Locations are not the same as Availability Zones. They primarily support content delivery and edge services rather than serving as ordinary application deployment locations.\n\n## 5. Regions vs Availability Zones vs Edge Locations\n\nThis is one of the most important comparisons for AWS beginners.",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones edge locations explained for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-27T00:00:00+00:00",
+   "word_count": 1690,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations",
+     "Choose a Region by latency, compliance, service availability and cost"
+    ],
+    "reason": "Beginner-friendly article that explains Regions, AZs and edge locations accurately, with a comparison table, an architecture example and common mistakes. It lists the Region selection factors: user location, compliance, service availability and pricing. The 'Test Your Understanding' section gives self-check questions."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Global Infrastructure Explained: Regions, Availability Zones & Edge Locations",
+    "AWS Global Infrastructure Explained: Regions, Availability Zones & Edge Locations",
+    "1. What Is AWS Global Infrastructure?",
+    "2. What Is an AWS Region?",
+    "3. What Is an Availability Zone (AZ)?",
+    "4. What Are AWS Edge Locations?",
+    "5. Regions vs Availability Zones vs Edge Locations",
+    "6. How Do These Three Components Work Together?",
+    "7. Simple Architecture Example",
+    "8. Where Are These Concepts Used in Real Life?",
+    "9. Common Mistakes Beginners Should Avoid",
+    "10. Test Your Understanding!",
+    "Conclusion",
+    "What's Next?",
+    "Keep Learning. Keep Building. Keep Sharing. \u2601\ufe0f"
+   ],
+   "excerpt": "AWS Global Infrastructure Explained: Regions, Availability Zones & Edge Locations Understand how AWS operates its global cloud infrastructure. Learn about Regions, Availability Zones, and Edge Locations through simple explanations, real-world examples, architecture diagrams, and beginner-friendly use cases. AWS Global Infrastructure Explained: Regions, Availability Zones & Edge Locations Imagine you are building an application that thousands of people across different countries will use. Your application needs to be fast, reliable, secure, and available even when unexpected failures occur. But where will your application run? Where will its data be stored? How will users from different countries access it quickly? This is where AWS Global Infrastructure comes into the picture. Amazon Web Services (AWS) operates a global cloud infrastructure that allows developers and organizations to deploy applications, store data, and deliver services to users around the world. In this article, we will understand three important building blocks of AWS Global Infrastructure: - AWS Regions - Availability Zones (AZs) - Edge Locations Don't worry if you are completely new to AWS. We will understand each concept with simple examples and practical scenarios. 1. What Is AWS Global Infrastructure? AWS Global Infrastructure is the worldwide network of AWS infrastructure locations that supports its cloud services. Instead of building and maintaining physical data centres yourself, you can use AWS infrastructure to run applications, store information, and deliver content. AWS infrastructure is designed to help organizations achieve: - High availability - Better application performance - Global reach - Fault tolerance - Scalability - Reliable data storage"
+  },
+  {
+   "index": 1,
+   "url": "https://dev.to/deeppatel0311/what-are-aws-regions-availability-zones-and-edge-locations-a-simple-guide-for-beginners-2kbj",
+   "url_canonical": "https://dev.to/deeppatel0311/what-are-aws-regions-availability-zones-and-edge-locations-a-simple-guide-for-beginners-2kbj",
+   "title": "What Are AWS Regions, Availability Zones, and Edge Locations? A Simple Guide for Beginners - DEV Community",
+   "snippet": "Their purpose is to:\n\nEdge locations are spread across hundreds of cities worldwide, often much closer to users than AWS regions.\n\n## How Edge Locations Are Used\n\nEdge locations are commonly used for:\n\nFor example, even if your main application runs in Mumbai, a user in London can receive cached content from a nearby edge location instead of waiting for data to travel across continents.\n\n## How Regions, AZs, and Edge Locations Work Together\n\nA simple way to understand their relationship is: [...] If one AZ goes down due to a power or hardware issue, your application can continue running in another AZ within the same region. This is why AWS recommends deploying critical resources across multiple AZs.\n\nFor beginners, the key idea is simple:  \nAZs protect your application from data center failures.\n\n## What Is an Edge Location?\n\nAn Edge Location is different from regions and AZs.\n\nEdge locations are part of AWS\u2019s global content delivery network (CDN), mainly used by Amazon CloudFront. [...] ## What Is an Availability Zone (AZ)?\n\nAn Availability Zone is a physically separate data center inside an AWS region.\n\nEach region contains multiple Availability Zones, usually identified as:\n\nThese zones are:\n\nIf a region is like a city, then Availability Zones are like different buildings in that city, each with its own power, cooling, and networking.\n\n## Why Availability Zones Matter\n\nAvailability Zones exist to make applications highly available.",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones edge locations explained for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-01-06T00:00:00+00:00",
+   "word_count": 831,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations"
+    ],
+    "reason": "A clear beginner explanation of Regions, AZs and edge locations, with analogies and common confusions. It has some imprecisions: it calls an AZ a single data center rather than one or more, and the claim that edge locations cannot run Lambda ignores Lambda@Edge and CloudFront Functions. Region selection mentions only latency and compliance, not service availability or cost."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.385; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Introduction",
+    "What Is an AWS Region?",
+    "Why AWS Uses Multiple Regions",
+    "What Is an Availability Zone (AZ)?",
+    "Why Availability Zones Matter",
+    "What Is an Edge Location?",
+    "How Edge Locations Are Used",
+    "How Regions, AZs, and Edge Locations Work Together",
+    "Benefits of This AWS Design",
+    "Drawbacks and Common Beginner Confusions",
+    "When You Should Care About Each One",
+    "Final Thoughts",
+    "Official AWS Reference Links"
+   ],
+   "excerpt": "Introduction When beginners start learning AWS, one of the first confusing topics they face is Regions, Availability Zones, and Edge Locations. At first glance, these terms appear to be very similar. Many new developers assume they are just \u201cdifferent AWS data centers\u201d \u2014 but that\u2019s not fully correct. Understanding the difference between them is extremely important because it affects performance, availability, cost, and even compliance of your applications. The good news is that you don\u2019t need deep infrastructure knowledge to understand this topic. Once you understand the idea behind why AWS designed it this way, everything becomes clear. In this blog, we\u2019ll explain what AWS Regions, Availability Zones, and Edge Locations are, how they work together, their benefits, and where beginners usually get confused. What Is an AWS Region? An AWS Region is a geographical area where AWS operates its infrastructure. Each region represents a physical location in the world, such as: - Asia Pacific (Mumbai) - US East (N. Virginia) - Europe (Frankfurt) When you create AWS resources like EC2, S3, or Lambda, you always create them inside a region. Think of a region as a country-level location for your AWS services. Why AWS Uses Multiple Regions AWS provides multiple regions so that applications can: - Serve users with lower latency - Meet data residency or compliance requirements - Survive large-scale failures For example, if most of your users are in India, choosing the Mumbai region helps reduce network delay and improves application speed. What Is an Availability Zone"
+  },
+  {
+   "index": 2,
+   "url": "https://luminousmen.com/post/understanding-aws-regions-and-availability-zones-a-guide-for-beginners",
+   "url_canonical": "https://luminousmen.com/post/understanding-aws-regions-and-availability-zones-a-guide-for-beginners",
+   "title": "Understanding AWS Regions and Availability Zones: A Guide for Beginners | luminousmen",
+   "snippet": "Availability Zones = clusters of independent, resilient data centers within a Region. Your insurance policy against localized disasters \u2014 always spread across multiple AZs.\n\nEdge Locations = lightning-fast delivery points closer to your users. Great for media-heavy or latency-sensitive apps \u2014 if you can afford it.\n\nIn short: Pick a smart Region, architect across AZs, use Edge Locations where it makes sense. [...] Edge Locations are AWS\u2019s mini outposts \u2014 smaller infrastructure sites strategically placed closer to end-users. Think CDNs, DNS, and security \u2014 but at the edge. One of their main jobs is reducing latency by serving high-bandwidth content, like video, from nearby locations. [...] While using Edge locations can offer benefits such as reduced latency and improved application performance, there are trade-offs to consider. For instance, Edge locations can be more expensive than traditional regions, so it\u2019s important to carefully evaluate the cost-benefit of using them. Security is another concern, as Edge locations may be more vulnerable to security threats due to their proximity to end-users.\n\nTwitch and Peloton are two examples of companies using AWS Edge locations.",
+   "domain": "luminousmen.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones edge locations explained for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-04-28T00:00:00+00:00",
+   "word_count": 1146,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations",
+     "Choose a Region by latency, compliance, service availability and cost"
+    ],
+    "reason": "A beginner-friendly blog post that explains Regions, AZs and edge locations with real-world examples, and lists the four Region-selection factors: latency, regulations, services and cost. Mostly accurate but informal. A few claims are dubious, such as edge locations being more expensive and more vulnerable, and the Region count will date. It has no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Region",
+    "Choosing the Right Region",
+    "Availability Zone",
+    "Best Practices for Using AZs",
+    "Edge locations",
+    "Wrapping it up"
+   ],
+   "excerpt": "Amazon Web Services (AWS) has completely changed the game for how we build and manage infrastructure. Gone are the days when spinning up a new service meant begging your sys team for hardware, waiting weeks, and spending hours in a cold data center plugging in cables. Now? A few clicks (or API calls), is all you need and you\u2019ve got an entire data center at your fingertips. But with great power comes great... complexity. AWS hands us a buffet of options, but figuring out how to architect for high availability and disaster recovery can be, frankly, a bit overwhelming. So let\u2019s break it down. These are the three infrastructure concepts you actually need to care about when planning for uptime: Regions, Availability Zones, and Edge Locations. If your go-to plan is just, \u201cI\u2019ll pick us-east-1 and be done with it\u201d, this post is for you. Region An AWS Region is a physically isolated chunk of the AWS cloud, typically spanning a big geographic area. AWS currently operates in 31 geographic regions, across North America, South America, Europe, the Middle East, Africa, and Asia Pacific. Why do you need to care about this? Because each Region is its own little AWS island \u2014 separate hardware, separate networks, separate everything. Nothing is shared. No silent data replication magic is happening between regions (unless you set it up). This separation gives you power and flexibility for redundancy and disaster recovery, plus peace of mind when a region takes a nap (looking at you,"
+  },
+  {
+   "index": 3,
+   "url": "https://builder.aws.com/content/3KLucMNyE60DOgGkI2pJEjE7hjG/understanding-aws-regions-availability-zones-and-edge-locations-a-beginners-guide",
+   "url_canonical": "https://builder.aws.com/content/3KLucMNyE60DOgGkI2pJEjE7hjG/understanding-aws-regions-availability-zones-and-edge-locations-a-beginners-guide",
+   "title": "Understanding AWS Regions, Availability Zones, and Edge Locations: A Beginner\u2019s Guide | AWS Builder Center",
+   "snippet": "| AWS Region | Availability Zone |\n --- |\n| A geographical area | An isolated location within a Region |\n| Contains multiple Availability Zones | Belongs to one Region |\n| Used for geographical deployment decisions | Used to improve availability and fault tolerance |\n| Example: an AWS Region in India | An individual Availability Zone within that Region |\n\nA simple way to remember this is:\n\nRegion = Geographical area\n\nAvailability Zone = Separate infrastructure location inside a Region\n\n\ufeff [...] \ufeff\n\n## What is an Edge Location?\n\nAn Edge Location is a location used by AWS to deliver content closer to end users.\n\nEdge Locations are part of AWS's global infrastructure and are especially important for content delivery.\n\nInstead of every request having to travel all the way to the application's origin, frequently requested content can be cached and delivered from a location closer to the user.\n\nThis can help reduce latency and improve the user experience.\n\n\ufeff [...] Availability Zone \u2192 An isolated location within an AWS Region.\n\n Edge Location \u2192 A location used to deliver content closer to users.\n\n Amazon CloudFront \u2192 AWS's content delivery network that uses edge locations to deliver content efficiently.\n\n Choosing the right Region \u2192 Consider latency, cost, service availability, data residency, compliance, and business requirements.\n\n\ufeff\n\n## Conclusion",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones edge locations explained for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-07T00:00:00+00:00",
+   "word_count": 1186,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations",
+     "Choose a Region by latency, compliance, service availability and cost"
+    ],
+    "reason": "A community blog post on AWS Builder Center that clearly explains Regions, AZs (with a comparison table), edge locations and CloudFront. It also covers Region selection by latency, cost, service availability and compliance. The content is accurate and beginner-friendly but somewhat shallow: there are no specifics such as an AZ being one or more data centers, and no low-latency links. It has no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Understanding AWS Regions, Availability Zones, and Edge Locations: A Beginner\u2019s Guide",
+    "What is Amazon Web Services (AWS)?",
+    "What is an AWS Region?",
+    "How AWS Regions Work",
+    "What is an Availability Zone?",
+    "AWS Region vs Availability Zone",
+    "What is an Edge Location?",
+    "How Amazon CloudFront Uses Edge Locations",
+    "Why is Choosing the Right AWS Region Important?",
+    "1. Latency",
+    "2. Cost",
+    "3. Service Availability",
+    "4. Data Residency and Compliance",
+    "5. Disaster Recovery",
+    "A Simple Real-World Example",
+    "Key Takeaways",
+    "Conclusion"
+   ],
+   "excerpt": "Understanding AWS Regions, Availability Zones, and Edge Locations: A Beginner\u2019s Guide As part of my Software Engineering internship at SmartBridge, I recently started exploring Amazon Web Services (AWS). While learning about AWS cloud infrastructure, I came across three important concepts: Regions, Availability Zones, and Edge Locations. In this article, I\u2019ll explain these concepts in a simple and beginner-friendly way, along with why choosing the right AWS Region is important. What is Amazon Web Services (AWS)? Amazon Web Services (AWS) is a cloud computing platform that provides a wide range of services for building, deploying, and managing applications. AWS provides services for: - Computing - Storage - Databases - Networking - Security - Monitoring - Content delivery - Machine learning Instead of purchasing and maintaining physical servers, organizations can use AWS resources based on their requirements. AWS provides its infrastructure across different geographical locations around the world. This global infrastructure is organized using Regions, Availability Zones, and other locations. What is an AWS Region? An AWS Region is a geographical area where AWS has data centers and cloud infrastructure. AWS has Regions in different parts of the world, allowing customers to deploy applications closer to their users. For example, AWS has Regions across areas such as: - Asia Pacific - North America - Europe - South America - Middle East - Africa When deploying an application on AWS, one of the first decisions is selecting an appropriate Region. The choice of Region can depend on several factors, including: - Location of"
+  },
+  {
+   "index": 4,
+   "url": "https://www.youtube.com/watch?v=RNOiGrsZpuI",
+   "url_canonical": "https://youtube.com/watch?v=RNOiGrsZpuI",
+   "title": "AWS Cloud Global Infrastructure - Regions, AZs & Edge Locations Explained",
+   "snippet": "your applications online. This is why AWS recommends deploying application across multiple aes so you can achieve high scalability and disaster recovery without complexity. In short, availability zones make AWS infrastructure reliable, reliant and highly fall tolerant. Now let's look at the edge locations. Edge locations are smaller data centers as you can see in the image uh that are strategically placed to the geographical uh to be geographically closer to the end users. What I mean by end [...] So while region and availability zones focus on reliability and availability, edge locations are all about performance and speed for the end users. Now let's bring everything together and see how regions, availability zones and edge locations work hand in hand. First regions provides global coverage. So AWS strate strategically places regions across the world so that businesses can reach customers everywhere in the world. Second with each region availability zones ensures high availability [...] high availability because these are isolated facilities connected with low latency links. They protect your application from a single point of failure. Third, the edge location improves global performance by caching and delivering content closer to users. They reduce the latency and create a seamless experience. And when you combine all three of them together, regions, availability zones, and edge location, AWS offers a secure, fast, and resilient",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones edge locations explained for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://www.youtube.com/watch?v=Fi1KaVrWYTE",
+   "url_canonical": "https://youtube.com/watch?v=Fi1KaVrWYTE",
+   "title": "AWS Global Infrastructure Explained in 3 Minutes: Regions, Availability Zones and Edge Locations",
+   "snippet": "job is just to get them to your customers faster there are lots of edge locations around the world you'll see them here the blue dots in the various continents around the globe so pulling everything together we've got the region which is a geographical part of the world like us West 2 EU West one and that is divided into two or more availability zones an availability zone or a corresponds to a physically isolated data center in that geographic region and that's where you deploy your resources [...] this drop- down the region you choose will depend on where your customers are if you have any regulatory requirements to be in a certain location and whether Services you need are available in that region not all services are available in all regions but a region represents a geographical location in the world and then each region contains two or more availability zones which are single data centers or groups of data centers within a region and each has redundant power and networking and [...] and networking and connectivity housed in separate facilities so that means if there's some sort of a disaster in one data center or availability Zone things can fail over to the other one which might be several miles away but on separate power utilities and so on but they're still close enough to each other that you've got that nice low latency or speed between the zones and you can see the availability zones in various places in the console like when you go to create a new new ec2 instance",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones edge locations explained for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://www.reddit.com/r/AWSCertifications/comments/g49c2w/whats_the_difference_between_aws_availability",
+   "url_canonical": "https://reddit.com/r/AWSCertifications/comments/g49c2w/whats_the_difference_between_aws_availability",
+   "title": "What's the difference between AWS availability zones and edge ...",
+   "snippet": "Edge Location is a remote place that is hooked up to the AWS Network therefore data doesn't have to travel to the public internet towards that.",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones edge locations explained for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+   "url_canonical": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+   "title": "Global Infrastructure Regions & AZs",
+   "snippet": "AWS has the concept of a Region, which is a physical location around the world where we cluster data centers. We call each group of logical data centers an Availability Zone. Each AWS Region consists of a minimum of three, isolated, and physically separate AZs within a geographic area. Unlike other cloud providers, who often define a region as a single data center, the multiple AZ design of every AWS Region offers advantages for customers. Each AZ has independent power, cooling, and physical [...] An Availability Zone (AZ) is one or more discrete data centers with redundant power, networking, and connectivity in an AWS Region. AZs give customers the ability to operate production applications and databases that are more highly available, fault tolerant, and scalable than would be possible from a single data center. All AZs in an AWS Region are interconnected with high-bandwidth, low-latency networking, over fully redundant, dedicated metro fiber providing high-throughput, low-latency [...] Each AWS Local Zone location is an extension of an AWS Region where you can run your latency sensitive applications using AWS services such as Amazon Elastic Compute Cloud, Amazon Virtual Private Cloud, Amazon Elastic Block Store, Amazon File Storage, and Amazon Elastic Load Balancing in geographic proximity to end-users. AWS Local Zones provide a high-bandwidth, secure connection between local workloads and those running in the AWS Region, allowing you to seamlessly connect to the full range",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones edge locations explained for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 950,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations"
+    ],
+    "reason": "Official AWS page clearly explaining Regions, AZs (isolation, distance, connectivity), Local Zones and Outposts, plus which services launch in every Region. It does not cover edge locations or give guidance on choosing a Region by latency, compliance or cost, and parts read as marketing."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Regions and Availability Zones",
+    "AWS Global Infrastructure",
+    "The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions, with announced plans for 7 more Availability Zones and 2 more AWS Regions in the Kingdom of Saudi Arabia, and Chile.",
+    "AWS Infrastructure Offerings",
+    "Regions",
+    "Availability Zones",
+    "Local Zones",
+    "AWS Outposts",
+    "Services"
+   ],
+   "excerpt": "Regions and Availability Zones AWS Global Infrastructure The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions, with announced plans for 7 more Availability Zones and 2 more AWS Regions in the Kingdom of Saudi Arabia, and Chile. AWS Infrastructure Offerings Regions AWS has the concept of a Region, which is a physical location around the world where we cluster data centers. We call each group of logical data centers an Availability Zone. Each AWS Region consists of a minimum of three, isolated, and physically separate AZs within a geographic area. Unlike other cloud providers, who often define a region as a single data center, the multiple AZ design of every AWS Region offers advantages for customers. Each AZ has independent power, cooling, and physical security and is connected via redundant, ultra-low-latency networks. AWS customers focused on high availability can design their applications to run in multiple AZs to achieve even greater fault-tolerance. AWS infrastructure Regions meet the highest levels of security, compliance, and data protection. AWS provides a more extensive global footprint than any other cloud provider, and to support its global footprint and ensure customers are served across the world, AWS opens new Regions rapidly. AWS maintains multiple geographic Regions, including Regions in North America, South America, Europe, China, Asia Pacific, South Africa, and the Middle East. Availability Zones An Availability Zone (AZ) is one or more discrete data centers with redundant power, networking, and connectivity in an AWS Region. AZs give customers the ability to operate"
+  },
+  {
+   "index": 8,
+   "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+   "url_canonical": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+   "title": "Regions and Zones - Amazon Elastic Compute Cloud",
+   "snippet": "- Regions are separate geographic areas.\n- Availability Zones are multiple, isolated locations within each Region.\n- Local Zones provide you with the ability to place resources, such as compute and storage, in multiple locations closer to your end users. [...] Each Region has multiple, isolated locations known as Availability Zones. The code for an Availability Zone is its Region code followed by a letter identifier. For example, `us-east-1a`.\n\nBy launching EC2 instances in multiple Availability Zones, you can protect your applications from the failure of a single location in the Region. [...] The code for a Local Zone is its Region code followed by an identifier that indicates its physical location. For example, `us-west-2-lax-1` in Los Angeles.\n\nThe following diagram illustrates the AWS Region `us-west-2`, two of its Availability Zones, and two of its Local Zones. The VPC spans the Availability Zones and one of the Local Zones. Each zone in the VPC has one subnet, and each subnet has an instance.\n\nVPC with Availability Zones and Local Zones.\n\n### Available Local Zones",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones edge locations explained for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 1787,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations"
+    ],
+    "reason": "AWS EC2 docs explaining Regions, AZs, Local Zones, Wavelength Zones and Outposts accurately with diagrams. It only briefly touches Region selection (proximity to customers, legal requirements) and omits cost and service availability. Some EC2/VPC subnet and IP detail goes beyond beginner needs."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Regions and Zones",
+    "Regions",
+    "Available Regions",
+    "Regional endpoints for Amazon EC2",
+    "Availability Zones",
+    "Availability Zones by Region",
+    "Instances in Availability Zones",
+    "Local Zones",
+    "Available Local Zones",
+    "Instances in Local Zones",
+    "Wavelength Zones",
+    "Available Wavelength Zones",
+    "Instances in Wavelength Zones",
+    "AWS Outposts",
+    "Instances on an Outpost",
+    "Volumes on an Outposts rack",
+    "Volumes on an Outposts server"
+   ],
+   "excerpt": "Regions and Zones Amazon EC2 is hosted in multiple locations world-wide. These locations are composed of AWS Regions, Availability Zones, Local Zones, AWS Outposts, and Wavelength Zones. - Regions are separate geographic areas. - Availability Zones are multiple, isolated locations within each Region. - Local Zones provide you with the ability to place resources, such as compute and storage, in multiple locations closer to your end users. - Wavelength Zones provide you with the ability to build applications that deliver ultra-low latencies to 5G devices and end users. Wavelength deploys standard AWS compute and storage services to the edge of telecommunication carriers' 5G networks. - AWS Outposts brings native AWS services, infrastructure, and operating models to virtually any data center, colocation space, or on-premises facility. AWS operates state-of-the-art, highly available data centers. Although rare, failures can occur that affect the availability of instances that are in the same location. If you host all of your instances in a single location that is affected by a failure, none of your instances would be available. For more information, see AWS Global Infrastructure. Regions Each Region is designed to be isolated from the other Regions. This achieves the greatest possible fault tolerance and stability. When you launch an instance, select a Region that puts your instances close to specific customers, or that meets the legal or other requirements that you have. You can launch instances in multiple Regions. When you view your resources, you see only the resources that are tied to the"
+  },
+  {
+   "index": 9,
+   "url": "https://aws.amazon.com/about-aws/global-infrastructure",
+   "url_canonical": "https://aws.amazon.com/about-aws/global-infrastructure",
+   "title": "Global Infrastructure - AWS",
+   "snippet": "Missing alt text value\n\n## AWS Global Infrastructure\n\n### The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions, with announced plans for 7 more Availability Zones and 2 more AWS Regions in the Kingdom of Saudi Arabia, and Chile.\n\n## The most extensive global cloud infrastructure\n\nlaunched Regions each with multiple Availability Zones\n\n39\n\nAvailability Zones\n\n124\n\nCloudFront POPs and 15 Regional edge caches\n\n750+\n\nLocal Zones & 33 Wavelength Zones for low latency applications [...] 46\n\n## What's new in AWS Global Infrastructure\n\n## Benefits of the AWS Global Infrastructure\n\nAWS is architected to be the most secure global cloud infrastructure so that you can build and run your applications with confidence. With each AWS Region consisting of at least three independent, physically separate Availability Zones (AZs), AWS delivers the highest availability and reliability for your applications. [...] AWS global infrastructure is the most secure, reliable, and extensive cloud, providing diverse infrastructure solutions for running your applications anywhere. With three Availability Zones (AZs) per Region and optimized data centers, AWS global infrastructure maximizes resilience, performance, and innovation. With nearly 20 million kilometers of fiber optic cabling, AWS\u2019s global network backbone enables faster data transfer, reduced latency, and enhanced application performance.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones edge locations explained for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 499,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations"
+    ],
+    "reason": "This is AWS's own overview page. It gives current counts of Regions, AZs and edge POPs and says each Region has at least three physically separate AZs. It is mostly marketing and analyst-report promotion, does not explain the concepts in depth, and does not cover how to choose a Region."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.400; already 2 from aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "AWS Global Infrastructure",
+    "Why AWS Global Infrastructure matters",
+    "AWS Global Infrastructure",
+    "The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions, with announced plans for 7 more Availability Zones and 2 more AWS Regions in the Kingdom of Saudi Arabia, and Chile.",
+    "The most extensive global cloud infrastructure",
+    "What's new in AWS Global Infrastructure",
+    "Benefits of the AWS Global Infrastructure",
+    "Read what industry analysts are saying about AWS Global Infrastructure",
+    "AWS a Leader in 2025 Magic Quadrant for SCPS",
+    "AWS Named a Leader in 2025 IDC MarketScape for Public Cloud Infrastructure as a Service"
+   ],
+   "excerpt": "AWS Global Infrastructure Build your applications with confidence on the most secure, reliable, and extensive global cloud infrastructure Why AWS Global Infrastructure matters AWS global infrastructure is the most secure, reliable, and extensive cloud, providing diverse infrastructure solutions for running your applications anywhere. With three Availability Zones (AZs) per Region and optimized data centers, AWS global infrastructure maximizes resilience, performance, and innovation. With nearly 20 million kilometers of fiber optic cabling, AWS\u2019s global network backbone enables faster data transfer, reduced latency, and enhanced application performance. AWS Global Infrastructure The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions, with announced plans for 7 more Availability Zones and 2 more AWS Regions in the Kingdom of Saudi Arabia, and Chile. The most extensive global cloud infrastructure - launched Regions each with multiple Availability Zones - 39 - Availability Zones - 124 - CloudFront POPs and 15 Regional edge caches - 750+ - Local Zones & 33 Wavelength Zones for low latency applications - 46 What's new in AWS Global Infrastructure Benefits of the AWS Global Infrastructure AWS is architected to be the most secure global cloud infrastructure so that you can build and run your applications with confidence. With each AWS Region consisting of at least three independent, physically separate Availability Zones (AZs), AWS delivers the highest availability and reliability for your applications. AWS provides unmatched scalability with more combined Regions, Availability Zones, and Points of Presence than any other cloud provider. With nearly 20 million kilometers of terrestrial and"
+  },
+  {
+   "index": 10,
+   "url": "https://khimananda.com/blog/choosing-the-right-aws-region-latency-cost-compliance",
+   "url_canonical": "https://khimananda.com/blog/choosing-the-right-aws-region-latency-cost-compliance",
+   "title": "Choosing the Right AWS Region: Latency, Cost, Compliance (2026)",
+   "snippet": "Choosing the Right AWS Region: Latency, Cost, Compliance is a sequential filter, not a weighted scorecard. Start with compliance hard gates, validate service parity, model total cost including egress, then benchmark real latency. Document each decision point in your IaC repo and architecture decision records. This discipline prevents costly re-architecture and satisfies auditors. If you need hands-on validation or a second opinion on your region strategy, reach out directly \u2014 I've helped teams [...] | Region | m5.large/hr (USD) | S3 Standard Storage/GB | Data Transfer Out/GB | Notes |\n------\n| us-east-1 (N. Virginia) | $0.096 | $0.023 | $0.09 | Baseline, most services |\n| ap-south-1 (Mumbai) | $0.112 | $0.025 | $0.109 | +17% compute, +17% transfer |\n| eu-west-1 (Ireland) | $0.107 | $0.024 | $0.09 | +11% compute, same egress |\n| ap-northeast-1 (Tokyo) | $0.124 | $0.025 | $0.114 | +29% compute, highest egress | [...] Egress costs compound quickly. If your users are in Nepal but your backend is in us-east-1, you pay both inter-region transfer and public internet egress. Placing workloads closer to users reduces latency but may increase per-GB costs. Model your expected traffic patterns using CloudWatch metrics or VPC Flow Logs before deciding. For cost optimization strategies beyond region selection, review these 12 cloud cost optimization tactics.",
+   "domain": "khimananda.com",
+   "source": "web_search",
+   "query": "how to choose AWS Region latency compliance cost for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-08-09T00:00:00+00:00",
+   "word_count": 1036,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a Region by latency, compliance, service availability and cost"
+    ],
+    "reason": "Covers the four Region-selection factors (compliance, service availability, pricing, latency) with a pricing table and a CLI example, and recommends multi-AZ before multi-Region. It does not explain AZs or edge locations in depth, and some engineering detail (Terraform, mtr, RPO/RTO) goes beyond what a Cloud Practitioner needs, though the core framework suits a beginner."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.435; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Table of Contents",
+    "How Do Data Residency and Compliance Dictate AWS Region Selection?",
+    "Which AWS Regions Offer Complete Service Parity for Modern Stacks?",
+    "How Does Pricing Vary Between AWS Regions and What Drives Cost Differences?",
+    "What Tools Accurately Measure Cross-Region Latency Before Migration?",
+    "When Should You Use Multi-Region Architectures Versus Single-Region Deployment?",
+    "Making Your Final AWS Region Decision"
+   ],
+   "excerpt": "Table of Contents By Khimananda Oli | Last reviewed: August 2026 Selecting infrastructure geography is one of the few irreversible decisions in cloud architecture; migrating later is expensive and risky. Choosing the Right AWS Region: Latency, Cost, Compliance demands a structured evaluation rather than defaulting to us-east-1. This guide provides the engineering framework to validate your selection against real-world constraints before you provision a single resource. How Do Data Residency and Compliance Dictate AWS Region Selection? Compliance is a binary gatekeeper. If a region does not satisfy your legal or contractual obligations, its low latency or pricing is irrelevant. For teams serving Nepali government entities or financial institutions, data often cannot leave national borders or specific jurisdictions. In 2026, with stricter enforcement of Nepal's Electronic Transactions Act and global GDPR updates, assuming \"cloud is borderless\" is a liability. AWS operates distinct partitions: standard commercial regions, GovCloud (US), and China. Within standard regions, data residency varies. The Asia Pacific (Mumbai) region is typically the primary choice for South Asian organizations needing geographic proximity without local zones, but verify specific sector mandates. Healthcare and fintech workloads frequently require dedicated tenancy or specific certifications like ISO 27001 or SOC 2 Type II that may not be available in newer, smaller regions. Always check the AWS vs Azure vs Google Cloud comparison if multi-cloud compliance is in scope. Some frameworks require specific regional attestations that only one provider offers. Document your compliance rationale in your Infrastructure as Code repository; auditors will ask for it"
+  },
+  {
+   "index": 11,
+   "url": "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads",
+   "url_canonical": "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads",
+   "title": "What to Consider when Selecting a Region for your Workloads | AWS Architecture Blog",
+   "snippet": "At this point, you should have a list of AWS Regions with varying cost and network latency that looks something Table 1:\n\n| Region | Compliance | Latency | Cost | Services / Features |\n------\n| Region A | \u2713 | 15 ms | $$ | \u2713 |\n| Region B | \u2713 | 20 ms | $$$ | X |\n| Region C | \u2713 | 80 ms | $ | \u2713 |\n\nTable 1. Region evaluation matrix [...] If the workload is bound by any regulations, shortlist the Regions that are compliant. Measure the network latency between each Region and the location of the user base. Estimate the workload cost for each Region. Check that the shortlisted Regions have the services and features your workload requires. And finally, determine if your workload can benefit from running in multiple Regions.\n\nDive deeper into the AWS Global Infrastructure Website for more information. [...] - Check if these Regions are compliant and have the services and features you need to run your workload using the AWS Regional Services website.\n- Check feature availability of each service and versions available, if your workload has specific requirements.\n- Calculate the cost of the workload on each Region using the AWS Pricing Calculator.\n- Test the network latency between your user base location and each AWS Region.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "how to choose AWS Region latency compliance cost for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-10-22T00:00:00+00:00",
+   "word_count": 1081,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a Region by latency, compliance, service availability and cost"
+    ],
+    "reason": "An AWS Architecture Blog post that directly explains the four Region-selection factors (compliance, latency, cost, services/features), with an evaluation matrix and multi-Region examples. It only touches AZs and edge locations in passing (CloudFront, AZ counts per Region), so it covers mainly the Region-selection objective."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Architecture Blog",
+    "What to Consider when Selecting a Region for your Workloads",
+    "Evaluating Regions for deployment",
+    "Assess potential Regions for the right option",
+    "Multi-Region deployment",
+    "Conclusion"
+   ],
+   "excerpt": "AWS Architecture Blog What to Consider when Selecting a Region for your Workloads The AWS Cloud is an ever-growing network of Regions and points of presence (PoP), with a global network infrastructure that connects them together. With such a vast selection of Regions, costs, and services available, it can be challenging for startups to select the optimal Region for a workload. This decision must be made carefully, as it has a major impact on compliance, cost, performance, and services available for your workloads. Evaluating Regions for deployment There are four main factors that play into evaluating each AWS Region for a workload deployment: - Compliance. If your workload contains data that is bound by local regulations, then selecting the Region that complies with the regulation overrides other evaluation factors. This applies to workloads that are bound by data residency laws where choosing an AWS Region located in that country is mandatory. - Latency. A major factor to consider for user experience is latency. Reduced network latency can make substantial impact on enhancing the user experience. Choosing an AWS Region with close proximity to your user base location can achieve lower network latency. It can also increase communication quality, given that network packets have fewer exchange points to travel through. - Cost. AWS services are priced differently from one Region to another. Some Regions have lower cost than others, which can result in a cost reduction for the same deployment. - Services and features. Newer services and features are deployed to"
+  },
+  {
+   "index": 12,
+   "url": "https://builder.aws.com/content/3JOsk1zvV303X6CXfH3h54XvRsX/aws-regions-and-availability-zones-explained-for-beginners",
+   "url_canonical": "https://builder.aws.com/content/3JOsk1zvV303X6CXfH3h54XvRsX/aws-regions-and-availability-zones-explained-for-beginners",
+   "title": "AWS Regions and Availability Zones Explained for Beginners | AWS Builder Center",
+   "snippet": "Choose a region reasonably close to your users when latency matters.\n\n### 2. Service Availability\n\nNot every AWS service or feature is available in every region.\n\nCheck the service's regional availability before designing your architecture.\n\n### 3. Cost\n\nPricing can differ between AWS Regions.\n\nIf cost matters, compare regional pricing before deploying production workloads.\n\n### 4. Compliance and Data Requirements [...] Mistake 2: Assuming every AWS service exists everywhere\n\nService availability can vary by region.\n\nMistake 3: Putting everything in one Availability Zone\n\nFor production workloads that require high availability, architecture should consider failure of individual AZs.\n\nMistake 4: Choosing a region without considering users or cost\n\nLocation can affect latency, service availability, and pricing.\n\n## Final Takeaway\n\nThe basic hierarchy is easy to remember:\n\nAWS Global Infrastructure\n\n\u2193\n\nRegion\n\n\u2193 [...] Suppose your application is hosted in Mumbai but users are accessing static content from different parts of the world.\n\nCloudFront can cache content at edge locations closer to those users, which can reduce latency.\n\nA simplified architecture could look like:\n\nUser\n\n\u2193\n\nCloudFront Edge Location\n\n\u2193\n\nAWS Region\n\n\u2193\n\nApplication\n\n## How Should a Beginner Choose an AWS Region?\n\nThere isn't one universally correct region.\n\nConsider:\n\n### 1. User Location",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "how to choose AWS Region latency compliance cost for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-09-16T00:00:00+00:00",
+   "word_count": 736,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations",
+     "Choose a Region by latency, compliance, service availability and cost"
+    ],
+    "reason": "Beginner article on AWS Builder Center that explains Regions, AZs and edge locations (CloudFront caching), and gives the four Region-selection factors: user location, service availability, cost and compliance. It is accurate and clear but fairly brief, and it includes a hands-on 'Simple Beginner Project' task list."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.510; already 2 from builder.aws.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "AWS Regions and Availability Zones Explained for Beginners",
+    "What Is an AWS Region?",
+    "What Is an Availability Zone?",
+    "Why Do Multiple Availability Zones Matter?",
+    "Region vs Availability Zone",
+    "What Are Edge Locations?",
+    "How Should a Beginner Choose an AWS Region?",
+    "1. User Location",
+    "2. Service Availability",
+    "3. Cost",
+    "4. Compliance and Data Requirements",
+    "A Simple Beginner Project",
+    "Common Beginner Mistakes",
+    "Final Takeaway"
+   ],
+   "excerpt": "AWS Regions and Availability Zones Explained for Beginners When you first start learning AWS, you will frequently see terms such as Region, Availability Zone, and Edge Location. Understanding these concepts is important because they affect application availability, performance, latency, and cost. What Is an AWS Region? An AWS Region is a geographic area where AWS operates multiple data centers. For example, AWS has regions in locations such as India, Singapore, Japan, Europe, and the United States. When deploying an application, you normally choose the AWS Region where you want your resources to run. For example: Users \u2192 AWS Mumbai Region \u2192 Application Choosing a region closer to your users can help reduce network latency. What Is an Availability Zone? An Availability Zone (AZ) is an isolated location within an AWS Region. A single AWS Region contains multiple Availability Zones. You can think about it like this: AWS Region \u2192 Availability Zone 1 \u2192 Availability Zone 2 \u2192 Availability Zone 3 The Availability Zones are designed to be independent from one another while remaining connected through high-speed networking. Why Do Multiple Availability Zones Matter? Imagine you deploy your entire application in a single Availability Zone. If that Availability Zone experiences a failure, your application could become unavailable. Instead, you can distribute your application across multiple Availability Zones. For example: Users \u2193 Load Balancer \u2199 \u2198 EC2 \u2013 AZ 1 EC2 \u2013 AZ 2 Now, if one Availability Zone becomes unavailable, traffic can potentially be served by resources in another Availability Zone."
+  },
+  {
+   "index": 13,
+   "url": "https://aws.plainenglish.io/how-to-choose-a-region-for-your-cloud-platform-checklist-scenarios-4469f8b91e5a",
+   "url_canonical": "https://aws.plainenglish.io/how-to-choose-a-region-for-your-cloud-platform-checklist-scenarios-4469f8b91e5a",
+   "title": "How to Choose a Region for Your Cloud Platform (checklist + scenarios) | by Chris St. John | AWS in Plain English",
+   "snippet": "1. Latency for users, services: Stay close to primary, projected usage.\n2. Data transfer: Reduce cross-region transfers, costs add up.\n3. Service availability: Required services available are in region.\n4. Region pricing: Use regions with lower service costs if possible.\n5. Compliance, data sovereignty: Complying with legal data residency.\n6. High availability, disaster recovery: Multiple AZs, failover proximity.\n7. Proximity to data sources: Close to data, reduce transfer latency. [...] How can we minimize data transfer costs?\n Which regions can have the lowest latency for our clients?\n Are the AWS services we rely on available in the regions we need?\n What regions offer the best balance between performance and cost?\n How do we keep compliance with data sovereignty laws for Local DataLock?\n\n## 1. Latency for users and backend services [...] Choose a region geographically close to your primary user base and clustered backend services to reduce latency. Also think about future expansion and future users, as well as future infrastructure.\n AWS Global Accelerator and Amazon CloudFront can help route traffic optimally to reduce latency further.\n Consider the network infrastructure and internet service provider peering for regions, as they impact latency. (this is a detailed topic further below)",
+   "domain": "aws.plainenglish.io",
+   "source": "web_search",
+   "query": "how to choose AWS Region latency compliance cost for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://blog.stackademic.com/aws-regions-availability-zones-and-latency-how-to-choose-where-to-host-your-app-3ee18e6a354c",
+   "url_canonical": "https://blog.stackademic.com/aws-regions-availability-zones-and-latency-how-to-choose-where-to-host-your-app-3ee18e6a354c",
+   "title": "Medium",
+   "snippet": "### 4. Price\n\nPricing differs by Region. The same EC2 instance type can cost more in one Region than another, and some services have different rates or free tier behavior. For cost-sensitive workloads, compare prices in the AWS Pricing Calculator for each candidate.\n\nYou can visit it here : \n\nKeep in mind that the cheapest Region isn\u2019t always the best choice once latency, compliance, and data transfer are included.\n\n### 5. Resilience requirements [...] ## Wrapping up\n\nChoosing where to host our application is one of the most important early decisions on AWS. Regions determine proximity to users, legal compliance, service availability, and cost. Availability Zones provide fault tolerance within a Region, and they usually give you most of the resilience a typical application needs. Latency is governed by physics, so measure it from where your users actually are rather than relying on assumptions. [...] Start with the requirements that are fixed, such as data residency. Shortlist a few Regions, confirm the services are available, measure latency, and compare costs. Spread the workload across at least three AZs, and add a second Region only when your availability needs justify the added complexity. A clear, documented decision made this way will serve your application well as it grows.\n\n&lt;Happy Coding \ud83d\ude09/&gt;",
+   "domain": "blog.stackademic.com",
+   "source": "web_search",
+   "query": "how to choose AWS Region latency compliance cost for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://www.concurrencylabs.com/blog/choose-your-aws-region-wisely",
+   "url_canonical": "https://concurrencylabs.com/blog/choose-your-aws-region-wisely",
+   "title": "Save yourself a lot of pain (and money) by choosing your AWS Region wisely - Concurrency Labs",
+   "snippet": "Not all regions in the US cost the same. N. California would cost 21% more compared to N. Virginia or Oregon. Considering geography, Oregon could be a much better alternative for this deployment (it\u2019s relatively close to California and cheaper).\n I would consider N. Virginia to be my first option, unless latency to my end users is unacceptable (more on that below).\n I would avoid Sao Paulo, unless I absolutely had to deploy in that region due to really bad latency or regulation. [...] Sometimes there are requirements that may force you into using a particular region, such as compliance and latency. Barring these, you should stick to any of these 4 regions, preferably N. Virginia.\n Choosing any region outside of N. Virginia, Ireland, Oregon or Ohio means you could likely pay more and you will have to wait several weeks - even months - before new services are available. [...] Please note that latencies vary over time and this is just an example for this particular test.\n\n### Consider the type of resource that is most important to you (i.e. compute, data transfer, latency, storage, etc.)\n\nFrom the ELB/EC2 example in this blog post, we could see a maximum price difference of 52% in a typical ELB and EC2 architecture. But if we look closer at specific resource requirements, the price differences can be even steeper.",
+   "domain": "concurrencylabs.com",
+   "source": "web_search",
+   "query": "how to choose AWS Region latency compliance cost for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 2313,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a Region by latency, compliance, service availability and cost",
+     "Explain Regions, Availability Zones and edge locations"
+    ],
+    "reason": "Blog post that defines Regions and AZs, then walks through choosing a Region by cost, latency, compliance, service availability and AZ count, with concrete price and latency data. Some details are dated, it doesn't cover edge locations, and the pricing depth goes beyond what a beginner needs, but it fits the Region-selection objective squarely."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Regions",
+    "Cost varies by region - choose the wrong one and you could end up paying a lot more",
+    "Regions have different latencies and data transfer speeds",
+    "Consider the type of resource that is most important to you (i.e. compute, data transfer, latency, storage, etc.)",
+    "Not all services are available in all regions (some take a VERY long time before they are)",
+    "Not all regions have the same number of Availability Zones",
+    "Data transfer between AWS regions can also vary.",
+    "Conclusions"
+   ],
+   "excerpt": "* Price calculations using AWS Price List API Choosing an AWS region is the first decision you have to make when you set up your AWS components. For most services, you can\u2019t do anything in the AWS Management Console, SDK or CLI without choosing a region. Most AWS customers choose one based on proximity to themselves or to their end users, which sounds like a sensible thing to do. However, proximity alone is not enough. There are a lot of other factors to consider when choosing a region. Since my goal is to make applications grow on AWS, I\u2019m always looking for factors that will make a difference. For example, AWS cost, feature selection, as well as the speed and resiliency of your AWS components. So let\u2019s get started\u2026 AWS Regions You\u2019re probably familiar with AWS Regions, but let me start with the basics, just in case. A region is a geographic area where AWS has data centers. Each region has 2 or more Availability Zones, which are independent data centers that are located close to each other. Availability Zones are used for redundancy and also for data replication. For services such as EC2, you can choose which AZ you want your instances to be launched into. As of today, there are more than 30 public regions: N. Virginia, Ohio, N. California, Oregon, Cape Town, Hong Kong, Mumbai, Seoul, Singapore, Sydney, Melbourne, Tokyo, Osaka, Jakarta, Hyderabad, Montreal, Frankfurt, Ireland, London, Milan, Paris, Stockholm, Zurich, Spain, Bahrain, UAE and Sao Paulo."
+  },
+  {
+   "index": 16,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_pricing_model_region_cost.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_pricing_model_region_cost.html",
+   "title": "COST07-BP02 Choose Regions based on cost - Cost Optimization Pillar",
+   "snippet": "Resource pricing may be different in each Region. Identify Regional cost differences and only deploy in Regions with higher costs to meet latency, data residency and data sovereignty requirements. Factoring in Region cost helps you pay the lowest overall price for this workload.\n\nLevel of risk exposed if this best practice is not established: Medium\n\n## Implementation guidance [...] Chart showing different Regions with compliance, latency, cost, and services and features.\n\nRegion feature matrix table\n\nThe preceding matrix table shows us that Region 6 is the best option for this given scenario because latency is low compared to other Regions, service is available, and it is the least expensive Region.\n\n## Implementation steps [...] When you architect your solutions, a best practice is to seek to place computing resources closer to users to provide lower latency and strong data sovereignty. Select the geographic location based on your business, data privacy, performance, and security requirements. For applications with global end users, use multiple locations.",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "how to choose AWS Region latency compliance cost for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 578,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a Region by latency, compliance, service availability and cost",
+     "Explain Regions, Availability Zones and edge locations"
+    ],
+    "reason": "AWS Well-Architected docs page explaining Regions and AZs briefly and how to choose a Region weighing cost against latency, data residency and service availability, with an example. It is short, marked as deprecated/historical, references a missing matrix table, and omits edge locations beyond a CloudFront mention."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "COST07-BP02 Choose Regions based on cost",
+    "Implementation guidance",
+    "Implementation steps",
+    "Resources"
+   ],
+   "excerpt": "This whitepaper is for historical reference only and will be deprecated in the future. All updated guidance and best practices now live in the Well-Architected Framework whitepaper. COST07-BP02 Choose Regions based on cost Resource pricing may be different in each Region. Identify Regional cost differences and only deploy in Regions with higher costs to meet latency, data residency and data sovereignty requirements. Factoring in Region cost helps you pay the lowest overall price for this workload. Level of risk exposed if this best practice is not established: Medium Implementation guidance The AWS Cloud Infrastructure is global, hosted in multiple locations world-wide, and built around AWS Regions, Availability Zones, Local Zones, AWS Outposts, and Wavelength Zones. A Region is a physical location in the world and each Region is a separate geographic area where AWS has multiple Availability Zones. Availability Zones which are multiple isolated locations within each Region consist of one or more discrete data centers, each with redundant power, networking, and connectivity. Each AWS Region operates within local market conditions, and resource pricing is different in each Region due to differences in the cost of land, fiber, electricity, and taxes, for example. Choose a specific Region to operate a component of or your entire solution so that you can run at the lowest possible price globally. Use AWS Calculator to estimate the costs of your workload in various Regions by searching services by location type (Region, wave length zone and local zone) and Region. When you architect your solutions,"
+  },
+  {
+   "index": 17,
+   "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/measuring-network-latency-to-aws-region-before-deployment",
+   "url_canonical": "https://aws.amazon.com/blogs/networking-and-content-delivery/measuring-network-latency-to-aws-region-before-deployment",
+   "title": "Measuring network latency to AWS Region before deployment | Networking & Content Delivery",
+   "snippet": "Available services: Does the Region support the services your architecture requires?\n Availability Zones: Do you require three or more AZs for your high-availability design?\n Capacity: Are the instance types you require readily available?\n Compliance: Do data residency requirements dictate a specific Region?\n Cost: Pricing can vary slightly between Regions.\n\n## For ongoing monitoring after deployment [...] Considering network latency before deployment, many teams follow a basic rule: pick the AWS Region closest to their users. But real-world constraints can make this decision more complex than it appears. It may require actual latency measurement rather than geographic assumptions. This post provides a step-by-step procedure for measuring network latency to AWS Regions before deployment. We\u2019ll also explore how to interpret basic latency test results and understand the routing factors that [...] at zero cost. It provides you with data to make informed Region decisions before deployment.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "how to choose AWS Region latency compliance cost for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://controlplane.com/blog/post/aws-region-vs-availability-zone",
+   "url_canonical": "https://controlplane.com/blog/post/aws-region-vs-availability-zone",
+   "title": "AWS Region vs Availability Zone, Explained \u2014 Control Plane",
+   "snippet": "1. Proximity to users: Choose a Region close to most of your users to reduce latency and improve performance. If your application serves users worldwide, deploying in several Regions may provide a better experience.\n2. Compliance and data residency: Confirm that the selected Region meets the data-residency, sovereignty, and compliance requirements that apply to your industry and users.\n3. Service availability: Verify that the AWS services and features you need are available in the Region. [...] Choosing the right AWS Region can affect application performance, latency, regulatory compliance, and cost. Weigh five factors. [...] Choose the Region closest to most of your users that offers every service you need and meets your data residency rules. Then compare prices, since the same instance can cost more in one Region than another. Opt-in Regions launched after March 20, 2019 must be enabled in your account before use.\n\n## Enhancing Reliability Through Low Latency Performance",
+   "domain": "controlplane.com",
+   "source": "web_search",
+   "query": "how to choose AWS Region latency compliance cost for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://www.youtube.com/watch?v=V4aIi-wjGBM",
+   "url_canonical": "https://youtube.com/watch?v=V4aIi-wjGBM",
+   "title": "AWS Regions and Availability Zones Explained | Shared Responsibility Model",
+   "snippet": "What you'll learn:\n\u2705 Where AWS actually runs: Regions \u2192 Availability Zones \u2192 Data Centers\n\u2705 AWS Regions in India: Mumbai (ap-south-1) and Hyderabad (ap-south-2)\n\u2705 How to choose an AWS region: latency, compliance, services, cost (a common interview question)\n\u2705 What an Availability Zone is and why multi-AZ = high availability\n\u2705 Edge Locations, CloudFront and Local Zones\n\u2705 Shared Responsibility Model: security OF the cloud vs security IN the cloud [...] stored in India right so that will be the rules that will be the compliance that you have to follow when you are designing a region right third would be the services now here the thing is not every service of AWS is available in all the region new services are usually launched in few region first and then once the testing is done it is available for all the regions right fourth and the most important is the cost because prices of the server will differ from one region to Rather the same server [...] you decide to copy it somewhere else right so now uh okay Shubhham we now know what exactly is a region how many regions are there and what exactly is the benefit of it but the condition is how do you select a region right because this is a very common interview question and basically here there are four points that you need to think about whenever you are deciding which region to choose the first and the most important is latency so here whenever you are choosing a region you should choose a",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "how to choose AWS Region latency compliance cost for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://controlplane.com/blog/post/aws-region-vs-availability-zone",
+   "url_canonical": "https://controlplane.com/blog/post/aws-region-vs-availability-zone",
+   "title": "AWS Region vs Availability Zone, Explained \u2014 Control Plane",
+   "snippet": "| Region name | Availability Zones |\n --- |\n| US East (N. Virginia) | `us-east-1a`, `us-east-1b`, `us-east-1c`, `us-east-1d`, `us-east-1e`, `us-east-1f` |\n| US West (Oregon) | `us-west-2a`, `us-west-2b`, `us-west-2c`, `us-west-2d` |\n| Asia Pacific (Tokyo) | `ap-northeast-1a`, `ap-northeast-1b`, `ap-northeast-1c`, `ap-northeast-1d` |\n| Europe (Frankfurt) | `eu-central-1a`, `eu-central-1b`, `eu-central-1c` |\n| Europe (Ireland) | `eu-west-1a`, `eu-west-1b`, `eu-west-1c` | [...] | AWS Region | Availability Zone |\n --- |\n| What it is | A separate geographic area with its own set of AZs | One or more discrete data centers inside a Region |\n| Count (November 2026) | 39 Regions | 124 AZs; at least 3 per Region, 6 in `us-east-1` |\n| Identifier | `us-east-1` | Name `us-east-1a`, AZ ID `use1-az1` |\n| Spacing | Separate geographic areas, often in different countries | Many kilometers apart, all within 100 km (60 miles) | [...] Most AWS Regions have three Availability Zones, and AWS states that every Region has at least three. US East (N. Virginia) has six. Asia Pacific (Tokyo), Asia Pacific (Seoul), US West (Oregon), and Europe (London) have four. Some accounts see fewer usable AZs: newer accounts can access two AZs in US West (N. California), and AWS can restrict new resources in a constrained AZ.\n\n### Is an Availability Zone the same as a data center?",
+   "domain": "controlplane.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones quick reference comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://controlplane.com/blog/post/aws-region-vs-availability-zone (query 'how to choose AWS Region latency compliance cost for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://repost.aws/articles/AR1GH-hrZYQEu45zJxBosfsw/what-is-the-difference-between-a-region-and-an-availability-zone-az",
+   "url_canonical": "https://repost.aws/articles/AR1GH-hrZYQEu45zJxBosfsw/what-is-the-difference-between-a-region-and-an-availability-zone-az",
+   "title": "What is the difference between a Region and an Availability Zone (AZ)? | AWS re:Post",
+   "snippet": "| Concept | Real Meaning |\n---|\n| Region | Disaster/domain boundary |\n| AZ | High-availability boundary |\n\nMeaning:\n\n- Multi-AZ = protection against datacenter failure\n- Multi-Region = protection against regional outage/compliance separation\n\nOne important nuance missing:\n\n```\nAZ names are account-mapped.\n```\n\nYour:\n\n```\nus-east-1a\n```\n\nmay physically differ from another AWS account\u2019s `us-east-1a`.\n\nThat matters in: [...] 1 Comment\n\nGood beginner-friendly article overall. It explains the hierarchy clearly:\n\n```\nRegion \u2192 Availability Zones \u2192 Data Centers\n```\n\nStrong points:\n\n- Clear distinction between geographic isolation (Regions) and fault isolation (AZs)\n- Good emphasis on high availability across AZs\n- Practical AWS Console examples\n- Useful comparison table for newcomers\n\nMost important architectural lesson: [...] That matters in:\n\n- cross-account architectures\n- low-latency designs\n- shared services networking\n\nAnother subtle but important point:\n\n```\nMulti-AZ is usually synchronous and low-latency. Multi-Region is higher latency and often asynchronous.\n```\n\nThat distinction drives database architecture decisions.\n\nOverall:\n\n| Category | Score |\n---|\n| Beginner clarity | 10/10 |\n| Technical accuracy | 9/10 |\n| Architectural depth | 7.5/10 |\n| Practical usefulness | 9/10 |",
+   "domain": "repost.aws",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones quick reference comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://portworx.com/blog/aws-availability-zones",
+   "url_canonical": "https://portworx.com/blog/aws-availability-zones",
+   "title": "AWS Regions vs Availability Zones: What to Know | Portworx",
+   "snippet": "|  |  |\n --- |\n| Region Name | Availability Zones |\n| Africa (Cape Town) | af-south-1a, af-south 1b, af-south 1c |\n| Asia Pacific (Hong Kong) | ap-east-1a, ap-east-1b, ap-east-1c |\n| Asia Pacific (Tokyo) | ap-northeast-1a, ap-northeast-1b, ap-northeast-1c, ap-northeast-2d |\n| Asia Pacific (Seoul) | ap-northeast-2a, ap-northeast-2b, ap-northeast-2c, ap-northeast-2d |\n| Asia Pacific (Osaka) | ap-northeast-3a, ap-northeast-3b, ap-northeast-3c | [...] Like regions, each availability zone is an isolated and physically separate location compromising one or more data centers with independent power, cooling, and networking capabilities. But the difference is that zones are connected via low-latency, high-bandwidth networks. This allows services such as Amazon S3 or RDS to run across multiple zones without any performance degradation. [...] |  |  |\n --- |\n| Region Name | Code |\n| Africa (Cape Town) | af-south-1 |\n| Asia Pacific (Hong Kong) | ap-east-1 |\n| Asia Pacific (Tokyo) | ap-northeast-1 |\n| Asia Pacific (Seoul) | ap-northeast-2 |\n| Asia Pacific (Osaka) | ap-northeast-3 |\n| Asia Pacific (Mumbai) | ap-south-1 |\n| Asia Pacific (Hyderabad) | ap-south-2 |\n| Asia Pacific (Singapore) | ap-southeast-1 |\n| Asia Pacific (Sydney) | ap-southeast-2 |\n| Asia Pacific (Jakarta) | ap-southeast-3 |",
+   "domain": "portworx.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones quick reference comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://www.concurrencylabs.com/blog/choose-your-aws-region-wisely",
+   "url_canonical": "https://concurrencylabs.com/blog/choose-your-aws-region-wisely",
+   "title": "Save yourself a lot of pain (and money) by choosing your AWS Region wisely - Concurrency Labs",
+   "snippet": "While all regions have at least 3 Availability Zones, the number of AZs varies by region. For example, North California has 3 Availability zones, while North Virginia has 6 AZs. Actually N. Virginia is the only region with 6 AZs. Most regions have 3 Availability Zones and there are some regions with 4 AZs.\n\nIf you\u2019re building an application with very strict availability requirements, then choosing a region with at least 4 AZs might be the best option. [...] Building applications that will reliably grow starts with choosing the right AWS region.\n Not all regions are created equal! There are substantial differences in price, performance, number of AZs and product selection among AWS regions.\n If you want to have the cheapest prices, best selection of products and highest number of Availability Zones, it really comes down to N. Virginia. This region is followed closely by Ireland, Oregon and Ohio. [...] ### AWS Regions\n\nYou\u2019re probably familiar with AWS Regions, but let me start with the basics, just in case. A region is a geographic area where AWS has data centers. Each region has 2 or more Availability Zones, which are independent data centers that are located close to each other. Availability Zones are used for redundancy and also for data replication. For services such as EC2, you can choose which AZ you want your instances to be launched into.",
+   "domain": "concurrencylabs.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones quick reference comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.concurrencylabs.com/blog/choose-your-aws-region-wisely (query 'how to choose AWS Region latency compliance cost for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+   "url_canonical": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+   "title": "Global Infrastructure Regions & AZs",
+   "snippet": "AWS has the concept of a Region, which is a physical location around the world where we cluster data centers. We call each group of logical data centers an Availability Zone. Each AWS Region consists of a minimum of three, isolated, and physically separate AZs within a geographic area. Unlike other cloud providers, who often define a region as a single data center, the multiple AZ design of every AWS Region offers advantages for customers. Each AZ has independent power, cooling, and physical [...] An Availability Zone (AZ) is one or more discrete data centers with redundant power, networking, and connectivity in an AWS Region. AZs give customers the ability to operate production applications and databases that are more highly available, fault tolerant, and scalable than would be possible from a single data center. All AZs in an AWS Region are interconnected with high-bandwidth, low-latency networking, over fully redundant, dedicated metro fiber providing high-throughput, low-latency [...] # Regions and Availability Zones\n\n## AWS Global Infrastructure\n\n### The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions, with announced plans for 7 more Availability Zones and 2 more AWS Regions in the Kingdom of Saudi Arabia, and Chile.\n\n## AWS Infrastructure Offerings\n\n### Regions",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones quick reference comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://aws.amazon.com/about-aws/global-infrastructure/regions_az (query 'AWS Regions Availability Zones edge locations explained for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://www.youtube.com/watch?v=Kv3b48fKcUY",
+   "url_canonical": "https://youtube.com/watch?v=Kv3b48fKcUY",
+   "title": "Day 3- How to choose RIGHT AWS Region | What is AWS Region and Availability Zone",
+   "snippet": "zones so what are availability zones a is a separate data center with its own power and network and they are present inside a region so so each region has multiple availability Zone usually three minimum two and maximum of six so North Virginia region has six different AES and inside a region you will have different AES let's say for example in this North California region which is Us West one you have three different AES so Us West 1 a 1 B and 1 C this is how naming is done for AES now these [...] to choose the region the first is compliance requirement second is proximity your customers you will be deploying your application closer to your customer so they can fetch faster having less latency next is service availability you will be choosing a region where your services are available and lastly pricing or the cost difference so you will be choosing region which is going to cost you less compared to any other region now that we understand this let's go and look at availability zones so [...] be putting them first in the North Virginia or the US regions instead of putting them all over the world so you will have to check if the service you want to use is present in that region or not and this is one of the criteria the next criteria is the cost difference pricing for every service is different for every region usually you will see less pricing for US regions compared to Europe and to show you an example let me take you to the ec2 pricing page so I'm here on ec2 pricing page and the",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones quick reference comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://blog.consoleconnect.com/a-guide-to-aws-regions-zones",
+   "url_canonical": "https://blog.consoleconnect.com/a-guide-to-aws-regions-zones",
+   "title": "A guide to AWS Regions & Zones",
+   "snippet": "However, each AWS Region consists of multiple, isolated, and physically separate Availability Zones within a geographic area, unlike other cloud providers, which often define a region as a single data centre, the multiple Availability Zone design of every AWS Region offers advantages in terms of availability.\n\n## What are AWS Local Zones? [...] Given its size and footprint however, AWS has a slightly more complex infrastructure than its closest competitors. For AWS, a Region is a physical location around the world where it clusters data centres, and each group of logical data centres is an Availability Zone. [...] Each AWS Local Zone is an extension of an AWS Region, providing a high-bandwidth, secure connection between local workloads and those running in the AWS Region.\n\nAWS is very much focused on international expansion, and in late February announced plans for 24 more Availability Zones and 8 more AWS Regions in:\n\n Australia\n Canada\n India\n Israel\n New Zealand\n Spain\n Switzerland\n United Arab Emirates (UAE)\n\nOver the next two years, new AWS Local Zones will launch in:",
+   "domain": "blog.consoleconnect.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones quick reference comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://builder.aws.com/content/3LwGdC8s3PvDD30QFzHHup0kAcx",
+   "url_canonical": "https://builder.aws.com/content/3LwGdC8s3PvDD30QFzHHup0kAcx",
+   "title": "AWS Regions and Availability Zones Explained for Beginners",
+   "snippet": "Learn what AWS Regions and Availability Zones are, how they work, and why they matter for cloud hosting, application availability, and reliability.",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones quick reference comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://quizlet.com/study-guides/aws-concepts-availability-zones-edge-locations-and-security-4363ecb4-c1a8-41dd-8311-e3390f5ead12",
+   "url_canonical": "https://quizlet.com/study-guides/aws-concepts-availability-zones-edge-locations-and-security-4363ecb4-c1a8-41dd-8311-e3390f5ead12",
+   "title": "AWS Concepts: Availability Zones, Edge Locations, and Security",
+   "snippet": "Availability Zone a distinct physical location within an AWS Region, designed to be isolated from failures in other AZs, ensuring high",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones quick reference comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://www.reddit.com/r/aws/comments/zps77l/i_need_to_pick_one_region_to_serve_the_entire_usa",
+   "url_canonical": "https://reddit.com/r/aws/comments/zps77l/i_need_to_pick_one_region_to_serve_the_entire_usa",
+   "title": "I need to pick one region to serve the entire USA. Is it better to go with us- ...",
+   "snippet": "Due to outside constraints, this won't be a multi-region project. I'm based on the East Coast, so not really considering us-west-* regions. Need to pick",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "AWS Regions Availability Zones quick reference comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://khimananda.com/blog/choosing-the-right-aws-region-latency-cost-compliance",
+   "url_canonical": "https://khimananda.com/blog/choosing-the-right-aws-region-latency-cost-compliance",
+   "title": "Choosing the Right AWS Region: Latency, Cost, Compliance (2026)",
+   "snippet": "Not all regions are created equal. Newer regions often launch with a subset of services, sometimes missing critical components like EKS managed node groups, specific RDS engines, or advanced Lambda features. Before committing, verify that every service in your architecture exists in the target region. A common mistake is selecting a region for low latency only to discover six months later that Aurora PostgreSQL v16 isn't available there. [...] Quick answer:Choosing the Right AWS Region: Latency, Cost, Compliance means prioritizing data sovereignty first, then verifying service parity for your stack, and finally benchmarking network performance. Never select a region solely on price without confirming it meets regulatory requirements and supports all required APIs.\n\n## How Do Data Residency and Compliance Dictate AWS Region Selection? [...] If your primary concern is high availability within a region, focus on multi-AZ deployments first. They handle zone failures transparently at fraction of multi-region cost and complexity. Only escalate to multi-region after proving single-region cannot meet SLAs. Document your decision matrix; future engineers will thank you during incident response.\n\n## Making Your Final AWS Region Decision",
+   "domain": "khimananda.com",
+   "source": "web_search",
+   "query": "common mistakes selecting AWS Region availability for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://khimananda.com/blog/choosing-the-right-aws-region-latency-cost-compliance (query 'how to choose AWS Region latency compliance cost for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://builder.aws.com/content/3JOsk1zvV303X6CXfH3h54XvRsX/aws-regions-and-availability-zones-explained-for-beginners",
+   "url_canonical": "https://builder.aws.com/content/3JOsk1zvV303X6CXfH3h54XvRsX/aws-regions-and-availability-zones-explained-for-beginners",
+   "title": "AWS Regions and Availability Zones Explained for Beginners | AWS Builder Center",
+   "snippet": "Mistake 2: Assuming every AWS service exists everywhere\n\nService availability can vary by region.\n\nMistake 3: Putting everything in one Availability Zone\n\nFor production workloads that require high availability, architecture should consider failure of individual AZs.\n\nMistake 4: Choosing a region without considering users or cost\n\nLocation can affect latency, service availability, and pricing.\n\n## Final Takeaway\n\nThe basic hierarchy is easy to remember:\n\nAWS Global Infrastructure\n\n\u2193\n\nRegion\n\n\u2193 [...] Choose a region reasonably close to your users when latency matters.\n\n### 2. Service Availability\n\nNot every AWS service or feature is available in every region.\n\nCheck the service's regional availability before designing your architecture.\n\n### 3. Cost\n\nPricing can differ between AWS Regions.\n\nIf cost matters, compare regional pricing before deploying production workloads.\n\n### 4. Compliance and Data Requirements [...] <!--THE END-->\n\n1. Explore how resources are associated with a Region and Availability Zone.\n\n<!--THE END-->\n\n1. Learn how a load balancer can distribute traffic across multiple AZs.\n\n<!--THE END-->\n\n1. Delete your test resources when finished.\n\nAlways monitor your AWS usage and remove resources you no longer need.\n\n## Common Beginner Mistakes\n\nMistake 1: Thinking a Region is a single data center\n\nA Region contains multiple Availability Zones.",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "common mistakes selecting AWS Region availability for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://builder.aws.com/content/3JOsk1zvV303X6CXfH3h54XvRsX/aws-regions-and-availability-zones-explained-for-beginners (query 'how to choose AWS Region latency compliance cost for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://builder.aws.com/content/3KLwxevNWYvQt7VERhwdi1mMcN3/aws-regions-and-availability-zones-understanding-high-availability-for-beginners",
+   "url_canonical": "https://builder.aws.com/content/3KLwxevNWYvQt7VERhwdi1mMcN3/aws-regions-and-availability-zones-understanding-high-availability-for-beginners",
+   "title": "AWS Regions and Availability Zones: Understanding High Availability for Beginners | AWS Builder Center",
+   "snippet": "## Common Mistakes Beginners Should Avoid\n\n### Confusing Regions with Availability Zones\n\nA Region is a geographic area, while an Availability Zone is an isolated location within a Region. They are related but not interchangeable.\n\n### Assuming Multi-AZ Means Zero Downtime\n\nMulti-AZ deployments can reduce the impact of certain failures, but they do not guarantee uninterrupted service. Application design and failover behavior matter.\n\n### Assuming Data Replication Is Automatic [...] Replication behavior depends on the AWS service and configuration. Always verify how data is protected and replicated.\n\n### Ignoring Costs\n\nDeploying duplicate resources across zones or Regions may increase infrastructure, data transfer, and storage costs.\n\n### Choosing a Region Without Research\n\nConsider latency, service availability, data residency, resilience, and pricing before choosing a Region.\n\n## Best Practices for Beginners [...] When learning about AWS infrastructure, consider the following practices:\n\n- Choose a Region based on application and business requirements.\n\n<!--THE END-->\n\n- Use multiple Availability Zones when your availability requirements justify them.\n\n<!--THE END-->\n\n- Avoid single points of failure in critical application components.\n\n<!--THE END-->\n\n- Understand the availability characteristics of the AWS services you use.\n\n<!--THE END-->",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "common mistakes selecting AWS Region availability for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://controlplane.com/blog/post/aws-region-vs-availability-zone",
+   "url_canonical": "https://controlplane.com/blog/post/aws-region-vs-availability-zone",
+   "title": "AWS Region vs Availability Zone, Explained \u2014 Control Plane",
+   "snippet": "Not all AWS services are available in every Region. For example, Amazon SES service availability and supported features can differ by Region. Always check the current AWS regional services list before selecting a Region.\n\nIf the service you want is unavailable in a particular Region, you can use the service in another Region if your latency, architecture, compliance, and data-residency requirements permit it.\n\n## List of AWS Regions [...] 1. Proximity to users: Choose a Region close to most of your users to reduce latency and improve performance. If your application serves users worldwide, deploying in several Regions may provide a better experience.\n2. Compliance and data residency: Confirm that the selected Region meets the data-residency, sovereignty, and compliance requirements that apply to your industry and users.\n3. Service availability: Verify that the AWS services and features you need are available in the Region. [...] ## How to choose an AWS Availability Zone\n\nSelecting an Availability Zone may appear simple once you have chosen your AWS Region. Sometimes, teams choose one at random. However, deployment requirements may call for more careful planning.\n\nThe most critical decision is how many AZs to use, rather than which AZ letters to select. AWS recommends deploying services across multiple AZs to improve fault tolerance and resilience.",
+   "domain": "controlplane.com",
+   "source": "web_search",
+   "query": "common mistakes selecting AWS Region availability for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://controlplane.com/blog/post/aws-region-vs-availability-zone (query 'how to choose AWS Region latency compliance cost for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://portworx.com/blog/aws-availability-zones",
+   "url_canonical": "https://portworx.com/blog/aws-availability-zones",
+   "title": "AWS Regions vs Availability Zones: What to Know | Portworx",
+   "snippet": "Once you\u2019ve picked the proper AWS region, choosing the availability zone within it might seem trivial. In fact, you might just pick one at random. While that could work most of the time, some situations demand that you be more cautious when choosing zones.\n\nThe most critical decision here is not which zones to choose but how manyyou need. Amazon recommends that you deploy services in multiple zones so that you can get fault-tolerance and resiliency benefits. [...] ### How to Choose AWS Regions\n\nChoosing an AWS region might seem simple, but there are multiple (sometimes competing) factors to consider.\n\nThe first would be your user base. Ideally, it would be best to choose a region closest to where most of them are. This ensures proximity that delivers data faster and at lower latencies. For instance, consider picking the US West N if most of your users are in the California region. [...] One often overlooked factor is compliance. For example, some countries have strict data privacy laws and regulations that force you to keep data within that nation. If so, you must choose an AWS region within that country.\n\n### How to Choose AWS Availability Zones",
+   "domain": "portworx.com",
+   "source": "web_search",
+   "query": "common mistakes selecting AWS Region availability for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://portworx.com/blog/aws-availability-zones (query 'AWS Regions Availability Zones quick reference comparison for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://www.concurrencylabs.com/blog/choose-your-aws-region-wisely",
+   "url_canonical": "https://concurrencylabs.com/blog/choose-your-aws-region-wisely",
+   "title": "Save yourself a lot of pain (and money) by choosing your AWS Region wisely - Concurrency Labs",
+   "snippet": "Sometimes there are requirements that may force you into using a particular region, such as compliance and latency. Barring these, you should stick to any of these 4 regions, preferably N. Virginia.\n Choosing any region outside of N. Virginia, Ireland, Oregon or Ohio means you could likely pay more and you will have to wait several weeks - even months - before new services are available. [...] That\u2019s why it\u2019s important that you understand what type of AWS resources your applications consume the most, so you can make a much better decision regarding your AWS region.\n\n### Not all services are available in all regions (some take a VERY long time before they are) [...] While all regions have at least 3 Availability Zones, the number of AZs varies by region. For example, North California has 3 Availability zones, while North Virginia has 6 AZs. Actually N. Virginia is the only region with 6 AZs. Most regions have 3 Availability Zones and there are some regions with 4 AZs.\n\nIf you\u2019re building an application with very strict availability requirements, then choosing a region with at least 4 AZs might be the best option.",
+   "domain": "concurrencylabs.com",
+   "source": "web_search",
+   "query": "common mistakes selecting AWS Region availability for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.concurrencylabs.com/blog/choose-your-aws-region-wisely (query 'how to choose AWS Region latency compliance cost for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://www.youtube.com/watch?v=V4aIi-wjGBM",
+   "url_canonical": "https://youtube.com/watch?v=V4aIi-wjGBM",
+   "title": "AWS Regions and Availability Zones Explained | Shared Responsibility Model",
+   "snippet": "Terapform right so you will get used to it from the day one itself right now there is one more thing that is very much important for beginner's point of view because many beginners actually miss it or they are getting confused right so here the thing is regions are just like your name spaces it is isolated from each other so here if you have one region in Mumbai it won't automatically exist in Singapore right so here your data stays in the region you choose unless and until you decide to copy [...] What you'll learn:\n\u2705 Where AWS actually runs: Regions \u2192 Availability Zones \u2192 Data Centers\n\u2705 AWS Regions in India: Mumbai (ap-south-1) and Hyderabad (ap-south-2)\n\u2705 How to choose an AWS region: latency, compliance, services, cost (a common interview question)\n\u2705 What an Availability Zone is and why multi-AZ = high availability\n\u2705 Edge Locations, CloudFront and Local Zones\n\u2705 Shared Responsibility Model: security OF the cloud vs security IN the cloud [...] you decide to copy it somewhere else right so now uh okay Shubhham we now know what exactly is a region how many regions are there and what exactly is the benefit of it but the condition is how do you select a region right because this is a very common interview question and basically here there are four points that you need to think about whenever you are deciding which region to choose the first and the most important is latency so here whenever you are choosing a region you should choose a",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "common mistakes selecting AWS Region availability for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://quizlet.com/gb/837344119/module-3-aws-global-infrastructure-flash-cards",
+   "url_canonical": "https://quizlet.com/gb/837344119/module-3-aws-global-infrastructure-flash-cards",
+   "title": "Module 3 AWS Global Infrastructure Flashcards | Quizlet",
+   "snippet": "When selecting an AWS Region, consider factors such as data governance and legal requirements, proximity to customers (latency), availability of services within the Region, and cost variations by Region.\n\nName some widely used AWS storage services.\n\nSome widely used AWS storage services include Amazon S3 (Simple Storage Service), Amazon EBS (Elastic Block Store), Amazon EFS (Elastic File System), and Amazon Glacier.\n\nWhat is Amazon CloudFront, and how does it reduce latency? [...] Availability Zones (AZs) are isolated locations within an AWS Region. They are designed for fault tolerance and stability. AWS recommends replicating data and resources across Availability Zones for resiliency and to protect against failures.\n\nWhat factors should you consider when selecting an AWS Region for your applications and data? [...] AWS Regions introduced before March 20th, 2019, are enabled by default for data replication. However, Regions introduced after that date, such as Asia Pacific, Hong Kong, and Middle East Bahrain, are disabled by default, requiring users to enable them manually.\n\nHow does communication between AWS Regions work?\n\nCommunication between AWS Regions uses AWS's backbone network infrastructure, which provides high-speed and reliable connectivity between Regions.",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "common mistakes selecting AWS Region availability for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+   "url_canonical": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+   "title": "Regions and Zones - Amazon Elastic Compute Cloud",
+   "snippet": "When you launch an instance, select a Region that puts your instances close to specific customers, or that meets the legal or other requirements that you have. You can launch instances in multiple Regions.\n\nWhen you view your resources, you see only the resources that are tied to the Region that you specified. This is because Regions are isolated from each other, and we don't automatically replicate resources across Regions.\n\n### Available Regions [...] When you launch an instance, you select a Region and a virtual private cloud (VPC). Then, you can either select a subnet from one of the Availability Zones or let us choose a subnet for you. When you launch your initial instances, we recommend that you let us select an Availability Zone for you based on system health and available capacity. If you launch additional instances, specify an Availability Zone only if your new instances must be close to, or separated from, your existing instances. [...] AWS operates state-of-the-art, highly available data centers. Although rare, failures can occur that affect the availability of instances that are in the same location. If you host all of your instances in a single location that is affected by a failure, none of your instances would be available.\n\nFor more information, see AWS Global Infrastructure.\n\n## Regions\n\nEach Region is designed to be isolated from the other Regions. This achieves the greatest possible fault tolerance and stability.",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "common mistakes selecting AWS Region availability for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html (query 'AWS Regions Availability Zones edge locations explained for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://stackoverflow.com/questions/6339990/how-could-i-determine-which-aws-location-is-best-for-serving-customers-from-a-pa",
+   "url_canonical": "https://stackoverflow.com/questions/6339990/how-could-i-determine-which-aws-location-is-best-for-serving-customers-from-a-pa",
+   "title": "Just a moment...",
+   "snippet": "# Just a moment...\n\nImage 1: Icon for stackoverflow.com\n# stackoverflow.com\n\n## Performing security verification\n\nThis website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.\n\n## Verification successful. Waiting for stackoverflow.com to respond\n\nRay ID: `a62aabbd3b6e6d4d`\n\nPerformance and Security by CloudflarePrivacy",
+   "domain": "stackoverflow.com",
+   "source": "web_search",
+   "query": "common mistakes selecting AWS Region availability for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://aws.amazon.com/getting-started/hands-on",
+   "url_canonical": "https://aws.amazon.com/getting-started/hands-on",
+   "title": "Hands-On Tutorials for Amazon Web Services (AWS)",
+   "snippet": "AWS is the world's most comprehensive cloud, enabling organizations to accelerate innovation, reduce costs, and scale more efficiently. Migrate to modernize \u2192 Modernize to unlock data \u2192 unlock data to run AI. Get started with one of these featured services or browse all. From startups to enterprises, find AWS solutions scaled to your needs. Access tailored resources, pricing models, and support levels. Get started with step-by-step tutorials that help you start building on AWS. Learn how to create an on-demand backup job of an Amazon Relational Database Service (Amazon RDS) database. Then, you will use a backup plan to backup Amazon RDS resources.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS global infrastructure architecture hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://aws.amazon.com/blogs/infrastructure-sustainability/attendees-guide-to-aws-global-infrastructure-and-sustainability-at-aws-reinvent-2026",
+   "url_canonical": "https://aws.amazon.com/blogs/infrastructure-sustainability/attendees-guide-to-aws-global-infrastructure-and-sustainability-at-aws-reinvent-2026",
+   "title": "Attendee\u2019s guide to AWS Global Infrastructure and Sustainability at AWS re:Invent 2026 | AWS Global Infrastructure and Sustainability Blog",
+   "snippet": "# Attendee\u2019s guide to AWS Global Infrastructure and Sustainability at AWS re:Invent 2026. Behind every application you build is the infrastructure that powers it \u2013 the Regions, Availability Zones, Hybrid & Edge locations, and a sustainable and resilient infrastructure that let you run workloads wherever you need them, as reliably and efficiently as possible. This guide walks through the sessions, kiosks, and demos across the AWS Global Infrastructure and Sustainability category, organized into four themes: **hybrid cloud and edge computing**, **networking and content delivery network (CDN)**, **resilience**, and **sustainability**. Then it points you to the AWS Village, where you can explore relevant kiosks to learn more and see the hardware that powers the AWS cloud up close. Breakouts and lightning talks are walk-up only; for chalk talks, code talks, and workshops, reserve a seat in the event portal or walk up based on availability.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS global infrastructure architecture hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://www.youtube.com/watch?v=KmsfUenqK4w",
+   "url_canonical": "https://youtube.com/watch?v=KmsfUenqK4w",
+   "title": "AWS Tutorial for Everyone in One Shot",
+   "snippet": "# AWS Tutorial for Everyone in One Shot. Welcome to the Ultimate AWS Masterclass! Whether you are an absolute beginner or an engineer looking to master Infrastructure as Code (IaC) and Cloud Architecture, this comprehensive, zero-fluff tutorial is built for you. In this complete one-shot video, we cover the fundamentals of cloud computing, dive deep into core AWS services, and transition all the way into real-world DevOps practices using Terraform and ECS. WHAT YOU WILL LEARN IN THIS COURSE:. Cloud Fundamentals & IAM: Understand how cloud infrastructure operates and how to securely manage user permissions using IAM groups, policies, and roles. Compute & Networking: Build custom VPC networks from scratch, manage private/public IPs, and scale using Application Load Balancers (ALB) and Auto Scaling Groups (ASG). Infrastructure as Code (IaC): Learn Terraform completely from scratch on both Linux and Windows. 02:43:58 AWS Application Load Balancer & Target Group Hands-On. 02:54:09 Auto Scaling Group Introduction.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS global infrastructure architecture hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://learn.oracle.com/ols/course/oci-for-aws-architects/118071/145595",
+   "url_canonical": "https://learn.oracle.com/ols/course/oci-for-aws-architects/118071/145595",
+   "title": "OCI for AWS Architects - Oracle Cloud Learning Subscriptions",
+   "snippet": "Looking to enhance your cloud architecture expertise? This course is designed for AWS architects who want to evaluate Oracle Cloud Infrastructure (OCI) by",
+   "domain": "learn.oracle.com",
+   "source": "web_search",
+   "query": "AWS global infrastructure architecture hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://www.youtube.com/playlist?list=PLKBdGYyb6l1E",
+   "url_canonical": "https://youtube.com/playlist?list=PLKBdGYyb6l1E",
+   "title": "AWS Certified Solutions Architect Associate - Hands-On+Exam",
+   "snippet": "AWS Global Infrastructure - V2. Tech Central. 47 views \u2022 1 year ago. 20:16 ... AWS Glue Hands On Demo - V1. Tech Central. 67 views \u2022 1 year ago. 16:50",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS global infrastructure architecture hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://builder.aws.com/content/3IfK0Ai9QJyghGAi5ydjmEhHDi9/getting-started-with-aws-a-beginners-guide-to-cloud-computing",
+   "url_canonical": "https://builder.aws.com/content/3IfK0Ai9QJyghGAi5ydjmEhHDi9/getting-started-with-aws-a-beginners-guide-to-cloud-computing",
+   "title": "Getting Started with AWS: A Beginner's Guide to Cloud Computing",
+   "snippet": "Practice Hands-On: Build a simple static website hosted on S3 or launch a basic Web server using EC2. Explore AWS Documentation & Workshops:",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "AWS global infrastructure architecture hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://www.gruntwork.io/blog/a-crash-course-on-aws",
+   "url_canonical": "https://gruntwork.io/blog/a-crash-course-on-aws",
+   "title": "AWS crash course: learn by doing",
+   "snippet": "This is part 3 of the Docker, Kubernetes, Terraform, and AWS crash course series. This post will teach you the basics of AWS, including how to run Kubernetes in AWS for production use cases, by going through a lightning quick crash course where you *learn by doing.* This course is designed for newbies, starting at zero, and building your mental model step-by-step through simple examples you run on your computer to do something useful with AWS \u2014 *in minutes*. The most basic way to use AWS is to rent *virtual servers*: in just a few clicks in the AWS console, you can spin up a Linux or Windows server in the Elastic Compute Cloud (EC2), connect to it over the network (e.g., via SSH or RDP), and use that server to run whatever software you want.",
+   "domain": "gruntwork.io",
+   "source": "web_search",
+   "query": "AWS global infrastructure architecture hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://www.oreilly.com/live-events/hands-on-aws-in-3-weeks/0636920057763",
+   "url_canonical": "https://oreilly.com/live-events/hands-on-aws-in-3-weeks/0636920057763",
+   "title": "Hands-on AWS in 3 Weeks - O'Reilly Live Events",
+   "snippet": "This hands-on training course will walk you through designing, deploying, and managing infrastructure in AWS. Full of hands-on demos and labs, this is the",
+   "domain": "oreilly.com",
+   "source": "web_search",
+   "query": "AWS global infrastructure architecture hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://www.youtube.com/watch?v=Al9k-8pEipA",
+   "url_canonical": "https://youtube.com/watch?v=Al9k-8pEipA",
+   "title": "AWS Crash Course 2025 | Sandip Das",
+   "snippet": "Learn AWS from scratch in this 2-hour crash course taught by \u202a@learnTechWithSandip\u202c. Whether you\u2019re new to cloud computing or preparing for certifications, this step-by-step guide will take you from fundamentals to hands-on with AWS. 1) Doctor Appointment Booking App on AWS EKS. Deploy a Kubernetes-based microservice app: https://github.com/LearnXops/go-docto... Deploy & run a Lambda project: https://github.com/LearnXops/simple-l... \ud83c\udf29 Introduction to Cloud Computing \u2013 Why cloud matters and its benefits. \u2601\ufe0f AWS Basics \u2013 Global infrastructure, services, and core concepts. \ud83d\udce6 Storage \u2013 Work with S3, EBS, and secure your data. \ud83d\udcb0 Cost Management \u2013 Best practices to monitor and optimize AWS bills. \ud83e\udd16 AI & ML on AWS \u2013 Intro to SageMaker & Bedrock. This crash course is perfect for:. 01:32:55 AI and ML on AWS. Now cloud computing is the. [3:25] need the hardware and all and of course there is a maintenance burden but if you go to the cloud computing model here.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS global infrastructure architecture hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://docs.aws.amazon.com",
+   "url_canonical": "https://docs.aws.amazon.com",
+   "title": "AWS Documentation",
+   "snippet": "### Featured content. - Amazon Elastic Compute Cloud Create and run virtual servers in the cloud. - Amazon Simple Storage Service Object storage built to retrieve any amount of data from anywhere. - Amazon DynamoDB Managed NoSQL database service. - Amazon Relational Database Service Set up, operate, and scale a relational database in the cloud. - AWS Lambda Run code without thinking about servers. - Amazon Virtual Private Cloud Isolated cloud resources. - Amazon SageMaker The center for all data, analytics, and AI. - AWS Reference Architecture DiagramsBuild solutions across technology domains and industry verticals. - Kiro AI coding with spec-driven development.",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS global infrastructure architecture hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://docs.aws.amazon.com/pdfs/global-infrastructure/latest/regions/regions-zones.pdf",
+   "url_canonical": "https://docs.aws.amazon.com/pdfs/global-infrastructure/latest/regions/regions-zones.pdf",
+   "title": "AWS Regions and Availability Zones - User Guide",
+   "snippet": "\u2022 Each Region is a separate geographic area.\n\u2022 Availability Zones are isolated locations within each Region.\n\u2022 Local Zones provide you the ability to place resources, such as compute and storage, in multiple locations closer to your end users.\n\u2022 Wavelength Zones allow developers to build applications that deliver ultra-low latencies to 5G devices and end users. Wavelength deploys standard AWS compute and storage services to the edge of telecommunication carriers' 5G networks. [...] The geography for an Availability Zone is the speci\ufb01c physical location of its infrastructure. This information can help you meet your regulatory, compliance, and operational requirements.\nAvailability Zones \u2022 North America \u2022 Africa \u2022 Asia Paci\ufb01c \u2022 Europe \u2022 Middle East \u2022 South America \u2022 Constrained Availability Zones \u2022 Example commands North America The following table lists the Availability Zones in North America. [...] To coordinate Availability Zones across accounts in all Regions, even those that independently map Availability Zones, use the AZ IDs, which are unique and consistent identi\ufb01ers for Availability Zones. For example, use1-az1 is an AZ ID for the us-east-1 Region, and it has the same physical location in every AWS account. You can view the AZ IDs for your account to determine the physical location of your resources relative to the resources in another account. For example, if you share a subnet in",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Regions Availability Zones edge locations documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 51,
+   "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+   "url_canonical": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+   "title": "AWS Regions and Availability Zones - AWS Regions and Availability Zones",
+   "snippet": "- Each\n  \n  Region is a separate geographic area.\n- Availability Zones are isolated locations within each Region.\n- Local Zones provide you the ability to place resources, such as compute and storage, in multiple locations closer to your end users.\n- Wavelength Zones allow developers to build applications that deliver ultra-low latencies to 5G devices and end users. Wavelength deploys standard AWS compute and storage services to the edge of telecommunication carriers' 5G networks. [...] The following diagram illustrates multiple Regions in the AWS Cloud.\n\nMultiple Regions in the AWS cloud.\n\nFor more information, see Regions.\n\n## Availability Zones\n\nEach Region has multiple, independent locations known as Availability Zones. The Availability Zones in a Region are connected through low-latency, high-bandwidth, highly-redundant networking, over dedicated metro fiber. [...] # AWS Regions and Availability Zones\n\nAWS services are hosted in multiple locations world-wide. These locations are composed of AWS Regions, Availability Zones, Local Zones, and Wavelength Zones.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Regions Availability Zones edge locations documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html",
+   "title": "Regions, Availability Zones, and Local Zones - Amazon Relational Database Service",
+   "snippet": "# Regions, Availability Zones, and Local Zones\n\nAmazon cloud computing resources are hosted in multiple locations world-wide. These locations are composed of AWS Regions, Availability Zones, and Local Zones. Each AWS Region is a separate geographic area. Each AWS Region has multiple, isolated locations known as Availability Zones.\n\nFor information about finding the Availability Zones for an AWS Region, see Describe your Availability Zones in the Amazon EC2 documentation. [...] HTTPS\n\nHTTPS\n\nAsia Pacific (Mumbai)ap-south-1\n\nrds.ap-south-1.amazonaws.com\n\nrds.ap-south-1.api.aws\n\nHTTPS\n\nHTTPS\n\nAsia Pacific (New Zealand)ap-southeast-6rds.ap-southeast-6.amazonaws.comHTTPS\n\nAsia Pacific (Osaka)ap-northeast-3\n\nrds.ap-northeast-3.amazonaws.com\n\nrds.ap-northeast-3.api.aws\n\nHTTPS\n\nHTTPS\n\nAsia Pacific (Seoul)ap-northeast-2\n\nrds.ap-northeast-2.amazonaws.com\n\nrds.ap-northeast-2.api.aws\n\nHTTPS\n\nHTTPS\n\nAsia Pacific (Singapore)ap-southeast-1\n\nrds.ap-southeast-1.amazonaws.com [...] rds.ap-southeast-1.api.aws\n\nHTTPS\n\nHTTPS\n\nAsia Pacific (Sydney)ap-southeast-2\n\nrds.ap-southeast-2.amazonaws.com\n\nrds.ap-southeast-2.api.aws\n\nHTTPS\n\nHTTPS\n\nAsia Pacific (Taipei)ap-east-2rds.ap-east-2.amazonaws.comHTTPS\n\nAsia Pacific (Thailand)ap-southeast-7rds.ap-southeast-7.amazonaws.comHTTPS\n\nAsia Pacific (Tokyo)ap-northeast-1\n\nrds.ap-northeast-1.amazonaws.com\n\nrds.ap-northeast-1.api.aws\n\nHTTPS\n\nHTTPS\n\nCanada (Central)ca-central-1\n\nrds.ca-central-1.amazonaws.com\n\nrds.ca-central-1.api.aws",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Regions Availability Zones edge locations documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html",
+   "url_canonical": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html",
+   "title": "AWS Availability Zones - AWS Regions and Availability Zones",
+   "snippet": "| Coming in 2026 | `us-east-1` | Maryland, United States of America |\n| `use2-az1` | `us-east-2` | Ohio, United States of America |\n| `use2-az2` | `us-east-2` | Ohio, United States of America |\n| `use2-az3` | `us-east-2` | Ohio, United States of America |\n| `usw1-az1` | `us-west-1`  \u2020 | California, United States of America |\n| `usw1-az2` | `us-west-1`  \u2020 | California, United States of America |\n| `usw1-az3` | `us-west-1`  \u2020 | California, United States of America | [...] | AZ ID | Region | Geography |\n --- \n| `use1-az1` | `us-east-1` | Virginia, United States of America |\n| `use1-az2` | `us-east-1` | Virginia, United States of America |\n| `use1-az3` | `us-east-1` | Virginia, United States of America |\n| `use1-az4` | `us-east-1` | Virginia, United States of America |\n| `use1-az5` | `us-east-1` | Virginia, United States of America |\n| `use1-az6` | `us-east-1` | Virginia, United States of America | [...] | `aps2-az3` | `ap-south-2` | India |\n| `apse1-az1` | `ap-southeast-1` | Singapore |\n| `apse1-az2` | `ap-southeast-1` | Singapore |\n| `apse1-az3` | `ap-southeast-1` | Singapore |\n| `apse2-az1` | `ap-southeast-2` | Australia |\n| `apse2-az2` | `ap-southeast-2` | Australia |\n| `apse2-az3` | `ap-southeast-2` | Australia |\n| `apse3-az1` | `ap-southeast-3` | Indonesia |\n| `apse3-az2` | `ap-southeast-3` | Indonesia |\n| `apse3-az3` | `ap-southeast-3` | Indonesia |",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Regions Availability Zones edge locations documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+   "url_canonical": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+   "title": "Regions and Zones - Amazon Elastic Compute Cloud",
+   "snippet": "- Regions are separate geographic areas.\n- Availability Zones are multiple, isolated locations within each Region.\n- Local Zones provide you with the ability to place resources, such as compute and storage, in multiple locations closer to your end users. [...] Each Region has multiple, isolated locations known as Availability Zones. The code for an Availability Zone is its Region code followed by a letter identifier. For example, `us-east-1a`.\n\nBy launching EC2 instances in multiple Availability Zones, you can protect your applications from the failure of a single location in the Region. [...] The code for a Local Zone is its Region code followed by an identifier that indicates its physical location. For example, `us-west-2-lax-1` in Los Angeles.\n\nThe following diagram illustrates the AWS Region `us-west-2`, two of its Availability Zones, and two of its Local Zones. The VPC spans the Availability Zones and one of the Local Zones. Each zone in the VPC has one subnet, and each subnet has an instance.\n\nVPC with Availability Zones and Local Zones.\n\n### Available Local Zones",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Regions Availability Zones edge locations documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html (query 'AWS Regions Availability Zones edge locations explained for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html",
+   "url_canonical": "https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html",
+   "title": "AWS Glossary - AWS Glossary",
+   "snippet": "container management service that you can use to run, stop, and manage Docker containers on a cluster of EC2 instances.\n\nSee also\n\nedge location\n\nedge location is a data center that an AWS service uses to perform service-specific operations. For example,\n\nCloudFront uses edge locations to cache copies of your content, so the content is closer to your users and can be delivered faster regardless of their location. Route 53 uses edge locations to speed up the response to public DNS queries. [...] A named set of AWS\n\nresources that's in the same geographical area. A Region is comprised of at least three Availability Zones. AWS Regions are divided into partitions. AWS commercial Regions are in the `AWS` partition, China Regions are in the `AWS-cn` partition, and AWS GovCloud (US) Regions are in the `AWS-us-gov` partition.\n\nRegion that is enabled by default [...] Availability Zone within a Region. Load balancers can span multiple Availability Zones within an AWS Region into which an Amazon EC2 instance was launched. But load balancers can't span multiple Regions.\n\nlocal secondary index\n\nAn index that has the same partition key as the table, but a different sort key. A local secondary index is local in the sense that every partition of a local secondary index is scoped to a table partition that has the same partition key value.\n\nSee also",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Regions Availability Zones edge locations documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/points-of-presence.html",
+   "title": "Points of presence - AWS Fault Isolation Boundaries",
+   "snippet": "Each PoP is isolated from the others, which means a failure affecting a single PoP or metropolitan area doesn\u2019t impact the rest of the global network. The AWS network peers with thousands of Tier 1, 2, and 3 telecom carriers globally, is well connected with all major access networks for optimal performance, and has hundreds of terabits of deployed capacity. Edge locations are seamlessly connected to AWS Regions through the fully redundant AWS network backbone. This backbone is composed of",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Regions Availability Zones edge locations documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-aws-semicon-workloads/meeting-data-residency-requirements.html",
+   "url_canonical": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-aws-semicon-workloads/meeting-data-residency-requirements.html",
+   "title": "Meeting data residency requirements on AWS - AWS Prescriptive Guidance",
+   "snippet": "- A\n  \n  partition is a logical group of AWS Regions. AWS commercial Regions are in the `aws` partition, Regions in China are in the `aws-cn` partition, and AWS GovCloud (US) Regions are in the `aws-us-gov` partition.\n- An\n  \n  AWS Region is a separate geographic area where AWS clusters data centers.\n- Each AWS Region has multiple, isolated locations known as\n  \n  Availability Zones.\n- A\n  \n  Local Zone is an extension of a Region that is geographically close to your users. [...] For more information about the currently available Regions, Availability Zones, and Local Zones, see AWS Global Infrastructure.\n\nA partition provides data, network, and machine isolation from Regions in other partitions. AWS partitions create logical network isolation with separate credentialed access between Regions in the different partitions. Partitions include one or more Regions, but an AWS Region exists only within one partition; an AWS Region cannot be a part of two partitions. [...] # Meeting data residency requirements on AWS\n\nThe available partitions, AWS Regions, Availability Zones, and Local Zones allow companies to choose the best location for their data and workloads based on their unique requirements:",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Regions Availability Zones edge locations documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://docs.aws.amazon.com/local-zones/latest/ug/how-local-zones-work.html",
+   "url_canonical": "https://docs.aws.amazon.com/local-zones/latest/ug/how-local-zones-work.html",
+   "title": "How AWS Local Zones work - AWS Local Zones",
+   "snippet": "The following Local Zones support edge association with virtual private gateway (VGW):\n`us-east-1-atl-2a`, `us-east-1-atl-2b`, `us-east-1-chi-2a`,\n`us-east-1-dfw-2a`, `us-east-1-iah-2a`, `us-west-2-las-2a`,\n`us-west-2-lax-1a`, `us-west-2-lax-1b`, `us-east-1-mia-2a`,\n`us-east-1-nyc-2a`, `us-west-2-phx-2a`, `eu-central-1-ath-1a`,\n`eu-central-1-ist-1a`, and `ap-southeast-1-han-1a`. [...] `us-east-1-atl-2a`\n`us-east-1-atl-2b`\n`us-east-1-chi-2a`\n`us-east-1-dfw-2a`\n`us-east-1-iah-2a`\n`us-west-2-las-2a`\n`us-west-2-lax-1a`\n`us-west-2-lax-1b`\n`us-east-1-mia-2a`\n`us-east-1-nyc-2a`\n`us-west-2-phx-2a`\n`eu-central-1-ath-1a`\n`eu-central-1-ist-1a`\n`ap-southeast-1-han-1a`\n\nTo understand edge association and other route-table concepts, see Route table\nconcepts in the Amazon VPC User Guide. [...] View a markdown version of this page\n\n# How AWS Local Zones work\n\nA Local Zone is an extension of an AWS Region in geographic\nproximity to your users. Local Zones have their own connections to the internet and support Direct Connect, so\nthat resources created in a Local Zone can serve applications that require low latency.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Regions Availability Zones edge locations documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://docs.aws.amazon.com/wavelength/latest/developerguide/available-wavelength-zones.html",
+   "url_canonical": "https://docs.aws.amazon.com/wavelength/latest/developerguide/available-wavelength-zones.html",
+   "title": "Available Wavelength Zones - AWS Wavelength",
+   "snippet": "View a markdown version of this page\n\n# Available Wavelength Zones\n\nAWS Wavelength Zones are associated with an AWS Region and designed to run workloads that require low\nlatency or edge resiliency. Review the locations, carriers, and other details of each available AWS Wavelength Zone.\n\n###### Contents\n\nAsia Pacific (Tokyo) Wavelength Zones\n\nEurope (London) Wavelength Zones\n\nMorocco (Casablanca) Wavelength Zones\n\nFind your AWS Wavelength Zones",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Regions Availability Zones edge locations documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 42"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads",
+   "url": "https://aws.amazon.com/blogs/architecture/what-to-consider-when-selecting-a-region-for-your-workloads",
+   "rank": 1,
+   "final_score": 0.7,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+   "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+   "rank": 2,
+   "final_score": 0.575,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+   "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+   "rank": 3,
+   "final_score": 0.575,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://builder.aws.com/content/3Mfo9UenJtEQELicc7wt6eB23MU/aws-global-infrastructure-explained-regions-availability-zones-edge-locations",
+   "url": "https://builder.aws.com/content/3Mfo9UenJtEQELicc7wt6eB23MU/aws-global-infrastructure-explained-regions-availability-zones-edge-locations",
+   "rank": 4,
+   "final_score": 0.56,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_pricing_model_region_cost.html",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_pricing_model_region_cost.html",
+   "rank": 5,
+   "final_score": 0.525,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://luminousmen.com/post/understanding-aws-regions-and-availability-zones-a-guide-for-beginners",
+   "url": "https://luminousmen.com/post/understanding-aws-regions-and-availability-zones-a-guide-for-beginners",
+   "rank": 6,
+   "final_score": 0.51,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://builder.aws.com/content/3KLucMNyE60DOgGkI2pJEjE7hjG/understanding-aws-regions-availability-zones-and-edge-locations-a-beginners-guide",
+   "url": "https://builder.aws.com/content/3KLucMNyE60DOgGkI2pJEjE7hjG/understanding-aws-regions-availability-zones-and-edge-locations-a-beginners-guide",
+   "rank": 7,
+   "final_score": 0.51,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://concurrencylabs.com/blog/choose-your-aws-region-wisely",
+   "url": "https://www.concurrencylabs.com/blog/choose-your-aws-region-wisely",
+   "rank": 8,
+   "final_score": 0.51,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [],
+ "retrieval_errors": []
+}

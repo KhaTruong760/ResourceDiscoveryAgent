@@ -1,0 +1,2123 @@
+{
+ "case": "azure-ai102-rag-intermediate",
+ "variant": "baseline",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "c3618e2c-91d7-4eb5-8ea2-8fc0589a5996",
+  "input": {
+   "certification_id": 3,
+   "certification_slug": "azure-ai-102",
+   "certification_name": "Microsoft Azure AI Engineer Associate (AI-102)",
+   "exam_domain_id": 23,
+   "exam_domain_name": "Use your own data with Azure OpenAI (RAG)",
+   "learning_objectives": [
+    "Ground Azure OpenAI responses in your own data",
+    "Build a vector or hybrid search index in Azure AI Search for RAG",
+    "Chunk and embed documents for retrieval"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "high",
+   "user_id": null
+  },
+  "status": "completed",
+  "started_at": "2026-12-03T04:19:04.226154Z",
+  "finished_at": "2026-12-03T04:19:25.446685Z",
+  "queries": [
+   {
+    "text": "ground Azure OpenAI responses own data RAG tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "build vector search index Azure AI Search tutorial",
+    "intent": "how_to"
+   },
+   {
+    "text": "document chunking embedding strategies retrieval tutorial",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "common mistakes RAG Azure OpenAI implementation tutorial",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "end to end RAG application Azure OpenAI Search tutorial",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "Azure OpenAI Retrieval-Augmented Generation RAG official documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 45,
+   "after_rerank": 15,
+   "after_fetch": 12,
+   "after_extract": 11,
+   "after_near_dup": 11,
+   "after_judge": 10,
+   "selected": 8
+  },
+  "rejections": {
+   "https://itnext.io/a-practical-guide-to-retrieval-augmented-generation-rag-with-azure-openai-service-1de8b9f8c471": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 45, score 0.501"
+   },
+   "https://www.dev4side.com/en/blog/azure-open-ai-rag": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A marketing-oriented vendor blog that explains RAG conceptually and lists its business benefits, ending in a company success story and a sales pitch. It gives no technical guidance on Azure AI Search indexes, chunking, embeddings or configuring 'On Your Data'. It also contains inaccuracies, such as attributing computer vision and speech features to Azure OpenAI generically."
+   },
+   "https://medium.com/microsoft/understanding-how-the-azure-openai-use-your-data-feature-works-e57d54814728": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://blazorhelpwebsite.com/ViewBlogPost/8067": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2023-07-04 (from the page), max age 730 days (high)"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/5617003/azure-openai-using-your-own-data-what-is-the-proce": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.593; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 45, score 0.478"
+   },
+   "https://github.com/Azure-Samples/rag-data-openai-python-promptflow?wtmc_id=AZ-MVP-5002168": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 45, score 0.280"
+   },
+   "https://www.youtube.com/watch?v=IXGrwWcLJuE": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=8rX2z1HmKVk": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://medium.com/codetodeploy/building-a-vector-index-in-azure-ai-search-hnsw-profiles-and-rag-retrieval-eb93b325ebe6": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.youtube.com/watch?v=bZZItg2LK3Q": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/search/vector-store": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 45, score 0.482"
+   },
+   "https://github.com/Azure/azure-search-vector-samples": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 45, score 0.284"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/1921281/how-to-create-a-vector-profile-in-my-azure-search": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 45, score 0.268"
+   },
+   "https://learn.microsoft.com/en-us/azure/search": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 45, score 0.260"
+   },
+   "https://dev.to/ashokan/smart-chunking-embeddings-for-rag-4ok": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 45, score 0.414"
+   },
+   "https://qdrant.tech/course/essentials/day-1/chunking-strategies": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 45, score 0.124"
+   },
+   "https://atlan.com/know/chunking-strategies-rag": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 45, score 0.259"
+   },
+   "https://theaiengineer.substack.com/p/what-is-chunking": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 45, score 0.404"
+   },
+   "https://www.youtube.com/watch?v=ZTOtxiWb2bE": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://weaviate.io/blog/chunking-strategies-for-rag": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 45, score 0.247"
+   },
+   "https://www.datacamp.com/blog/chunking-strategies": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 45, score 0.261"
+   },
+   "https://www.pinecone.io/learn/chunking-strategies": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 45, score 0.032"
+   },
+   "https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 45, score 0.121"
+   },
+   "https://medium.com/@debusinha2009/the-ultimate-guide-to-chunking-strategies-for-rag-applications-with-databricks-e495be6c0788": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 45, score 0.208"
+   },
+   "https://www.codersarts.com/tasks/build-rag-azure-ai-search": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 45, score 0.368"
+   },
+   "https://www.alphabold.com/azure-openai-implementation-cost": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 45, score 0.295"
+   },
+   "https://www.youtube.com/watch?v=cdc5COFtd_Y": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.udemy.com/course/rag-with-azure-openai-ai-search-cosmosdb-graphrag-more": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://medium.com/@sunilvijendra/building-your-first-rag-pipeline-with-langchain-and-azure-openai-service-727a59ab0b18": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 45, score 0.439"
+   },
+   "https://github.com/azure-samples/azure-search-openai-demo": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 45, score 0.113"
+   },
+   "https://dev.to/petermilovcik/implementing-rag-with-azure-openai-in-net-c-12c2": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 45, score 0.455"
+   },
+   "https://www.youtube.com/watch?v=A-dhbRXypBY": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=3wL6wvRmBbQ": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-openai-demo/azure-search-openai-demo": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 45, score 0.442"
+   },
+   "https://medium.com/@abakamousa/step-by-step-guide-to-building-a-multimodal-rag-chatbot-with-azure-openai-langchain-faiss-and-c61f75421c75": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 45, score 0.166"
+   },
+   "https://learn.microsoft.com/en-us/azure/app-service/scenario-ai-chatbot-retrieval-augmented-generation": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 45, score 0.312"
+   },
+   "https://learn.microsoft.com/en-us/azure/documentdb/rag": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 45, score 0.296"
+   },
+   "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/retrieval-augmented-generation?view=doc-intel-4.0.0": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 45, score 0.396"
+   },
+   "https://learn.microsoft.com/fr-fr/answers/questions/2278656/using-rag-retrieval-augmented-generation-in-an-azu": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 45, score 0.205"
+   },
+   "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 45, score 0.408"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/1700339/implemented-rag-with-azureopenai-but-it-doesnt-res": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 45, score 0.276"
+   },
+   "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.737; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-in/answers/questions/5592913/gpt-5-series-models-not-supporting-data-sources-az": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 45, score 0.225"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/answers/questions/5514831/how-to-setup-a-rag-in-azure-foundry",
+   "https://dev.to/jubinsoni/building-a-vector-index-in-azure-ai-search-hnsw-profiles-and-rag-retrieval-2l5n",
+   "https://microsoft.github.io/agent-academy/special-ops/azure-ai-search-rag",
+   "https://learn.microsoft.com/en-us/azure/storage/files/artificial-intelligence/retrieval-augmented-generation/overview",
+   "https://oneuptime.com/blog/post/2026-02-16-how-to-build-a-vector-search-index-in-azure-ai-search-with-openai-embeddings/view",
+   "https://grasp.study/modules/4f01bbcf-f60a-45e7-aa8b-bef8355123ac/lessons/1d3b6593-a55b-4019-bb26-ba639bfb8099",
+   "https://www.infoservices.com/blogs/azure/azure-vector-search-guide",
+   "https://rcdsdocs.it.northwestern.edu/tutorials/cloud/azure/azure-openai.html"
+  ],
+  "unmet_constraints": [],
+  "llm_input_tokens": 53340,
+  "llm_output_tokens": 2907,
+  "search_calls": 6,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.202896,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://itnext.io/a-practical-guide-to-retrieval-augmented-generation-rag-with-azure-openai-service-1de8b9f8c471",
+   "url_canonical": "https://itnext.io/a-practical-guide-to-retrieval-augmented-generation-rag-with-azure-openai-service-1de8b9f8c471",
+   "title": "Medium",
+   "snippet": "## 5. Run Your Application and See RAG in Action.\n\n### a. Run Your Python App in Cloud Shell\n\nIn Cloud Shell, run the following:\n\n`python ownData.py`\n\n- When prompted, enter a query such as \u201cTell me about London\u201d or \u201cWhat are the best hotels in New York?\u201d\n- The application will call Azure OpenAI, ground the response in your uploaded PDFs via Azure AI Search, and print the answer \u2014 often including the source data reference.\n\nIf you encounter errors, try:\n\n`pip install --user --upgrade openai` [...] # A Practical Guide to Retrieval Augmented Generation (RAG) with Azure OpenAI Service\n\nLearn how to integrate your business data with generative AI using Azure OpenAI and Python.\n\nRetrieval Augmented Generation (RAG) combines the strengths of search engines and Large Language Models (LLMs) to deliver grounded, relevant, and trustworthy answers based on your own business data.\n\n## Get Dave R | Microsoft Azure & AI MVP \u2601\ufe0f\u2019s stories in your inbox [...] Join Medium for free to get updates from this writer.\n\nAzure OpenAI Service makes it easy for enterprises to integrate RAG architectures into secure, production-grade solutions. In this article, you\u2019ll learn how to implement RAG step by step using Azure OpenAI, Azure AI Search, and Python, empowering your AI apps to deliver accurate, context-aware, and trusted answers from your own datasets.\n\n## Table of Contents\n\n## What is Retrieval Augmented Generation (RAG)?",
+   "domain": "itnext.io",
+   "source": "web_search",
+   "query": "ground Azure OpenAI responses own data RAG tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5012457,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 45, score 0.501"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://www.dev4side.com/en/blog/azure-open-ai-rag",
+   "url_canonical": "https://dev4side.com/en/blog/azure-open-ai-rag",
+   "title": "Azure OpenAI RAG: the enterprise approach to generative AI | Dev4Side Blog",
+   "snippet": "Azure OpenAI RAG (Retrieval-Augmented Generation) is an architectural pattern that grounds Azure OpenAI models \u2014 GPT-4o, GPT-4 Turbo \u2014 in an organisation\u2019s own documents by retrieving relevant passages at query time and injecting them as context. The retrieval layer is typically Azure AI Search; the result is a chatbot or assistant that answers accurately from internal data without fine-tuning the model.\n\nHow rag in azure openai works Azure OpenAI RAG operating diagram [...] 6. Returns the response and the reference to the data (if any) to the user. Adding data can be done through Azure AI Studio, in the chat playground, or by specifying the data source in an API call. The added data source is then used to increase the request sent to the model. [...] How does RAG work on Azure technically?The system receives a request, identifies the purpose and the relevant contents, interrogates a search index to retrieve the most relevant data, inserts this data into the prompt together with the user\u2019s message and sends everything to the model to generate the response. This process is manageable through Azure AI Studio or API and can be powered by text files, Office documents, PDFs, or content already present on BLOB storage or Azure AI Search indexes.",
+   "domain": "dev4side.com",
+   "source": "web_search",
+   "query": "ground Azure OpenAI responses own data RAG tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-07-17T00:00:00+00:00",
+   "word_count": 3117,
+   "rerank_score": 0.60386235,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A marketing-oriented vendor blog that explains RAG conceptually and lists its business benefits, ending in a company success story and a sales pitch. It gives no technical guidance on Azure AI Search indexes, chunking, embeddings or configuring 'On Your Data'. It also contains inaccuracies, such as attributing computer vision and speech features to Azure OpenAI generically."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A marketing-oriented vendor blog that explains RAG conceptually and lists its business benefits, ending in a company success story and a sales pitch. It gives no technical guidance on Azure AI Search indexes, chunking, embeddings or configuring 'On Your Data'. It also contains inaccuracies, such as attributing computer vision and speech features to Azure OpenAI generically."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Azure OpenAI RAG: the enterprise approach to generative AI",
+    "Azure OpenAI RAG: What is it?",
+    "What is Azure OpenAI",
+    "What is RAG",
+    "The benefits of Retrieval Augmented Generation",
+    "1. Always up to date knowledge",
+    "2. Contextual relevance",
+    "3. Reduction of hallucinations",
+    "4. Reduced costs",
+    "5. Increased user productivity",
+    "Azure OpenAI RAG: the solution for enterprise AI",
+    "Azure OpenAI RAG: a Dev4Side success story",
+    "FAQ on Azure OpenAI and RAG technology",
+    "Need help implementing this in your company?"
+   ],
+   "excerpt": "Azure OpenAI RAG: the enterprise approach to generative AI Azure OpenAI RAG combines GPT with enterprise data for accurate AI responses. Architecture patterns, implementation steps, and business benefits explained. Azure OpenAI RAG: What is it? Azure OpenAI RAG (Retrieval-Augmented Generation) is an architectural pattern that grounds Azure OpenAI models \u2014 GPT-4o, GPT-4 Turbo \u2014 in an organisation\u2019s own documents by retrieving relevant passages at query time and injecting them as context. The retrieval layer is typically Azure AI Search; the result is a chatbot or assistant that answers accurately from internal data without fine-tuning the model. Azure OpenAI RAG operating diagram What is Azure OpenAI Azure OpenAI is the result of the combination of the infrastructure of Microsoft\u2019s cloud computing platform and the integration with the advanced artificial intelligence models developed by OpenAI. A combo that allows organizations to access and exploit cutting-edge AI capabilities, such as natural language understanding and automatic content generation within Azure cloud environments. The service provides users with access to AI models, including the well-known GPT-4 (Generative Pre-trained Transformer 4) language model, and other cutting-edge technologies developed by OpenAI. These models are capable of understanding and generating text with a high degree of sophistication, making possible things such as the automatic creation of content, the development of apps for virtual customer support and assisted code writing. GPT-4, for example, can generate consistent and relevant responses based on minimal inputs, facilitating the creation of advanced chatbots, virtual assistants and text generation tools, but not only. In"
+  },
+  {
+   "index": 2,
+   "url": "https://medium.com/microsoft/understanding-how-the-azure-openai-use-your-data-feature-works-e57d54814728",
+   "url_canonical": "https://medium.com/microsoft/understanding-how-the-azure-openai-use-your-data-feature-works-e57d54814728",
+   "title": "Medium",
+   "snippet": "The primary advantage of Azure OpenAI\u2019s \u201cuse your data\u201d feature is that you only need to include the `dataSources` variable block in your Azure OpenAI ChatCompletion API call. As a managed service, the prompt is automatically grounded. Additionally, beginning with unstructured data stored in an Azure Blob Storage account, the required tools are supplied for data preparation, data ingestion, and the creation of the search index. There\u2019s no need to build your own RAG pipeline from the ground up. [...] Rag\n\nAzure\n\n# Understanding how the Azure OpenAI \u201cuse your data\u201d feature works\n\nImage 3: Saverio Proto\n\nSaverio Proto\n\n5 min read\n\n\u00b7\n\nSep 27, 2023\n\n like GPT-3.5 means giving specific information or context to the model and adding it to the prompt. This helps the model give better and more accurate answers. Instead of only relying on what the model learned during training, you include extra information in the prompt to reduce hallucinations and make the generated responses more specific. [...] ## Conclusion\n\nIn summary, Azure OpenAI\u2019s \u201cuse your data\u201d feature simplifies prompt grounding without the need for complex RAG pipelines. For customers aiming to create applications, having some basic knowledge of Azure Cognitive Search is essential. Combining Azure OpenAI and Azure Cognitive Search allows for the development of AI applications that seamlessly work with your enterprise data, offering a solution guaranteed to be secure and scalable.\n\nOpenAI\n\nLLM\n\nGrounding\n\nRag\n\nAzure\n\n[](\n\n--",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "ground Azure OpenAI responses own data RAG tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5826579,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://blazorhelpwebsite.com/ViewBlogPost/8067",
+   "url_canonical": "https://blazorhelpwebsite.com/ViewBlogPost/8067",
+   "title": "Bring Your Own Data to Azure OpenAI",
+   "snippet": "For example, if the prompt is \u201cWho is the president of France?\u201d, the model needs to know some facts about the current political situation in France.\n\nIf the prompt is \u201cHow are you feeling today?\u201d, the model needs to know some context about the previous conversation or the user\u2019s mood.\n\nOne way to ground a model is to use the RAG pattern and retrieve relevant information from external sources, and supply that information to the prompt. [...] The concept is to first retrieve a set of passages that are related to the search query, then use them to supply grounding to the prompt, to finally generate a natural language response that incorporates the retrieved information.\n\nTo ground a model means to provide it with some factual or contextual information that can help it produce more accurate and coherent outputs. [...] # The RAG Pattern\n\nAs described in the article: Use a Poor Developers Vector Database to Implement The Retrieval Augmented Generation (RAG) pattern is a technique for building natural language generation systems that can retrieve and use relevant information from external sources.",
+   "domain": "blazorhelpwebsite.com",
+   "source": "web_search",
+   "query": "ground Azure OpenAI responses own data RAG tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": "2023-07-04T00:00:00+00:00",
+   "word_count": 1023,
+   "rerank_score": 0.5726516,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2023-07-04 (from the page), max age 730 days (high)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Bring Your Own Data to Azure OpenAI",
+    "The RAG Pattern",
+    "Set-up Azure OpenAI",
+    "Set Up Azure Cognitive Search",
+    "Get Sample Data",
+    "Bring Your Own Data",
+    "Chatting With The Data",
+    "Creating A Web Application",
+    "Other Options",
+    "Links"
+   ],
+   "excerpt": "Bring Your Own Data to Azure OpenAI Azure OpenAI, using models created by OpenAI such as GPT 3 and GPT 4 can do amazing things using the data they were trained on. This poses a challenge for users who want to customize Azure OpenAI with their own private data. How can you make Azure OpenAI more responsive and relevant to your specific needs? Basically, how can you get your own custom private data into Azure OpenAI? The RAG Pattern As described in the article: Use a Poor Developers Vector Database to Implement The Retrieval Augmented Generation (RAG) pattern is a technique for building natural language generation systems that can retrieve and use relevant information from external sources. The concept is to first retrieve a set of passages that are related to the search query, then use them to supply grounding to the prompt, to finally generate a natural language response that incorporates the retrieved information. To ground a model means to provide it with some factual or contextual information that can help it produce more accurate and coherent outputs. For example, if the prompt is \u201cWho is the president of France?\u201d, the model needs to know some facts about the current political situation in France. If the prompt is \u201cHow are you feeling today?\u201d, the model needs to know some context about the previous conversation or the user\u2019s mood. One way to ground a model is to use the RAG pattern and retrieve relevant information from external sources, and supply"
+  },
+  {
+   "index": 4,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5617003/azure-openai-using-your-own-data-what-is-the-proce",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5617003/azure-openai-using-your-own-data-what-is-the-proce",
+   "title": "Azure OpenAI using your own data - What is the process at the back? - Microsoft Q&A",
+   "snippet": "3. Filtration & reranking: The retrieved chunks are filtered and reranked to pick the most relevant items for your prompt.\n   4. Response generation: The selected data chunks are then passed as context to the model (along with your prompt and possibly chat history) to generate a response that leverages your data.\n   \n   you saw improved results using [...] When you connect your own data (via blob storage, files upload, or an existing AI Search index) and use\n   \n   `data_sources`, the service follows a workflow:\n   \n   1. Ingestion/Indexing: Your data is broken down into chunks, embedded (if configured), and indexed in Azure AI Search.\n   2. Intent generation & retrieval: When you send a user prompt, the system determines the intent, queries the index (using keyword/semantic or vector search) to retrieve relevant data chunks. [...] - First, I used an LLM to rewrite the user\u2019s question into a better search query.\n- Then, I queried Azure AI Search with that rewritten query, retrieved chunks from the index, and combined them with the chat history before sending everything to the LLM for an answer.\n\nHowever, the answer quality was poor. After switching to the method in the guide, the results improved significantly.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "ground Azure OpenAI responses own data RAG tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-11-11T00:00:00+00:00",
+   "word_count": 1417,
+   "rerank_score": 0.6426349,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Ground Azure OpenAI responses in your own data"
+    ],
+    "reason": "A Microsoft Q&A forum thread on how Azure OpenAI On Your Data uses data_sources with Azure AI Search. It includes a useful summary of the pipeline (chunking, retrieval, reranking, generation), but most of the thread is confused and partly incorrect advice about the Responses API that the asker explicitly disputes, so it is unreliable for self-study."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.593; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "I reviewed the Microsoft Learn guide on using your data with Azure OpenAI, which instructs adding data_sources (Azure AI Search) into the extra_body of the request. Previously, I tried a custom RAG approach: First, I used an LLM to rewrite the user\u2019s question into a better search query. Then, I queried Azure AI Search with that rewritten query, retrieved chunks from the index, and combined them with the chat history before sending everything to the LLM for an answer. However, the answer quality was poor. After switching to the method in the guide, the results improved significantly. I\u2019m curious: what happens behind the scenes when using data_sources? How does the Azure OpenAI SDK interact with Azure AI Search in this setup? Hi @Anshika Varshney , thanks for the explanation. How can I preserve the data_sources field when using the Responses API? I\u2019m migrating from Chat Completions to Responses. I\u2019m using Azure AI Search as the data source. Any guidance would be greatly appreciated. When you migrate from Chat Completions to the new Responses API, you can still use your Azure AI Search data by including the data_sources field in the extra_body section of your request. The data_sources parameter works the same way it allows you to attach your Azure AI Search index so the model can ground its responses using your indexed data In the Responses API, you can specify this field just like before: POST https://{your-resource-name}.openai.azure.com/openai/responses?api-version=2024-10-01-preview { \"model\": \"gpt-4o-mini\", \"input\": \"What are the support policies for my service?\", \"extra_body\":"
+  },
+  {
+   "index": 5,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data",
+   "title": "Using your data with Azure OpenAI in Microsoft Foundry Models (classic) - Microsoft Foundry (classic) portal | Microsoft Learn",
+   "snippet": "You can define a system message to steer the model's reply when using Azure OpenAI On Your Data. This message allows you to customize your replies on top of the retrieval augmented generation (RAG) pattern that Azure OpenAI On Your Data uses. The system message is used in addition to an internal base prompt to provide the experience. To support this, we truncate the system message after a specific number of tokens to ensure the model can answer questions using your data. If you are defining [...] ## Token usage estimation for Azure OpenAI On Your Data\n\nAzure OpenAI On Your Data Retrieval Augmented Generation (RAG) combines a retrieval service such as Foundry IQ with generation using Azure OpenAI models to let users get answers based on their data.\n\nAs part of this RAG pipeline, there are three steps at a high-level: [...] When you add your vCore-based Azure Cosmos DB for MongoDB data source, you can specify data fields to properly map your data for retrieval.\n\n- Content data (required): One or more provided fields to be used to ground the model on your data. For multiple fields, separate the values with commas, with no spaces.\n- File name/title/URL: Used to display more information when a document is referenced in the chat.\n- Vector fields (required): Select the field in your database that contains the vectors.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "ground Azure OpenAI responses own data RAG tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47811517,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 45, score 0.478"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://microsoft.github.io/agent-academy/special-ops/azure-ai-search-rag",
+   "url_canonical": "https://microsoft.github.io/agent-academy/special-ops/azure-ai-search-rag",
+   "title": "\ud83d\udd0e Build a RAG Agent with Azure AI Search | Agent Academy",
+   "snippet": "- Create and populate an Azure AI Search vector index\n- Connect Azure AI Search to a Copilot Studio agent\n- Ground agent responses in your own documents\n- Test semantic retrieval and document-backed citations\n\n## \u2753 What is Retrieval-Augmented Generation (RAG)? \u200b\n\nRetrieval-Augmented Generation (RAG) is a technique for improving the quality of a language model's answers by letting it look things up before it responds. [...] 2. Storage account: the storage account you created before\n   3. Blob container: the new container that you just created and where you uploaded the resume files\n   4. Blob folder: you can leave it blank, unless you created a folder structure in the storage container\n   5. Parsing mode: use the Default value\n   6. Select Next\n6. Vectorize your text section:\n   \n   1. Kind: Azure OpenAI\n   2. Subscription: your subscription\n   3. Azure OpenAI service: your Azure OpenAI instance [...] ### Deploy a text embedding model \u200b\n\nVector search needs an embedding model to turn documents and queries into vectors.\n\nIf you don't already have an Azure OpenAI service, create one first (Create a resource \u2192 Azure OpenAI \u2192 Create, Standard S0 tier, in a region that supports Azure OpenAI).\n\nThen open Microsoft Foundry, select your Azure OpenAI instance, and deploy the embedding model:",
+   "domain": "microsoft.github.io",
+   "source": "web_search",
+   "query": "ground Azure OpenAI responses own data RAG tutorial",
+   "intent": "explained",
+   "resource_type": "interactive",
+   "published_at": "2026-07-02T00:00:00+00:00",
+   "word_count": 2798,
+   "rerank_score": 0.7293082,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "interactive",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Build a vector or hybrid search index in Azure AI Search for RAG",
+     "Chunk and embed documents for retrieval",
+     "Ground Azure OpenAI responses in your own data"
+    ],
+    "reason": "A guided lab that sets up Azure AI Search, deploys text-embedding-ada-002, and builds a vector index through the Import data RAG wizard with integrated vectorization, so chunking and embedding happen in the wizard. The grounding step runs through a Copilot Studio agent rather than Azure OpenAI On Your Data or the SDK, which only partly matches the AI-102 framing, and the chunking concepts are shallow."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "\ud83d\udd0e Build a RAG Agent with Azure AI Search \u200b",
+    "\ud83c\udfaf Mission objectives \u200b",
+    "\u2753 What is Retrieval-Augmented Generation (RAG)? \u200b",
+    "\ud83e\udde0 Why vector search? \u200b",
+    "\u2699\ufe0f Prerequisites \u200b",
+    "\ud83c\udfaf The Scenario \u200b",
+    "\ud83e\uddea Lab 1.1: Set up the Azure AI Search service \u200b",
+    "Create the Azure AI Search service \u200b",
+    "Create an Azure Storage account \u200b",
+    "Deploy a text embedding model \u200b",
+    "\ud83e\uddea Lab 1.2: Create and populate the search index \u200b",
+    "Preparing sample documents \u200b",
+    "Upload sample documents to the storage account \u200b",
+    "Populate the vector index with integrated vectorization \u200b",
+    "\ud83e\uddea Lab 1.3 \u2014 Build the RAG-enabled agent \u200b",
+    "Create the HR Knowledge Agent \u200b",
+    "Connect Azure AI Search as a tool \u200b",
+    "\ud83e\uddea Lab 1.4 \u2014 Test the agent \u200b",
+    "\u2705 Mission Accomplished \u200b",
+    "\ud83c\udfc5 Claim your completion badge \u200b",
+    "\ud83d\udcda Tactical Resources \u200b"
+   ],
+   "excerpt": "\ud83d\udd0e Build a RAG Agent with Azure AI Search Welcome, agent. Your mission is Operation Vector Vault: give a Copilot Studio agent the ability to reason over your organization's own documents using Retrieval-Augmented Generation (RAG) powered by Azure AI Search vector search. You'll stand up a search service, vectorize a stack of candidate resumes, and wire the index into an HR Knowledge Agent so it answers questions by meaning, not just keywords, with document-backed citations. \ud83c\udfaf This mission uses the Microsoft Copilot harness The Copilot Studio steps require an agent powered by the Microsoft Copilot harness. Turn on New Experience before you create the agent. This harness was previously called the GitHub Copilot harness. The UI and screenshots may still show GitHub Copilot or GitHub Copilot harness while the rename rolls out; both refer to the Microsoft Copilot harness. Curriculum credit: This mission adapts material from the Microsoft Copilot Developer Camp. Thanks to Paolo Pialorsi and the Copilot Camp contributors for the original curriculum. This Agent Academy version updates the lab for the Microsoft Copilot harness and presents it in the Special Ops format. \ud83c\udfaf Mission objectives In this mission, you'll learn how to: - Create and populate an Azure AI Search vector index - Connect Azure AI Search to a Copilot Studio agent - Ground agent responses in your own documents - Test semantic retrieval and document-backed citations \u2753 What is Retrieval-Augmented Generation (RAG)? Retrieval-Augmented Generation (RAG) is a technique for improving the quality of a language model's answers"
+  },
+  {
+   "index": 7,
+   "url": "https://grasp.study/modules/4f01bbcf-f60a-45e7-aa8b-bef8355123ac/lessons/1d3b6593-a55b-4019-bb26-ba639bfb8099",
+   "url_canonical": "https://grasp.study/modules/4f01bbcf-f60a-45e7-aa8b-bef8355123ac/lessons/1d3b6593-a55b-4019-bb26-ba639bfb8099",
+   "title": "RAG with Azure AI Search and Azure OpenAI | Grasp - grasp.study",
+   "snippet": "Your objective is to explain the Retrieval-Augmented Generation (RAG) pattern using Azure AI Search and Azure OpenAI to ground models in custom data. For an",
+   "domain": "grasp.study",
+   "source": "web_search",
+   "query": "ground Azure OpenAI responses own data RAG tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 1545,
+   "rerank_score": 0.6455898,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Ground Azure OpenAI responses in your own data",
+     "Build a vector or hybrid search index in Azure AI Search for RAG"
+    ],
+    "reason": "Explains the RAG pattern with Azure AI Search and Azure OpenAI, the hybrid retrieval stack (BM25, HNSW, RRF, semantic re-ranking), and classic vs agentic retrieval at a conceptual level. Much of the teaching is delegated to external videos and articles, and it doesn't cover chunking/embedding pipelines or hands-on index configuration."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "The What and Why of Retrieval-Augmented Generation",
+    "The Heart of RAG: The Retrieval Stack in Azure AI Search",
+    "Architectural Patterns: Classic RAG vs. Agentic Retrieval",
+    "A Note on Scale and Cost Optimization",
+    "Conclusion"
+   ],
+   "excerpt": "Welcome to the final lesson in our module on Application Innovation. In our previous discussion, we established a framework for choosing between pre-built AI services and custom-trained models, identifying a crucial middle ground: augmenting powerful foundation models with your own data. We highlighted Retrieval-Augmented Generation (RAG) as a key pattern for this purpose. Today, we will perform a deep architectural dive into this pattern. Your objective is to explain the Retrieval-Augmented Generation (RAG) pattern using Azure AI Search and Azure OpenAI to ground models in custom data. For an aspiring Principal Engineer, understanding this pattern is not just about connecting two APIs; it's about designing a robust, scalable, and relevant information retrieval system that makes a general-purpose AI truly enterprise-ready. We will deconstruct the RAG architecture, explore the sophisticated retrieval techniques that power it, and analyze the critical design decisions you'll face when implementing it on Azure. The What and Why of Retrieval-Augmented Generation Large Language Models (LLMs) like those in Azure OpenAI Service are incredibly powerful, but they have inherent limitations: - Their knowledge is frozen at the time of their last training run. - They have no access to your private, proprietary, or real-time data. - Without specific, relevant context, they are more prone to \"hallucinating\" or fabricating information. RAG is an architectural pattern designed to overcome these limitations. Instead of retraining or fine-tuning a model (which is expensive and time-consuming), RAG provides the model with relevant, \"just-in-time\" information as part of the prompt. At its core, the"
+  },
+  {
+   "index": 8,
+   "url": "https://github.com/Azure-Samples/rag-data-openai-python-promptflow?wtmc_id=AZ-MVP-5002168",
+   "url_canonical": "https://github.com/Azure-Samples/rag-data-openai-python-promptflow?wtmc_id=AZ-MVP-5002168",
+   "title": "Azure-Samples/rag-data-openai-python-promptflow: A copilot ...",
+   "snippet": "Copilot application that implements RAG \u00b7 Step 1: Az login \u00b7 Step 2: Reference Azure AI resources \u00b7 Step 3: Create an index \u00b7 Step 4: Use prompt flow to test",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "ground Azure OpenAI responses own data RAG tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28048873,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 45, score 0.280"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://www.youtube.com/watch?v=IXGrwWcLJuE",
+   "url_canonical": "https://youtube.com/watch?v=IXGrwWcLJuE",
+   "title": "Building RAG Solutions with Azure AI Foundry",
+   "snippet": "[30:24] type and we will import our test data now this this test data is Actually a\n[30:31] set of It's a set of json files json records with this information the query\n[30:38] the response the context ground the ground tr and conversation you Actually need to prepare this Well in advance\n[30:46] because this is your your testing data obviously when you have let's say your data set\n[30:52] here these 20 files you already know your information So you should be providing this as your [...] [7:47] The Large language model In other words The Large language model isn't learning exactly the data Because we're just attaching data to it so that's that's\n[7:55] what what rag is and So how does it work no How does it work um typically you have your custom data here so it can be\n[8:03] your pdfs can be your text files it can be your image files you will you will um put it in a Retriever So this Retriever [...] ### Description\n28,065 views\nPosted: 2025-01-22\nThis session will guide you through the process of building a Retrieval-Augmented Generation (RAG) solution using Azure AI Foundry.  You\u2019ll discover how easy and intuitive it is to use Azure AI Foundry, making it accessible for developers, data scientists, and AI enthusiasts alike. Learn how to seamlessly integrate company and external data to create robust and comprehensive RAG solutions effortlessly.\n\n[eventID:24467]",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "ground Azure OpenAI responses own data RAG tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://oneuptime.com/blog/post/2026-02-16-how-to-build-a-vector-search-index-in-azure-ai-search-with-openai-embeddings/view",
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-16-how-to-build-a-vector-search-index-in-azure-ai-search-with-openai-embeddings/view",
+   "title": "How to Build a Vector Search Index in Azure AI Search with OpenAI Embeddings",
+   "snippet": "Python# vector_query.py - Run vector similarity searches from azure.search.documents import SearchClient from azure.search.documents.models import VectorizedQuery from azure.core.credentials import AzureKeyCredential search_client = SearchClient( endpoint=\" index_name=\"vector-demo-index\", credential=AzureKeyCredential(\"\") ) # Generate embedding for the search query query_text = \"container orchestration and scaling\" query_vector = get_embedding(query_text) # Create a vector query vector_query = [...] storing embeddings SearchField( name=\"contentVector\", type=SearchFieldDataType.Collection(SearchFieldDataType.Single), searchable=True, vector_search_dimensions=1536, # Must match your embedding model output vector_search_profile_name=\"my-vector-profile\" ), ], vector_search=vector_search ) # Create the index result = index_client.create_or_update_index(index) print(f\"Created index: {result.name}\") [...] # Distance metric ) ) ], profiles=[ VectorSearchProfile( name=\"my-vector-profile\", algorithm_configuration_name=\"my-hnsw-config\" ) ] ) # Define the index with both text and vector fields index = SearchIndex( name=\"vector-demo-index\", fields=[ SimpleField(name=\"id\", type=SearchFieldDataType.String, key=True, filterable=True), SearchableField(name=\"title\", type=SearchFieldDataType.String), SearchableField(name=\"content\", type=SearchFieldDataType.String), # Vector field for storing embeddings",
+   "domain": "oneuptime.com",
+   "source": "web_search",
+   "query": "build vector search index Azure AI Search tutorial",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-02-16T00:00:00+00:00",
+   "word_count": 1359,
+   "rerank_score": 0.5917474,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Build a vector or hybrid search index in Azure AI Search for RAG",
+     "Chunk and embed documents for retrieval"
+    ],
+    "reason": "A practical Python walkthrough that generates Azure OpenAI embeddings, creates an HNSW vector index, and runs vector and hybrid (RRF) queries, with notes on integrated vectorization. It does not cover chunking in depth or grounding chat completions with the retrieved results, and it contains worked code only, no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "How Vector Search Works",
+    "Prerequisites",
+    "Step 1: Generate Embeddings with OpenAI",
+    "Step 2: Create a Vector Search Index",
+    "Step 3: Upload Documents with Vectors",
+    "Step 4: Run Vector Queries",
+    "Step 5: Hybrid Search (Vector + Keyword)",
+    "Integrated Vectorization",
+    "Performance and Scaling Considerations",
+    "Wrapping Up",
+    "Nawaz Dhandala",
+    "Help improve this post"
+   ],
+   "excerpt": "Vector search has become a core component of modern search and retrieval-augmented generation (RAG) applications. Instead of relying on keyword matching, vector search finds documents based on semantic similarity - the actual meaning of the content. Azure AI Search supports vector search natively, and when you combine it with OpenAI embeddings, you get a powerful system for finding relevant content even when the exact words do not match. This post covers how to generate embeddings with OpenAI, create a vector-enabled index in Azure AI Search, upload vectorized documents, and run vector queries. How Vector Search Works The idea is simple. You convert text into a numerical representation (a vector or embedding) using a model like OpenAI's text-embedding-ada-002 or text-embedding-3-small. Texts with similar meanings end up with vectors that are close together in the embedding space. At query time, you convert the user's query into a vector using the same model, and the search engine finds documents whose vectors are closest to the query vector. The distance between vectors is typically measured using cosine similarity, dot product, or Euclidean distance. Azure AI Search supports all three. Prerequisites You will need: - An Azure AI Search service (Free works for small tests; Basic tier or higher is recommended for larger datasets) - An Azure OpenAI resource with an embedding model deployed (text-embedding-ada-002 or text-embedding-3-small) - Python 3.8+ with the openai and azure-search-documents packages installed Install the required Python packages. # Install the Azure Search and OpenAI Python SDKs pip install azure-search-documents==11.6.0 openai"
+  },
+  {
+   "index": 11,
+   "url": "https://dev.to/jubinsoni/building-a-vector-index-in-azure-ai-search-hnsw-profiles-and-rag-retrieval-2l5n",
+   "url_canonical": "https://dev.to/jubinsoni/building-a-vector-index-in-azure-ai-search-hnsw-profiles-and-rag-retrieval-2l5n",
+   "title": "Building Microsoft Foundry RAG: a Vector Index in Azure AI Search with HNSW and Profiles - DEV Community",
+   "snippet": "the embedding model vector_search_profile_name=\"my-vector-profile\", ), ] # 2. Define the vector search configuration: one algorithm and one profile. vector_search = VectorSearch( algorithms=[ HnswAlgorithmConfiguration( name=\"my-hnsw\", parameters=HnswParameters( m=4, ef_construction=400, ef_search=500, metric=\"cosine\", ), ) ], profiles=[ VectorSearchProfile( name=\"my-vector-profile\", algorithm_configuration_name=\"my-hnsw\", ) ], ) # 3. Create (or update) the index. index = [...] In this tutorial we generated embeddings on our own machine. In many Microsoft Foundry projects, teams use Foundry Models embedding models instead, such as `text-embedding-3-small`. The change is small. You call the client to create the embedding, and you set the index dimensions to match the model (for example, 1536 for `text-embedding-ada-002`). The rest of the index and query code stays the same. [...] Please keep the admin key secret. In a real project, you would store it in an environment variable or in Azure Key Vault \u2014 and if this index is sitting behind a Microsoft Foundry project, you'd typically move to Entra ID / managed identity auth rather than a static admin key, the same way Foundry Tools access is handled.\n\n### Step 2: Install the Python libraries\n\n`pip install azure-search-documents sentence-transformers`\n\n### Step 3: Create the vector index",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "build vector search index Azure AI Search tutorial",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-07-04T00:00:00+00:00",
+   "word_count": 2860,
+   "rerank_score": 0.5550741,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Build a vector or hybrid search index in Azure AI Search for RAG",
+     "Chunk and embed documents for retrieval",
+     "Ground Azure OpenAI responses in your own data"
+    ],
+    "reason": "A hands-on walkthrough that builds an Azure AI Search vector index with an HNSW profile, embeds and uploads documents, runs a vector query and builds a RAG prompt, with a section on switching to Azure OpenAI embeddings. Chunking is explained only conceptually, and hybrid search and Azure OpenAI 'on your data' are not covered in depth. The tutorial steps are worked examples rather than exercises the learner completes."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What is a RAG system, in short",
+    "Why we need vector search",
+    "How Azure AI Search performs vector search",
+    "The architecture of our RAG system",
+    "The data model",
+    "Hands-on tutorial",
+    "Step 1: Create an Azure AI Search service",
+    "Step 2: Install the Python libraries",
+    "Step 3: Create the vector index",
+    "Step 4: Embed and upload the documents",
+    "Step 5: Search using a query vector",
+    "Step 6: Build the RAG prompt",
+    "Using Foundry Models embeddings instead",
+    "A few practical notes",
+    "Conclusion",
+    "References"
+   ],
+   "excerpt": "In this article, we will understand how vector search works in Azure AI Search \u2014 the retrieval layer that underpins Microsoft Foundry's knowledge and RAG capabilities \u2014 and how to wire it up as the retrieval layer in a Retrieval-Augmented Generation (RAG) system you'd deploy through Microsoft Foundry. The article is meant for software engineers. We will not stop at theory. We will build a small, working example that you can run on your own machine and follow along step by step. By the end, you will have a small document search service that takes a user question, finds the most relevant text using vector similarity, and prepares the context that you'd pass to a Foundry Models chat completion. A couple of naming notes up front, since this space has had a few renames. Azure AI Search was earlier called Azure Cognitive Search \u2014 the service was renamed, but many older articles and code samples still use the old name, and the concepts are the same. Separately, the higher-level platform that orchestrates RAG pipelines on top of this retrieval layer has also been renamed \u2014 first Azure AI Studio, then Azure AI Foundry, and now Microsoft Foundry. None of that affects what's below: Azure AI Search remains the same service, with the same SDK, regardless of what the orchestration layer above it is called this year. In fact, Microsoft Foundry's managed knowledge-base feature \u2014 Foundry IQ \u2014 runs on Azure AI Search under the hood, so understanding the raw vector"
+  },
+  {
+   "index": 12,
+   "url": "https://www.youtube.com/watch?v=8rX2z1HmKVk",
+   "url_canonical": "https://youtube.com/watch?v=8rX2z1HmKVk",
+   "title": "Build Vector Indexes Like a Pro in Azure AI Search \ud83d\ude80",
+   "snippet": "This video covers how to define your index schema, enable vector fields, upload embedding data, and run vector search queries using both the Azure Portal (no-code) and code-based solutions. Perfect for developers, data engineers, and AI enthusiasts looking to build scalable, intelligent search experiences. [...] \ud83d\udd0d What You\u2019ll Learn\nWhat is vector search and why it matters\nHow to create a vectorized index in Azure AI Search\nHow to define vector fields and upload embeddings\nHow to run vector search queries step-by-step\nHow to use Azure Portal for no-code setup\nHow to build vector search with code (REST API / SDK)\nHow to integrate vector search into real-world applications [...] base URL because we need to access the embedding model. Then next thing is we need to create an instance or an object for search client. So for creating a search client you need to pass in that endpoint the index name and the credentials. So if you want you can go with the default credentials otherwise you can also go with the uh API key format the way I'm doing here. Then this is the query. So this is the query which this AI search will take and the embedding will be generated using the",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "build vector search index Azure AI Search tutorial",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://medium.com/codetodeploy/building-a-vector-index-in-azure-ai-search-hnsw-profiles-and-rag-retrieval-eb93b325ebe6",
+   "url_canonical": "https://medium.com/codetodeploy/building-a-vector-index-in-azure-ai-search-hnsw-profiles-and-rag-retrieval-eb93b325ebe6",
+   "title": "Medium",
+   "snippet": "## Step 2: Install the Python libraries\n\n`pip install azure-search-documents sentence-transformers`\n\n## Step 3: Create the vector index\n\nNow we create an index that has a vector field. We define the field, the vector search configuration (the algorithm and the profile), and then we create the index. [...] # Building a Vector Index in Azure AI Search: HNSW, Profiles, and RAG Retrieval\n\nJubin Soni\n\nIn this article, we will understand how vector search works in Azure AI Search and how to use it as the retrieval layer in a Retrieval-Augmented Generation (RAG) system. The article is meant for software engineers. We will not stop at theory. We will build a small, working example that you can run on your own machine and follow along step by step. [...] ## Conclusion\n\nWe have seen what vector search is, why a RAG system needs it, and how Azure AI Search provides it through vector fields, the HNSW and exhaustive KNN algorithms, and the profile-based configuration. We then built a small but complete example: we created a search service, defined a vector index, embedded and uploaded a few documents, searched them by meaning, and assembled a RAG prompt. We also saw how to switch to Azure OpenAI embeddings.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "build vector search index Azure AI Search tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6246834,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://www.youtube.com/watch?v=bZZItg2LK3Q",
+   "url_canonical": "https://youtube.com/watch?v=bZZItg2LK3Q",
+   "title": "How to Add Vector Search to Azure AI Search (Create a True Hybrid Search System)",
+   "snippet": "use this Azure AI foundry resource. So, let's go to our key, copy that, and we'll paste this in here. Then, we'll save our skill set. Now, we'll go to our indexer and let's update our indexer. We'll open up the JSON. And we just need to add an output mapping for our embedding skill to take the vector embedding from the embedding field and place it into the content vector. This is an output field because after the skill set runs, this is what needs to be outputed into the index. We'll save this [...] our index full text search, go to fields, add a field. This field we'll call content vector. We'll change the type to be a collection of single which is what will store all of our our numeric vector. Now the dimensions of the vector is how much data can be stored for that vector. How many numbers different dimensions uh in order to make your vector uh store the meaning of words. The dimensions I'm going to use is based on this documentation that lists the supported dimensions for models. Since [...] forward and use the API key in that particular setting. We won't use a compression here. So now our index field that we're going to add for our vector is set. We'll save this. Now we see it here on the bottom. Now because we added this and there's no skill set and the indexer hasn't run, this should break our index, meaning we won't be able to query. Now if I go to search explorer and I try searching, we won't get back any content when before we would have. So because of this, we need to now",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "build vector search index Azure AI Search tutorial",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://www.infoservices.com/blogs/azure/azure-vector-search-guide",
+   "url_canonical": "https://infoservices.com/blogs/azure/azure-vector-search-guide",
+   "title": "Supercharge Your Search: Implement Vector Search with Azure AI | Info Services",
+   "snippet": "### Step 5: Push Documents with Vectors to the Index\n\nOnce your index is created, upload the documents including the vector:\n\n```\n{ \"value\": [ { \"@search.action\": \"upload\", \"id\": \"faq001\", \"title\": \"Refund Policy\", \"content\": \"You can request a refund...\", \"category\": \"Payments\", \"contentVector\": [0.005, 0.23, ..., 0.12] // 1536 floats } ] } \n```\n\nUse the Azure Search REST API or SDKs to batch upload data.\n\n### Step 6: Query the Index with Vector Search [...] Run this script on each document's content and store the 1536-dimensional vector.\n\n### Step 4: Define a Vector-Aware Search Index\n\nUse Azure's REST API, .NET SDK, or Python SDK to define a new index.\n\nExample vector-aware index schema: [...] 1. Data Ingestion Upload documents, PDFs, webpages, etc., into Azure Blob Storage, Cosmos DB, SQL Database, or any data source supported by Azure Search indexers.\n2. Embedding Generation Use Azure OpenAI Service (e.g., text-embedding-ada-002) or integrate your own model to convert documents and queries into vectors.\n3. Index Creation Set up your search index with both keyword-based text fields and AI-powered vector fields for smarter results.",
+   "domain": "infoservices.com",
+   "source": "web_search",
+   "query": "build vector search index Azure AI Search tutorial",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2025-06-23T00:00:00+00:00",
+   "word_count": 1388,
+   "rerank_score": 0.528899,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Build a vector or hybrid search index in Azure AI Search for RAG"
+    ],
+    "reason": "Walks through embedding documents with Azure OpenAI and building and querying a vector or hybrid index in Azure AI Search, but it does not cover chunking and treats RAG grounding only in passing. It also contains inaccuracies: it equates vector search with semantic search, claims S2+ is required, and uses outdated preview index and query syntax (vectorSearchConfiguration, the 'vector' query clause) plus questionable limits, which could mislead learners."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What is Vector Search?",
+    "Why Azure AI Search for Vector Search?",
+    "Architecture Overview",
+    "Step-by-Step Guide to Implement Vector Search with Azure AI Search",
+    "Step 1: Set Up Azure AI Search Service",
+    "Step 2: Prepare Your Data",
+    "Step 3: Generate Embeddings Using Azure OpenAI",
+    "Example: Using Python & Azure OpenAI SDK",
+    "Step 4: Define a Vector-Aware Search Index",
+    "Step 5: Push Documents with Vectors to the Index",
+    "Step 6: Query the Index with Vector Search",
+    "Best Practices for Vector Search in Azure",
+    "Use Dimensionality Consistently",
+    "Choose the Right Similarity Metric",
+    "Hybrid Search Works Best",
+    "Secure Access",
+    "Monitor & Optimize",
+    "Use Cases of Vector Search with Azure AI Search",
+    "Enterprise Knowledge Base",
+    "LLM-Powered Chatbots",
+    "Legal & Compliance Search",
+    "Semantic Product Search",
+    "Conclusion",
+    "FAQ'S",
+    "1.How can I combine semantic vector search with keyword-based ranking in Azure AI Search?",
+    "2. Which embedding model should I use for multilingual vector search on Azure?",
+    "3. How can I secure vector data and embeddings in Azure AI Search?",
+    "4. What are the performance benchmarks for vector search in Azure AI Search?",
+    "5. Can I integrate Azure AI Search vector capabilities with my chatbot or Copilot app?"
+   ],
+   "excerpt": "As AI adoption grows across industries, so does the demand for more intelligent, contextual, and semantically rich search experiences. Traditional keyword-based search engines often fall short in providing relevant results, especially when users pose complex or natural language queries. That's where vector search comes in \u2014 and Azure AI Search now supports it natively. In this blog, we'll explore how to implement vector search with Azure AI Search, from understanding the concept to hands-on steps, best practices, and integration tips. What is Vector Search? Vector search, also known as semantic search, is a method that finds similar items based on the proximity of high-dimensional vectors (embeddings) rather than matching keywords. Instead of relying on exact term matches, vector search translates text (like documents or queries) into numerical representations \u2014 called embeddings \u2014 that capture semantic meaning. By comparing these vectors, vector search can surface more relevant results for natural language queries like: - \"What is the refund policy for flight bookings?\" - \"Tell me about eco-friendly hotels in Europe.\" Rather than only looking for keyword overlaps, vector search finds items similar in meaning \u2014 making it ideal for: - Document search - Recommendation engines - Chatbot retrieval - Knowledge mining - Enterprise search systems Why Azure AI Search for Vector Search? Azure AI Search (formerly Azure Cognitive Search) is Microsoft's cloud-native search service with powerful capabilities such as full-text search, filtering, cognitive enrichment, and most recently \u2014 native vector search support. With Azure AI Search, you can now: - Ingest"
+  },
+  {
+   "index": 16,
+   "url": "https://learn.microsoft.com/en-us/azure/search/vector-store",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/search/vector-store",
+   "title": "Vector Index Overview - Azure AI Search | Microsoft Learn",
+   "snippet": "At query time, the vector fields in your index enable similarity search, where the system retrieves documents whose vectors are most similar to the vector query. You can use vector search for similarity matching alone or hybrid search for a combination of similarity and keyword matching.\n\nThis article covers the key concepts for creating and managing a vector index, including:\n\n Vector retrieval patterns\n Content (vector fields and configuration)\n Physical data structure\n Basic operations\n\nTip [...] Tip\n\nWant to get started right away? See Create a vector index.\n\n## Vector retrieval patterns\n\nAzure AI Search supports two patterns for vector retrieval:\n\n Classic search. This pattern uses a search bar, query input, and rendered results. During query execution, the search engine or your application code vectorizes the user input. The search engine then performs vector search over the vector fields in your index and formulates a response that you render in a client app. [...] This section introduces vector runtime operations, including connecting to and securing a single index.\n\nNote\n\nThere's no portal or API support for moving or copying an index. Typically, you either point your application deployment to a different search service (using the same index name) or revise the name to create a copy on your current search service and then build it.\n\n### Index isolation",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "build vector search index Azure AI Search tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.48235655,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 45, score 0.482"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://github.com/Azure/azure-search-vector-samples",
+   "url_canonical": "https://github.com/Azure/azure-search-vector-samples",
+   "title": "GitHub - Azure/azure-search-vector-samples: A repository of code samples for Vector search capabilities in Azure AI Search. \u00b7 GitHub",
+   "snippet": "--- |\n| JavaScriptVectorDemo | A single folder contains three code samples. The `azure-search-vector-sample.js` script calls just Azure OpenAI and is used to generate embeddings for fields in an index. The `docs-text-openai-embeddings.js` program is an end-to-end code sample that calls Azure OpenAI for embeddings and Azure AI Seach to create, load, and query an index that contains vectors. The `query-text-openai-embeddings.js` script generates an embedding for a vector query. | [...] | Sample | Description |\n --- |\n| DotNetVectorDemo | A .NET console app that calls Azure OpenAI to vectorize data. It then calls Azure AI Search to create, load, and query vector data. |\n| DotNetIntegratedVectorizationDemo | A .NET console app that calls Azure AI Search to create an index, indexer, data source, and skillset. An Azure Storage account provides the data. Azure OpenAI is called by the skillset during indexing, and again during query execution to vectorize text queries. | [...] | Sample | Description |\n --- |\n| demo-vectors | A Java console app that calls Azure OpenAI to vectorize data. It then calls Azure AI Search to create, load, and query vector data. |\n| demo-integrated-vectorization | A Java console app that calls Azure AI Search to create an index, indexer, data source, and skillset. An Azure Storage account provides the data. Azure OpenAI is called by the skillset during indexing, and again during query execution to vectorize text queries. |",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "build vector search index Azure AI Search tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28364044,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 45, score 0.284"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/1921281/how-to-create-a-vector-profile-in-my-azure-search",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/1921281/how-to-create-a-vector-profile-in-my-azure-search",
+   "title": "How to create a Vector Profile in my Azure Search Service Index - Microsoft Q&A",
+   "snippet": "--The notebook demonstrates how to use Azure Cognitive Search for vector search with Python. It covers the basic setup, indexing, and querying of vector data. The document demonstrates a basic vector search workflow using Azure AI Search with a sample.\n\n&gt; please click Accept Answer - it will benefit the community/users to find the answer quickly. [...] `from azure.core.credentials import AzureKeyCredential from azure.search.documents.indexes import SearchIndexClient from azure.search.documents.indexes.models import ( PrioritizedFields, SearchIndex, SearchField, SearchFieldDataType, SearchIndex, SemanticConfiguration, SemanticField, SearchField, SemanticSettings, VectorSearch, VectorSearchAlgorithmConfiguration, ) from dotenv import load_dotenv import os def create_index(index_name): load_dotenv() # create azure search index client = [...] \"m\": 4, \"efConstruction\": 400, \"efSearch\": 500, \"metric\": \"cosine\" } ) ] ) semantic_settings = SemanticSettings( configurations=[SemanticConfiguration( name=\"semantic_configuration_name\", prioritized_fields=PrioritizedFields( title_field=SemanticField(field_name=\"title\"), prioritized_keywords_fields=[ SemanticField(field_name=\"tag\")], prioritized_content_fields=[ SemanticField(field_name=\"content\")] ) ) ] ) # Create the search index with the semantic settings and vector search index =",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "build vector search index Azure AI Search tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26771092,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 45, score 0.268"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://learn.microsoft.com/en-us/azure/search",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/search",
+   "title": "Foundry IQ (Azure AI Search) documentation - Foundry IQ (Azure AI Search) | Microsoft Learn",
+   "snippet": "# Foundry IQ (Azure AI Search) documentation\n\nLearn how to use Foundry IQ (Azure AI Search) for information retrieval at scale, with support for text, vector, and multimodal content in traditional and generative search scenarios.\n\nThis browser is no longer supported.\n\nUpgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "build vector search index Azure AI Search tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.25952804,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 45, score 0.260"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://dev.to/ashokan/smart-chunking-embeddings-for-rag-4ok",
+   "url_canonical": "https://dev.to/ashokan/smart-chunking-embeddings-for-rag-4ok",
+   "title": "Smart Chunking & Embeddings for RAG - DEV Community",
+   "snippet": "TL;DR: Great RAG systems don\u2019t start at the vector DB\u2014they start at chunking. This post walks through when and how to chunk, how to choose and generate embeddings, and how to index/search in Qdrant with dense, sparse, and hybrid retrieval. It includes runnable code, diagrams, and sample chunking illustrations you can paste directly into Markdown.\n\n## Table of Contents\n\n## Why chunking matters [...] After retrieving top-N (e.g., N=50) via hybrid, rerank with ColBERT or a cross-encoder for final top-k. Qdrant\u2019s advanced tutorial covers hybrid + reranking architecture and code paths. (\n\n## Part IV \u2014 End-to-end example: Chunk \u2192 Embed \u2192 Qdrant \u2192 Hybrid Query\n\n### 1) Chunk (Recursive) + overlap [...] A practical recipe: embed each sentence, compute cosine distance, start a new chunk when distance exceeds a threshold (e.g., 95th percentile). LlamaIndex provides a pack implementing this (\u201csemantic chunking\u201d popularized by Greg Kamradt). (\n\nIllustration (semantic boundaries)\n\n`S1: Intro to tiling \u2500\u2510\nS2: Memory coalescing \u2500\u2524 (high similarity \u2192 same chunk)\nS3: Warp shuffles \u2500\u2518\nS4: Runtime flags \u2190 [semantic drop: new topic \u2192 new chunk]\nS5: Env setup`",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "document chunking embedding strategies retrieval tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.41406992,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 45, score 0.414"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://qdrant.tech/course/essentials/day-1/chunking-strategies",
+   "url_canonical": "https://qdrant.tech/course/essentials/day-1/chunking-strategies",
+   "title": "Text Chunking Strategies - Qdrant",
+   "snippet": "Semantic chunking doesn\u2019t care about sentence count or fixed token limits. It looks for natural boundaries in meaning. If a definition needs multiple sentences, it keeps them together. This gives better retrieval because chunks contain complete, coherent concepts.\n\nProcess:\n\n1. Embed sentences or small segments\n2. Calculate similarity between consecutive segments\n3. Identify topic transitions where similarity drops\n4. Split at coherence boundaries\n\nImplementation: [...] Instead of treating documents as monolithic blocks, you break them up into paragraphs, headings, and subsections. Each chunk gets its own vector, tied to a specific idea or topic. You can add metadata to each chunk like section title, page number, original source document, and tags.\n\nThis enables:\n\n Filtered retrieval - \u201cOnly show results from this section\u201d\n Context-aware fragments - Precise answers to specific queries\n Efficient processing - No wasted tokens on irrelevant content [...] 1. Chunking strategy directly impacts search quality - choose based on your text data and use case\n2. Smaller, focused chunks provide more precise results than whole document embeddings\n3. Metadata is crucial for filtering, grouping, and result presentation\n4. Different strategies have different trade-offs - experiment to find what works\n5. Consider computational costs - semantic text chunking is powerful but expensive\n6. Overlap helps preserve context but increases storage requirements",
+   "domain": "qdrant.tech",
+   "source": "web_search",
+   "query": "document chunking embedding strategies retrieval tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12433016,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 45, score 0.124"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://atlan.com/know/chunking-strategies-rag",
+   "url_canonical": "https://atlan.com/know/chunking-strategies-rag",
+   "title": "Chunking Strategies for RAG: Methods, Trade-offs & Best Practices",
+   "snippet": "Late chunking reverses the standard pipeline order. Standard chunking: split first, then embed each chunk independently. Late chunking: embed the entire document (or a long passage) using a long-context model first, then split the resulting token embeddings into chunks. Because all token embeddings were computed with full document context, each resulting chunk carries cross-document signals that independent short-chunk embeddings cannot capture.\n\n### When to use it [...] Hierarchical chunking maintains two levels of chunks for the same document. Small \u201cchild\u201d chunks (typically 128\u2013256 tokens) are embedded and indexed for retrieval \u2014 they\u2019re precise enough to match specific queries. When a child chunk is retrieved, the retrieval system returns its larger \u201cparent\u201d chunk (512\u20131024 tokens) to the LLM instead. The parent carries the surrounding context that makes the child\u2019s meaning fully interpretable. [...] Contextual retrieval, developed by Anthropic in 2024, prepends a short context summary to each chunk before embedding. An LLM reads the full document and the target chunk and generates a 1\u20132 sentence summary explaining where the chunk fits within the document (e.g., \u201cThis chunk is from the \u2018Risk Factors\u2019 section of Q3 2024 earnings, discussing supply chain exposure in Southeast Asia\u201d). That summary is prepended to the chunk text before embedding and BM25 indexing.",
+   "domain": "atlan.com",
+   "source": "web_search",
+   "query": "document chunking embedding strategies retrieval tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.25853696,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 45, score 0.259"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://theaiengineer.substack.com/p/what-is-chunking",
+   "url_canonical": "https://theaiengineer.substack.com/p/what-is-chunking",
+   "title": "What is Chunking in RAG? Chunk Size, Overlap, Strategy",
+   "snippet": "The definition: a chunk is a few hundred tokens of text, embedded and indexed as its own retrievable unit.\n Why it matters: retrieval ranks only the chunks that exist. A policy split across two chunks answers no question.\n Size and boundaries: too small strips the context a passage needs, and too big averages unrelated passages into one vector that matches no specific question. The good cuts land on paragraphs, headings, and sentence ends. [...] 1. The same model embeds the question.\n2. The index returns the top-k closest chunks, 3 to 10 in most setups.\n3. The pipeline pastes those chunks into the prompt as the context the model answers from.\n\nEvery stage downstream of step 1 handles chunks. The document as a whole never appears again.\n\n(1) Where to cut is which splitter you run, and the options runs from dumb to expensive: [...] 1. where to cut,\n2. how big to cut, and\n3. how much to repeat across cuts.\n\nThe pipeline runs in two halves. Ingest happens once:\n\n1. A splitter cuts each document into chunks.\n2. An embedding model turns each chunk into its own vector.\n3. The vectors land in a vector store with the chunk text attached. We compared the stores themselves in Vector Database Showdown.\n\nQuery time runs the same steps from the other side:",
+   "domain": "theaiengineer.substack.com",
+   "source": "web_search",
+   "query": "document chunking embedding strategies retrieval tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40387306,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 45, score 0.404"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://www.youtube.com/watch?v=ZTOtxiWb2bE",
+   "url_canonical": "https://youtube.com/watch?v=ZTOtxiWb2bE",
+   "title": "Chunking Strategies Explained",
+   "snippet": "context. And the third step is to evaluate the performance. You should create embeddings using different chunk sizes, store them into a vector database, and then run representative queries to evaluate their performance. In this evaluation, you should compare metrics like relevancy, accuracy, and retrieval speed. While this process look tedious and if you do it manually, you can automate all of this by creating task and workflows with frameworks like lingraph to handle this evaluation process [...] With longer context like paragraphs, here's what you need to consider. Embattings capture overall themes and relationships. It provides more comprehensive representation. However, it may delude the significancy of specific details. When it comes to size, here's a tip for you. Your query length should ideally match with your chunk size. Short queries work better with sentence level embeddings while longer, more complex queries align better with paragraph level embeddings. Before choosing a [...] the best chunk size for your application, you should follow these three steps. First pre-process your data by removing all the noise and irrelevant content from it. Second, you should select a chunk sizes and a range of them to test basin on your content type and your embedding model. First, you have to try smaller sizes like 128 until 256 tokens to accommodate more granular information. And perhaps you should try larger sizes for 512 until 1,024 tokens to accommodate more context. And the",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "document chunking embedding strategies retrieval tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://weaviate.io/blog/chunking-strategies-for-rag",
+   "url_canonical": "https://weaviate.io/blog/chunking-strategies-for-rag",
+   "title": "Chunking Strategies to Improve LLM RAG Pipeline Performance | Weaviate",
+   "snippet": "Pre-chunking is the most common method. It processes documents asynchronously by breaking them into smaller pieces before embedding and storing them in the vector database. This approach requires upfront decisions about chunk size and boundaries, but enables fast retrieval at query time since all chunks are pre-computed and indexed.\n\nRetrieval Augmented Generation Workflow: Pre-Chunking\n\nRetrieval Augmented Generation Workflow: Pre-Chunking [...] Post-chunking takes a different approach by embedding entire documents first, then performing chunking at query time only on the documents that are actually retrieved. The chunked results can be cached, so the system becomes faster over time as frequently accessed documents build up cached chunks. This method avoids chunking documents that may never be queried while allowing for more dynamic, context-aware chunking strategies based on the specific query. However, it introduces latency on first [...] Late chunking works backwards. Instead of splitting first, you start by feeding the entire document into a long-context embedding model. This creates detailed, token-level embeddings that understand the full picture. Only then do you split the document into chunks.",
+   "domain": "weaviate.io",
+   "source": "web_search",
+   "query": "document chunking embedding strategies retrieval tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.24693307,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 45, score 0.247"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://www.datacamp.com/blog/chunking-strategies",
+   "url_canonical": "https://datacamp.com/blog/chunking-strategies",
+   "title": "Chunking Strategies for AI and RAG Applications | DataCamp",
+   "snippet": "The biggest advantage is precision\u2014semantic chunking creates chunks that align closely with user intent during retrieval. The main drawback is computational cost, since it requires embedding text during preprocessing. I use semantic chunking when accuracy is more important than speed, such as in domain-specific RAG systems for legal or medical domains.\n\n### Sliding-window chunking [...] Modality-specific chunking adapts strategies to different content types, ensuring that information is segmented in a way that respects the structure of each medium. For example:\n\n Text: Sentence-based or semantic chunking keeps passages coherent and query-relevant.\n Tables: Splitting by rows or logical groups preserves the meaning of data relationships.\n Images: Dividing into regions or embedding captions provides localized context for retrieval.\n\nTopic-Based and Modality-Specific Chunking [...] The main advantage of fixed-size chunking is computational efficiency\u2014it\u2019s fast, predictable, and easy to implement. The drawback is that it often ignores semantic structure, which can reduce retrieval accuracy. I typically use this method when simplicity and speed outweigh semantic precision, and when document structure is not important. To improve performance, I often add overlap between chunks to preserve context across boundaries.\n\n### Sentence-based chunking",
+   "domain": "datacamp.com",
+   "source": "web_search",
+   "query": "document chunking embedding strategies retrieval tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26086035,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 45, score 0.261"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://www.pinecone.io/learn/chunking-strategies",
+   "url_canonical": "https://pinecone.io/learn/chunking-strategies",
+   "title": "Chunking Strategies for LLM Applications | Pinecone",
+   "snippet": "This is the most common and straightforward approach to chunking: we simply decide the number of tokens in our chunk, and use this number to break up our documents into fixed size chunks. Usually, this number is the max context window size of the embedding model (such as 1024 for llama-text-embed-v2, or 8196 for text-embedding-3-small). Keep in mind that different embedding models may tokenize text differently, so you will need to estimate token counts accurately. [...] <p>Anthropic prompted a Claude instance with an entire document and it\u2019s chunk, in order to generate a contextualized description, which is appended to the chunk and then embedded. The description helps retain the high-level summary meaning of the document to the chunk, which exposes this information to incoming queries. To avoid processing the document each time, it\u2019s cached within the prompt for all necessary chunks. You can learn more about contextual retrieval in our video here and our [...] <p>Semantic chunking involves breaking a document into sentences, grouping each sentence with its surrounding sentences, and generating embeddings for these groups. By comparing the semantic distance between each group and its predecessor, you can identify where the topic or theme shifts, which defines the chunk boundaries. You can learn more about applying semantic chunking with Pinecone here.</p>\n  <h3>Contextual Chunking with LLMs</h3>",
+   "domain": "pinecone.io",
+   "source": "web_search",
+   "query": "document chunking embedding strategies retrieval tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.031789716,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 45, score 0.032"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses",
+   "url_canonical": "https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses",
+   "title": "Finding the Best Chunking Strategy for Accurate AI Responses | NVIDIA Technical Blog",
+   "snippet": "2. Page-level chunking: Each page of a document becomes a separate chunk.\n    Implemented with bothNeMo Retriever extraction and nemoretriever-parse to ensure fair comparisons across chunking strategies.\n3. Section-level chunking: Documents are split based on structural document layout sections using nemoretriever-parse, following the document\u2019s native organization, such as headings, paragraphs, and other formatting elements. [...] Looking at the dataset-specific comparison between page and section chunking strategies, we can see that page-level chunking outperforms section-level chunking in most cases, with only FinanceBench showing slightly better performance with section-level chunking. This indicates that while document structure matters, \u200cnatural page boundaries typically provide more coherent and effective chunks for retrieval.\n\n#### Key observations [...] To ensure a fair and robust evaluation across chunking strategies, we standardized the following components in our RAG pipeline:\n\n Embedding model: nvidia/llama-3.2-nv-embedqa-1b-v2\n Reranking model: nvidia/llama-3.2-nv-rerankqa-1b-v2\n Retrieval top-k: 10 (number of retrieved contexts for generation)\n Generator model: nvidia/llama-3.1-nemotron-70b-instruct",
+   "domain": "developer.nvidia.com",
+   "source": "web_search",
+   "query": "document chunking embedding strategies retrieval tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12098841,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 45, score 0.121"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://medium.com/@debusinha2009/the-ultimate-guide-to-chunking-strategies-for-rag-applications-with-databricks-e495be6c0788",
+   "url_canonical": "https://medium.com/@debusinha2009/the-ultimate-guide-to-chunking-strategies-for-rag-applications-with-databricks-e495be6c0788",
+   "title": "Medium",
+   "snippet": "- Context Window Constraints: Both embedding models and LLMs have strict context size limits. Well-sized chunks ensure no chunk exceeds these boundaries.\n- Improved Retrieval Efficiency: Precise and smaller chunks often mean faster lookups and better recall.\n- Computational Optimization: Appropriate chunk sizes can reduce unnecessary processing.\n- Enhanced Relevance: Maintaining semantic integrity ensures more accurate matches and ultimately better answers. [...] an example chunk print(\"\\n----- EXAMPLE CHUNK -----\") middle_chunk_idx = len(chunked_docs) // 2 example_chunk = chunked_docs[middle_chunk_idx] print(f\"Chunk {middle_chunk_idx} content ({len(example_chunk.page_content)} characters):\") print(\"-\"  40) print(example_chunk.page_content) print(\"-\"  40) print(f\"Metadata: {example_chunk.metadata}\") # For integration with Databricks Vector Search print(\"\\nThese documents are ready for embedding and storage in Databricks Vector Search\") print(\"Example [...] chunking based on strategy type if strategy[\"type\"] == \"fixed\": chunks = perform_fixed_size_chunking( document, chunk_size=strategy.get(\"size\", 1000), chunk_overlap=strategy.get(\"overlap\", 0) ) elif strategy[\"type\"] == \"semantic\": chunks = perform_semantic_chunking( document, chunk_size=strategy.get(\"size\", 500), chunk_overlap=strategy.get(\"overlap\", 100) ) elif strategy[\"type\"] == \"recursive\": chunks = perform_code_chunking( document, language=strategy.get(\"language\", \"python\"),",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "document chunking embedding strategies retrieval tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2084692,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 45, score 0.208"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://www.codersarts.com/tasks/build-rag-azure-ai-search",
+   "url_canonical": "https://codersarts.com/tasks/build-rag-azure-ai-search",
+   "title": "Azure OpenAI RAG Developer | Azure AI Search Vector Index | Codersarts",
+   "snippet": "<!--THE END-->\n\n- \"Our RAG chatbot retrieves relevant-sounding chunks, but the generated answer is still inaccurate.\"\n  \n  Top-k vector similarity often places irrelevant chunks at the top. We implement\n  \n  Semantic Reranking, using cross-encoder deep learning models to re-score and re-order candidate passages based on contextual semantic relevance before sending them to GPT-4o.\n\n<!--THE END--> [...] <!--THE END-->\n\n- \"We cannot deploy a central AI assistant because different employees have different document access permissions.\"\n  \n  Security trimming is critical for enterprise RAG. We configure\n  \n  Microsoft Entra ID (Azure AD) security filters in Azure AI Search, ensuring that the search engine automatically filters documents by user group membership before vector retrieval occurs.\n\n<!--THE END--> [...] <!--THE END-->\n\n- Network & Compliance Requirements: Enterprise network constraints (Azure Virtual Network, Private Endpoints, firewall rules, customer-managed encryption keys).\n\n## How It Works: Our 5-Step Azure RAG Implementation Process\n\nWe take enterprise RAG projects from document repositories to production in 5 structured phases:",
+   "domain": "codersarts.com",
+   "source": "web_search",
+   "query": "common mistakes RAG Azure OpenAI implementation tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36779293,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 45, score 0.368"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://www.alphabold.com/azure-openai-implementation-cost",
+   "url_canonical": "https://alphabold.com/azure-openai-implementation-cost",
+   "title": "Azure OpenAI Implementation Cost: Enterprise Guide 2026",
+   "snippet": "- Pricing the model before designing the workflow. A single user request may involve retrieval, multiple model calls, tools, validations, or retries.\n- Assuming pilot architecture will be production architecture. Security, integrations, monitoring, and operational controls often become more important after the pilot.\n- Underestimating data preparation. Poor metadata, conflicting information, permissions, and inconsistent source documents create implementation work. [...] A large, well-structured knowledge base with reliable metadata may be easier to work with than a smaller collection of inconsistent documents with complex access permissions.\n\nTeams may need to account for:\n\n- data quality and duplication\n- document formats\n- metadata\n- permissions\n- update frequency\n- ingestion\n- retrieval testing\n\nIf the solution requires RAG, these decisions affect both implementation effort and ongoing infrastructure.\n\n### 3. Which business systems must the AI use? [...] RAG can improve the usefulness of Azure OpenAI by grounding responses in enterprise information, but it adds its own design and operating requirements.\n\nCost and effort can depend on the number and quality of source systems, ingestion pipelines, chunking strategy, embeddings, indexing, Azure AI Search configuration, metadata, permissions, refresh frequency, and retrieval evaluation.\n\nThe important question is therefore not simply, \u201cHow many documents do we have?\u201d",
+   "domain": "alphabold.com",
+   "source": "web_search",
+   "query": "common mistakes RAG Azure OpenAI implementation tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29489523,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 45, score 0.295"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://itnext.io/a-practical-guide-to-retrieval-augmented-generation-rag-with-azure-openai-service-1de8b9f8c471",
+   "url_canonical": "https://itnext.io/a-practical-guide-to-retrieval-augmented-generation-rag-with-azure-openai-service-1de8b9f8c471",
+   "title": "Medium",
+   "snippet": "## 5. Run Your Application and See RAG in Action.\n\n### a. Run Your Python App in Cloud Shell\n\nIn Cloud Shell, run the following:\n\n`python ownData.py`\n\n- When prompted, enter a query such as \u201cTell me about London\u201d or \u201cWhat are the best hotels in New York?\u201d\n- The application will call Azure OpenAI, ground the response in your uploaded PDFs via Azure AI Search, and print the answer \u2014 often including the source data reference.\n\nIf you encounter errors, try:\n\n`pip install --user --upgrade openai` [...] Before you start, ensure you have the following:\n\n- Azure Subscription with Azure OpenAI and Azure Cognitive Search enabled.\n- Basic familiarity with Azure Portal and Python\n- No local installation required \u2014 all steps use Azure Cloud Shell\n\n## Architecture Overview\n\n`[User Query] \u2502 \u25bc [Cloud Shell Python App] \u2502 \u25bc [Azure AI Search] \u2190 Your indexed PDFs (via Blob Storage) \u2502 \u25bc [Azure OpenAI Service (RAG, GPT-4)] \u2502 \u25bc [Grounded, Cited Response]` [...] ## Summary & Best Practices\n\nYou\u2019ve implemented RAG on Azure, end-to-end, with your data:\n\n- Provisioned resources using Cloud Shell.\n- Uploaded your PDFs to Blob Storage and indexed them with AI Search\n- Connected your data to Azure OpenAI for RAG in the chat playground\n- Configured and ran a Python app in Cloud Shell to query the LLM grounded in your data.\n\n### Best Practices:",
+   "domain": "itnext.io",
+   "source": "web_search",
+   "query": "common mistakes RAG Azure OpenAI implementation tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://itnext.io/a-practical-guide-to-retrieval-augmented-generation-rag-with-azure-openai-service-1de8b9f8c471 (query 'ground Azure OpenAI responses own data RAG tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://www.youtube.com/watch?v=cdc5COFtd_Y",
+   "url_canonical": "https://youtube.com/watch?v=cdc5COFtd_Y",
+   "title": "Azure AI Series: Azure OpenAI Service \u2014 The Complete Guide (GPT-5.1, 5, 4, RAG & Hands-on Demo)",
+   "snippet": "Moving into the technical integration, we provide a deep dive into the Azure OpenAI REST API and common architecture patterns. You will learn the three essential components for every API call: the unique Endpoint URL, Authentication (using either API Keys or more secure Azure Active Directory tokens), and the specific Deployment Name. We explore powerful implementation strategies like the Backend Proxy Pattern for production security and the increasingly popular Retrieval-Augmented Generation [...] the request, check the user subscription status, calls Azure Open AAI, filters the response if needed, log it for analytics, and then returns it to the mobile app. Next pattern would be your retrieval augmented generation which is rag. This is one of the most powerful patterns and it's gaining massive adoption. Yeah, Ragg combines Azure OpenAI with your own data source to create AI that knows about your specific domain. Here is how it works. Yeah, let's say you are building an AI assistant for [...] Imagine you have thousands of customer support tickets. Using embeddings, you can convert each ticket into a vector. Then when a new ticket comes in, you can find the most similar past tickets by comparing vectors. This enables intelligent search without exact keyword matching. Let me walk you through some uh common architecture patterns for integrating Azure OpenAI into real applications. The first one would be the direct client integration. Uh I would say like this is the simplest pattern. Uh",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "common mistakes RAG Azure OpenAI implementation tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://www.udemy.com/course/rag-with-azure-openai-ai-search-cosmosdb-graphrag-more",
+   "url_canonical": "https://udemy.com/course/rag-with-azure-openai-ai-search-cosmosdb-graphrag-more",
+   "title": "RAG with Azure OpenAI (AI Search, CosmosDB, GraphRAG & more)",
+   "snippet": "Set up environment variables in this hands-on lab and prepare Azure blob data to build multimodal data sets and index them in Azure search for rag with Azure OpenAI.\n\nExecute a hands-on rag pipeline that retrieves relevant content from Azure AI Search via vector embeddings and similarity search, then generate a response with an LLM. [...] Explore prompt engineering techniques such as chain-of-thought prompting, zero-shot prompting, and few-shot prompting, plus best practices for configuring AI agents, structuring outputs, and breaking tasks into steps.\n\nLearn to implement retrieval augmented generation with Azure AI Search, using vector embeddings and hybrid search across sources like one lake storage, blob storage, and Cosmos DB to answer queries. [...] Explain the recent ui rebranding from Azure OpenAI Studio to the Azure AI Foundry portal, and confirm that model deployment and the chat playground remain largely unchanged.\n\nLearn to wire Python code to the Azure OpenAI GPT engine using the chat completions API, instantiate an Azure OpenAI client, and call client.chat.completions.create with system and user prompts.",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "common mistakes RAG Azure OpenAI implementation tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.62330866,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://rcdsdocs.it.northwestern.edu/tutorials/cloud/azure/azure-openai.html",
+   "url_canonical": "https://rcdsdocs.it.northwestern.edu/tutorials/cloud/azure/azure-openai.html",
+   "title": "Using Azure AI and OpenAI Resources \u2014 Northwestern IT Research Computing and Data Services Northwestern University",
+   "snippet": "If you added data sources to the model in the Retrieval-Augmented Generation section, this information will be not be automatically accessible when you interact with the model deployment using the API. See the Azure documentation  for an example of accessing the Azure search resource to incorporate your uploaded documents.\n\n### Requirements#\n\nTo access an Azure OpenAI model deployment from your computer, you will need three basic elements: [...] ## Retrieval-Augmented Generation#\n\nIf you want to supply your own data for an LLM to incorporate in its answers, you\u2019ll want to use a retrieval-augmented generation (RAG) system. This section shows you how to set one up and then explains some of the key components in a RAG system.\n\nTutorial will deploy resources with a cost [...] ### RAG Setup Steps#\n\nStep 1 \u2013 Deploy a LLM\n\nFollow the steps in the section above, Creating a Chat Model, and open the Chat Playground for your model.\n\nStep 2 \u2013 Upload your documents",
+   "domain": "rcdsdocs.it.northwestern.edu",
+   "source": "web_search",
+   "query": "common mistakes RAG Azure OpenAI implementation tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2026-01-27T00:00:00+00:00",
+   "word_count": 5160,
+   "rerank_score": 0.5068117,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Ground Azure OpenAI responses in your own data",
+     "Build a vector or hybrid search index in Azure AI Search for RAG"
+    ],
+    "reason": "A university IT tutorial that is mostly general Azure AI/Foundry setup, quotas and chat deployment; per the outline it has a RAG section covering setup steps, how Azure AI Search works, relevance and semantic search, but RAG is only one part of the page. The writing is clear and current, but it is aimed at researchers and has no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Using Azure AI and OpenAI Resources#",
+    "Working with Azure AI Resources#",
+    "OpenAI Models in Azure#",
+    "Regions#",
+    "Microsoft Foundry#",
+    "Models vs. Resources#",
+    "Foundry Projects#",
+    "AI Hub Resource#",
+    "Quotas#",
+    "Creating a Chat Model#",
+    "Create a Foundry Resource#",
+    "Deploy a Model#",
+    "The Chat Playground#",
+    "Delete Resources#",
+    "Retrieval-Augmented Generation#",
+    "RAG Setup Steps#",
+    "How Azure AI Search Works#",
+    "Determining Search Relevance#",
+    "Skills and Semantic Search#",
+    "Using the Python API#",
+    "Requirements#",
+    "API Key#",
+    "Endpoint#",
+    "Model Deployment Name#",
+    "The OpenAI Python library#",
+    "Using the API#",
+    "Step 1: Setup#",
+    "Step 2: Starting the Conversation#",
+    "Step 3: Continuing the Conversation#"
+   ],
+   "excerpt": "Using Azure AI and OpenAI Resources# Microsoft Azure includes a range of AI resources. Models from OpenAI are available, as well as models and services from other providers. This tutorial covers some background information about Azure AI resources and then provides instructions for deploying them. If you\u2019re new to Azure, you may also want to review Getting Familiar with Microsoft Azure. Working with Azure AI Resources# Getting Familiar with Microsoft Azure covers many of the basics of using Azure that are common to different resource types. This section covers some of the particulars of working with AI resources specifically. OpenAI Models in Azure# Azure includes a variety of OpenAI models that provide different functionalities. The GPT family of models allows you to create chatbots and assistants, the Ada model allows you to compute word embeddings, Whisper converts speech to text, etc. To learn more about each of these models, see the Azure documentation . Note that while the underlying models are the same as those available through online interfaces like chatgpt.com, the online platforms include additional utilities and data processing steps that run before data is sent to the model. For example, if you reference \u201ctoday\u201d using chatgpt.com, it will know what the date is. However, if you send a prompt including \u201ctoday\u201d to a GPT model through an API, whether directly through OpenAI or through Azure, it will not know the current date. The GPT models available through Azure OpenAI are not hosted by OpenAI itself, but by Azure."
+  },
+  {
+   "index": 36,
+   "url": "https://medium.com/@sunilvijendra/building-your-first-rag-pipeline-with-langchain-and-azure-openai-service-727a59ab0b18",
+   "url_canonical": "https://medium.com/@sunilvijendra/building-your-first-rag-pipeline-with-langchain-and-azure-openai-service-727a59ab0b18",
+   "title": "Medium",
+   "snippet": "The best way to find the API version to use is from Azure OpenAI studio. Go to the \u201cDeployments\u201d page, click on each model and in the Endpoint, the Target URI field will have the correct API version.\n\ngpt-4o:\n\ntext-embeddings-3-large:\n\n### Build the RAG pipeline\n\nThe first set of steps here is to load the required documents, split them and store them in a vector database. [...] ### Introduction\n\nRetrieval-augmented generation (RAG) is an approach that enhances text generation models by combining them with a retrieval system, enabling applications to generate their responses based on the specific knowledge base. This blog will guide you through creating a basic RAG pipeline by leveraging LangChain and Azure OpenAI, suitable for use cases like knowledge-based queries, document summarisation, and customer support.\n\n### Setting up the environment [...] openai_api_version=os.environ[\"AZURE_OPENAI_EMBEDDINGS_API_VERSION\"]) return llm, embeddings def build_rag_pipeline(llm: AzureChatOpenAI, azure_embeddings: AzureOpenAIEmbeddings, documents: list): # Load, chunk and index the contents of the blog. loader = WebBaseLoader( web_paths=documents, bs_kwargs=dict( parse_only=bs4.SoupStrainer( class_=(\"post-content\", \"post-title\", \"post-header\") ) ), ) docs = loader.load() text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000,",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "common mistakes RAG Azure OpenAI implementation tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.43943515,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 45, score 0.439"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://www.dev4side.com/en/blog/azure-open-ai-rag",
+   "url_canonical": "https://dev4side.com/en/blog/azure-open-ai-rag",
+   "title": "Azure OpenAI RAG: the enterprise approach to generative AI | Dev4Side Blog",
+   "snippet": "### 1. Always up to date knowledge\n\nRAG models rely on external knowledge bases to retrieve relevant and updated information in real time before generating responses. Large language models (LLM) were trained at a specific time and on a defined set of data.\n\nRAG allows responses to be based on current and additional data, rather than relying solely on the model\u2019s training dataset. [...] Azure OpenAI RAG (Retrieval-Augmented Generation) is an architectural pattern that grounds Azure OpenAI models \u2014 GPT-4o, GPT-4 Turbo \u2014 in an organisation\u2019s own documents by retrieving relevant passages at query time and injecting them as context. The retrieval layer is typically Azure AI Search; the result is a chatbot or assistant that answers accurately from internal data without fine-tuning the model.\n\nHow rag in azure openai works Azure OpenAI RAG operating diagram [...] Azure openai rag embeddings How Retrieval Augmented Generation works with embeddingsAzure Open AI enables RAG by connecting pre-trained models to their data sources. The data service application takes advantage of Azure AI Search\u2019s search ability to add relevant blocks of data to the prompt.\n\nAfter entering the data in an artificial intelligence search index, Azure OpenAI proceeds on it with the following steps:",
+   "domain": "dev4side.com",
+   "source": "web_search",
+   "query": "common mistakes RAG Azure OpenAI implementation tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.dev4side.com/en/blog/azure-open-ai-rag (query 'ground Azure OpenAI responses own data RAG tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://github.com/azure-samples/azure-search-openai-demo",
+   "url_canonical": "https://github.com/azure-samples/azure-search-openai-demo",
+   "title": "GitHub - Azure-Samples/azure-search-openai-demo: A sample app for the Retrieval-Augmented Generation pattern running in Azure, using Azure AI Search for retrieval and Azure OpenAI large language models to power ChatGPT-style and Q&A experiences. \u00b7 GitHub",
+   "snippet": "This template, the application code and configuration it contains, has been built to showcase Microsoft Azure specific services and tools. We strongly advise our customers not to make this code part of their production environments without implementing or enabling additional security features. See our productionizing guide for tips, and consult the Azure OpenAI Landing Zone reference architecture for more best practices.\n\n## Table of Contents [...] + Your Azure account must have `Microsoft.Authorization/roleAssignments/write` permissions, such as Role Based Access Control Administrator, User Access Administrator, or Owner. If you don't have subscription-level permissions, you must be granted RBAC for an existing resource group and deploy to that existing group.\n  + Your Azure account also needs `Microsoft.Resources/deployments/write` permissions on the subscription level. [...] + Important: Ensure you can run `pwsh.exe` from a PowerShell terminal. If this fails, you likely need to upgrade PowerShell.\n2. Create a new folder and switch to it in the terminal.\n3. Run this command to download the project code:",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "common mistakes RAG Azure OpenAI implementation tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.113059744,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 45, score 0.113"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data",
+   "title": "Using your data with Azure OpenAI in Microsoft Foundry Models (classic) - Microsoft Foundry (classic) portal | Microsoft Learn",
+   "snippet": "## Token usage estimation for Azure OpenAI On Your Data\n\nAzure OpenAI On Your Data Retrieval Augmented Generation (RAG) combines a retrieval service such as Foundry IQ with generation using Azure OpenAI models to let users get answers based on their data.\n\nAs part of this RAG pipeline, there are three steps at a high-level: [...] You can define a system message to steer the model's reply when using Azure OpenAI On Your Data. This message allows you to customize your replies on top of the retrieval augmented generation (RAG) pattern that Azure OpenAI On Your Data uses. The system message is used in addition to an internal base prompt to provide the experience. To support this, we truncate the system message after a specific number of tokens to ensure the model can answer questions using your data. If you are defining [...] The sample's `auto` retrieval and answer synthesis (`answerSynthesis`) use `2026-08-01-preview`. Review its prerequisites and access-control requirements and the Foundry IQ preview terms. Preview features aren't recommended for production. For generally available alternatives, use minimal, extractive knowledge base retrieval with `2026-10-01` or classic RAG, with application-managed answer generation. These paths aren't feature-equivalent replacements.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "common mistakes RAG Azure OpenAI implementation tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data (query 'ground Azure OpenAI responses own data RAG tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://dev.to/petermilovcik/implementing-rag-with-azure-openai-in-net-c-12c2",
+   "url_canonical": "https://dev.to/petermilovcik/implementing-rag-with-azure-openai-in-net-c-12c2",
+   "title": "Implementing RAG with Azure OpenAI in .NET (C#) - DEV Community",
+   "snippet": "- Azure Learn RAG Tutorial Series \u2013 The Azure Cognitive Search documentation has an end-to-end RAG tutorial series. For example, there\u2019s a Quickstart: Generative search (RAG) guide that shows how to set up an Azure AI Search index and query it with Azure OpenAI. \u201cIn this quickstart, you send queries to a chat completion model for a conversational search experience over your indexed content on Azure AI Search\u201d (Quickstart: Generative Search (RAG) - Azure AI Search | Microsoft Learn). It walks [...] Learn). It walks through setting up the services (OpenAI, Search) and using them together (the sample code is in Python, but the concepts apply equally to .NET). There are also Azure Architecture Center articles on designing RAG solutions, and a tutorial on building an indexing pipeline that covers chunking, embedding, and indexing documents (RAG tutorial: Build an indexing pipeline - Azure AI Search | Microsoft Learn). [...] - \u201cChatGPT + Enterprise Data\u201d C# Sample \u2013 Microsoft has an official .NET sample on GitHub (Azure-Samples) that demonstrates a full RAG application using Azure OpenAI and Azure Cognitive Search. \u201cThis sample\u2026 uses Azure OpenAI Service to access the ChatGPT model, and Azure AI Search for data indexing and retrieval.\u201d (GitHub - Azure-Samples/azure-search-openai-demo-csharp: A sample app for the Retrieval-Augmented Generation pattern running in Azure, using Azure Cognitive Search for retrieval and",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "end to end RAG application Azure OpenAI Search tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4547875,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 45, score 0.455"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://www.youtube.com/watch?v=A-dhbRXypBY",
+   "url_canonical": "https://youtube.com/watch?v=A-dhbRXypBY",
+   "title": "Build RAG System with Azure AI Search & OpenAI (Step-by-Step Tutorial) | BestITCourses",
+   "snippet": "\ud83d\udd39 What you\u2019ll learn:\nWhat is RAG (Retrieval Augmented Generation)\nGrounding vs Ungrounded AI responses\nHow RAG improves LLM accuracy \nAzure AI Search integration\nVector database & embeddings explained\nEnd-to-end RAG architecture \nReal-world use cases\n\n\ud83d\udd39 Technologies covered:\nAzure AI Search\nOpenAI / Azure OpenAI\nVector Search (Embeddings)\nCLIP Model (Image & Text Embeddings)- [...] # Build RAG System with Azure AI Search & OpenAI (Step-by-Step Tutorial) | BestITCourses\n\nLearn how to build real-world AI applications using Retrieval Augmented Generation (RAG) with Azure AI Search and OpenAI. \n\nIn this video, we go beyond theory and implement a complete RAG pipeline \u2014 from user query to contextual AI response using vector search and embeddings. [...] \ud83d\udcf2 Connect with me \ud83d\udc4b  \nConnect with me on LINKEDIN              \u25ba   / sandeepsoni123  \n\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\nPlease do subscribe so we reach our goal faster :)    / deccansoft123  \n\n\ud83d\udc68\ud83c\udffb\u200d\ud83c\udfeb This complete tutorial is compiled by Sandeep Soni, a Microsoft Certified Trainer, a Software & Corporate Trainer for 27years! \n\nFor more information of this course, check out our Website:\n\n- Author: BestITCourses\n- Channel: \n- Published: 2026-04-10\n- View count: 943 views\n\n## Related",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "end to end RAG application Azure OpenAI Search tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://github.com/azure-samples/azure-search-openai-demo",
+   "url_canonical": "https://github.com/azure-samples/azure-search-openai-demo",
+   "title": "GitHub - Azure-Samples/azure-search-openai-demo: A sample app for the Retrieval-Augmented Generation pattern running in Azure, using Azure AI Search for retrieval and Azure OpenAI large language models to power ChatGPT-style and Q&A experiences. \u00b7 GitHub",
+   "snippet": "The repo includes sample data so it's ready to try end to end. In this sample application we use a fictitious company called Zava, and the experience allows its employees to ask questions about the benefits, internal policies, as well as job descriptions and roles.\n\n## Features [...] ## Repository files navigation\n\n# RAG chat app with Azure OpenAI and Azure AI Search (Python)\n\nThis solution creates a ChatGPT-like frontend experience over your own documents using RAG (Retrieval Augmented Generation). It uses Azure OpenAI Service to access GPT models, and Azure AI Search for data indexing and retrieval.\n\nThis solution's backend is written in Python. Learn more about developing AI apps using Azure AI Services. [...] You will be prompted to select two locations, one for the majority of resources and one for the OpenAI resource, which is currently a short list. That location list is based on the OpenAI model availability table and may become outdated as availability changes.\n5. After the application has been successfully deployed you will see a URL printed to the console. Click that URL to interact with the application in your browser. It will look like the following:",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "end to end RAG application Azure OpenAI Search tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://github.com/azure-samples/azure-search-openai-demo (query 'common mistakes RAG Azure OpenAI implementation tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://www.udemy.com/course/rag-with-azure-openai-ai-search-cosmosdb-graphrag-more",
+   "url_canonical": "https://udemy.com/course/rag-with-azure-openai-ai-search-cosmosdb-graphrag-more",
+   "title": "RAG with Azure OpenAI (AI Search, CosmosDB, GraphRAG & more)",
+   "snippet": "Learn to build a hybrid search with vector and keyword queries using Azure AI Search and OpenAI embedding models, indexing PDF reviews from blob storage and enabling citation-backed Q&A.\n\nClone Rag with Azure OpenAI repo in VS Code, configure environment variables, and run Python notebook to generate vector embeddings and retrieve three documents with cosine similarity for GPT summarization. [...] Build an end-to-end rag chatbot with Azure OpenAI, Azure search, and embeddings to retrieve and cite content from PDFs and images, guided by a lab workflow that emphasizes responsible AI.\n\nExplore advanced multimodal rag for structured documents, preserving layout with the document intelligence layout API, and build an Azure search index using a multi-service account and invoices. [...] Set up environment variables in this hands-on lab and prepare Azure blob data to build multimodal data sets and index them in Azure search for rag with Azure OpenAI.\n\nExecute a hands-on rag pipeline that retrieves relevant content from Azure AI Search via vector embeddings and similarity search, then generate a response with an LLM.",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "end to end RAG application Azure OpenAI Search tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.udemy.com/course/rag-with-azure-openai-ai-search-cosmosdb-graphrag-more (query 'common mistakes RAG Azure OpenAI implementation tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://itnext.io/a-practical-guide-to-retrieval-augmented-generation-rag-with-azure-openai-service-1de8b9f8c471",
+   "url_canonical": "https://itnext.io/a-practical-guide-to-retrieval-augmented-generation-rag-with-azure-openai-service-1de8b9f8c471",
+   "title": "Medium",
+   "snippet": "## 5. Run Your Application and See RAG in Action.\n\n### a. Run Your Python App in Cloud Shell\n\nIn Cloud Shell, run the following:\n\n`python ownData.py`\n\n- When prompted, enter a query such as \u201cTell me about London\u201d or \u201cWhat are the best hotels in New York?\u201d\n- The application will call Azure OpenAI, ground the response in your uploaded PDFs via Azure AI Search, and print the answer \u2014 often including the source data reference.\n\nIf you encounter errors, try:\n\n`pip install --user --upgrade openai` [...] ## Summary & Best Practices\n\nYou\u2019ve implemented RAG on Azure, end-to-end, with your data:\n\n- Provisioned resources using Cloud Shell.\n- Uploaded your PDFs to Blob Storage and indexed them with AI Search\n- Connected your data to Azure OpenAI for RAG in the chat playground\n- Configured and ran a Python app in Cloud Shell to query the LLM grounded in your data.\n\n### Best Practices: [...] Join Medium for free to get updates from this writer.\n\nAzure OpenAI Service makes it easy for enterprises to integrate RAG architectures into secure, production-grade solutions. In this article, you\u2019ll learn how to implement RAG step by step using Azure OpenAI, Azure AI Search, and Python, empowering your AI apps to deliver accurate, context-aware, and trusted answers from your own datasets.\n\n## Table of Contents\n\n## What is Retrieval Augmented Generation (RAG)?",
+   "domain": "itnext.io",
+   "source": "web_search",
+   "query": "end to end RAG application Azure OpenAI Search tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://itnext.io/a-practical-guide-to-retrieval-augmented-generation-rag-with-azure-openai-service-1de8b9f8c471 (query 'ground Azure OpenAI responses own data RAG tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://www.youtube.com/watch?v=3wL6wvRmBbQ",
+   "url_canonical": "https://youtube.com/watch?v=3wL6wvRmBbQ",
+   "title": "End-To-End RAG Based App With Custom Data - Azure AI Foundry ...",
+   "snippet": "This video explains about how to build RAG based Python application using Azure OpenAI, Azure AI Search and Azure AI Foundry.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "end to end RAG application Azure OpenAI Search tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-openai-demo/azure-search-openai-demo",
+   "url_canonical": "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-openai-demo/azure-search-openai-demo",
+   "title": "RAG chat app with your data (Python) - Code Samples | Microsoft Learn",
+   "snippet": "This sample demonstrates a few approaches for creating ChatGPT-like experiences over your own data using the Retrieval Augmented Generation pattern. It uses Azure OpenAI Service to access a GPT model (gpt-5.4-mini), and Azure AI Search for data indexing and retrieval. [...] Browse code\n\nThis solution creates a ChatGPT-like frontend experience over your own documents using RAG (Retrieval Augmented Generation). It uses Azure OpenAI Service to access GPT models, and Azure AI Search for data indexing and retrieval.\n\nThis solution's backend is written in Python. There are also JavaScript, .NET, and Java samples based on this one. Learn more about developing AI apps using Azure AI Services.\n\nOpen in GitHub Codespaces Open in Dev Containers Open in VS Code for the Web [...] ```\n   azd init -t azure-search-openai-demo \n   ```\n\n   Note that this command will initialize a git repository, so you do not need to clone this repository.\n\n## Deploying\n\nThe steps below will provision Azure resources and deploy the application code to Azure Container Apps. To deploy to Azure App Service instead, follow the app service deployment guide.\n\n1. Login to your Azure account:\n\n   ```\n   azd auth login \n   ```\n\n   For GitHub Codespaces users, if the previous command fails, try:",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "end to end RAG application Azure OpenAI Search tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.44189036,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 45, score 0.442"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://www.codersarts.com/tasks/build-rag-azure-ai-search",
+   "url_canonical": "https://codersarts.com/tasks/build-rag-azure-ai-search",
+   "title": "Azure OpenAI RAG Developer | Azure AI Search Vector Index | Codersarts",
+   "snippet": "<!--THE END-->\n\n- Step 3: Index Architecture & Document Skillset Engineering (Days 7\u201310)\n  \n  We build the vector index schema, configure AI Document Intelligence table extraction skillsets, deploy Azure OpenAI embedding models, and configure automated indexers with incremental change tracking.\n\n<!--THE END--> [...] <!--THE END-->\n\n1. Vector Embedding Generation: The indexer sends text chunks to an Azure OpenAI embedding model (text-embedding-3-large), generating high-dimensional vector representations.\n\n<!--THE END-->\n\n1. Hybrid Index Construction: Vectors and text tokens are indexed into an Azure AI Search vector index configured with HNSW algorithms and scalar quantization.\n\n<!--THE END--> [...] <!--THE END-->\n\n- Step 4: Hybrid Search Tuning, Semantic Reranking & Guardrails (Days 11\u201314)\n  \n  We tune HNSW parameters, activate Semantic Reranking, engineer grounded GPT-4o system prompts with verified citations, and validate Entra ID security trimming.\n\n<!--THE END-->",
+   "domain": "codersarts.com",
+   "source": "web_search",
+   "query": "end to end RAG application Azure OpenAI Search tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.codersarts.com/tasks/build-rag-azure-ai-search (query 'common mistakes RAG Azure OpenAI implementation tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://medium.com/@abakamousa/step-by-step-guide-to-building-a-multimodal-rag-chatbot-with-azure-openai-langchain-faiss-and-c61f75421c75",
+   "url_canonical": "https://medium.com/@abakamousa/step-by-step-guide-to-building-a-multimodal-rag-chatbot-with-azure-openai-langchain-faiss-and-c61f75421c75",
+   "title": "Medium",
+   "snippet": "# End-to-End Guide to Building a Multimodal RAG Chatbot with Guardrails Using Azure OpenAI & LangChain\n\nMoussa ABOUBAKAR\n\nIn the era of AI-driven productivity, chatbots are evolving rapidly \u2014 from basic Q&A bots to enterprise-ready assistants capable of processing documents, images, and domain-specific content.\n\nIn this tutorial, you\u2019ll learn how to build a production-grade multimodal chatbot using:\n\n\ud83d\udd39 Azure OpenAI for GPT-4o-powered reasoning [...] ### \u2699\ufe0f Minimal AzureOpenAIWrapper Class\n\nThis wrapper abstracts the logic for calling Azure OpenAI endpoints, managing both chat completions and embeddings. It\u2019s designed to be reusable across your app (e.g., for validators, RAG, etc.). [...] `async def main(): from app.services.azure_openai import AzureOpenAIWrapper openai_client = AzureOpenAIWrapper() embedding_model = openai_client.get_embedding_function() BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) pdf_directory = os.path.join(BASE_DIR, \"data\", \"docs\") faiss_index_directory = os.path.join(BASE_DIR, \"data\", \"faiss_index\") documents = [] for filename in os.listdir(pdf_directory): if filename.endswith(\".pdf\"): pdf_path = os.path.join(pdf_directory,",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "end to end RAG application Azure OpenAI Search tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.16595806,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 45, score 0.166"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://learn.microsoft.com/en-us/azure/app-service/scenario-ai-chatbot-retrieval-augmented-generation",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/app-service/scenario-ai-chatbot-retrieval-augmented-generation",
+   "title": "Build chatbots and RAG applications in Azure App Service - Azure App Service | Microsoft Learn",
+   "snippet": "The web app continues to invoke the same agent by name through its Foundry client. Foundry Agent Service hosts the knowledge tool, so the application doesn't need to query Azure AI Search directly or act as a Model Context Protocol (MCP) client. If the application displays sources, it can process the citation annotations returned by the agent. [...] Azure AI Search underpins Foundry IQ, but Search indexing and knowledge-base configuration are managed in Foundry rather than in the App Service application. For configuration details, see Connect a Foundry IQ knowledge base to an agent. [...] RAG is particularly valuable when responses must be grounded in specific, up-to-date information from your organization's data sources, such as product catalogs, documentation, policies, or customer records.\n\n## Get started with tutorials",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "end to end RAG application Azure OpenAI Search tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.31151113,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 45, score 0.312"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/files/artificial-intelligence/retrieval-augmented-generation/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/files/artificial-intelligence/retrieval-augmented-generation/overview",
+   "title": "Retrieval-Augmented Generation (RAG) with Azure Files | Microsoft Learn",
+   "snippet": "The workflow has two phases: \\\\indexing\\\\, which loads documents from an Azure file share, chunks them, embeds the chunks with an Azure OpenAI model, and stores the vectors in a vector database; and \\\\querying\\\\, which embeds a user's question, retrieves the top-K matching chunks from the vector database, and passes them with the question to an Azure OpenAI chat model to generate a grounded answer.\n\nIndexing: [...] Querying:\n\n1. Grounded answer. Embed the user's question with the same embedding model, run a similarity search against the vector database for the top-K chunks, and pass the question and chunks to an Azure OpenAI chat model to generate a grounded answer.\n\n## Common RAG scenarios [...] - Converts your documents into vector embeddings\n- Stores those embeddings in a searchable vector database\n- At query time, retrieves the most relevant chunks for a user's question and passes them to an LLM, which generates an answer grounded in the retrieved content\n\nThe result is natural-language search over your own documents, with answers grounded in the retrieved content.\n\n## Enable Azure Files for RAG workloads",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure OpenAI Retrieval-Augmented Generation RAG official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-04-23T00:00:00+00:00",
+   "word_count": 643,
+   "rerank_score": 0.60386235,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Ground Azure OpenAI responses in your own data",
+     "Chunk and embed documents for retrieval"
+    ],
+    "reason": "Microsoft Learn overview of the RAG indexing and query workflow over Azure Files with Azure OpenAI embeddings. It gives only a brief conceptual outline and points to third-party vector databases (Pinecone, Weaviate, Qdrant) rather than Azure AI Search or the Azure OpenAI On Your Data feature the exam emphasises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Enable Azure Files for RAG workloads",
+    "Common RAG scenarios",
+    "Tutorials in this section"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Retrieval-augmented generation (RAG) is a technique for grounding a large language model's responses in your own content. Instead of relying only on what the model learned during training, a RAG pipeline: - Converts your documents into vector embeddings - Stores those embeddings in a searchable vector database - At query time, retrieves the most relevant chunks for a user's question and passes them to an LLM, which generates an answer grounded in the retrieved content The result is natural-language search over your own documents, with answers grounded in the retrieved content. Enable Azure Files for RAG workloads Organizations often store large document collections on Azure file shares. The tutorials in this section show how to layer a RAG pipeline on top of an existing Azure file share, so you can add natural-language search over your documents without changing how the share is provisioned or configured. Every tutorial in this section follows the same workflow, which can scale from local experimentation to an automated production pipeline: The workflow has two phases: **indexing**, which loads documents from an Azure file share, chunks them, embeds the chunks with an Azure OpenAI model, and stores the vectors in a vector database; and **querying**, which embeds a user's question, retrieves the top-K matching chunks from the vector database, and passes them with the question to an Azure OpenAI chat"
+  },
+  {
+   "index": 51,
+   "url": "https://learn.microsoft.com/en-us/azure/documentdb/rag",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/documentdb/rag",
+   "title": "Retrieval-Augmented Generation with LangChain and OpenAI - Azure DocumentDB | Microsoft Learn",
+   "snippet": "`retriever_chain = create_history_aware_retriever(azure_openai_chat, vector_store_retriever, history_prompt)`\n\nCreate a chain that combines retrieved documents into a coherent response using the language model (azure\\_openai\\_chat) and a specified prompt (context\\_prompt).\n\n`context_chain = create_stuff_documents_chain(llm=azure_openai_chat, prompt=context_prompt)` [...] Convert the vector store into a retriever, which can search for relevant documents based on specified parameters.\n\n`vector_store_retriever = vector_store.as_retriever(\nsearch_type=search_type, search_kwargs={\"k\": limit, \"score_threshold\": score_threshold}\n)`\n\nCreate a retriever chain that's aware of the conversation history, ensuring contextually relevant document retrieval using the azure\\_openai\\_chat model and vector\\_store\\_retriever. [...] Create a chain that handles the entire retrieval process, integrating the history-aware retriever chain and the document combination chain. This RAG chain can be executed to retrieve and generate contextually accurate responses.\n\n`rag_chain: Runnable = create_retrieval_chain(\nretriever=retriever_chain,\ncombine_docs_chain=context_chain,\n)`\n\n### Sample outputs",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure OpenAI Retrieval-Augmented Generation RAG official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29599294,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 45, score 0.296"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/retrieval-augmented-generation?view=doc-intel-4.0.0",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/retrieval-augmented-generation?view=doc-intel-4.0.0",
+   "title": "Retrieval-Augmented Generation (RAG) with Azure Document Intelligence in Foundry Tools - Foundry Tools | Microsoft Learn",
+   "snippet": "Retrieval-Augmented Generation (RAG) is a design pattern that combines a pretrained Large Language Model (LLM) like ChatGPT with an external data retrieval system to generate an enhanced response incorporating new data outside of the original training data. Adding an information retrieval system to your applications enables you to chat with your documents, generate captivating content, and access the power of Azure OpenAI models for your data. You also have more control over the data used by [...] - Azure OpenAI on your data enables you to run supported chat on your documents. Azure OpenAI on your data applies the Document Intelligence Layout model to extract and parse document data by chunking long text based on tables and paragraphs. You can also customize your chunking strategy using Azure OpenAI sample scripts located in our GitHub repo.\n- Azure Document Intelligence is now integrated with [...] - Fixed-sized chunking. Most chunking strategies used in RAG today are based on fix-sized text segments known as chunks. Fixed-sized chunking is quick, easy, and effective with text that doesn't have a strong semantic structure such as logs and data. However it isn't recommended for text that requires semantic understanding and precise context. The fixed-size nature of the window can result in severing words, sentences, or paragraphs impeding comprehension and disrupting the flow of information",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure OpenAI Retrieval-Augmented Generation RAG official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.39585853,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 45, score 0.396"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5514831/how-to-setup-a-rag-in-azure-foundry",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5514831/how-to-setup-a-rag-in-azure-foundry",
+   "title": "How to setup a RAG in azure foundry? - Microsoft Q&A",
+   "snippet": "\u201cDeploy Model\u201d and select a base model that supports RAG, like one from Azure OpenAI (e.g., GPT-4o or similar). \u2022 Configure deployment settings, such as instance type and token limits, based on your expected usage. 3. Add Your Data and Create a Vector Index: \u2022 Open the deployed model in the Playground. \u2022 Under \u201cAdd your data,\u201d connect to your Azure Blob Storage container where your data is stored. You\u2019ll need the storage account details and an access key or use managed identity for [...] identity for authentication. \u2022 Create or link an Azure AI Search resource to index your data. This step chunks your documents, generates embeddings (vector representations), and builds a searchable index. \u2022 Provide system instructions (e.g., response tone or guidelines) to customize how the model uses the retrieved data. 4. Build and Test the RAG Agent: \u2022 In the Playground, test the setup by asking questions. The system will retrieve relevant chunks from your index and generate responses [...] Thanks for your question about setting up a Retrieval-Augmented Generation (RAG) solution in Azure AI Foundry. RAG is a powerful way to ground your AI models with custom data, making responses more accurate and relevant by combining retrieval from a search index with generative capabilities. Azure AI Foundry simplifies this process through its portal, integrating tools like Azure AI Search and models from Azure OpenAI. I\u2019ll walk you through the key steps to get started\u2014assuming you have an",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure OpenAI Retrieval-Augmented Generation RAG official documentation",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2025-08-05T00:00:00+00:00",
+   "word_count": 543,
+   "rerank_score": 0.71948266,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Ground Azure OpenAI responses in your own data",
+     "Build a vector or hybrid search index in Azure AI Search for RAG"
+    ],
+    "reason": "A Microsoft Q&A answer giving a high-level portal walkthrough of RAG in Azure AI Foundry: deploying a model, using 'Add your data' with Blob Storage and an Azure AI Search vector index, then testing in the Playground. It is correct but thin, with no detail on hybrid search, chunking strategy or embedding configuration."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "Formerly known as Azure AI Services or Azure Cognitive Services is a unified collection of prebuilt AI capabilities within the Microsoft Foundry platform Hello Sangeetha Kesavan, Thanks for your question about setting up a Retrieval-Augmented Generation (RAG) solution in Azure AI Foundry. RAG is a powerful way to ground your AI models with custom data, making responses more accurate and relevant by combining retrieval from a search index with generative capabilities. Azure AI Foundry simplifies this process through its portal, integrating tools like Azure AI Search and models from Azure OpenAI. I\u2019ll walk you through the key steps to get started\u2014assuming you have an Azure subscription and basic familiarity with the portal. Prerequisites \u2022 An Azure subscription with access to Azure AI services. \u2022 Data ready to use (e.g., documents, PDFs, or text files) stored in Azure Blob Storage. \u2022 Familiarity with Azure AI Search for indexing. Step-by-Step Setup 1. Create an Azure AI Hub and Project: \u2022 In the Azure portal, search for \u201cAzure AI Foundry\u201d and create a new AI Hub. Select your subscription, resource group, region, and name it something relevant. \u2022 Once the hub is ready, launch Azure AI Foundry from the hub\u2019s overview page. \u2022 Create a new AI Project within the hub. This acts as your workspace for building the RAG solution. 2. Deploy a Base Model: \u2022 In your AI Project, go to \u201cModels + Endpoints\u201d under \u201cMy Assets.\u201d \u2022 Choose \u201cDeploy Model\u201d and select a base model that supports RAG, like one"
+  },
+  {
+   "index": 54,
+   "url": "https://learn.microsoft.com/fr-fr/answers/questions/2278656/using-rag-retrieval-augmented-generation-in-an-azu",
+   "url_canonical": "https://learn.microsoft.com/fr-fr/answers/questions/2278656/using-rag-retrieval-augmented-generation-in-an-azu",
+   "title": "Using RAG (Retrieval-Augmented Generation) in an Azure AI Pipeline over a Private Network - Microsoft Q&A",
+   "snippet": "To deploy a fully private Retrieval-Augmented Generation (RAG) pipeline in Azure AI Pipeline, ensuring that both Azure Cognitive Search and Azure OpenAI remain behind private endpoints, you need to verify several key configurations. First, ensure that your Azure OpenAI deployment is correctly configured with a Private Endpoint and that the necessary Network Security Group (NSG) rules allow communication within the Virtual Network (VNet). Additionally, confirm that your Azure Cognitive Search [...] `endpoint = \"\n\n`client = OpenAIClient(endpoint=endpoint, credential=DefaultAzureCredential())`\n\n`response = client.get_models() # results in timeout or 403`\n\n`print(response)`\n\nWhat am I missing to run a fully private RAG pipeline?\n\nIs there a special setting in the pipeline definition to enforce use of the Private Endpoint?\n\nAre there any known limitations with RAG over a private network in Azure AI Pipeline?\n\nHi ilyes sais [...] I want to deploy a RAG flow in Azure AI Pipeline entirely privately, without exposing the OpenAI endpoint to the public Internet. My plan is to:\n\nCreate an Azure Cognitive Search index behind a Private Endpoint in a VNet.\n\nDeploy my OpenAI model (GPT-3.5/GPT-4) also behind a Private Endpoint in the same VNet.\n\n`from azure.ai.openai import OpenAIClient`\n\n`from azure.identity import DefaultAzureCredential`\n\n`endpoint = \"",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure OpenAI Retrieval-Augmented Generation RAG official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.205201,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 45, score 0.205"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+   "title": "Design and Develop a RAG Solution on Azure - Azure Architecture Center | Microsoft Learn",
+   "snippet": "- How to determine which test media and queries to use during evaluation\n- How to choose a chunking strategy\n- How to determine which chunks you should enrich and how to enrich them\n- How to choose the right embedding model\n- How to configure the search index\n- How to determine which searches, like vector, full text, hybrid, and manual multiple searches, that you should run\n- How to evaluate each step\n- When to consider agentic RAG and how to implement it\n\n## RAG architecture [...] ## Standard RAG vs. agentic RAG\n\nThis article describes an architecture that represents a standard RAG pipeline. The orchestrator follows a fixed sequence. It accepts a user query, runs a search, assembles context, and calls the language model. The orchestrator doesn't decide whether to search, which indexes to query, or how many retrieval steps to take. You make these decisions when you design the solution. [...] To see nonpublic LinkedIn profiles, sign in to LinkedIn.\n\n## Next steps\n\n- Retrieval Augmented Generation (RAG) in Azure AI Search\n- Retrieval augmented generation and indexes\n- Agentic RAG",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure OpenAI Retrieval-Augmented Generation RAG official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40768766,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 45, score 0.408"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/1700339/implemented-rag-with-azureopenai-but-it-doesnt-res",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/1700339/implemented-rag-with-azureopenai-but-it-doesnt-res",
+   "title": "Implemented RAG with AzureOpenAI, but It Doesn't Respond to Irrelevant Questions - Microsoft Q&A",
+   "snippet": "> Please answer the question using a combination of retrieved documents and your internal knowledge. Feel free to supplement the information extracted from the documents with additional facts. Remember to cite the documents from which you extract information. Consider step by step what information needs to be added or is missing from the retrieved documents. If the necessary information is not found in the retrieved documents, feel free to use your internal knowledge to provide a comprehensive [...] Plan 2:\n\nFrom your application's API call, if you want to ensure that the responses from the API are not limited to the content of the grounding data only, then you need to rely on the `ShouldRestrictResultScope` parameter. You need to set this to \\_\\_\\_`false` \\_\\_\\_within the `AzureSearchChatExtensionConfiguration` class.\n\nPlan 3:\n\nPlease update / append your System message with the below: [...] When a question is asked that does not hit on any relevant information within RAG, it does not provide any response. I was hoping it would automatically default to a typical ChatGPT-like response when no relevant information is found in RAG.\n\nIs it normal for RAG to only perform searches within its scope once implemented? If no response is generated, do I need to make another API call to obtain an answer?\n\nIf anyone has a good solution for this, please let me know.\n\nThank you.\n\nBest regards,",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure OpenAI Retrieval-Augmented Generation RAG official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2762295,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 45, score 0.276"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://learn.microsoft.com/en-us/azure/app-service/scenario-ai-chatbot-retrieval-augmented-generation",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/app-service/scenario-ai-chatbot-retrieval-augmented-generation",
+   "title": "Build chatbots and RAG applications in Azure App Service - Azure App Service | Microsoft Learn",
+   "snippet": "Note\n\nAccess to this page requires authorization. You can try signing in or changing directories.\n\nAccess to this page requires authorization. You can try changing directories.\n\nRetrieval augmented generation (RAG) grounds an AI application's responses in enterprise knowledge. For web apps hosted in Azure App Service, the recommended architecture uses Foundry Agent Service to host the agent and a Foundry IQ knowledge base to provide grounded retrieval and citations.\n\n## Overview [...] RAG is particularly valuable when responses must be grounded in specific, up-to-date information from your organization's data sources, such as product catalogs, documentation, policies, or customer records.\n\n## Get started with tutorials",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure OpenAI Retrieval-Augmented Generation RAG official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/app-service/scenario-ai-chatbot-retrieval-augmented-generation (query 'end to end RAG application Azure OpenAI Search tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+   "title": "Retrieval augmented generation (RAG) and indexes in Microsoft Foundry - Microsoft Foundry | Microsoft Learn",
+   "snippet": "- Grounding data: Retrieved content you provide to the model to reduce guessing.\n- Index: A data structure optimized for retrieval (keyword, semantic, vector, or hybrid search).\n- Embeddings: Numeric representations of content used for vector similarity search. See Understand embeddings.\n- System message and prompts: Instructions that guide how the model uses retrieved content. See Prompt engineering and Safety system messages.\n\n## How does RAG work?\n\nRAG follows a three-step flow: [...] ## What is RAG?\n\nLarge language models (LLMs) are trained on public internet data that was available when the model was trained. The public data might not be sufficient for your needs. For example, you might want answers based on private documents, or you might need up-to-date information.\n\nRAG addresses this by retrieving relevant content from your data and including it in the model input. The model can then generate responses grounded in the retrieved content.\n\nKey concepts for RAG: [...] 1. Retrieve: When a user asks a question, your application queries an index or data store to find relevant content.\n2. Augment: The app combines the user's question and the retrieved content (grounding data) into a prompt.\n3. Generate: The model receives the augmented prompt and generates a response grounded in the retrieved content, reducing inaccuracies and enabling accurate citations.\n\nDiagram that shows a user query, retrieval from a data store, and a grounded model response.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure OpenAI Retrieval-Augmented Generation RAG official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1313,
+   "rerank_score": 0.53881395,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Ground Azure OpenAI responses in your own data"
+    ],
+    "reason": "Official Microsoft Learn conceptual overview of RAG in Foundry: the retrieve/augment/generate flow, index retrieval modes (keyword, semantic, vector, hybrid), agentic retrieval, security, cost and troubleshooting. Accurate and well structured, but it stays conceptual and only mentions building indexes and chunking/embedding in passing, with no hands-on steps or code."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.737; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "What is RAG?",
+    "How does RAG work?",
+    "What is an index and why you need one",
+    "Agentic RAG: modern approach to retrieval",
+    "Choose an approach in Foundry",
+    "RAG workflow in Foundry",
+    "Security and privacy considerations",
+    "Cost and latency considerations",
+    "Limitations and troubleshooting",
+    "Known limitations",
+    "Common challenges and mitigation"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Retrieval augmented generation (RAG) is a pattern that combines search with large language models (LLMs) so responses are grounded in your data. This article explains how RAG works in Microsoft Foundry, what role indexes play, and how agentic retrieval changes classic RAG patterns. LLMs are trained on public data available at training time. If you need answers based on your private data, or on frequently changing information, RAG helps you: - Retrieve relevant information from your data (often through an index). - Provide that information to the model as grounding data. - Generate a response that can include citations back to source content. What is RAG? Large language models (LLMs) are trained on public internet data that was available when the model was trained. The public data might not be sufficient for your needs. For example, you might want answers based on private documents, or you might need up-to-date information. RAG addresses this by retrieving relevant content from your data and including it in the model input. The model can then generate responses grounded in the retrieved content. Key concepts for RAG: - Grounding data: Retrieved content you provide to the model to reduce guessing. - Index: A data structure optimized for retrieval (keyword, semantic, vector, or hybrid search). - Embeddings: Numeric representations of content used for vector similarity search. See Understand embeddings. -"
+  },
+  {
+   "index": 59,
+   "url": "https://learn.microsoft.com/en-in/answers/questions/5592913/gpt-5-series-models-not-supporting-data-sources-az",
+   "url_canonical": "https://learn.microsoft.com/en-in/answers/questions/5592913/gpt-5-series-models-not-supporting-data-sources-az",
+   "title": "GPT-5-series models not supporting data_sources (Azure AI Search) in chat/completions API - Microsoft Q&A",
+   "snippet": "1. Use GPT-4o or GPT-4o-mini: For production workloads requiring Azure AI Search integration, continue using GPT-4o-mini or GPT-4 models which fully support data\\_sources\n   2. Implement Custom RAG: You can implement your own retrieval logic by:\n       Querying Azure AI Search directly\n       Including retrieved context in your system message or user prompt\n       Sending the enriched prompt to GPT-5 [...] Example Custom RAG Pattern:\n\n   ```\n    # Query Azure Search separately search_results = azure_search_client.search(query) context = \"\\n\".join([doc['content'] for doc in search_results]) # Include context in prompt messages = [ {\"role\": \"system\", \"content\": f\"Answer based on this context: {context}\"}, {\"role\": \"user\", \"content\": user_query} ] # Call GPT-5 without data_sources parameter response = openai_client.chat.completions.create( model=\"gpt-5-chat\", messages=messages ) \n   ``` [...] 3. Feature Rollout Strategy: Microsoft typically releases new models with core capabilities first, then adds advanced features like RAG (Retrieval-Augmented Generation) integration",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure OpenAI Retrieval-Augmented Generation RAG official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2253829,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 45, score 0.225"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5514831/how-to-setup-a-rag-in-azure-foundry",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5514831/how-to-setup-a-rag-in-azure-foundry",
+   "rank": 1,
+   "final_score": 0.7408,
+   "score_parts": {
+    "rerank": 0.2158,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://dev.to/jubinsoni/building-a-vector-index-in-azure-ai-search-hnsw-profiles-and-rag-retrieval-2l5n",
+   "url": "https://dev.to/jubinsoni/building-a-vector-index-in-azure-ai-search-hnsw-profiles-and-rag-retrieval-2l5n",
+   "rank": 2,
+   "final_score": 0.6765,
+   "score_parts": {
+    "rerank": 0.1665,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://microsoft.github.io/agent-academy/special-ops/azure-ai-search-rag",
+   "url": "https://microsoft.github.io/agent-academy/special-ops/azure-ai-search-rag",
+   "rank": 3,
+   "final_score": 0.6538,
+   "score_parts": {
+    "rerank": 0.2188,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/files/artificial-intelligence/retrieval-augmented-generation/overview",
+   "url": "https://learn.microsoft.com/en-us/azure/storage/files/artificial-intelligence/retrieval-augmented-generation/overview",
+   "rank": 4,
+   "final_score": 0.6312,
+   "score_parts": {
+    "rerank": 0.1812,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-16-how-to-build-a-vector-search-index-in-azure-ai-search-with-openai-embeddings/view",
+   "url": "https://oneuptime.com/blog/post/2026-02-16-how-to-build-a-vector-search-index-in-azure-ai-search-with-openai-embeddings/view",
+   "rank": 5,
+   "final_score": 0.6125,
+   "score_parts": {
+    "rerank": 0.1775,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://grasp.study/modules/4f01bbcf-f60a-45e7-aa8b-bef8355123ac/lessons/1d3b6593-a55b-4019-bb26-ba639bfb8099",
+   "url": "https://grasp.study/modules/4f01bbcf-f60a-45e7-aa8b-bef8355123ac/lessons/1d3b6593-a55b-4019-bb26-ba639bfb8099",
+   "rank": 6,
+   "final_score": 0.5787,
+   "score_parts": {
+    "rerank": 0.1937,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://infoservices.com/blogs/azure/azure-vector-search-guide",
+   "url": "https://www.infoservices.com/blogs/azure/azure-vector-search-guide",
+   "rank": 7,
+   "final_score": 0.4937,
+   "score_parts": {
+    "rerank": 0.1587,
+    "relevance": 0.225,
+    "quality": 0.05,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://rcdsdocs.it.northwestern.edu/tutorials/cloud/azure/azure-openai.html",
+   "url": "https://rcdsdocs.it.northwestern.edu/tutorials/cloud/azure/azure-openai.html",
+   "rank": 8,
+   "final_score": 0.462,
+   "score_parts": {
+    "rerank": 0.152,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [],
+ "retrieval_errors": []
+}

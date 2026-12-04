@@ -1,0 +1,818 @@
+{
+ "case": "azure-az104-vnet-intermediate",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "bd922768-291d-4307-a968-3c6960dee894",
+  "input": {
+   "certification_id": 4,
+   "certification_slug": "azure-az-104",
+   "certification_name": "Microsoft Azure Administrator Associate (AZ-104)",
+   "exam_domain_id": 35,
+   "exam_domain_name": "Implement and manage virtual networking",
+   "learning_objectives": [
+    "Connect virtual networks with VNet peering",
+    "Filter traffic with network security groups and application security groups",
+    "Route traffic with user-defined routes and private endpoints"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:17:36.864252Z",
+  "finished_at": "2026-12-03T05:17:45.256114Z",
+  "queries": [
+   {
+    "text": "Microsoft Azure Administrator Associate (AZ-104) Implement and manage virtual networking tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "Implement and manage virtual networking",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 17,
+   "after_rerank": 15,
+   "after_fetch": 12,
+   "after_extract": 6,
+   "after_near_dup": 6,
+   "after_judge": 2,
+   "selected": 2
+  },
+  "rejections": {
+   "https://www.ucertify.com/p/infromit-az-104.html": {
+    "stage": "fetch",
+    "reason": "paywall",
+    "detail": "isAccessibleForFree: false"
+   },
+   "https://learn.microsoft.com/en-us/training/paths/az-104-manage-virtual-networks": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "294 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Official AZ-104 study guide that lists the skills measured, including the networking bullets on peering, NSGs/ASGs, UDRs and private endpoints, but it does not teach any of them. It is useful only for scoping study, not as content for the tutor's knowledge base."
+   },
+   "https://learn.microsoft.com/en-us/training/courses/az-104t00": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "159 words, need 300"
+   },
+   "https://www.youtube.com/watch?v=LMgkP-hyNGk": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://careertraining.udc.edu/training-programs/az-104-microsoft-azure-administrator-voucher-included": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.serveracademy.com/blog/az-104-certification": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "101 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is the official certification overview page, covering exam logistics, pricing, retakes and renewal. It names virtual networking only as an assessed domain and teaches nothing about peering, NSGs or routing. It links to practice assessments elsewhere but has no exercises itself."
+   },
+   "https://www.udemy.com/topic/microsoft-az-104": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.youtube.com/playlist?list=PLahhVEj9XNTcj4dwEwRHozO3xcxI_UHYG": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/training/paths/manage-virtual-machines": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a Microsoft Learn learning path overview for AZ-802 (Windows Server) that only summarises its modules. It mentions NSGs and user-defined routes in passing but teaches no content itself, and VNet peering is not covered."
+   },
+   "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/virtual-network-peering": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 17, score 0.277"
+   },
+   "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-use-cases": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 17, score 0.213"
+   },
+   "https://learn.microsoft.com/en-us/azure/virtual-network": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "37 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "127 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/training/modules/security-virtual-networks": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "131 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/5643145/azure-virtual-network": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A short Q&A answer explaining what an Azure VNet is and that it uses SDN principles. NSGs get only a one-line bullet, and peering, UDRs and private endpoints are not covered, so it is too basic for an intermediate learner."
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-104-implement-and-manage-virtual-networking-4-of-5",
+   "https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview"
+  ],
+  "unmet_constraints": [
+   "need 1 more docs or text",
+   "need 1 more interactive",
+   "need 3 more resources (minimum 5)"
+  ],
+  "llm_input_tokens": 21459,
+  "llm_output_tokens": 951,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.07382399999999999,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.ucertify.com/p/infromit-az-104.html",
+   "url_canonical": "https://ucertify.com/p/infromit-az-104.html",
+   "title": "AZ-104: Microsoft Azure Administrator Practice Course",
+   "snippet": "### 05 Configure and manage virtual networking 7 topics \u00b7 8 LiveLab +\n\n- Skill 4.1: Implement and manage virtual networking\n- Skill 4.2: Secure access to virtual networks\n- Skill 4.3: Configure load balancing\n- Skill 4.4: Monitor and troubleshoot virtual networking\n- Skill 4.5: Integrate an on-premises network with an Azure virtual network\n- Thought experiment\n- Lesson summary\n\n8 LiveLab in this lesson \u2014 see the labs panel \u2192\n\n### 06 Monitor and back up Azure resources 4 topics \u00b7 1 LiveLab + [...] <!--THE END-->\n\n- Creating and Managing Azure File Shares with the Azure Portal\n- Uploading Blobs Using the Azure Portal\n- Configuring a High Availability Set\n- Creating a Virtual Network\n- Attaching Network Interfaces\n- Creating and Configuring VNet Peering\n- Creating a Load Balancer\n- Creating a Network Security Group\n- Creating a Firewall\n- Creating an Azure VPN Gateway\n- Creating an Azure ExpressRoute\n- Configuring the Recovery Services Vault\n\n03 / Exam details [...] - Manage Azure identity and governance (RBAC, Azure AD)\n- Implement secure storage in Azure\n- Automate VM deployment with ARM templates\n- Configure VMs for high availability\n- Design and manage virtual networks\n- Monitor Azure resources with Azure Monitor\n\nIntermediate Self-paced \u00b7 1 year access \u2605\u2605\u2605\u2605\u2605 4.6/5 (351 Reviews)\n\n#### 18 Hands-On LiveLabs\n\nPractice real IT tasks in guided environments.\n\n- Real environments\n- Auto-graded\n- No installation\n\n01 / About\n\n## About This Course",
+   "domain": "ucertify.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Implement and manage virtual networking tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.8095324,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "paywall",
+    "detail": "isAccessibleForFree: false"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-virtual-networks",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-virtual-networks",
+   "title": "AZ-104: Configure and manage virtual networks for Azure administrators - Training | Microsoft Learn",
+   "snippet": "Create a DNS zone for your domain name. Create DNS records to map the domain to an IP address. Test that the domain name resolves to your web server.\n\nLearn to configure an Azure Virtual Network peering connection and address transit and connectivity concerns.\n\nLearn how to control Azure virtual network traffic by implementing custom routes. [...] Choose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up.\n\nAchievement Code\n\nWould you like to request an achievement code?\n\n## Modules in this learning path\n\nLearn to configure virtual networks and subnets, including IP addressing.\n\nLearn how to implement network security groups, and ensure network security group rules are correctly applied. [...] # AZ-104: Configure and manage virtual networks for Azure administrators\n\n## At a glance\n\n- Level\n- Skill\n- Role\n- Subject\n\nLearn how to configure and manage Azure network capabilities like connectivity services, application protection, application delivery, and network monitoring services. Here are the learning paths in the AZ-104 Azure Administrator series:\n\nAZ-104: Configure and manage virtual networks for Azure administrators\n\n## Prerequisites\n\n## Get started with Azure",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Implement and manage virtual networking tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 294,
+   "rerank_score": 0.7295395,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "294 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "AZ-104: Configure and manage virtual networks for Azure administrators",
+    "At a glance",
+    "Prerequisites",
+    "Get started with Azure",
+    "Modules in this learning path"
+   ],
+   "excerpt": "AZ-104: Configure and manage virtual networks for Azure administrators At a glance - Level - Skill - Role - Subject Learn how to configure and manage Azure network capabilities like connectivity services, application protection, application delivery, and network monitoring services. Here are the learning paths in the AZ-104 Azure Administrator series: AZ-104: Configure and manage virtual networks for Azure administrators Prerequisites Get started with Azure Choose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up. Achievement Code Would you like to request an achievement code? Modules in this learning path Learn to configure virtual networks and subnets, including IP addressing. Learn how to implement network security groups, and ensure network security group rules are correctly applied. Create a DNS zone for your domain name. Create DNS records to map the domain to an IP address. Test that the domain name resolves to your web server. Learn to configure an Azure Virtual Network peering connection and address transit and connectivity concerns. Learn how to control Azure virtual network traffic by implementing custom routes. This module explains what Azure Load Balancer does, how it works, and when you should choose to use Load Balancer as a solution to meet your organization's needs. This module explains what Azure Application Gateway does, how it works, and when you should choose to use Application Gateway as a solution to meet your organization's needs. Azure Network Watcher allows your organization to detect and"
+  },
+  {
+   "index": 2,
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+   "url_canonical": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+   "title": "Study guide for Exam AZ-104: Microsoft Azure Administrator | Microsoft Learn",
+   "snippet": "Create and configure virtual networks and subnets\n Create and configure virtual network peering\n Configure public IP addresses\n Configure user-defined network routes\n Troubleshoot network connectivity\n\n#### Configure secure access to virtual networks [...] Create and configure virtual networks and subnets\n Create and configure virtual network peering\n Configure public IP addresses\n Configure user-defined network routes\n Troubleshoot network connectivity\n\n#### Configure secure access to virtual networks [...] Provision an App Service plan\n Configure scaling for an App Service plan\n Create an App Service\n Configure certificates and Transport Layer Security (TLS) for an App Service\n Map an existing custom DNS name to an App Service\n Configure backup for an App Service\n Configure networking settings for an App Service\n Configure deployment slots for an App Service\n\n### Implement and manage virtual networking (15\u201320%)\n\n#### Configure and manage virtual networks in Azure",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Implement and manage virtual networking tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-23T00:00:00+00:00",
+   "word_count": 1746,
+   "rerank_score": 0.72698855,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Official AZ-104 study guide that lists the skills measured, including the networking bullets on peering, NSGs/ASGs, UDRs and private endpoints, but it does not teach any of them. It is useful only for scoping study, not as content for the tutor's knowledge base."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Official AZ-104 study guide that lists the skills measured, including the networking bullets on peering, NSGs/ASGs, UDRs and private endpoints, but it does not teach any of them. It is useful only for scoping study, not as content for the tutor's knowledge base."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Purpose of this document",
+    "Updates to the exam",
+    "Note",
+    "Note",
+    "Skills measured as of April 17, 2026",
+    "Audience profile",
+    "Skills at a glance",
+    "Manage Azure identities and governance (20\u201325%)",
+    "Manage Microsoft Entra users and groups",
+    "Manage access to Azure resources",
+    "Manage Azure subscriptions and governance",
+    "Implement and manage storage (15\u201320%)",
+    "Configure access to storage",
+    "Configure and manage storage accounts",
+    "Configure Azure Files and Azure Blob Storage",
+    "Deploy and manage Azure compute resources (20\u201325%)",
+    "Automate deployment of resources by using Azure Resource Manager (ARM) templates or Bicep files",
+    "Create and configure virtual machines",
+    "Provision and manage containers in the Azure portal",
+    "Create and configure Azure App Service",
+    "Implement and manage virtual networking (15\u201320%)",
+    "Configure and manage virtual networks in Azure",
+    "Configure secure access to virtual networks",
+    "Configure name resolution and load balancing",
+    "Monitor and maintain Azure resources (10\u201315%)",
+    "Monitor resources in Azure",
+    "Implement backup and recovery",
+    "Study resources",
+    "Change log"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Tip A new Practice Assessment experience is available on AI Skills Navigator that more closely aligns with the exam experience. - To try it, SIGN IN to AI Skills Navigator at Microsoft Certified: Azure Administrator Associate. - Launch the Practice Assessment. You can also take the legacy Practice Assessment on Microsoft Learn at https://aka.ms/AZ104-LearnPA. Please note that legacy Practice Assessments on Learn are no longer being updated. We strongly recommend using the new experience. Purpose of this document This study guide should help you understand what to expect on the exam and includes a summary of the topics the exam might cover and links to additional resources. The information and materials in this document should help you focus your studies as you prepare for the exam. | Useful links | Description | |---|---| | Certification renewal | Microsoft associate, expert, and specialty certifications expire annually. You can renew by passing a free online assessment on Microsoft Learn. | | Your Microsoft Learn profile | Connecting your certification profile to Microsoft Learn allows you to schedule and renew exams and share and print certificates. | | Exam scoring and score reports | A score of 700 or greater is required to pass. | | Exam sandbox | You can explore the exam environment by visiting our exam sandbox. | | Request accommodations | If you"
+  },
+  {
+   "index": 3,
+   "url": "https://learn.microsoft.com/en-us/training/courses/az-104t00",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/courses/az-104t00",
+   "title": "Course AZ-104T00-A: Microsoft Azure Administrator - Training | Microsoft Learn",
+   "snippet": "## Overview\n\nThis course teaches IT Professionals how to manage their Azure subscriptions, secure identities, administer the infrastructure, configure virtual networking, connect Azure and on-premises sites, manage network traffic, implement storage solutions, create and scale virtual machines, implement web apps and containers, back up and share data, and monitor your solution.\n\n#### Audience Profile [...] Understanding of on-premises virtualization technologies, including: VMs, virtual networking, and virtual hard disks.\n Understanding of network configurations, including TCP/IP, Domain Name System (DNS), virtual private networks (VPNs), firewalls, and encryption technologies.\n Understanding of Active Directory concepts, including users, groups, and role-based access control.\n Understanding of resilience and disaster recovery, including backup and restore operations. [...] This course is for Azure Administrators. The Azure Administrator implements, manages, and monitors identity, governance, storage, compute, and virtual networks in a cloud environment. The Azure Administrator will provision, size, monitor, and adjust resources as appropriate. Successful Azure Administrators start this role with experience in virtualization, networking, identity, and storage.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Implement and manage virtual networking tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 159,
+   "rerank_score": 0.6899958,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "159 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Audience Profile"
+   ],
+   "excerpt": "This course teaches IT Professionals how to manage their Azure subscriptions, secure identities, administer the infrastructure, configure virtual networking, connect Azure and on-premises sites, manage network traffic, implement storage solutions, create and scale virtual machines, implement web apps and containers, back up and share data, and monitor your solution. Audience Profile This course is for Azure Administrators. The Azure Administrator implements, manages, and monitors identity, governance, storage, compute, and virtual networks in a cloud environment. The Azure Administrator will provision, size, monitor, and adjust resources as appropriate. Successful Azure Administrators start this role with experience in virtualization, networking, identity, and storage. - Understanding of on-premises virtualization technologies, including: VMs, virtual networking, and virtual hard disks. - Understanding of network configurations, including TCP/IP, Domain Name System (DNS), virtual private networks (VPNs), firewalls, and encryption technologies. - Understanding of Active Directory concepts, including users, groups, and role-based access control. - Understanding of resilience and disaster recovery, including backup and restore operations."
+  },
+  {
+   "index": 4,
+   "url": "https://www.youtube.com/watch?v=LMgkP-hyNGk",
+   "url_canonical": "https://youtube.com/watch?v=LMgkP-hyNGk",
+   "title": "AZ-104: Administer Azure Networking - YouTube",
+   "snippet": "In this AZ-104 Microsoft Azure Administrator certification course lecture, you'll gain in-depth knowledge of how to administer and manage",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Implement and manage virtual networking tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://careertraining.udc.edu/training-programs/az-104-microsoft-azure-administrator-voucher-included",
+   "url_canonical": "https://careertraining.udc.edu/training-programs/az-104-microsoft-azure-administrator-voucher-included",
+   "title": "AZ-104: Microsoft Azure Administrator (Voucher Included)",
+   "snippet": "You will learn to manage Azure subscriptions and resources, implement and manage storage, deploy and manage virtual machines (VMs), configure and manage virtual",
+   "domain": "careertraining.udc.edu",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Implement and manage virtual networking tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7636429,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://www.serveracademy.com/blog/az-104-certification",
+   "url_canonical": "https://serveracademy.com/blog/az-104-certification",
+   "title": "AZ 104 Certification: Azure Administrator Exam Guide Blog | Server Academy",
+   "snippet": "AZ-104 certification: isometric Azure cloud connected to virtual machines, storage, networking, security, and monitoring\n\naz-104 certificationaz-104azure administratormicrosoft azurecloud certifications\n\n# AZ-104 Certification: Azure Administrator Exam Guide\n\n\u2022 14 min read\u2022 Last edited Oct 22, 2026\n\n## Try our demo courses\n\nGet hands-on with free demo lessons. No credit card required.\n\nBrowse demo courses\n\n## About The Author\n\nPaul Hill's avatar\n\nPaul Hill [...] Paul Hill\n\nPaul Hill is a systems engineer and technology educator focused on building practical, modern training platforms. He is the founder of Server Academy, where he teaches infrastructure, cloud, and automation skills with an emphasis on real-world application.\n\n## Discussion\n\nView all on Discussion \u2192\n\nNo comments yet. Be the first to comment!\n\nSign in to join the discussion.",
+   "domain": "serveracademy.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Implement and manage virtual networking tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": 101,
+   "rerank_score": 0.59033114,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "101 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "AZ-104 Certification: Azure Administrator Exam Guide",
+    "Try our demo courses",
+    "About The Author",
+    "Discussion"
+   ],
+   "excerpt": "PPaul Hill az-104 certificationaz-104azure administratormicrosoft azurecloud certifications AZ-104 Certification: Azure Administrator Exam Guide \u2022 14 min read\u2022 Last edited Oct 22, 2026 Try our demo courses Get hands-on with free demo lessons. No credit card required. Browse demo courses About The Author Paul Hill Paul Hill is a systems engineer and technology educator focused on building practical, modern training platforms. He is the founder of Server Academy, where he teaches infrastructure, cloud, and automation skills with an emphasis on real-world application. Discussion View all on Discussion \u2192 No comments yet. Be the first to comment! Sign in to join the discussion."
+  },
+  {
+   "index": 7,
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator",
+   "url_canonical": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator",
+   "title": "Microsoft Certified: Azure Administrator Associate - Certifications | Microsoft Learn",
+   "snippet": "Practice for the exam\n\nTake the exam\n\nRenew your certification\n\nCertification resources\n\n## Overview\n\nAs a candidate for this certification, you should have subject matter expertise in implementing, managing, and monitoring an organization\u2019s Microsoft Azure environment, including virtual networks, storage, compute, identity, security, and governance. [...] As an Azure administrator, you often serve as part of a larger team dedicated to implementing an organization's cloud infrastructure. You also coordinate with other roles to deliver Azure networking, security, database, application development, and DevOps solutions.\n\nYou should be familiar with:\n\nIn addition, you should have experience with:\n\n### Skills earned upon completion\n\n## Prepare for the exam\n\nStart course\n\n## Practice for the exam\n\nPractice Assessment\n\nAssess your knowledge [...] Experience demo\n\nExperience the look and feel of the exam before taking it. You'll be able to interact with different question types in the same user interface you'll use during the exam.\n\nVideo\n\nExam AZ-104 prep videos\n\nJoin our experts as they provide tips, tricks, and strategies for preparing for this Microsoft Certification exam.\n\n## Take the exam\n\nYou will have 100 minutes to complete this assessment.\n\nExam policy",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Implement and manage virtual networking tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-03T00:00:00+00:00",
+   "word_count": 521,
+   "rerank_score": 0.6796259,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is the official certification overview page, covering exam logistics, pricing, retakes and renewal. It names virtual networking only as an assessed domain and teaches nothing about peering, NSGs or routing. It links to practice assessments elsewhere but has no exercises itself."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is the official certification overview page, covering exam logistics, pricing, retakes and renewal. It names virtual networking only as an assessed domain and teaches nothing about peering, NSGs or routing. It links to practice assessments elsewhere but has no exercises itself."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Assessed on this exam - Manage Azure identities and governance - Implement and manage storage - Deploy and manage Azure compute resources - Implement and manage virtual networking - Monitor and maintain Azure resources This browser is no longer supported. Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support. Certification Demonstrate key skills to configure, manage, secure, and administer key professional functions in Microsoft Azure. Level Product Role Renewal Frequency Last Updated As a candidate for this certification, you should have subject matter expertise in implementing, managing, and monitoring an organization\u2019s Microsoft Azure environment, including virtual networks, storage, compute, identity, security, and governance. As an Azure administrator, you often serve as part of a larger team dedicated to implementing an organization's cloud infrastructure. You also coordinate with other roles to deliver Azure networking, security, database, application development, and DevOps solutions. You should be familiar with: In addition, you should have experience with: Tip A new Practice Assessment experience is available on AI Skills Navigator that more closely aligns with the exam experience. You can also take the legacy Practice Assessment on Microsoft Learn at Practice Assessment | Microsoft Learn. Please note that legacy Practice Assessments on Learn are no longer being updated. We strongly recommend using the new experience. Exam Sandbox Experience demo Experience the look and feel of the exam before taking it. You'll be able to interact with different question types in the same user interface you'll use during the exam."
+  },
+  {
+   "index": 8,
+   "url": "https://www.udemy.com/topic/microsoft-az-104",
+   "url_canonical": "https://udemy.com/topic/microsoft-az-104",
+   "title": "Top AZ-104: Microsoft Azure Administrator Associate Courses Online - Updated [November 2026]",
+   "snippet": "Search bar Search for anything Site navigation Explore by goal Udemy Communities Most popular More from Udemy Udemy Business Get the app Invite friends Help and Support English Menu About Udemy Business Compare Plans Try Udemy Business Skip to content Categories Explore badges Udemy Communities Search for anything",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Implement and manage virtual networking tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5602773,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://www.youtube.com/playlist?list=PLahhVEj9XNTcj4dwEwRHozO3xcxI_UHYG",
+   "url_canonical": "https://youtube.com/playlist?list=PLahhVEj9XNTcj4dwEwRHozO3xcxI_UHYG",
+   "title": "AZ-104: Azure Administrator - YouTube",
+   "snippet": "About Press Copyright Contact us Creators Advertise Developers Terms Privacy Policy & Safety How YouTube works Test new features \u00a9 2026 Google LLC AZ-104: Azure Administrator - YouTube",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Implement and manage virtual networking tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview",
+   "title": "What is Azure Virtual Network Manager? | Microsoft Learn",
+   "snippet": "By using Virtual Network Manager, you can define network groups to identify and logically segment your virtual networks. Then you can determine the connectivity, security, and routing configurations you want and apply them across all the selected virtual networks in network groups at once, ensuring consistent network policies across your entire infrastructure. You can also use Virtual Network Manager's capabilities to manage your organization's IP address space and democratize simple network [...] Next, you create configurations to apply to those network groups based on your topology and security needs. A connectivity configuration enables you to create a mesh or a hub-and-spoke network topology using your network groups. A security admin configuration allows you to define a collection of security admin rules that you can apply onto one or more network groups, programming those rules across your virtual networks globally. A routing configuration lets you describe and orchestrate [...] ## How does Azure Virtual Network Manager work?\n\nDiagram of management group, subscription, and virtual network hierarchy in Virtual Network Manager.\n\nYou can deploy and manage Azure Virtual Network Manager through the Azure portal, Azure CLI, Azure PowerShell, Bicep, or Terraform. Whichever tool you use, the workflow has four stages.\n\n### Define the network manager scope",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement and manage virtual networking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-07-29T00:00:00+00:00",
+   "word_count": 1066,
+   "rerank_score": 0.3050453,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Official overview of Azure Virtual Network Manager, which touches on peering-based connectivity, security admin rules evaluated before NSGs, and UDR orchestration, but it doesn't actually teach VNet peering, NSGs/ASGs or UDRs themselves. It is accurate but high-level, and much of it is spent on pricing."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "How does Azure Virtual Network Manager work?",
+    "Define the network manager scope",
+    "Create network groups",
+    "Create connectivity, security admin, and routing configurations",
+    "Deploy configurations to regions",
+    "Key benefits",
+    "Use cases",
+    "Regions",
+    "Pricing",
+    "FAQs",
+    "Limits",
+    "Service Level Agreement (SLA)"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Azure Virtual Network Manager is a centralized management service that enables you to group, configure, deploy, and manage virtual networks globally across subscriptions and tenants. As organizations scale their cloud infrastructure, managing multiple virtual networks across different regions and subscriptions becomes increasingly complex. Azure Virtual Network Manager addresses this challenge by providing a unified pane of glass for network administration. By using Virtual Network Manager, you can define network groups to identify and logically segment your virtual networks. Then you can determine the connectivity, security, and routing configurations you want and apply them across all the selected virtual networks in network groups at once, ensuring consistent network policies across your entire infrastructure. You can also use Virtual Network Manager's capabilities to manage your organization's IP address space and democratize simple network connectivity troubleshooting. How does Azure Virtual Network Manager work? You can deploy and manage Azure Virtual Network Manager through the Azure portal, Azure CLI, Azure PowerShell, Bicep, or Terraform. Whichever tool you use, the workflow has four stages. Define the network manager scope During the creation process, you define the scope for what your Azure Virtual Network Manager instance, or network manager, manages. Your network manager only has the delegated access for resource visibility, configuration deployment, and IP address management within this scope boundary. You can define a scope directly over a list"
+  },
+  {
+   "index": 11,
+   "url": "https://learn.microsoft.com/en-us/training/paths/manage-virtual-machines",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/paths/manage-virtual-machines",
+   "title": "Manage Virtual Machines - Training | Microsoft Learn",
+   "snippet": "This module covers how to implement IP addressing and routing for Windows Server IaaS virtual machines in Azure. You learn how to implement Azure virtual networks (VNets) with subnets and private IP address spaces, configure private and public IP addresses using dynamic and static allocation methods, manage network interfaces and assign IP configurations during VM creation, understand system routes and implement user-defined routes for custom traffic flow between subnets and networks, and [...] This module covers how to install and configure the Hyper-V role in Windows Server. You learn how to prepare Hyper-V hosts following best practices, use Hyper-V Manager for VM and host management, create and configure virtual switches (external, internal, and private) with VLAN support, implement advanced networking features including NIC Teaming, SR-IOV, bandwidth management, DHCP Guard, port mirroring, and Switch Embedded Teaming (SET), and configure nested virtualization for running Hyper-V",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement and manage virtual networking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-08-31T00:00:00+00:00",
+   "word_count": 901,
+   "rerank_score": 0.49919498,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a Microsoft Learn learning path overview for AZ-802 (Windows Server) that only summarises its modules. It mentions NSGs and user-defined routes in passing but teaches no content itself, and VNet peering is not covered."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a Microsoft Learn learning path overview for AZ-802 (Windows Server) that only summarises its modules. It mentions NSGs and user-defined routes in passing but teaches no content itself, and VNet peering is not covered."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Manage virtual machines",
+    "At a glance",
+    "Prerequisites",
+    "Modules in this learning path"
+   ],
+   "excerpt": "Manage virtual machines At a glance - Level - Skill - Product - Role - Subject This learning path covers how to manage virtual machines in on-premises and Azure environments. You learn how to configure Hyper-V hosts, virtual switches, and nested virtualization, manage VM settings including generations, virtual hard disks, and checkpoints, and secure workloads with the Host Guardian Service and shielded VMs. You also learn to implement VM high availability and live migration, run Windows containers, and plan, deploy, and scale Windows Server VMs on Azure including virtual network and IP address configuration, network security with NSGs and Azure Firewall, and secure remote access with Azure Bastion and JIT. This learning path helps you prepare for Exam AZ-802: Administering Windows Server. Prerequisites - Experience administering Windows Server operating systems - Familiarity with Hyper-V and Azure virtual machines - Basic knowledge of PowerShell Achievement Code Would you like to request an achievement code? Modules in this learning path This module covers how to configure and manage Hyper-V virtual machines in Windows Server. You learn how to choose between Generation 1 and Generation 2 VMs, work with VHD and VHDX virtual hard disk formats, configure VM hardware settings including processors, memory, NUMA topology, and virtual TPM, select storage options such as local disks, Fibre Channel SANs, and SMB 3.0 file shares, and implement shared VHDs and VHD Sets for guest failover clustering. This module covers how to install and configure the Hyper-V role in Windows Server. You learn how to prepare"
+  },
+  {
+   "index": 12,
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/virtual-network-peering",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/virtual-network-peering",
+   "title": "Virtual Network Connectivity Options and Spoke-To-Spoke Communication - Azure Architecture Center | Microsoft Learn",
+   "snippet": "Manual virtual network peerings or subnet peerings: This approach works well when you have a few spoke virtual networks. But it adds management overhead at scale.\n Virtual Network Manager: Virtual Network Manager automates peering configurations between hub and spoke virtual networks at scale. Spoke virtual networks in network groups can use the hub VPN or ExpressRoute gateways for connectivity. Stay within the Virtual Network Manager limits.\n\n#### Single region deployment [...] Virtual Network Manager provides automated management for virtual network connectivity at scale. You can use Virtual Network Manager to build three types of topologies across subscriptions. These topologies work with both existing and new virtual networks.\n\n Hub and spoke with spokes that don't connect to each other\n Hub and spoke with spokes that directly connect to each other, without a hop in the middle\n A meshed group of virtual networks that connect to each other [...] Download a Visio file of these topologies.\n\nWhen you create a hub-and-spoke topology by using Virtual Network Manager and connect spokes to each other, Azure automatically creates bi-directional connectivity between spoke virtual networks in the same network group.\n\nUse Virtual Network Manager to statically or dynamically assign spoke virtual networks to specific network groups. This assignment automatically creates virtual network connectivity.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement and manage virtual networking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27672765,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 17, score 0.277"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-virtual-networks",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-virtual-networks",
+   "title": "AZ-104: Configure and manage virtual networks for Azure administrators - Training | Microsoft Learn",
+   "snippet": "Create a DNS zone for your domain name. Create DNS records to map the domain to an IP address. Test that the domain name resolves to your web server.\n\nLearn to configure an Azure Virtual Network peering connection and address transit and connectivity concerns.\n\nLearn how to control Azure virtual network traffic by implementing custom routes. [...] Choose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up.\n\nAchievement Code\n\nWould you like to request an achievement code?\n\n## Modules in this learning path\n\nLearn to configure virtual networks and subnets, including IP addressing.\n\nLearn how to implement network security groups, and ensure network security group rules are correctly applied. [...] # AZ-104: Configure and manage virtual networks for Azure administrators\n\n## At a glance\n\n- Level\n- Skill\n- Role\n- Subject\n\nLearn how to configure and manage Azure network capabilities like connectivity services, application protection, application delivery, and network monitoring services. Here are the learning paths in the AZ-104 Azure Administrator series:\n\nAZ-104: Configure and manage virtual networks for Azure administrators\n\n## Prerequisites\n\n## Get started with Azure",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement and manage virtual networking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/training/paths/az-104-manage-virtual-networks (query 'Microsoft Azure Administrator Associate (AZ-104) Implement and manage virtual networking tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-use-cases",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-use-cases",
+   "title": "Common use cases for Azure Virtual Network Manager | Microsoft Learn",
+   "snippet": "You can use a connectivity configuration to create various network topologies based on your network needs. You create a connectivity configuration by adding new or existing virtual networks into network groups and creating a topology that meets your needs. A connectivity configuration offers two topology options: mesh and hub-and-spoke. You can also create a hub-and-spoke topology with direct connectivity between spoke virtual networks.\n\n### Mesh topology [...] When you make changes to your infrastructure, Azure Virtual Network Manager automatically maintains the topology you defined in the connectivity configuration. For example, when you add a new spoke network group to the topology, Azure Virtual Network Manager can handle the changes that are necessary to create the connectivity to the spoke network group's virtual networks.\n\nImportant [...] For a walkthrough of use cases, see the blog post Securing Your Virtual Networks with Azure Virtual Network Manager.\n\n## Next steps\n\n- Create an Azure Virtual Network Manager instance by using the Azure portal.\n- Deploy an\n  \n  Azure Virtual Network Manager instance by using Terraform.\n- Learn more about\n  \n  network groups in Azure Virtual Network Manager.\n- Learn what you can do with a\n  \n  connectivity configuration.\n- Learn more about\n  \n  security admin configurations.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement and manage virtual networking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2130499,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 17, score 0.213"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network",
+   "title": "Azure Virtual Network Documentation - Tutorials, quickstarts, API references | Microsoft Learn",
+   "snippet": "### Concept\n\n Architecture best practices for Azure Virtual Network\n Virtual network peering\n Route network traffic\n Hub-spoke network topology\n\n## Plan and design\n\n### Concept\n\n Plan virtual networks\n Connect to an on-premises network\n IPv6\n IP address types and allocation\n\n## Deployment\n\n### Quickstart\n\n Create a virtual network\n\n### Tutorial\n\n Create a virtual network peer\n Route network traffic\n\n### Deploy\n\n Provision a new application in an existing network\n\n## Manage and monitor [...] ### How-To Guide\n\n Manage virtual networks\n Manage subnets\n Monitor virtual networks\n Manage network interfaces\n\n## Reliability and availability\n\n### How-To Guide\n\n Highly available hybrid architecture\n DHCP server on an Azure Virtual Machine\n Azure VM TCP/IP performance tuning\n\n## Security and compliance\n\n### Concept\n\n Virtual network encryption\n Network security groups\n Application security groups\n\n### Training\n\n Secure and isolate access to Azure resources\n\n## Troubleshoot\n\n### How-To Guide [...] ### How-To Guide\n\n Troubleshoot peering issues\n Can't delete virtual network\n IP address 168.63.129.16\n Outbound SMTP connectivity\n\n## How-to guidance\n\n### Quickstart\n\n Configure MTU for virtual machines\n Create a subnet with multiple prefixes\n Update address space for a virtual network peer\n Configure subnet peering\n\n## Related network foundations services\n\n### Get started\n\n What is network foundations?\n Learn more about network foundations\n\n### Overview",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement and manage virtual networking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 37,
+   "rerank_score": 0.45551404,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "37 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Virtual Network documentation"
+   ],
+   "excerpt": "Virtual Network documentation Learn how to use Azure Virtual Network. Quickstarts, tutorials, samples, and more, show you how to deploy a virtual network, control traffic filtering and routing, and connect a virtual network to other virtual networks."
+  },
+  {
+   "index": 16,
+   "url": "https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-104-implement-and-manage-virtual-networking-4-of-5",
+   "url_canonical": "https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-104-implement-and-manage-virtual-networking-4-of-5",
+   "title": "Preparing for AZ-104 - Implement and manage virtual networking (4 of 5) | Microsoft Learn",
+   "snippet": "#### Chapters\n\n- 00:05 - Introduction\n- 00:48 - 4.1 Configure and manage virtual networks in Azure\n- 03:07 - 4.2 Configure secure access to virtual networks\n- 05:15 - 4.3 Configure name resolution and load balancing\n- 06:53 - Review\n\n#### Skills measured\n\nThis episode covers the fourth of five high-level topics in the skills measured. This fourth skills group will account for 15-20% of the questions you might encounter on the exam. [...] Episode\n\n# Preparing for AZ-104 - Implement and manage virtual networking (4 of 5)\n\nwith Sarah Kong\n\nIn this fourth exam prep episode for AZ-104, Sarah Kong introduces you to implementing and managing virtual networking.\n\n#### Chapters\n\n- 00:05 - Introduction\n- 00:48 - 4.1 Configure and manage virtual networks in Azure\n- 03:07 - 4.2 Configure secure access to virtual networks\n- 05:15 - 4.3 Configure name resolution and load balancing\n- 06:53 - Review\n\n#### Skills measured [...] - Manage Azure identities and governance (20-25%)\n- Implement and manage storage (15-20%)\n- Deploy and manage Azure compute resources (20-25%)\n- Implement and manage virtual networking (15-20%)\n- Monitor and maintain Azure resources (10-15%)\n\n#### Next episode\n\n#### Related episodes\n\n- Preparing for AZ-104: Manage Azure identities and governance (1 of 5)\n- Preparing for AZ-104: Implement and manage storage (2 of 5)\n- Preparing for AZ-104: Deploy and manage Azure compute resources (3 of 5)",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement and manage virtual networking",
+   "intent": "official_docs",
+   "resource_type": "video",
+   "published_at": "2023-01-12T00:00:00+00:00",
+   "word_count": 348,
+   "rerank_score": 0.63804686,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "video",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Connect virtual networks with VNet peering",
+     "Filter traffic with network security groups and application security groups",
+     "Route traffic with user-defined routes and private endpoints"
+    ],
+    "reason": "Official Microsoft exam-readiness video squarely on the virtual networking domain, with chapters on configuring VNets and secure access. However, the page text is only a chapter list and skills-measured percentages, and the episode is about 7 minutes, so the coverage of each objective is likely brief and can't be confirmed from the text."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Preparing for AZ-104 - Implement and manage virtual networking (4 of 5)",
+    "Chapters",
+    "Skills measured",
+    "Next episode",
+    "Related episodes",
+    "Recommended resources",
+    "Chapters",
+    "Skills measured",
+    "Next episode",
+    "Related episodes"
+   ],
+   "excerpt": "Episode Preparing for AZ-104 - Implement and manage virtual networking (4 of 5) with Sarah Kong In this fourth exam prep episode for AZ-104, Sarah Kong introduces you to implementing and managing virtual networking. Chapters - 00:05 - Introduction - 00:48 - 4.1 Configure and manage virtual networks in Azure - 03:07 - 4.2 Configure secure access to virtual networks - 05:15 - 4.3 Configure name resolution and load balancing - 06:53 - Review Skills measured This episode covers the fourth of five high-level topics in the skills measured. This fourth skills group will account for 15-20% of the questions you might encounter on the exam. - Manage Azure identities and governance (20-25%) - Implement and manage storage (15-20%) - Deploy and manage Azure compute resources (20-25%) - Implement and manage virtual networking (15-20%) - Monitor and maintain Azure resources (10-15%) Next episode Related episodes - Preparing for AZ-104: Manage Azure identities and governance (1 of 5) - Preparing for AZ-104: Implement and manage storage (2 of 5) - Preparing for AZ-104: Deploy and manage Azure compute resources (3 of 5) Recommended resources In this fourth exam prep episode for AZ-104, Sarah Kong introduces you to implementing and managing virtual networking. Chapters - 00:05 - Introduction - 00:48 - 4.1 Configure and manage virtual networks in Azure - 03:07 - 4.2 Configure secure access to virtual networks - 05:15 - 4.3 Configure name resolution and load balancing - 06:53 - Review Skills measured This episode covers the fourth of five"
+  },
+  {
+   "index": 17,
+   "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks",
+   "title": "Introduction to Azure Virtual Networks - Training | Microsoft Learn",
+   "snippet": "Implement virtual networks.\n Configure public IP services.\n Design and implement name resolution.\n Design and implement cross-VNET connectivity.\n Implement virtual network routing.\n Design and implement an Azure Virtual Network NAT.\n\n## Prerequisites [...] Introduction min\n Explore Azure Virtual Networks min\n Configure public IP services min\n Exercise: Design and implement a virtual network in Azure min\n Design name resolution for your virtual network min\n Exercise: Configure domain name servers settings in Azure min\n Enable cross-virtual network connectivity with peering min\n Exercise: Connect two Azure virtual networks using global virtual network peering min\n Implement virtual network traffic routing min [...] In this module, you learn how to design and implement Azure networking services. You learn about virtual networks, public and private IPs, DNS, virtual network peering, routing, and Azure Virtual NAT.\n\n## Learning objectives\n\nAt the end of this module, you're able to:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement and manage virtual networking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 127,
+   "rerank_score": 0.58919704,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "127 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Introduction to Azure Virtual Networks",
+    "Learning objectives",
+    "Prerequisites"
+   ],
+   "excerpt": "Introduction to Azure Virtual Networks In this module, you learn how to design and implement Azure networking services. You learn about virtual networks, public and private IPs, DNS, virtual network peering, routing, and Azure Virtual NAT. Learning objectives At the end of this module, you're able to: - Implement virtual networks. - Configure public IP services. - Design and implement name resolution. - Design and implement cross-VNET connectivity. - Implement virtual network routing. - Design and implement an Azure Virtual Network NAT. Prerequisites - You should have experience with networking concepts, such as IP addressing, Domain Name System (DNS), and routing. - You should have experience with network connectivity methods, such as VPN or WAN. - You should have experience with the Azure portal and Azure PowerShell."
+  },
+  {
+   "index": 18,
+   "url": "https://learn.microsoft.com/en-us/training/modules/security-virtual-networks",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/modules/security-virtual-networks",
+   "title": "Plan and implement security for virtual networks - Training | Microsoft Learn",
+   "snippet": "- Implement security measures for Azure virtual networks to safeguard data and resources.\n- Utilize NSGs and ASGs for network traffic security, and manage UDRs for optimal traffic routing.\n- Establish secure network connectivity through Virtual Network peering, VPN gateways, and Virtual WAN.\n- Enhance network security with VPN configurations, ExpressRoute encryption, PaaS firewall settings, and Network Watcher monitoring.\n\n## Prerequisites\n\n- None\n\n## Get started with Azure",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement and manage virtual networking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 131,
+   "rerank_score": 0.6180666,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "131 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Plan and implement security for virtual networks",
+    "Learning objectives",
+    "Prerequisites",
+    "Get started with Azure"
+   ],
+   "excerpt": "Plan and implement security for virtual networks This module is designed to provide administrators with the knowledge and skills needed to plan and implement robust security measures for Azure virtual networks, ensuring the confidentiality, integrity, and availability of network resources. Learning objectives - Implement security measures for Azure virtual networks to safeguard data and resources. - Utilize NSGs and ASGs for network traffic security, and manage UDRs for optimal traffic routing. - Establish secure network connectivity through Virtual Network peering, VPN gateways, and Virtual WAN. - Enhance network security with VPN configurations, ExpressRoute encryption, PaaS firewall settings, and Network Watcher monitoring. Prerequisites - None Get started with Azure Choose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up."
+  },
+  {
+   "index": 19,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5643145/azure-virtual-network",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5643145/azure-virtual-network",
+   "title": "Azure Virtual Network - Microsoft Q&A",
+   "snippet": "Regarding whether Azure Vnet can be considered a Software-Defined Networking (SDN) technology, the answer is yes! Azure Virtual Networks do utilize SDN principles. This means you can implement highly customizable configurations such as routing and security rules. Essentially, it abstracts the underlying physical network and allows for programmability and flexibility in managing network resources.\n\nHere\u2019s a quick breakdown of what you can think of when you consider an Azure Virtual Network: [...] Azure Virtual Network (VNet) is a core networking service in Azure that provides a logically isolated network environment for your resources. You can think of it as a virtual equivalent of an on-premises network, where components such as subnets, routing, firewalls, and connectivity rules are defined and managed. [...] Logical Isolation: VNet provides a dedicated space within the Azure cloud for your resources.\n Network Security: You can implement network security groups to control inbound and outbound traffic.\n Integration with other services: VNets can be integrated with Azure services, allowing you private access and configuration options for enhanced security.\n Hybrid Connectivity: VNets can connect with on-premises environments using various methods like VPN or ExpressRoute.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement and manage virtual networking",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2025-12-02T00:00:00+00:00",
+   "word_count": 332,
+   "rerank_score": 0.48411235,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A short Q&A answer explaining what an Azure VNet is and that it uses SDN principles. NSGs get only a one-line bullet, and peering, UDRs and private endpoints are not covered, so it is too basic for an intermediate learner."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A short Q&A answer explaining what an Azure VNet is and that it uses SDN principles. NSGs get only a one-line bullet, and peering, UDRs and private endpoints are not covered, so it is too basic for an intermediate learner."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "An Azure networking service that is used to provision private networks and optionally to connect to on-premises datacenters. Hi Ali El Husseiny, Thanks for posting question in Microsoft Q&A, Azure Virtual Network (VNet) is a core networking service in Azure that provides a logically isolated network environment for your resources. You can think of it as a virtual equivalent of an on-premises network, where components such as subnets, routing, firewalls, and connectivity rules are defined and managed. An Azure Virtual Network acts as a foundational building block for your private network in Azure, allowing you to connect Azure resources securely. It provides logical isolation of your Azure resources, enabling them to communicate securely with each other, with on-premises networks, and with the internet. Regarding whether Azure Vnet can be considered a Software-Defined Networking (SDN) technology, the answer is yes! Azure Virtual Networks do utilize SDN principles. This means you can implement highly customizable configurations such as routing and security rules. Essentially, it abstracts the underlying physical network and allows for programmability and flexibility in managing network resources. Here\u2019s a quick breakdown of what you can think of when you consider an Azure Virtual Network: - Logical Isolation: VNet provides a dedicated space within the Azure cloud for your resources. - Network Security: You can implement network security groups to control inbound and outbound traffic. - Integration with other services: VNets can be integrated with Azure services, allowing you private access and configuration options for enhanced security. - Hybrid Connectivity: VNets"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-104-implement-and-manage-virtual-networking-4-of-5",
+   "url": "https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-az-104-implement-and-manage-virtual-networking-4-of-5",
+   "rank": 1,
+   "final_score": 0.7164,
+   "score_parts": {
+    "rerank": 0.1914,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview",
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview",
+   "rank": 2,
+   "final_score": 0.5915,
+   "score_parts": {
+    "rerank": 0.0915,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more docs or text",
+  "need 1 more interactive",
+  "need 3 more resources (minimum 5)"
+ ],
+ "retrieval_errors": []
+}

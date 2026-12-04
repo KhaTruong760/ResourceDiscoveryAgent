@@ -1,0 +1,897 @@
+{
+ "case": "tf-remote-state-advanced",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "3ffd71db-141f-404b-b7ae-43a5f7e74381",
+  "input": {
+   "certification_id": 5,
+   "certification_slug": "terraform-associate-003",
+   "certification_name": "HashiCorp Certified: Terraform Associate (003)",
+   "exam_domain_id": 42,
+   "exam_domain_name": "Remote backends and state locking",
+   "learning_objectives": [
+    "Configure remote backends (S3, azurerm, gcs, HCP Terraform)",
+    "Prevent concurrent changes with state locking",
+    "Migrate state between backends and protect sensitive data in state"
+   ],
+   "level": "advanced",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:18:32.850700Z",
+  "finished_at": "2026-12-03T05:18:44.731063Z",
+  "queries": [
+   {
+    "text": "HashiCorp Certified: Terraform Associate (003) Remote backends and state locking advanced deep dive",
+    "intent": "explained"
+   },
+   {
+    "text": "Remote backends and state locking",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 20,
+   "after_rerank": 15,
+   "after_fetch": 13,
+   "after_extract": 12,
+   "after_near_dup": 12,
+   "after_judge": 8,
+   "selected": 2
+  },
+  "rejections": {
+   "https://agilemania.com/hashicorp-terraform-associate-certification-training": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a marketing page for a paid 2-day training course. It only mentions remote backends, S3/DynamoDB and state locking in a syllabus summary and teaches nothing. It also references the outdated 002 exam."
+   },
+   "https://quantumopsschool.com/blog/terraform-associate-certification-by-hashicorp-complete-training": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a marketing page for a DevOpsSchool training course. It mentions state backends and locking only as bullet points in an exam domain list and curriculum outline, and teaches nothing about configuring backends, locking or migrating state."
+   },
+   "https://interview.naveedkumbhar.com/questions/terraform-state-locking-internals": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.420"
+   },
+   "https://notes.kodekloud.com/docs/HashiCorp-Certified-Terraform-Associate-004/Course-Introduction/Exam-Objectives-what-youre-tested-on/page": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is an exam-objectives overview for the Terraform Associate 004 exam. It only names remote backends (s3, azurerm, gcs), state locking and state migration in a single bullet list without teaching how to configure or use them. It is too shallow for an advanced learner and targets a different exam version."
+   },
+   "https://krausen.io/course/hashicorp-certified-terraform-associate-004-practice-exams": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a marketing page advertising a paid practice-exam course for TA-004. It teaches nothing about remote backends, state locking or state migration, and the practice questions sit behind enrollment rather than on the page."
+   },
+   "https://www.udemy.com/course/terraform-associate-0034-aws-edition-in-english": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://courseflix.net/course/hashicorp-certified-terraform-associate-2023": {
+    "stage": "fetch",
+    "reason": "paywall",
+    "detail": "isAccessibleForFree: false"
+   },
+   "https://devopslearning.medium.com/my-road-to-hashicorp-terraform-associate-22f2e603ea2d": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.366"
+   },
+   "https://aws.plainenglish.io/terraform-deep-dive-concepts-and-interview-preparation-guide-5b6b250d9172": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.111"
+   },
+   "https://brains4cloud.com/en/blog/terraform-associate-practice-exam-guide-to-the-004-exam": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.513"
+   },
+   "https://developer.hashicorp.com/terraform/language/state/backends": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.772; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/language/state/remote": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.603; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/cloud/migrate-remote-s3-backend-hcp-terraform": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.912; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/language/backend/oci": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.685; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/language/state/locking": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "218 words, need 300"
+   },
+   "https://developer.hashicorp.com/terraform/language/backend/http": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.668; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/cdktf/concepts/remote-backends": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.688; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/language/backend/s3": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.543"
+   }
+  },
+  "selected_urls": [
+   "https://developer.hashicorp.com/terraform/language/backend",
+   "https://developer.hashicorp.com/terraform/language/backend/oss"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 3 more resources (minimum 5)"
+  ],
+  "llm_input_tokens": 48124,
+  "llm_output_tokens": 2114,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.1641512,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://agilemania.com/hashicorp-terraform-associate-certification-training",
+   "url_canonical": "https://agilemania.com/hashicorp-terraform-associate-certification-training",
+   "title": "HashiCorp Terraform Associate Certification Training",
+   "snippet": "This session covers Terraform's variable system, data-driven infrastructure, and state management. Learn to use input variables, locals, and outputs to create flexible code. Understand the critical concepts of state files, remote backends, and state locking. Participants will work with S3/DynamoDB backends, explore data sources, and implement state isolation strategies through practical exercises. [...] You'll work with real AWS and Azure environments to provision resources, manage state files, implement remote backends, and create modular infrastructure designs. Practical exercises ensure immediate application of skills.\n\nDevOps engineers, cloud architects, infrastructure specialists, and IT professionals looking to automate infrastructure deployment and prepare for the HashiCorp Terraform Associate Certification. [...] It's a comprehensive course that teaches you infrastructure as code using HashiCorp Terraform while preparing you for the Terraform Associate Certification exam. You'll learn to automate cloud provisioning on AWS and Azure efficiently.\n\nYou'll master Terraform CLI, configuration language, and workflow patterns. The course covers provider configuration, state management tools, and techniques for creating reusable infrastructure components through modules.",
+   "domain": "agilemania.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Remote backends and state locking advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 1030,
+   "rerank_score": 0.756376,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing page for a paid 2-day training course. It only mentions remote backends, S3/DynamoDB and state locking in a syllabus summary and teaches nothing. It also references the outdated 002 exam."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a marketing page for a paid 2-day training course. It only mentions remote backends, S3/DynamoDB and state locking in a syllabus summary and teaches nothing. It also references the outdated 002 exam."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "This intensive 2-day course offers comprehensive training on infrastructure as code with HashiCorp's Terraform utility. Participants will dive into core Terraform concepts, syntax, and best practices while gaining practical experience automating cloud provisioning on AWS and Azure. The curriculum begins with Terraform fundamentals and installation, progressing through resource management, variables, state management, and modular design patterns. Participants will learn to create, update, and version infrastructure deployments while preparing for the Terraform Associate Certification exam. This course is designed to equip cloud engineers, DevOps professionals, and infrastructure specialists with the skills needed to implement and manage infrastructure as code effectively. Through hands-on labs and practical exercises, you'll gain confidence in using Terraform to deploy and manage cloud resources at scale. To provide participants with a solid foundation in infrastructure as code concepts using HashiCorp Terraform To equip learners with the skills to provision, manage, and scale cloud infrastructure on AWS and Azure To prepare participants for the HashiCorp Terraform Associate Certification exam with targeted practice and review To enable participants to implement Terraform in real-world enterprise environments To teach best practices for state management, collaboration, and modular code design Cloud Engineers DevOps Engineers SRE (Site Reliability Engineers) Infrastructure Specialists System Administrators IT Operations Professionals Solution Architects This module covers core infrastructure as code concepts, Terraform architecture, and workflow fundamentals. Learn to install Terraform, configure providers for AWS and Azure, and understand basic CLI commands. Participants will set up their environment and validate cloud account access through hands-on practice with essential commands"
+  },
+  {
+   "index": 1,
+   "url": "https://quantumopsschool.com/blog/terraform-associate-certification-by-hashicorp-complete-training",
+   "url_canonical": "https://quantumopsschool.com/blog/terraform-associate-certification-by-hashicorp-complete-training",
+   "title": "Terraform Associate Certification by HashiCorp \u2013 Complete Training",
+   "snippet": "Module 3: Managing State & Backends: Demystifying the state file, implementing remote state storage (e.g., in an S3 bucket), and state locking",
+   "domain": "quantumopsschool.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Remote backends and state locking advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-10-13T00:00:00+00:00",
+   "word_count": 1378,
+   "rerank_score": 0.76152116,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing page for a DevOpsSchool training course. It mentions state backends and locking only as bullet points in an exam domain list and curriculum outline, and teaches nothing about configuring backends, locking or migrating state."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a marketing page for a DevOpsSchool training course. It mentions state backends and locking only as bullet points in an exam domain list and curriculum outline, and teaches nothing about configuring backends, locking or migrating state."
+   },
+   "reached": "vetted",
+   "outline": [
+    "What is the HashiCorp Terraform Associate Certification?",
+    "Why is the Terraform Associate Certification a Career Game-Changer?",
+    "Demystifying the Exam: Key Domains You Need to Master",
+    "Why Choose DevOpsSchool for Your Terraform Associate Journey?",
+    "The Unbeatable Advantage: Learn from a Global DevOps Authority",
+    "A Glimpse into the DevOpsSchool Terraform Associate Curriculum",
+    "DevOpsSchool vs. Going It Alone: A Clear Comparison",
+    "Who is This Course For?",
+    "Your Next Step to Becoming Terraform Certified"
+   ],
+   "excerpt": "The paradigm of infrastructure management has irrevocably shifted. Gone are the days of manually configuring servers and wrestling with inconsistent environments. Welcome to the era of Infrastructure as Code (IaC), where code defines, provisions, and manages your IT infrastructure. At the forefront of this revolution is HashiCorp Terraform, the de facto standard tool that has become an indispensable skill for every DevOps engineer, cloud architect, and SRE. If you\u2019re aiming to validate your skills and solidify your understanding of this powerful tool, the HashiCorp Certified: Terraform Associate certification is the most recognized starting point. But how do you ensure you\u2019re not just memorizing for the exam, but truly understanding the concepts? This is where a structured learning path from an expert-led institution like DevOpsSchool becomes your greatest asset. What is the HashiCorp Terraform Associate Certification? The Terraform Associate certification is an entry-level credential designed to validate your foundational knowledge and skills in using Terraform for infrastructure automation. It proves your proficiency in the core concepts of IaC, Terraform\u2019s workflow, and its application in real-world scenarios. Think of it as a universal key. While Terraform works with every major cloud provider (AWS, Azure, GCP), this certification is cloud-agnostic. It focuses on your ability to use the tool itself, making you a versatile and highly valuable professional in any multi-cloud or hybrid cloud environment. Why is the Terraform Associate Certification a Career Game-Changer? In today\u2019s job market, proficiency in Terraform is no longer a \u201cnice-to-have\u201d; it\u2019s a \u201cmust-have.\u201d Here\u2019s why pursuing this"
+  },
+  {
+   "index": 2,
+   "url": "https://interview.naveedkumbhar.com/questions/terraform-state-locking-internals",
+   "url_canonical": "https://interview.naveedkumbhar.com/questions/terraform-state-locking-internals",
+   "title": "Terraform State Locking Internals Explained | DevOps - Interview Hub",
+   "snippet": "Deep dive into terraform state locking internals: learn how remote backends, DynamoDB LockID hash mechanisms, conditional writes, and force-unlock protocols",
+   "domain": "interview.naveedkumbhar.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Remote backends and state locking advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4199102,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.420"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://notes.kodekloud.com/docs/HashiCorp-Certified-Terraform-Associate-004/Course-Introduction/Exam-Objectives-what-youre-tested-on/page",
+   "url_canonical": "https://notes.kodekloud.com/docs/HashiCorp-Certified-Terraform-Associate-004/Course-Introduction/Exam-Objectives-what-youre-tested-on/page",
+   "title": "Exam Objectives what youre tested on - KodeKloud",
+   "snippet": "<!--THE END-->\n\n- Compare local vs remote backends (e.g., `local`, `s3`, `azurerm`, `gcs`, `remote`) and their trade-offs.\n- Learn about state locking to prevent concurrent writes and state migration patterns.\n- Practice detecting drift and restoring state safely.\n\n<!--THE END-->\n\n1. Maintenance (Day-2 Operations)\n\n<!--THE END--> [...] - HCP Terraform content expanded \u2014 more questions cover remote workspaces, collaboration, and governance features.\n- Increased emphasis on state management best practices, locking, and drift detection.\n- Expect deeper coverage of configuration topics: advanced functions, complex variable types, and sensitive data handling.\n\n<!--THE END-->\n\n- Terraform documentation \u2014 Getting Started\n- HCP Terraform (Cloud) home\n- Terraform Registry\n- Terraform CLI commands reference\n\n<!--THE END--> [...] <!--THE END-->\n\n- Prioritize hands-on labs for Objectives 4 and 6.\n- Practice `terraform import` and remote backend configuration.\n- Explore HCP workspaces and remote runs to understand collaboration workflows.",
+   "domain": "notes.kodekloud.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Remote backends and state locking advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-12T00:00:00+00:00",
+   "word_count": 529,
+   "rerank_score": 0.7458619,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is an exam-objectives overview for the Terraform Associate 004 exam. It only names remote backends (s3, azurerm, gcs), state locking and state migration in a single bullet list without teaching how to configure or use them. It is too shallow for an advanced learner and targets a different exam version."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is an exam-objectives overview for the Terraform Associate 004 exam. It only names remote backends (s3, azurerm, gcs), state locking and state migration in a single bullet list without teaching how to configure or use them. It is too shallow for an advanced learner and targets a different exam version."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "This lesson outlines the scope of the HashiCorp Certified: Terraform Associate exam (0.0.4). Below is a concise, SEO-friendly breakdown of the eight exam objectives and the specific skills you should practice. Each objective includes what you must understand and practical examples or commands to try. Later lessons will deep-dive into each domain with hands-on labs and demonstrations. Summary table of exam objectives Core Terraform commands - Infrastructure as Code Fundamentals - Know the IaC benefits (automation, consistency, reviewability) and differences between imperative and declarative approaches. - Understand Terraform\u2019s position in a multi-cloud environment and how providers map to cloud APIs. - Terraform Fundamentals - Learn provider configuration, resource syntax, attributes, and the role of data sources. - Grasp the basics of state: what it stores, why it\u2019s necessary, and potential risks if mishandled. - Core Terraform Workflow - Practice the day-to-day flow (init \u2192 plan \u2192 apply \u2192 destroy) and how state and backends affect that workflow. - Understand plan vs apply and how to interpret diffs and dependency graphs. - Configuration (largest exam area) - Expect questions on: - Resource blocks, data sources, and arguments - Input variables and variable types - Outputs and how to reference them - Built-in functions and interpolation - Explicit dependencies, count, for_each, and resource lifecycle rules - Handling sensitive values (using sensitive flag, environment variables, and avoiding secrets in state) - Hands-on: modularize code, use input validations, and test variable scoping. - Modules - Know how to create reusable modules, consume modules from"
+  },
+  {
+   "index": 4,
+   "url": "https://krausen.io/course/hashicorp-certified-terraform-associate-004-practice-exams",
+   "url_canonical": "https://krausen.io/course/hashicorp-certified-terraform-associate-004-practice-exams",
+   "title": "HashiCorp Certified Terraform Associate 004 \u2013 Practice Exams",
+   "snippet": "Use state effectively -- local vs remote backends, locking, drift detection, refresh-only, moved/removed blocks; Work with configuration & language",
+   "domain": "krausen.io",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Remote backends and state locking advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 502,
+   "rerank_score": 0.59372765,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing page advertising a paid practice-exam course for TA-004. It teaches nothing about remote backends, state locking or state migration, and the practice questions sit behind enrollment rather than on the page."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a marketing page advertising a paid practice-exam course for TA-004. It teaches nothing about remote backends, state locking or state migration, and the practice questions sit behind enrollment rather than on the page."
+   },
+   "reached": "vetted",
+   "outline": [
+    "HashiCorp Certified: Terraform Associate 004 Exam Prep Course"
+   ],
+   "excerpt": "HashiCorp Certified: Terraform Associate 004 Exam Prep Course The complete Terraform Associate (TA-004) training course - lectures, hands-on labs, quizzes, and full practice exams View Course Terraform Associate 004 Certification Practice Exams - Almost 350 Realistic Questions with Detailed Explanations + Links What You'll Get A comprehensive, hands-on learning experience designed to build real skills. Looking for Terraform Associate 004 practice exams that feel like the real test? This course delivers almost 350 expertly crafted questions, mapped one-to-one to the Terraform Associate (TA-004) objectives, including Terraform 1.12 and HCP Terraform topics. You'll identify gaps fast, learn the \"why\" behind each answer, and build the confidence to pass. I'm Bryan -- a HashiCorp Ambassador, Authorized Terraform Trainer, and instructor with 200k+ learners. I specialize in simplifying complex tools with real-world examples and hands-on labs. My practice exams are known for accuracy, clarity, and helpful explanations that teach -- not just test. Q: Is this course aligned to Terraform Associate 004 (TA-004)? A: Yes. The questions and coverage map directly to the TA-004 objectives, including Terraform 1.12 and HCP Terraform topics. Q: What are the key differences between the Terraform 003 and 004 exams? A: The key differences include four new topics, tests on Terraform version 1.12, and new HCP Terraform content. Q: Does this include HCP Terraform (workspaces, projects, policies, drift)? A: Yes -- HCP Terraform collaboration, governance, variable sets, projects, run triggers, policy enforcement, and drift detection are all covered. Q: Are these exam dumps? A: No. These are original,"
+  },
+  {
+   "index": 5,
+   "url": "https://www.udemy.com/course/terraform-associate-0034-aws-edition-in-english",
+   "url_canonical": "https://udemy.com/course/terraform-associate-0034-aws-edition-in-english",
+   "title": "HashiCorp Certified: Terraform Associate 004-AWS Edition - Udemy",
+   "snippet": "Prepare for the HashiCorp Certified: Terraform Associate (003) exam with hands-on AWS-based labs and real-world practice. Learn how state locking with DynamoDB",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Remote backends and state locking advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5999311,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://courseflix.net/course/hashicorp-certified-terraform-associate-2023",
+   "url_canonical": "https://courseflix.net/course/hashicorp-certified-terraform-associate-2023",
+   "title": "HashiCorp Certified: Terraform Associate 2023 \u2014 Online Course",
+   "snippet": "Terraform Associate 2023 is a 93-lesson 11 hours 57 minutes self-paced course by Udemy. a deep dive journey into Terraform. Terraform Backends.",
+   "domain": "courseflix.net",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Remote backends and state locking advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.62358373,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "paywall",
+    "detail": "isAccessibleForFree: false"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://devopslearning.medium.com/my-road-to-hashicorp-terraform-associate-22f2e603ea2d",
+   "url_canonical": "https://devopslearning.medium.com/my-road-to-hashicorp-terraform-associate-22f2e603ea2d",
+   "title": "Medium",
+   "snippet": "- local backend(default)\n\n<!--THE END-->\n\n- Remote backend: Check this excellent blog\n\n4: Use of Provider block\n\n- How to declare a provider block\n\n`provider \"aws\" { region = \"us-west-2\" }`\n\nReference:\n\n5: Terraform settings\n\n- How to configure terraform itself, for example specifying the minimum terraform version, for example\n\n`terraform { required_version = \"> 0.12.0\" }`\n\n- You must know the following operator [...] Reference:\n\n- How the output of one module acts as an input for another module. For example, vpc module will act as an input to ec2.\n\n`module \"ec2\" { source = \"./ec2\" my_public_key = \"/tmp/id_rsa.pub\" instance_type = \"t2.micro\" security_group = \"${module.vpc.security_group}\" subnets = \"${module.vpc.public_subnets}\" }`\n\n- You must be aware of the terraform registry and how to find the module.\n\n<!--THE END-->\n\n- How to version your module\n\n3: Difference between the local vs remote backends [...] - Study Guide \u2014 Terraform Associate Certification: \n- Exam Review \u2014 Terraform Associate Certification: \n- Sample Questions \u2014 Terraform Associate Certification: \n\nAdditional Resources\n\nBoth Linux Academy and Pluralsight have a pretty good course if you want to dig deeper into the terraform world.\n\nLinux Academy\n\nDeploying to AWS with Terraform and Ansible: \n\nPluralsight\n\nTerraform \u2014 Getting Started:\n\nTerraform Deep Dive:\n\nTerraform Book\n\nTerraform: Up & Running: Writing Infrastructure as Code",
+   "domain": "devopslearning.medium.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Remote backends and state locking advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36609152,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.366"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://aws.plainenglish.io/terraform-deep-dive-concepts-and-interview-preparation-guide-5b6b250d9172",
+   "url_canonical": "https://aws.plainenglish.io/terraform-deep-dive-concepts-and-interview-preparation-guide-5b6b250d9172",
+   "title": "Medium",
+   "snippet": "Member-only story\n\n# Terraform Deep Dive: Concepts, and Exam Preparation Guide\n\nSouvik Ghosh\n\nTerraform is not just an Infrastructure as Code (IaC) tool \u2014 it is an infrastructure governance framework that enables scalable, reproducible, and secure cloud provisioning across multi-cloud environments.\n\nThis guide consolidates core Terraform concepts, advanced practices, and exam or interview-focused explanations for engineers preparing for mid to senior-level cloud and DevOps roles. [...] ## 1\ufe0f\u20e3 Infrastructure as Code (IaC) with Terraform\n\n## Q1: What is Infrastructure as Code (IaC)?\n\nInfrastructure as Code is the practice of defining and managing infrastructure using machine-readable configuration files rather than manual processes.\n\nTraditionally, infrastructure was provisioned by:\n\n- Clicking through cloud consoles\n- Executing shell scripts\n- Manually configuring servers\n\nThis leads to inconsistency and configuration drift.\n\nIaC solves this by: [...] - Making infrastructure declarative\n- Enabling version control\n- Ensuring repeatability\n- Allowing automated provisioning",
+   "domain": "aws.plainenglish.io",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Remote backends and state locking advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.11142501,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.111"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://brains4cloud.com/en/blog/terraform-associate-practice-exam-guide-to-the-004-exam",
+   "url_canonical": "https://brains4cloud.com/en/blog/terraform-associate-practice-exam-guide-to-the-004-exam",
+   "title": "Terraform Associate practice exam: guide to the 004 exam ...",
+   "snippet": "The HashiCorp Certified: Terraform Associate (version 004) certifies that you understand Infrastructure as Code with Terraform: workflow, providers, state,",
+   "domain": "brains4cloud.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Remote backends and state locking advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5134007,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.513"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://developer.hashicorp.com/terraform/language/state/backends",
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/state/backends",
+   "title": "Backends: State Storage and Locking | Terraform | HashiCorp Developer",
+   "snippet": "When using a non-local backend, Terraform will not persist the state anywhere on disk except in the case of a non-recoverable error where writing the state to the backend failed. This behavior is a major benefit for backends: if sensitive values are in your state, using a remote backend allows you to use Terraform without that state ever being persisted to disk. [...] # State Storage and Locking\n\nBackends are responsible for storing state and providing an API for state locking. State locking is optional.\n\nDespite the state being stored remotely, all Terraform commands such as `terraform console`, the `terraform state` operations, `terraform taint`, and more will continue to work as if the state was local.\n\n## State Storage [...] You can still manually retrieve the state from the remote state using the `terraform state pull` command. This will load your remote state and output it to stdout. You can choose to save that to a file or perform any other operations.\n\nYou can also manually write state with `terraform state push`. This is extremely dangerous and should be avoided if possible. This will overwrite the remote state. This can be used to do manual fixups if necessary.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Remote backends and state locking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 474,
+   "rerank_score": 0.6580885,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Prevent concurrent changes with state locking",
+     "Migrate state between backends and protect sensitive data in state"
+    ],
+    "reason": "Official HashiCorp docs on backend state storage, the sensitive-data benefit of remote backends, state pull/push with lineage/serial protections, and locking support; short and doesn't show configuration of specific backends like S3 or azurerm."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.772; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "State Storage and Locking",
+    "State Storage",
+    "Manual State Pull/Push",
+    "State Locking"
+   ],
+   "excerpt": "State Storage and Locking Backends are responsible for storing state and providing an API for state locking. State locking is optional. Despite the state being stored remotely, all Terraform commands such as terraform console, the terraform state operations, terraform taint, and more will continue to work as if the state was local. State Storage Backends determine where state is stored. For example, the local (default) backend stores state in a local JSON file on disk. The Consul backend stores the state within Consul. Both of these backends happen to provide locking: local via system APIs and Consul via locking APIs. When using a non-local backend, Terraform will not persist the state anywhere on disk except in the case of a non-recoverable error where writing the state to the backend failed. This behavior is a major benefit for backends: if sensitive values are in your state, using a remote backend allows you to use Terraform without that state ever being persisted to disk. In the case of an error persisting the state to the backend, Terraform will write the state locally. This is to prevent data loss. If this happens, the end user must manually push the state to the remote backend once the error is resolved. Manual State Pull/Push You can still manually retrieve the state from the remote state using the terraform state pull command. This will load your remote state and output it to stdout. You can choose to save that to a file or perform any other"
+  },
+  {
+   "index": 11,
+   "url": "https://developer.hashicorp.com/terraform/language/state/remote",
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/state/remote",
+   "title": "State: Remote Storage | Terraform | HashiCorp Developer",
+   "snippet": "For fully-featured remote backends, Terraform can also use state locking to prevent concurrent runs of Terraform against the same state.\n\nHCP Terraform by HashiCorp is a commercial offering that supports an even stronger locking concept that can also detect attempts to create a new plan when an existing plan is already awaiting approval, by queuing Terraform operations in a central location. This allows teams to more easily coordinate and communicate about changes to infrastructure.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Remote backends and state locking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 380,
+   "rerank_score": 0.7587435,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Prevent concurrent changes with state locking"
+    ],
+    "reason": "Official HashiCorp overview of remote state: why to use it, supported stores, sharing outputs via terraform_remote_state, and a brief note on locking and HCP Terraform run queuing. Accurate but short and conceptual, with no backend configuration or migration details, so it is thin for an advanced learner."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.603; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Remote State",
+    "Delegation and Teamwork",
+    "Locking and Teamwork"
+   ],
+   "excerpt": "Remote State By default, Terraform stores state locally in a file named terraform.tfstate. When working with Terraform in a team, use of a local file makes Terraform usage complicated because each user must make sure they always have the latest state data before running Terraform and make sure that nobody else runs Terraform at the same time. With remote state, Terraform writes the state data to a remote data store, which can then be shared between all members of a team. Terraform supports storing state in HCP Terraform, HashiCorp Consul, Amazon S3, Azure Blob Storage, Google Cloud Storage, Alibaba Cloud OSS, and more. Remote state is implemented by a backend or by HCP Terraform, both of which you can configure in your configuration's root module. Delegation and Teamwork Remote state allows you to share output values with other configurations. This allows your infrastructure to be decomposed into smaller components. Put another way, remote state also allows teams to share infrastructure resources in a read-only way without relying on any additional configuration store. For example, a core infrastructure team can handle building the core machines, networking, etc. and can expose some information to other teams to run their own infrastructure. As a more specific example with AWS: you can expose things such as VPC IDs, subnets, NAT instance IDs, etc. through remote state and have other Terraform states consume that. For example usage, see the terraform_remote_state data source. While remote state can be a convenient, built-in mechanism for sharing data between"
+  },
+  {
+   "index": 12,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/cloud/migrate-remote-s3-backend-hcp-terraform",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/cloud/migrate-remote-s3-backend-hcp-terraform",
+   "title": "Migrate state from S3 to HCP Terraform | Terraform | HashiCorp Developer",
+   "snippet": "# Migrate state from S3 to HCP Terraform\n\nTerraform backends define how to perform Terraform operations and where to store Terraform state. Terraform supports multiple remote backends, including AWS S3 for state storage and DynamoDB for state locking to prevent concurrent operations. HCP Terraform also offers both of these features, as well as built-in version control (VCS) integration, remote execution environments for safe and uninterrupted runs, and a private module and provider registry. [...] Using AWS services as a remote backend requires managing disparate services to handle your Terraform state. You need an S3 bucket for state storage, and a DynamoDB instance for state locking. You must manage the security and lifecycle of these resources for each of your Terraform projects. Instead, you can use HCP Terraform for state storage, locking, and remote execution for all of your Terraform projects. [...] Open `main.tf`. The `terraform` block defines the S3 remote backend configuration, instructing Terraform to store your state in the S3 bucket you provisioned in the last step. The configuration also uses the DynamoDB table for state locking.\n\nUpdate the bucket name to the `s3_bucket_name` output value from the previous step.\n\nlearn-terraform-migrate-s3-tfc/main.tf",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Remote backends and state locking",
+   "intent": "official_docs",
+   "resource_type": "interactive",
+   "published_at": "2024-04-22T00:00:00+00:00",
+   "word_count": 2702,
+   "rerank_score": 0.7050753,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "interactive",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Configure remote backends (S3, azurerm, gcs, HCP Terraform)",
+     "Prevent concurrent changes with state locking",
+     "Migrate state between backends and protect sensitive data in state"
+    ],
+    "reason": "Official HashiCorp hands-on tutorial in which the learner configures an S3 backend with DynamoDB locking and encryption, then migrates state, including CLI workspaces, to HCP Terraform via the cloud block. Accurate and step-by-step; the DynamoDB locking approach is somewhat dated now that S3 offers native locking, but it still covers all three objectives directly."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.912; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Migrate state from S3 to HCP Terraform",
+    "Prerequisites",
+    "Create variable set for AWS credentials",
+    "Create resources for S3 remote backend",
+    "Clone example repository",
+    "Update and review Terraform configuration",
+    "Deploy EC2 instance",
+    "Verify EC2 instance",
+    "Deploy development EC2 instance",
+    "Replace remote backend with HCP Terraform",
+    "Login to HCP Terraform",
+    "Migrate existing state to HCP Terraform",
+    "Verify HCP Terraform workspaces",
+    "Assign variable sets to HCP Terraform workspaces",
+    "Start and apply plan in workspaces",
+    "Start and apply plan in dev workspace",
+    "Clean up resources",
+    "Delete S3 remote state resources",
+    "Next steps"
+   ],
+   "excerpt": "Migrate state from S3 to HCP Terraform Terraform backends define how to perform Terraform operations and where to store Terraform state. Terraform supports multiple remote backends, including AWS S3 for state storage and DynamoDB for state locking to prevent concurrent operations. HCP Terraform also offers both of these features, as well as built-in version control (VCS) integration, remote execution environments for safe and uninterrupted runs, and a private module and provider registry. In this tutorial, you will migrate state from S3 to HCP Terraform. To do so, you will initially use an AWS S3 bucket to store your state, and then migrate your state to HCP Terraform. Finally, you will trigger a plan and apply through HCP Terraform. Prerequisites This tutorial assumes that you are familiar with the Terraform and HCP Terraform plan and apply workflows. If you are new to Terraform itself, refer first to the Getting Started tutorials. If you are new to HCP Terraform, refer to the Get Started - HCP Terraform tutorials. For this tutorial, you will need: - the Terraform v1.1.0+ CLI installed locally. - an HCP Terraform account. - an AWS account with AWS Credentials configured for use with Terraform. Create variable set for AWS credentials You will need to configure your HCP Terraform workspace with AWS provider credentials for provider authentication. The most convenient way to do so is with an HCP Terraform variable set, which allows you to centrally manage provider credentials and reuse them across workspaces. If you do not have"
+  },
+  {
+   "index": 13,
+   "url": "https://developer.hashicorp.com/terraform/language/backend",
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/backend",
+   "title": "Backend block configuration overview | Terraform | HashiCorp Developer",
+   "snippet": "### Backend types\n\nTerraform ships with several built-in backend types. Some backends function as remote disks for state files, while others support locking the state during Terraform operations to prevent conflicts and inconsistencies. You cannot load additional backends as plugins.\n\nSpecify the backend type as the `backend` block label. The following example instructs Terraform to use a remote backend: [...] The local backend configuration is different and entirely separate from the `terraform.tfstate` file that contains state data about your real-world infrastructure. Terraform stores the `terraform.tfstate` file in your remote backend.\n\nWhen you change backends, Terraform gives you the option to migrate your state to the new backend. This lets you adopt backends without losing any existing state. [...] Backends store state in a remote service, which allows multiple people to access it. Accessing remote state generally requires access credentials, since state data contains extremely sensitive information.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Remote backends and state locking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 1521,
+   "rerank_score": 0.6450534,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Configure remote backends (S3, azurerm, gcs, HCP Terraform)",
+     "Migrate state between backends and protect sensitive data in state"
+    ],
+    "reason": "The official HashiCorp docs cover backend block definition, limitations, credentials and sensitive data, partial configuration (with an S3 example), and changing backends with state migration. State locking is only mentioned in passing, and there are no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Backend block configuration overview",
+    "Overview",
+    "Define a backend block",
+    "Default backend",
+    "Backend types",
+    "Backend arguments",
+    "Credentials and sensitive data",
+    "Initialize the backend",
+    "Partial configuration",
+    "File",
+    "Command-line key/value pairs",
+    "Change configuration",
+    "Remove a backend configuration"
+   ],
+   "excerpt": "Backend block configuration overview This topic provides an overview of how to configure the backend block in your Terraform configuration. The backend defines where Terraform stores its state data files. Overview Terraform uses persisted state data to keep track of the resources it manages. You can either integrate with HCP Terraform to store state data or define a backend block to store state in a remote object. This lets multiple people access the state data and work together on that collection of infrastructure resources. Define a backend block Do not configure a backend when connecting your configuration to workspaces in HCP Terraform or Terraform Enterprise. These systems automatically manage state in the workspaces associated with your configuration. If your configuration includes a cloud block, it cannot include a backend block. To configure a backend, add a nested backend block within the top-level terraform block. The following example configures the remote backend. terraform { backend \"remote\" { organization = \"example_corp\" workspaces { name = \"my-app-prod\" } } } There are some important limitations on backend configuration: - A configuration can only provide one backend block. - A backend block cannot refer to named values (like input variables, locals, or data source attributes). - You cannot reference values declared within backend blocks elsewhere in the configuration. Refer to References to Resource Attributes for more details. Default backend Terraform uses a backend called local by default. The local backend type stores state as a local file on disk. Backend types Terraform ships with"
+  },
+  {
+   "index": 14,
+   "url": "https://developer.hashicorp.com/terraform/language/backend/oci",
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/backend/oci",
+   "title": "Backend Type: oci | Terraform | HashiCorp Developer",
+   "snippet": "# oci\n\nThe oci backend stores the Terraform state file in Oracle Cloud Infrastructure (OCI) Object Storage, allowing multiple users to collaborate using a shared remote state and benefit from features such as state locking and workspaces.\n\n> \u26a0\ufe0f Warning: It is highly recommended that you enable Bucket Versioning on the object storage bucket to allow for state recovery in the case of accidental deletions and human error.\n\n## Example Configuration [...] ## State Locking\n\n The oci backend supports state locking by leveraging the `If-None-Match: ` header capability of OCI Object Storage.\n When a user initiates a `terraform plan/apply/destroy`, the backend creates a lock object in the same bucket as the state file.\n For example, the lock file for the `development` workspace would be stored at: `tf-state-env/development/path/to/my/key.lock` [...] This locking mechanism helps prevent concurrent operations on the same state file, reducing the risk of corruption or conflicting changes.\n\n## Permissions Required\n\n### OCI Object Storage Bucket Permissions\n\nTerraform requires the following OCI IAM permissions on the target backend bucket to manage the state file and associated lock files:",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Remote backends and state locking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 1104,
+   "rerank_score": 0.61779,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Prevent concurrent changes with state locking",
+     "Migrate state between backends and protect sensitive data in state"
+    ],
+    "reason": "Official HashiCorp reference for the OCI backend, covering example config, workspace state paths, lock-object locking, permissions, terraform_remote_state, credentials hygiene and encryption. OCI is not one of the exam's listed backends (S3, azurerm, gcs, HCP Terraform), so it's useful but peripheral, and it has no exercises."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.685; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "oci",
+    "Example Configuration",
+    "State Storage",
+    "State Locking",
+    "Permissions Required",
+    "OCI Object Storage Bucket Permissions",
+    "OCI IAM Policy Reference",
+    "Data Source Configuration",
+    "Configuration",
+    "Credentials and Shared Configuration",
+    "Attribute reference",
+    "Required Properties",
+    "Optional Properties",
+    "\ud83d\udd27 Setting Backend Configuration via Environment Variables",
+    "\ud83e\udde9 Supported Environment Variable Prefixes (in order of priority):",
+    "Custom encryption key"
+   ],
+   "excerpt": "oci The oci backend stores the Terraform state file in Oracle Cloud Infrastructure (OCI) Object Storage, allowing multiple users to collaborate using a shared remote state and benefit from features such as state locking and workspaces. \u26a0\ufe0f Warning: It is highly recommended that you enable Bucket Versioning on the object storage bucket to allow for state recovery in the case of accidental deletions and human error. Example Configuration terraform { backend \"oci\" { # Required bucket = \"mybucket\" namespace = \"my-namespace\" # Optional tenancy_ocid = \"ocid1.tenancy.oc1..xxxxxxx\" user_ocid = \"ocid1.user.oc1..xxxxxxxx\" fingerprint = \"xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx\" private_key_path = \"~/.oci/oci_api_key.pem\" region = \"us-ashburn-1\" key = \"path/to/my/key\" workspace_key_prefix = \"envs/\" kms_key_id = \"ocid1.key.oc1.iad.xxxxxxxxxxxxxx\" auth = \"APIKey\" config_file_profile = \"DEFAULT\" } } This assumes we have a bucket created called mybucket. The Terraform state is written to the key path/to/my/key. Note that for the access credentials we recommend using a partial configuration. State Storage The oci backend stores Terraform state files in Oracle Cloud Infrastructure (OCI) Object Storage at the path defined by the key parameter, inside the bucket specified by the bucket parameter. Using the example shown above, the state file would be stored at: path/to/my/key in the bucket mybucket. When using Terraform workspaces, the state for the default workspace is stored exactly at the path described above. For non-default workspaces, the state is stored using the following path format: <workspace_key_prefix>/<workspace_name>/<key> - The default workspace_key_prefix is tf-state-env, but it can be customized using the workspace_key_prefix backend parameter. - For example, with workspace development, the state would"
+  },
+  {
+   "index": 15,
+   "url": "https://developer.hashicorp.com/terraform/language/state/locking",
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/state/locking",
+   "title": "State: Locking | Terraform | HashiCorp Developer",
+   "snippet": "If acquiring the lock takes longer than expected, Terraform outputs a status message. If Terraform does not output a message, state locking is still occurring if your backend supports it.\n\nNot all backends support locking. The documentation for each backend includes details on whether it supports locking or not.\n\n## Force Unlock\n\nTerraform has a force-unlock command to manually unlock the state if unlocking failed. [...] Configuration Language\n Get started(opens in new tab)\n Meta-arguments\n + Overview\n  + Purpose\n  + Manage state in remote backends\n  + Refactor state\n  + Remove a resource from state\n  + Locking\n  + Workspaces\n  + Remote state\n  + removed block reference\n  + moved block reference\n ### UPGRADE\n Upgrading to Terraform v1.17\n v1.x compatibility promises\n ### REFERENCE\n Style guide\n Internals [...] # State Locking\n\nIf supported by your backend, Terraform will lock your state for all operations that could write state. This prevents others from acquiring the lock and potentially corrupting your state.\n\nState locking happens automatically on all operations that could write state. You do not see any message that it happens. If state locking fails, Terraform does not continue. You can disable state locking for most commands with the `-lock=false` flag, but we do not recommend it.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Remote backends and state locking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 218,
+   "rerank_score": 0.6257817,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "218 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "State Locking",
+    "Force Unlock"
+   ],
+   "excerpt": "State Locking If supported by your backend, Terraform will lock your state for all operations that could write state. This prevents others from acquiring the lock and potentially corrupting your state. State locking happens automatically on all operations that could write state. You do not see any message that it happens. If state locking fails, Terraform does not continue. You can disable state locking for most commands with the -lock=false flag, but we do not recommend it. If acquiring the lock takes longer than expected, Terraform outputs a status message. If Terraform does not output a message, state locking is still occurring if your backend supports it. Not all backends support locking. The documentation for each backend includes details on whether it supports locking or not. Force Unlock Terraform has a force-unlock command to manually unlock the state if unlocking failed. Be very careful with this command. If you unlock the state when someone else is holding the lock it could cause multiple writers. Force unlock should only be used to unlock your own lock in the situation where automatic unlocking failed. To protect you, the force-unlock command requires a unique lock ID. Terraform will output this lock ID if unlocking fails. This lock ID acts as a nonce, ensuring that locks and unlocks target the correct lock."
+  },
+  {
+   "index": 16,
+   "url": "https://developer.hashicorp.com/terraform/language/backend/http",
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/backend/http",
+   "title": "Backend Type: http | Terraform | HashiCorp Developer",
+   "snippet": "This backend optionally supports state locking. When locking support is enabled it will use LOCK and UNLOCK requests providing the lock info in the body. The endpoint should return a 423: Locked or 409: Conflict with the holding lock info when it's already taken, 200: OK for success. Any other status will be considered an error. The ID of the holding lock info will be added as a query parameter to state updates requests.\n\n## Example Usage [...] ## Example Usage\n\n`terraform { backend \"http\" { address = \" lock_address = \" unlock_address = \" } }`\n\n## Data Source Configuration\n\n`data \"terraform_remote_state\" \"foo\" { backend = \"http\" config = { address = \" } }`\n\n## Configuration Variables [...] - `address` / `TF_HTTP_ADDRESS` - (Required) The address of the REST endpoint\n- `update_method` / `TF_HTTP_UPDATE_METHOD` - (Optional) HTTP method to use when updating state. Defaults to `POST`.\n- `lock_address` / `TF_HTTP_LOCK_ADDRESS` - (Optional) The address of the lock REST endpoint. Defaults to disabled.\n- `lock_method` / `TF_HTTP_LOCK_METHOD` - (Optional) The HTTP method to use when locking. Defaults to `LOCK`.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Remote backends and state locking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 448,
+   "rerank_score": 0.560566,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Prevent concurrent changes with state locking"
+    ],
+    "reason": "Official reference for the http backend, which is not one of the listed backends (S3, azurerm, gcs, HCP Terraform). It explains the optional LOCK/UNLOCK locking mechanism and warns about credentials leaking into .terraform and plan files, so it is useful but partial for the domain."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.668; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "http",
+    "Example Usage",
+    "Data Source Configuration",
+    "Configuration Variables"
+   ],
+   "excerpt": "http Stores the state using a simple REST client. State will be fetched via GET, updated via POST, and purged with DELETE. The method used for updating is configurable. This backend optionally supports state locking. When locking support is enabled it will use LOCK and UNLOCK requests providing the lock info in the body. The endpoint should return a 423: Locked or 409: Conflict with the holding lock info when it's already taken, 200: OK for success. Any other status will be considered an error. The ID of the holding lock info will be added as a query parameter to state updates requests. Example Usage terraform { backend \"http\" { address = \"http://myrest.api.com/foo\" lock_address = \"http://myrest.api.com/foo\" unlock_address = \"http://myrest.api.com/foo\" } } Data Source Configuration data \"terraform_remote_state\" \"foo\" { backend = \"http\" config = { address = \"http://my.rest.api.com\" } } Configuration Variables Warning: We recommend using environment variables to supply credentials and other sensitive data. If you use -backend-config or hardcode these values directly in your configuration, Terraform will include these values in both the .terraform subdirectory and in plan files. Refer to Credentials and Sensitive Data for details. The following configuration options / environment variables are supported: - address / TF_HTTP_ADDRESS - (Required) The address of the REST endpoint - update_method / TF_HTTP_UPDATE_METHOD - (Optional) HTTP method to use when updating state. Defaults to POST. - lock_address / TF_HTTP_LOCK_ADDRESS - (Optional) The address of the lock REST endpoint. Defaults to disabled. - lock_method / TF_HTTP_LOCK_METHOD - (Optional) The HTTP method"
+  },
+  {
+   "index": 17,
+   "url": "https://developer.hashicorp.com/terraform/cdktf/concepts/remote-backends",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cdktf/concepts/remote-backends",
+   "title": "Remote Backends - CDK for Terraform | Terraform | HashiCorp Developer",
+   "snippet": "By default, `cdktf init` will configure a HCP Terraform workspace and a corresponding remote backend to store state for the new project. If you run `cdktf init --local` to configure your new project to use a local backend to store state, you can still migrate the state to a remote backend later.\n\nYou can configure your CDK for Terraform (CDKTF) remote backend to be HCP Terraform, another Terraform supported backend, or a custom location.\n\n## When to Use Remote Backends [...] Remote state makes it easier for teams to work together because all members have access to the latest state data in the remote store. It also allows you to share output values with other configurations, allowing groups to share infrastructure resources. For example, a core infrastructure team can handle building the core machines and then expose some information that other teams can use for their own infrastructure.\n\n## Define Remote Backends [...] # Remote Backends\n\nDeprecation announcement\n\nThe Cloud Development Kit for Terraform is deprecated as of December 10, 2025. HashiCorp no longer supports or maintains the Cloud Development Kit for Terraform.\n\nTerraform stores state about managed infrastructure to map real-world resources to the configuration, keep track of metadata, and improve performance. Terraform stores this state in a local file by default, but you can also use a Terraform remote backend to store state remotely.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Remote backends and state locking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-12-10T00:00:00+00:00",
+   "word_count": 825,
+   "rerank_score": 0.6257817,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Configure remote backends (S3, azurerm, gcs, HCP Terraform)",
+     "Migrate state between backends and protect sensitive data in state"
+    ],
+    "reason": "Official HashiCorp docs on remote backends, but written for CDKTF (TypeScript classes like CloudBackend, cdktf diff --migrate-state) rather than the HCL configuration the Terraform Associate exam tests. It touches backend configuration and migration but says nothing about state locking or sensitive data in state."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.688; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Remote Backends",
+    "When to Use Remote Backends",
+    "Define Remote Backends",
+    "Initialize Remote Backends",
+    "Migrate Local State Storage to Remote",
+    "Supported Backends",
+    "Escape Hatches"
+   ],
+   "excerpt": "Remote Backends Terraform stores state about managed infrastructure to map real-world resources to the configuration, keep track of metadata, and improve performance. Terraform stores this state in a local file by default, but you can also use a Terraform remote backend to store state remotely. By default, cdktf init will configure a HCP Terraform workspace and a corresponding remote backend to store state for the new project. If you run cdktf init --local to configure your new project to use a local backend to store state, you can still migrate the state to a remote backend later. You can configure your CDK for Terraform (CDKTF) remote backend to be HCP Terraform, another Terraform supported backend, or a custom location. When to Use Remote Backends Consider using a remote backend when multiple individuals or teams need access to your infrastructure state data. Remote state makes it easier for teams to work together because all members have access to the latest state data in the remote store. It also allows you to share output values with other configurations, allowing groups to share infrastructure resources. For example, a core infrastructure team can handle building the core machines and then expose some information that other teams can use for their own infrastructure. Define Remote Backends You can define a JSON configuration for a remote backend with a TerraformBackend subclass or a JSON configuration file. The following example uses the TerraformBackend subclass CloudBackend. import { Construct } from \"constructs\"; import { CloudBackend, TerraformStack, TerraformOutput, NamedCloudWorkspace,"
+  },
+  {
+   "index": 18,
+   "url": "https://developer.hashicorp.com/terraform/language/backend/oss",
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/backend/oss",
+   "title": "Backend Type: oss | Terraform | HashiCorp Developer",
+   "snippet": "This assumes we have a OSS Bucket created called `bucket-for-terraform-state`, a OTS Instance called `terraform-remote` and a OTS TableStore called `statelock`. The Terraform state will be written into the file `path/mystate/version-1.tfstate`. The `TableStore` must have a primary key named `LockID` of type `String`.\n\n## Data Source Configuration\n\nTo make use of the OSS remote state in another configuration, use the `terraform_remote_state` data source. [...] # OSS\n\nStores the state as a given key in a given bucket on Stores Alibaba Cloud OSS. This backend also supports state locking and consistency checking via Alibaba Cloud Table Store, which can be enabled by setting the `tablestore_table` field to an existing TableStore table name.\n\nThis backend supports state locking via TableStore.\n\nNote: The OSS backend is available from terraform version 0.12.2.\n\n## Example Configuration [...] - `tablestore_instance_name` - (Optional) Specifies the name of an instance that `TableStore` belongs to. By default, Terraform parses the name from `tablestore_endpoint`. You should set the access URL explicitly when the `tablestore` endpoint is a VPC access URL.\n- `tablestore_table` - (Optional) A TableStore table for state locking and consistency. The table must have a primary key named `LockID` of type `String`.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Remote backends and state locking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 1013,
+   "rerank_score": 0.5550741,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Prevent concurrent changes with state locking"
+    ],
+    "reason": "Official HashiCorp reference for the Alibaba OSS backend, with an example configuration, TableStore-based state locking, terraform_remote_state usage and a warning to keep credentials out of .terraform and plan files. It is accurate but covers a niche backend outside the exam's listed S3, azurerm, gcs and HCP Terraform, so it is only partial background for the domain."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "OSS",
+    "Example Configuration",
+    "Data Source Configuration",
+    "Configuration Variables"
+   ],
+   "excerpt": "OSS Stores the state as a given key in a given bucket on Stores Alibaba Cloud OSS. This backend also supports state locking and consistency checking via Alibaba Cloud Table Store, which can be enabled by setting the tablestore_table field to an existing TableStore table name. This backend supports state locking via TableStore. Note: The OSS backend is available from terraform version 0.12.2. Example Configuration terraform { backend \"oss\" { bucket = \"bucket-for-terraform-state\" prefix = \"path/mystate\" key = \"version-1.tfstate\" region = \"cn-beijing\" tablestore_endpoint = \"https://terraform-remote.cn-hangzhou.ots.aliyuncs.com\" tablestore_table = \"statelock\" } } This assumes we have a OSS Bucket created called bucket-for-terraform-state, a OTS Instance called terraform-remote and a OTS TableStore called statelock. The Terraform state will be written into the file path/mystate/version-1.tfstate. The TableStore must have a primary key named LockID of type String. Data Source Configuration To make use of the OSS remote state in another configuration, use the terraform_remote_state data source. terraform { backend \"oss\" { bucket = \"remote-state-dns\" prefix = \"mystate/state\" key = \"terraform.tfstate\" region = \"cn-beijing\" } } The terraform_remote_state data source will return all of the root outputs defined in the referenced remote state, an example output might look like: data \"terraform_remote_state\" \"network\" { backend = \"oss\" config = { bucket = \"remote-state-dns\" key = \"terraform.tfstate\" prefix = \"mystate/state\" region = \"cn-beijing\" } outputs = {} workspace = \"default\" } Configuration Variables Warning: We recommend using environment variables to supply credentials and other sensitive data. If you use -backend-config or hardcode these values directly in your"
+  },
+  {
+   "index": 19,
+   "url": "https://developer.hashicorp.com/terraform/language/backend/s3",
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/backend/s3",
+   "title": "Backend Type: s3 | Terraform | HashiCorp Developer",
+   "snippet": "# S3\n\nStores the state as a given key in a given bucket on Amazon S3. This backend also supports state locking which can be enabled by setting the `use_lockfile` argument to `true`.\n\nWarning! It is highly recommended that you enable Bucket Versioning on the S3 bucket to allow for state recovery in the case of accidental deletions and human error.\n\n## Example Configuration [...] Provide the S3 bucket name to Terraform in the S3 backend configuration using the `bucket` argument. Set `use_lockfile` to true to enable state locking. Configure a suitable `workspace_key_prefix` to manage states of workspaces that will be created for this configuration.\n\n### Environment Account Setup\n\nFor the sake of this section, the term \"environment account\" refers to one of the accounts whose contents are managed by Terraform, separate from the administrative account described above. [...] When using workspaces, the state for the `default` workspace is stored at the location described above. Other workspaces are stored using the path `//`. The default workspace key prefix is `env:` and it can be configured using the parameter `workspace_key_prefix`. Using the example above, the state for the workspace `development` would be stored at the path `env:/development/path/to/my/key`.\n\n### State Locking\n\nState locking is an opt-in feature of the S3 backend.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Remote backends and state locking",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.54274267,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.543"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/backend",
+   "url": "https://developer.hashicorp.com/terraform/language/backend",
+   "rank": 1,
+   "final_score": 0.8935,
+   "score_parts": {
+    "rerank": 0.1935,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://developer.hashicorp.com/terraform/language/backend/oss",
+   "url": "https://developer.hashicorp.com/terraform/language/backend/oss",
+   "rank": 2,
+   "final_score": 0.6665,
+   "score_parts": {
+    "rerank": 0.1665,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 3 more resources (minimum 5)"
+ ],
+ "retrieval_errors": []
+}

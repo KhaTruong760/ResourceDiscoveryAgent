@@ -1,0 +1,935 @@
+{
+ "case": "aws-ccp-global-infra-beginner",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "a4beed09-f8c4-4fff-a710-6cf6d7f1dad0",
+  "input": {
+   "certification_id": 101,
+   "certification_slug": "aws-certified-cloud-practitioner",
+   "certification_name": "AWS Certified Cloud Practitioner",
+   "exam_domain_id": 109,
+   "exam_domain_name": "AWS Global Infrastructure: Regions and Availability Zones",
+   "learning_objectives": [
+    "Explain Regions, Availability Zones and edge locations",
+    "Choose a Region by latency, compliance, service availability and cost"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "low",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:19:06.999585Z",
+  "finished_at": "2026-12-03T05:19:22.071402Z",
+  "queries": [
+   {
+    "text": "AWS Certified Cloud Practitioner AWS Global Infrastructure: Regions and Availability Zones for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "AWS Global Infrastructure: Regions and Availability Zones",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 20,
+   "after_rerank": 15,
+   "after_fetch": 13,
+   "after_extract": 11,
+   "after_near_dup": 11,
+   "after_judge": 8,
+   "selected": 4
+  },
+  "rejections": {
+   "https://www.besanttechnologies.com/aws-certified-advanced-networking-specialty-training": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for a paid Advanced Networking Specialty course, full of salary claims and enrollment pitches. It only names Regions, Availability Zones and Edge Locations as syllabus topics and teaches nothing about them."
+   },
+   "https://www.cyfirma.com/research/dead-infrastructure-hijacking-a-complete-and-precisely-bound-threat-assessment": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a security threat report on dead infrastructure hijacking (subdomain takeover, expired domains, S3 bucket squatting). It does not teach AWS Regions, Availability Zones, edge locations or Region selection, and it is far too advanced for a beginner Cloud Practitioner learner."
+   },
+   "https://www.ibmata.org/border-management-technologies-summit-americas-2026": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.ibmata.org/robots.txt"
+   },
+   "https://www.azureprep.com/blog/microsoft-azure-vs-aws-certification": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A career-oriented comparison of Azure and AWS certification programmes (costs, salaries, retake policies), largely promoting the site's own practice exams. It never teaches Regions, Availability Zones, edge locations or Region selection, so it is off-topic for this domain, and some claims (e.g. AZ-900 validity) are questionable."
+   },
+   "https://bminfotrade.com/amazon-web-services": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "https://www.severalclouds.com/events": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.052"
+   },
+   "https://aws.amazon.com/blogs/business-intelligence/chicago-amazon-quick-user-group-meetup-agentic-ai-and-generative-bi-innovation-at-here-technologies": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.050"
+   },
+   "https://aws.amazon.com/uki/cloud-services/aws-events/ai-and-data-conference-2026": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.028"
+   },
+   "https://nairrpilot.org/pilotresources/q/awards": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.021"
+   },
+   "https://s3.amazonaws.com/falextracts/Contract%20Opportunities/datagov/ContractOpportunitiesFullCSV.csv": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.026"
+   },
+   "https://aws.amazon.com/about-aws/global-infrastructure": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.610; already 2 from aws.amazon.com"
+   },
+   "https://docs.aws.amazon.com/pdfs/global-infrastructure/latest/regions/regions-zones.pdf": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.628; already 2 from docs.aws.amazon.com"
+   },
+   "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.758; already 2 from docs.aws.amazon.com"
+   },
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "100 words, need 300"
+   },
+   "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.636; already 2 from docs.aws.amazon.com"
+   }
+  },
+  "selected_urls": [
+   "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+   "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+   "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+   "https://aws.amazon.com/blogs/aws/now-available-geography-information-for-all-aws-regions-and-availability-zones"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 1 more resources (minimum 5)"
+  ],
+  "llm_input_tokens": 49953,
+  "llm_output_tokens": 1859,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.173537,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.besanttechnologies.com/aws-certified-advanced-networking-specialty-training",
+   "url_canonical": "https://besanttechnologies.com/aws-certified-advanced-networking-specialty-training",
+   "title": "AWS Certified Advanced Networking Specialty Training",
+   "snippet": "You will be learning the AWS global infrastructure like Regions, Availability Zones and Edge Locations. Overview of services provided by AWS such as,.",
+   "domain": "besanttechnologies.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner AWS Global Infrastructure: Regions and Availability Zones for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2023-10-07T00:00:00+00:00",
+   "word_count": 3557,
+   "rerank_score": 0.64746445,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing page for a paid Advanced Networking Specialty course, full of salary claims and enrollment pitches. It only names Regions, Availability Zones and Edge Locations as syllabus topics and teaches nothing about them."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for a paid Advanced Networking Specialty course, full of salary claims and enrollment pitches. It only names Regions, Availability Zones and Edge Locations as syllabus topics and teaches nothing about them."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AWS Certified Advanced Networking Specialty Training Course",
+    "About AWS Certified Advanced Networking Specialty Course",
+    "Answer 3 Simple Questions",
+    "Course Syllabus of AWS Certified Advanced Networking Specialty Training",
+    "Cloud Basics",
+    "Introduction to AWS",
+    "Virtual Private Cloud",
+    "EC2",
+    "Storage",
+    "Load balancing and Autoscaling",
+    "Route 53",
+    "Cloud Front",
+    "Learning Objective:",
+    "Hands-on:",
+    "IAM",
+    "Relational Database Service",
+    "DynamoDB",
+    "Monitoring (Cloud Trail & Cloud Watch)",
+    "Cloud Watch",
+    "Application Services",
+    "Design and Architecture",
+    "Looking for Master your Skills? Enroll Now on Triple Course Offer & Start Learning at 24,999!",
+    "Upcoming Batch Schedule for AWS Certified Advanced Networking Specialty Training",
+    "Corporate Training",
+    "Trainer Profile of AWS Certified Advanced Networking Specialty Training",
+    "Build your resume to the latest trend, and get a chance to know our Tie-Up Companies",
+    "AWS Certified Advanced Networking Specialty Exams & Certification",
+    "Group Discount",
+    "Key Features of AWS Certified Advanced Networking Specialty Training",
+    "30+ Hours Course Duration"
+   ],
+   "excerpt": "AWS Certified Advanced Networking Specialty Training Course AWS Certified Advanced Networking Specialty Training Course is designed as a comprehensive package to suit IT professionals operating in the AWS platform. This course will help you to learn the most recent technologies in AWS. This Online course will let you mastery in AWS advanced networking. Our expert trainers will handle this course with more practical sessions through real-time training throughout this course. At the end of this course, you will be able to acquire more proficiency in AWS networking by pursuing the certification through industry best training practices. We offer the best trainers who intend to deliver high-quality knowledge and practical support to every learner who joins in this course. Our mentors will help you to prepare for the AWS Certified Advanced Networking Specialty certification exam. They will extend their support to facilitate proper ideas to clear this certification exam. Once completion of this course, After completing this training course, the AWS Certified advanced networking professionals could earn $1,13,932 on an average and can earn more than $2,01,000 per annum. Make use of this excellent opportunity from Besant Technologies and upgrade yourselves by learning AWS Certified Advanced Networking \u2013 Specialty Training Course. About AWS Certified Advanced Networking Specialty Course AWS Certified Advanced Networking Specialty Training Course designed by experienced IT professionals currently working for leading IT organizations. Our expert professionals will deliver the basic to advanced concepts of AWS networking principles. In this advanced training online course, you will learn how to"
+  },
+  {
+   "index": 1,
+   "url": "https://www.cyfirma.com/research/dead-infrastructure-hijacking-a-complete-and-precisely-bound-threat-assessment",
+   "url_canonical": "https://cyfirma.com/research/dead-infrastructure-hijacking-a-complete-and-precisely-bound-threat-assessment",
+   "title": "DEAD INFRASTRUCTURE HIJACKING - A COMPLETE AND PRECISELY BOUND THREAT ASSESSMENT - CYFIRMA",
+   "snippet": "The most significant structural mitigation introduced to date is AWS\u2019s Account Regional Namespace feature, launched March 12, 2026, which eliminates the bucket squatting attack surface for new S3 infrastructure. It does not retroactively protect existing buckets, Terraform support is pending, and adoption is opt-in unless enforced through Service Control Policies. [...] AWS Account Regional Namespaces\n\nOn March 12, 2026, AWS introduced Account Regional Namespaces for S3 general-purpose buckets. The naming convention follows the format -, producing bucket names such as [...] The \u2013bucket-namespace account-regional parameter is confirmed across the official AWS announcement and multiple independent technical analyses as of this writing. As this feature was launched on March 12, 2026, the same date as this report, practitioners should verify current CLI syntax against the AWS S3 API CreateBucket documentation before implementation. Launch-day documentation is most subject to revision.",
+   "domain": "cyfirma.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner AWS Global Infrastructure: Regions and Availability Zones for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-03-24T00:00:00+00:00",
+   "word_count": 4947,
+   "rerank_score": 0.07887636,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "too_hard",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a security threat report on dead infrastructure hijacking (subdomain takeover, expired domains, S3 bucket squatting). It does not teach AWS Regions, Availability Zones, edge locations or Region selection, and it is far too advanced for a beginner Cloud Practitioner learner."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a security threat report on dead infrastructure hijacking (subdomain takeover, expired domains, S3 bucket squatting). It does not teach AWS Regions, Availability Zones, edge locations or Region selection, and it is far too advanced for a beginner Cloud Practitioner learner."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Dead Infrastructure Hijacking (DIH) is the exploitation of residual trust relationships that survive after digital infrastructure has been decommissioned, migrated, or abandoned. When an organization retires a service, domain, cloud storage bucket, or SaaS integration, the endpoints frequently remain trusted by live systems long after the service has gone. An attacker who reclaims one of those endpoints inherits that trust without exploiting a single vulnerability, bypassing any authentication control, or generating any intrusion alert. This report documents three confirmed attack variants: subdomain takeover via unclaimed SaaS CNAME records, expired domain registration, and cloud storage bucket squatting. Each operates through a distinct exploitation mode, passive data collection, elicitation of credentials or session cookies, or active supply chain compromise with different attacker capability requirements, impact ceilings, and defensive responses. Treating them as interchangeable produces a remediation framework that addresses the wrong scenarios. Two DNS security controls are routinely and incorrectly credited with protecting against this threat. CAA records do not protect against SaaS CNAME subdomain takeover because the SaaS platform provisions TLS certificates automatically, bypassing any certificate issuance controls the organization has configured. DNSSEC does not protect against any DIH variant because DIH does not involve the modification of DNS records in transit; the attacker claims the resource a DNS record correctly points to, and DNSSEC signs that misdirection faithfully. The most significant structural mitigation introduced to date is AWS\u2019s Account Regional Namespace feature, launched March 12, 2026, which eliminates the bucket squatting attack surface for new S3 infrastructure. It does not"
+  },
+  {
+   "index": 2,
+   "url": "https://www.ibmata.org/border-management-technologies-summit-americas-2026",
+   "url_canonical": "https://ibmata.org/border-management-technologies-summit-americas-2026",
+   "title": "Border Management & Technologies Summit AMERICAS 2026 \u2023 IBMATA",
+   "snippet": ", Internet of Things (IoT), mobile, security, hybrid, virtual and augmented reality (VR and AR), media, and application development, deployment, and management from 87 Availability Zones (AZs) within 27 geographic regions. Millions of customers, including the fastest-growing startups, largest enterprises, and leading government agencies\u2019 trust AWS to power their infrastructure, become more agile, and lower costs. The AWS cloud is uniquely positioned to provide scalable cost-efficient solutions [...] Skip to content\n\nIBMATA Logo\n\n# Border Management & Technologies Summit AMERICAS 2026\n\n### 10\u201312 March 2026 | Mexico City, Mexico\n\nBorder Management & Technologies Summit AMERICAS 2026admin2026-03-09T02:37:07+00:00\n\nSponsors & Exhibitors\n\nMedia Partners\n\n### IBMATA Border Management & Technologies Summit Americas 2026\n\n### 10\u201312 March 2026 | Mexico City, Mexico [...] #### Please contact us at [[email protected]](/cdn-cgi/l/email-protection#157c7b737a557c77787461743b7a6772).\n\nSUPPPORTING PARTNER\n\nWhy Attend",
+   "domain": "ibmata.org",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner AWS Global Infrastructure: Regions and Availability Zones for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.06254268,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.ibmata.org/robots.txt"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://www.azureprep.com/blog/microsoft-azure-vs-aws-certification",
+   "url_canonical": "https://azureprep.com/blog/microsoft-azure-vs-aws-certification",
+   "title": "Azure vs AWS Certification: A Full Comparison | AzurePrep",
+   "snippet": "Both platforms have tiered certification paths running from foundational to expert level.\n\n### Foundational level\n\n| Aspect | Azure (AZ-900) | AWS (CLF-C02) |\n---\n| Name | Azure Fundamentals | Cloud Practitioner |\n| Duration | 45 minutes | 90 minutes |\n| Questions | 40-60 | 65 |\n| Cost | $99 | $100 |\n| Difficulty | Easy | Easy |\n| Validity | Lifetime | 3 years |\n\nAZ-900 covers:\n\n- Azure architecture concepts\n- Core Azure services\n- Security, privacy, compliance\n- Azure pricing and support [...] CLF-C02 covers:\n\n- AWS Cloud concepts\n- Core AWS services\n- Security and compliance\n- AWS billing and pricing\n\nRecommendation: Either is a good starting point. Pick the one that matches the cloud platform your target employer uses.\n\n### Associate level\n\nAssociate certifications are the first level that employers weigh in hiring decisions.\n\nAdministrator and SysOps: [...] # Microsoft Azure vs AWS Certification: A 2026 Comparison\n\nAzure or AWS is usually the first certification decision a cloud professional makes. This comparison sets the two programmes side by side on exam structure, cost, salary, study resources and career fit.",
+   "domain": "azureprep.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner AWS Global Infrastructure: Regions and Availability Zones for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-09-29T00:00:00+00:00",
+   "word_count": 1653,
+   "rerank_score": 0.19105619,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A career-oriented comparison of Azure and AWS certification programmes (costs, salaries, retake policies), largely promoting the site's own practice exams. It never teaches Regions, Availability Zones, edge locations or Region selection, so it is off-topic for this domain, and some claims (e.g. AZ-900 validity) are questionable."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A career-oriented comparison of Azure and AWS certification programmes (costs, salaries, retake policies), largely promoting the site's own practice exams. It never teaches Regions, Availability Zones, edge locations or Region selection, so it is off-topic for this domain, and some claims (e.g. AZ-900 validity) are questionable."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Microsoft Azure vs AWS Certification: A 2026 Comparison",
+    "The cloud certification market",
+    "Demand for each certification",
+    "Certification paths compared",
+    "Foundational level",
+    "Associate level",
+    "Expert level",
+    "Specialty certifications",
+    "Salaries",
+    "Study resources",
+    "Official resources",
+    "Third-party resources",
+    "Practice exams",
+    "The exams themselves",
+    "Question types",
+    "Exam delivery",
+    "Retake policies",
+    "Which suits your career",
+    "Choose Azure if:",
+    "Choose AWS if:",
+    "Consider both if:",
+    "Keeping a certification current",
+    "Azure renewal",
+    "AWS recertification",
+    "Recommendations by situation",
+    "Career changers",
+    "Experienced IT professionals",
+    "Architects and technical leaders",
+    "The widest range of job options",
+    "Frequently asked questions"
+   ],
+   "excerpt": "Microsoft Azure vs AWS Certification: A 2026 Comparison Azure or AWS is usually the first certification decision a cloud professional makes. This comparison sets the two programmes side by side on exam structure, cost, salary, study resources and career fit. | Aspect | Azure | AWS | Verdict | |---|---|---|---| | Fundamentals exam | $99 | $100 | Similar cost | | Associate exam | $165 | $150 | AWS slightly cheaper | | Expert/Pro exam | $165 | $300 | Azure much cheaper | | Renewal cost | Free | 50% off | Azure wins | | Validity period | 1 year | 3 years | AWS wins | | Free learning | Excellent | Good | Azure wins | | Enterprise demand | Very High | High | Azure strong | | Startup demand | High | Very High | AWS strong | | Learning resources | Microsoft Learn | AWS Skill Builder | Both strong | The cloud certification market Azure and AWS are the two largest cloud providers, and their certification programmes are organised quite differently. Demand for each certification Job posting analysis shows: - AWS certifications: Most requested overall - Azure certifications: Growing faster, especially in enterprises - Multi-cloud skills: Increasingly valued - Specialty certifications: Carry a salary premium Certification paths compared Both platforms have tiered certification paths running from foundational to expert level. Foundational level | Aspect | Azure (AZ-900) | AWS (CLF-C02) | |---|---|---| | Name | Azure Fundamentals | Cloud Practitioner |"
+  },
+  {
+   "index": 4,
+   "url": "https://bminfotrade.com/amazon-web-services",
+   "url_canonical": "https://bminfotrade.com/amazon-web-services",
+   "title": "AWS Consulting and Managed Services | BM Infotrade",
+   "snippet": "B M Infotrade is a trusted AWS partner that helps businesses run more efficiently, get more predictable performance, lower cloud costs, and achieve better business results.\n\nOur team of AWS-certified professionals brings proven knowledge and experience across the entire AWS ecosystem.\n\nWe combine technical skills with practical business insight to:\n\nCloud Practitioner\n\nSolutions Architect [...] ### What the service can cover\n\n- AWS consulting and AWS Partner capabilities\n- AWS architecture and migration planning\n- Landing zones, security and governance\n- Cost, performance and managed AWS operations\n\nMove beyond simple cloud adoption and unlock strategic growth with expert AWS implementation and consultation from B M Infotrade. As a certified AWS Partner, we empower organizations to leverage the full spectrum of cloud innovation for a distinct competitive advantage. [...] AWS Consulting and Managed Cloud Services can include AWS consulting and AWS Partner capabilities, AWS architecture and migration planning, landing zones, security and governance and cost, performance and managed AWS operations. The final scope should follow the organisation\u2019s workloads, risks, users, compliance obligations and operating model rather than a fixed product bundle.",
+   "domain": "bminfotrade.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner AWS Global Infrastructure: Regions and Availability Zones for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15300447,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://www.severalclouds.com/events",
+   "url_canonical": "https://severalclouds.com/events",
+   "title": "Several Clouds | Events",
+   "snippet": "People with laptops\n\n## AWS for Startups Sofia\n\n## 12 March 2026 [...] Unlocking AWS was held as an exclusive, invite-only event designed for technology and business leaders looking to strengthen their cloud journey. Organized by Several Clouds in collaboration with AWS architects and account managers, the program focused on three of the most critical areas for cloud success: migration, operations, and security.  \n  \nThrough expert-led sessions and practical discussions, attendees gained insights into: [...] Artificial Intelligence is becoming a core skill, not just a buzzword. In March, Several Clouds hosted a four-week training program to prepare participants for the AWS Certified AI Practitioner exam. Each week combined theory with practice, helping engineers, students, and business professionals build confidence in applying AI in real-world scenarios.",
+   "domain": "severalclouds.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner AWS Global Infrastructure: Regions and Availability Zones for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.05200422,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.052"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://aws.amazon.com/blogs/business-intelligence/chicago-amazon-quick-user-group-meetup-agentic-ai-and-generative-bi-innovation-at-here-technologies",
+   "url_canonical": "https://aws.amazon.com/blogs/business-intelligence/chicago-amazon-quick-user-group-meetup-agentic-ai-and-generative-bi-innovation-at-here-technologies",
+   "title": "Chicago AWS Quick User Group meetup: Agentic AI and generative BI innovation at HERE Technologies | AWS Business Intelligence Blog",
+   "snippet": "## AWS Business Intelligence Blog\n\n# Chicago AWS Quick User Group meetup: Agentic AI and generative BI innovation at HERE Technologies\n\nMeetup details: March 12, 2026 | Chicago, Illinois [...] In this session, Duane also covered how AWS supports voice and generative AI by providing a complete multimodal AI stack, global low-latency infrastructure, and deep integration with enterprise data and applications. Voice and video data is protected with enterprise encryption and compliance. [...] Also, check out the broader AWS Quick Community. It\u2019s the official one-stop shop for your Quick learning path, with tens of thousands of members, over 600 learning resources, free live online sessions nearly every week, and Quick experts and solution architects ready to answer your questions. As Sr. AWS Quick Community Manager Kristin Mandia stated: \u201cThe Quick Community is about learning together and building connections. It\u2019s where users at any skill level can find help, learn something new,",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner AWS Global Infrastructure: Regions and Availability Zones for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.050018918,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.050"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://aws.amazon.com/uki/cloud-services/aws-events/ai-and-data-conference-2026",
+   "url_canonical": "https://aws.amazon.com/uki/cloud-services/aws-events/ai-and-data-conference-2026",
+   "title": "AWS AI and Data Conference 2026",
+   "snippet": "It caters to both seasoned experts seeking to deepen their knowledge and newcomers eager to understand the fundamentals and applications of these transformative technologies in various industries.The AWS AI and Data Conference is scheduled for 12 March 2026. [...] up\u2014and how Mantle's design and architectural considerations are overcoming those challenges. Next, we'll explore what Mantle means for you as a builder. You'll learn about OpenAI-compatible APIs for easy migration, asynchronous inference for long-running tasks, and practical considerations like inference tiers, quota management, and expanded regional availability. Finally, we'll hear from a customer about real-world experience with open-weight models on Mantle, including their value proposition [...] The event will take place at the Lyrath Convention Centre in Kilkenny, Ireland on 12 March 2026 from approximately 09:00 AM \u2013 5:30 PM. \n\n## Change of Plans?\n\n##### To change or cancel your registration, email us directly at aws-ie-events@amazon.com\n\nContact Us\n\n## Did you find what you were looking for today?\n\nLet us know so we can improve the quality of the content on our pages",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner AWS Global Infrastructure: Regions and Availability Zones for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.028245157,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.028"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://nairrpilot.org/pilotresources/q/awards",
+   "url_canonical": "https://nairrpilot.org/pilotresources/q/awards",
+   "title": "https://nairrpilot.org/pilotresources/q/awards",
+   "snippet": "the industry's overall security posture.\",2025-03-12,2026-03-11,\"Rahman, Sazadur\",\"University of Central Florida\",\"Amazon Web Services\",Cloud,Dollars,37815.48 NAIRR240345,\"NAIRR Classroom\",\"Computer Science\",\"NAIRR Pilot Classroom Request For CIS 5190 Applied Machine Learning at the University of Pennsylvania\",\"CIS 5190 Applied Machine Learning is a course offered at the University of Pennsylvania that equips students with both theoretical and practical expertise in machine learning. Covering [...] would be able to better understand and leverage explicit relationships present in data, which is a critical step towards improving overall LLM reasoning. Our research aims to bridge this gap by training LLMs to break down complex problems into multiple solvable steps.\",2025-03-12,2026-12-30,\"WANG, WEI\",\"University of California, Los Angeles\",\"Amazon Web Services\",Cloud,Dollars,69575.36 NAIRR240443,\"NAIRR Pilot\",\"Chemical Engineering\",\"Navigating Chemical Reaction Space via Deep Learning\",\"This [...] a total of 419,328 SUs from the Indiana JetStream2 GPU cluster to support teaching a graduate course called Foundational Models for Data Science at Old Dominion University in the 2025 Spring semester. The requested infrastructure will support 3 graduate students to finish course projects in 13 weeks. We also request an extension of 4 weeks without GPU to backup and transfer data.\",2025-03-13,2026-03-12,\"Wu, Jian\",\"Old Dominion University\",\"Indiana Jetstream2 GPU\",Cloud,SUs,419328.0",
+   "domain": "nairrpilot.org",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner AWS Global Infrastructure: Regions and Availability Zones for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.020553375,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.021"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://s3.amazonaws.com/falextracts/Contract%20Opportunities/datagov/ContractOpportunitiesFullCSV.csv",
+   "url_canonical": "https://s3.amazonaws.com/falextracts/Contract%20Opportunities/datagov/ContractOpportunitiesFullCSV.csv",
+   "title": "SAM.gov Contract Opportunities full extract - Amazon S3",
+   "snippet": "... Global Logistics Enterprise (EAGLE) programs into a unified, global logistics enterprise. This Request for Information (RFI) is for specific feedback on the",
+   "domain": "s3.amazonaws.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner AWS Global Infrastructure: Regions and Availability Zones for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.026019212,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.026"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+   "url_canonical": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+   "title": "Global Infrastructure Regions & AZs",
+   "snippet": "AWS has the concept of a Region, which is a physical location around the world where we cluster data centers. We call each group of logical data centers an Availability Zone. Each AWS Region consists of a minimum of three, isolated, and physically separate AZs within a geographic area. Unlike other cloud providers, who often define a region as a single data center, the multiple AZ design of every AWS Region offers advantages for customers. Each AZ has independent power, cooling, and physical [...] # Regions and Availability Zones\n\n## AWS Global Infrastructure\n\n### The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions, with announced plans for 7 more Availability Zones and 2 more AWS Regions in the Kingdom of Saudi Arabia, and Chile.\n\n## AWS Infrastructure Offerings\n\n### Regions [...] AWS provides a more extensive global footprint than any other cloud provider, and to support its global footprint and ensure customers are served across the world, AWS opens new Regions rapidly. AWS maintains multiple geographic Regions, including Regions in North America, South America, Europe, China, Asia Pacific, South Africa, and the Middle East.\n\n### Availability Zones",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Global Infrastructure: Regions and Availability Zones",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 950,
+   "rerank_score": 0.7587435,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations"
+    ],
+    "reason": "Official AWS page clearly explaining Regions, AZs, Local Zones and Outposts, plus which services launch in every Region. It does not cover edge locations or guidance on choosing a Region by latency, compliance or cost, and it includes some marketing language."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Regions and Availability Zones",
+    "AWS Global Infrastructure",
+    "The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions, with announced plans for 7 more Availability Zones and 2 more AWS Regions in the Kingdom of Saudi Arabia, and Chile.",
+    "AWS Infrastructure Offerings",
+    "Regions",
+    "Availability Zones",
+    "Local Zones",
+    "AWS Outposts",
+    "Services"
+   ],
+   "excerpt": "Regions and Availability Zones AWS Global Infrastructure The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions, with announced plans for 7 more Availability Zones and 2 more AWS Regions in the Kingdom of Saudi Arabia, and Chile. AWS Infrastructure Offerings Regions AWS has the concept of a Region, which is a physical location around the world where we cluster data centers. We call each group of logical data centers an Availability Zone. Each AWS Region consists of a minimum of three, isolated, and physically separate AZs within a geographic area. Unlike other cloud providers, who often define a region as a single data center, the multiple AZ design of every AWS Region offers advantages for customers. Each AZ has independent power, cooling, and physical security and is connected via redundant, ultra-low-latency networks. AWS customers focused on high availability can design their applications to run in multiple AZs to achieve even greater fault-tolerance. AWS infrastructure Regions meet the highest levels of security, compliance, and data protection. AWS provides a more extensive global footprint than any other cloud provider, and to support its global footprint and ensure customers are served across the world, AWS opens new Regions rapidly. AWS maintains multiple geographic Regions, including Regions in North America, South America, Europe, China, Asia Pacific, South Africa, and the Middle East. Availability Zones An Availability Zone (AZ) is one or more discrete data centers with redundant power, networking, and connectivity in an AWS Region. AZs give customers the ability to operate"
+  },
+  {
+   "index": 11,
+   "url": "https://aws.amazon.com/about-aws/global-infrastructure",
+   "url_canonical": "https://aws.amazon.com/about-aws/global-infrastructure",
+   "title": "Global Infrastructure - AWS",
+   "snippet": "Missing alt text value\n\n## AWS Global Infrastructure\n\n### The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions, with announced plans for 7 more Availability Zones and 2 more AWS Regions in the Kingdom of Saudi Arabia, and Chile.\n\n## The most extensive global cloud infrastructure\n\nlaunched Regions each with multiple Availability Zones\n\n39\n\nAvailability Zones\n\n124\n\nCloudFront POPs and 15 Regional edge caches\n\n750+\n\nLocal Zones & 33 Wavelength Zones for low latency applications [...] AWS global infrastructure is the most secure, reliable, and extensive cloud, providing diverse infrastructure solutions for running your applications anywhere. With three Availability Zones (AZs) per Region and optimized data centers, AWS global infrastructure maximizes resilience, performance, and innovation. With nearly 20 million kilometers of fiber optic cabling, AWS\u2019s global network backbone enables faster data transfer, reduced latency, and enhanced application performance. [...] 46\n\n## What's new in AWS Global Infrastructure\n\n## Benefits of the AWS Global Infrastructure\n\nAWS is architected to be the most secure global cloud infrastructure so that you can build and run your applications with confidence. With each AWS Region consisting of at least three independent, physically separate Availability Zones (AZs), AWS delivers the highest availability and reliability for your applications.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Global Infrastructure: Regions and Availability Zones",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 499,
+   "rerank_score": 0.69870013,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations"
+    ],
+    "reason": "AWS's own marketing overview page giving counts of Regions, AZs and CloudFront POPs and noting that each Region has at least three physically separate AZs. It is mostly promotional, with analyst-report plugs. It never explains how these pieces work or how to choose a Region."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.610; already 2 from aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "AWS Global Infrastructure",
+    "Why AWS Global Infrastructure matters",
+    "AWS Global Infrastructure",
+    "The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions, with announced plans for 7 more Availability Zones and 2 more AWS Regions in the Kingdom of Saudi Arabia, and Chile.",
+    "The most extensive global cloud infrastructure",
+    "What's new in AWS Global Infrastructure",
+    "Benefits of the AWS Global Infrastructure",
+    "Read what industry analysts are saying about AWS Global Infrastructure",
+    "AWS a Leader in 2025 Magic Quadrant for SCPS",
+    "AWS Named a Leader in 2025 IDC MarketScape for Public Cloud Infrastructure as a Service"
+   ],
+   "excerpt": "AWS Global Infrastructure Build your applications with confidence on the most secure, reliable, and extensive global cloud infrastructure Why AWS Global Infrastructure matters AWS global infrastructure is the most secure, reliable, and extensive cloud, providing diverse infrastructure solutions for running your applications anywhere. With three Availability Zones (AZs) per Region and optimized data centers, AWS global infrastructure maximizes resilience, performance, and innovation. With nearly 20 million kilometers of fiber optic cabling, AWS\u2019s global network backbone enables faster data transfer, reduced latency, and enhanced application performance. AWS Global Infrastructure The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions, with announced plans for 7 more Availability Zones and 2 more AWS Regions in the Kingdom of Saudi Arabia, and Chile. The most extensive global cloud infrastructure - launched Regions each with multiple Availability Zones - 39 - Availability Zones - 124 - CloudFront POPs and 15 Regional edge caches - 750+ - Local Zones & 33 Wavelength Zones for low latency applications - 46 What's new in AWS Global Infrastructure Benefits of the AWS Global Infrastructure AWS is architected to be the most secure global cloud infrastructure so that you can build and run your applications with confidence. With each AWS Region consisting of at least three independent, physically separate Availability Zones (AZs), AWS delivers the highest availability and reliability for your applications. AWS provides unmatched scalability with more combined Regions, Availability Zones, and Points of Presence than any other cloud provider. With nearly 20 million kilometers of terrestrial and"
+  },
+  {
+   "index": 12,
+   "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+   "url_canonical": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+   "title": "AWS Regions - AWS Regions and Availability Zones",
+   "snippet": "- US East (N. Virginia)\n- US East (Ohio)\n- US West (N. California)\n- US West (Oregon)\n- Asia Pacific (Mumbai)\n- Asia Pacific (Osaka)\n- Asia Pacific (Seoul)\n- Asia Pacific (Singapore)\n- Asia Pacific (Sydney)\n- Asia Pacific (Tokyo)\n- Canada (Central)\n- Europe (Frankfurt)\n- Europe (Ireland)\n- Europe (London)\n- Europe (Paris)\n- Europe (Stockholm)\n- South America (S\u00e3o Paulo)\n\n###### Regions disabled by default [...] - Africa (Cape Town)\n- Asia Pacific (Hong Kong)\n- Asia Pacific (Hyderabad)\n- Asia Pacific (Jakarta)\n- Asia Pacific (Malaysia)\n- Asia Pacific (Melbourne)\n- Asia Pacific (New Zealand)\n- Asia Pacific (Taipei)\n- Asia Pacific (Thailand)\n- Canada West (Calgary)\n- Europe (Milan)\n- Europe (Spain)\n- Europe (Zurich)\n- Israel (Tel Aviv)\n- Mexico (Central)\n- Middle East (Bahrain)\n- Middle East (UAE)\n\n## View Region information [...] | Code | Name | AZs | Geography | Opt-in status |\n------\n| us-east-1 | US East (N. Virginia) | 6 | United States of America | Not required |\n| us-east-2 | US East (Ohio) | 3 | United States of America | Not required |\n| us-west-1 | US West (N. California) | 3 \u2020 | United States of America | Not required |\n| us-west-2 | US West (Oregon) | 4 | United States of America | Not required |\n| af-south-1 | Africa (Cape Town) | 3 | South Africa | Required |",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Global Infrastructure: Regions and Availability Zones",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 972,
+   "rerank_score": 0.65279555,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a Region by latency, compliance, service availability and cost"
+    ],
+    "reason": "Official AWS docs listing all Regions with AZ counts and opt-in status. They briefly cover choosing a Region by service availability, latency and legal requirements. The page is mostly a reference table and does not explain Availability Zones, edge locations or cost in depth."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Regions",
+    "Account types",
+    "Available AWS Regions",
+    "Opt-in status",
+    "Regions enabled by default",
+    "Regions disabled by default",
+    "View Region information"
+   ],
+   "excerpt": "AWS Regions When you are preparing to deploy a workload, consider which Region or Regions best meet your needs. For example, select a Region that has the AWS services and features that you need. Also, you can lower network latency when you select a Region that is close to the majority of your users. Your account determines the Regions that are available to you. Account types - An AWS account provides multiple Regions so that you can create AWS resources in the locations that meet your requirements. For example, you want to create resources in Europe to be closer to your European customers or to meet legal requirements. - An AWS GovCloud (US) account provides access to the AWS GovCloud (US-West) Region and the AWS GovCloud (US-East) Region. For more information, see AWS GovCloud (US). - An Amazon AWS (China) account provides access to the Beijing and Ningxia Regions only. For more information, see Amazon Web Services in China. You can't describe or access the Regions of one type of account from another. For example, you can't access the AWS GovCloud (US) Regions or the China Regions from an AWS account. For more information about the availability of AWS services by Region for AWS accounts and AWS GovCloud (US) accounts, see AWS Services by Region. Available AWS Regions The geography for a Region is the specific physical location of its infrastructure. This information can help you meet your regulatory, compliance, and operational requirements. There are currently 34 Regions. The following"
+  },
+  {
+   "index": 13,
+   "url": "https://aws.amazon.com/blogs/aws/now-available-geography-information-for-all-aws-regions-and-availability-zones",
+   "url_canonical": "https://aws.amazon.com/blogs/aws/now-available-geography-information-for-all-aws-regions-and-availability-zones",
+   "title": "Detailed geographic information for all AWS Regions and Availability Zones is now available | AWS News Blog",
+   "snippet": "We continue to expand the AWS global infrastructure to meet your business requirements and now have 114 AZs across 36 Regions. We have announced plans to add 12 more AZs and four Regions in New Zealand, Kingdom of Saudi Arabia, Taiwan, and the AWS European Sovereign Cloud. [...] To find the geographic information for your Region, you can visit the AWS Global Infrastructure Regions and Availability Zones page. Once you navigate to this page, you can choose any tab on the map and scroll to the bottom to review the geographic information for each Region. See the following image for an example showing the North America Regions. As would be expected, the infrastructure for the US West (Oregon) Region is located in the United States of America, and the Canada (Central) [...] Geographies for Availability Zones  \nTo find the specific geographic information for an AZ, you can visit the AWS Regions and Availability Zones page in AWS Documentation. Choose the Region you\u2019re interested in and you\u2019ll find a table showing you the geography for that Region. As you see in the following screenshot, the infrastructure of the AZ with AZ ID `use1-az1` is located in Virginia, United States of America.\n\n`use1-az1`\n\nGeographies_AZs\n\nGeographies_AZs",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Global Infrastructure: Regions and Availability Zones",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2025-03-25T00:00:00+00:00",
+   "word_count": 484,
+   "rerank_score": 0.6016175,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a Region by latency, compliance, service availability and cost"
+    ],
+    "reason": "Short AWS News Blog announcement about geographic location info for Regions and AZs. It touches on choosing Regions for data residency and compliance, but it does not explain the core concepts of Regions, AZs or edge locations, and its counts (114 AZs, 36 Regions) will date.}"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS News Blog",
+    "Detailed geographic information for all AWS Regions and Availability Zones is now available"
+   ],
+   "excerpt": "AWS News Blog Detailed geographic information for all AWS Regions and Availability Zones is now available | | Starting today, you can get more granular visibility of geographic location information for AWS Regions and AWS Availability Zones (AZs). This detailed information will help you choose the Regions and AZs that align with your regulatory, compliance, and operational requirements. We continue to expand the AWS global infrastructure to meet your business requirements and now have 114 AZs across 36 Regions. We have announced plans to add 12 more AZs and four Regions in New Zealand, Kingdom of Saudi Arabia, Taiwan, and the AWS European Sovereign Cloud. One of the things we\u2019ve learned from our customers is the need to have more visibility into the specific location of infrastructure within an AWS Region. This is important for customers in highly regulated industries such as the financial industry or gaming, where there are specific requirements for the physical placement of infrastructure. For example, FanDuel, a leading sports gaming company based in the U.S., is scaling into new markets across the U.S. and Canada. They are taking advantage of the improved geographic transparency to make more informed decisions and ensure they\u2019re meeting data residency requirements as they scale their business quickly. Geographies for AWS Regions To find the geographic information for your Region, you can visit the AWS Global Infrastructure Regions and Availability Zones page. Once you navigate to this page, you can choose any tab on the map and scroll to the bottom"
+  },
+  {
+   "index": 14,
+   "url": "https://docs.aws.amazon.com/pdfs/global-infrastructure/latest/regions/regions-zones.pdf",
+   "url_canonical": "https://docs.aws.amazon.com/pdfs/global-infrastructure/latest/regions/regions-zones.pdf",
+   "title": "AWS Regions and Availability Zones - User Guide",
+   "snippet": "The geography for an Availability Zone is the speci\ufb01c physical location of its infrastructure. This information can help you meet your regulatory, compliance, and operational requirements.\nAvailability Zones \u2022 North America \u2022 Africa \u2022 Asia Paci\ufb01c \u2022 Europe \u2022 Middle East \u2022 South America \u2022 Constrained Availability Zones \u2022 Example commands North America The following table lists the Availability Zones in North America. [...] East Region short code Code Region ILC1 il-central-1 Israel (Tel Aviv) MEC1 me-central-1 Middle East (UAE) MES1 me-south-1 Middle East (Bahrain) South America Region short code Code Region SAE1 sa-east-1 South America (S\u00e3o Paulo) Middle East 28 AWS Regions and Availability Zones User Guide Document history for AWS Regions and Availability Zones The following table describes the documentation releases for Regions and Zones. [...] The following diagram illustrates multiple Regions in the AWS Cloud.\nRegions 1 AWS Regions and Availability Zones User Guide For more information, see Regions.\nAvailability Zones Each Region has multiple, independent locations known as Availability Zones. The Availability Zones in a Region are connected through low-latency, high-bandwidth, highly-redundant networking, over dedicated metro \ufb01ber.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Global Infrastructure: Regions and Availability Zones",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6778372,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html",
+   "url_canonical": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html",
+   "title": "AWS Availability Zones - AWS Regions and Availability Zones",
+   "snippet": "| Coming in 2026 | `us-east-1` | Maryland, United States of America |\n| `use2-az1` | `us-east-2` | Ohio, United States of America |\n| `use2-az2` | `us-east-2` | Ohio, United States of America |\n| `use2-az3` | `us-east-2` | Ohio, United States of America |\n| `usw1-az1` | `us-west-1`  \u2020 | California, United States of America |\n| `usw1-az2` | `us-west-1`  \u2020 | California, United States of America |\n| `usw1-az3` | `us-west-1`  \u2020 | California, United States of America | [...] The geography for an Availability Zone is the specific physical location of its\ninfrastructure. This information can help you meet your regulatory, compliance, and\noperational requirements.\n\n###### Availability Zones\n\nNorth America\n\nAfrica\n\nAsia Pacific\n\nEurope\n\nMiddle East\n\nSouth America\n\nConstrained Availability Zones\n\nView Availability Zone information\n\n## North America\n\nThe following table lists the Availability Zones in North America. [...] | `aps2-az3` | `ap-south-2` | India |\n| `apse1-az1` | `ap-southeast-1` | Singapore |\n| `apse1-az2` | `ap-southeast-1` | Singapore |\n| `apse1-az3` | `ap-southeast-1` | Singapore |\n| `apse2-az1` | `ap-southeast-2` | Australia |\n| `apse2-az2` | `ap-southeast-2` | Australia |\n| `apse2-az3` | `ap-southeast-2` | Australia |\n| `apse3-az1` | `ap-southeast-3` | Indonesia |\n| `apse3-az2` | `ap-southeast-3` | Indonesia |\n| `apse3-az3` | `ap-southeast-3` | Indonesia |",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Global Infrastructure: Regions and Availability Zones",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 1307,
+   "rerank_score": 0.5920305,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations"
+    ],
+    "reason": "Official AWS docs on Availability Zones: explains that each Region has at least three AZs, AZ codes vs AZ IDs and constrained AZs, but most of the page is reference tables of AZ IDs by geography. It gives a beginner little conceptual explanation and does not cover edge locations or how to choose a Region."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.628; already 2 from docs.aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "AWS Availability Zones",
+    "Availability Zones",
+    "North America",
+    "Africa",
+    "Asia Pacific",
+    "Europe",
+    "Middle East",
+    "South America",
+    "Constrained Availability Zones",
+    "View Availability Zone information"
+   ],
+   "excerpt": "AWS Availability Zones Each Region has at least three Availability Zones. This helps you to design highly available applications on AWS. The code for an Availability Zone is its Region code followed by a letter identifier. For example, us-east-2a, us-east-2b, and us-east-2c are the Availability Zones in the us-east-2 Region. For accounts created before November 2025, in our oldest Regions, we independently map Availability Zones to codes for each AWS account. For example, the us-east-1a Availability Zone for your account might not be the same physical location as it is in another account. Accounts created starting November 2025, get the same Availability Zones mapped to codes. For more information, see Regions with independently mapped Availability Zones. Each Availability Zone has an AZ ID, which is the same physical location in every AWS account. An AZ ID consists of a Region-specific prefix, followed by -az, followed by a number. For example, euw1-az1, euw1-az2, and euw1-az3 are the AZ IDs for the Availability Zones in the eu-west-1 Region. For more information, see AZ IDs. The geography for an Availability Zone is the specific physical location of its infrastructure. This information can help you meet your regulatory, compliance, and operational requirements. Availability Zones North America The following table lists the Availability Zones in North America. | AZ ID | Region | Geography | |---|---|---| | use1-az1 | us-east-1 | Virginia, United States of America | | use1-az2 | us-east-1 | Virginia, United States of America | | use1-az3 | us-east-1 | Virginia, United"
+  },
+  {
+   "index": 16,
+   "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+   "url_canonical": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+   "title": "AWS Regions and Availability Zones - AWS Regions and Availability Zones",
+   "snippet": "- Each\n  \n  Region is a separate geographic area.\n- Availability Zones are isolated locations within each Region.\n- Local Zones provide you the ability to place resources, such as compute and storage, in multiple locations closer to your end users.\n- Wavelength Zones allow developers to build applications that deliver ultra-low latencies to 5G devices and end users. Wavelength deploys standard AWS compute and storage services to the edge of telecommunication carriers' 5G networks. [...] Each Availability Zone consists of one or more discrete data centers, each with redundant power, networking, and connectivity, and housed in separate facilities. Because they are physically separate, only a single Availability Zone would be affected in the unlikely event of a fire, tornado, or flooding. [...] AWS operates state-of-the-art, highly available data centers. Although rare, failures can occur that affect the availability of resources that are in the same location. For example, if you host all of your EC2 instances in a single Availability Zones and that Availability Zone is affected by a failure, none of your EC2 instances would be available.\n\nFor more information, see AWS Global Infrastructure.\n\n## Regions",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Global Infrastructure: Regions and Availability Zones",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 397,
+   "rerank_score": 0.74961954,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations"
+    ],
+    "reason": "Official AWS docs giving a short, accurate overview of Regions, AZs, Local Zones and Wavelength Zones, including isolation and the multi-AZ best practice. It does not cover edge locations explicitly or how to choose a Region by latency, compliance, service availability or cost, and it is brief."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Regions and Availability Zones",
+    "Regions",
+    "Availability Zones"
+   ],
+   "excerpt": "AWS Regions and Availability Zones AWS services are hosted in multiple locations world-wide. These locations are composed of AWS Regions, Availability Zones, Local Zones, and Wavelength Zones. - Each Region is a separate geographic area. - Availability Zones are isolated locations within each Region. - Local Zones provide you the ability to place resources, such as compute and storage, in multiple locations closer to your end users. - Wavelength Zones allow developers to build applications that deliver ultra-low latencies to 5G devices and end users. Wavelength deploys standard AWS compute and storage services to the edge of telecommunication carriers' 5G networks. AWS operates state-of-the-art, highly available data centers. Although rare, failures can occur that affect the availability of resources that are in the same location. For example, if you host all of your EC2 instances in a single Availability Zones and that Availability Zone is affected by a failure, none of your EC2 instances would be available. For more information, see AWS Global Infrastructure. Regions Each Region is designed to be isolated from the other Regions. This achieves the greatest possible fault tolerance and stability. Most AWS services support regional resources. A regional resource is specific to the Region in which you create it. When you view your AWS resources, you must specify a Region, and then you see only the resources that are tied to that Region. You can replicate some types of resources across Regions, but we don't automatically replicate them for you. The following diagram illustrates multiple"
+  },
+  {
+   "index": 17,
+   "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+   "url_canonical": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+   "title": "Regions and Zones - Amazon Elastic Compute Cloud",
+   "snippet": "Each Region has multiple, isolated locations known as Availability Zones. The code for an Availability Zone is its Region code followed by a letter identifier. For example, `us-east-1a`.\n\nBy launching EC2 instances in multiple Availability Zones, you can protect your applications from the failure of a single location in the Region. [...] - Regions are separate geographic areas.\n- Availability Zones are multiple, isolated locations within each Region.\n- Local Zones provide you with the ability to place resources, such as compute and storage, in multiple locations closer to your end users. [...] The following diagram illustrates multiple Availability Zones in an AWS Region. Availability Zone A and Availability Zone B each have one subnet, and each subnet has EC2 instances. Availability Zone C has no subnets, therefore you can't launch instances into this Availability Zone.\n\nA Region with instances in one Availability Zone.\n\nFor more information, see Virtual private clouds for your EC2 instances.\n\n### Availability Zones by Region",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Global Infrastructure: Regions and Availability Zones",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 1787,
+   "rerank_score": 0.6097339,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations"
+    ],
+    "reason": "Official EC2 docs explaining Regions, AZs, Local Zones, Wavelength Zones and Outposts with codes and fault-tolerance rationale; mentions choosing a Region near customers or for legal requirements only briefly, and drifts into EC2-specific subnet/IP details beyond beginner needs. Edge locations (CloudFront) are not covered."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.758; already 2 from docs.aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Regions and Zones",
+    "Regions",
+    "Available Regions",
+    "Regional endpoints for Amazon EC2",
+    "Availability Zones",
+    "Availability Zones by Region",
+    "Instances in Availability Zones",
+    "Local Zones",
+    "Available Local Zones",
+    "Instances in Local Zones",
+    "Wavelength Zones",
+    "Available Wavelength Zones",
+    "Instances in Wavelength Zones",
+    "AWS Outposts",
+    "Instances on an Outpost",
+    "Volumes on an Outposts rack",
+    "Volumes on an Outposts server"
+   ],
+   "excerpt": "Regions and Zones Amazon EC2 is hosted in multiple locations world-wide. These locations are composed of AWS Regions, Availability Zones, Local Zones, AWS Outposts, and Wavelength Zones. - Regions are separate geographic areas. - Availability Zones are multiple, isolated locations within each Region. - Local Zones provide you with the ability to place resources, such as compute and storage, in multiple locations closer to your end users. - Wavelength Zones provide you with the ability to build applications that deliver ultra-low latencies to 5G devices and end users. Wavelength deploys standard AWS compute and storage services to the edge of telecommunication carriers' 5G networks. - AWS Outposts brings native AWS services, infrastructure, and operating models to virtually any data center, colocation space, or on-premises facility. AWS operates state-of-the-art, highly available data centers. Although rare, failures can occur that affect the availability of instances that are in the same location. If you host all of your instances in a single location that is affected by a failure, none of your instances would be available. For more information, see AWS Global Infrastructure. Regions Each Region is designed to be isolated from the other Regions. This achieves the greatest possible fault tolerance and stability. When you launch an instance, select a Region that puts your instances close to specific customers, or that meets the legal or other requirements that you have. You can launch instances in multiple Regions. When you view your resources, you see only the resources that are tied to the"
+  },
+  {
+   "index": 18,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
+   "title": "Global infrastructure - Overview of Amazon Web Services",
+   "snippet": "The AWS Cloud infrastructure is built around AWS Regions and Availability Zones. An AWS Region is a physical location in the world where we have multiple Availability Zones. Availability Zones consist of one or more discrete data centers, each with redundant power, networking, and connectivity, housed in separate facilities. These Availability Zones offer you the ability to operate production applications and databases that are more highly available, fault tolerant, and scalable than would be [...] than would be possible from a single data center. For the latest information on the AWS Cloud Availability Zones and AWS Regions, refer to AWS Global Infrastructure.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Global Infrastructure: Regions and Availability Zones",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 100,
+   "rerank_score": 0.7185356,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "100 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Global infrastructure"
+   ],
+   "excerpt": "Global infrastructure The AWS Cloud infrastructure is built around AWS Regions and Availability Zones. An AWS Region is a physical location in the world where we have multiple Availability Zones. Availability Zones consist of one or more discrete data centers, each with redundant power, networking, and connectivity, housed in separate facilities. These Availability Zones offer you the ability to operate production applications and databases that are more highly available, fault tolerant, and scalable than would be possible from a single data center. For the latest information on the AWS Cloud Availability Zones and AWS Regions, refer to AWS Global Infrastructure."
+  },
+  {
+   "index": 19,
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html",
+   "title": "Regions, Availability Zones, and Local Zones - Amazon Relational Database Service",
+   "snippet": "# Regions, Availability Zones, and Local Zones\n\nAmazon cloud computing resources are hosted in multiple locations world-wide. These locations are composed of AWS Regions, Availability Zones, and Local Zones. Each AWS Region is a separate geographic area. Each AWS Region has multiple, isolated locations known as Availability Zones.\n\nFor information about finding the Availability Zones for an AWS Region, see Describe your Availability Zones in the Amazon EC2 documentation. [...] When you create a DB instance, you can choose an Availability Zone or have Amazon RDS choose one for you randomly. An Availability Zone is represented by an AWS Region code followed by a letter identifier (for example, `us-east-1a`).\n\nUse the describe-availability-zones Amazon EC2 command as follows to describe the Availability Zones within the specified Region that are enabled for your account.\n\n```\naws ec2 describe-availability-zones --region region-name\n``` [...] ## AWS Regions\n\nEach AWS Region is designed to be isolated from the other AWS Regions. This design achieves the greatest possible fault tolerance and stability.\n\nWhen you view your resources, you see only the resources that are tied to the AWS Region that you specified. This is because AWS Regions are isolated from each other, and we don't automatically replicate resources across AWS Regions.\n\n### Region availability",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS Global Infrastructure: Regions and Availability Zones",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 1436,
+   "rerank_score": 0.6208291,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain Regions, Availability Zones and edge locations"
+    ],
+    "reason": "Official RDS docs that briefly define Regions, AZs and Local Zones and mention GovCloud for compliance. Much of the page is an RDS endpoint table and RDS-specific CLI and Multi-AZ details, and it does not cover edge locations or Region selection by latency and cost."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.636; already 2 from docs.aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Regions, Availability Zones, and Local Zones",
+    "AWS Regions",
+    "Region availability",
+    "Availability Zones",
+    "Local Zones",
+    "To use a Local Zone"
+   ],
+   "excerpt": "Regions, Availability Zones, and Local Zones Amazon cloud computing resources are hosted in multiple locations world-wide. These locations are composed of AWS Regions, Availability Zones, and Local Zones. Each AWS Region is a separate geographic area. Each AWS Region has multiple, isolated locations known as Availability Zones. For information about finding the Availability Zones for an AWS Region, see Describe your Availability Zones in the Amazon EC2 documentation. By using Local Zones, you can place resources, such as compute and storage, in multiple locations closer to your users. Amazon RDS enables you to place resources, such as DB instances, and data in multiple locations. Resources aren't replicated across AWS Regions unless you do so specifically. Amazon operates state-of-the-art, highly-available data centers. Although rare, failures can occur that affect the availability of DB instances that are in the same location. If you host all your DB instances in one location that is affected by such a failure, none of your DB instances will be available. It is important to remember that each AWS Region is completely independent. Any Amazon RDS activity you initiate (for example, creating database instances or listing available database instances) runs only in your current default AWS Region. The default AWS Region can be changed in the console, or by setting the AWS_DEFAULT_REGION environment variable. Or it can be overridden by using the --region parameter with the AWS Command Line Interface (AWS CLI). For more information, see Configuring the AWS Command Line Interface, specifically the sections about environment"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+   "url": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+   "rank": 1,
+   "final_score": 0.8026,
+   "score_parts": {
+    "rerank": 0.2276,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+   "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+   "rank": 2,
+   "final_score": 0.7999,
+   "score_parts": {
+    "rerank": 0.2249,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+   "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+   "rank": 3,
+   "final_score": 0.7708,
+   "score_parts": {
+    "rerank": 0.1958,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/blogs/aws/now-available-geography-information-for-all-aws-regions-and-availability-zones",
+   "url": "https://aws.amazon.com/blogs/aws/now-available-geography-information-for-all-aws-regions-and-availability-zones",
+   "rank": 4,
+   "final_score": 0.6305,
+   "score_parts": {
+    "rerank": 0.1805,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 1 more resources (minimum 5)"
+ ],
+ "retrieval_errors": []
+}

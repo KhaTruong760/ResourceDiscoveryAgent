@@ -1,0 +1,693 @@
+{
+ "case": "aws-saa-ha-ft-intermediate",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "6894a989-1cf2-482a-adc6-142d25098add",
+  "input": {
+   "certification_id": 1,
+   "certification_slug": "aws-saa-c03",
+   "certification_name": "AWS Certified Solutions Architect - Associate (SAA-C03)",
+   "exam_domain_id": 5,
+   "exam_domain_name": "Design highly available and fault-tolerant architectures",
+   "learning_objectives": [
+    "Design multi-AZ architectures with Elastic Load Balancing, Auto Scaling and RDS Multi-AZ",
+    "Choose a disaster recovery strategy (backup and restore, pilot light, warm standby, multi-site)",
+    "Use Route 53 health checks and failover routing"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:13:32.757715Z",
+  "finished_at": "2026-12-03T05:13:47.100732Z",
+  "queries": [
+   {
+    "text": "AWS Certified Solutions Architect - Associate (SAA-C03) Design highly available and fault-tolerant architectures tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "Design highly available and fault-tolerant architectures",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 14,
+   "after_cheap_vetting": 14,
+   "after_rerank": 14,
+   "after_fetch": 12,
+   "after_extract": 11,
+   "after_near_dup": 11,
+   "after_judge": 4,
+   "selected": 3
+  },
+  "rejections": {
+   "https://sailor.sh/blog/aws-solutions-architect-exam-topics": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An outline of SAA-C03 topics written as bullet-point lists. It names Multi-AZ, the DR strategies and Route 53 failover but never explains how they work, so there is little to learn from it. It also has a promotional 'Practice with Real Exam Questions' section."
+   },
+   "https://www.besanttechnologies.com/cloud-computing-training-in-bangalore": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for a paid cloud computing training course in Bangalore, made up of demo-class offers, placement claims and testimonials. It teaches nothing about multi-AZ design, disaster recovery strategies or Route 53 failover."
+   },
+   "https://dumpsgate.com/claude-certified-architect-certification": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.stpud.us/files/9b555fc79/2026.05.21%20District%20Board%20Agenda%20Packet.pdf": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/telco-lens/design-principles.html": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A short, generic list of telco-industry design principles that names high availability, failover and auto scaling in passing. It teaches nothing concrete about multi-AZ design, disaster recovery strategies or Route 53 failover."
+   },
+   "https://aws.amazon.com/marketplace/pp/prodview-6oggxf7nd22f2": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is an AWS Marketplace listing advertising a consulting service. It repeats high-availability buzzwords (multi-AZ, failover) but teaches nothing about ELB, Auto Scaling, RDS Multi-AZ, DR strategies or Route 53."
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/data-residency-hybrid-cloud-services-lens/drhcrel05-bp04.html": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: AWS Well-Architected Data Residency lens page focused on AWS Outposts failure modes (service link, racks, anchor AZ). It touches Auto Scaling, RDS Multi-AZ and AZ redundancy only briefly in an Outposts context, which is niche for SAA-C03. It does not cover ELB-based multi-AZ design, DR strategies or Route 53 failover."
+   },
+   "https://docs.aws.amazon.com/lambda/latest/dg/security-resilience.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.557; already 2 from docs.aws.amazon.com"
+   },
+   "https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-storage-for-vmware-professionals/high-availability-and-fault-tolerance.html": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "252 words, need 300"
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genrel06-bp01.html": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: AWS Well-Architected Generative AI Lens page on fault tolerance for ML training (SageMaker HyperPod checkpointing, Bedrock, Batch). It touches fault tolerance in general but does not cover multi-AZ ELB/Auto Scaling/RDS designs, DR strategies or Route 53 failover, so it is mostly off the SAA-C03 domain."
+   },
+   "https://aws.amazon.com/blogs/mt/using-the-fault-tolerance-analyser-tool-to-identify-potential-issues": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An AWS blog post about running an open-source tool that flags single-AZ resources. It touches on multi-AZ best practices and briefly names Trusted Advisor, Resilience Hub and the Well-Architected Tool, but mostly covers CLI usage and report formats rather than teaching ELB, Auto Scaling, RDS Multi-AZ design, DR strategies or Route 53 failover."
+   }
+  },
+  "selected_urls": [
+   "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
+   "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/fault-tolerance-and-fault-isolation.html",
+   "https://aws.amazon.com/blogs/compute/designing-for-failure-building-resilient-systems-on-aws"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 2 more resources (minimum 5)",
+   "objectives not covered: Design multi-AZ architectures with Elastic Load Balancing, Auto Scaling and RDS Multi-AZ; Choose a disaster recovery strategy (backup and restore, pilot light, warm standby, multi-site); Use Route 53 health checks and failover routing"
+  ],
+  "llm_input_tokens": 44438,
+  "llm_output_tokens": 1822,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.14851700000000004,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://sailor.sh/blog/aws-solutions-architect-exam-topics",
+   "url_canonical": "https://sailor.sh/blog/aws-solutions-architect-exam-topics",
+   "title": "AWS Solutions Architect Exam Topics: Complete Deep Dive into SAA-C03 Domains - Sailor.sh Blog",
+   "snippet": "This domain, representing 26% of the exam, emphasizes high availability, fault tolerance, and disaster recovery.\n\n### High Availability Architecture\n\nHigh availability means your application continues functioning despite failures.\n\nAuto Scaling [...] - Multi-AZ deployments for RDS and DynamoDB\n- Cross-region replication for disaster recovery\n- Route 53 health checks and failover routing\n- Cross-region read replicas\n\n### Fault Tolerance and Recovery\n\nBuilding systems that survive component failures.\n\nDatabase Resilience [...] - Right-sizing instances for actual requirements\n- Using Auto Scaling to match demand\n- Spot instances for fault-tolerant workloads\n- Scheduled scaling for predictable patterns\n\nStorage Cost Optimization\n\n- S3 storage class transitions\n- Deleting unnecessary snapshots and backups\n- Using EBS-optimized instances\n- Data transfer cost minimization\n\nDatabase Cost Optimization",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design highly available and fault-tolerant architectures tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-03-12T00:00:00+00:00",
+   "word_count": 1735,
+   "rerank_score": 0.84246206,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "An outline of SAA-C03 topics written as bullet-point lists. It names Multi-AZ, the DR strategies and Route 53 failover but never explains how they work, so there is little to learn from it. It also has a promotional 'Practice with Real Exam Questions' section."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An outline of SAA-C03 topics written as bullet-point lists. It names Multi-AZ, the DR strategies and Route 53 failover but never explains how they work, so there is little to learn from it. It also has a promotional 'Practice with Real Exam Questions' section."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Complete Breakdown of AWS SAA-C03 Exam Topics",
+    "Domain 1: Design Secure Architectures (30%)",
+    "Identity and Access Management (IAM)",
+    "Network Security",
+    "Data Protection",
+    "Compliance and Auditing",
+    "Application Security",
+    "Domain 2: Design Resilient Architectures (26%)",
+    "High Availability Architecture",
+    "Fault Tolerance and Recovery",
+    "Disaster Recovery",
+    "Domain 3: Design High-Performing Architectures (24%)",
+    "Performance Optimization",
+    "Compute Optimization",
+    "Storage and Database Selection",
+    "Domain 4: Design Cost-Optimized Architectures (20%)",
+    "Cost Analysis and Tools",
+    "Resource Optimization",
+    "Economic Considerations",
+    "Cross-Domain Architectural Patterns",
+    "Practice with Real Exam Questions",
+    "Frequently Asked Questions",
+    "Conclusion"
+   ],
+   "excerpt": "Complete Breakdown of AWS SAA-C03 Exam Topics The AWS Certified Solutions Architect \u2013 Associate (SAA-C03) exam tests your understanding across four major architectural domains. Understanding what topics fall within each domain helps you study efficiently and ensures you\u2019re prepared for every section of the exam. Domain 1: Design Secure Architectures (30%) This domain, accounting for 30% of your exam score, focuses on building AWS solutions that protect data, control access, and maintain compliance. Identity and Access Management (IAM) IAM is fundamental to secure architecture. You must understand: IAM Entities and Structure - Users, groups, and roles: When to use each type - Service principals and cross-account access - Temporary credentials from AWS STS - IAM federation and external identity providers - Root account protection and best practices IAM Policies - Identity-based policies attached to users, groups, and roles - Resource-based policies for S3, SNS, SQS, and other services - Permission boundaries to limit maximum permissions - IAM policy evaluation logic and implicit denies - Condition operators for attribute-based access control Advanced IAM Concepts - Roles for federation with identity providers - Cross-account roles and external IDs - Service-linked roles for AWS-managed services - IAM access analyzer for finding unintended access Network Security Network security controls govern how traffic flows through your architecture. VPC Architecture - VPC design and CIDR block planning - Public, private, and protected subnets - VPC peering and Transit Gateway for inter-VPC communication - VPC endpoints (Gateway and Interface) for private service access - VPC Flow Logs"
+  },
+  {
+   "index": 1,
+   "url": "https://www.besanttechnologies.com/cloud-computing-training-in-bangalore",
+   "url_canonical": "https://besanttechnologies.com/cloud-computing-training-in-bangalore",
+   "title": "Cloud Computing Course in Bangalore | Besant Technologies",
+   "snippet": "### Cloud Certification Training\n\n #### AWS Cloud Practitioner (CLF-C02)\n #### AWS Solutions Architect Associate (SAA-C03)\n #### AWS Developer Associate\n #### AWS SysOps Administrator\n #### AZ-900 (Azure Fundamentals)\n #### AZ-104 (Azure Administrator)\n #### AZ-305 (Azure Solutions Architect)\n #### Cloud Digital Leader\n #### Associate Cloud Engineer\n #### Professional Cloud Architect\n\nGet Free Live Videos  Free Demo Class\n\n+91-8767 260 270\n\n Available 24x7 for your queries\n\n ### 70+ Hours [...] #### Module 26: Certification Preparation\n\n AWS\n  + AWS Cloud Practitioner (CLF-C02)\n  + AWS Solutions Architect Associate (SAA-C03)\n  + AWS Developer Associate\n  + AWS SysOps Administrator\n Microsoft Azure\n  + AZ-900 (Azure Fundamentals)\n  + AZ-104 (Azure Administrator)\n  + AZ-305 (Azure Solutions Architect)\n Google Cloud\n  + Cloud Digital Leader\n  + Associate Cloud Engineer\n  + Professional Cloud Architect\n\n#### Module 27: Interview Preparation [...] RPO\n RTO\n Backup Strategies\n Snapshots\n Multi-AZ\n Multi-Region\n Failover\n Fault Tolerance\n Business Continuity\n\n#### Module 23: Cloud Architecture\n\n Well-Architected Framework\n Scalability\n Elasticity\n High Availability\n Fault Tolerance\n Microservices\n Event-Driven Architecture\n\n#### Module 24: Cloud AI Services\n\n Amazon Bedrock\n Amazon SageMaker\n Azure AI Services\n Google Vertex AI\n AI APIs\n Generative AI Integration\n\n#### Module 25: Cloud Projects",
+   "domain": "besanttechnologies.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design highly available and fault-tolerant architectures tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-07-14T00:00:00+00:00",
+   "word_count": 2365,
+   "rerank_score": 0.5803764,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "too_easy",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing page for a paid cloud computing training course in Bangalore, made up of demo-class offers, placement claims and testimonials. It teaches nothing about multi-AZ design, disaster recovery strategies or Route 53 failover."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for a paid cloud computing training course in Bangalore, made up of demo-class offers, placement claims and testimonials. It teaches nothing about multi-AZ design, disaster recovery strategies or Route 53 failover."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Attend a FREE demo class with our real-time cloud experts to experience our practical training methodology before you enroll. Upon successful course completion, receive a Besant Technologies Course Completion Certificate, placement assistance, resume preparation, and mock interview support to help you launch your career as a Cloud Engineer, AWS Engineer, Azure Administrator, DevOps Engineer, or Cloud Support Engineer. Call our Bangalore team at : +91-8767 260 270 to book your FREE demo class and start your Cloud Computing career. Gain practical experience with Amazon Web Services (AWS) and prepare for cloud engineering roles through real-time projects and expert-led training. Learn More Build job-ready Microsoft Azure skills, including cloud infrastructure, networking, storage, security, and virtual machine management Learn More Learn Google Cloud Platform services and cloud deployment techniques to manage scalable, secure, and high-performance cloud environments. Learn More The Cloud Computing Course in Bangalore at Besant Technologies is designed for freshers, graduates, and working professionals who want to build a career in cloud computing. The course covers AWS, Microsoft Azure, Google Cloud Platform (GCP), Linux, networking, virtualization, Docker, Kubernetes, Terraform, DevOps, cloud security, storage, and databases through practical training and real-time projects. Students learn how to deploy, manage, and maintain cloud environments using industry-standard tools and best practices. Our experienced trainers provide classroom and online training with hands-on lab sessions, assignments, and project work to help students gain practical knowledge. After completing the course, students receive a Besant Technologies Course Completion Certificate, resume guidance, interview preparation, and placement support to start"
+  },
+  {
+   "index": 2,
+   "url": "https://dumpsgate.com/claude-certified-architect-certification",
+   "url_canonical": "https://dumpsgate.com/claude-certified-architect-certification",
+   "title": "Claude Certified Architect (CCA-F): Everything You Need to Know",
+   "snippet": "|  |  |\n---|\n| Detail | Specification |\n| Full name | Claude Certified Architect \u2013 Foundations |\n| Acronym | CCA-F |\n| Launch date | March 12, 2026 |\n| Questions | 60 multiple-choice |\n| Duration | 120 minutes |\n| Level | 301 |\n| Passing score | 720 / 1,000 (scaled) |\n| Format | Scenario-based; 4 of 6 scenarios selected randomly |\n| Retakes | One attempt per registration period |\n| Price | $125 USD |\n| Validity | 12 months |\n| Access | Claude Partner Network only (as of June 2026) | [...] The Claude Certified Architect \u2013 Foundations (CCA-F) is Anthropic\u2019s first official technical certification for practitioners who design and deploy production-grade Claude applications. Launched on March 12, 2026, it is a proctored, closed-book exam focused on real architectural decisions rather than general AI awareness. The exam consists of 60 scenario-based questions, must be completed in 120 minutes, and requires a scaled passing score of 720 out of 1,000. It tests practical expertise across [...] The credential carries enterprise weight for a specific reason: the proctored, closed-book format makes it resistant to the credential inflation that typically erodes certification value over time. The same structural dynamic made AWS certifications meaningful between 2013 and 2018.",
+   "domain": "dumpsgate.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design highly available and fault-tolerant architectures tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12632124,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://www.stpud.us/files/9b555fc79/2026.05.21%20District%20Board%20Agenda%20Packet.pdf",
+   "url_canonical": "https://stpud.us/files/9b555fc79/2026.05.21%20District%20Board%20Agenda%20Packet.pdf",
+   "title": "south tahoe public utility district - regular board meeting agenda",
+   "snippet": "INC 186142 Contractual Services Paid by EFT #6765 02/20/2026 04/29/2026 04/30/2026 04/29/2026 1,805.70 186506 Contractual Services Paid by EFT #6765 03/12/2026 04/29/2026 04/30/2026 04/29/2026 5,296.20 187205 Al Tahoe Well Rehab Paid by EFT #6765 04/16/2026 04/29/2026 04/30/2026 04/29/2026 6,688.50 187361 Contractual Services Paid by EFT #6765 04/21/2026 04/29/2026 04/30/2026 04/29/2026 12,554.10 187445 Contractual Services Paid by EFT #6872 04/27/2026 05/13/2026 04/30/2026 05/13/2026 2,488.20 [...] TECHNOLOGY CORP Totals Invoices 2 $10,524.31 Vendor 44110 - J&L PRO KLEEN INC 40263 Janitorial Services Paid by EFT #6869 04/13/2026 05/13/2026 04/30/2026 05/13/2026 7,000.00 Vendor 44110 - J&L PRO KLEEN INC Totals Invoices 1 $7,000.00 Vendor 50099 - JLR ENVIRONMENTAL CONSULTANT 1896 DVR Irrigation Reporting Paid by EFT #6815 03/12/2026 05/06/2026 04/30/2026 05/06/2026 2,908.00 1918 DVR Irrigation Reporting Paid by EFT #6815 04/20/2026 05/06/2026 04/30/2026 05/06/2026 10,914.00 Vendor 50099 - [...] name of the monomer and spectroscopic wavelength diagram that will be used during CIPP installation. MARCH 2026 SECTION 33 01 30.72 TAHOE KEYS SANITARY SEWER SANITARY SEWER CURED-IN-PLACE PIPE LINING REHABILITATION PROJECT 3 4. Engineering calculations for the design of the liner thickness per Paragraph 2.05 \u2013 Design Criteria. Design calculations shall be checked and approved by an Engineer. 5. The interior liner color of the CIPP after installation shall be a light reflective color to provide",
+   "domain": "stpud.us",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design highly available and fault-tolerant architectures tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.007272858,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/telco-lens/design-principles.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/telco-lens/design-principles.html",
+   "title": "Design principles - Telco Lens",
+   "snippet": "- Design for high availability and resilience: Build fault-tolerant architectures with redundancy and failover mechanisms to provide continuous service availability. Use managed services and serverless offerings to reduce maintenance overhead and improve resilience. Implement automated infrastructure provisioning and recovery processes to quickly respond to and mitigate service disruptions.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design highly available and fault-tolerant architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 350,
+   "rerank_score": 0.22792482,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A short, generic list of telco-industry design principles that names high availability, failover and auto scaling in passing. It teaches nothing concrete about multi-AZ design, disaster recovery strategies or Route 53 failover."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A short, generic list of telco-industry design principles that names high availability, failover and auto scaling in passing. It teaches nothing concrete about multi-AZ design, disaster recovery strategies or Route 53 failover."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Design principles"
+   ],
+   "excerpt": "Design principles The following design principles can assist you to achieve and maintain efficient telco workloads in the cloud: - Design for high availability and resilience: Build fault-tolerant architectures with redundancy and failover mechanisms to provide continuous service availability. Use managed services and serverless offerings to reduce maintenance overhead and improve resilience. Implement automated infrastructure provisioning and recovery processes to quickly respond to and mitigate service disruptions. - Design for rapid scalability: Engineer solutions that can dynamically scale compute, storage, and network resources to handle spikes in customer demand and traffic. Use auto scaling mechanisms and load balancing to efficiently distribute workloads across distributed infrastructure. Use cloud technologies like containers and serverless to enable rapid, on-demand scaling. - Design for operational efficiency: Automate provisioning, deployment, monitoring, and remediation processes to improve operational agility. Implement infrastructure as code to enable consistent, repeatable, and auditable deployments. Use managed services to offload undifferentiated heavy lifting and focus on core business capabilities. - Design for data-driven insights: Collect and analyze telemetry data from across the architecture to gain visibility into performance, usage, and customer behavior. Use advanced analytics and machine learning to uncover insights that inform ongoing architecture improvements. Empower developers and operators with self-service access to data to drive real-time decision-making. - Design for security: Build security controls into the architecture from the ground up using the principle of least privilege. Implement strong identity and access management to control who and what can access sensitive resources. Continuously monitor for threats and vulnerabilities and"
+  },
+  {
+   "index": 5,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-6oggxf7nd22f2",
+   "url_canonical": "https://aws.amazon.com/marketplace/pp/prodview-6oggxf7nd22f2",
+   "title": "High Availability Architecture Design | AWS Marketplace",
+   "snippet": "Cloud Techon\u2019s High Availability Architecture Design service helps organizations build highly available systems on AWS that remain resilient during failures and traffic spikes. Using AWS high availability architecture best practices, we design fault-tolerant architecture that ensures continuous service availability. Our solutions leverage AWS multi-AZ architecture, redundancy, and automated failover to deliver cloud high availability solutions that support business-critical workloads. [...] Cloud Techon delivers proven High Availability Architecture Design using AWS best practices and real-world experience. Our experts design fault-tolerant architecture that improves reliability, scalability, and business continuity. With Cloud Techon, you gain highly available systems on AWS that are secure, resilient, and built to scale.\n\n### Highlights [...] ### Highlights\n\n- Fault-Tolerant & Highly Available Systems on AWS using AWS multi-AZ architecture and automated failover.\n- Scalable High Availability Cloud Design aligned with AWS Well-Architected high availability best practices.\n- Improved Cloud Availability and Resilience through proven cloud resilience architecture and redundancy strategies.\n\n### Details\n\n## Pricing\n\n### Custom pricing options\n\n## How can we make this page better?\n\n## Legal\n\n### Content disclaimer\n\n## Support",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design highly available and fault-tolerant architectures",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2025-12-19T00:00:00+00:00",
+   "word_count": 361,
+   "rerank_score": 0.56431514,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is an AWS Marketplace listing advertising a consulting service. It repeats high-availability buzzwords (multi-AZ, failover) but teaches nothing about ELB, Auto Scaling, RDS Multi-AZ, DR strategies or Route 53."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is an AWS Marketplace listing advertising a consulting service. It repeats high-availability buzzwords (multi-AZ, failover) but teaches nothing about ELB, Auto Scaling, RDS Multi-AZ, DR strategies or Route 53."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Overview",
+    "** Who\u2019s Involved? **",
+    "How Do We Do It?",
+    "Why Choose Cloud Techon",
+    "Highlights",
+    "Details",
+    "Pricing",
+    "Custom pricing options",
+    "How can we make this page better?",
+    "Legal",
+    "Content disclaimer",
+    "Support",
+    "Vendor support"
+   ],
+   "excerpt": "Overview Cloud Techon\u2019s High Availability Architecture Design service helps organizations build highly available systems on AWS that remain resilient during failures and traffic spikes. Using AWS high availability architecture best practices, we design fault-tolerant architecture that ensures continuous service availability. Our solutions leverage AWS multi-AZ architecture, redundancy, and automated failover to deliver cloud high availability solutions that support business-critical workloads. This service focuses on creating high availability cloud design aligned with the AWS Well-Architected high availability principles. We evaluate existing environments and design high availability infrastructure design strategies that improve uptime, performance, and scalability. By implementing cloud resilience architecture, we help organizations achieve cloud availability and resilience while minimizing operational risk. ** Who\u2019s Involved? ** Business Stakeholders \u2013 Define uptime requirements and availability SLAs. IT & Cloud Operations Teams \u2013 Provide insights into current architecture and workloads. Application & DevOps Teams \u2013 Collaborate on high availability application architecture and deployment strategies. Cloud Techon Architects \u2013 Lead design and implementation of AWS disaster-resilient architecture. How Do We Do It? Assessment & Requirements Analysis \u2013 Review workloads, traffic patterns, and availability needs. Architecture Design \u2013 Create scalable and highly available systems using AWS multi-AZ architecture and redundancy. Redundancy & Failover Planning \u2013 Implement redundancy and failover design to eliminate single points of failure. Implementation & Validation \u2013 Deploy cloud high availability solutions and validate failover scenarios. Optimization & Documentation \u2013 Fine-tune performance and provide architecture documentation. Why Choose Cloud Techon Cloud Techon delivers proven High Availability Architecture Design using AWS best practices"
+  },
+  {
+   "index": 6,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/fault-tolerance-and-fault-isolation.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/fault-tolerance-and-fault-isolation.html",
+   "title": "Fault tolerance and fault isolation - Availability and Beyond: Understanding and Improving the Resilience of Distributed Systems on AWS",
+   "snippet": "The architectural patterns of control planes, data planes, and static stability directly support implementing fault tolerance and fault isolation. The Amazon Builders' Library article Static stability using Availability Zones provides good definitions for these terms and how they apply to building resilient, highly available workloads. This whitepaper uses these patterns in the section Designing highly available distributed systems on AWS, and we also summarize their definitions here. [...] Fault isolation minimizes the scope of impact when a failure does occur. This is typically implemented with modularization. Workloads are broken down into small subsystems that fail independently and can be repaired in isolation. The failure of a module does not propagate beyond the module. This idea spans both vertically, across different functionality in a workload, and horizontally, across multiple subsystems that provide the same functionality. These modules act as fault containers that [...] Static stability provides the next two rules for high-availability workloads.\n\n###### Rule 7\n\nDon't take dependencies on control planes in your data plane, especially during recovery.\n\n###### Rule 8\n\nLoosely couple dependencies so your workload can operate correctly despite dependency impairment, where possible.\n\nDocument Conventions\n\nCAP theorem\n\nMeasuring availability\n\nDid this page help you? - Yes\n\nThanks for letting us know we're doing a good job!",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design highly available and fault-tolerant architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 606,
+   "rerank_score": 0.26618364,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "AWS whitepaper section that clearly defines fault tolerance, fault isolation, control/data planes and static stability, which is useful conceptual background for the domain. It does not teach the specific objectives (ELB/ASG/RDS Multi-AZ, DR strategies, Route 53 failover) beyond a passing Auto Scaling mention."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Fault tolerance and fault isolation"
+   ],
+   "excerpt": "Fault tolerance and fault isolation These are two important concepts when we think about availability. Fault tolerance is the ability to withstand subsystem failure and maintain availability (doing the right thing within an established SLA). To implement fault tolerance, workloads use spare (or redundant) subsystems. When one of the subsystems in a redundant set fails, another picks up its work, typically almost seamlessly. In this case, spares are truly spare capacity; they are available to assume 100% of the work from the failed subsystem. With true spares, multiple subsystem failures are required to produce an adverse impact on the workload. Fault isolation minimizes the scope of impact when a failure does occur. This is typically implemented with modularization. Workloads are broken down into small subsystems that fail independently and can be repaired in isolation. The failure of a module does not propagate beyond the module. This idea spans both vertically, across different functionality in a workload, and horizontally, across multiple subsystems that provide the same functionality. These modules act as fault containers that limit the scope of impact during an event. The architectural patterns of control planes, data planes, and static stability directly support implementing fault tolerance and fault isolation. The Amazon Builders' Library article Static stability using Availability Zones provides good definitions for these terms and how they apply to building resilient, highly available workloads. This whitepaper uses these patterns in the section Designing highly available distributed systems on AWS, and we also summarize their definitions here. - Control"
+  },
+  {
+   "index": 7,
+   "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
+   "url_canonical": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
+   "title": "Content Domain 2: Design Resilient Architectures - AWS Certified Solutions Architect - Associate",
+   "snippet": "- Determining automation strategies to ensure infrastructure integrity\n- Determining the AWS services required to provide a highly available and/or fault-tolerant architecture across AWS Regions or Availability Zones\n- Identifying metrics based on business requirements to deliver a highly available solution\n- Implementing designs to mitigate single points of failure\n- Implementing strategies to ensure the durability and availability of data (for example, backups) [...] ## Task 2.2: Design highly available and/or fault-tolerant architectures\n\nKnowledge of: [...] - AWS global infrastructure (for example, Availability Zones, AWS Regions, Amazon Route 53)\n- AWS managed services with appropriate use cases (for example, Amazon Comprehend, Amazon Polly)\n- Basic networking concepts (for example, route tables)\n- Disaster recovery (DR) strategies (for example, backup and restore, pilot light, warm standby, active-active failover, recovery point objective \\[RPO], recovery time objective \\[RTO])\n- Distributed design patterns\n- Failover strategies",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design highly available and fault-tolerant architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 469,
+   "rerank_score": 0.83452857,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is the official SAA-C03 exam guide page listing the knowledge and skills for Domain 2, including Task 2.2 on HA/fault tolerance and DR strategies. It is accurate and useful for scoping study, but it only lists topics and teaches none of them (no explanation of multi-AZ, DR strategies or Route 53 failover)."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Content Domain 2: Design Resilient Architectures",
+    "Tasks",
+    "Task 2.1: Design scalable and loosely coupled architectures",
+    "Task 2.2: Design highly available and/or fault-tolerant architectures"
+   ],
+   "excerpt": "Content Domain 2: Design Resilient Architectures Tasks Task 2.1: Design scalable and loosely coupled architectures Knowledge of: - API creation and management (for example, Amazon API Gateway, REST API) - AWS managed services with appropriate use cases (for example, AWS Transfer Family, Amazon SQS, AWS Secrets Manager) - Caching strategies - Design principles for microservices (for example, stateless workloads compared with stateful workloads) - Event-driven architectures - Horizontal scaling and vertical scaling - How to appropriately use edge accelerators (for example, content delivery network [CDN]) - How to migrate applications into containers - Load balancing concepts (for example, Application Load Balancer [ALB]) - Multi-tier architectures - Queuing and messaging concepts (for example, publish/subscribe) - Serverless technologies and patterns (for example, AWS Fargate, AWS Lambda) - Storage types with associated characteristics (for example, object, file, block) - The orchestration of containers (for example, Amazon ECS, Amazon EKS) - When to use read replicas - Workflow orchestration (for example, AWS Step Functions) Skills in: - Designing event-driven, microservice, and/or multi-tier architectures based on requirements - Determining scaling strategies for components used in an architecture design - Determining the AWS services required to achieve loose coupling based on requirements - Determining when to use containers - Determining when to use serverless technologies and patterns - Recommending appropriate compute, storage, networking, and database technologies based on requirements - Using purpose-built AWS services for workloads Task 2.2: Design highly available and/or fault-tolerant architectures Knowledge of: - AWS global infrastructure (for example, Availability Zones, AWS Regions,"
+  },
+  {
+   "index": 8,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/data-residency-hybrid-cloud-services-lens/drhcrel05-bp04.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/data-residency-hybrid-cloud-services-lens/drhcrel05-bp04.html",
+   "title": "DRHCREL05-BP04 Design your environment to maintain availability and recover in case of failure in a critical sub-system like networking, server, rack, or within the application itself - Data Residency and Hybrid Cloud Lens",
+   "snippet": "Desired outcome: Achieve a fault-tolerant application architecture that can withstand failures at various levels of the infrastructure stack and application, which provides high availability and consistent adherence to data residency regulations, even during unexpected system disruptions. [...] Failure mode 2: Instances\n\nEC2 instances may become impaired or fail if the server they are running on has an issue or if the instance experiences an operating system or application failure. How applications handle these types of failures depends on the application architecture. Monolithic applications typically use application or system features for recovery, while modular service-oriented or microservices architectures typically replace failed components to maintain service availability. [...] # DRHCREL05-BP04 Design your environment to maintain availability and recover in case of failure in a critical sub-system like networking, server, rack, or within the application itself\n\nYou should consider the failure modes in this section when planning your Outposts and application deployments. The following sections review how to mitigate these failure modes to provide an increased level of high availability for your application environment.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design highly available and fault-tolerant architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 1034,
+   "rerank_score": 0.23725812,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "AWS Well-Architected Data Residency lens page focused on AWS Outposts failure modes (service link, racks, anchor AZ). It touches Auto Scaling, RDS Multi-AZ and AZ redundancy only briefly in an Outposts context, which is niche for SAA-C03. It does not cover ELB-based multi-AZ design, DR strategies or Route 53 failover."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: AWS Well-Architected Data Residency lens page focused on AWS Outposts failure modes (service link, racks, anchor AZ). It touches Auto Scaling, RDS Multi-AZ and AZ redundancy only briefly in an Outposts context, which is niche for SAA-C03. It does not cover ELB-based multi-AZ design, DR strategies or Route 53 failover."
+   },
+   "reached": "vetted",
+   "outline": [
+    "DRHCREL05-BP04 Design your environment to maintain availability and recover in case of failure in a critical sub-system like networking, server, rack, or within the application itself",
+    "Implementation guidance"
+   ],
+   "excerpt": "DRHCREL05-BP04 Design your environment to maintain availability and recover in case of failure in a critical sub-system like networking, server, rack, or within the application itself You should consider the failure modes in this section when planning your Outposts and application deployments. The following sections review how to mitigate these failure modes to provide an increased level of high availability for your application environment. Desired outcome: Achieve a fault-tolerant application architecture that can withstand failures at various levels of the infrastructure stack and application, which provides high availability and consistent adherence to data residency regulations, even during unexpected system disruptions. Benefits of establishing this best practice: Implementing high availability mechanisms across all critical sub-systems and application components enhances overall system reliability, minimizes downtime, and maintains compliance with data residency requirements. Level of risk exposed if this best practice is not established: High Implementation guidance Failure mode 1: Network An Outpost deployment depends on a resilient connection to its parent Region for management and monitoring. Network disruptions may be caused by a variety of failures, such as operator errors, equipment failures, and service provider outages. An Outpost, which may be comprised of one or more racks connected together at the site, is considered disconnected when it cannot communicate with the Region through the service link. Redundant network paths can help mitigate the risk of disconnect events. You should map application dependencies and network traffic to understand the impact disconnect events will have on workload operations. Plan sufficient network redundancy to meet"
+  },
+  {
+   "index": 9,
+   "url": "https://aws.amazon.com/blogs/compute/designing-for-failure-building-resilient-systems-on-aws",
+   "url_canonical": "https://aws.amazon.com/blogs/compute/designing-for-failure-building-resilient-systems-on-aws",
+   "title": "Designing for failure: Building resilient systems on AWS | AWS Compute Blog",
+   "snippet": "In cloud computing, failure in distributed systems isn\u2019t a matter of if, but when. Modern applications span servers, Availability Zones, and Regions. Each component represents a potential point of failure. Resilient applications engineer fault tolerance into their architecture, building systems that self-recover and maintain availability. This post is written for engineers and architects who run distributed data systems such as Apache Cassandra, Apache Kafka, or HDFS on Amazon Elastic Compute [...] The good news: Cassandra maintained service availability with no data loss thanks to its replication factor. The bad news: for over an hour, the system ran on a thin safety margin. One more node failure in the same replication group would have caused data unavailability for a subset of queries. That is real customer impact for a platform that promises always-on monitoring. [...] Figure 2: Distributing Cassandra replicas across Partition Placement Group partitions so a single rack failure affects only one node.\n\nYou can create up to seven partitions per Availability Zone, with as many instances as needed in each. By mapping Cassandra replicas to separate partitions, a single hardware failure takes down one node instead of three. This applies to any distributed system that maintains replicas, such as Kafka, HDFS, or Cassandra.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design highly available and fault-tolerant architectures",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2026-08-13T00:00:00+00:00",
+   "word_count": 2543,
+   "rerank_score": 0.2246166,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "An AWS blog case study on EC2-level resilience for stateful clusters: partition placement groups, status-check alarms, Auto Scaling replacement with lifecycle hooks, and Systems Manager automation. This is useful fault-tolerance background, but it does not cover multi-AZ ELB/RDS designs, DR strategies or Route 53 failover."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Compute Blog",
+    "Designing for failure: Building resilient systems on AWS",
+    "The 2 AM wake-up call nobody wants",
+    "What actually happened",
+    "How the team responded and what they changed",
+    "1. Use Partition Placement Groups to isolate failure domains",
+    "2. Monitor system status checks and use composite alarms",
+    "3. Automate instance recovery and replacement",
+    "4. Build automated incident response with AWS Systems Manager",
+    "5. Invest in observability before you need it",
+    "Placement groups: Quick reference",
+    "The bigger picture: Resilience is a practice",
+    "Related posts",
+    "Key takeaways"
+   ],
+   "excerpt": "AWS Compute Blog Designing for failure: Building resilient systems on AWS In cloud computing, failure in distributed systems isn\u2019t a matter of if, but when. Modern applications span servers, Availability Zones, and Regions. Each component represents a potential point of failure. Resilient applications engineer fault tolerance into their architecture, building systems that self-recover and maintain availability. This post is written for engineers and architects who run distributed data systems such as Apache Cassandra, Apache Kafka, or HDFS on Amazon Elastic Compute Cloud (Amazon EC2) and want to build resilience against hardware failure. We were working with a customer during one such incident and wanted to share the example. The customer runs a web application that uses Cassandra as its data store, handling both read-heavy and write-heavy workloads at a scale of millions of queries per day. The 2 AM wake-up call nobody wants Consider a platform that monitors millions of enterprise network devices across hospitals, universities, and airports worldwide. It detects problems before IT teams even notice them. For that platform, a 2 AM page is more than inconvenient. When your value proposition is catching failures before anyone else does, being caught off-guard by your own infrastructure failure is existential. The engineering team was deep in quarterly planning when their monitoring dashboard lit up. Three Cassandra nodes had gone dark simultaneously. This was not a graceful shutdown or a rolling restart. It was a hard failure with no warning. Their architecture is typical of high-scale telemetry platforms. Kafka-powered microservices ingest"
+  },
+  {
+   "index": 10,
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/security-resilience.html",
+   "url_canonical": "https://docs.aws.amazon.com/lambda/latest/dg/security-resilience.html",
+   "title": "Resilience in AWS Lambda - AWS Lambda",
+   "snippet": "more highly available, fault tolerant, and scalable than traditional single or multiple data center infrastructures.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design highly available and fault-tolerant architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 457,
+   "rerank_score": 0.35588735,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Short AWS docs page listing Lambda resilience features (multi-AZ execution, VPC subnets across AZs, reserved concurrency, retries, DLQs). It is relevant HA background but brief, and it does not cover ELB/Auto Scaling/RDS Multi-AZ, DR strategies or Route 53 failover."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.557; already 2 from docs.aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Resilience in AWS Lambda"
+   ],
+   "excerpt": "Resilience in AWS Lambda The AWS global infrastructure is built around AWS Regions and Availability Zones. AWS Regions provide multiple physically separated and isolated Availability Zones, which are connected with low-latency, high-throughput, and highly redundant networking. With Availability Zones, you can design and operate applications and databases that automatically fail over between Availability Zones without interruption. Availability Zones are more highly available, fault tolerant, and scalable than traditional single or multiple data center infrastructures. For more information about AWS Regions and Availability Zones, see AWS global infrastructure. In addition to the AWS global infrastructure, Lambda offers several features to help support your data resiliency and backup needs. - Versioning \u2013 You can use versioning in Lambda to save your function's code and configuration as you develop it. Together with aliases, you can use versioning to perform blue/green and rolling deployments. For details, see Manage Lambda Event Function versions. - Scaling \u2013 When your function receives a request while it's processing a previous request, Lambda launches another instance of your function to handle the increased load. Lambda automatically scales to handle 1,000 concurrent executions per Region, a quota that can be increased if needed. For details, see Understanding Lambda Event Function scaling. - High availability \u2013 Lambda runs your function in multiple Availability Zones to ensure that it is available to process events in case of a service interruption in a single zone. If you configure your function to connect to a virtual private cloud (VPC) in your account, specify subnets"
+  },
+  {
+   "index": 11,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-storage-for-vmware-professionals/high-availability-and-fault-tolerance.html",
+   "url_canonical": "https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-storage-for-vmware-professionals/high-availability-and-fault-tolerance.html",
+   "title": "High availability and fault tolerance - AWS Prescriptive Guidance",
+   "snippet": "Amazon EFS have a distributed architecture that natively supports cross-AZ replication. The following table provides a comparison of features. [...] VMware provides high availability through features like fault tolerance, requiring manual configuration and resource overhead for VM recovery and data synchronization across hosts. In contrast, AWS builds high availability into its storage services by default, using multiple Availability Zones for automatic data replication and redundancy. While VMware requires additional resources and manual configurations for high-availability setups, AWS services like Amazon S3 and Amazon EFS have a [...] - Amazon EFS \u2013 Stores data redundantly across multiple AZs, maintaining availability even if one AZ fails.\n- Automatic recovery and cross-Region replication \u2013 Amazon EC2 instances automatically recover from hardware and network issues. Amazon S3 cross-Region replication duplicates data in other Regions for disaster recovery and compliance requirements.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design highly available and fault-tolerant architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 252,
+   "rerank_score": 0.31573647,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "252 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "High availability and fault tolerance"
+   ],
+   "excerpt": "High availability and fault tolerance VMware provides high availability through features like fault tolerance, requiring manual configuration and resource overhead for VM recovery and data synchronization across hosts. In contrast, AWS builds high availability into its storage services by default, using multiple Availability Zones for automatic data replication and redundancy. While VMware requires additional resources and manual configurations for high-availability setups, AWS services like Amazon S3 and Amazon EFS have a distributed architecture that natively supports cross-AZ replication. The following table provides a comparison of features. | Aspect | VMware | AWS | |---|---|---| | High-availability features | | | | Resource management | | | | Data protection | | | | Recovery capabilities | | | By default, AWS provides high availability for most storage services using Availability Zones and other mechanisms: - Amazon S3 \u2013 Automatically replicates data across multiple AZs within a Region, providing 99.999999999% (11 nines) of durability. - Amazon EBS multi-attach and snapshots \u2013 Uses snapshots stored in Amazon S3 for cross-AZ recovery. While Amazon EBS volumes don't automatically span AZs, snapshots promote volume restoration in another AZ. Volumes support various configurations including redundant array of independent disks (RAID) setups and can be resized without stopping instances. - Amazon EFS \u2013 Stores data redundantly across multiple AZs, maintaining availability even if one AZ fails. - Automatic recovery and cross-Region replication \u2013 Amazon EC2 instances automatically recover from hardware and network issues. Amazon S3 cross-Region replication duplicates data in other Regions for disaster recovery and"
+  },
+  {
+   "index": 12,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genrel06-bp01.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genrel06-bp01.html",
+   "title": "GENREL06-BP01 Design for fault-tolerance for high-performance distributed computation tasks - Generative AI Lens",
+   "snippet": "monitoring that continuously checks GPU health with DCGM\npolicies, network connectivity with EFA health checks, and\nautomatically replaces faulty nodes. The multi-head node\nsupport in Slurm further enhances fault tolerance by providing\nbackup head nodes that automatically take over if the primary\nhead node fails. [...] Desired outcome: When\nimplemented, this best practice improves the reliability of your\nmodel customization workloads, automating recovery during\nfine-tuning, pre-training, and other model customization workloads.\n\nBenefits of establishing this best\npractice:\nAutomatically\nrecover from failure - Fault-tolerant infrastructure can\nautomatically recover from failure, improving the reliability of\nlong-running, high-performance, distributed computation tasks like\nmodel customization. [...] View a markdown version of this page\n\n# GENREL06-BP01 Design for fault-tolerance for high-performance distributed computation tasks\n\nFault-tolerant infrastructure identifies issues in long-running,\nhigh-performance distributed computation tasks and remediates them\nbefore they can disrupt the task. Because these tasks are expensive\nand time-consuming, use fault-tolerant infrastructure to reliably\nperform model customization jobs.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design highly available and fault-tolerant architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 905,
+   "rerank_score": 0.05317189,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "AWS Well-Architected Generative AI Lens page on fault tolerance for ML training (SageMaker HyperPod checkpointing, Bedrock, Batch). It touches fault tolerance in general but does not cover multi-AZ ELB/Auto Scaling/RDS designs, DR strategies or Route 53 failover, so it is mostly off the SAA-C03 domain."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: AWS Well-Architected Generative AI Lens page on fault tolerance for ML training (SageMaker HyperPod checkpointing, Bedrock, Batch). It touches fault tolerance in general but does not cover multi-AZ ELB/Auto Scaling/RDS designs, DR strategies or Route 53 failover, so it is mostly off the SAA-C03 domain."
+   },
+   "reached": "vetted",
+   "outline": [
+    "GENREL06-BP01 Design for fault-tolerance for high-performance distributed computation tasks",
+    "Implementation guidance",
+    "Implementation steps",
+    "Resources"
+   ],
+   "excerpt": "GENREL06-BP01 Design for fault-tolerance for high-performance distributed computation tasks Fault-tolerant infrastructure identifies issues in long-running, high-performance distributed computation tasks and remediates them before they can disrupt the task. Because these tasks are expensive and time-consuming, use fault-tolerant infrastructure to reliably perform model customization jobs. Desired outcome: When implemented, this best practice improves the reliability of your model customization workloads, automating recovery during fine-tuning, pre-training, and other model customization workloads. Benefits of establishing this best practice: Automatically recover from failure - Fault-tolerant infrastructure can automatically recover from failure, improving the reliability of long-running, high-performance, distributed computation tasks like model customization. Level of risk exposed if this best practice is not established: High Implementation guidance Model pre-training, continuous pre-training, fine-tuning, and distillation are some of the many high-performance distributed computation tasks sometimes required to optimize foundation models for generative AI workloads. These tasks require the orchestration of dozens or hundreds of virtual machines, running workloads over days, weeks, months or longer. These tasks are particularly susceptible to disruptions, which could delay or stop training progress. Consider a managed or automated process that provisions and orchestrates the infrastructure on your behalf, handles errors, and preserves the workload's integrity. Amazon SageMaker AI HyperPod clusters allow customers to pre-train or fine-tune large language models using managed infrastructure. Amazon EC2 UltraClusters facilitate large language model hosting for purpose-built machine learning accelerators. Additionally, Amazon Bedrock offers managed fine-tuning, continuous pre-training, or model distillation for a selection of third-party models. Amazon SageMaker AI HyperPod, with both Amazon EKS"
+  },
+  {
+   "index": 13,
+   "url": "https://aws.amazon.com/blogs/mt/using-the-fault-tolerance-analyser-tool-to-identify-potential-issues",
+   "url_canonical": "https://aws.amazon.com/blogs/mt/using-the-fault-tolerance-analyser-tool-to-identify-potential-issues",
+   "title": "Using the Fault Tolerance Analyser Tool to Identify Potential Issues | AWS Cloud Operations Blog",
+   "snippet": "Effectively managing your part of the shared responsibility model for resilience is crucial for creating fault tolerant AWS architectures, which in turn safeguards your workloads from disruptions. The Fault Tolerance Analyser Tool, working within the guidelines of the AWS Well-Architected Framework \u2013 Reliability Pillar, empowers you to monitor the different components of your AWS architecture. Stay tuned as we explore in detail how this tool can contribute to building more robust, efficient, [...] The AWS Well-Architected Framework helps cloud architects build secure, high-performing, resilient, and efficient infrastructure for a variety of applications and workloads. Built around six pillars\u2014operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability\u2014AWS Well-Architected provides a consistent approach for customers and partners to evaluate architectures and implement scalable designs. [...] Since the Fault Tolerance Analyser Tool is an open-source project on GitHub, we enthusiastically invite and encourage users to contribute. Whether it\u2019s reporting issues or creating pull requests, your active involvement can enrich the tool, making it more versatile and effective. By working collaboratively, we can continue to enhance and refine the tool, helping us all achieve our goals of improved fault tolerance in the AWS Cloud. Let\u2019s work together in fostering more resilient architectures",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design highly available and fault-tolerant architectures",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2023-07-28T00:00:00+00:00",
+   "word_count": 1882,
+   "rerank_score": 0.19594806,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "An AWS blog post about running an open-source tool that flags single-AZ resources. It touches on multi-AZ best practices and briefly names Trusted Advisor, Resilience Hub and the Well-Architected Tool, but mostly covers CLI usage and report formats rather than teaching ELB, Auto Scaling, RDS Multi-AZ design, DR strategies or Route 53 failover."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An AWS blog post about running an open-source tool that flags single-AZ resources. It touches on multi-AZ best practices and briefly names Trusted Advisor, Resilience Hub and the Well-Architected Tool, but mostly covers CLI usage and report formats rather than teaching ELB, Auto Scaling, RDS Multi-AZ design, DR strategies or Route 53 failover."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AWS Cloud Operations Blog",
+    "Using the Fault Tolerance Analyser Tool to Identify Potential Issues",
+    "Introduction",
+    "How is this tool different from AWS Trusted Advisor, AWS Resilience Hub and AWS Well-Architected tool?",
+    "Fault Tolerance Analyser Tool",
+    "Features of the Fault Tolerance Analyser Tool",
+    "Running the tool",
+    "Understand the findings report",
+    "What it is not",
+    "Flowchart of the tool",
+    "Conclusion"
+   ],
+   "excerpt": "AWS Cloud Operations Blog Using the Fault Tolerance Analyser Tool to Identify Potential Issues Introduction Ensuring resilience, the ability for a system to recover from a failure induced by load, attacks, and other issues, is a shared responsibility that underpins the reliability of your workloads. While AWS provides the resilient underlying cloud infrastructure, customers are tasked with maintaining the resilience of their applications. In this landscape of joint responsibility, we introduce an open-source tool: Fault Tolerance Analyser Tool. It simplifies the process by inspecting resources in an account and verifies adherence to fault tolerance best practices based on the multiple Availability Zones (multi-AZ) architecture. The AWS Well-Architected Framework helps cloud architects build secure, high-performing, resilient, and efficient infrastructure for a variety of applications and workloads. Built around six pillars\u2014operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability\u2014AWS Well-Architected provides a consistent approach for customers and partners to evaluate architectures and implement scalable designs. The Reliability Pillar within the AWS Well-Architected Framework outlines two key best practices which we\u2019d like to highlight, specifically around Failure Management: - The best practice, REL10-BP01: Deploy the workload to multiple locations, advises deploying workloads to multiple locations to avoid single points of failure and increase availability. This includes distributing data and resources across multiple AZs within an AWS Region. - The best practice, REL10-BP02: Select the appropriate locations for your multi-location deployment, advises that to maintain high availability and resilience in your system, it\u2019s crucial to deploy your workload components across multiple AZs within"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
+   "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
+   "rank": 1,
+   "final_score": 0.7004,
+   "score_parts": {
+    "rerank": 0.2504,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/fault-tolerance-and-fault-isolation.html",
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/fault-tolerance-and-fault-isolation.html",
+   "rank": 2,
+   "final_score": 0.5799,
+   "score_parts": {
+    "rerank": 0.0799,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/blogs/compute/designing-for-failure-building-resilient-systems-on-aws",
+   "url": "https://aws.amazon.com/blogs/compute/designing-for-failure-building-resilient-systems-on-aws",
+   "rank": 3,
+   "final_score": 0.5674,
+   "score_parts": {
+    "rerank": 0.0674,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 2 more resources (minimum 5)",
+  "objectives not covered: Design multi-AZ architectures with Elastic Load Balancing, Auto Scaling and RDS Multi-AZ; Choose a disaster recovery strategy (backup and restore, pilot light, warm standby, multi-site); Use Route 53 health checks and failover routing"
+ ],
+ "retrieval_errors": []
+}

@@ -1,0 +1,2169 @@
+{
+ "case": "aws-saa-network-perf-advanced",
+ "variant": "baseline",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "ed01d367-888f-468e-840b-e12f9ad9adc3",
+  "input": {
+   "certification_id": 1,
+   "certification_slug": "aws-saa-c03",
+   "certification_name": "AWS Certified Solutions Architect - Associate (SAA-C03)",
+   "exam_domain_id": 7,
+   "exam_domain_name": "Design high-performing and scalable network architectures",
+   "learning_objectives": [
+    "Choose between CloudFront and Global Accelerator for global performance",
+    "Connect VPCs at scale with peering, Transit Gateway and PrivateLink",
+    "Choose hybrid connectivity between Direct Connect and Site-to-Site VPN"
+   ],
+   "level": "advanced",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "completed",
+  "started_at": "2026-12-03T04:36:23.801276Z",
+  "finished_at": "2026-12-03T04:36:44.553907Z",
+  "queries": [
+   {
+    "text": "CloudFront vs Global Accelerator performance comparison advanced deep dive",
+    "intent": "explained"
+   },
+   {
+    "text": "AWS Transit Gateway VPC peering PrivateLink setup advanced deep dive",
+    "intent": "how_to"
+   },
+   {
+    "text": "Direct Connect vs Site-to-Site VPN hybrid connectivity advanced deep dive",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "common mistakes CloudFront Global Accelerator selection advanced deep dive",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "multi-region VPC connectivity Transit Gateway lab advanced deep dive",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "AWS CloudFront Global Accelerator Transit Gateway PrivateLink Direct Connect documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 47,
+   "after_rerank": 15,
+   "after_fetch": 13,
+   "after_extract": 12,
+   "after_near_dup": 12,
+   "after_judge": 11,
+   "selected": 8
+  },
+  "rejections": {
+   "https://sailor.sh/blog/sap-c02-caching-content-delivery-edge-performance": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 47, score 0.398"
+   },
+   "https://dev.to/megha_shivhare_5038dc1047/aws-cloudfront-vs-aws-global-accelerator-understanding-their-differences-3ahe": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.556; set full at 8"
+   },
+   "https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-global-accelerator/feed": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 47, score 0.414"
+   },
+   "https://elasticscale.com/blog/aws-global-accelerator-vs-cloudflare-when-to-use-which-": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 47, score 0.383"
+   },
+   "https://www.bitslovers.com/cloudfront-vs-global-accelerator-a-comprehensive-comparison": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 47, score 0.525"
+   },
+   "https://medium.com/@study7vikas/aws-lambda-edge-and-global-accelerator-a97c354ac166": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 47, score 0.372"
+   },
+   "https://www.youtube.com/watch?v=Vaa7qR0e_T4": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://blog.blazingcdn.com/en-us/aws-cdn-pricing-guide-cloudfront-s3-transfer-global-accelerator": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 47, score 0.158"
+   },
+   "https://www.megaport.com/blog/aws-privatelink-explained": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 47, score 0.421"
+   },
+   "https://www.youtube.com/watch?v=KP6PMi8VQIs": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 47, score 0.340"
+   },
+   "https://www.protagona.com/blog/simplifying-multi-environment-multi-vpc-networking-with-aws-transit-gateway": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.558; set full at 8"
+   },
+   "https://jhooq.com/aws-advanced-networking-course": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.491; set full at 8"
+   },
+   "https://www.youtube.com/watch?v=GV4KreiF_D4": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.cantrill.io/courses/1231680/lectures/31664204": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: The page is a locked lecture from a paid Advanced Networking Specialty course. The extracted text is only the course navigation list ending in 'Lesson content locked... Enroll in Course to Unlock', so it contains no Transit Gateway teaching a learner could use."
+   },
+   "https://aws.plainenglish.io/what-is-aws-vpc-advanced-a-deep-dive-into-intricate-networking-and-security-b8c286db55c2": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 47, score 0.515"
+   },
+   "https://pages.awscloud.com/AWS-Transit-Gateway-Reference-Architectures-for-Many-Amazon-VPCs_2019_0811-NET_OD.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 47, score 0.541"
+   },
+   "https://crishantha.medium.com/all-about-aws-direct-connect-dx-216c21a58812": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.youtube.com/watch?v=Jmx8chWNInw": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://builder.aws.com/content/2Z4yo9liXdKl2eoUYexiLvzFCZY/the-integrations-between-aws-and-on-premise-networks": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 47, score 0.498"
+   },
+   "https://www.youtube.com/watch?v=SMvom9QjkPk": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.cantrill.io/courses/1231680/lectures/31664373": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 47, score 0.498"
+   },
+   "https://tutorialsdojo.com/aws-direct-connect": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 47, score 0.540"
+   },
+   "https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-direct-connect/page/3": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 47, score 0.495"
+   },
+   "https://jhooq.com/aws-global-accelerator-step-by-step": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 47, score 0.440"
+   },
+   "https://www.expertoracle.com/aws-cloud": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 47, score 0.402"
+   },
+   "https://www.devopsschool.com/tutorials/aws-amazon-cloudfront-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-networking-and-content-delivery": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 47, score 0.339"
+   },
+   "https://medium.com/@thelovearinze/how-i-scored-1000-1000-in-the-aws-advanced-networking-specialty-3389bd57489b": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://quizlet.com/715740291/aws-cloud-practitioner-udemy-exam-4-flash-cards": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 47, score 0.485"
+   },
+   "https://pages.awscloud.com/Deep-Dive-on-Global-Connectivity-with-AWS-Direct-Connect-Connections-in-Multiple-Regions-and-AWS-Transit-Gateway_2020_0714-NET_OD.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 47, score 0.297"
+   },
+   "https://www.wwt.com/briefing/aws-transit-gateway-briefing": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 47, score 0.337"
+   },
+   "https://www.youtube.com/watch?v=GNavTYxSsog": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=9Nikqn_02Oc": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://jhooq.com/aws-transit-gateway-step-by-step": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 47, score 0.457"
+   },
+   "https://medium.com/@muthuvelsanthakumar/peering-the-cloud-deep-dive-into-aws-transit-gateway-and-multi-vpc-networking-91b8654492d5": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 47, score 0.382"
+   },
+   "https://blogs.vmware.com/cloud-foundation/2021/12/02/seamlessly-connect-your-sddcs-and-vpcs-with-aws-transit-gateway-intra-region-peering": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 47, score 0.358"
+   },
+   "https://www.devopsschool.com/tutorials/aws-transit-gateway-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-networking-and-content-delivery": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 47, score 0.534"
+   },
+   "https://d1.awsstatic.com/events/reinvent/2019/REPEAT_1_Best_practices_for_securing_Amazon_VPC_NET306-R1.pdf": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 47, score 0.282"
+   },
+   "https://docs.aws.amazon.com/prescriptive-guidance/latest/saas-network-access-options/options-onprem.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 47, score 0.458"
+   },
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect-aws-transit-gateway.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 47, score 0.423"
+   },
+   "https://aws.amazon.com/blogs/publicsector/connectivity-patterns-between-aws-govcloud-us-and-aws-commercial-partition": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 47, score 0.300"
+   },
+   "https://aws.amazon.com/directconnect/faqs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 47, score 0.205"
+   },
+   "https://docs.aws.amazon.com/boto3/latest/reference/services/directconnect/client/describe_direct_connect_gateway_associations.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 47, score 0.131"
+   },
+   "https://aws.amazon.com/blogs/networking-and-content-delivery/introduction-to-network-transformation-on-aws-part-2": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2021-09-13 (from the page), max age 1460 days (medium)"
+   },
+   "https://aws.amazon.com/blogs/apn/vmware-cloud-on-aws-hybrid-network-design-patterns": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 47, score 0.517"
+   },
+   "https://aws.amazon.com/blogs/modernizing-with-aws/designing-private-network-connectivity-aws-azure": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 47, score 0.367"
+   }
+  },
+  "selected_urls": [
+   "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/aws-privatelink.html",
+   "https://jayendrapatil.com/aws-global-accelerator-vs-cloudfront",
+   "https://sailor.sh/blog/sap-c02-networking-deep-dive",
+   "https://builder.aws.com/content/3LM6S9E6SZgI4nKXPHOzteF3Ff0",
+   "https://jayendrapatil.com/aws-global-traffic-management-route53-global-accelerator-cloudfront",
+   "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-networking-and-content-delivery-service.html",
+   "https://www.networkershome.com/fundamentals/aws-cloud/aws-networking-deep-dive-transit-gateway-direct-connect",
+   "https://aws-advanced-networking.vercel.app/modules/hybrid-connectivity"
+  ],
+  "unmet_constraints": [],
+  "llm_input_tokens": 64231,
+  "llm_output_tokens": 3936,
+  "search_calls": 6,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.2591608,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://jayendrapatil.com/aws-global-accelerator-vs-cloudfront",
+   "url_canonical": "https://jayendrapatil.com/aws-global-accelerator-vs-cloudfront",
+   "title": "Global Accelerator vs CloudFront \u2013 When to Use Each",
+   "snippet": "The critical distinction: CloudFront optimizes what is delivered (content caching and edge compute). Global Accelerator optimizes how packets travel (network path optimization via the AWS backbone).\n\n## Architecture Comparison\n\n### CloudFront Architecture: Edge Caching [...] | Edge Locations | 750+ PoPs + 1,140+ Embedded PoPs | 130 PoPs in 95 cities |\n| Static IP Addresses | Yes \u2014 Anycast Static IPs (Nov 2024), up to 21 IPs; BYOIP via IPAM | Yes \u2014 2 anycast IPv4 + 2 IPv6 (dual-stack); BYOIP supported |\n| Performance Approach | Serve cached content from edge (eliminate round-trips to origin) | Route traffic over AWS backbone (reduce internet hops and congestion) | [...] Step 6: Do you need client affinity (same client \u2192 same endpoint)?\n\n- \u2192 If Yes \u2192 Global Accelerator\n- \u2192 If No \u2192 CloudFront (better global coverage with 750+ PoPs, lower cost with free tier)\n\n## Integration with ALB, NLB, and EC2",
+   "domain": "jayendrapatil.com",
+   "source": "web_search",
+   "query": "CloudFront vs Global Accelerator performance comparison advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-07-03T00:00:00+00:00",
+   "word_count": 3122,
+   "rerank_score": 0.5968332,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Choose between CloudFront and Global Accelerator for global performance"
+    ],
+    "reason": "A thorough comparison of CloudFront and Global Accelerator: OSI layer, caching, static IPs, failover, WAF, pricing, use cases and a step-by-step decision flow. It fits an advanced learner, and the outline shows practice questions with hidden answers. It covers only one of the three objectives.\u00a0The practice questions look like original material, not exam dumps."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Global Accelerator vs CloudFront",
+    "Architecture Comparison",
+    "CloudFront Architecture: Edge Caching",
+    "Global Accelerator Architecture: Anycast IP + AWS Backbone",
+    "Detailed Feature Comparison Table",
+    "Pricing Comparison",
+    "Use Cases \u2014 When to Use Each",
+    "Choose CloudFront When:",
+    "Choose Global Accelerator When:",
+    "Use Both Together When:",
+    "Decision Flowchart Guidance",
+    "Step-by-Step Decision Process",
+    "Integration with ALB, NLB, and EC2",
+    "DDoS Protection Deep Dive",
+    "Performance Optimization Approaches",
+    "AWS Certification Exam Practice Questions",
+    "Show Answer",
+    "Show Answer",
+    "Show Answer",
+    "Show Answer",
+    "Show Answer",
+    "Key Takeaways for AWS Certification Exams",
+    "Frequently Asked Questions",
+    "What is the difference between Global Accelerator and CloudFront?",
+    "When should I use Global Accelerator instead of CloudFront?",
+    "Can I use Global Accelerator and CloudFront together?"
+   ],
+   "excerpt": "AWS Global Accelerator vs CloudFront AWS Global Accelerator and Amazon CloudFront both leverage the AWS global edge network to improve application performance for distributed users, but they solve fundamentally different problems. Understanding when to use each \u2014 or both together \u2014 is critical for AWS certification exams and real-world architecture decisions. - CloudFront is a Content Delivery Network (CDN) that caches content at edge locations and serves it directly to users, reducing latency and origin load for HTTP/HTTPS workloads. - Global Accelerator is a network-layer traffic accelerator that uses anycast static IP addresses to route TCP/UDP traffic over the AWS backbone to the optimal regional endpoint \u2014 without caching. The critical distinction: CloudFront optimizes what is delivered (content caching and edge compute). Global Accelerator optimizes how packets travel (network path optimization via the AWS backbone). Architecture Comparison CloudFront Architecture: Edge Caching - Uses 750+ Points of Presence (PoPs) in 100+ cities across 50+ countries, plus 1,140+ Embedded PoPs within ISP networks. - Operates at Layer 7 (Application layer) \u2014 understands HTTP/HTTPS, headers, cookies, query strings. - Multi-tier caching: Edge Locations \u2192 Regional Edge Caches (RECs) \u2192 Origin Shield \u2192 Origin. - Users connect to the nearest edge location via DNS-based routing (anycast DNS). CloudFront resolves to the optimal edge IP. - If content is cached (cache hit), it\u2019s served directly from the edge \u2014 origin is never contacted. - If content is not cached (cache miss), CloudFront fetches from origin over the AWS backbone, caches it, then serves it. -"
+  },
+  {
+   "index": 1,
+   "url": "https://sailor.sh/blog/sap-c02-caching-content-delivery-edge-performance",
+   "url_canonical": "https://sailor.sh/blog/sap-c02-caching-content-delivery-edge-performance",
+   "title": "Caching & Content Delivery for the SAP-C02 Exam: CloudFront, ElastiCache, DAX, Global Accelerator & Edge Performance - Sailor.sh Blog",
+   "snippet": "CloudFront is a CDN that caches content at edge locations to speed up delivery of HTTP/HTTPS assets and offload the origin. Global Accelerator does not cache \u2014 it provides two static anycast IPs and routes any TCP/UDP traffic over the AWS backbone for lower latency and fast multi-Region failover. Use CloudFront for cacheable web/media content; use Global Accelerator for non-HTTP apps (gaming, VoIP, IoT), static-IP requirements, or rapid regional failover. [...] | Layer | Where it sits | AWS service | Removes latency from |\n------|\n| Edge / CDN | AWS edge locations, close to users | CloudFront | Repeated fetches of static & cacheable content |\n| Network path | AWS global backbone | Global Accelerator | Long, jittery internet paths to your app |\n| Application / session | In front of your app or DB | ElastiCache (Redis/Memcached) | Expensive repeated DB queries, sessions | [...] The exam\u2019s favourite trap pairs them: \u201ca global multiplayer game needs the lowest possible latency and fast failover between Regions over UDP.\u201d CloudFront can\u2019t cache a live game session and doesn\u2019t do UDP \u2192 Global Accelerator. Conversely, \u201ca media site serving cached video segments to global users\u201d \u2192 CloudFront. When you see static IP requirements, non-HTTP protocols, or \u201croute over the AWS backbone,\u201d think Global Accelerator. When you see cacheable content and origin offload, think",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "CloudFront vs Global Accelerator performance comparison advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3984538,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 47, score 0.398"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://jayendrapatil.com/aws-global-traffic-management-route53-global-accelerator-cloudfront",
+   "url_canonical": "https://jayendrapatil.com/aws-global-traffic-management-route53-global-accelerator-cloudfront",
+   "title": "AWS Global Traffic Management \u2013 Route 53 vs Global Accelerator vs CloudFront",
+   "snippet": "Use CloudFront when you need content caching at edge (reduces origin load, lowers latency for cacheable content). Use Global Accelerator when you need static IPs, instant failover without DNS delay, TCP/UDP protocol support, or client IP preservation. CloudFront is HTTP(S) only; GA supports any TCP/UDP protocol. For many applications, CloudFront alone is sufficient.\n\n### How do Route 53 health checks work? [...] | Requirement | Choose | Why |\n---\n| Cache content at edge for global users | CloudFront | CDN with 400+ edge locations, reduces latency + origin load |\n| Static IPs that never change (allowlisting) | Global Accelerator | 2 fixed anycast IPs regardless of backend changes |\n| Instant failover without DNS delay | Global Accelerator | Network-level reroute in seconds (no TTL caching) | [...] ## Combining All Three\n\nFor a globally distributed, highly available application:\n\n- Route 53: DNS foundation \u2014 latency-based routing to nearest region, alias records to CloudFront/GA\n- CloudFront: Cache static + dynamic content at edge (reduces origin load, lowers latency for HTTP)\n- Global Accelerator: For non-cacheable real-time traffic (APIs, WebSocket, gaming) or when you need static IPs + instant failover",
+   "domain": "jayendrapatil.com",
+   "source": "web_search",
+   "query": "CloudFront vs Global Accelerator performance comparison advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-07-08T00:00:00+00:00",
+   "word_count": 1912,
+   "rerank_score": 0.5852203,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Choose between CloudFront and Global Accelerator for global performance"
+    ],
+    "reason": "Compares Route 53, Global Accelerator and CloudFront with feature tables, a decision guide, exam tips and practice questions with answers. It covers only the CloudFront vs Global Accelerator objective, not VPC connectivity or hybrid links, and is framed for SAP-C02 but fits SAA-C03. The practice questions are author-written scenarios, not exam dumps."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Global Traffic Management \u2014 Overview",
+    "Feature Comparison",
+    "Route 53 Routing Policies",
+    "Global Accelerator \u2014 Deep Dive",
+    "CloudFront \u2014 Failover & Edge",
+    "Decision Guide \u2014 When to Use Which",
+    "Combining All Three",
+    "Exam Tips",
+    "AWS Certification Exam Practice Questions",
+    "Show Answer",
+    "Show Answer",
+    "Show Answer",
+    "Show Answer",
+    "Show Answer",
+    "Related Posts",
+    "References",
+    "Frequently Asked Questions",
+    "When should I use Global Accelerator vs CloudFront?",
+    "How do Route 53 health checks work?",
+    "Can I use all three services together?"
+   ],
+   "excerpt": "AWS Global Traffic Management \u2014 Overview AWS provides three services for routing global traffic: Route 53 (DNS-based routing), Global Accelerator (network-layer routing with static IPs), and CloudFront (CDN with edge caching). Each solves different problems and they can be combined. Understanding when to use which \u2014 especially for failover scenarios \u2014 is a recurring SAP-C02 exam pattern. Feature Comparison | Feature | Route 53 | Global Accelerator | CloudFront | |---|---|---|---| | Layer | DNS (Layer 7) | Network (Layer 3/4) | Application (Layer 7 CDN) | | IPs | Returns endpoint IPs (change on failover) | 2 static anycast IPs (never change) | Dynamic edge IPs (managed) | | Protocols | Any (DNS resolves for all) | TCP, UDP | HTTP, HTTPS, WebSocket | | Caching | DNS caching (TTL) | No caching (pass-through) | Full content caching at edge | | Failover speed | DNS TTL (typically 60s, resolvers may cache longer) | Seconds (network-level rerouting) | Seconds (origin failover group) | | DDoS protection | Route 53 is DDoS-resilient by design | AWS Shield Standard included | AWS Shield Standard + WAF integration | | Client IP | Client connects directly to endpoint | Preserves client IP (ALB endpoints) | X-Forwarded-For header | | Cost | $0.50/hosted zone + $0.40/M queries | $0.025/hr fixed + $0.015-0.035/GB | $0/hr + $0.085/GB (first 10TB) + requests | | Best for | DNS foundation, routing policies, private DNS | Static IPs, instant failover, TCP/UDP, gaming | Caching, HTTPS acceleration, edge"
+  },
+  {
+   "index": 3,
+   "url": "https://dev.to/megha_shivhare_5038dc1047/aws-cloudfront-vs-aws-global-accelerator-understanding-their-differences-3ahe",
+   "url_canonical": "https://dev.to/megha_shivhare_5038dc1047/aws-cloudfront-vs-aws-global-accelerator-understanding-their-differences-3ahe",
+   "title": "AWS CloudFront vs AWS Global Accelerator: Understanding Their Differences - DEV Community",
+   "snippet": "- For Networking Performance: If your application requires static IPs, predictable routing, or needs to handle protocols like TCP and UDP (common in gaming, IoT, and live streaming), AWS Global Accelerator is the better option. Its ability to provide instant failover and consistent performance across regions makes it a strong candidate for applications needing high availability and reliability. [...] - Need static IP addresses for consistent routing.\n- Operate applications with TCP/UDP workloads.\n- Require fast and reliable regional failover.\n- Need client affinity for session persistence.\n- Handle non-HTTP/HTTPS applications.\n\n### Final Thoughts\n\nChoosing between AWS CloudFront and AWS Global Accelerator ultimately depends on your application's requirements. [...] - Need content caching to reduce server load.\n- Require edge computing capabilities for low-latency operations.\n- Want to integrate with AWS Web Application Firewall (WAF).\n- Handle HTTP/HTTPS workloads.\n- Need URL-based routing for content distribution.\n\n#### Choose AWS Global Accelerator When You:",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "CloudFront vs Global Accelerator performance comparison advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-02-11T00:00:00+00:00",
+   "word_count": 863,
+   "rerank_score": 0.5697814,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose between CloudFront and Global Accelerator for global performance"
+    ],
+    "reason": "A blog post squarely on the CloudFront vs Global Accelerator decision, covering use cases, features, pricing and when to choose each. It suits an advanced learner but is list-based and fairly shallow. It references a differences table that is missing from the text, has no exercises, and covers only one objective."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.556; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Basic Overview",
+    "AWS CloudFront:",
+    "AWS Global Accelerator:",
+    "Similarities Between CloudFront and Global Accelerator",
+    "Differences",
+    "Key Use Cases",
+    "When to Use AWS CloudFront",
+    "When to Use AWS Global Accelerator",
+    "Pricing Comparison",
+    "AWS CloudFront Pricing",
+    "AWS Global Accelerator Pricing",
+    "Additional Features",
+    "CloudFront",
+    "Global Accelerator",
+    "When to Choose Which Service",
+    "Choose AWS CloudFront When You:",
+    "Choose AWS Global Accelerator When You:",
+    "Final Thoughts"
+   ],
+   "excerpt": "AWS offers a range of services to optimize application performance, availability, and delivery. Two such services are AWS CloudFront and AWS Global Accelerator. While both of them use AWS's global network infrastructure, they cater to different use cases and application needs. This blog post discusses the similarities and differences among these two, hence helping you choose the perfect fit for you! Basic Overview AWS CloudFront: A Content Delivery Network (CDN) designed to deliver content, videos, APIs, and applications with low latency through a network of edge locations. AWS Global Accelerator: A networking service aimed at improving application availability and performance using AWS's global network and static IP addresses. Similarities Between CloudFront and Global Accelerator Both services share several key characteristics: - Operate on AWS\u2019s global network infrastructure. - Enhance application performance and availability. - Provide worldwide edge locations for optimal user experience. - Include DDoS protection through AWS Shield. - Support health checks for endpoint monitoring. - Integrate with Application Load Balancers. - Work with both IPv4 and IPv6. Differences The table above gives an overview on differences between both the services. Now let's take a deeper dive into the key factors that might effect the selection of service. Key Use Cases When to Use AWS CloudFront - Delivering static content like images, videos, and HTML files. - Accelerating dynamic content delivery for web applications. - Streaming video and audio content globally. - Distributing software updates. - Hosting static websites with edge security features. - Accelerating APIs for faster responses."
+  },
+  {
+   "index": 4,
+   "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-global-accelerator/feed",
+   "url_canonical": "https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-global-accelerator/feed",
+   "title": "AWS Global Accelerator \u2013 Networking & Content Delivery",
+   "snippet": "CloudFront, while primarily known as a content delivery network (CDN), also supports uploading content to Amazon S3 through its edge locations using PUT HTTP method. This capability allows you to use the CloudFront global infrastructure for both content delivery and data ingestion. Although CloudFront supports large files, its upload performance characteristics differ from purpose-built transfer acceleration services such as S3 Transfer Acceleration. This makes it more suitable for scenarios [...] AWS offers multiple options for users to increase the performance of their data transfers. Amazon CloudFront, the AWS content delivery network, operates in over 700 globally dispersed PoPs (refer to AWS Global Infrastructure for the most up to date info). Furthermore, it enables customers to get their content closer to end users to deliver low-latency experiences for live events, on-demand video, and other latency sensitive use cases. AWS Global Accelerator terminates TCP connections from [...] As an alternative, CloudFront PUT command can also enhance upload performance by using the global edge network for efficient data transfer. This approach is particularly useful for optimizing smaller file uploads. We explore this option further in the next sections of this post.\n\nFigure 1. Object upload to Amazon S3 using S3 Transfer Acceleration\n\nFigure 1. Object upload to Amazon S3 using S3 Transfer Acceleration",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "CloudFront vs Global Accelerator performance comparison advanced deep dive",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4137856,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 47, score 0.414"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://elasticscale.com/blog/aws-global-accelerator-vs-cloudflare-when-to-use-which-",
+   "url_canonical": "https://elasticscale.com/blog/aws-global-accelerator-vs-cloudflare-when-to-use-which-",
+   "title": "AWS Global Accelerator vs Cloudflare: Which One Fits Your Needs? | ElasticScale",
+   "snippet": "However, the biggest limitation of Global Accelerator is that it is designed exclusively for AWS services. If you run applications across multiple cloud providers or a hybrid cloud environment, you won\u2019t be able to fully leverage its benefits. Additionally, Global Accelerator does not include caching, DDoS protection, or WAF capabilities, meaning you\u2019ll still need additional AWS services like CloudFront, AWS Shield, and AWS WAF to achieve the same level of functionality that Cloudflare offers [...] ### Final Thoughts\n\nWhile AWS Global Accelerator tries to replicate Cloudflare\u2019s anycast network, it still falls short of Cloudflare\u2019s full-stack acceleration and security offerings. If you are deeply embedded in the AWS ecosystem and need better routing and failover, Global Accelerator is worth considering. However, if you want a broader solution that includes caching, security, and optimization, Cloudflare remains the superior choice for most organizations. [...] At first glance, it may seem like AWS Global Accelerator and Cloudflare offer similar capabilities, but a deeper dive reveals significant differences in how they function and when they should be used. AWS Global Accelerator is AWS-centric, meaning it only benefits applications hosted on AWS, whereas Cloudflare is a more platform-agnostic solution that enhances performance and security across various infrastructures, including AWS, Azure, GCP, and on-premise setups.",
+   "domain": "elasticscale.com",
+   "source": "web_search",
+   "query": "CloudFront vs Global Accelerator performance comparison advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38311088,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 47, score 0.383"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://www.bitslovers.com/cloudfront-vs-global-accelerator-a-comprehensive-comparison",
+   "url_canonical": "https://bitslovers.com/cloudfront-vs-global-accelerator-a-comprehensive-comparison",
+   "title": "CloudFront vs Global Accelerator: Picking the Right Tool for Global ...",
+   "snippet": "CloudFront Functions replaced Lambda@Edge for simple request/response manipulation (2023-2024). Functions are faster (sub-millisecond execution vs. Lambda@",
+   "domain": "bitslovers.com",
+   "source": "web_search",
+   "query": "CloudFront vs Global Accelerator performance comparison advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5249554,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 47, score 0.525"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://medium.com/@study7vikas/aws-lambda-edge-and-global-accelerator-a97c354ac166",
+   "url_canonical": "https://medium.com/@study7vikas/aws-lambda-edge-and-global-accelerator-a97c354ac166",
+   "title": "AWS Lambda @Edge and Global Accelerator | by Vikas Kumar",
+   "snippet": "CloudFront functions are ideal for lightweight, short-running functions. Therefore, it's ideal for cache key normalisation. You can also use",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "CloudFront vs Global Accelerator performance comparison advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.37195808,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 47, score 0.372"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://www.youtube.com/watch?v=Vaa7qR0e_T4",
+   "url_canonical": "https://youtube.com/watch?v=Vaa7qR0e_T4",
+   "title": "Amazon CloudFront Deep Dive: Optimizing performance, cost, and security [Cloud Masters #122]",
+   "snippet": "In this episode, we dive into Amazon CloudFront, exploring its benefits, use cases, and cost optimization strategies. Specifically, we go into the importance of Average Object Size (AOS) when wanting to sign a CloudFront PPA. We also discuss how using CloudFront saves you on data transfer costs compared to alternative solutions, its versatility in handling both static and dynamic content, and the importance of page-loading time for user experience. We conclude with an examination of security [...] - Chapters: Introduction, Intro to Amazon CloudFront, Using multiple CDNs for redundancy, When to split traffic between CDNs, The cost benefit of using CloudFront vs. other CDNs, Reducing CloudFront costs with the Security Savings Bundle, Why your Average Object Size (AOS) matters, Calculating your AOS, What happens when your AOS deviates, Using CSS Sprites to reduce # of requests, Resizing images to optimize CloudFront usage, Reducing page-loading time, Using CloudFront for dynamic content, [...] from their laptop computer phone doesn't matter most likely if you use cloud front it will optimize your performance and it will it should not cost extra or more than it should not um explode your Cloud if you do that so anyone who's serving content should be using yeah should be using yeah and so games with you're serving images even whole whole host of use cases there yeah even if it's um usually when you talk about you know Cloud font is is a CDN it's a Content delivery Network and um",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "CloudFront vs Global Accelerator performance comparison advanced deep dive",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://blog.blazingcdn.com/en-us/aws-cdn-pricing-guide-cloudfront-s3-transfer-global-accelerator",
+   "url_canonical": "https://blog.blazingcdn.com/en-us/aws-cdn-pricing-guide-cloudfront-s3-transfer-global-accelerator",
+   "title": "AWS CDN Pricing Guide: CloudFront, S3 Transfer and Global Accelerator",
+   "snippet": "Pricing - Pricing & Costs Unlimited Bandwidth CDN: What Unlimited Really Means When a provider advertises CDN unlimited bandwidth, it almost always means unmetered billing, not unlimited delivery. ...\n\nPricing - Pricing & Costs Pay-As-You-Go CDN Pricing: How Usage-Based Billing Works A pay as you go CDN bills only for the data it delivers each month, priced per GB or per TB on volume tiers, with no ... [...] Pricing - Pricing & Costs CloudFront Data Transfer Pricing 2026: Per-GB Rates by Region Amazon CloudFront pricing for data transfer out in the United States and Europe is $0.085 per GB after a 1 TB monthly ...\n\nPricing - Pricing & Costs Cloudflare API Shield Pricing 2026: What It Costs and What You Get Cloudflare does not sell API Shield as a single SKU with a list price. Cloudflare API Shield pricing depends on which ...",
+   "domain": "blog.blazingcdn.com",
+   "source": "web_search",
+   "query": "CloudFront vs Global Accelerator performance comparison advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15847395,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 47, score 0.158"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://www.megaport.com/blog/aws-privatelink-explained",
+   "url_canonical": "https://megaport.com/blog/aws-privatelink-explained",
+   "title": "AWS PrivateLink, Explained | Megaport",
+   "snippet": "PrivateLink can be combined with Transit Gateway to provide centralized access to a PrivateLink Endpoint from multiple VPCs.\n\n### Key Differences:\n\nConnectivity\n\n Transit Gateway: Provides full bidirectional layer 3 connectivity between multiple VPCs and on-premises networks, enabling full access to and from all resources in the connected VPCs.\n AWS PrivateLink: Offers unidirectional access from a consumer VPC to a specific service or application hosted in a provider VPC.\n\nUse Case [...] Architecture\n\n VPC Peering: Establishes a mesh network where each VPC requires a peering connection with every other VPC it needs to communicate with. This can become complex with a large number of VPCs.\n Transit Gateway: Utilizes a hub-and-spoke model, where each VPC connects to the Transit Gateway, reducing the complexity of having multiple peering connections.\n\nTransitive Routing [...] These services can be used on either the Consumer or Service Provider side to extend the connectivity to another region. This is achieved by deploying a VPC into the region where the PrivateLink service exists and deploying the PrivateLink VPC Endpoint into this new VPC, then configuring VPC Peering (or Transit Gateway) to connect this new VPC to the required VPC in your region.\n\ndeploying a vpc\n\nSecurely access services over AWS PrivateLink. Source: AWS",
+   "domain": "megaport.com",
+   "source": "web_search",
+   "query": "AWS Transit Gateway VPC peering PrivateLink setup advanced deep dive",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42148095,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 47, score 0.421"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://www.youtube.com/watch?v=KP6PMi8VQIs",
+   "url_canonical": "https://youtube.com/watch?v=KP6PMi8VQIs",
+   "title": "AWS PrivateLink vs VPC Peering: Network Architecture Secrets Revealed!",
+   "snippet": "[13:00] with your provider. Second, VPC peering root tables aren't automatic. After creating a peering connection, you must\n[13:07] manually add roots in both VPC's root tables pointing to the peering connection for the appropriate CI ranges. And third, remember that gateway\n[13:15] endpoints for S3 and Dynamo DB are free and work differently from interface endpoints. So don't pay for private link when a gateway endpoint will do the job. [...] [8:50] This is where AWS Transit Gateway becomes relevant, but that's a topic for another episode. The point is VPC peering doesn't scale elegantly for\n[8:58] large mesh networks. What's a common mistake you see people make when choosing between these two?\n[9:04] The biggest one is using VPC peering for thirdparty or customer connectivity.\n[9:08] I've seen companies peer their production VPC with a vendor's VPC for easy integration. Now that vendor has network level access to your VPC. Yes, [...] [1:32] Exactly. It's a birectional full mesh network connection at layer 3. When you peer VPCA with VPCB, you're creating a\n[1:40] networking connection that allows you to route traffic between them. I should be precise here though. You're not literally merging routing tables.\n[1:46] Rather, you're adding routes in each VPC's root tables that point to the peering connection as a target for the other VPC's CI range. Traffic can flow",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS Transit Gateway VPC peering PrivateLink setup advanced deep dive",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/aws-privatelink.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/aws-privatelink.html",
+   "title": "AWS PrivateLink - Building a Scalable and Secure Multi-VPC AWS Network Infrastructure",
+   "snippet": "Your architecture will contain a mix of these technologies in order to fulfill different use cases. All of these services can be combined and operated with each other. For example, AWS PrivateLink handling API style client-server connectivity, VPC peering for handling direct connectivity requirements where placement groups may still be desired within the Region or inter-Region connectivity is needed, and Transit Gateway to simplify connectivity of VPCs at scale as well as edge consolidation [...] - VPC peering and Transit Gateway \u2014 Use VPC peering and Transit Gateway when you want to enable layer-3 IP connectivity between VPCs. [...] AWS PrivateLink uses ENIs within the client VPC in a manner that ensures that are no IP conflicts with the service provider. You can access AWS PrivateLink endpoints over VPC peering, VPN, Transit Gateway, Cloud WAN, and AWS Direct Connect.",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Transit Gateway VPC peering PrivateLink setup advanced deep dive",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 514,
+   "rerank_score": 0.6551821,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Connect VPCs at scale with peering, Transit Gateway and PrivateLink"
+    ],
+    "reason": "AWS whitepaper section explaining how PrivateLink works (NLB, endpoint service, interface endpoint ENIs, overlapping CIDRs) and when to choose PrivateLink vs VPC peering vs Transit Gateway. It is concise and accurate but short, and covers only the VPC connectivity objective."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS PrivateLink"
+   ],
+   "excerpt": "AWS PrivateLink AWS PrivateLink provides private connectivity between VPCs, AWS services, and your on-premises networks without exposing your traffic to the public internet. Interface VPC endpoints, powered by AWS PrivateLink, make it easy to connect to AWS and other services across di\ufb00erent accounts and VPCs to signi\ufb01cantly simplify your network architecture. This allows customers who may want to privately expose a service/application residing in one VPC (service provider) to other VPCs (consumer) within an AWS Region in a way that only consumer VPCs initiate connections to the service provider VPC. An example of this is the ability for your private applications to access service provider APIs. To use AWS PrivateLink, create a Network Load Balancer for your application in your VPC, and create a VPC endpoint service configuration pointing to that load balancer. A service consumer then creates an interface endpoint to your service. This creates an elastic network interface (ENI) in the consumer subnet with a private IP address that serves as an entry point for traffic destined for the service. The consumer and service are not required to be in the same VPC. If the VPC is different, the consumer and service provider VPCs can have overlapping IP address ranges. In addition to creating the interface VPC endpoint to access services in other VPCs, you can create interface VPC endpoints to privately access supported AWS services through AWS PrivateLink, as shown in the following figure. With Application Load Balancer (ALB) as target of NLB, you can now combine"
+  },
+  {
+   "index": 13,
+   "url": "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html",
+   "url_canonical": "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html",
+   "title": "How AWS Transit Gateway works - Amazon VPC",
+   "snippet": "You can peer two transit gateways, and route traffic between them. To do this, you create a\npeering attachment on your transit gateway, and specify the peer transit gateway with which to create\nthe peering connection. You then create a static route in your transit gateway route table to\nroute traffic to the transit gateway peering attachment. Traffic that's routed to the peer\ntransit gateway can then be routed to the VPC and VPN attachments for the peer transit gateway. [...] A transit gateway peering attachment between the two transit gateways. For more\ninformation, see Transit gateway peering attachments in AWS Transit Gateway.\n\nWhen you create the VPC attachments, the CIDRs for each VPC propagate to the route\ntable for transit gateway 1. When the VPN connection is up, the following actions occur:\n\nThe BGP session is established\n\nThe Site-to-Site VPN CIDR propagates to the route table for transit gateway 2 [...] You can create a transit gateway peering connection between transit gateways. You can then\nroute traffic between the attachments for each of the transit gateways. In this scenario,\nVPC and VPN attachments are associated with the transit gateway default route tables, and\nthey propagate to the transit gateway default route tables. Each transit gateway route table\nhas a static route that points to the transit gateway peering attachment.\n\n###### Contents\n\nOverview\n\nResources\n\nRouting",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Transit Gateway VPC peering PrivateLink setup advanced deep dive",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3400692,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 47, score 0.340"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://www.protagona.com/blog/simplifying-multi-environment-multi-vpc-networking-with-aws-transit-gateway",
+   "url_canonical": "https://protagona.com/blog/simplifying-multi-environment-multi-vpc-networking-with-aws-transit-gateway",
+   "title": "Simplifying Multi-Environment, Multi-VPC Networking with AWS Transit Gateway | Protagona",
+   "snippet": "Use Case \u2014 Enables you to access services over a private endpoint within your VPC, without exposing the data to the public internet. You should use AWS PrivateLink when you need to securely access third-party services, such as SaaS applications or AWS services owned by other accounts, from within your VPC. PrivateLink can be particularly useful when you need to comply with regulatory requirements for data privacy and security, or when you need to reduce the attack surface of your network. [...] of your network. Additionally, PrivateLink can simplify network architecture by eliminating the need for a NAT gateway or a VPN connection. Ultimately, AWS PrivateLink provides a highly secure and scalable solution for accessing third-party services from within your VPC. Read more. [...] 2. Scalability: Transit Gateway supports up to 5,000 VPC attachments, making it a more scalable solution than VPC peering, which has limits on the number of VPCs that can be peered.\n3. Routing Control: Transit Gateway provides advanced routing capabilities, including route tables, route propagation, and routing policies, giving administrators fine-grained control over network traffic. With VPC peering, routing is limited to a single route table.",
+   "domain": "protagona.com",
+   "source": "web_search",
+   "query": "AWS Transit Gateway VPC peering PrivateLink setup advanced deep dive",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2024-08-16T00:00:00+00:00",
+   "word_count": 2790,
+   "rerank_score": 0.5769478,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Connect VPCs at scale with peering, Transit Gateway and PrivateLink"
+    ],
+    "reason": "A blog post on using Transit Gateway route tables to segment multi-environment, multi-VPC networks, with a primer on VPC peering, PrivateLink and Transit VPC and a section on why not to use peering or VPN alone. The primer is padded and has inaccuracies, such as claiming Transit Gateway does NAT, and it does not compare Direct Connect with VPN or cover CloudFront and Global Accelerator."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.558; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Introduction",
+    "A Quick Primer (or Recap) Of Core AWS Networking Capabilities",
+    "EC2-Classic",
+    "Amazon VPC",
+    "AWS Site-to-Site VPN",
+    "VPC Peering",
+    "AWS PrivateLink",
+    "Transit VPC (solution)",
+    "Transit Gateway",
+    "Transit Networks In The Wild",
+    "Enter Amazon Transit Gateway",
+    "Why Not Just VPC Peering or Site to Site VPNs?",
+    "Isolating Network Segments",
+    "Scenario",
+    "Building Things Out",
+    "Final Musings And Design Considerations",
+    "Network Topology",
+    "VPC CIDR Overlap",
+    "Routing",
+    "Security:",
+    "Integration with Other AWS Services",
+    "Scalability",
+    "Cost"
+   ],
+   "excerpt": "Mandatory disclaimer: what follows is relevant as of the writing and original publishing of this article (circa May 2023). If you know AWS like I do, you know that services and features are extremely fluid \u2014 just keep an eye on their release RSS feed and you\u2019ll understand. With that said, I will make every effort in keeping this article relevant from time to time. Introduction Amazon VPC Before we dive into the complexities of a multi-environment network, let\u2019s review some of the basics. AWS offers a wide range of networking services to help customers build and manage their infrastructure in the cloud. Some of the key services related to networking include EC2-Classic, VPC (Virtual Private Cloud), Transit Gateway, Transit VPC, and PrivateLink. EC2-Classic was the original networking model for AWS EC2 instances, where all instances were launched into a single, flat network. However, it is no longer recommended for new deployments and has been replaced by VPC, and AWS announced they were officially sunsetting it back in mid-2021. VPC is a service that allows customers to create their own virtual private cloud in the AWS cloud. It provides a secure and isolated environment in which customers can launch their own resources, such as EC2 instances, databases, and load balancers. Customers can configure their VPC with their own IP address range, subnets, and routing tables to control network traffic between resources. Overall, AWS provides a robust set of networking services to help customers build and manage their infrastructure in the"
+  },
+  {
+   "index": 15,
+   "url": "https://jhooq.com/aws-advanced-networking-course",
+   "url_canonical": "https://jhooq.com/aws-advanced-networking-course",
+   "title": "AWS Advanced Networking - Free 8-Hour Full Course Companion (VPC, NAT Gateway, Bastion, ALB, NLB, WAF, VPC Peering, Transit Gateway, VPC Endpoints and PrivateLink, Route 53, ACM) with Timestamps and the ANS-C01 Exam Facts | Jhooq",
+   "snippet": "Builds - a Transit Gateway, VPC attachments for three VPCs with a subnet per AZ, routes in each VPC towards the TGW, the TGW route table with associations and propagations, and the isolation pattern where two spokes reach shared services but not each other.\n\nKey ideas - hub-and-spoke, two layers of routing, associations vs propagations, VPN and Direct Connect attachments, peering between TGWs, RAM sharing, attachment-hour pricing.\n\nWritten version - Part-13: Transit Gateway. [...] The eight hours follow one architecture -\n\n1. Build the network (0:01 - 1:31) - a VPC with public and private subnets, Internet Gateway, route tables, a NAT Gateway, a bastion host.\n2. Expose and protect it (1:31 - 3:15) - an Application Load Balancer, a Network Load Balancer, and WAF in front.\n3. Connect networks (3:15 - 5:57) - VPC peering, Transit Gateway, VPC endpoints and PrivateLink.\n4. Names and certificates (5:57 - 8:00) - Route 53 and ACM. [...] ## 10. Chapters 9 and 10 - VPC endpoints and PrivateLink (4:12:00 and 4:45:00)\n\nBuilds - the consumer side first: a gateway endpoint for S3 and interface endpoints for Systems Manager so a private instance with no NAT reaches S3 and is managed by Session Manager; then the provider side: an application behind an internal NLB published as an endpoint service, a consumer VPC with an interface endpoint to it, acceptance, and a private DNS name.",
+   "domain": "jhooq.com",
+   "source": "web_search",
+   "query": "AWS Transit Gateway VPC peering PrivateLink setup advanced deep dive",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-10-10T00:00:00+00:00",
+   "word_count": 1981,
+   "rerank_score": 0.60274047,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Connect VPCs at scale with peering, Transit Gateway and PrivateLink"
+    ],
+    "reason": "A companion/index page for an ANS-C01 video course: brief chapter summaries with key facts on VPC peering (non-transitive, no overlapping CIDRs), Transit Gateway and PrivateLink, but it mostly links out to the video and other posts. It explicitly excludes Direct Connect, Site-to-Site VPN and Global Accelerator, and only mentions CloudFront for ACM certificates, so two of the three objectives are not taught."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.491; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "AWS Advanced Networking - Free 8-Hour Full Course Companion (VPC, NAT Gateway, Bastion, ALB, NLB, WAF, VPC Peering, Transit Gateway, VPC Endpoints and PrivateLink, Route 53, ACM) with Timestamps and the ANS-C01 Exam Facts",
+    "Table of Content",
+    "1. How the course is built",
+    "2. Chapter 1 - VPC essentials (0:01:06)",
+    "3. Chapter 2 - NAT Gateway (0:36:00)",
+    "4. Chapter 3 - Bastion host (0:59:36)",
+    "5. Chapter 4 - Application Load Balancer (1:31:00)",
+    "6. Chapter 5 - Network Load Balancer (1:57:00)",
+    "7. Chapter 6 - Web Application Firewall (2:47:00)",
+    "8. Chapter 7 - VPC peering (3:15:00)",
+    "9. Chapter 8 - Transit Gateway (3:39:00)",
+    "10. Chapters 9 and 10 - VPC endpoints and PrivateLink (4:12:00 and 4:45:00)",
+    "11. Chapter 11 - Route 53 (5:57:00)",
+    "12. Chapter 12 - SSL/TLS with ACM (7:13:00)",
+    "13. The ANS-C01 exam - facts, domains, retirement",
+    "14. What the course does not cover",
+    "15. Study path"
+   ],
+   "excerpt": "AWS Advanced Networking - Free 8-Hour Full Course Companion (VPC, NAT Gateway, Bastion, ALB, NLB, WAF, VPC Peering, Transit Gateway, VPC Endpoints and PrivateLink, Route 53, ACM) with Timestamps and the ANS-C01 Exam Facts This is the companion page to my free AWS Advanced Networking full course - eight hours in which one lab environment is built layer by layer, from an empty VPC to a multi-VPC, multi-account network with load balancers, a firewall, private connectivity, DNS and TLS. Every chapter of the video has a detailed written version in the AWS step-by-step series on this site, each re-verified against the current AWS documentation in October 2026. Use the video to watch the build, use the posts for the exact console steps, CLI commands, limits, prices and the \"common errors\" sections that the video could not fit. The course was recorded with the AWS Certified Advanced Networking - Specialty (ANS-C01) exam in mind. One important update: AWS has announced that ANS-C01 is retiring, with 31 December 2026 the last day to sit it (certification page). If the certificate is your goal, plan the exam date accordingly; if the knowledge is your goal, nothing changes - this is the networking every AWS engineer needs regardless of the exam. Table of Content 1. How the course is built The eight hours follow one architecture - - Build the network (0:01 - 1:31) - a VPC with public and private subnets, Internet Gateway, route tables, a NAT Gateway, a bastion host. - Expose"
+  },
+  {
+   "index": 16,
+   "url": "https://www.youtube.com/watch?v=GV4KreiF_D4",
+   "url_canonical": "https://youtube.com/watch?v=GV4KreiF_D4",
+   "title": "AWS VPC Transit Gateway - Step by Step Tutorial (Part -13)",
+   "snippet": "[20:54] VPC peering but if you take a look onto our Transit gateway then it is not the case so here we are having a single Transit Gateway and it is connecting to\n[21:03] VPC 1 VPC 2 and VPC 3 so that's why VP Transit Gateway are more efficient than the VPC paing if you have a two or three\n[21:11] vpcs then VPC paing is fine but if you have more than 10 or 50 vpcs then I would recommend to use the transit [...] \u25ac\u25ac\u25ac\u25ac\u25ac\u25ac Timestamps:\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac\n0:00 - Introduction & What is AWS Transit Gateway?\n0:47 - Setup VPC\n2:52 - Create Subnet\n4:34 - Create Route table\n5:52 - Create Routes\n7:20 - Create EC2 instances\n11:50 - Setup VPC2, VPC3\n13:38 - Setup Transit Gateway\n16:08 - Transit Gateway attachment\n20:07 - Transit Gateway vs VPC Peering\n21:19 - Update Routes\n26:34 - Test VPC Peering\n32:41 - Conclusion\n\n\u25ac\u25ac\u25ac\u25ac\u25ac\u25ac What You\u2019ll Learn: \u25ac\u25ac\u25ac\u25ac\u25ac\u25ac [...] ### Chapters\n[0:00] Introduction & What is AWS Transit Gateway?\n[0:47] Setup VPC\n[2:52] Create Subnet\n[4:34] Create Route table\n[5:52] Create Routes\n[7:20] Create EC2 instances\n[11:50] Setup VPC2, VPC3\n[13:38] Setup Transit Gateway\n[16:08] Transit Gateway attachment\n[20:07] Transit Gateway vs VPC Peering\n[21:19] Update Routes\n[26:34] Test VPC Peering\n[32:41] Conclusion",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS Transit Gateway VPC peering PrivateLink setup advanced deep dive",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://learn.cantrill.io/courses/1231680/lectures/31664204",
+   "url_canonical": "https://learn.cantrill.io/courses/1231680/lectures/31664204",
+   "title": "Transit Gateway Deep Dive | learn.cantrill.io",
+   "snippet": "AWS Certified Advanced Networking - Specialty. INTRODUCTION & SCENARIO ... VPC Peering - Deep Dive. [ASSOCIATESHARED] VPC Peering Fundamentals (9:04).",
+   "domain": "learn.cantrill.io",
+   "source": "web_search",
+   "query": "AWS Transit Gateway VPC peering PrivateLink setup advanced deep dive",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": 1458,
+   "rerank_score": 0.5455042,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "video",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "The page is a locked lecture from a paid Advanced Networking Specialty course. The extracted text is only the course navigation list ending in 'Lesson content locked... Enroll in Course to Unlock', so it contains no Transit Gateway teaching a learner could use."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: The page is a locked lecture from a paid Advanced Networking Specialty course. The extracted text is only the course navigation list ending in 'Lesson content locked... Enroll in Course to Unlock', so it contains no Transit Gateway teaching a learner could use."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Autoplay Autocomplete Previous Lesson Complete and Continue AWS Certified Advanced Networking - Specialty INTRODUCTION & SCENARIO Public Introduction (4:24) AWS Exams (17:32) Scenario - Animals4life (13:28) Connect with other students and your instructor (3:10) COURSE UPGRADES - SAVE $ WHEN ADDING MORE COURSES IF YOU CAN'T PLAY VIDEOS - READ ME !! SHARED LESSONS [SHAREDALL] [ASSOCIATESHARED] etc... \ud83d\udea8 READ ME \ud83d\udea8 - ENABLE EMAIL UPDATES (IT'S WORTH IT) Course Fundamentals and AWS Accounts AWS Accounts - The Basics (11:33) [202511UPDATE] [DEMO] - Creating an AWS Account (5:16) [DEMO] ACCOUNTS - STEP1 - Creating GENERAL AWS Account (14:44) Multi-factor Authentication (MFA) (8:25) [202511UPDATE] [DEMO] Adding MFA - General Account Root User (4:47) [DOITYOURSELF] Creating the Production Account Identity and Access Management (IAM) Basics (13:01) [202511UPDATE] [DEMO] Creating IAMADMIN user & adding MFA (8:17) IAM Access Keys (7:10) [DEMO] Creating Access keys and setting up AWS CLI v2 tools (17:43) AWS Organisations (12:56) [DEMO] AWS Organizations (19:48) Networking and Technical Fundamentals (moved to dedicated course) TECH FUNDAMENTALS CONTENT (!!PLEASE READ ME!!) Virtual Private Cloud (VPC) - Deep Dive Private and Public AWS Services (7:04) [ASSOCIATE/PROSHARED] VPC Structure & IP Plan - PART1 (11:48) [ASSOCIATE/PROSHARED] VPC Structure & IP Plan - PART2 (11:16) [SHAREDALL] Custom VPCs - PART1 - THEORY (10:10) [SHAREDALL] [DEMO] Custom VPCs - PART2 - DEMO [UPDATED20231129] (5:40) [SHAREDALL] VPC Subnets (10:42) [SHAREDALL][DEMO] Implementing a VPC & Subnet Design [UPDATED20231129] (15:03) DHCP In a VPC (7:02) VPC Router Deep Dive (13:21) Stateful vs Stateless Firewalls (14:04) Network Access Control Lists"
+  },
+  {
+   "index": 18,
+   "url": "https://aws.plainenglish.io/what-is-aws-vpc-advanced-a-deep-dive-into-intricate-networking-and-security-b8c286db55c2",
+   "url_canonical": "https://aws.plainenglish.io/what-is-aws-vpc-advanced-a-deep-dive-into-intricate-networking-and-security-b8c286db55c2",
+   "title": "What is AWS VPC Advanced: A Deep Dive into Intricate Networking and ...",
+   "snippet": "VPC Peering allows you to connect two VPCs, enabling resources in one VPC to communicate with resources in another as if they were in the same",
+   "domain": "aws.plainenglish.io",
+   "source": "web_search",
+   "query": "AWS Transit Gateway VPC peering PrivateLink setup advanced deep dive",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5151571,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 47, score 0.515"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://pages.awscloud.com/AWS-Transit-Gateway-Reference-Architectures-for-Many-Amazon-VPCs_2019_0811-NET_OD.html",
+   "url_canonical": "https://pages.awscloud.com/AWS-Transit-Gateway-Reference-Architectures-for-Many-Amazon-VPCs_2019_0811-NET_OD.html",
+   "title": "AWS Transit Gateway Reference Architectures for Many Amazon VPCs",
+   "snippet": "In this advanced tech talk, we will review common architectural patterns for designing networks with many Amazon Virtual Private Clouds (Amazon VPCs).",
+   "domain": "pages.awscloud.com",
+   "source": "web_search",
+   "query": "AWS Transit Gateway VPC peering PrivateLink setup advanced deep dive",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5414337,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 47, score 0.541"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://www.networkershome.com/fundamentals/aws-cloud/aws-networking-deep-dive-transit-gateway-direct-connect",
+   "url_canonical": "https://networkershome.com/fundamentals/aws-cloud/aws-networking-deep-dive-transit-gateway-direct-connect",
+   "title": "AWS Networking Deep Dive \u2014 Transit Gateway, Direct Connect",
+   "snippet": "AWS Direct Connect provides a dedicated, high-bandwidth network connection from your on-premises data centers directly into AWS. Unlike VPNs that traverse the internet, Direct Connect offers a private, consistent network path, reducing latency, jitter, and packet loss. This makes it ideal for hybrid cloud architectures demanding high performance, security, and reliability. [...] Advantages include rapid deployment, encryption, and flexibility. However, they may introduce higher latency compared to Direct Connect, making them suitable as backup links or for less bandwidth-intensive workloads. Combining VPNs with Transit Gateway simplifies multi-site connectivity and centralizes management, especially for complex hybrid cloud setups. [...] ## VPN Connections \u2014 Site-to-Site & Client VPN on AWS\n\nWhile AWS Direct Connect offers dedicated bandwidth, VPN connections remain vital for flexible, secure connectivity, especially in scenarios requiring rapid deployment or backup links. AWS provides two primary VPN options: site-to-site VPNs connecting on-premises networks to AWS, and client VPNs enabling remote user access.",
+   "domain": "networkershome.com",
+   "source": "web_search",
+   "query": "Direct Connect vs Site-to-Site VPN hybrid connectivity advanced deep dive",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-03-15T00:00:00+00:00",
+   "word_count": 2139,
+   "rerank_score": 0.56460327,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Connect VPCs at scale with peering, Transit Gateway and PrivateLink",
+     "Choose hybrid connectivity between Direct Connect and Site-to-Site VPN"
+    ],
+    "reason": "Covers Transit Gateway, PrivateLink/endpoints, Direct Connect vs VPN (with a comparison table) and has a peering-vs-TGW FAQ. Global Accelerator is described but never compared with CloudFront. The writing is generic, with frequent training-course plugs and some dubious claims, such as pairing Global Accelerator with Transit Gateway or Direct Connect for hybrid connectivity."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Networking Architecture \u2014 Beyond Basic VPC Setup",
+    "Transit Gateway \u2014 Hub-and-Spoke Network Connectivity",
+    "AWS Direct Connect \u2014 Dedicated Private Network to AWS",
+    "VPN Connections \u2014 Site-to-Site & Client VPN on AWS",
+    "PrivateLink & VPC Endpoints \u2014 Accessing Services Without the Internet",
+    "Global Accelerator \u2014 Improving Performance for Global Users",
+    "Network Firewall \u2014 Managed Firewall for VPC Traffic",
+    "Hybrid Cloud Networking \u2014 Connecting On-Premises to AWS",
+    "Key Takeaways",
+    "Frequently Asked Questions",
+    "What is the difference between AWS Transit Gateway and VPC Peering?",
+    "How does AWS Direct Connect integrate with Transit Gateway?",
+    "What are best practices for securing hybrid cloud networks using AWS services?"
+   ],
+   "excerpt": "AWS Networking Architecture \u2014 Beyond Basic VPC Setup Traditional Virtual Private Cloud (VPC) configurations in AWS establish isolated network environments for cloud resources. However, as organizational needs grow, simple VPC peering or internet gateways no longer suffice for complex, scalable, and secure connectivity. Advanced AWS networking architecture encompasses multiple components designed to facilitate hybrid cloud deployments, multi-region architectures, and high-performance, low-latency communication channels. Modern AWS network architecture integrates transit gateways, Direct Connect, VPNs, VPC endpoints, and other specialized services to create a cohesive, flexible, and secure network fabric. This approach allows organizations to connect on-premises data centers, multiple VPCs, and global endpoints seamlessly, minimizing latency and improving security posture. Implementing such an architecture requires understanding of the core components, their interactions, and best practices. For instance, combining AWS Transit Gateway with Direct Connect enables high-bandwidth, dedicated connections that extend on-premises networks into the cloud with minimal latency and maximum security. Similarly, employing VPC endpoints and PrivateLink offers private, scalable access to AWS services without traversing the public internet. Networkers Home provides comprehensive training, including courses on AWS networking advanced topics, to equip learners with the skills necessary to design, implement, and troubleshoot sophisticated cloud network architectures. Deep knowledge of these components ensures organizations can build resilient, scalable, and secure cloud environments that meet demanding business requirements. Transit Gateway \u2014 Hub-and-Spoke Network Connectivity AWS Transit Gateway (TGW) serves as a highly scalable hub that simplifies complex network topologies by acting as a central point of connectivity for multiple VPCs, on-premises networks,"
+  },
+  {
+   "index": 21,
+   "url": "https://crishantha.medium.com/all-about-aws-direct-connect-dx-216c21a58812",
+   "url_canonical": "https://crishantha.medium.com/all-about-aws-direct-connect-dx-216c21a58812",
+   "title": "Medium",
+   "snippet": "1. Direct Connect (DX) connection takes more time to provision compared to the VPN\n2. Much better bandwidth in DX compared to VPN. DX can provide you up to 40Gbps (4\\10Gbps ports), where VPN is limited to 1.25Gbps.\n3. DX uses the private fiber physical connection where VPN uses the Internet. Hence, DX has low latency and a dedicated bandwidth unlike VPN. [...] # All about AWS Direct Connect (DX)\n\nCrishantha Nanayakkara\n\nAWS Advanced Networking Series \u2014 Part 03\n\n## The Background\n\nIn my last two blog articles on AWS advanced networking concepts, I tried to explain two main aspects in AWS hybrid connectivity.\n\nArticle 1: AWS Site-to-Site VPN \u2014 \n\nArticle 2: Transitive Peering with Transitive Gateway \u2014 \n\nAs the third step of the series, I will be focusing on the AWS Direct Connect (DX) connections.\n\nSo. Lets dive in!\n\n## AWS Direct Connect (DX) Connection [...] As we all know, AWS DX connection is a dedicated network connection between your client data centers and your AWS region.\n\nIt provides a consistent performance and reduced bandwidth costs compared to the well known Site-to-Site VPN connectivity which is wired through the public Internet.\n\nIn order to create a DX connection, we need to first setup the physical connectivity.\n\n## AWS Direct Connect \u2014 Physical Connection",
+   "domain": "crishantha.medium.com",
+   "source": "web_search",
+   "query": "Direct Connect vs Site-to-Site VPN hybrid connectivity advanced deep dive",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5585443,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://www.youtube.com/watch?v=Jmx8chWNInw",
+   "url_canonical": "https://youtube.com/watch?v=Jmx8chWNInw",
+   "title": "Let's talk Hybrid including VPN, SD-WAN & Direct Connect | The Routing Loop",
+   "snippet": "Join us for an interactive deep die on building resilient hybrid networks. We will cover the ins and outs of Direct Connect, Site to Site VPN and how to configure an SDWAN using Transit Gateway Connect -- step by step. we'll discuss Direct Connect, Site to Site VPN, and provide a deep dive (including a demo) of integrating your favorite SDWAN vendor with AWS Cloud WAN Whether you're a cloud network pro, or just getting started, join us and bring your questions! This session is built for [...] [48:50] about thousands of sites. And then not to mention even if you're making any changes or any uh any differences when your site comes up there's any\n[48:58] differences in routing or any additions on every single site to siteVVPN you're going to have to go and edit your routing tables right to make sure that\n[49:06] everything can be seen. So um that's where that that comes in handy between the two. Um another question. Yeah, no [...] [27:37] major decision-m criteria on when you when when you would want to use an SDAN vendor versus when you would want to get\n[27:45] dedicated high bandwidth low latency connectivity over direct connect.\n[27:49] So, one of the things we're not saying is we're not saying to use SDWAN with direct connect or direct connect as the medium where SD1 is typically used as a\n[27:59] VPN medium over the internet. Um, so just just hopefully that clears some things up and and what we're trying to",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Direct Connect vs Site-to-Site VPN hybrid connectivity advanced deep dive",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://builder.aws.com/content/2Z4yo9liXdKl2eoUYexiLvzFCZY/the-integrations-between-aws-and-on-premise-networks",
+   "url_canonical": "https://builder.aws.com/content/2Z4yo9liXdKl2eoUYexiLvzFCZY/the-integrations-between-aws-and-on-premise-networks",
+   "title": "The integrations between AWS and on-premise networks | AWS Builder Center",
+   "snippet": "\ufeff\n\nEven though Site-to-Site VPN offers critical features such as high availability, advanced routing policies, and support for static routes/dynamic BGP peering, it has also some limits, like possible network latency, or necessity for on-prem device\u2019s BGP routing policies.\n\n##### AWS Direct Connect [...] In this example, a simple data collector solution is demonstrated. Let\u2019s say that you require to collect particular information from network gears installed in your data centers and branches, and train these data in multiple AWS regions. Then you need to use a solution like below Figure 7. The important part on this diagram is the usage of Direct Connect across AWS and ISP network. For a dedicated private line, I prefer to choose Direct Connect here instead of Site-to-Site VPN. If I had a low [...] Hybrid cloud has also other perks. On the one hand, let\u2019s assume that you have a small-sized company, and want to reach your clients accross the continent with low latency. With the help of AWS Networking products, such as Transit Gateway, Direct Connect or Site-to-Site VPN, you have the chance to realize it with the minimum effort. You only need to configure and maintain the right routes between the tenants. On the other hand, hybrid cloud gives the opportunity to scale up with less",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "Direct Connect vs Site-to-Site VPN hybrid connectivity advanced deep dive",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49787658,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 47, score 0.498"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://www.youtube.com/watch?v=SMvom9QjkPk",
+   "url_canonical": "https://youtube.com/watch?v=SMvom9QjkPk",
+   "title": "AWS re:Invent 2015: Deep Dive in AWS Direct Connect and VPNs (NET406)",
+   "snippet": "and see what have we got in terms of connections to a customer Network because they all into the virtual Gateway if we see a static VPN connection actually we prefer that first because static routs come above any of the other route selections next we choose Direct Connect and then finally we choose the shortest as path and it's actually down here that the dynamic VPN fits in that's very relevant because later on if you have a direct connect in place you're probably going to want to be using [...] interfaces over direct connect if we see multiple connections all coming from different as numbers in bgp terms we'll actually root between them for you we'll act as a hub to a hub and spoke Network so this is not something that you go and turn on or turn off it's default functionality within the virtual Gateway so at this point we can provide that connectivity between your different locations if that's something you want some customers use it as a backup and have their own network linking [...] environment you want to link into resources within AWS you probably also have the rest of your customer Network connecting back to the corporate environment on the right hand side so this is the the really simple example I was talking about of a cross connect so what are the components that make up this well first of all between the AWS region and the direct connect location we have the Amazon backbone so this is the diverse and resilient connectivity from the direct connect location back to",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Direct Connect vs Site-to-Site VPN hybrid connectivity advanced deep dive",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://learn.cantrill.io/courses/1231680/lectures/31664373",
+   "url_canonical": "https://learn.cantrill.io/courses/1231680/lectures/31664373",
+   "title": "AWS Direct Connect (DX) - Resilience | learn.cantrill.io",
+   "snippet": "VPC Hybrid Networking (Virtual) - Deep Dive. IP Sec VPN Fundamentals (14:54) ... [AdvancedDEMO] Advanced Site-to-Site VPN - STAGE1 (10:03) \u00b7 [AdvancedDEMO]",
+   "domain": "learn.cantrill.io",
+   "source": "web_search",
+   "query": "Direct Connect vs Site-to-Site VPN hybrid connectivity advanced deep dive",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49802306,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 47, score 0.498"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://aws-advanced-networking.vercel.app/modules/hybrid-connectivity",
+   "url_canonical": "https://aws-advanced-networking.vercel.app/modules/hybrid-connectivity",
+   "title": "Hybrid Connectivity",
+   "snippet": "Direct Connect and VPN on cost, latency, and reliability. Direct Connect (DX) provides a dedicated private network connection between your premises and AWS,",
+   "domain": "aws-advanced-networking.vercel.app",
+   "source": "web_search",
+   "query": "Direct Connect vs Site-to-Site VPN hybrid connectivity advanced deep dive",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 566,
+   "rerank_score": 0.5585443,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose hybrid connectivity between Direct Connect and Site-to-Site VPN"
+    ],
+    "reason": "Concise, well-organised notes on Direct Connect connection types, VIFs, DXGW, redundancy, BGP, Site-to-Site VPN, DX+VPN failover and CloudHub, directly on the hybrid-connectivity objective. However, some details are inaccurate or dated: SiteLink is listed as an SLA tier, the hosted and dedicated bandwidth ranges and the DXGW limits are outdated, and the 60% latency claim is unsupported."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "1. AWS Direct Connect",
+    "Connection types",
+    "Virtual Interfaces (VIFs)",
+    "2. Direct Connect Redundancy Models",
+    "3. BGP Fundamentals for DX",
+    "4. Site-to-Site VPN",
+    "5. DX + VPN: Hybrid Redundancy Pattern",
+    "6. VPN CloudHub"
+   ],
+   "excerpt": "1. AWS Direct Connect Direct Connect (DX) provides a dedicated private network connection between your premises and AWS, bypassing the public internet. Connection types | Type | Bandwidth | Who provisions | |---|---|---| | Dedicated | 1, 10, or 100 Gbps | You (via DX location) | | Hosted | 50 Mbps \u2013 10 Gbps | APN Partner | | LAG (Link Aggregation Group) | Up to 4\u00d7100 Gbps | You (LACP bundles) | Virtual Interfaces (VIFs) | VIF Type | Connects to | Use case | |---|---|---| | Private VIF | Virtual Private Gateway or TGW | Access private VPC resources | | Public VIF | AWS public endpoints | S3, DynamoDB, public services | | Transit VIF | Direct Connect Gateway \u2192 TGW | Multi-VPC via TGW | Exam tip: A Direct Connect Gateway (DXGW) allows one DX connection to reach VPCs in multiple AWS Regions and accounts. Associate up to 10 TGWs or 10 VGWs per DXGW. 2. Direct Connect Redundancy Models AWS defines four SLA tiers: | Model | SLA | Config | |---|---|---| | Non-redundant | No SLA | Single connection, single location | | High (99.9%) | 99.9% | Two connections, one location | | Maximum (99.99%) | 99.99% | Two connections, two locations | | SiteLink | Global | Any-to-any between DX locations | Maximum resiliency pattern: On-premises DC-1 \u2500\u2500DX Location A\u2500\u2500\u25b6 AWS On-premises DC-1 \u2500\u2500DX Location B\u2500\u2500\u25b6 AWS \u2190 different physical path On-premises DC-2 \u2500\u2500DX Location A\u2500\u2500\u25b6 AWS On-premises DC-2 \u2500\u2500DX Location"
+  },
+  {
+   "index": 27,
+   "url": "https://tutorialsdojo.com/aws-direct-connect",
+   "url_canonical": "https://tutorialsdojo.com/aws-direct-connect",
+   "title": "AWS Direct Connect Cheat Sheet",
+   "snippet": "Supports hosted connection capacities of 1, 2, 5, 10, and 25 Gbps. Hosted connections will provide customers with higher capacities that were previously only available via dedicated connections.\n Amazon Direct Connect also supports AWS Transit Gateway, aside from configuring Site-to-Site VPN connections. With this feature, customers can connect thousands of Amazon VPCs in multiple AWS Regions to their on-premises networks using 1/2/5/10/25 Gbps AWS Direct Connect connections. [...] - Supported Speeds: Available for 10 Gbps, 100 Gbps, and 400 Gbps dedicated connections.\n    - Key Difference: Unlike VPN (Layer 3 IPsec), MACsec encrypts data at the ethernet level (Layer 2), offering higher performance and lower latency for high-speed links. [...] AWS Direct Connect now supports dedicated connection speeds up to 400 Gbps, enabling higher throughput for large-scale hybrid and multi-Region architectures.\n Recommendation: When configuring your connections, use the AWS Direct Connect Resiliency Toolkit. This wizard guides you through setting up redundant connections to meet specific SLA requirements:",
+   "domain": "tutorialsdojo.com",
+   "source": "web_search",
+   "query": "Direct Connect vs Site-to-Site VPN hybrid connectivity advanced deep dive",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5402697,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 47, score 0.540"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-direct-connect/page/3",
+   "url_canonical": "https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-direct-connect/page/3",
+   "title": "AWS Direct Connect | Networking & Content Delivery",
+   "snippet": "In this post, we review how you can build hybrid connectivity architectures using the AWS Cloud WAN built-in support for AWS Direct Connect",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "Direct Connect vs Site-to-Site VPN hybrid connectivity advanced deep dive",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49538648,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 47, score 0.495"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://sailor.sh/blog/sap-c02-networking-deep-dive",
+   "url_canonical": "https://sailor.sh/blog/sap-c02-networking-deep-dive",
+   "title": "Advanced AWS Networking for SAP-C02: VPC, Transit Gateway ...",
+   "snippet": "Deep dive into AWS networking for the SAP-C02 exam. Covers Transit Gateway, Direct Connect, VPN, PrivateLink, VPC endpoints, Route 53, and hybrid architectures.",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "Direct Connect vs Site-to-Site VPN hybrid connectivity advanced deep dive",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-04-17T00:00:00+00:00",
+   "word_count": 2970,
+   "rerank_score": 0.6530611,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose between CloudFront and Global Accelerator for global performance",
+     "Connect VPCs at scale with peering, Transit Gateway and PrivateLink",
+     "Choose hybrid connectivity between Direct Connect and Site-to-Site VPN"
+    ],
+    "reason": "Detailed SAP-C02 networking guide covering VPC peering vs Transit Gateway vs PrivateLink, Direct Connect vs VPN with resiliency and ECMP, and a CloudFront/Global Accelerator section. It targets the Professional exam but suits an advanced SAA learner. It has worked scenarios and FAQs but no practice exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Advanced VPC Design",
+    "VPC Fundamentals for SAP-C02",
+    "Multi-VPC Architectures",
+    "VPC Peering",
+    "Transit Gateway",
+    "Transit Gateway Architecture",
+    "Route Tables and Segmentation",
+    "Transit Gateway and Multi-Account",
+    "Transit Gateway Inter-Region Peering",
+    "Hybrid Connectivity",
+    "AWS Direct Connect",
+    "Direct Connect Resiliency",
+    "Direct Connect + VPN Backup",
+    "Site-to-Site VPN",
+    "VPC Endpoints and PrivateLink",
+    "Gateway Endpoints",
+    "Interface Endpoints (PrivateLink)",
+    "PrivateLink for Custom Services",
+    "Route 53 Routing Policies",
+    "Routing Policy Comparison",
+    "Complex Routing with Alias Records",
+    "CloudFront and Global Accelerator",
+    "Amazon CloudFront",
+    "AWS Global Accelerator",
+    "Network Security",
+    "AWS Network Firewall",
+    "Security Groups vs. NACLs",
+    "DNS Firewall",
+    "Real-World Exam Scenarios",
+    "Scenario 1: Hub-and-Spoke with Centralized Egress"
+   ],
+   "excerpt": "Networking is arguably the most technically demanding topic on the AWS Certified Solutions Architect Professional (SAP-C02) exam. You will encounter questions on advanced VPC design, Transit Gateway architectures, hybrid connectivity with Direct Connect and VPN, PrivateLink, VPC endpoints, Route 53 routing policies, CloudFront, and Global Accelerator \u2014 often combined in complex multi-account, multi-region scenarios. This guide covers each networking topic at the depth required for SAP-C02 success. If you are looking for a broader exam overview, start with our SAP-C02 exam guide. Advanced VPC Design VPC Fundamentals for SAP-C02 The exam assumes you know VPC basics. What it tests is your ability to design VPCs for enterprise scenarios: - CIDR planning: Choosing CIDR blocks that do not overlap across multiple VPCs, on-premises networks, and partner networks. You can associate up to 5 CIDR blocks with a VPC (including the primary). IPv6 CIDR blocks can be added alongside IPv4. - Subnet strategy: Deciding between public, private, and isolated subnets. Using separate subnets for different tiers (web, application, database). Reserving CIDR space for future growth. - Route table design: Custom route tables for each subnet tier. Understanding the order of route evaluation (most specific route wins). Multi-VPC Architectures Enterprise environments typically use multiple VPCs. The SAP-C02 tests your ability to choose the right connectivity model: | Connectivity Model | Max Connections | Transitive Routing | Bandwidth | Cost | Use Case | |---|---|---|---|---|---| | VPC Peering | 125 per VPC | No | No bottleneck (AWS backbone) | Low (data transfer only)"
+  },
+  {
+   "index": 30,
+   "url": "https://www.bitslovers.com/cloudfront-vs-global-accelerator-a-comprehensive-comparison",
+   "url_canonical": "https://bitslovers.com/cloudfront-vs-global-accelerator-a-comprehensive-comparison",
+   "title": "CloudFront vs Global Accelerator: Picking the Right Tool for Global ...",
+   "snippet": "The mistake I see most often is teams deploying Global Accelerator because they read that it's \u201cfaster than the internet\u201d without understanding that their",
+   "domain": "bitslovers.com",
+   "source": "web_search",
+   "query": "common mistakes CloudFront Global Accelerator selection advanced deep dive",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.bitslovers.com/cloudfront-vs-global-accelerator-a-comprehensive-comparison (query 'CloudFront vs Global Accelerator performance comparison advanced deep dive')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://jayendrapatil.com/aws-global-accelerator-vs-cloudfront",
+   "url_canonical": "https://jayendrapatil.com/aws-global-accelerator-vs-cloudfront",
+   "title": "Global Accelerator vs CloudFront \u2013 When to Use Each",
+   "snippet": "Step 3: Do you need static IP addresses for firewall allowlisting?\n\n- \u2192 If Yes \u2192 Global Accelerator (or CloudFront Anycast Static IPs if HTTP-only)\n- \u2192 If No \u2192 Continue to Step 4\n\nStep 4: Do you need instant failover without DNS propagation delay?\n\n- \u2192 If Yes \u2192 Global Accelerator (failover &lt;30 seconds, no DNS change)\n- \u2192 If No \u2192 Continue to Step 5\n\nStep 5: Do you need WAF, edge compute, or bot management?\n\n- \u2192 If Yes \u2192 CloudFront\n- \u2192 If No \u2192 Continue to Step 6 [...] Step 6: Do you need client affinity (same client \u2192 same endpoint)?\n\n- \u2192 If Yes \u2192 Global Accelerator\n- \u2192 If No \u2192 CloudFront (better global coverage with 750+ PoPs, lower cost with free tier)\n\n## Integration with ALB, NLB, and EC2 [...] - CloudFront = CDN = Caching = HTTP/HTTPS = Layer 7. Think web content, APIs, video streaming, edge compute.\n- Global Accelerator = Network Optimization = No Caching = TCP/UDP = Layer 4 = Static IPs. Think gaming, IoT, VoIP, instant failover.\n- If the question mentions UDP or non-HTTP protocols \u2192 Global Accelerator.\n- If the question mentions static IPs for firewall allowlisting + instant failover \u2192 Global Accelerator (though CloudFront now has Anycast Static IPs for HTTP workloads).",
+   "domain": "jayendrapatil.com",
+   "source": "web_search",
+   "query": "common mistakes CloudFront Global Accelerator selection advanced deep dive",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://jayendrapatil.com/aws-global-accelerator-vs-cloudfront (query 'CloudFront vs Global Accelerator performance comparison advanced deep dive')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://sailor.sh/blog/sap-c02-caching-content-delivery-edge-performance",
+   "url_canonical": "https://sailor.sh/blog/sap-c02-caching-content-delivery-edge-performance",
+   "title": "Caching & Content Delivery for the SAP-C02 Exam: CloudFront, ElastiCache, DAX, Global Accelerator & Edge Performance - Sailor.sh Blog",
+   "snippet": "The exam\u2019s favourite trap pairs them: \u201ca global multiplayer game needs the lowest possible latency and fast failover between Regions over UDP.\u201d CloudFront can\u2019t cache a live game session and doesn\u2019t do UDP \u2192 Global Accelerator. Conversely, \u201ca media site serving cached video segments to global users\u201d \u2192 CloudFront. When you see static IP requirements, non-HTTP protocols, or \u201croute over the AWS backbone,\u201d think Global Accelerator. When you see cacheable content and origin offload, think [...] CloudFront is a CDN that caches content at edge locations to speed up delivery of HTTP/HTTPS assets and offload the origin. Global Accelerator does not cache \u2014 it provides two static anycast IPs and routes any TCP/UDP traffic over the AWS backbone for lower latency and fast multi-Region failover. Use CloudFront for cacheable web/media content; use Global Accelerator for non-HTTP apps (gaming, VoIP, IoT), static-IP requirements, or rapid regional failover. [...] - Cache invalidation and staleness are correctness concerns. TTLs, write-through, and versioned keys are the levers; picking the wrong one shows up as \u201cusers see stale prices.\u201d",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "common mistakes CloudFront Global Accelerator selection advanced deep dive",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://sailor.sh/blog/sap-c02-caching-content-delivery-edge-performance (query 'CloudFront vs Global Accelerator performance comparison advanced deep dive')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-global-accelerator/feed",
+   "url_canonical": "https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-global-accelerator/feed",
+   "title": "AWS Global Accelerator \u2013 Networking & Content Delivery",
+   "snippet": "When customers add Global Accelerator to an existing architecture, it\u2019s common to start by shifting a small amount of traffic to the service to test the new configuration. For example, you might create an accelerator, and then move just a little traffic to the global static IP addresses so that you can verify that everything\u2019s working properly. However, during this testing phase, a client\u2019s connection could enter your application from multiple paths directly from the public internet, using the [...] The proxy subnet\u2019s network ACLs must allow ephemeral ports both ways, because network ACLs are stateless. Inbound covers the service\u2019s replies returning to the proxy\u2019s source-NAT port; outbound covers replies to clients and health checks. Allow 1024-65535 inbound and outbound. Outbound-only is a common miss.\n\nConfirm the proxy subnets\u2019 route tables reach the service\u2019s subnet through the hybrid path. If it uses a transit gateway, see Further considerations. [...] Note that for certain advanced features or capabilities, the load balancer alone may not suffice, and you may need to integrate it with other AWS services. The architecture section of this blog will cover specific use cases that might require integrating ELB with additional AWS services to achieve the desired functionality.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "common mistakes CloudFront Global Accelerator selection advanced deep dive",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-global-accelerator/feed (query 'CloudFront vs Global Accelerator performance comparison advanced deep dive')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://jhooq.com/aws-global-accelerator-step-by-step",
+   "url_canonical": "https://jhooq.com/aws-global-accelerator-step-by-step",
+   "title": "AWS Global Accelerator Step by Step - Two Static Anycast IPs in Front of Load Balancers in Two Regions, Listeners, Endpoint Groups, Traffic Dials, Weights, Client IP Preservation and Pricing (Part 23) | Jhooq",
+   "snippet": "- Global Accelerator gives you two static anycast IP addresses that never change. Users connect to the nearest AWS edge location, and from there traffic rides the AWS backbone to the closest healthy endpoint. My accelerator was assigned two IPs and a DNS name within about a minute of clicking Create.\n- It is Layer 4, not a CDN. It forwards TCP and UDP to Application Load Balancers, Network Load Balancers, EC2 instances or Elastic IPs in any region. It caches nothing; use CloudFront for that. [...] Weights are documented on the endpoint weights page. Two endpoints with weights 128 and 64 get two-thirds and one-third of the group's new connections; a weight of 0 drains an endpoint. The docs also note that Global Accelerator can override weights in rare cases to keep clients connected, for example when client IP preservation would otherwise cause a connection collision.\n\n## 10. Global Accelerator vs Route 53 vs CloudFront [...] | Global Accelerator | Route 53 latency / failover routing | CloudFront |  |\n------|\n| Layer | 4 (TCP, UDP) | DNS | 7 (HTTP, HTTPS) |\n| Static IPs | yes, 2 anycast | no, answers change | no, many edge IPs |\n| Caching | no | no | yes |\n| Failover time | seconds, for new connections | DNS TTL plus client cache | per request |\n| Protocols beyond HTTP | yes | n/a | no (HTTP only) |",
+   "domain": "jhooq.com",
+   "source": "web_search",
+   "query": "common mistakes CloudFront Global Accelerator selection advanced deep dive",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.43972388,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 47, score 0.440"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://www.expertoracle.com/aws-cloud",
+   "url_canonical": "https://expertoracle.com/aws-cloud",
+   "title": "AWS Cloud Deep Dive Portal",
+   "snippet": "CloudFront. Non-HTTP or you need fixed anycast entry IPs and fast regional failover -&gt;\n\nGlobal Accelerator. DNS-level steering, weighted rollouts, or cross-Region DR failover -&gt;\n\nRoute 53. They compose: Route 53 -&gt; CloudFront -&gt; ALB -&gt; targets is a very common stack.\n\n## Choosing quickly [...] | Edge location / PoP Global | Hundreds of points of presence used by CloudFront, Route 53, Global Accelerator, and WAF. | Caching, DNS, DDoS absorption, and accelerated ingress close to users. | Far more numerous than Regions; you do not deploy servers here, you use edge services. | [...] Hands-on labs:build a VPC with public+private subnets across 2 AZs; launch an EC2 instance, connect via Session Manager (no SSH); host a static site on S3+CloudFront; create a CloudWatch alarm on CPU.\n\nCommon mistakes:using root; opening 0.0.0.0/0; public buckets; leaving resources running.\n\nOutcome:stand up a basic, private, monitored workload and explain how traffic and permissions flow.\n\n## Intermediate",
+   "domain": "expertoracle.com",
+   "source": "web_search",
+   "query": "common mistakes CloudFront Global Accelerator selection advanced deep dive",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40218133,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 47, score 0.402"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://www.devopsschool.com/tutorials/aws-amazon-cloudfront-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-networking-and-content-delivery",
+   "url_canonical": "https://devopsschool.com/tutorials/aws-amazon-cloudfront-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-networking-and-content-delivery",
+   "title": "AWS Amazon CloudFront Tutorial: Architecture, Pricing, Use Cases, and Hands-On Guide for Networking and content delivery \u2013 Tutorials",
+   "snippet": "| Amazon S3 static website hosting (no CDN) | Simple regional static sites | Very simple, low operational overhead | Regional latency; less edge security/control; public exposure risk | Internal tools or regional-only low-traffic sites |\n| AWS Global Accelerator | Non-HTTP(S) or IP-based global acceleration | Static anycast IPs, good for TCP/UDP and some HTTP patterns | Not a CDN; doesn\u2019t provide edge caching like CloudFront | You need global IP entry points, not CDN caching | [...] requirements carefully). \u2013 You want a single static anycast IP for global TCP/UDP acceleration\u2014AWS Global Accelerator is usually the AWS service aligned to that use case (CloudFront is HTTP(S)-centric). [...] - Quotas on distributions, behaviors, invalidations, and edge compute associations exist.\n- Some settings have propagation delays.\n- Some TLS/certificate requirements are specific (ACM cert region requirement for CloudFront).\n\nAlways verify current quotas: \u2013 CloudFront limits: \n\n### Regional constraints\n\n- CloudFront is global, but:\n- Your origin is regional (S3/ALB/API Gateway)\n- Your certificate for a custom domain must be in us-east-1 (verify)\n\n### Pricing surprises",
+   "domain": "devopsschool.com",
+   "source": "web_search",
+   "query": "common mistakes CloudFront Global Accelerator selection advanced deep dive",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33921495,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 47, score 0.339"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://medium.com/@thelovearinze/how-i-scored-1000-1000-in-the-aws-advanced-networking-specialty-3389bd57489b",
+   "url_canonical": "https://medium.com/@thelovearinze/how-i-scored-1000-1000-in-the-aws-advanced-networking-specialty-3389bd57489b",
+   "title": "A guide to pass your AWS Advanced Networking Specialty - Medium",
+   "snippet": "1. Always Identify the Real Problem \u00b7 2. Know When to Use CloudFront vs Global Accelerator \u00b7 3. Understand Traffic Direction \u00b7 4. Routing Is How",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "common mistakes CloudFront Global Accelerator selection advanced deep dive",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6455898,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://quizlet.com/715740291/aws-cloud-practitioner-udemy-exam-4-flash-cards",
+   "url_canonical": "https://quizlet.com/715740291/aws-cloud-practitioner-udemy-exam-4-flash-cards",
+   "title": "AWS Cloud Practitioner Udemy Exam 4 Flashcards | Quizlet",
+   "snippet": "... Global Accelerator are different from Amazon CloudFront edge locations -Global Accelerator can be used to host static websites -Global Accelerator provides",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "common mistakes CloudFront Global Accelerator selection advanced deep dive",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4854295,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 47, score 0.485"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://builder.aws.com/content/3LM6S9E6SZgI4nKXPHOzteF3Ff0",
+   "url_canonical": "https://builder.aws.com/content/3LM6S9E6SZgI4nKXPHOzteF3Ff0",
+   "title": "Redefining Global Performance with Next-Gen Network Architecture ...",
+   "snippet": "Master global edge networking on AWS with deep dives into CloudFront caching mechanics, Anycast routing, and Direct Connect architectures.",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "common mistakes CloudFront Global Accelerator selection advanced deep dive",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2026-10-29T00:00:00+00:00",
+   "word_count": 2129,
+   "rerank_score": 0.6208291,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose between CloudFront and Global Accelerator for global performance",
+     "Choose hybrid connectivity between Direct Connect and Site-to-Site VPN"
+    ],
+    "reason": "An in-depth community article contrasting CloudFront (caching, edge TLS termination, origin groups) with Global Accelerator (static anycast IPs, TCP/UDP), with a comparison table and Terraform, plus a Direct Connect/BGP resiliency section. It has small inaccuracies: origin-group failover only applies to GET/HEAD/OPTIONS, yet the example allows POST. It does not cover VPC peering, Transit Gateway or PrivateLink, and VPN is likely treated only briefly."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "The Edge is the New Core: Redefining Global Performance with Next-Gen Network Architecture and Anycast Fabric",
+    "1. Architectural Blueprint",
+    "2. Deep Dive: Dynamic Edge Routing & Content Delivery",
+    "AWS Global Accelerator: Anycast IP & Traffic Routing",
+    "3. Implementing Resilient Multi-Origin Failover",
+    "4. Private Data Ingress: AWS Direct Connect & Hybrid Architecture",
+    "Core Interface Mechanics",
+    "Resiliency Multipliers: High-Availability BGP Routing",
+    "5. Operational Monitoring: Core Metrics to Watch",
+    "Conclusion"
+   ],
+   "excerpt": "The Edge is the New Core: Redefining Global Performance with Next-Gen Network Architecture and Anycast Fabric Master global edge networking on AWS with deep dives into CloudFront caching mechanics, Anycast routing, and Direct Connect architectures. Devops Engineer | 2\u00d7 AWS Certified There was a time when optimizing cloud architecture simply meant scaling up instances in a single datacenter or spinning up a larger database read replica. Those days are gone. Today, the physical location of your servers matters less than the physical speed of light traversing global fiber networks. As microservices become hyper-distributed and user expectations shrink down to sub-100-millisecond targets, the traditional perimeter has broken down. The edge is no longer just a passive caching layer for JPEG files and CSS stylesheets; the edge is now the processing foundation of modern system design. This architecture deep dive moves past basic configurations to explore how to combine AWS Global Accelerator, Amazon CloudFront, and AWS Direct Connect into a unified global traffic engine. We will map the core engineering challenges of building high-volume global systems: mitigating BGP routing churn, breaking through TCP optimization limits, maximizing your Cache Hit Ratio (CHR), and hardening multi-origin network resilience. 1. Architectural Blueprint The architecture implements a multi-tier ingress strategy. It separates static asset delivery and dynamic compute caching (at the edge) from raw TCP/UDP application endpoints, all while establishing a high-throughput, private hybrid backbone. - The Global Edge Fabric: Ingests user traffic at the closest point of presence (PoP) out of hundreds of global locations,"
+  },
+  {
+   "index": 40,
+   "url": "https://pages.awscloud.com/Deep-Dive-on-Global-Connectivity-with-AWS-Direct-Connect-Connections-in-Multiple-Regions-and-AWS-Transit-Gateway_2020_0714-NET_OD.html",
+   "url_canonical": "https://pages.awscloud.com/Deep-Dive-on-Global-Connectivity-with-AWS-Direct-Connect-Connections-in-Multiple-Regions-and-AWS-Transit-Gateway_2020_0714-NET_OD.html",
+   "title": "Deep Dive on Global Connectivity with AWS Direct Connect Connections in Multiple Regions and AWS Transit Gateway | AWS Online Tech Talks",
+   "snippet": "## Learning Objectives\n\n- Learn how to deploy redundant AWS Direct Connect links in multiple regions\n- Understand how to leverage AWS Transit Gateway inter-region peering\n- Explore the capabilities of the different approaches to Multi-Region connectivity\n\n## Who Should Attend?\n\nCloud architects, network administrators, and IT engineers who are looking to build resilient, multi-region networks across AWS\n\n## Speakers\n\n- German Gonzalez, Solutions Architect, AWS\n\nLearn More [...] Companies today are using VPN overlays, or routing traffic through their own corporate networks, to manage connectivity between AWS Regions. With AWS Direct Connect, AWS Direct Connect Gateway and AWS Transit Gateway customers can connect multiple regions in a centralized, cloud-native manner. In this tech talk we will analyze architectural patterns for achieving redundant and secure multi-region connectivity. Plus, you\u2019ll learn how to take advantage of AWS Transit Gateway Inter-Region peering. [...] Broadcast Date: July 24, 2020\n\nLevel: 300",
+   "domain": "pages.awscloud.com",
+   "source": "web_search",
+   "query": "multi-region VPC connectivity Transit Gateway lab advanced deep dive",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29718477,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 47, score 0.297"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://www.wwt.com/briefing/aws-transit-gateway-briefing",
+   "url_canonical": "https://wwt.com/briefing/aws-transit-gateway-briefing",
+   "title": "AWS Transit Gateway Briefing - WWT",
+   "snippet": "Briefing\u20222 hours\n\n# AWS Transit Gateway Briefing\n\nAWS Transit Gateway is the long-awaited cloud-native solution that simplifies connectivity of the multiple VPCs and also provides the ability to connect the on-premises networks. This lab briefing provides a detailed overview of the Transit Gateway architecture and then dives into the NGFW integration and more advanced routing topologies.\n\n## Details [...] ## Details\n\nAWS Transit Gateway is a service that enables customers to connect multiple Amazon Virtual Private Clouds (VPCs) and their on-premises networks via VPN or Direct Connect. It was designed to simplify the networking connectivity to the cloud from the on-premises networks, provide an option to connect multiple VPCs together across the different accounts, scale the bandwidth elastically based on the application requirements and manage connectivity policies within the AWS cloud. [...] ### Goals and Objectives\n\nThis lab briefing is designed and built to provide hands-on experience with the following:\n\n1. Explore AWS Transit Gateway Architecture.\n2. Tests the case for providing connectivity between on-prem and AWS.\n3. Review the Transit Gateway Reference Architecture and test the service insertion functionality.\n\n## Experts\n\nRoger WhiteCloud Practice Lead",
+   "domain": "wwt.com",
+   "source": "web_search",
+   "query": "multi-region VPC connectivity Transit Gateway lab advanced deep dive",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33724773,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 47, score 0.337"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://www.youtube.com/watch?v=GNavTYxSsog",
+   "url_canonical": "https://youtube.com/watch?v=GNavTYxSsog",
+   "title": "How to Set Up AWS Transit Gateway Peering Across Multiple Regions",
+   "snippet": "Multi Region connectivity, Step-by-Step Multi-Region. Lab EC2 cross-region Transit. A Deep Dive into AWS Transit Gateway",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "multi-region VPC connectivity Transit Gateway lab advanced deep dive",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://www.youtube.com/watch?v=9Nikqn_02Oc",
+   "url_canonical": "https://youtube.com/watch?v=9Nikqn_02Oc",
+   "title": "AWS re:Invent 2019: [REPEAT 1] AWS Transit Gateway reference architectures for many VPCs (NET406-R1)",
+   "snippet": "# AWS re:Invent 2019: [REPEAT 1] AWS Transit Gateway reference architectures for many VPCs (NET406-R1)\n\nIn this advanced session, we review common architectural patterns for designing networks with many VPCs. Segmentation, security, scalability, cross-region connectivity, and flexibility become more important as you scale on AWS. We review designs that include AWS Transit Gateway, AWS Direct Connect, VPN, AWS PrivateLink, VPC peering, and more. [...] who can and cannot subscribe to certain groups to make it more restrictive so it's pretty neat I think there's a blog post out it on this morning so check that out so let's talk about mortal regions in connect multiple regions by using Direct Connect gateway we covered that already so that's from our premises into ABS but then how do you connect VPC to V PC the new announcement so we can now peer transit gateways across regions so you can use the peering it's just a new attachment type it's [...] up to 50 private virtual interfaces so 50 times 10 is 500 so as of mid this year sometime we and now this allow this a multi account multi-region functionality so one physical port essentially gets you about 500 V pcs if you like clicking a lot or if you're good at automation so another way to do this is with the transit virtual interface and you get one of these per physical port and what ends up happening is you associate it with a direct connect gateway you connect that to transit gateway",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "multi-region VPC connectivity Transit Gateway lab advanced deep dive",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://jhooq.com/aws-transit-gateway-step-by-step",
+   "url_canonical": "https://jhooq.com/aws-transit-gateway-step-by-step",
+   "title": "AWS Transit Gateway Step by Step - Connect Many VPCs and On-Premises Through One Hub, VPC Attachments, Transit Gateway Route Tables, Associations and Propagations, Isolation, Peering, Pricing (AWS Part-13) | Jhooq",
+   "snippet": "In this Part-13 I create a Transit Gateway, attach three VPCs, make dev and prod both reach a shared-services VPC while being isolated from each other, and look at VPN attachments, cross-region peering, cross-account sharing, cost and the errors. The console steps and the curl tests are from my recording in Frankfurt; the isolation pattern and the prices and quotas were re-checked on 2026-10-17.\n\n## TL;DR [...] 1. A Transit Gateway is a regional hub router: attach each VPC, VPN, Direct Connect gateway or peer TGW once, and the hub forwards between them - transitive, scalable, centrally controlled.\n2. Routing has two layers - every VPC route table needs a route towards the TGW (a `10.0.0.0/8` summary works), and the TGW route tables decide where traffic goes next. [...] Best practice for attachments: create a dedicated small subnet per AZ (`/28`, 16 addresses, 11 usable) in each VPC just for the TGW network interfaces - `10.0.250.0/28` and `10.0.250.16/28` in prod, and so on. The TGW can only reach resources in AZs where it has an attachment subnet, and keeping the attachment subnets separate means their route table can stay minimal and no application ever launches into them. In the recording I used the existing public subnets, which works for a lab; the",
+   "domain": "jhooq.com",
+   "source": "web_search",
+   "query": "multi-region VPC connectivity Transit Gateway lab advanced deep dive",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4574039,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 47, score 0.457"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://medium.com/@muthuvelsanthakumar/peering-the-cloud-deep-dive-into-aws-transit-gateway-and-multi-vpc-networking-91b8654492d5",
+   "url_canonical": "https://medium.com/@muthuvelsanthakumar/peering-the-cloud-deep-dive-into-aws-transit-gateway-and-multi-vpc-networking-91b8654492d5",
+   "title": "Medium",
+   "snippet": "For global presence or disaster recovery, Transit Gateway Peering connects TGWs in different Regions.\n\n`Region A (ap-south-1) Region B (us-east-1) +--------------------+ +--------------------+ | TGW-A |<--Peering-->| TGW-B | | Prod, Shared | | DR, Logging | +--------------------+ +--------------------+`\n\nNote: TGW Peering uses AWS backbone network; traffic never traverses public internet.\n\n## 10. Monitoring and Metrics [...] # \ud83c\udf09 Peering the Cloud: Deep Dive into AWS Transit Gateway and Multi-VPC Networking\n\nMuthuvelsanthakumar\n\nA Definitive Guide for Cloud Architects and Security Engineers\n\n## 1. Introduction \u2014 From VPC Islands to a Unified Backbone [...] ComponentDescriptionTransit Gateway (TGW)The managed regional hub that interconnects VPCs, VPNs, and DX linksTGW AttachmentsLogical connections from resources (VPC, VPN, Direct Connect) to the TGWRoute TablesDefine allowed communication paths between attachmentsPropagationsAutomatically insert routes learned from attached resourcesAssociationsBind attachments to specific route tablesTGW ConnectProvides GRE-based connectivity for SD-WAN solutions\n\n## 3.2 Conceptual Diagram",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "multi-region VPC connectivity Transit Gateway lab advanced deep dive",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3816579,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 47, score 0.382"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://tutorialsdojo.com/aws-direct-connect",
+   "url_canonical": "https://tutorialsdojo.com/aws-direct-connect",
+   "title": "AWS Direct Connect Cheat Sheet",
+   "snippet": "Amazon Direct Connect also supports AWS Transit Gateway, allowing connection of thousands of VPCs across multiple Regions.\n To access public resources in a remote Region, you must set up a public virtual interface and establish a Border Gateway Protocol session.\n You can create a Direct Connect gateway in any public Region. Use it to connect your Direct Connect connection over a private virtual interface to VPCs in your account that are located in different Regions. [...] Direct Connect gateway + AWS Network Manager: You can now create a Direct Connect gateway association directly with an AWS Cloud WAN core network.\n Additional Region Support: Multi-account Transit Gateway support is now available in additional AWS Regions.\n Limits: You can associate up to 20 Amazon VPCs (via Virtual Private Gateways) with a single Direct Connect Gateway.\n Transit Gateway Support: You can also associate up to 6 Transit Gateways with a single Direct Connect Gateway. [...] + Private Virtual Interface: Used to connect to a single VPC, or to multiple VPCs when using a Direct Connect Gateway.\n  + Public Virtual Interface: Used to access all AWS public services via public IP routing.\n  + Transit Virtual Interface: Required for connecting to an AWS Transit Gateway; one Transit VIF enables connectivity to thousands of VPCs.\n    - Prerequisites",
+   "domain": "tutorialsdojo.com",
+   "source": "web_search",
+   "query": "multi-region VPC connectivity Transit Gateway lab advanced deep dive",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://tutorialsdojo.com/aws-direct-connect (query 'Direct Connect vs Site-to-Site VPN hybrid connectivity advanced deep dive')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://blogs.vmware.com/cloud-foundation/2021/12/02/seamlessly-connect-your-sddcs-and-vpcs-with-aws-transit-gateway-intra-region-peering",
+   "url_canonical": "https://blogs.vmware.com/cloud-foundation/2021/12/02/seamlessly-connect-your-sddcs-and-vpcs-with-aws-transit-gateway-intra-region-peering",
+   "title": "VMware Transit Connect Intra-Region Peering with AWS Transit Gateway",
+   "snippet": "High bandwidth connectivity between your SDDCs and native AWS VPCs within the same region. Realize cost savings by scaling SDDC deployments",
+   "domain": "blogs.vmware.com",
+   "source": "web_search",
+   "query": "multi-region VPC connectivity Transit Gateway lab advanced deep dive",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.35756806,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 47, score 0.358"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://www.devopsschool.com/tutorials/aws-transit-gateway-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-networking-and-content-delivery",
+   "url_canonical": "https://devopsschool.com/tutorials/aws-transit-gateway-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-networking-and-content-delivery",
+   "title": "AWS Transit Gateway Tutorial: Architecture, Pricing, Use Cases, ...",
+   "snippet": "AWS Transit Gateway is an AWS networking service that lets you connect multiple Amazon VPCs (and on-premises networks) through a central routing",
+   "domain": "devopsschool.com",
+   "source": "web_search",
+   "query": "multi-region VPC connectivity Transit Gateway lab advanced deep dive",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.53400564,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 47, score 0.534"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://d1.awsstatic.com/events/reinvent/2019/REPEAT_1_Best_practices_for_securing_Amazon_VPC_NET306-R1.pdf",
+   "url_canonical": "https://d1.awsstatic.com/events/reinvent/2019/REPEAT_1_Best_practices_for_securing_Amazon_VPC_NET306-R1.pdf",
+   "title": "Best practices for securing Amazon VPC",
+   "snippet": "- Lab 1: Enable and use VPC Flow Logs\n- Lab 2: Connecting to AWS services privately using VPC Endpoints\n- Lab 3: Segregated routing using AWS Transit Gateway\n- Lab 4: Proxy connectivity using AWS PrivateLink\n- Lab 5: Centralized internet egress using AWS Transit Gateway\n- Lab 6: Traffic Mirroring\n- Lab 7: Automated remediation using CloudWatch Events\n- Lab 8: Protecting services using Amazon CloudFront and AWS WAF\n\nArchitecture  AWS WAF Rule [...] - One-to-many connectivity\n- Highly scalable\n- Uses Elastic Load Balancing\n- Load balancing and hourly endpoint costs\n- Supports overlapping CIDRs\nAWS Transit Gateway VPC\n\n- Many-to-many or one-to-many with route VPC tables\n- Highly scalableVPC\n- Priced hourly per attachment and for data processing\n- Avoid overlapping CIDRs\n\n## Let\u2019s take a deeper look\n\nLogging network traffic flows with VPC Flow Logs\n\nVPC Subnet\n\nSources Destinations\n\n## What\u2019s in a flow log? [...] In this interactive workshop, we provide practical advice and guidance for designing and building a secure Amazon Virtual Private Cloud (Amazon VPC). Using a hands-on approach, we review the basic Amazon VPC features such as subnets, security groups, flow logs, and routing. We\u2019ll then dive deeper and look at how to integrate Amazon VPC with other services, such as AWS Transit Gateway, AWS PrivateLink, AWS Systems Manager, Traffic Mirroring, AWS WAF, and more. Throughout, we will share best",
+   "domain": "d1.awsstatic.com",
+   "source": "web_search",
+   "query": "multi-region VPC connectivity Transit Gateway lab advanced deep dive",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2820063,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 47, score 0.282"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-global-accelerator/feed",
+   "url_canonical": "https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-global-accelerator/feed",
+   "title": "AWS Global Accelerator \u2013 Networking & Content Delivery",
+   "snippet": "2: Global Accelerator and the load balancer deliver it to a proxy, client source IP preserved.\n\n3: The proxy rewrites the source to its own VPC private IP and forwards over Direct Connect. This rewrite is the fix.\n\n4: The service replies to that private IP, so replies return to the instance holding the flow\u2019s state.\n\n5: Each hop reverses its translation, and the client receives replies from the Global Accelerator address it contacted. [...] connections from clients at AWS edge locations and, almost concurrently, establishes a new TCP connection with your endpoints. This gives clients faster response times (lower latency) and increased throughput. AWS Direct Connect provides private connectivity, which enables users to build hybrid networks composed of AWS and on-premises resources. AWS Direct Connect allows user network traffic to remain on the AWS global network and never touch the public internet, which reduces costs, increases [...] If you need end-to-end encryption, then it is possible to deploy a private IP VPN with AWS Direct Connect. Note that private IP VPNs over Direct Connect are subject to the same limitation of up to 1.25Gbps per tunnel as Site-to-Site VPNs over the Internet.\n\nAlthough increasing the packet size (MTU) can help improve throughput, this must be done end- to-end to avoid packet fragmentation, which has the opposite effect.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS CloudFront Global Accelerator Transit Gateway PrivateLink Direct Connect documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-global-accelerator/feed (query 'CloudFront vs Global Accelerator performance comparison advanced deep dive')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 51,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/saas-network-access-options/options-onprem.html",
+   "url_canonical": "https://docs.aws.amazon.com/prescriptive-guidance/latest/saas-network-access-options/options-onprem.html",
+   "title": "Service consumers operating on premises - AWS Prescriptive Guidance",
+   "snippet": "To use the Direct Connect connection, consumers must create either a public, private, or transit virtual interface. There are different architecture options available. The most flexible one to connect multiple on-premises locations to the AWS Cloud is a transit virtual interface connected to an Direct Connect gateway. An Direct Connect gateway is a global, logical component that allows the service provider to connect up to six transit gateways to it. Furthermore, you can connect up to 30 [...] the Direct Connect location and the data center. It is common to have a Site-to-Site VPN connection for additional confidentiality of the data. The Site-to-Site VPN connection can terminate on the transit gateway by using a normal VPN attachment. The following diagram shows this architecture. [...] The consumer manages a transit VPC in the AWS Cloud.\n\nThe following are the benefits of this approach:\n\n- Time to repair: Operational overhead is largely offloaded to SaaS consumers\n- Adaptability: SaaS consumers can choose from different access options\n- Adaptability: No CIDR range conflicts, even when using Site-to-Site VPN or Direct Connect\n- All metrics: Service provider inherits AWS PrivateLink benefits\n\nThe following are the drawbacks of this approach:",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS CloudFront Global Accelerator Transit Gateway PrivateLink Direct Connect documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.45754927,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 47, score 0.458"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect-aws-transit-gateway.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect-aws-transit-gateway.html",
+   "title": "AWS Direct Connect + AWS Transit Gateway - Amazon Virtual Private Cloud Connectivity Options",
+   "snippet": "# AWS Direct Connect + AWS Transit Gateway\n\nAWS Direct Connect + AWS Transit Gateway, using transit VIF attachment to Direct Connect gateway, enables your network to connect several regional centralized routers over a private dedicated connection. The following diagram shows connecting to two routers.\n\nDiagram that shows connecting to three routers. [...] Each AWS Transit Gateway is a network transit hub to interconnect VPCs in the same region, consolidating Amazon VPC routing configuration in one place. This solution simplifies management of connections between an Amazon VPC and your networks over a private connection that can reduce network costs, increase bandwidth throughput, and provide a more consistent network experience than internet-based connections.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS CloudFront Global Accelerator Transit Gateway PrivateLink Direct Connect documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42319635,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 47, score 0.423"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://aws.amazon.com/blogs/publicsector/connectivity-patterns-between-aws-govcloud-us-and-aws-commercial-partition",
+   "url_canonical": "https://aws.amazon.com/blogs/publicsector/connectivity-patterns-between-aws-govcloud-us-and-aws-commercial-partition",
+   "title": "Connectivity patterns between AWS GovCloud (US) and AWS commercial partition | AWS Public Sector Blog",
+   "snippet": "connectivity. Keep in mind that since the traffic is getting hairpinned via the on-premises network, it will add latency, data transfer out (DTO) cost, and Transit Gateway data transfer charges. In the preceding Figure 3, the dashed orange line represents the traffic flows that are permitted. The Direct Connect gateway represented here is a global construct (not tied to a specific Region), allowing you to connect to any AWS Region. It also allows north-south connectivity and does not enable [...] Customers can also use the transit VPC solution. Within the transit VPC, we have redundant third-party virtual appliances in different Availability Zones for high availability purposes. We then connect to Transit Gateway using the Direct Connect attachments to allow BGP over Generic Routing Encapsulation (GRE) tunnels. Note that while GRE provides simplified connectivity with Transit Gateway, it does not provide encryption. If you need to extend encryption, you can use IPSec VPN between the [...] Note: For the purpose of this blog we represent a single Direct Connect Point of Presence (POP), you should follow Direct Connect resilience recommendations based on your requirements. If you wish to learn more about Direct Connect resilience best practices, please visit Direct Connect Resiliency Recommendations.\n\n## Pattern 4: Connectivity using transit VPC and Transit Gateway Connect attachment\n\nArchitectural diagram described in this blog of connectivity using transit VPCs",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS CloudFront Global Accelerator Transit Gateway PrivateLink Direct Connect documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.30009955,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 47, score 0.300"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://aws.amazon.com/directconnect/faqs",
+   "url_canonical": "https://aws.amazon.com/directconnect/faqs",
+   "title": "AWS Direct Connect | FAQ | Amazon Web Services (AWS)",
+   "snippet": "No, an AWS Transit Gateway can only be associated with the AWS Direct Connect gateway attached to transit virtual interface.\n\nIt can take up to 40 minutes to establish an association between AWS Transit Gateway and AWS Direct Connect gateway.\n\nYou can create up to 51 virtual interfaces per 1 Gbps, 10 Gbps, 100 Gbps, or 400 Gbps dedicated connection inclusive of the transit virtual interface.\n\nYes.\n\nYou can create four transit virtual interfaces on the 4x10G LAG. [...] Yes, you can allocate transit virtual interface in any AWS account.\n\nNo, you cannot attach transit virtual interface to your Virtual Private Gateway.\n\nNo, you cannot attach private virtual interface to your AWS Transit Gateway.\n\nPlease refer to AWS Direct Connect quotas page to learn more about the limits associated with transit virtual interface.\n\nNo, an AWS Direct Connect Gateway can only have one type of virtual interface attached. [...] AWS Direct Connect SiteLink is supported on private and transit VIFs. However, you cannot attach an AWS Direct Connect gateway (DXGW) to an AWS Transit Gateway when the AWS Direct Connect gateway was previously associated with a virtual private gateway, or is attached to a private virtual interface.\n\nYes. AWS Direct Connect SiteLink requires BGP.\n\nYes. AWS Direct Connect SiteLink supports IPv6.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS CloudFront Global Accelerator Transit Gateway PrivateLink Direct Connect documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.20515321,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 47, score 0.205"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://docs.aws.amazon.com/boto3/latest/reference/services/directconnect/client/describe_direct_connect_gateway_associations.html",
+   "url_canonical": "https://docs.aws.amazon.com/boto3/latest/reference/services/directconnect/client/describe_direct_connect_gateway_associations.html",
+   "title": "describe_direct_connect_gateway_associations - Boto3 1.44.11 documentation",
+   "snippet": "- A Direct Connect gateway and a transit gateway The response contains the association between the Direct Connect gateway and transit gateway.\n- A Direct Connect gateway and a virtual private gateway The response contains the association between the Direct Connect gateway and virtual private gateway.\n- A Direct Connect gateway association to a Cloud WAN core network The response contains the Cloud WAN core network ID that the Direct Connect gateway is associated to. [...] The ID of the Amazon Web Services account that owns the associated gateway.\n      - associationState (string) \u2013\n        \n        The state of the association. The following are the possible values:\n        \n        - `associating`: The initial state after calling CreateDirectConnectGatewayAssociation.\n        - `associated`: The Direct Connect gateway and virtual private gateway or transit gateway are successfully associated and ready to pass traffic. [...] - A Direct Connect gateway The response contains all virtual private gateways and transit gateways associated with the Direct Connect gateway.\n- A virtual private gateway The response contains the Direct Connect gateway.\n- A transit gateway The response contains the Direct Connect gateway.\n- A Direct Connect gateway and a virtual private gateway The response contains the association between the Direct Connect gateway and virtual private gateway.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS CloudFront Global Accelerator Transit Gateway PrivateLink Direct Connect documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.13051823,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 47, score 0.131"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/introduction-to-network-transformation-on-aws-part-2",
+   "url_canonical": "https://aws.amazon.com/blogs/networking-and-content-delivery/introduction-to-network-transformation-on-aws-part-2",
+   "title": "Introduction to Network Transformation on AWS \u2013 Part 2 | Networking & Content Delivery",
+   "snippet": "Our recommendation is to use Transit Gateway with both AWS Direct Connect and AWS Site-to-Site VPN. While other options exist, such as a Virtual Private Gateway attached directly to a VPC, Transit Gateway provides traffic transit capability in a hub-and-spoke model, inspection VPC patterns, and the ability to manage network traffic. [...] Many target architectures are possible depending on your requirements. The core component with network transformation is the use of Transit Gateway. Transit Gateway works as a connecting block for a variety of networks and connectivity options, such as AWS Site-to-Site VPN, Amazon VPC, and AWS Direct Connect. The following diagram (figure 6), shows two different AWS Regions serving as regional network hubs for their respective geographical area. This architecture allows you to minimize latency [...] option of creating an IPsec VPN connection between your remote network and Transit Gateway, over the internet. You could also combine AWS Direct Connect and VPN. That solution combines the benefits of end-to-end secure IPsec connections, with the low latency and increased bandwidth of AWS Direct Connect. This combination can provide a more consistent network experience than internet-based VPN connections. You can route data center to data center traffic through the AWS global network instead of",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS CloudFront Global Accelerator Transit Gateway PrivateLink Direct Connect documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2021-09-13T00:00:00+00:00",
+   "word_count": 3867,
+   "rerank_score": 0.59033114,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2021-09-13 (from the page), max age 1460 days (medium)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Networking & Content Delivery",
+    "Introduction to Network Transformation on AWS \u2013 Part 2",
+    "Introduction",
+    "Use cases and technical details",
+    "Target state of the fully transformed network on AWS",
+    "Considerations and best practices",
+    "Recommendation and next steps"
+   ],
+   "excerpt": "Networking & Content Delivery Introduction to Network Transformation on AWS \u2013 Part 2 Introduction This blog post is a continuation of Introduction to Network Transformation on AWS \u2013 Part 1. To recap, as your organization begins to embrace cloud, you extend your network to AWS using a hybrid connectivity architecture. When we work with customers, we see that their network traffic patterns have been changing as more applications are hosted in the cloud. Customers are using this shift as an opportunity to re-think their architecture and also take advantage of the AWS network backbone and global infrastructure to connect data centers, branches, and users directly to applications on AWS. In part 1, we shared the five simple use cases to transform your network, accelerate your workload migrations, and reduce costs. In this blog (part 2), we start with building out a foundation and build upon it towards the target state architecture. At the end, we provide key considerations and best practices along with next steps. Use cases and technical details In this section, you are going to see how you can transform your network with prescriptive guidance for each use case. To recap, these five use cases are: - Connectivity within AWS - Connectivity to data centers - Connectivity to branches - Connectivity to the internet - Network security While your starting point and applicable use cases may not be exactly in this order, you can determine the most applicable use cases and the order for your network transformation based"
+  },
+  {
+   "index": 57,
+   "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-networking-and-content-delivery-service.html",
+   "url_canonical": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-networking-and-content-delivery-service.html",
+   "title": "Choosing an AWS networking and content delivery service - AWS Decision Guides",
+   "snippet": "<!--THE END-->\n\n- Connect your data center to AWS\n  \n  Connect your data center to AWS using Direct Connect.\n  \n  Get started with the tutorial\n\nAWS Global Accelerator\n\n- What is AWS Global Accelerator?\n  \n  Learn about improving the performance of your workloads.\n  \n  Explore the guide\n\n<!--THE END-->\n\n- Getting started with a standard accelerator\n  \n  Create an accelerator to improve the network performance of a workload running on an EC2 instance.\n  \n  Get started with the tutorial [...] <!--THE END-->\n\n- Improve global application availability and performance for your traffic\n  \n  Watch a brief demonstration on setting up AWS Global Accelerator to improve network performance.\n  \n  Watch the video\n\nAWS PrivateLink\n\n- What is AWS PrivateLink?\n  \n  Learn how to privately connect your VPC to services.\n  \n  Explore the guide\n\n<!--THE END--> [...] ## Choose\n\nNow that you know the criteria by which you will be evaluating your networking service options, you are ready to choose which services may be a good fit.\n\nService categoryWhat is it optimized for?AWS networking and content delivery services\n\nNetwork foundationsOptimized for getting started with AWS networking services and connecting your VPCs securely.\n\nAmazon VPC\n\nAWS PrivateLink\n\nAWS Transit Gateway\n\nGlobal and hybrid connectivity",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS CloudFront Global Accelerator Transit Gateway PrivateLink Direct Connect documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 2420,
+   "rerank_score": 0.69968605,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose between CloudFront and Global Accelerator for global performance"
+    ],
+    "reason": "AWS's own decision guide surveys networking services and briefly contrasts CloudFront (web caching) with Global Accelerator (gaming/IoT/VoIP). Transit Gateway, PrivateLink, Direct Connect and VPN are only named in a sentence each, with no trade-offs, so it is a shallow overview for an advanced learner."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Choosing an AWS networking and content delivery service",
+    "Understand",
+    "Consider",
+    "Choose",
+    "Use",
+    "Explore"
+   ],
+   "excerpt": "Choosing an AWS networking and content delivery service | Purpose: | Help determine which AWS networking and content delivery services are the best fit for your organization. | | Last updated: | January 16, 2025 | | Covered services: | | Deciding on an approach to cloud networking and content delivery can be complex, especially if you\u2019re used to managing and configuring networks with on-premises hardware. Fortunately, building networks in the cloud shares core concepts with building on-premises, such as IP addressing, load balancing, and routing. Familiarity with these concepts will help you understand what AWS services you need. Amazon Web Services (AWS) offers 20+ purpose-built networking and content delivery services that you can use to build, operate, and secure your cloud networks across all your cloud environments and distributed cloud and edge locations globally. You can also build network infrastructure that extends your on-premises environment to AWS. This decision guide will help you ask the right questions to choose the networking and content delivery services and tools that fit your needs. Understand What you build in AWS depends on your business needs. In this guide, we use the term workloads to refer to any collection of resources and code that delivers business value, such as a customer-facing application or a backend process. Networking and content delivery services at AWS fall into four categories: networking foundations, global and hybrid connectivity, edge networking and content delivery, and application networking. Networking foundations In AWS, your workloads run inside one or more Amazon"
+  },
+  {
+   "index": 58,
+   "url": "https://aws.amazon.com/blogs/apn/vmware-cloud-on-aws-hybrid-network-design-patterns",
+   "url_canonical": "https://aws.amazon.com/blogs/apn/vmware-cloud-on-aws-hybrid-network-design-patterns",
+   "title": "VMware Cloud on AWS Hybrid Network Design Patterns | AWS Partner Network (APN) Blog",
+   "snippet": "Customers with multiple SDDCs and VPCs across multiple AWS regions can easily expand hybrid connectivity to a global scale by utilizing the Transit Gateway inter-region peering capability. AWS Direct Connect Gateway being a global resource is capable of associating itself with up to three Transit Gateways to establish connectivity between multiple AWS regions and on premises via the existing transit VIF. [...] Furthermore, by using a combination of Transit Gateway intra-region and inter-region peering, you can build connectivity between SDDCs, VPCs, and on premises across same or different AWS regions. The following diagram illustrates various traffic flows in a multi-region deployment that share the same Direct Connect connection.\n\nFigure 6 \u2013 Shared Direct Connect connection for VPCs and SDDCs in a multi-region deployment. [...] To achieve a more scalable network design, customers can deploy a transit VIF (instead of multiple private VIFs) which is now supported on all Direct Connect connection types and speeds. In this case, a single BGP session is established over the transit VIF and terminated on a Direct Connect Gateway, which is then associated with an AWS Transit Gateway that provides transitive routing between VPCs, and between on-premises and VPCs in the same AWS region.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS CloudFront Global Accelerator Transit Gateway PrivateLink Direct Connect documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.51735204,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 47, score 0.517"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://aws.amazon.com/blogs/modernizing-with-aws/designing-private-network-connectivity-aws-azure",
+   "url_canonical": "https://aws.amazon.com/blogs/modernizing-with-aws/designing-private-network-connectivity-aws-azure",
+   "title": "Designing private network connectivity between AWS and Microsoft Azure | Microsoft Workloads on AWS",
+   "snippet": "Figure 5: This figure depicts a network architecture to build connectivity between AWS and Microsoft Azure using AWS Direct Connect, AWS Transit Gateway and Azure ExpressRoute through a Cloud Exchange Provider. In this design, AWS Direct Connect and Microsoft ExpressRoute are used to build the private connectivity, Transit Gateway is used to deliver this connectivity to multiple VPCs across one or more accounts and the responsibility to route traffic between the clouds is with the cloud [...] Figure 3) depicts a network architecture to build connectivity between AWS and Microsoft Azure using AWS Direct Connect, AWS Transit Gateway and Azure ExpressRoute. In this design, AWS Direct Connect and Microsoft ExpressRoute are used to build the private connectivity and Transit Gateway is used to deliver this connectivity to multiple VPCs across one or more accounts [...] - Direct Connect Gateway is used to connect the transit gateway to AWS Direct Connect.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS CloudFront Global Accelerator Transit Gateway PrivateLink Direct Connect documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36718005,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 47, score 0.367"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/aws-privatelink.html",
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/aws-privatelink.html",
+   "rank": 1,
+   "final_score": 0.7716,
+   "score_parts": {
+    "rerank": 0.1966,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://jayendrapatil.com/aws-global-accelerator-vs-cloudfront",
+   "url": "https://jayendrapatil.com/aws-global-accelerator-vs-cloudfront",
+   "rank": 2,
+   "final_score": 0.739,
+   "score_parts": {
+    "rerank": 0.179,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://sailor.sh/blog/sap-c02-networking-deep-dive",
+   "url": "https://sailor.sh/blog/sap-c02-networking-deep-dive",
+   "rank": 3,
+   "final_score": 0.7059,
+   "score_parts": {
+    "rerank": 0.1959,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://builder.aws.com/content/3LM6S9E6SZgI4nKXPHOzteF3Ff0",
+   "url": "https://builder.aws.com/content/3LM6S9E6SZgI4nKXPHOzteF3Ff0",
+   "rank": 4,
+   "final_score": 0.6212,
+   "score_parts": {
+    "rerank": 0.1862,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://jayendrapatil.com/aws-global-traffic-management-route53-global-accelerator-cloudfront",
+   "url": "https://jayendrapatil.com/aws-global-traffic-management-route53-global-accelerator-cloudfront",
+   "rank": 5,
+   "final_score": 0.6106,
+   "score_parts": {
+    "rerank": 0.1756,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-networking-and-content-delivery-service.html",
+   "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-networking-and-content-delivery-service.html",
+   "rank": 6,
+   "final_score": 0.5849,
+   "score_parts": {
+    "rerank": 0.2099,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": -0.15
+   }
+  },
+  {
+   "url_canonical": "https://networkershome.com/fundamentals/aws-cloud/aws-networking-deep-dive-transit-gateway-direct-connect",
+   "url": "https://www.networkershome.com/fundamentals/aws-cloud/aws-networking-deep-dive-transit-gateway-direct-connect",
+   "rank": 7,
+   "final_score": 0.5544,
+   "score_parts": {
+    "rerank": 0.1694,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws-advanced-networking.vercel.app/modules/hybrid-connectivity",
+   "url": "https://aws-advanced-networking.vercel.app/modules/hybrid-connectivity",
+   "rank": 8,
+   "final_score": 0.5526,
+   "score_parts": {
+    "rerank": 0.1676,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [],
+ "retrieval_errors": []
+}

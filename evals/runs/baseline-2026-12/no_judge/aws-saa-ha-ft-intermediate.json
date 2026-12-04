@@ -1,0 +1,2127 @@
+{
+ "case": "aws-saa-ha-ft-intermediate",
+ "variant": "no_judge",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "f6ee9450-136a-4688-abd4-b7764f6bfc1b",
+  "input": {
+   "certification_id": 1,
+   "certification_slug": "aws-saa-c03",
+   "certification_name": "AWS Certified Solutions Architect - Associate (SAA-C03)",
+   "exam_domain_id": 5,
+   "exam_domain_name": "Design highly available and fault-tolerant architectures",
+   "learning_objectives": [
+    "Design multi-AZ architectures with Elastic Load Balancing, Auto Scaling and RDS Multi-AZ",
+    "Choose a disaster recovery strategy (backup and restore, pilot light, warm standby, multi-site)",
+    "Use Route 53 health checks and failover routing"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:29:21.516313Z",
+  "finished_at": "2026-12-03T05:29:22.697498Z",
+  "queries": [
+   {
+    "text": "multi-AZ architecture elastic load balancing auto scaling tutorial",
+    "intent": "how_to"
+   },
+   {
+    "text": "AWS disaster recovery strategies RDS failover explained tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "Route 53 health checks failover routing quick reference tutorial",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "common mistakes multi-AZ deployment fault tolerance tutorial",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "highly available architecture hands-on lab walkthrough tutorial",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "AWS well-architected framework availability fault tolerance design",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 52,
+   "after_rerank": 15,
+   "after_fetch": 12,
+   "after_extract": 10,
+   "after_near_dup": 10,
+   "after_judge": 10,
+   "selected": 8
+  },
+  "rejections": {
+   "https://dev.to/ntsezenelvis/designing-a-production-grade-multi-az-web-architecture-on-aws-using-alb-ec2-and-auto-scaling-1531": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.476; already 2 from dev.to"
+   },
+   "https://docs.aws.amazon.com/autoscaling/ec2/userguide/tutorial-ec2-auto-scaling-load-balancer.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 52, score 0.206"
+   },
+   "https://hidekazu-konishi.com/entry/draining_an_availability_zone_for_days.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 52, score 0.134"
+   },
+   "https://medium.com/@shukla.chandan12/aws-certified-solutions-architect-associate-series-tutorial-19-elastic-load-balancing-deep-dive-34bc5e87ecce": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 52, score 0.348"
+   },
+   "https://github.com/himanshu2604/ELB-ASG-Casestudy": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 52, score 0.122"
+   },
+   "https://builder.aws.com/content/3JAnKVmVd2jE2uYEF1xoE6KnZ9Q/building-a-highly-available-web-application-on-aws-with-ec2-alb-and-auto-scaling": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 52, score 0.458"
+   },
+   "https://preporato.com/study-guide/solutions-architect-associate/module-2/topic-2-2/2-2-1": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "https://blog.higorbarbosa.com/scalable-and-highly-available-web-architecture-with-alb-rds-multi-az-and-elasticache-309b33ef2f7a": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 52, score 0.448"
+   },
+   "https://n2ws.com/blog/aws-disaster-recovery/aws-disaster-recovery": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 52, score 0.318"
+   },
+   "https://aws.amazon.com/blogs/database/implementing-a-disaster-recovery-strategy-with-amazon-rds": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 52, score 0.297"
+   },
+   "https://medium.com/@krishnafattepurkar/aws-disaster-recovery-the-complete-production-guide-780f1b555b48": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.rubrik.com/insights/aws-disaster-recovery-strategy-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 52, score 0.308"
+   },
+   "https://dev.to/imsushant12/aws-backup-and-disaster-recovery-strategies-21o5": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.480; already 2 from dev.to"
+   },
+   "https://aws.amazon.com/blogs/database/aws-purpose-built-database-recovery-a-guide-to-business-continuity-and-disaster-recovery-strategies": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 52, score 0.285"
+   },
+   "https://www.youtube.com/watch?v=OT1EJ_kyP_g": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=qZd6TokRWf0": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://aws.amazon.com/blogs/networking-and-content-delivery/fast-failover-with-amazon-route-53-private-endpoint-health-checks": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 52, score 0.289"
+   },
+   "https://www.cloudkeeper.com/insights/blog/ensuring-business-continuity-route-53-failover-across-premises-and-aws": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 52, score 0.363"
+   },
+   "https://medium.com/@repobaby/this-one-route-53-health-check-trick-saved-my-team-hours-of-manual-failover-and-no-one-talks-about-f3cf7e7694ef": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 52, score 0.364"
+   },
+   "https://www.youtube.com/watch?v=6Rc93TwAz6Q": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://quizlet.com/307552766/aws-route-53-health-checks-and-dns-failover-flash-cards": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 52, score 0.344"
+   },
+   "https://arpio.io/failover-routing-for-disaster-recovery-ensuring-your-customers-get-to-the-good-place": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 52, score 0.432"
+   },
+   "https://hidekazu-konishi.com/entry/route_53_health_check_failover_pitfalls.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 52, score 0.282"
+   },
+   "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 52, score 0.327"
+   },
+   "https://preporato.com/study-guide/solutions-architect-associate/module-2/topic-2-2/2-2-5": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "https://repost.aws/knowledge-center/route-53-dns-health-checks": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 52, score 0.396"
+   },
+   "https://aerospike.com/blog/multi-az-database-architecture": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 52, score 0.124"
+   },
+   "https://medium.com/@shukla.chandan12/aws-certified-solutions-architect-associate-series-tutorial-42-designing-highly-available-cab65ae1544f": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://docs.ovhcloud.com/en/guides/public-cloud/cross-functional/deployment-modes-comparison-resilience-details": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 52, score 0.087"
+   },
+   "https://www.usage.ai/blogs/aws/reserved-instances/rds/multi-az-vs-single-az-ri": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 52, score 0.279"
+   },
+   "https://oneuptime.com/blog/post/2026-02-23-create-rds-with-multi-az-deployment-in-terraform/view": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 52, score 0.151"
+   },
+   "https://www.youtube.com/watch?v=QjyqKBX9eJg": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/@LabsHandsOn/null": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://clouddocs.f5.com/training/community/adc/html/class7/class7.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 52 of 52, score 0.023"
+   },
+   "https://www.devopsschool.com/tutorials/azure-load-balancer-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-networking": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 52, score 0.031"
+   },
+   "https://www.youtube.com/watch?v=xNZatwqDcig": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.flackbox.com/netapp-high-availability-tutorial": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 52, score 0.042"
+   },
+   "https://www.youtube.com/watch?v=z-jbLgmycYc": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://k21academy.com/azure-cloud/microsoft-azure-architect-technologies-step-by-step-hands-on-guides": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 52, score 0.142"
+   },
+   "https://www.ibm.com/think/topics/high-availability": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 52, score 0.053"
+   },
+   "https://aws.amazon.com/blogs/architecture/the-hidden-price-tag-uncovering-hidden-costs-in-cloud-architectures-with-the-aws-well-architected-framework": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 52, score 0.364"
+   },
+   "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/reliability-pillar/wellarchitected-reliability-pillar.pdf": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 52, score 0.296"
+   },
+   "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/framework/wellarchitected-framework.pdf": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 52, score 0.358"
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/userguide/disaster-recovery-resiliency.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 52, score 0.454"
+   },
+   "https://aws.amazon.com/blogs/apn/the-6-pillars-of-the-aws-well-architected-framework": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 52, score 0.235"
+   },
+   "https://docs.aws.amazon.com/guidance/latest/connected-mobility-on-aws/aws-well-architected-design-considerations.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 52, score 0.344"
+   },
+   "https://aws.amazon.com/blogs/compute/designing-for-failure-building-resilient-systems-on-aws": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 52, score 0.238"
+   },
+   "https://aws.amazon.com/blogs/mt/using-the-fault-tolerance-analyser-tool-to-identify-potential-issues": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 52, score 0.160"
+   },
+   "https://docs.aws.amazon.com/prescriptive-guidance/latest/neptune-analytics-well-architected-framework/reliability-pillar.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 52, score 0.214"
+   },
+   "https://aws.amazon.com/blogs/architecture/understand-resiliency-patterns-and-trade-offs-to-architect-efficiently-in-the-cloud": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 52, score 0.307"
+   }
+  },
+  "selected_urls": [
+   "https://aws.amazon.com/rds/features/multi-az",
+   "https://dev.to/aws-builders/design-highly-available-and-or-fault-tolerant-architectures-1eb5",
+   "https://sailor.sh/blog/aws-resilient-architectures-saa-c03",
+   "https://notes.kodekloud.com/docs/AWS-Certified-DevOps-Engineer-Professional/Domain-3-Resilient-Cloud-Solutions/EC2-Auto-Scaling-and-Load-Balancing/page",
+   "https://hidekazu-konishi.com/entry/aws_disaster_recovery_strategies_guide.html",
+   "https://dev.to/prince_dumuhere_1f9367af5/building-a-highly-available-architecture-on-aws-4k24",
+   "https://repost.aws/questions/QUQWGlB7hUQuKDfSe66-WERA/fault-tolerant-architecture-for-a-web-application",
+   "https://www.pluralsight.com/labs/aws/building-highly-available-multi-tier-architecture-with-terraform"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "objectives not covered: Design multi-AZ architectures with Elastic Load Balancing, Auto Scaling and RDS Multi-AZ; Choose a disaster recovery strategy (backup and restore, pilot light, warm standby, multi-site); Use Route 53 health checks and failover routing"
+  ],
+  "llm_input_tokens": 0,
+  "llm_output_tokens": 0,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.0,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://dev.to/ntsezenelvis/designing-a-production-grade-multi-az-web-architecture-on-aws-using-alb-ec2-and-auto-scaling-1531",
+   "url_canonical": "https://dev.to/ntsezenelvis/designing-a-production-grade-multi-az-web-architecture-on-aws-using-alb-ec2-and-auto-scaling-1531",
+   "title": "Designing a Production-Grade Multi-AZ Web Architecture on AWS Using ALB, EC2, and Auto Scaling - DEV Community",
+   "snippet": "- Manually terminate an EC2 instance\n- Auto Scaling Group launches a replacement\n- ALB reroutes traffic automatically\n\n### Test 2 \u2014 Load Spike\n\n`sudo stress --cpu 4 --timeout 120`\n\n\u2714 ASG scales out automatically  \n\u2714 ALB distributes increased traffic\n\n### Test 3 \u2014 Application Failure\n\nStop the web service on an instance:\n\n`sudo systemctl stop httpd`\n\n\u2714 ALB marks the instance as unhealthy  \n\u2714 ASG replaces the instance automatically (if configured) [...] ## Section 8 \u2014 Attach Existing Auto Scaling Group\n\nAttach `hsbc-asg` to the Application Load Balancer:\n\n### Steps\n\n- Navigate to Auto Scaling Group \u2192 Load Balancing\n- Attach to an existing target group\n- Select `tg-hsbc-web`\n\n\u2714 New instances automatically register with the ALB  \n\u2714 Zero manual intervention required\n\n## Section 9 \u2014 Real-World Failure Scenarios (Interview Ready)\n\n### Test 1 \u2014 Instance Failure [...] - Distributing traffic using an Application Load Balancer\n- Running EC2 instances across multiple AZs\n- Integrating an existing Auto Scaling Group\n- Enforcing security best practices\n- Validating real-world failure scenarios\n\n## Prerequisites\n\n### Networking\n\n- VPC with:\n  \n  - At least 2 public subnets in different AZs\n  - Internet Gateway\n  - Route table: `0.0.0.0/0 \u2192 IGW`\n- At least\n\n### Compute & Access",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "multi-AZ architecture elastic load balancing auto scaling tutorial",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-01-16T00:00:00+00:00",
+   "word_count": 1119,
+   "rerank_score": 0.55449516,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.476; already 2 from dev.to"
+   },
+   "reached": "judge",
+   "outline": [
+    "Executive Summary",
+    "Project Objective (Interview-Ready Framing)",
+    "Prerequisites",
+    "Networking",
+    "Compute & Access",
+    "Section 1 \u2014 Security Groups (Foundation of Security)",
+    "1.1 EC2 Security Group \u2014 sg_web-servers",
+    "Inbound Rules",
+    "Intentional design: Public HTTP is allowed initially for validation, then hardened later \u2014 a classic interview scenario.",
+    "1.2 Load Balancer Security Group \u2014 sg_alb",
+    "Sections 2 & 3 \u2014 Launch EC2 Web Servers (Multi-AZ)",
+    "Launch EC2 Instance (Repeat for Second AZ)",
+    "Launch a New EC2 Instance",
+    "Configure Instance Basics",
+    "Network Configuration (Critical)",
+    "Configure Storage",
+    "Advanced Settings \u2014 User Data",
+    "Instance B \u2014 hsbc-server2 (AZ-B)",
+    "Section 4 \u2014 Backend Validation (Before ALB)",
+    "Why this matters",
+    "Steps",
+    "Section 5 \u2014 Target Group (ALB \u2192 EC2 / ASG)",
+    "Target Group Configuration",
+    "Register targets",
+    "Section 6 \u2014 Application Load Balancer",
+    "ALB Configuration",
+    "Section 7 \u2014 Load Balancing Test",
+    "Load Balancing Validation",
+    "Section 8 \u2014 Attach Existing Auto Scaling Group",
+    "Steps"
+   ],
+   "excerpt": "Executive Summary In this project, we design and deploy a highly available, fault-tolerant, and scalable web application architecture on AWS using an Application Load Balancer integrated with an existing Auto Scaling Group across multiple Availability Zones. This architecture reflects real production systems used by: - Banking platforms - E-commerce websites - SaaS products - Enterprise web backends If you\u2019re preparing for AWS certifications, DevOps interviews, or real production work, this project checks all the boxes. Project Objective (Interview-Ready Framing) Design and deploy a production-grade web architecture that automatically handles: - Traffic spikes - Instance failures - Availability Zone outages \u2014 without downtime. We achieve this by: - Distributing traffic using an Application Load Balancer - Running EC2 instances across multiple AZs - Integrating an existing Auto Scaling Group - Enforcing security best practices - Validating real-world failure scenarios Prerequisites Networking - VPC with: - At least 2 public subnets in different AZs - Internet Gateway - Route table: 0.0.0.0/0 \u2192 IGW Compute & Access - Existing Auto Scaling Group: hsbc-asg - EC2 Key Pair (for SSH) - IAM permissions for: - EC2 - Load Balancers - Target Groups - Auto Scaling - Security Groups Section 1 \u2014 Security Groups (Foundation of Security) 1.1 EC2 Security Group \u2014 sg_web-servers Purpose: Control backend server access. Inbound Rules | Type | Port | Source | |---|---|---| | HTTP | 80 | 0.0.0.0/0 (temporary) | | SSH | 22 | My IP | Intentional design: Public HTTP is allowed initially for validation, then hardened"
+  },
+  {
+   "index": 1,
+   "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/tutorial-ec2-auto-scaling-load-balancer.html",
+   "url_canonical": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/tutorial-ec2-auto-scaling-load-balancer.html",
+   "title": "Tutorial: Set up a scaled and load-balanced application - Amazon EC2 Auto Scaling",
+   "snippet": "Registering your Auto Scaling group with an Elastic Load Balancing load balancer helps you set up a load-balanced\napplication. Elastic Load Balancing works with Amazon EC2 Auto Scaling to distribute incoming traffic across your healthy Amazon EC2\ninstances. This increases the scalability and availability of your application. You can enable\nElastic Load Balancing within multiple Availability Zones to increase the fault tolerance of your applications. [...] For more information about introducing a load balancer into your architecture, see Use Elastic Load Balancing to distribute incoming application traffic in your Auto Scaling group.\n\n###### Tasks\n\nPrerequisites\n\nStep 1: Set up a launch template or launch configuration\n\nStep 2: Create an Auto Scaling group\n\nStep 3: Verify that your load balancer is attached\n\nStep 4: Next steps\n\nStep 5: Clean up\n\nRelated resources\n\n## Prerequisites [...] ## Prerequisites\n\nA load balancer and target group. Make sure to choose the same Availability Zones for\nthe load balancer that you plan to use for your Auto Scaling group. For more information, see\nGetting\nstarted with Elastic Load Balancing in the Elastic Load Balancing User Guide.",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "multi-AZ architecture elastic load balancing auto scaling tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2062062,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 52, score 0.206"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://hidekazu-konishi.com/entry/draining_an_availability_zone_for_days.html",
+   "url_canonical": "https://hidekazu-konishi.com/entry/draining_an_availability_zone_for_days.html",
+   "title": "Draining an Availability Zone for Days - What ARC Zonal Shift Moves and What Stays Pinned to the Zone | hidekazu-konishi.com",
+   "snippet": "First, cancel the zonal shift of the Auto Scaling group. This lets Auto Scaling provision capacity in the returned AZ and correct the imbalance between zones (this article's reading of the guide's instruction to wait until the capacity is balanced). During this time, the load balancer's zonal shift remains active, so traffic will not yet be directed to the returned AZ. Once capacity is balanced, cancel the load balancer's zonal shift. This will prevent overload caused by imbalances, as [...] - A zonal shift affects the destination of traffic. The zonal shift takes the IP addresses of the load balancer nodes in that Availability Zone out of DNS, and the load balancer stops sending new requests to targets in that AZ. Auto Scaling groups create new instances in other AZs. EKS removes the endpoints of Pods within that AZ from service routing. [...] The second is the cleanup procedure in the Architecture Blog. It advises verifying that the evacuated AZ is healthy, then first canceling the zonal shift of the EKS cluster to restore east-west traffic, followed by canceling the load balancer's zonal shift to restore north-south traffic. If Auto Scaling has been adding capacity to the healthy AZs, scale it back gradually over 15 to 30 minutes. For environments without cross-zone load balancing, verify that the",
+   "domain": "hidekazu-konishi.com",
+   "source": "web_search",
+   "query": "multi-AZ architecture elastic load balancing auto scaling tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.13442354,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 52, score 0.134"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://notes.kodekloud.com/docs/AWS-Certified-DevOps-Engineer-Professional/Domain-3-Resilient-Cloud-Solutions/EC2-Auto-Scaling-and-Load-Balancing/page",
+   "url_canonical": "https://notes.kodekloud.com/docs/AWS-Certified-DevOps-Engineer-Professional/Domain-3-Resilient-Cloud-Solutions/EC2-Auto-Scaling-and-Load-Balancing/page",
+   "title": "EC2 Auto Scaling and Load Balancing",
+   "snippet": "Explains AWS EC2 Auto Scaling and Elastic Load Balancing, load balancer types, multi AZ distribution, listeners, target groups, health checks, and design",
+   "domain": "notes.kodekloud.com",
+   "source": "web_search",
+   "query": "multi-AZ architecture elastic load balancing auto scaling tutorial",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-11-05T00:00:00+00:00",
+   "word_count": 879,
+   "rerank_score": 0.595987,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "Welcome \u2014 this article gives a focused, practical overview of AWS EC2 auto scaling and Elastic Load Balancing (ELB). These core services let you build highly available, fault-tolerant, and scalable VM-based architectures. After the conceptual overview we cover key components (ALB/NLB/GWLB), cross-AZ behavior, ENIs, target groups, listeners, health checks, and when to pair ALB with API Gateway. Overview analogy - Imagine a busy office building with many departments. A receptionist directs visitors so no single department becomes overwhelmed. - Mapping: - The building = your EC2 compute/backend infrastructure. - Visitors = incoming client requests or traffic. - Receptionist = the load balancer that routes traffic to the right backend. What a load balancer does - Distributes incoming traffic so no single server becomes overloaded. - Routes traffic to EC2 instances, ECS tasks, EKS workloads, Lambda functions, API Gateway, and other addressable endpoints. - Provides a single entry point (one DNS name) for your application; commonly used to terminate TLS at the edge. - Performs health checks and stops routing traffic to unhealthy targets. Your health endpoint should verify any critical downstream dependencies (databases, caches, external APIs) so the load balancer can detect service-level failures. Types of Elastic Load Balancers - Application Load Balancer (ALB): Layer 7, supports HTTP/HTTPS, host- and path-based routing, WebSockets. Ideal for microservices, containerized apps, and content-aware routing. - Network Load Balancer (NLB): Layer 4, supports TCP/UDP, preserves source IP, extremely low latency/high throughput, and can provide static IPs. - Gateway Load Balancer (GWLB): Designed to deploy"
+  },
+  {
+   "index": 4,
+   "url": "https://medium.com/@shukla.chandan12/aws-certified-solutions-architect-associate-series-tutorial-19-elastic-load-balancing-deep-dive-34bc5e87ecce",
+   "url_canonical": "https://medium.com/@shukla.chandan12/aws-certified-solutions-architect-associate-series-tutorial-19-elastic-load-balancing-deep-dive-34bc5e87ecce",
+   "title": "Medium",
+   "snippet": "In AWS, scalability and high availability are achieved through elasticity and distribution. Elastic Load Balancing (ELB) automatically distributes incoming application traffic across multiple targets \u2014 such as EC2 instances, containers, IP addresses, and Lambda functions \u2014 in one or more Availability Zones. It ensures no single resource bears the full load, minimizing downtime and improving performance. [...] This tutorial dives deep into AWS Elastic Load Balancing, its types (Classic, Application, and Network Load Balancers), real-world use cases, CLI commands, pricing considerations, and exam-oriented questions.\n\n## Core Concepts\n\nPress enter or click to view image in full size.\n\nFlow of Traffic:\n\nKey Components: [...] Member-only story\n\n# AWS Certified Solutions Architect Associate Series \u2014 Tutorial 19: Elastic Load Balancing Deep Dive (Classic, ALB, and NLB Explained)",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "multi-AZ architecture elastic load balancing auto scaling tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34840176,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 52, score 0.348"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://sailor.sh/blog/aws-resilient-architectures-saa-c03",
+   "url_canonical": "https://sailor.sh/blog/aws-resilient-architectures-saa-c03",
+   "title": "Designing Resilient & Highly Available Architectures for the AWS ...",
+   "snippet": "A practitioner's guide to high availability and resilience on AWS \u2014 Availability Zones, Elastic Load Balancing, Auto Scaling, RDS Multi-AZ vs",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "multi-AZ architecture elastic load balancing auto scaling tutorial",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-06-16T00:00:00+00:00",
+   "word_count": 2161,
+   "rerank_score": 0.6391287,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "High Availability vs Fault Tolerance vs Disaster Recovery",
+    "The Foundation: Regions and Availability Zones",
+    "Elastic Load Balancing: Distributing for Resilience",
+    "Auto Scaling: Elasticity Is Resilience",
+    "Resilient Databases: Multi-AZ vs Read Replicas",
+    "Route 53: DNS-Level Resilience",
+    "The Four Disaster Recovery Strategies",
+    "A Worked Mental Model",
+    "Practice in Realistic Exam Conditions",
+    "Frequently Asked Questions",
+    "What\u2019s the difference between RDS Multi-AZ and read replicas?",
+    "How big is the resilient architectures domain on SAA-C03?",
+    "Which load balancer should I choose on the exam?",
+    "What are RTO and RPO?",
+    "When should I use Route 53 failover routing?",
+    "Is Aurora more resilient than standard RDS?"
+   ],
+   "excerpt": "The word \u201cresilient\u201d is in the SAA-C03 exam blueprint for a reason. Design Resilient Architectures is the single largest domain on the AWS Certified Solutions Architect - Associate exam at roughly 26% of your score \u2014 more than secure, high-performing, or cost-optimized architectures. AWS wants to know one thing above all: can you design systems that survive failure? Hardware dies, Availability Zones have bad days, and traffic spikes without warning. The architect\u2019s job is to make those events non-events for the end user. This deep dive is written from a practitioner\u2019s perspective. We\u2019ll cover the building blocks of resilience the exam tests relentlessly \u2014 Availability Zones and Regions, Elastic Load Balancing, Auto Scaling, RDS Multi-AZ versus read replicas, Route 53 failover \u2014 and then the four disaster recovery strategies with their RTO/RPO trade-offs. You\u2019ll get the mental models the exam rewards and the distinctions that separate a correct answer from a plausible-looking wrong one. If you need the full exam picture first, start with the AWS Solutions Architect Associate Guide 2026 and the exam domains strategy, then come back here to go deep on resilience. High Availability vs Fault Tolerance vs Disaster Recovery The exam quietly distinguishes three terms, and picking the wrong one is a common trap: | Concept | Definition | Example | |---|---|---| | High availability (HA) | Minimize downtime; recover quickly from failure | Multi-AZ deployment with automatic failover | | Fault tolerance | Keep operating with zero interruption despite component failure | Redundant components that"
+  },
+  {
+   "index": 6,
+   "url": "https://github.com/himanshu2604/ELB-ASG-Casestudy",
+   "url_canonical": "https://github.com/himanshu2604/ELB-ASG-Casestudy",
+   "title": "himanshu2604/ELB-ASG-Casestudy: AWS-Auto-Scaling ...",
+   "snippet": "Deployment Steps \u00b7 1. Infrastructure Setup \u00b7 2. Launch Template Creation \u00b7 3. Load Balancer Deployment \u00b7 4. Auto Scaling Group Setup \u00b7 5. DNS Configuration \u00b7 6.",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "multi-AZ architecture elastic load balancing auto scaling tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12167554,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 52, score 0.122"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://builder.aws.com/content/3JAnKVmVd2jE2uYEF1xoE6KnZ9Q/building-a-highly-available-web-application-on-aws-with-ec2-alb-and-auto-scaling",
+   "url_canonical": "https://builder.aws.com/content/3JAnKVmVd2jE2uYEF1xoE6KnZ9Q/building-a-highly-available-web-application-on-aws-with-ec2-alb-and-auto-scaling",
+   "title": "Building a Highly Available Web Application on AWS with EC2, ALB, ...",
+   "snippet": "This guide walks through the core architecture, automatic scaling, health checks, failure recovery, and monitoring needed to create a resilient",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "multi-AZ architecture elastic load balancing auto scaling tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.45784017,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 52, score 0.458"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://preporato.com/study-guide/solutions-architect-associate/module-2/topic-2-2/2-2-1",
+   "url_canonical": "https://preporato.com/study-guide/solutions-architect-associate/module-2/topic-2-2/2-2-1",
+   "title": "Multi-AZ Deployments \u00b7 SAA-C03",
+   "snippet": "Multi-AZ Deployments \u00b7 SAA-C03 exam study guide lesson (Design Resilient Architectures) with diagrams, examples, and exam tips.",
+   "domain": "preporato.com",
+   "source": "web_search",
+   "query": "multi-AZ architecture elastic load balancing auto scaling tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.67243975,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://blog.higorbarbosa.com/scalable-and-highly-available-web-architecture-with-alb-rds-multi-az-and-elasticache-309b33ef2f7a",
+   "url_canonical": "https://blog.higorbarbosa.com/scalable-and-highly-available-web-architecture-with-alb-rds-multi-az-and-elasticache-309b33ef2f7a",
+   "title": "Scalable and Highly Available Web Architecture with ALB, RDS Multi ...",
+   "snippet": "Learn how to design a three-tier web application using: Traffic distribution with ALB; Resilient session storage with ElastiCache; Relational",
+   "domain": "blog.higorbarbosa.com",
+   "source": "web_search",
+   "query": "multi-AZ architecture elastic load balancing auto scaling tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49465415,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+   "title": "Disaster recovery options in the cloud - Disaster Recovery of Workloads on AWS: Recovery in the Cloud",
+   "snippet": "When failing over to run your read/write workload from the disaster recovery Region, you must promote an RDS read replica to become the primary instance. For DB instances other than Aurora, the process takes a few minutes to complete and rebooting is part of the process. For Cross-Region Replication (CRR) and failover with RDS, using Amazon Aurora global database provides several advantages. Global database uses dedicated infrastructure that leaves your databases entirely available to serve [...] ensure traffic is sent only to healthy endpoints, which is a highly reliable operation done on the data plane. To implement this using manually initiated failover you can use Amazon Application Recovery Controller (ARC). With ARC, you can create Route 53 health checks that do not actually check health, but instead act as on/off switches that you have full control over. Using the AWS CLI or AWS SDK, you can script failover using this highly available, data plane API. Your script toggles these [...] For an active/passive configuration such as pilot light, all traffic initially goes to the primary Region and switches to the disaster recovery Region if the primary Region is no longer available. This failover operation can be initiated either automatically or manually. Automatically initiated failover based on health checks or alarms should be used with caution. Even using the best practices discussed here, recovery time and recovery point will be greater than zero, incurring some loss of",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS disaster recovery strategies RDS failover explained tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.44796792,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 52, score 0.448"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://hidekazu-konishi.com/entry/aws_disaster_recovery_strategies_guide.html",
+   "url_canonical": "https://hidekazu-konishi.com/entry/aws_disaster_recovery_strategies_guide.html",
+   "title": "AWS Disaster Recovery Strategies Guide - Backup and Restore, Pilot Light, Warm Standby, and Multi-Site Active-Active | hidekazu-konishi.com",
+   "snippet": "Amazon RDS and Aurora High Availability Guide - Multi-AZ, Read Replicas, RDS Proxy, and Global Database Failover  \n   The paired deep dive on database high availability and failover \u2014 the delegation target for the database mechanics referenced throughout this guide.\n Route 53 Health Check and Failover Pitfalls  \n   DNS-layer failover behavior, health-check design, and the failure modes that break automated failover.\n AWS Well-Architected Practical Checklist [...] For the reliability-pillar context around these objectives, the AWS Well-Architected Practical Checklist covers where DR planning sits among the broader reliability practices. Database failover internals are covered in the Amazon RDS and Aurora High Availability Guide, and DNS-layer failover behavior in Route 53 Health Check and Failover Pitfalls.  \n\n### 2. RTO and RPO Fundamentals [...] Database: an Aurora Global Database with the writer in the primary Region and a secondary cluster in the recovery Region, replicating asynchronously with typically sub-second lag. This is the dominant RPO contributor; its lag is monitored against the RPO target (Section 11.2). Database failover mechanics are delegated to the RDS/Aurora guide.",
+   "domain": "hidekazu-konishi.com",
+   "source": "web_search",
+   "query": "AWS disaster recovery strategies RDS failover explained tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-15T00:00:00+00:00",
+   "word_count": 8365,
+   "rerank_score": 0.59457535,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Disaster Recovery Strategies Guide - Backup and Restore, Pilot Light, Warm Standby, and Multi-Site Active-Active",
+    "1. Introduction: Disaster Recovery Is a Decision About Scope and Tolerance",
+    "2. RTO and RPO Fundamentals",
+    "2.1 Deriving objectives from business impact",
+    "2.2 The trade-off: objectives constrain cost and complexity",
+    "2.3 RPO is bounded by your replication mechanism",
+    "3. The Four DR Strategies at a Glance",
+    "4. The Decision Flowchart",
+    "4.1 Question 1: What is the disaster scope?",
+    "4.2 Question 2: What RTO and RPO did Section 2 produce?",
+    "4.3 Question 3: Can failover be executed with data-plane operations only?",
+    "5. Data Replication and the Data-Plane Principle",
+    "5.1 Synchronous versus asynchronous replication",
+    "5.2 Storage replication: Amazon S3 Cross-Region Replication",
+    "5.3 Point-in-time backup versus continuous replication",
+    "5.4 The data plane / control plane principle and static stability",
+    "6. Backup and Restore",
+    "6.1 You must back up more than data",
+    "6.2 AWS Backup and the cross-Region / cross-account copy",
+    "6.3 Restore is a control-plane operation \u2014 so pre-stage it",
+    "6.4 What drives the RTO",
+    "7. Pilot Light",
+    "7.1 \"Switched off\" should mean \"not deployed\"",
+    "7.2 Failover: switch on, deploy non-core, scale up, redirect",
+    "7.3 AWS Elastic Disaster Recovery as the engine",
+    "8. Warm Standby",
+    "8.1 The official distinction from Pilot Light",
+    "8.2 Promotion is a scale-out",
+    "8.3 The control-plane dependency you are accepting",
+    "9. Multi-Site Active-Active and Hot Standby"
+   ],
+   "excerpt": "AWS Disaster Recovery Strategies Guide - Backup and Restore, Pilot Light, Warm Standby, and Multi-Site Active-Active First Published: Last Updated: This guide is the resilience decision hub for that choice. It compresses the selection into an entry-level flow, then spends the bulk of its length on the mechanics that decide whether a DR plan actually works under load: how data replicates, why failover must rely on the data plane and not the control plane, how each strategy is built and promoted, how you test and measure real RTO/RPO, and an end-to-end Warm Standby across two Regions including fail-back. Database-specific high availability (Multi-AZ, read replicas, RDS Proxy, Aurora Global Database failover) and DNS-layer failover mechanics are deliberately delegated to their dedicated articles so this guide can stay focused on the DR framework itself. Scope and cost note. The four strategies are fundamentally a trade-off between cost/complexity and recovery speed, and that trade-off is central to the whole decision. But pricing is per-Region and changes frequently, so this article describes cost qualitatively (relatively higher or lower) and links to the official pricing pages instead of quoting numbers. Every strategy definition, behavior, and limit below was checked against AWS official documentation; always confirm current quotas and behaviors for your account and Region. 1. Introduction: Disaster Recovery Is a Decision About Scope and Tolerance Before any service or pattern, two questions frame everything: what counts as a disaster for this workload, and how much downtime and data loss can the business absorb? A \"disaster\""
+  },
+  {
+   "index": 12,
+   "url": "https://n2ws.com/blog/aws-disaster-recovery/aws-disaster-recovery",
+   "url_canonical": "https://n2ws.com/blog/aws-disaster-recovery/aws-disaster-recovery",
+   "title": "AWS Disaster Recovery: 4 Strategies + 1 Bonus Strategy for 2026",
+   "snippet": "Data replication involves copying data from primary systems to secondary locations in real-time or near real-time. AWS provides several tools for this, including AWS Database Migration Service (DMS) and Amazon RDS read replicas. Data replication ensures that data is synchronized across multiple environments, reducing data loss during failovers.\n\nRelated: read our guide to RDS recovery [...] A: Keep recovery copies in a second Region or a second cloud, automate cross-Region recovery, and test the failover regularly. Cross-Region or cross-cloud copies mean a single Region failure doesn\u2019t take your recovery path down with it.\n\nQ: How do you automate disaster recovery on AWS? [...] Failover mechanisms are essential for ensuring transition during a disaster. AWS offers various options like Elastic Load Balancing and Route 53 to distribute traffic and manage failovers. Setting up automated failover processes ensures that workloads are redirected to standby environments without manual intervention.",
+   "domain": "n2ws.com",
+   "source": "web_search",
+   "query": "AWS disaster recovery strategies RDS failover explained tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3175114,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 52, score 0.318"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://aws.amazon.com/blogs/database/implementing-a-disaster-recovery-strategy-with-amazon-rds",
+   "url_canonical": "https://aws.amazon.com/blogs/database/implementing-a-disaster-recovery-strategy-with-amazon-rds",
+   "title": "Implementing a disaster recovery strategy with Amazon RDS | AWS Database Blog",
+   "snippet": "## Summary\n\nIn this post, I have shared some best practices for implementing DR strategy using Amazon RDS. This post provides a basic framework that you can implement on Amazon RDS for DR using automated backups, manual backups, and Read Replicas. I have also highlighted some key concepts, including point-in-time recovery, Amazon RDS cross-account snapshot sharing, and creating cross-Region Read Replicas. [...] - Data is stored in a S3 bucket that is owned and managed by Amazon RDS service.\n- You avoid the pressure of having to set aside time to do a manual backup and transfer it to a safe location.\n- You can choose a timeline that works for you: daily, weekly, or monthly.\n- Both manual and natural calamities are mitigated (for example, viruses, software malfunctions, or power outages).\n- Most importantly, you avoid the adverse effects of losing valuable data.\n\n### Automated backup window [...] For instructions on creating a Read Replica or cross-Region Read Replica, see Working with Read Replicas in the Amazon RDS User Guide.\n\n### Promoting a Read Replica\n\nUnlike an Amazon RDS Multi-AZ configuration, failover to a Read Replica is not an automated process. If you are using cross-Region Read Replicas, you should be certain that you want to switch your AWS resources between Regions. Cross-Region traffic can experience latency, and reconfiguring applications can be complicated.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS disaster recovery strategies RDS failover explained tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29721537,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 52, score 0.297"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://medium.com/@krishnafattepurkar/aws-disaster-recovery-the-complete-production-guide-780f1b555b48",
+   "url_canonical": "https://medium.com/@krishnafattepurkar/aws-disaster-recovery-the-complete-production-guide-780f1b555b48",
+   "title": "Medium",
+   "snippet": "## Wrapping Up\n\nDisaster recovery on AWS is not a single architecture to copy it\u2019s a spectrum of four patterns, each a specific, costed trade-off between how much downtime and data loss you can tolerate, and each with mechanics (Route 53 health-check failover, RDS replica promotion, DRS reversed replication) that have to be understood precisely enough to execute correctly under pressure, not just referenced in a runbook nobody has actually run. [...] AWS spans 33 regions and 105 availability zones, and that geographic redundancy is precisely why \u201cjust use a different region\u201d sounds simple and is actually one of the more involved architectural decisions you\u2019ll make. A real disaster recovery plan is a specific, tested, costed answer to two numbers how much data can you afford to lose, and how long can you afford to be down and a concrete architecture built to hit both. This guide covers all four of AWS\u2019s canonical DR patterns end to end, the [...] The practice that closes this gap is the same game day discipline covered in the chaos engineering article earlier in this series, applied specifically to full regional failover rather than single-service failure injection on a scheduled cadence, actually fail over to the DR region not simulate it, actually do it, for real workloads, on a schedule the team knows about, and measure the real RTO and RPO achieved against what was promised. AWS DRS\u2019s own guidance is explicit that failover and",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "AWS disaster recovery strategies RDS failover explained tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4581311,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://www.rubrik.com/insights/aws-disaster-recovery-strategy-guide",
+   "url_canonical": "https://rubrik.com/insights/aws-disaster-recovery-strategy-guide",
+   "title": "AWS Disaster Recovery 2026: Strategy, Backup & Cyber Resilience Guide | Rubrik",
+   "snippet": "Amazon S3: Uses S3 cross-region replication to automatically and asynchronously copy objects between buckets in different AWS regions for disaster recovery.\n\nAmazon RDS: Supports cross-region read replicas, allowing you to maintain an up-to-date copy of your database in a standby region that can be promoted to a standalone primary instance during failover. [...] Define RTO and RPO First: Architecture choices must be driven by your specific recovery objectives rather than available tools.\n\nUse Infrastructure as Code (IaC): Utilize Terraform or CloudFormation to ensure your recovery site is reproducible and version-controlled.\n\nImplement Cross-Region Data Replication: Leverage S3 cross-region replication, RDS read replicas, and Aurora Global Tables to maintain low RPO. [...] Failover: During a disruption, DRS orchestrates the automated conversion of replicated data into live EC2 instances.\n\nFailback: Once the production environment is restored, DRS facilitates the move back from the recovery site.",
+   "domain": "rubrik.com",
+   "source": "web_search",
+   "query": "AWS disaster recovery strategies RDS failover explained tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3080346,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 52, score 0.308"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://dev.to/imsushant12/aws-backup-and-disaster-recovery-strategies-21o5",
+   "url_canonical": "https://dev.to/imsushant12/aws-backup-and-disaster-recovery-strategies-21o5",
+   "title": "AWS Backup and Disaster Recovery Strategies - DEV Community",
+   "snippet": "- Multi-AZ Deployments \u2013 Ensures automatic failover to a standby instance in another Availability Zone.\n- Read Replicas \u2013 Replicates data for faster recovery in case of failure.\n\nDisaster Recovery Architecture:  \n \n\nThis diagram shows how data is replicated across AWS Regions and recovered when the primary region fails.\n\n## Best Practices for AWS Backup and Disaster Recovery [...] AWS offers multiple Disaster Recovery (DR) strategies based on recovery time objectives (RTO) and recovery point objectives (RPO):\n\n### A. Backup and Restore (Low Cost, High RTO & RPO)\n\n- How it works: Data is periodically backed up to Amazon S3, RDS Snapshots, or AWS Backup.\n- Use case: Suitable for non-critical applications with longer recovery times.\n- Recovery time: Manual process; can take hours.\n\n### B. Pilot Light (Faster Recovery, Lower RTO & RPO) [...] - Follow the 3-2-1 Rule \u2013 Keep 3 copies of data, on 2 different storage types, with 1 offsite copy.\n- Use Lifecycle Policies \u2013 Move older backups to Amazon S3 Glacier for cost optimization.\n- Automate Failover and Testing \u2013 Use AWS Route 53 DNS failover and conduct regular DR drills.\n- Use IAM Policies \u2013 Restrict access to backup and DR resources for security.\n- Monitor and Audit \u2013 Use AWS CloudWatch and AWS CloudTrail to track backup events.\n\n## Conclusion",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "AWS disaster recovery strategies RDS failover explained tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-03-17T00:00:00+00:00",
+   "word_count": 765,
+   "rerank_score": 0.568057,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.480; already 2 from dev.to"
+   },
+   "reached": "judge",
+   "outline": [
+    "Understanding Backup vs. Disaster Recovery",
+    "Backup",
+    "Disaster Recovery (DR)",
+    "AWS Backup: Automated Data Protection",
+    "Key Features of AWS Backup",
+    "Disaster Recovery Strategies in AWS",
+    "A. Backup and Restore (Low Cost, High RTO & RPO)",
+    "B. Pilot Light (Faster Recovery, Lower RTO & RPO)",
+    "C. Warm Standby (Near-Real-Time Recovery, Lower RTO & RPO)",
+    "D. Multi-Region Active-Active (Zero Downtime, Minimal RTO & RPO)",
+    "AWS Disaster Recovery Services",
+    "A. AWS Elastic Disaster Recovery (AWS DRS)",
+    "B. Amazon S3 Cross-Region Replication (CRR)",
+    "C. Amazon RDS Multi-AZ and Read Replicas",
+    "Best Practices for AWS Backup and Disaster Recovery",
+    "Conclusion"
+   ],
+   "excerpt": "Data loss and downtime can have severe consequences for businesses. AWS provides robust backup and disaster recovery (DR) solutions to ensure data protection, minimize downtime, and maintain business continuity. By leveraging AWS services like AWS Backup, Amazon S3, Amazon RDS snapshots, and AWS Disaster Recovery (AWS DRS), organizations can build a resilient infrastructure that withstands failures, cyber threats, and disasters. Understanding Backup vs. Disaster Recovery Backup A backup is a copy of data stored separately for restoration in case of accidental deletion, corruption, or security incidents. Backups do not provide immediate failover but help in data recovery. Disaster Recovery (DR) Disaster Recovery refers to strategies that ensure IT systems and services remain available even during outages. It involves replicating workloads to another AWS Region or availability zone to allow rapid failover and recovery. AWS Backup: Automated Data Protection AWS Backup is a fully managed service that enables centralized backup management across AWS services like EC2, RDS, DynamoDB, EFS, and FSx. Key Features of AWS Backup - Automated backup scheduling for AWS workloads. - Cross-region and cross-account backup replication for redundancy. - Lifecycle policies to move old backups to Amazon S3 Glacier for cost optimization. - Compliance and auditing with AWS Backup Vault Lock. Example: AWS Backup Policy for EC2 Instances { \"BackupPlanName\": \"DailyBackupPlan\", \"Rules\": [ { \"RuleName\": \"DailyBackup\", \"TargetBackupVaultName\": \"Default\", \"ScheduleExpression\": \"cron(0 12 * * ? *)\", \"Lifecycle\": { \"DeleteAfterDays\": 30 } } ] } This backup plan takes daily backups at 12 PM UTC and retains them for 30"
+  },
+  {
+   "index": 17,
+   "url": "https://aws.amazon.com/blogs/database/aws-purpose-built-database-recovery-a-guide-to-business-continuity-and-disaster-recovery-strategies",
+   "url_canonical": "https://aws.amazon.com/blogs/database/aws-purpose-built-database-recovery-a-guide-to-business-continuity-and-disaster-recovery-strategies",
+   "title": "AWS purpose-built database recovery: A guide to business continuity and disaster recovery strategies | AWS Database Blog",
+   "snippet": "|  |  |  |  |\n ---  --- |\n| Architecture Component | Feature | RTO | RPO |\n| Amazon Aurora | Built-in high availability and failover | Can be as low as a few seconds using Aurora\u2019s fast crash recovery and Amazon RDS Proxy. | Equal to 0, due to the Aurora\u2019s enhanced durability and storage auto-repair capabilities of Aurora. | [...] Features like automated backups, point-in-time recovery, cross-Region replication, and automated failover provide the foundation for building resilient multi-database architectures. Understanding how to use and coordinate these capabilities across your purpose-built databases is essential for effective business continuity and disaster recovery planning.\n\n## Different levels of requirements [...] The following sections describe how these concepts apply to different database services and the options available to meet your business continuity and disaster recovery requirements.\n\n### Recovery strategies\n\nBecause the multiple backends have no strict consistency requirements, you can tailor recovery strategies using each database services\u2019 high availability (HA), business continuity, and disaster recovery features. The following table summarizes these options.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS disaster recovery strategies RDS failover explained tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28500414,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 52, score 0.285"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://www.youtube.com/watch?v=OT1EJ_kyP_g",
+   "url_canonical": "https://youtube.com/watch?v=OT1EJ_kyP_g",
+   "title": "Back to Basics: How to Implement a Multi-Region Disaster Recovery Strategy Using AWS DRS",
+   "snippet": "traffic gives port TCP 1500 and Agent communicates with a DRS service over port 443. With these changes, you are able to fail over and fail back to a secondary region with a few clicks of the AWS console. [...] However, bear in mind that DRS makes the failover process possible but does not reroute traffic to the recovery infrastructure. You need to take care of that using Route 53 or your preferred DNS service. In this episode, we discussed how to implement a multi-region DR strategy based on storage replication using AWS Elastic Disaster Recovery. Check out the links below for more details. Thanks for watching \"Back to Basics\". See you next time.\n\n## Related [...] storage replication based DR solution can be categorized as a pilot light. The easiest way of implementing it on AWS is by leveraging the power of AWS Elastic Disaster Recovery or DRS. DRS continuously replicates applications and databases from any source into AWS using block level replication of the underlying server file system. It is used for disaster recovery workloads consisting on applications and databases hosted on EC2. From the description, you probably already noticed some resemblance",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS disaster recovery strategies RDS failover explained tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://www.youtube.com/watch?v=qZd6TokRWf0",
+   "url_canonical": "https://youtube.com/watch?v=qZd6TokRWf0",
+   "title": "AWS Disaster Recovery Strategies Explained | Backup, Pilot Light ...",
+   "snippet": "Learn AWS Disaster Recovery (DR) strategies in a simple and beginner-friendly way In this AWS Disaster Recovery tutorial, you'll understand: \u2713 Backup",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS disaster recovery strategies RDS failover explained tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/fast-failover-with-amazon-route-53-private-endpoint-health-checks",
+   "url_canonical": "https://aws.amazon.com/blogs/networking-and-content-delivery/fast-failover-with-amazon-route-53-private-endpoint-health-checks",
+   "title": "Fast failover with Amazon Route 53 Private Endpoint Health Checks | Networking & Content Delivery",
+   "snippet": "1. Create primary and secondary failover records in a private hosted zone, and associate the health check with the primary record as described in Failover routing in the AWS documentation. During creation, you use the health check ID from the health check you created in Step 3. Set short DNS TTLs (1 minute) on the failover records so clients move to the standby quickly. The failover records in the private hosted zone are shown in Figure 6. [...] 1. Create a Health Check Source \u2013 This setup gives Route 53 a path into your VPC. A single source creates ENIs in three Availability Zones. For the number of checks a source supports, see the Amazon Route 53 documentation.\n2. Point a health check at a private target \u2013 Target a private IP address, domain, or port over HTTP, HTTPS, or TCP. No load balancer is required. Add string matching and faster check intervals as needed. [...] For our setup in Figure 2, we will configure failover of the primary internal web application by following these steps:\n\n1. Open the Amazon Route 53 console, choose Health checks, and select the Health check sources tab. Choose Create a health check source as shown in Figure 3.\n\nRoute 53 console Health check sources tab with the Create a health check source button\n\nFigure 3: Amazon Route 53 console for configuring health check sources",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "Route 53 health checks failover routing quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28944245,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 52, score 0.289"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://www.cloudkeeper.com/insights/blog/ensuring-business-continuity-route-53-failover-across-premises-and-aws",
+   "url_canonical": "https://cloudkeeper.com/insights/blog/ensuring-business-continuity-route-53-failover-across-premises-and-aws",
+   "title": "Ensuring Business Continuity: Route 53 Failover Across On-Premises and AWS",
+   "snippet": "How It Works\n\n1. Define Primary and Secondary Endpoints: The primary could be an on-premises web server, while the secondary might be an AWS-hosted instance or load balancer.\n2. Configure Health Checks: Route 53 continuously monitors the health of your primary endpoint using HTTP/HTTPS or TCP checks.\n3. Automatic Failover: If health checks fail, traffic automatically routes to the secondary endpoint until the primary recovers.\n\nRoute53 Image AWS [...] Steps to Implement\n\n1. Assess Your Workloads: Identify critical applications that need failover.\n2. Provision Secondary Resources: Deploy equivalent infrastructure in AWS (e.g., AWS EC2 behind an Elastic Load Balancer).\n3. Set Up Route 53 Hosted Zones: Create DNS records with failover routing.\n4. Configure Health Checks: Monitor the primary site\u2019s availability.\n5. Test Failover Scenarios: Simulate outages to confirm seamless redirection.\n\n## Best Practices for DR with Route 53 [...] Use Multiple Health Checks: Combine endpoint and AWS CloudWatch alarms for better monitoring.\n Leverage Latency or Geolocation Routing: For global users, pair failover with latency-based routing for the best performance.\n Enable DNSSEC: Enhance DNS security by protecting against spoofing.\n Regular Testing: Schedule failover drills to ensure readiness.\n Automate Recovery: Use AWS Lambda or Systems Manager for automated scaling during failover events.\n\n## Advantages of Using Route 53 for DR",
+   "domain": "cloudkeeper.com",
+   "source": "web_search",
+   "query": "Route 53 health checks failover routing quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36330852,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 52, score 0.363"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://medium.com/@repobaby/this-one-route-53-health-check-trick-saved-my-team-hours-of-manual-failover-and-no-one-talks-about-f3cf7e7694ef",
+   "url_canonical": "https://medium.com/@repobaby/this-one-route-53-health-check-trick-saved-my-team-hours-of-manual-failover-and-no-one-talks-about-f3cf7e7694ef",
+   "title": "Medium",
+   "snippet": "2. Provision the Health Check: Next, configure a Route 53 health check to specifically target that new endpoint, utilizing the fast-interval and low-threshold settings discussed previously.\n3. Configure DNS Records: Subsequently, configure your DNS records in your Hosted Zone. Create a primary record set pointing to the active application and a secondary record set pointing to the failover target. This process is essential for effectively automating Route 53 failover. [...] The health check is the key differentiator here compared to legacy on-premises ping scripts. It acts as an autonomous monitor for the primary resource, fully prepared to trigger a failover the instant an issue arises. By utilizing the Route 53 failover routing policy, this configuration ensures that if the primary application becomes unhealthy, Route 53 automatically reroutes new traffic to the backup resource. This is a fundamental concept for building resilient cloud computing systems and [...] To achieve Route 53 sub-minute failover detection, you must implement the Route 53 fast-interval health check, which aggressively performs checks every 10 seconds. Additionally, you must adjust the Route 53 health check failure thresholds, reducing them from three consecutive failures to two consecutive failures.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Route 53 health checks failover routing quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36385083,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 52, score 0.364"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://www.youtube.com/watch?v=6Rc93TwAz6Q",
+   "url_canonical": "https://youtube.com/watch?v=6Rc93TwAz6Q",
+   "title": "Failover Routing with AWS Elastic Load Balancer (AWS ALB)",
+   "snippet": "### Chapters\n[0:00] Introduction\n[0:52] Deploying the primary stack in North Virginia\n[1:37] Deploying the secondary stack in North California\n[2:16] Setting up the hosted zone in Route 53\n[2:52] Creating the primary failover record\n[3:17] Configuring the health check for the primary region\n[4:16] Creating the secondary failover record\n[4:40] Configuring the health check for the secondary region\n[5:11] Verifying DNS resolution and failover setup\n[6:00] Simulating failure in the primary region [...] [3:37] domain name. Now, that domain name is going to be  my application load balancer DNS name. So let's  \n[3:45] just make sure I'm in the correct region, US East  for this one. I want to find my load balancer,  \n[3:50] copy the DNS name, come back to Route 53, and  put that in. Then I can simply create this health  \n[3:58] check. I don't need an alarm; that's all good.  The health check is being created. Let's come [...] \ud83d\udccc Timestamps\n0:00  Introduction\n0:52  Deploying the primary stack in North Virginia  \n1:37  Deploying the secondary stack in North California  \n2:16  Setting up the hosted zone in Route 53  \n2:52  Creating the primary failover record\n3:17  Configuring the health check for the primary region \n4:16  Creating the secondary failover record\n4:40  Configuring the health check for the secondary region    \n5:11  Verifying DNS resolution and failover setup",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Route 53 health checks failover routing quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://quizlet.com/307552766/aws-route-53-health-checks-and-dns-failover-flash-cards",
+   "url_canonical": "https://quizlet.com/307552766/aws-route-53-health-checks-and-dns-failover-flash-cards",
+   "title": "AWS Route 53 - Health Checks and DNS Failover Flashcards | Quizlet",
+   "snippet": "default threshold is three observations), Route 53 will\n\nrestore its DNS records automatically, and traffic to that endpoint will resume with no action required on your part.\n\nWhat is the interval between health check observations?\n\nBy\n\nYou can\n\nBy checking three times more often, fast interval health checks enable Route 53 to confirm more quickly that an endpoint has failed, shortening the time required for DNS failover to redirect traffic in response to the endpoint's failure. [...] However, Route 53 will continue to perform health check observations on the endpoint and will resume sending traffic to it once it passes three consecutive observations. You can change this threshold to any value between 1 and 10 observations.\n\nWhen my failed endpoint becomes healthy again, how is the DNS failover reversed?\n\nAfter a failed endpoint passes the number of consecutive health check observations that you specify when creating the health check(the [...] 2\\)\n\nIf\n\nstart to send requests to the endpointthat you specify to determine whether the endpoint is healthy. Youcan choose which locationsyou want Route 53 to use, and youcan specify the interval between checks: every 10 seconds or every 30 seconds.\n\nEach health checker\n\nevaluates the health of an endpoint based on 2 values:\n\n1\\)\n\nResponse Time- The response time that an individual check uses is based on the type of health check (HTTP/HTTPS,TCP,HTTP/HTTPS with String matching).",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "Route 53 health checks failover routing quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3437607,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 52, score 0.344"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://arpio.io/failover-routing-for-disaster-recovery-ensuring-your-customers-get-to-the-good-place",
+   "url_canonical": "https://arpio.io/failover-routing-for-disaster-recovery-ensuring-your-customers-get-to-the-good-place",
+   "title": "Failover Routing for Disaster Recovery - Ensuring Your Customers Get to The Good Place - Arpio",
+   "snippet": "You can set up a Route 53 health check that monitors an HTTPS endpoint. Specifically, the health check looks for a file on a public S3 website in the recovery (aka standby) Region:\n\n> \n\nWhether the file exists or not determines the state of the health check. Since deleting or putting a file on S3 is a data plane operation, this approach gives you control over the failover routing without the risks of using the control plane. For more details on Standby takes over primary, see this blog post. [...] Chidi is a well-studied professor always in search of knowledge. With this strategy your workload routing will automatically cut over based on knowledge from your metrics data. A Route 53 health check on your primary Region can be based on Amazon CloudWatch alarms, which indicate there is a problem. For example, when the 5XXError metric from an Application Load Balancer (ALB) exceeds a threshold it can change the Route 53 health check to unhealthy.  Route 53 failover routing will then [...] One thing to consider is using this strategy as a stepping-stone. Start with it, but then evolve to one of the less risky ones.\n\nFigure 2. Updating Amazon Route 53 DNS record to change the Region users are routed to.\n\n### The \u201cChidi\u201d \u2013 Automatic failover routing using health checks",
+   "domain": "arpio.io",
+   "source": "web_search",
+   "query": "Route 53 health checks failover routing quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.43194416,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 52, score 0.432"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://hidekazu-konishi.com/entry/route_53_health_check_failover_pitfalls.html",
+   "url_canonical": "https://hidekazu-konishi.com/entry/route_53_health_check_failover_pitfalls.html",
+   "title": "Route 53 Health Check and Failover - Common Pitfalls and Designs | hidekazu-konishi.com",
+   "snippet": "Each record uses latency routing. Each is an alias with\n\n`EvaluateTargetHealth: true`, which means the regional ALB's own health propagates up. When one region's ALB stops reporting healthy targets, that record drops out of the latency pool, and Route 53 routes those queries to the next-best region. [...] - Active-passive failover uses the Failover routing policy with explicit primary and secondary records. Route 53 returns only the primary while it is healthy. If the primary is unhealthy, Route 53 returns the secondary. [...] Route 53 health check decision flow from per-region checkers through the 18% aggregation rule to the endpoint state\n\n### 2. Failover Routing Policy in Detail\n\n#### 2.1 The Two Failover Configurations\n\nRoute 53 supports two failover topologies that sound similar and behave very differently:",
+   "domain": "hidekazu-konishi.com",
+   "source": "web_search",
+   "query": "Route 53 health checks failover routing quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28193957,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 52, score 0.282"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html",
+   "url_canonical": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html",
+   "title": "Failover routing - Amazon Route 53",
+   "snippet": "View a markdown version of this page\n\n# Failover routing\n\nWith failover routing, you can route traffic to a resource when it's healthy or to a different resource when the\nfirst one is unhealthy. The primary and secondary records can route traffic to anything from an Amazon S3 bucket\nset up as a website to a complex tree of records. For more information, see\nActive-passive failover.\n\nYou can use failover routing policy for records in a private hosted zone. [...] For information about values that you specify when you use the failover routing policy to create records, see the following topics:\n\nValues specific for failover records\n\nValues specific for failover alias records\n\nValues that are common for all routing policies\n\nValues that are common for alias records for all routing policies\n\nWarning Javascript is disabled or is unavailable in your browser.\n\nWarning [...] Warning\n\nTo use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.\n\nThanks for letting us know we're doing a good job!\n\nIf you've got a moment, please tell us what we did right so we can do more of it.\n\nThanks for letting us know this page needs work. We're sorry we let you down.\n\nIf you've got a moment, please tell us how we can make the documentation better.",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "Route 53 health checks failover routing quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3269485,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 52, score 0.327"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://preporato.com/study-guide/solutions-architect-associate/module-2/topic-2-2/2-2-5",
+   "url_canonical": "https://preporato.com/study-guide/solutions-architect-associate/module-2/topic-2-2/2-2-5",
+   "title": "Route 53 Health Checks & Failover \u00b7 SAA-C03",
+   "snippet": "When combined with DNS failover, health checks enable automatic routing of traffic away from unhealthy endpoints to healthy ones.",
+   "domain": "preporato.com",
+   "source": "web_search",
+   "query": "Route 53 health checks failover routing quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6844544,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://repost.aws/knowledge-center/route-53-dns-health-checks",
+   "url_canonical": "https://repost.aws/knowledge-center/route-53-dns-health-checks",
+   "title": "Use Route 53 health checks for DNS failover | AWS re:Post",
+   "snippet": "## Relevant content\n\n- asked 3 years ago\n- asked a year ago [...] If you agree, AWS and approved third parties will also use cookies to provide useful site features, remember your preferences, and display relevant content, including relevant advertising. To accept or decline all non-essential cookies, choose \u201cAccept\u201d or \u201cDecline.\u201d To make more detailed choices, choose \u201cCustomize.\u201d [...] We use essential cookies and similar tools that are necessary to provide our site and services. We use performance cookies to collect anonymous statistics, so we can understand how customers use our site and make improvements. Essential cookies cannot be deactivated, but you can choose \u201cCustomize\u201d or \u201cDecline\u201d to decline performance cookies.",
+   "domain": "repost.aws",
+   "source": "web_search",
+   "query": "Route 53 health checks failover routing quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.39627898,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 52, score 0.396"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://preporato.com/study-guide/solutions-architect-associate/module-2/topic-2-2/2-2-1",
+   "url_canonical": "https://preporato.com/study-guide/solutions-architect-associate/module-2/topic-2-2/2-2-1",
+   "title": "Multi-AZ Deployments \u00b7 SAA-C03 - Preporato",
+   "snippet": "Provides both fault tolerance and cost optimization. Common pitfall. Pitfall ... Mistake: Provisioning exact capacity needed, leaving no room for AZ failure.",
+   "domain": "preporato.com",
+   "source": "web_search",
+   "query": "common mistakes multi-AZ deployment fault tolerance tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://preporato.com/study-guide/solutions-architect-associate/module-2/topic-2-2/2-2-1 (query 'multi-AZ architecture elastic load balancing auto scaling tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://aerospike.com/blog/multi-az-database-architecture",
+   "url_canonical": "https://aerospike.com/blog/multi-az-database-architecture",
+   "title": "Multi-AZ Databases for High Availability and Low Latency | Aerospike",
+   "snippet": "In our 3-AZ example, losing one AZ still leaves a majority, so it will continue operating; but if the network were to suffer a zone partition with 1 AZ versus 2 AZs, the isolated single would stop accepting writes. Even worse, take a 2-AZ deployment using strict quorum, meaning the majority of 2, which is 2. If either AZ fails, the system can\u2019t reach quorum and must halt updates until the link is restored or one zone comes back. This is the consistency tradeoff. [...] Regardless of the approach, a well-designed multi-AZ database improves fault tolerance and helps meet enterprise SLAs. However, multi-AZ deployments cannot guarantee zero impact during an AZ outage. Even infrequent zone-level failures may last for hours, and while the database may remain available, performance degradation and operational strain are still possible. High availability means outages are mitigated, not that user experience is preserved.\n\n## Performance and efficiency considerations [...] One consideration when distributing a database across AZs is data consistency. Whenever data is copied to multiple places, you need to decide how tightly to synchronize those copies. The balance is between strong consistency and high availability, especially during failures, also known as the CAP theorem. Multi-AZs require partition tolerance; if a network disruption or zone outage occurs, the system must handle it rather than crash. Given that, the system leans toward either Consistency (C) or",
+   "domain": "aerospike.com",
+   "source": "web_search",
+   "query": "common mistakes multi-AZ deployment fault tolerance tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12350323,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 52, score 0.124"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://medium.com/@shukla.chandan12/aws-certified-solutions-architect-associate-series-tutorial-42-designing-highly-available-cab65ae1544f",
+   "url_canonical": "https://medium.com/@shukla.chandan12/aws-certified-solutions-architect-associate-series-tutorial-42-designing-highly-available-cab65ae1544f",
+   "title": "AWS Certified Solutions Architect Associate Series \u2014 Tutorial 42 ...",
+   "snippet": "... (Multi-AZ Patterns, Auto Scaling & Fault Tolerance) ... Several common mistakes repeatedly appear in ... Multi-AZ deployment, load balancing, Auto Scaling",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "common mistakes multi-AZ deployment fault tolerance tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7407191,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://docs.ovhcloud.com/en/guides/public-cloud/cross-functional/deployment-modes-comparison-resilience-details",
+   "url_canonical": "https://docs.ovhcloud.com/en/guides/public-cloud/cross-functional/deployment-modes-comparison-resilience-details",
+   "title": "Comparison and resilience of Deployment Modes - Understanding 3-AZ / 1-AZ / Local Zones - OVHcloud Documentation",
+   "snippet": "Vertical scaling: Increasing the capacity of existing resources (CPU, memory) is a common solution, but it does not guarantee increased fault tolerance.\n Horizontal scaling: Although this is possible within the AZ, it does not provide redundancy between several availability zones.\n Geographical constraint: All resources remain confined to the same availability zone.\n\n#### Architecture example\n\nInternal management application\n\nInfo [...] Higher cost: This configuration requires a higher initial investment, due to the duplication of services and the implementation of inter-zone replication mechanisms.\n Not resilient to a complete regional failure: Although robust in the face of local failures, a 3-AZ Region does not guarantee tolerance in the event of a failure affecting the entire region. [...] | Specification | Description |\n --- |\n| Redundancy Type | Redundancy on the infrastructure side (power, network, and cooling).  Local data replication within the zone for resilience. |\n| Fault Tolerance | Protects against disk and server failures, but not against total data centre failure. |\n| Data protection | Data replicated within the AZ to guarantee local resilience. |\n| Limits | No inter-regional or inter-zone protection; dependent on a single AZ. |\n\n#### Scaling",
+   "domain": "docs.ovhcloud.com",
+   "source": "web_search",
+   "query": "common mistakes multi-AZ deployment fault tolerance tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.086980596,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 52, score 0.087"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://www.usage.ai/blogs/aws/reserved-instances/rds/multi-az-vs-single-az-ri",
+   "url_canonical": "https://usage.ai/blogs/aws/reserved-instances/rds/multi-az-vs-single-az-ri",
+   "title": "RDS Multi-AZ vs Single-AZ: Cost, Failover & Best Practices",
+   "snippet": "Not every production workload has identical availability requirements.  \n  \n For example:\n\n An online checkout database likely justifies Multi-AZ.\n An internal reporting database that can tolerate scheduled downtime may not.\n\nReview each workload independently rather than applying the same architecture across every environment.\n\nNot every production workload has identical availability requirements.  \n  \n For example: [...] Because the endpoint remains the same, applications don\u2019t need to change connection strings. However, existing database connections are interrupted during failover, so applications should implement retry logic, connection validation, and resilient connection pooling.  \n  \n While failover times vary depending on the database engine, workload, and recovery state, standard Multi-AZ deployments typically complete failover within one to two minutes. [...] Best Practice: Periodically test failover in non-production environments to verify that your application reconnects correctly and that connection pools, retry logic, and monitoring behave as expected.\n\nAmazon RDS Multi-AZ deployment showing synchronous replication to a standby instance and automatic failover using the same database endpoint.\n\n## Multi-AZ vs Read Replicas",
+   "domain": "usage.ai",
+   "source": "web_search",
+   "query": "common mistakes multi-AZ deployment fault tolerance tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27908662,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 52, score 0.279"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://oneuptime.com/blog/post/2026-02-23-create-rds-with-multi-az-deployment-in-terraform/view",
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-23-create-rds-with-multi-az-deployment-in-terraform/view",
+   "title": "How to Create RDS with Multi-AZ Deployment in Terraform",
+   "snippet": "A few common mistakes with Multi-AZ deployments: The standby instance in the classic Multi-AZ setup cannot serve read traffic.",
+   "domain": "oneuptime.com",
+   "source": "web_search",
+   "query": "common mistakes multi-AZ deployment fault tolerance tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15126614,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 52, score 0.151"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://dev.to/aws-builders/design-highly-available-and-or-fault-tolerant-architectures-1eb5",
+   "url_canonical": "https://dev.to/aws-builders/design-highly-available-and-or-fault-tolerant-architectures-1eb5",
+   "title": "Design Highly Available And / Or Fault-Tolerant Architectures - DEV Community",
+   "snippet": "| Requirement | Direction |\n---|\n| Survive an instance failure | Auto Scaling + health checks + ALB |\n| Survive an AZ failure | Multi-AZ for each tier (ALB targets across AZs, Multi-AZ DB) |\n| Survive a Region failure | DR strategy + Route 53 failover + replicated data |\n| Strict RTO/RPO | Warm standby or active-active |\n| Lambda overwhelms RDS with connections | RDS Proxy |\n| Need to see bottlenecks across microservices | X-Ray (plus CloudWatch) | [...] 1 Multi-AZ deployments  \n2 Redundant NAT Gateways (one per AZ for best practice)  \n3 Multi-AZ databases  \n4 Avoid single instance \u201cpet\u201d servers\n\n### E | Ensure Durability And Availability Of Data\n\n#### Backups\n\n1 Automated backups (RDS)  \n2 Snapshots (EBS, RDS)  \n3 S3 versioning + replication where required  \n4 AWS Backup policies when asked for centralized backup\n\n### F | Select An Appropriate DR Strategy To Meet Business Requirements [...] If RTO/RPO are strict, the answer moves toward warm standby / active-active.\n\n### 5 | Distributed Design Patterns\n\n#### Common Resilience Patterns\n\n1 Retry with backoff: avoid thundering herd  \n2 Timeouts: prevent resource exhaustion  \n3 Circuit breaker / bulkhead: limit cascade failures  \n4 Queue-based load leveling: SQS  \n5 Idempotency\" safe retries  \n6 Multi-AZ deployment: for every critical tier\n\n### 6 | Failover Strategies\n\n#### Ways Failover Happens On AWS",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "common mistakes multi-AZ deployment fault tolerance tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2026-02-06T00:00:00+00:00",
+   "word_count": 1305,
+   "rerank_score": 0.75027883,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "\ud83c\udfaf Designing Highly Available And Fault Tolerant Architectures is about keeping workloads running despite failures.",
+    "Knowledge",
+    "1 | AWS Global Infrastructure",
+    "AZs, Regions, Route 53",
+    "2 | AWS Managed Services With Appropriate Use Cases",
+    "3 | Basic Networking Concepts",
+    "Route Tables",
+    "4 | Disaster Recovery Strategies",
+    "RPO/RTO, backup-restore, pilot light, warm standby, active-active",
+    "5 | Distributed Design Patterns",
+    "Common Resilience Patterns",
+    "6 | Failover Strategies",
+    "Ways Failover Happens On AWS",
+    "7 | Immutable Infrastructure",
+    "8 | Load Balancing Concepts",
+    "Application Load Balancer",
+    "9 | Proxy Concepts",
+    "Amazon RDS Proxy",
+    "10 | Service Quotas And Throttling",
+    "Standby Environments",
+    "11 | Storage Options And Characteristics",
+    "Durability And Replication",
+    "12 | Workload Visibility",
+    "AWS X-Ray",
+    "Skills",
+    "A | Determine Automation Strategies To Ensure Infrastructure Integrity",
+    "B | Determine Services Required For HA/FT Across Regions or AZs",
+    "C | Identify Metrics Based On Business Requirements",
+    "Tie Monitoring To User-Impacting KPIs:",
+    "D | Implement Designs To Mitigate Single Points Of Failure"
+   ],
+   "excerpt": "Exam Guide: Solutions Architect - Associate \ud83e\uddf1 Domain 2: Design Resilient Architectures \ud83d\udcd8 Task Statement 2.2 \ud83c\udfaf Designing Highly Available And Fault Tolerant Architectures is about keeping workloads running despite failures. - High Availability (HA): the system stays up through component failures - Fault Tolerance (FT): the system continues operating with no interruption Highly Available usually means Multi-AZ + load balancing + managed services + no single points of failure. Knowledge 1 | AWS Global Infrastructure AZs, Regions, Route 53 1 Availability Zones (AZs): isolated failure domains within a Region 2 Regions: separate geographic areas for disaster recovery 3 Amazon Route 53: DNS-based routing and health checks (common for regional failover) \u201cMust survive an AZ failure\u201d \u2192 Multi-AZ design. \u201cMust survive a regional outage\u201d \u2192 Multi-region DR + Route 53 failover. 2 | AWS Managed Services With Appropriate Use Cases This bullet exists because managed services often include built-in HA scaling and reduce your operational risk. Even if services like Comprehend or Polly aren\u2019t HA topics by themselves, the exam tests the principle: Prefer managed services when you want higher reliability with less custom work. 3 | Basic Networking Concepts Route Tables HA and FT depend on correct routing: 1 Public subnets route to an Internet Gateway (IGW) 2 Private subnets may route outbound via NAT Gateway 3 Multi-AZ designs require correct subnet/routing per AZ 4 | Disaster Recovery Strategies RPO/RTO, backup-restore, pilot light, warm standby, active-active Know these by cost vs recovery speed: | DR strategy | What it"
+  },
+  {
+   "index": 37,
+   "url": "https://aws.amazon.com/rds/features/multi-az",
+   "url_canonical": "https://aws.amazon.com/rds/features/multi-az",
+   "title": "Amazon RDS Multi AZ Deployments | Cloud Relational Database | Amazon Web Services",
+   "snippet": "Enhance availability by deploying a standby instance in a second AZ, and achieve fault tolerance in the event of an AZ or database instance failure.\n\n## RDS multi-AZ with two readable standbys\n\n### Automatically fail over in typically under 35 seconds\n\nAutomatically failover in typically under 35 seconds with zero data loss and with no manual intervention.\n\n### Use separate endpoints for reads and writes [...] Failovers, as defined by the interval between the detection of the failure on the primary and the resumption of transactions on the standby, typically complete within one to two minutes. Failover time can also be affected by whether large uncommitted transactions must be recovered; the use of adequately large instance types is recommended with Multi-AZ for best results. AWS also recommends the use of Provisioned IOPS with Multi-AZ instances, for fast, predictable, and consistent throughput [...] #### What events would cause Amazon RDS to initiate a failover to the standby replica?\n\nAmazon RDS detects and automatically recovers from the most common failure scenarios for Multi-AZ deployments so that you can resume database operations as quickly as possible without administrative intervention. Amazon RDS automatically performs a failover in the event of any of the following:",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "common mistakes multi-AZ deployment fault tolerance tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 2147,
+   "rerank_score": 0.5046147,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Amazon RDS multi-AZ",
+    "What is RDS multi-AZ",
+    "RDS multi-AZ with one standby",
+    "Automatic fail over",
+    "Protect database performance",
+    "Enhance durability",
+    "Increase availability",
+    "RDS multi-AZ with two readable standbys",
+    "Automatically fail over in typically under 35 seconds",
+    "Use separate endpoints for reads and writes",
+    "Gain up to 2x faster transaction commit latency",
+    "Minor version upgrades in typically under 1 second",
+    "Comparison table",
+    "Pricing",
+    "General",
+    "Getting started with RDS multi-AZ"
+   ],
+   "excerpt": "Amazon RDS multi-AZ Easy to manage relational databases optimized for total cost of ownership What is RDS multi-AZ Amazon RDS multi-AZ deployments provide enhanced availability and durability for your RDS database instances, making them a natural fit for production database workloads. You can choose between multi-AZ with one standby or two readable standbys based on the availability required for your workloads. RDS multi-AZ with one standby Automatic fail over Support high availability for your application with automatic database failover that completes as quickly as 60 seconds with zero data loss and no manual intervention. Protect database performance Avoid suspending I/O activity on your primary during backup by backing up from your standby instance. Enhance durability Use RDS multi-AZ synchronous replication technologies to keep data on your standby database instance up to date with the primary. Increase availability Enhance availability by deploying a standby instance in a second AZ, and achieve fault tolerance in the event of an AZ or database instance failure. RDS multi-AZ with two readable standbys Automatically fail over in typically under 35 seconds Automatically failover in typically under 35 seconds with zero data loss and with no manual intervention. Use separate endpoints for reads and writes Route queries to write servers and appropriate read replica standby instances to maximize performance and scalability. Gain up to 2x faster transaction commit latency Achieve up to 2x improved write latency compared to multi-AZ with one standby. Minor version upgrades in typically under 1 second Reduce minor version upgrade downtime to"
+  },
+  {
+   "index": 38,
+   "url": "https://repost.aws/questions/QUQWGlB7hUQuKDfSe66-WERA/fault-tolerant-architecture-for-a-web-application",
+   "url_canonical": "https://repost.aws/questions/QUQWGlB7hUQuKDfSe66-WERA/fault-tolerant-architecture-for-a-web-application",
+   "title": "Fault-tolerant architecture for a web application | AWS re:Post",
+   "snippet": "For data persistence, avoid single points of failure by setting up database standbys in secondary AZs. With Amazon RDS, you can easily configure multi-AZ deployments that automatically fail over to a standby instance in another AZ during planned maintenance or instance failure. [...] 1. Multi-AZ Deployment \u2022 Deploy EC2, RDS, and ECS services across multiple Availability Zones. \u2022 Ensures that if one AZ fails, traffic is rerouted to healthy instances in other AZs.\n2. Auto Scaling Groups (ASG) \u2022 Automatically replace unhealthy EC2 instances. \u2022 Scale up/down based on CPU, memory, or custom metrics.\n3. Elastic Load Balancing \u2022 Routes traffic only to healthy targets. \u2022 Supports cross-zone load balancing for resilience. [...] Whenever possible, use regional AWS services like Amazon S3, which automatically spread requests and data across multiple AZs and are designed to recover from AZ failures. For services that aren't fully regional, use AWS-managed zonal services that help deploy applications across multiple AZs.",
+   "domain": "repost.aws",
+   "source": "web_search",
+   "query": "common mistakes multi-AZ deployment fault tolerance tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2025-07-26T00:00:00+00:00",
+   "word_count": 588,
+   "rerank_score": 0.5568099,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Relevant content"
+   ],
+   "excerpt": "Take this: Core Architecture Components | Layer | AWS Services Used | Purpose | |---|---|---| | Frontend | Amazon Route 53 + CloudFront | DNS routing + global content delivery | | Web Tier | Elastic Load Balancer (ELB) + EC2 Auto Scaling | Distributes traffic + scales instances across multiple AZs | | App Tier | Amazon ECS / AWS Lambda | Containerized or serverless compute for stateless microservices | | Storage | Amazon RDS (Multi-AZ) / DynamoDB | Durable, replicated databases with automatic failover | | Messaging | Amazon SQS / SNS | Decouples services and buffers traffic spikes | | Monitoring | Amazon CloudWatch + AWS X-Ray | Observability, alerts, and tracing | Fault-Tolerance Design Patterns - Multi-AZ Deployment \u2022 Deploy EC2, RDS, and ECS services across multiple Availability Zones. \u2022 Ensures that if one AZ fails, traffic is rerouted to healthy instances in other AZs. - Auto Scaling Groups (ASG) \u2022 Automatically replace unhealthy EC2 instances. \u2022 Scale up/down based on CPU, memory, or custom metrics. - Elastic Load Balancing \u2022 Routes traffic only to healthy targets. \u2022 Supports cross-zone load balancing for resilience. - Stateless Microservices \u2022 Use ECS or Lambda to run services that don\u2019t store session state. \u2022 Easier to scale and recover from failures. - Queue-Based Decoupling \u2022 Use SQS to buffer requests between services. \u2022 Prevents cascading failures and supports retry logic. - Circuit Breaker & Retry Logic \u2022 Implement fallback mechanisms using Lambda, Step Functions, or AppConfig. \u2022 Avoid overwhelming"
+  },
+  {
+   "index": 39,
+   "url": "https://www.youtube.com/watch?v=QjyqKBX9eJg",
+   "url_canonical": "https://youtube.com/watch?v=QjyqKBX9eJg",
+   "title": "Multi AZ Deployment in RDS - YouTube",
+   "snippet": "... Multi-AZ deployment works in Amazon RDS and why it is important for building highly available and fault-tolerant database architectures in AWS.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "common mistakes multi-AZ deployment fault tolerance tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://dev.to/prince_dumuhere_1f9367af5/building-a-highly-available-architecture-on-aws-4k24",
+   "url_canonical": "https://dev.to/prince_dumuhere_1f9367af5/building-a-highly-available-architecture-on-aws-4k24",
+   "title": "Building a Highly Available Architecture on AWS - DEV Community",
+   "snippet": "In this lab, I set up a highly available architecture using AWS services across two Availability Zones (AZs). Below, I'll walk through the steps",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "highly available architecture hands-on lab walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": "text",
+   "published_at": "2025-10-24T00:00:00+00:00",
+   "word_count": 512,
+   "rerank_score": 0.5820878,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "High availability is a critical aspect of modern cloud infrastructure, ensuring that applications remain accessible even in the event of system or network failures. In this lab, I set up a highly available architecture using AWS services across two Availability Zones (AZs). Below, I\u2019ll walk through the steps I took to achieve this, supported by screenshots from my build. - Creating a New VPC with Multiple Subnets I started by creating a new VPC named KingsonHA-Lab-SG. To ensure high availability, I configured: 2 Availability Zones (AZs) 4 Subnets in total (2 public and 2 private, one pair per AZ) 1 NAT Gateway for outbound internet access from the private subnets This setup ensures that workloads can fail over between AZs if one becomes unavailable. - Enabling Auto-Assign Public IPv4 Addresses For both public subnets, I enabled the Auto-assign Public IPv4 Address option. This guarantees that any instance launched in these subnets will automatically receive a public IP, making them accessible over the internet when needed. - Configuring Security Groups Next, I created a Security Group dedicated to my architecture. I edited the inbound rules as follows: HTTP (Port 80): Allowed traffic from all IPs (0.0.0.0/0) to make my web server accessible publicly. SSH (Port 22): Restricted access to my own IP address for secure remote management. This ensures controlled but secure access to the environment. - Creating a Launch Template with User Data I created a Launch Template that defines the configuration for EC2 instances. Within the template: I attached"
+  },
+  {
+   "index": 41,
+   "url": "https://www.pluralsight.com/labs/aws/building-highly-available-multi-tier-architecture-with-terraform",
+   "url_canonical": "https://pluralsight.com/labs/aws/building-highly-available-multi-tier-architecture-with-terraform",
+   "title": "Building Highly Available Multi Tier Architecture with Terraform",
+   "snippet": "In this lab, you will learn how to build a highly available multi-tier architecture on AWS using Terraform. This lab will guide you through",
+   "domain": "pluralsight.com",
+   "source": "web_search",
+   "query": "highly available architecture hands-on lab walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": "text",
+   "published_at": "2026-04-12T00:00:00+00:00",
+   "word_count": 528,
+   "rerank_score": 0.4630806,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Building Highly Available Multi Tier Architecture with Terraform",
+    "Lab Info",
+    "Table of Contents",
+    "Log into your virtual machine and create user",
+    "Install Git and clone repository",
+    "Run the Install Script and use AWS configure",
+    "Initialize, Plan and Apply the Terraform code",
+    "Verify Resource Creation",
+    "About the author",
+    "Real skill practice before real-world application",
+    "Learn by doing",
+    "Follow your guide",
+    "Turn time into mastery"
+   ],
+   "excerpt": "- Lab - Libraries: If you want this lab, consider one of these libraries. - Cloud Building Highly Available Multi Tier Architecture with Terraform In this lab, you will learn how to build a highly available multi-tier architecture on AWS using Terraform. This lab will guide you through creating a multi-tier VPC network, deploying EC2 instances in a private subnet, setting up an Application Load Balancer, and integrating with a backend database. By leveraging Terraform\u2019s infrastructure-as-code capabilities, you can define each component of the architecture in a structured and repeatable manner. By the end of this lab, you will understand how to create and manage a scalable and fault-tolerant environment using best practices. This approach ensures that your infrastructure is optimized for high availability and reliability, making it ideal for production-level workloads and applications. Lab Info Table of Contents - Challenge Log into your virtual machine and create user - Use the provided credentials to connect to your virtual machine, use \"cloud_user\" as your username and replace \"your_vm_public_ip_address\" with the correct IP address. - Open your browser in incognito mode and navigate to the identity and access management section. - Go to \"User Management,\" start creating a new user, and select \"Attach policies directly\" to give full admin access. - Complete user creation and generate access and secret keys under security credentials. - Challenge Install Git and clone repository - Update your package list. - Install Git and confirm the installation using sudo yum install git -y. - Clone the"
+  },
+  {
+   "index": 42,
+   "url": "https://www.youtube.com/@LabsHandsOn/null",
+   "url_canonical": "https://youtube.com/@LabsHandsOn/null",
+   "title": "Labs Hands On - YouTube",
+   "snippet": "Labs Hands On is dedicated to Enterprise Windows Infrastructure, High Availability Design, and Production-Ready Architecture. Complete Step-by-Step",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "highly available architecture hands-on lab walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://clouddocs.f5.com/training/community/adc/html/class7/class7.html",
+   "url_canonical": "https://clouddocs.f5.com/training/community/adc/html/class7/class7.html",
+   "title": "F5 AppWorld Lab - TMOS Architecture",
+   "snippet": "This two-hour hands-on lab will guide participants through the architectural fundamentals of the BIG-IP TMOS operating system and learn the basic building blocks for all other BIG-IP solutions. Attendees will gain practical experience in understanding, deploying, configuring, and managing the basic configurable elements in TMOS which is the core component of the BIG-IP Application Delivery & Security Platform. By the end of the lab, participants will have a deeper understanding on the [...] Objectives:\n\n1. Understand TMOS core components\n2. Understand packet flows\n3. Identify and configure virtual objects\n4. Understand statistics and analytics\n5. Understand High Availability and Device Service Clusters (DSC)\n\nPrerequisites:\n\n- Laptop with Internet Access and a web browser.\n- Ability to disable VPN connection on laptop if you cannot use https to udf.f5.com.\n\nExpected time to complete: 2 hours [...] on the architecture of TMOS and design principles, core structure of the configurable objects, and how they are able to work together to deliver your critical business and mission critical applications in an enterprise environment.",
+   "domain": "clouddocs.f5.com",
+   "source": "web_search",
+   "query": "highly available architecture hands-on lab walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.022683308,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 52 of 52, score 0.023"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://www.devopsschool.com/tutorials/azure-load-balancer-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-networking",
+   "url_canonical": "https://devopsschool.com/tutorials/azure-load-balancer-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-networking",
+   "title": "Azure Load Balancer Tutorial: Architecture, Pricing, Use Cases, and Hands-On Guide for Networking \u2013 Tutorials",
+   "snippet": "## 8. Prerequisites\n\n### Azure account and subscription\n\n- An active Azure subscription with billing enabled.\n- Ability to create resources in a resource group in your chosen region.\n\n### Permissions (IAM / RBAC)\n\nFor the hands-on lab (CLI-based), you typically need one of: \u2013 Owner or Contributor on the subscription/resource group, plus \u2013 Permissions to create and manage: \u2013 Resource groups \u2013 VNets/subnets \u2013 NSGs \u2013 Public IPs \u2013 Load balancers \u2013 VMs / availability sets (or VMSS) [...] ### Objective\n\n- Create a VNet and subnet\n- Deploy a Standard Public IP\n- Deploy an Azure Load Balancer (Standard) with:\n- frontend IP configuration\n- backend pool\n- health probe\n- load-balancing rule (TCP/80)\n- Deploy two Ubuntu VMs into the backend pool\n- Verify traffic distribution and probe health\n- Clean up all resources\n\n### Lab Overview\n\nClient \u2192 Public IP \u2192 Azure Load Balancer \u2192 VM1/VM2 (NGINX) [...] This lab builds a public Standard Azure Load Balancer that distributes HTTP traffic across two Linux VMs running NGINX. You\u2019ll validate load balancing by returning each VM\u2019s hostname in the HTTP response.\n\n### Objective",
+   "domain": "devopsschool.com",
+   "source": "web_search",
+   "query": "highly available architecture hands-on lab walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.031288605,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 52, score 0.031"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://www.youtube.com/watch?v=xNZatwqDcig",
+   "url_canonical": "https://youtube.com/watch?v=xNZatwqDcig",
+   "title": "Proxmox VE High Availability (HA) Setup | Complete Configuration Guide",
+   "snippet": "Connect With Me\n\nYouTube \u2013 Labs Hands On\nVikas Singh\n\ud83d\udce7 vikas.9452@gmail.com\n\n#Proxmox #ProxmoxVE #HighAvailability #HA #Cluster #Virtualization #Failover #SysAdmin #Linux #Homelab\n\n- Author: Labs Hands On\n- Channel: \n- Published: 2026-05-20\n- View count: 596 views\n\n## Transcript [...] # Proxmox VE High Availability (HA) Setup | Complete Configuration Guide\n\nProxmox VE High Availability (HA) Setup | Complete Configuration Guide\n\nWant to build a highly available Proxmox VE environment that automatically recovers workloads when a node fails? In this complete hands-on tutorial, I\u2019ll show you how to configure Proxmox VE High Availability (HA) step by step for virtual machines and containers, helping you improve uptime, resilience, and infrastructure reliability. [...] This tutorial is ideal for Proxmox administrators, virtualization engineers, sysadmins, cloud engineers, IT professionals, and homelab users building resilient virtualization infrastructure.\n\nIf you\u2019re implementing automatic VM failover, business continuity, workload protection, or enterprise-grade availability in Proxmox, this video will help.\n\n\ud83d\udc4d Support the Channel\nIf you found this video helpful:\nLike \ud83d\udc4d\nShare \ud83d\udd01\nSubscribe \ud83d\udd14 for more hands-on lab tutorials\n\nConnect With Me",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "highly available architecture hands-on lab walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://www.flackbox.com/netapp-high-availability-tutorial",
+   "url_canonical": "https://flackbox.com/netapp-high-availability-tutorial",
+   "title": "NetApp High Availability - FlackBox",
+   "snippet": "NetApp High Availability Architecture\n\nThe aggregate itself is always owned by only one controller. Both controllers are connected to their own and to their HA peer\u2019s disks through SAS cables. The SAS cables are active-standby. We don\u2019t load balance incoming connections over the SAS disk shelf cables, only over the cluster interconnect.\n\n#### NetApp High Availability Walkthrough\n\nIf Controller 1 fails, then Controller 2 will take temporary ownership of its aggregates.\n\nController 1 Fails [...] Step by step instructions on how to build a complete NetApp lab, all on your laptop for free.\n\nSuccess! Now check your email to confirm your subscription.\n\n#### NetApp High Availability Video Tutorial\n\nYouTube Video\n\n### Scott Nelson\n\nScott Nelson [...] In our example below, Controller 1 and Controller 2 are High Availability peers for each other. Aggregate 1 is owned by Controller 1 and Aggregate 2 is owned by Controller 2. If you give clients connectivity to Logical Interfaces on both controllers, then they can access either aggregate through either controller. Traffic will go over the cluster interconnect if a client connects to an interface on a controller which does not own the aggregate.\n\nNetApp High Availability Architecture",
+   "domain": "flackbox.com",
+   "source": "web_search",
+   "query": "highly available architecture hands-on lab walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.042060263,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 52, score 0.042"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://www.youtube.com/watch?v=z-jbLgmycYc",
+   "url_canonical": "https://youtube.com/watch?v=z-jbLgmycYc",
+   "title": "3 TIER VPC NETWORK ARCHITECTURE IN AWS - YouTube",
+   "snippet": "This tutorial is a complete guide to building 3-Tier VPC Network Architecture in AWS. I'll walk you through the step-by-step process of",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "highly available architecture hands-on lab walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://k21academy.com/azure-cloud/microsoft-azure-architect-technologies-step-by-step-hands-on-guides",
+   "url_canonical": "https://k21academy.com/azure-cloud/microsoft-azure-architect-technologies-step-by-step-hands-on-guides",
+   "title": "AZ-303 Microsoft Azure Architect Technologies Step By Step Activity ...",
+   "snippet": "In this guide, you will see building solutions for high availability using Availability Zones. High availability refers to a set of technologies",
+   "domain": "k21academy.com",
+   "source": "web_search",
+   "query": "highly available architecture hands-on lab walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.14174438,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 52, score 0.142"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://www.ibm.com/think/topics/high-availability",
+   "url_canonical": "https://ibm.com/think/topics/high-availability",
+   "title": "What is High Availability? | IBM",
+   "snippet": "High availability clusters, also known as high availability clustering, are groups of connected machines that work together as a single system. When one machine in a cluster fails, cluster managing software transfers their workloads onto another machine. Within a high availability cluster, shared storage between each node (computer) ensures zero data loss if a single node stops functioning.\n\n## How do you measure high availability? [...] ## Benefits of high availability\n\nWith enterprises relying more than ever on online services and cloud and hybrid cloud architectures to deliver critical applications and services, infrastructure demands are rising, making high availability a priority. Here are some of the most common enterprise benefits of highly available systems. [...] # What is high availability?\n\nHong Kong Aerial scene in night, with road and traffic\n\nAuthors\n\nStaff Writer\n\nIBM Think\n\nStaff Editor\n\nIBM Think\n\n## What is high availability?\n\nHigh availability (HA) is a term that refers to a system\u2019s ability to be accessible and reliable close to 100% of the time.\n\nHighly available systems must be able to withstand outages, including scheduled downtime and site-wide disasters. Typically, HA systems meet two characteristics:",
+   "domain": "ibm.com",
+   "source": "web_search",
+   "query": "highly available architecture hands-on lab walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.05340838,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 52, score 0.053"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://aws.amazon.com/blogs/architecture/the-hidden-price-tag-uncovering-hidden-costs-in-cloud-architectures-with-the-aws-well-architected-framework",
+   "url_canonical": "https://aws.amazon.com/blogs/architecture/the-hidden-price-tag-uncovering-hidden-costs-in-cloud-architectures-with-the-aws-well-architected-framework",
+   "title": "The Hidden Price Tag: Uncovering Hidden Costs in Cloud Architectures with the AWS Well-Architected Framework | AWS Architecture Blog",
+   "snippet": "Fault tolerance and high availability \u2013 The framework encourages the design of fault-tolerant and highly available systems, using techniques such as redundancy, automatic failover, and distributed systems architecture, to provide continuous operation even during component failures or outages.\n Scalability \u2013 The framework recommends designing systems to automatically scale based on demand, so businesses can handle peak loads and maintain optimal performance. [...] Faster innovation through reinvestment of saved resources\n Enhanced security and operational efficiency\n Improved ability to scale and adapt to business needs\n Better customer experiences and faster time-to-market\n The ability to make informed architecture and design decisions by balancing trade-offs across Well-Architected pillars.\n Find automated ways to handle failures or sudden spikes in demand to prevent disruptions and latency issues before they affect your end users.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS well-architected framework availability fault tolerance design",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36398646,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 52, score 0.364"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 51,
+   "url": "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/reliability-pillar/wellarchitected-reliability-pillar.pdf",
+   "url_canonical": "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/reliability-pillar/wellarchitected-reliability-pillar.pdf",
+   "title": "Reliability Pillar - AWS Well-Architected Framework",
+   "snippet": "Design your services with fault recovery in mind. At AWS, we design services to minimize the time to recover from failures and impact on data. Our services primarily use data stores that acknowledge requests only after they are durably stored across multiple replicas within a Region. They are constructed to use cell-based isolation and use the fault isolation provided by Availability Zones. We use automation extensively in our operational procedures. We also optimize our replace-and-restart [...] Create a location strategy to provide high availability that is appropriate for your workloads.\nDesired outcome: Production workloads are distributed among multiple Availability Zones (AZs) or Regions to achieve fault tolerance and high availability.\nCommon anti-patterns: \u2022 Your production workload exists only in a single Availability Zone.\n\u2022 You implement a multi-Region architecture when a multi-AZ architecture would satisfy business requirements. [...] - Availability \u2022 Measuring availability \u2022 AWS Fault Isolation Boundaries \u2022 Shared Responsibility Model for Resiliency \u2022 Static stability using Availability Zones \u2022 AWS Service Level Agreements (SLAs) \u2022 Guidance for Cell-based Architecture on AWS REL11-BP07 Architect your product to meet availability targets and uptime service level agreements (SLAs) 207 Reliability Pillar AWS Well-Architected Framework \u2022 AWS infrastructure \u2022 Advanced Multi-AZ Resilience Patterns whitepaper Related services: \u2022",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS well-architected framework availability fault tolerance design",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2958098,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 52, score 0.296"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/framework/wellarchitected-framework.pdf",
+   "url_canonical": "https://docs.aws.amazon.com/pdfs/wellarchitected/latest/framework/wellarchitected-framework.pdf",
+   "title": "AWS Well-Architected Framework",
+   "snippet": "Design your services with fault recovery in mind. At AWS, we design services to minimize the time to recover from failures and impact on data. Our services primarily use data stores that acknowledge requests only after they are durably stored across multiple replicas within a Region. They are constructed to use cell-based isolation and use the fault isolation provided by Availability Zones. We use automation extensively in our operational procedures. We also optimize our replace-and-restart [...] Create a location strategy to provide high availability that is appropriate for your workloads.\nDesired outcome: Production workloads are distributed among multiple Availability Zones (AZs) or Regions to achieve fault tolerance and high availability.\nCommon anti-patterns: \u2022 Your production workload exists only in a single Availability Zone.\n\u2022 You implement a multi-Region architecture when a multi-AZ architecture would satisfy business requirements. [...] Fault isolation limits the impact of a component or system failure to a de\ufb01ned boundary. With proper isolation, components outside of the boundary are una\ufb00ected by the failure. Running your workload across multiple fault isolation boundaries can make it more resilient to failure.\nREL 11: How do you design your workload to withstand component failures?\nWorkloads with a requirement for high availability and low mean time to recovery (MTTR) must be architected for resiliency.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS well-architected framework availability fault tolerance design",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3580393,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 52, score 0.358"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/disaster-recovery-resiliency.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/disaster-recovery-resiliency.html",
+   "title": "Resilience in AWS Well-Architected - AWS Well-Architected",
+   "snippet": "The AWS global infrastructure is built around AWS Regions and Availability Zones. AWS Regions provide multiple physically separated and isolated Availability Zones, which are connected with low-latency, high-throughput, and highly redundant networking. With Availability Zones, you can design and operate applications and databases that automatically fail over between Availability Zones without interruption. Availability Zones are more highly available, fault tolerant, and scalable than",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS well-architected framework availability fault tolerance design",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.45377067,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 52, score 0.454"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://aws.amazon.com/blogs/apn/the-6-pillars-of-the-aws-well-architected-framework",
+   "url_canonical": "https://aws.amazon.com/blogs/apn/the-6-pillars-of-the-aws-well-architected-framework",
+   "title": "The 6 Pillars of the AWS Well-Architected Framework | AWS Partner Network (APN) Blog",
+   "snippet": "- Automatically recover from failure\n- Test recovery procedures\n- Scale horizontally to increase aggregate workload availability\n- Stop guessing capacity\n- Manage change in automation\n\n### Best Practices [...] A reliable workload starts with upfront design decisions for both software and infrastructure. Your architecture choices will impact your workload behavior across all six AWS Well-Architected pillars. For reliability, there are specific patterns you must follow, such as loosely coupled dependencies, graceful degradation, and limiting retries. [...] Low-level hardware component failures are something to be dealt with every day in an on-premises data center. In the cloud, however, these are often abstracted away. Regardless of your cloud provider, there is the potential for failures to impact your workload. You must therefore take steps to implement resiliency in your workload, such as fault isolation, automated failover to healthy resources, and a disaster recovery strategy.\n\n## 4. Performance Efficiency",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS well-architected framework availability fault tolerance design",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2349069,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 52, score 0.235"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://docs.aws.amazon.com/guidance/latest/connected-mobility-on-aws/aws-well-architected-design-considerations.html",
+   "url_canonical": "https://docs.aws.amazon.com/guidance/latest/connected-mobility-on-aws/aws-well-architected-design-considerations.html",
+   "title": "AWS Well-Architected design considerations - Guidance for Connected Mobility on AWS",
+   "snippet": "Amazon MSK enhances reliability through automated node replacement, multi-AZ deployment, and continuous health monitoring, ensuring uninterrupted telemetry data streaming even during broker failures. Amazon Kinesis Data Analytics for Apache Flink provides fault-tolerant stream processing with automatic checkpointing and recovery, maintaining data processing continuity during infrastructure issues. Amazon DynamoDB offers 99.999% availability with automatic multi-AZ replication and point-in-time [...] and point-in-time recovery, ensuring fleet data remains accessible even during regional disruptions. Amazon S3 provides 99.999999999% (11 9\u2019s) durability for telemetry data storage and application artifacts, with cross-region replication capabilities for disaster recovery. AWS Lambda delivers serverless reliability with automatic scaling and built-in fault tolerance for dashboard metrics aggregation and IoT rule processing. Multi-AZ VPC deployment ensures that telemetry pipeline components are [...] These managed services create a highly resilient connected mobility platform that addresses the critical reliability challenges of real-time fleet telemetry processing, where vehicle data must flow continuously to support operational decision-making and safety monitoring. The multi-AZ architecture ensures that hardware failures or availability zone outages don\u2019t disrupt telemetry ingestion from the vehicle fleet, while the automatic failover capabilities of MSK and DynamoDB maintain data",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS well-architected framework availability fault tolerance design",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34395897,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 52, score 0.344"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://aws.amazon.com/blogs/compute/designing-for-failure-building-resilient-systems-on-aws",
+   "url_canonical": "https://aws.amazon.com/blogs/compute/designing-for-failure-building-resilient-systems-on-aws",
+   "title": "Designing for failure: Building resilient systems on AWS | AWS Compute Blog",
+   "snippet": "## The bigger picture: Resilience is a practice\n\nBuilding resilient systems isn\u2019t a one-time project. It\u2019s a practice that evolves with your architecture. Start by assessing your workloads with the AWS Well-Architected Tool to identify single points of failure you might not see day-to-day. Define Service Level Objectives, so your team agrees on what \u201cgood enough\u201d looks like. Not every service needs 99.99% availability, but you need to know which ones do. [...] In cloud computing, failure in distributed systems isn\u2019t a matter of if, but when. Modern applications span servers, Availability Zones, and Regions. Each component represents a potential point of failure. Resilient applications engineer fault tolerance into their architecture, building systems that self-recover and maintain availability. This post is written for engineers and architects who run distributed data systems such as Apache Cassandra, Apache Kafka, or HDFS on Amazon Elastic Compute [...] Figure 2: Distributing Cassandra replicas across Partition Placement Group partitions so a single rack failure affects only one node.\n\nYou can create up to seven partitions per Availability Zone, with as many instances as needed in each. By mapping Cassandra replicas to separate partitions, a single hardware failure takes down one node instead of three. This applies to any distributed system that maintains replicas, such as Kafka, HDFS, or Cassandra.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS well-architected framework availability fault tolerance design",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23752329,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 52, score 0.238"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://aws.amazon.com/blogs/mt/using-the-fault-tolerance-analyser-tool-to-identify-potential-issues",
+   "url_canonical": "https://aws.amazon.com/blogs/mt/using-the-fault-tolerance-analyser-tool-to-identify-potential-issues",
+   "title": "Using the Fault Tolerance Analyser Tool to Identify Potential Issues | AWS Cloud Operations Blog",
+   "snippet": "Effectively managing your part of the shared responsibility model for resilience is crucial for creating fault tolerant AWS architectures, which in turn safeguards your workloads from disruptions. The Fault Tolerance Analyser Tool, working within the guidelines of the AWS Well-Architected Framework \u2013 Reliability Pillar, empowers you to monitor the different components of your AWS architecture. Stay tuned as we explore in detail how this tool can contribute to building more robust, efficient, [...] Tool, customers are adopting a trusted framework for continuous improvement and tracking of their architecture\u2019s progress, ensuring adherence to the principles of the AWS Well-Architected Framework. [...] In conjunction with the existing AWS services like the AWS Well-Architected Tool, AWS Trusted Adivsor and AWS Resilience Hub, the Fault Tolerance Analyser Tool further enriches your toolset for achieving your fault tolerance objectives. It brings added flexibility to the management of your goals.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS well-architected framework availability fault tolerance design",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15964958,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 52, score 0.160"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/neptune-analytics-well-architected-framework/reliability-pillar.html",
+   "url_canonical": "https://docs.aws.amazon.com/prescriptive-guidance/latest/neptune-analytics-well-architected-framework/reliability-pillar.html",
+   "title": "Reliability pillar - AWS Prescriptive Guidance",
+   "snippet": "Availability and fault tolerance: Decide whether replicas are required for availability. A replica acts as a warm standby for recovery in case of graph failure. A graph with replicas recovers faster than a graph without replicas. Also consider how long the graph is needed, whether it is for ephemeral analytics only, and, if so, when it will be removed. [...] A reliable workload starts with upfront design decisions for both software and infrastructure. Your architecture choices impact your workload behavior across all the Well-Architected pillars. For reliability, there are specific patterns you must follow, as discussed in this section.\n\nThe reliability pillar focuses on the following key areas:\n\nWorkload architecture, including service quotas and deployment patterns\n\nChange management\n\nFailure management\n\n## Understand Neptune service quotas [...] View a markdown version of this page\n\n# Reliability pillar\n\nThe AWS Well-Architected Framework reliability pillar encompasses the ability of a workload to perform its intended function correctly and consistently when it's expected to. This includes the ability to operate and test the workload through its entire lifecycle.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS well-architected framework availability fault tolerance design",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21388613,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 52, score 0.214"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://aws.amazon.com/blogs/architecture/understand-resiliency-patterns-and-trade-offs-to-architect-efficiently-in-the-cloud",
+   "url_canonical": "https://aws.amazon.com/blogs/architecture/understand-resiliency-patterns-and-trade-offs-to-architect-efficiently-in-the-cloud",
+   "title": "Understand resiliency patterns and trade-offs to architect efficiently in the cloud | AWS Architecture Blog",
+   "snippet": "The AWS Well-Architected Framework defines resilience as having \u201cthe capability to recover when stressed by load (more requests for service), attacks (either accidental through a bug, or deliberate through intention), and failure of any component in the workload\u2019s components.\u201d\n\nTo meet your business\u2019 resilience requirements, consider the following core factors as you design your workloads: [...] ## Pattern 1 (P1): Multi-AZ\n\nP1 is a cloud-based architecture pattern (Figure 2) that introduces Availability Zones (AZs) into your architecture to increase your system\u2019s resilience. The P1 pattern uses a Multi-AZ architecture where applications operate in multiple AZs within a single AWS Region. This allows your application to withstand AZ-level impacts. [...] disruption, such as the loss of resources in an AZ, already exist and AWS service control planes do not need to be available for recovery to be successful. To learn more about static stability, data planes and control planes read the builder\u2019s library article Static stability using Availability Zones.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS well-architected framework availability fault tolerance design",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.30722338,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 52, score 0.307"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://aws.amazon.com/rds/features/multi-az",
+   "url": "https://aws.amazon.com/rds/features/multi-az",
+   "rank": 1,
+   "final_score": 0.6014,
+   "score_parts": {
+    "rerank": 0.1514,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://dev.to/aws-builders/design-highly-available-and-or-fault-tolerant-architectures-1eb5",
+   "url": "https://dev.to/aws-builders/design-highly-available-and-or-fault-tolerant-architectures-1eb5",
+   "rank": 2,
+   "final_score": 0.5351,
+   "score_parts": {
+    "rerank": 0.2251,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://sailor.sh/blog/aws-resilient-architectures-saa-c03",
+   "url": "https://sailor.sh/blog/aws-resilient-architectures-saa-c03",
+   "rank": 3,
+   "final_score": 0.5017,
+   "score_parts": {
+    "rerank": 0.1917,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://notes.kodekloud.com/docs/AWS-Certified-DevOps-Engineer-Professional/Domain-3-Resilient-Cloud-Solutions/EC2-Auto-Scaling-and-Load-Balancing/page",
+   "url": "https://notes.kodekloud.com/docs/AWS-Certified-DevOps-Engineer-Professional/Domain-3-Resilient-Cloud-Solutions/EC2-Auto-Scaling-and-Load-Balancing/page",
+   "rank": 4,
+   "final_score": 0.4888,
+   "score_parts": {
+    "rerank": 0.1788,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://hidekazu-konishi.com/entry/aws_disaster_recovery_strategies_guide.html",
+   "url": "https://hidekazu-konishi.com/entry/aws_disaster_recovery_strategies_guide.html",
+   "rank": 5,
+   "final_score": 0.4884,
+   "score_parts": {
+    "rerank": 0.1784,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://dev.to/prince_dumuhere_1f9367af5/building-a-highly-available-architecture-on-aws-4k24",
+   "url": "https://dev.to/prince_dumuhere_1f9367af5/building-a-highly-available-architecture-on-aws-4k24",
+   "rank": 6,
+   "final_score": 0.4846,
+   "score_parts": {
+    "rerank": 0.1746,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://repost.aws/questions/QUQWGlB7hUQuKDfSe66-WERA/fault-tolerant-architecture-for-a-web-application",
+   "url": "https://repost.aws/questions/QUQWGlB7hUQuKDfSe66-WERA/fault-tolerant-architecture-for-a-web-application",
+   "rank": 7,
+   "final_score": 0.477,
+   "score_parts": {
+    "rerank": 0.167,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://pluralsight.com/labs/aws/building-highly-available-multi-tier-architecture-with-terraform",
+   "url": "https://www.pluralsight.com/labs/aws/building-highly-available-multi-tier-architecture-with-terraform",
+   "rank": 8,
+   "final_score": 0.4489,
+   "score_parts": {
+    "rerank": 0.1389,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "objectives not covered: Design multi-AZ architectures with Elastic Load Balancing, Auto Scaling and RDS Multi-AZ; Choose a disaster recovery strategy (backup and restore, pilot light, warm standby, multi-site); Use Route 53 health checks and failover routing"
+ ],
+ "retrieval_errors": []
+}

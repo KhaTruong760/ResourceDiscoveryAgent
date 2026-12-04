@@ -1,0 +1,2037 @@
+{
+ "case": "azure-az104-governance-beginner",
+ "variant": "no_judge",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "74e2d392-d2a1-45ba-9ebe-0b84babdce41",
+  "input": {
+   "certification_id": 4,
+   "certification_slug": "azure-az-104",
+   "certification_name": "Microsoft Azure Administrator Associate (AZ-104)",
+   "exam_domain_id": 31,
+   "exam_domain_name": "Manage Azure subscriptions and governance",
+   "learning_objectives": [
+    "Enforce standards with Azure Policy",
+    "Organize subscriptions with management groups",
+    "Use resource locks, tags and budgets"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:30:29.386265Z",
+  "finished_at": "2026-12-03T05:30:33.565756Z",
+  "queries": [
+   {
+    "text": "Azure Policy enforce compliance standards for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "how to create management groups organize subscriptions for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "Azure resource locks tags budgets comparison for beginners",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "common mistakes Azure Policy management groups resource locks for beginners",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "Azure governance walkthrough policy assignment resource organization for beginners",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "Azure Policy management groups resource governance documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 47,
+   "after_rerank": 15,
+   "after_fetch": 11,
+   "after_extract": 10,
+   "after_near_dup": 9,
+   "after_judge": 9,
+   "selected": 8
+  },
+  "rejections": {
+   "https://www.youtube.com/watch?v=JqdnEe4tS0o": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/governance/policy/tutorials/create-and-manage": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 47, score 0.195"
+   },
+   "https://learn.microsoft.com/en-us/azure/governance/policy/overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 47, score 0.337"
+   },
+   "https://learn.microsoft.com/en-us/azure/role-based-access-control/security-controls-policy": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 47, score 0.200"
+   },
+   "https://www.infracost.io/resources/glossary/azure-policy": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 47, score 0.255"
+   },
+   "https://sonraisecurity.com/blog/what-is-azure-policy-all-you-need-to-know": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 47, score 0.451"
+   },
+   "https://azure.microsoft.com/en-us/products/azure-policy": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 47, score 0.337"
+   },
+   "https://www.reply.com/valorem-reply/en/resources/insights/blog/uk/why-azure-policy-is-powerful-but-still-complex-to-deliver": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 47, score 0.381"
+   },
+   "https://www.corestack.io/blog/azure-governance": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 47, score 0.415"
+   },
+   "https://medium.com/@Curious4Tech/azure-most-important-policies-6bde8d769bbb": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 47, score 0.452"
+   },
+   "https://www.qlearnai.com/c/venky/az-900-azure-fundamentals/7": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.469; set full at 8"
+   },
+   "https://medium.com/awesome-azure/azure-organize-and-manage-multiple-azure-subscriptions-and-resources-with-management-groups-3472170b1407": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.youtube.com/watch?v=SAdJuKRjDSM": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://sailor.sh/blog/az-900-management-governance-cost-management-azure-policy-monitor": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 47, score 0.505"
+   },
+   "https://notes.kodekloud.com/docs/AZ900-Microsoft-Azure-Fundamentals/Cost-Management/Resource-Tags/page": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 47, score 0.125"
+   },
+   "https://samcogan.com/enforce-budgets-with-cost-management-and-logic-apps": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 47, score 0.362"
+   },
+   "https://north.cloud/blog/best-azure-cost-optimization-tools": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 47, score 0.086"
+   },
+   "https://cramhq.com/articles/az-305-cost-governance-decision-guide-policy-budgets-advisor": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 47, score 0.256"
+   },
+   "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 47, score 0.353"
+   },
+   "https://www.reddit.com/r/AZURE/comments/ixoryl/azure_master_class_part_3_governance_now_live": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "https://quizlet.com/748141648/chapter-8-9-describe-cost-management-in-azure-describe-features-and-tools-in-azure-for-governance-and-compliance-flash-cards": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 47, score 0.088"
+   },
+   "https://brains4cloud.com/en/guides/az-104/deep-dive/d1-governance": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 47, score 0.414"
+   },
+   "https://www.azadvertizer.net/azpolicyadvertizer/5c91215f-8ca0-4ca3-8b56-a4a3ec336d8d.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 47, score 0.356"
+   },
+   "https://journeyofthegeek.com/2024/05/08/azure-authorization-resource-locks-and-azure-policy-denyactions": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 47, score 0.288"
+   },
+   "https://www.youtube.com/watch?v=mH2wESwTONA": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://saraswathilakshman.medium.com/azure-resource-groups-design-best-practices-with-real-world-examples-ee528712f494": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 47, score 0.271"
+   },
+   "https://thomasvanlaere.com/posts/2021/09/azure-resource-locks": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 47, score 0.246"
+   },
+   "https://www.reddit.com/r/AZURE/comments/ouq2hb/resource_group_locks_proper_use": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 47, score 0.309"
+   },
+   "https://nhimg.org/azure-policy-and-management-groups-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 47, score 0.502"
+   },
+   "https://www.cloudcoffee.ch/microsoft-azure/protect-azure-resources-from-accidental-deletion-with-azure-resource-locks": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 47, score 0.197"
+   },
+   "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/assignment-structure": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 47, score 0.122"
+   },
+   "https://www.youtube.com/watch?v=qd9vblECSrc": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.shankuehn.io/post/turns-out-even-i-can-mix-up-azure-policy-and-service-groups-oops": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 47, score 0.459"
+   },
+   "https://medium.com/@enehkosi64/mastering-azure-governance-a-hands-on-lab-guide-to-management-groups-rbac-and-custom-roles-4f4c5e201db6": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://getnerdio.com/blog/azure-governance-model": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 47, score 0.470"
+   },
+   "https://www.whizlabs.com/labs/creating-azure-policies": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 47, score 0.057"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/720850/azure-policy-and-management": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "97 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/azure/governance/management-groups/create-management-group-portal": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "Jaccard 0.95 with https://docs.azure.cn/en-us/governance/management-groups/create-management-group-portal"
+   },
+   "https://learn.microsoft.com/en-us/azure/governance": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 47, score 0.345"
+   },
+   "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/scope": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 47, score 0.421"
+   },
+   "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-basics": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 47, score 0.485"
+   },
+   "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-policy-rule": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 47, score 0.328"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+   "https://learn.microsoft.com/en-us/azure/governance/service-groups/overview",
+   "https://oneuptime.com/blog/post/2026-02-16-how-to-organize-azure-subscriptions-and-management-groups-for-enterprise-governance/view",
+   "https://www.examcollection.com/blog/az-104-azure-governance-policy-locks-budgets",
+   "https://docs.azure.cn/en-us/governance/management-groups/create-management-group-portal",
+   "https://blog.atozazure.com/atozazure-management-groups",
+   "https://www.redfoxsec.com/blog/azure-management-groups-subscriptions-and-resource-groups-explained",
+   "https://www.apps4rent.com/blog/azure-management-groups"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "objectives not covered: Enforce standards with Azure Policy; Organize subscriptions with management groups; Use resource locks, tags and budgets"
+  ],
+  "llm_input_tokens": 0,
+  "llm_output_tokens": 0,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.0,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.youtube.com/watch?v=JqdnEe4tS0o",
+   "url_canonical": "https://youtube.com/watch?v=JqdnEe4tS0o",
+   "title": "Azure Policy Beginner Guide",
+   "snippet": "um, uh, Microsoft Azure, uh, policy. And basically, we just really need to answer the the obvious question like what is Microsoft Azure policy, right? And basically, Azure policy helps you enforce rules and access compliance across your entire Azure environment automatically and at scale. I mean, it gives you a compliance dashboard that shows you how your resources are doing. And it even fix problems automatically with bulk remediation, which is pretty cool. Um I want to share three key [...] Want to learn how to manage and enforce standards across your Azure environment without the headache? In this beginner-friendly tutorial, I'll guide you through Azure Policy \u2014 a powerful tool that helps you stay compliant and consistent with your resource management. Whether you're brand new to Azure or just looking to tighten your cloud governance, this video will walk you through the basics in simple, easy-to-follow steps.\n\nIn this video, you'll learn: [...] of the key uses you can do actually do with other policies is or some real real world examples is you can enforce the resources are only deployed into approved re region right you can make every resources resource have the right tags for easy tracking and you can automatically send diagnostics to log analysis for monitoring I mean it's all about consistency security cost control and staying compliant. Now, how does Azure policy works? And here's the big idea. You you write a policy, right? You",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure Policy enforce compliance standards for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/policy/tutorials/create-and-manage",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/policy/tutorials/create-and-manage",
+   "title": "Tutorial: Build policies to enforce compliance - Azure Policy | Microsoft Learn",
+   "snippet": "Assign a policy to enforce a condition for resources you create in the future\n Create and assign an initiative definition to track compliance for multiple resources\n Resolve a non-compliant or denied resource\n Implement a new policy across an organization\n\nIf you would like to assign a policy to identify the current compliance state of your existing resources, the quickstart articles go over how to do so.\n\n## Prerequisites [...] Assigned a policy to enforce a condition for resources you create in the future\n Created and assign an initiative definition to track compliance for multiple resources\n Resolved a non-compliant or denied resource\n Implemented a new policy across an organization\n\n## Next steps\n\nTo learn more about the structures of policy definitions, look at this article:\n\nAzure Policy definition structure\n\n## Feedback\n\nWas this page helpful?\n\nNo \n\nNeed help with this topic? [...] Description: This initiative assignment is tailored to enforce this group of policy definitions.\n    Policy enforcement: Leave as the default Enabled.\n    Assigned by: Automatically filled based on who is logged in. This field is optional, so custom values can be entered.\n4. Select the Parameters tab at the top of the wizard. If you configured an initiative parameter in previous steps, set a value here.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Policy enforce compliance standards for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.19516458,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 47, score 0.195"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+   "title": "Overview of Azure Policy - Azure Policy | Microsoft Learn",
+   "snippet": "## In this article\n\nThis overview describes how Azure Policy helps to enforce organizational standards and to assess compliance at-scale. Through its compliance dashboard, it provides an aggregated view to evaluate the overall state of the environment, with the ability to drill down to the per-resource, per-policy granularity. It also helps to bring your resources to compliance through bulk remediation for existing resources and automatic remediation for new resources.\n\nNote [...] ### Remediate non-compliant resources\n\nWhile these effects primarily affect a resource when the resource is created or updated, Azure Policy also supports dealing with existing non-compliant resources without needing to alter that resource. For more information about making existing resources compliant, see Remediate non-compliant resources with Azure Policy.\n\n## Getting started\n\n### Azure Policy and Azure RBAC [...] There are a few key differences between Azure Policy and Azure role-based access control (Azure RBAC). Azure Policy evaluates state by examining properties on resources that are represented in Resource Manager and properties of some Resource Providers. Azure Policy ensures that resource state is compliant to your business rules without concern for who made the change or who has permission to make a change. Azure Policy through DenyAction effect can also block certain actions on resources. Some",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Policy enforce compliance standards for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33665863,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 47, score 0.337"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/security-controls-policy",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/security-controls-policy",
+   "title": "Azure Policy Regulatory Compliance controls for Azure RBAC | Microsoft Learn",
+   "snippet": "Azure Policy can enforce rules for your Azure resources so that your infrastructure is compliant with business standards. Regulatory Compliance in Azure Policy provides Microsoft created and managed initiative definitions, known as built-ins, for the compliance domains and security controls related to different compliance standards. This page lists the compliance domains and security controls for Azure role-based access control (Azure RBAC). You can assign the built-ins for a security control [...] Each control is associated with one or more Azure Policy definitions. These policies might help you assess compliance with the control. However, there often isn't a one-to-one or complete match between a control and one or more policies. As such, Compliant in Azure Policy refers only to the policies themselves. This doesn't ensure that you're fully compliant with all requirements of a control. In addition, the compliance standard includes controls that aren't addressed by any Azure Policy [...] ## ISO 27001:2013\n\nTo review how the available Azure Policy built-ins for all Azure services map to this compliance standard, see Azure Policy Regulatory Compliance - ISO 27001:2013. For more information about this compliance standard, see ISO 27001:2013.\n\n| Domain | Control ID | Control title | Policy (Azure portal) | Policy version (GitHub) |\n ---  --- \n| Access Control | 9.2.3 | Management of privileged access rights | Audit usage of custom RBAC roles | 1.0.1 |",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Policy enforce compliance standards for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.19999497,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 47, score 0.200"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://www.infracost.io/resources/glossary/azure-policy",
+   "url_canonical": "https://infracost.io/resources/glossary/azure-policy",
+   "title": "Azure Policy",
+   "snippet": "- Built-in regulatory compliance policies: Azure provides a set of built-in policy definitions that align with common regulatory standards such as HIPAA, PCI-DSS, and ISO 27001.\n- Custom compliance policies: Organizations can create custom policies to address specific compliance requirements unique to their industry or regulatory environment. [...] - Audit and enforce modes: Policies can be set to either audit mode, which reports on non-compliant resources, or enforce mode, which prevents the creation of non-compliant resources.\n- Compliance reporting and remediation: Azure Policy provides detailed compliance reports and offers remediation options for non-compliant resources, streamlining the process of maintaining regulatory compliance. [...] Yes, Azure Policy can evaluate and report on existing resources, and in some cases, can remediate non-compliant resources.\n\nHow often does Azure Policy evaluate resources for compliance?\n\nAzure Policy evaluates resources in real-time during creation or updates, and performs periodic scans (typically every 24 hours) for existing resources.\n\nCan Azure Policy prevent the creation of non-compliant resources?",
+   "domain": "infracost.io",
+   "source": "web_search",
+   "query": "Azure Policy enforce compliance standards for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.25468084,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 47, score 0.255"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://sonraisecurity.com/blog/what-is-azure-policy-all-you-need-to-know",
+   "url_canonical": "https://sonraisecurity.com/blog/what-is-azure-policy-all-you-need-to-know",
+   "title": "What is Azure Policy: All You Need to Know - Sonrai",
+   "snippet": "What is Azure Policy? Azure Policy is a service within Microsoft Azure that allows organizations to create, assign, and manage policies. These policies define rules and effects over resources, identities, and groups, in an effort to ensure compliance and uphold security. Enforcement comes in two forms \u2013 flagging non compliance so your team can remediate the concern or simply blocking deployment. [...] Adhering to compliance standards with Azure policies involves several challenges:\n\n1. Keeping Up with Regulatory Changes: Compliance standards are not static. They evolve, and policies must be updated accordingly, which requires constant vigilance and adaptability, especially if done manually. [...] 2. Mapping Compliance Requirements to Technical Controls: Translating compliance requirements into technical controls within Azure policies can be complex and requires a deep understanding of both the regulatory landscape and Azure services.\n\n3. Proof of Compliance: Organizations often need to provide evidence of compliance, which means they must have mechanisms in place to document and report on policy adherence and effectiveness.\n\n## How to Use Azure Policies",
+   "domain": "sonraisecurity.com",
+   "source": "web_search",
+   "query": "Azure Policy enforce compliance standards for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4513029,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 47, score 0.451"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://azure.microsoft.com/en-us/products/azure-policy",
+   "url_canonical": "https://azure.microsoft.com/en-us/products/azure-policy",
+   "title": "Azure Policy Cloud and Compliance Management | Microsoft Azure",
+   "snippet": "Achieve organization-wide resource governance by creating policies in Azure to govern every existing or future resource deployed. Manage your policies in a centralized location where you can track their compliance status and dig into the specific changes that made resources non-compliant. Enforce policies on your resources to set guardrails and make sure future configurations will be compliant with organizational or external standards and regulations. [...] Control and assess compliance inside all AKS clusters at scale. Go deeper into your AKS clusters and apply policies for pods, namespaces, and ingress to ensure that they meet resource governance requirements. Choose either audit or enforcement policies to track compliance status or enforce configurations inside your AKS clusters. [...] Learn more about Azure Policy for AKS\n\nFeatures\n\n## Policy governance and compliance at cloud scale\n\n### Enforcement\n\nReal-time policy enforcement and evaluation\n\n### Governance\n\nCloud policy management and security at scale\n\n### Remediation\n\nAutomated remediation of existing resources at scale\n\n### Compliance\n\nComprehensive compliance view of all your resources\n\nSecurity\n\n## Embedded security and compliance\n\n34,000",
+   "domain": "azure.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Policy enforce compliance standards for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3374442,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 47, score 0.337"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://www.reply.com/valorem-reply/en/resources/insights/blog/uk/why-azure-policy-is-powerful-but-still-complex-to-deliver",
+   "url_canonical": "https://reply.com/valorem-reply/en/resources/insights/blog/uk/why-azure-policy-is-powerful-but-still-complex-to-deliver",
+   "title": "Why Azure Policy is Powerful but Still Complex to Deliver | Valorem Reply",
+   "snippet": "Microsoft provide an extensive library of built-in policy definitions and initiatives covering CIS, NIST, FedRAMP and other common frameworks. It\u2019s a strong starting point, but it sets a trap that catches many teams.\n\nThe effects exposed in an initiative\u2019s parameters don\u2019t always match the effects available in the underlying policy definition. If you only inspect one, you can easily assume a level of enforcement that isn\u2019t actually there. [...] \u2022    Policy definition \u2014 a rule describing a compliance requirement.  \n\u2022    Initiative \u2014 a collection of policy definitions, assigned as a group.  \n\u2022    Assignment \u2014 applying a definition or initiative to a scope.  \n\u2022    Scope \u2014 where the assignment lives: management group, subscription, resource group, or resource.  \n\u2022    Effect \u2014 what happens when the rule matches: deny, audit, deployIfNotExists, auditIfNotExists, and others. [...] Azure Policy is one of the most powerful governance controls Microsoft offers. Used properly, it lets you enforce organisational standards on every resource deployed in Azure \u2014 and, through Azure Arc, well beyond it. The catch is that Policy is not a turnkey product. It needs deliberate design, and the gap between \u201cassignment\u201d and \u201cactually enforcing\u201d is where most organisations come unstuck.",
+   "domain": "reply.com",
+   "source": "web_search",
+   "query": "Azure Policy enforce compliance standards for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3814505,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 47, score 0.381"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://www.corestack.io/blog/azure-governance",
+   "url_canonical": "https://corestack.io/blog/azure-governance",
+   "title": "Azure Governance: Simplifying Cloud Compliance and Security",
+   "snippet": "Policy definition \u2013 An organization can use built-in policies based on best practices and real use cases. Microsoft maintains these definitions, and they are available in any subscription.\n Policy enforcement \u2013 A policy provides us with the ability to enforce policies across the entire Azure environment and gives us a centralized view of the current compliance state of all resources and the entire infrastructure as a whole. [...] Additionally, Azure Policy reduces the risk of running noncompliant or misconfigured resources for too long and can help remediate them before they threaten the organization.\n\n## How to configure Azure Policy\n\nIn this section, we configure an Azure Policy that will prevent the creation of resources in non-approved Azure regions. This policy is handy when there are compliance reasons to run and maintain data and workloads in specific Azure regions.\n\n### Install Azure PowerShell [...] The Azure Policy cloud service allows organizations to create, enforce and manage policies for their Azure resources. Azure Policy not only comes with predefined rules and policies but also allows organizations to define their own rules and regulations and apply them to their Azure environment. An Azure Policy can be applied across multiple subscriptions and can be managed using source control.\n\n### Key features of Azure Policy",
+   "domain": "corestack.io",
+   "source": "web_search",
+   "query": "Azure Policy enforce compliance standards for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.41478088,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 47, score 0.415"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://medium.com/@Curious4Tech/azure-most-important-policies-6bde8d769bbb",
+   "url_canonical": "https://medium.com/@Curious4Tech/azure-most-important-policies-6bde8d769bbb",
+   "title": "Medium",
+   "snippet": "Azizou GNANKPE\n\nAzure Policy plays a critical role in enforcing governance, compliance, and security across an Azure environment. By defining rules and conditions, Azure Policy ensures that resources within an Azure subscription, management group or resource group adhere to organizational standards, cost controls, and security practices. Azure Policy ensures a consistent, secure, and cost-efficient cloud environment, reducing administrative overhead while enforcing governance at scale. [...] Here\u2019s a step-by-step guide to configuring five essential Azure policies using the Azure CLI. This guide highlights the importance of each policy and its benefits.\n\n## Step-by-Step Guide to Configure Azure Policies\n\n## 1. Allowed Resource Types\n\n### Importance:\n\nThis policy restricts the types of resources that can be deployed, ensuring compliance with organizational standards and preventing the use of unauthorized or costly resource types.\n\n### Benefits: [...] # AZURE POLICIES: MUST KNOW POLICIES ANDHOW TO SET THEM UP FOR COMPLIANCE\n\nAzizou GNANKPE",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Azure Policy enforce compliance standards for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5139862,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://oneuptime.com/blog/post/2026-02-16-how-to-organize-azure-subscriptions-and-management-groups-for-enterprise-governance/view",
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-16-how-to-organize-azure-subscriptions-and-management-groups-for-enterprise-governance/view",
+   "title": "How to Organize Azure Subscriptions and Management Groups",
+   "snippet": "create --name \"contoso-identity\" --display-name \"Identity\" --parent \"contoso-platform\" # Landing zone groups az account management-group create --name \"contoso-lz\" --display-name \"Landing Zones\" --parent \"contoso\" az account management-group create --name \"contoso-lz-corp\" --display-name \"Corp\" --parent \"contoso-lz\" az account management-group create --name \"contoso-lz-online\" --display-name \"Online\" --parent \"contoso-lz\" # Other groups az account management-group create --name [...] # Create the hierarchy az account management-group create --name \"contoso\" --display-name \"Contoso\" # Platform groups az account management-group create --name \"contoso-platform\" --display-name \"Platform\" --parent \"contoso\" az account management-group create --name \"contoso-mgmt\" --display-name \"Management\" --parent \"contoso-platform\" az account management-group create --name \"contoso-conn\" --display-name \"Connectivity\" --parent \"contoso-platform\" az account management-group create --name [...] = var.billing_scope subscription_display_name = \"${var.team_name}-${var.application_name}-${var.environment}\" subscription_workload = \"Production\" subscription_tags = { CostCenter = var.cost_center Owner = var.team_name Environment = var.environment Application = var.application_name } # Place in the correct management group subscription_management_group_association_enabled = true subscription_management_group_id = var.needs_corporate_network ? \"contoso-lz-corp\" : \"contoso-lz-online\" # Resource",
+   "domain": "oneuptime.com",
+   "source": "web_search",
+   "query": "how to create management groups organize subscriptions for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-02-16T00:00:00+00:00",
+   "word_count": 1416,
+   "rerank_score": 0.6922474,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Why Multiple Subscriptions",
+    "Subscription Organization Patterns",
+    "Pattern 1: By Environment",
+    "Pattern 2: By Application and Environment",
+    "Pattern 3: By Business Unit (Enterprise)",
+    "Decision Framework",
+    "Setting Up the Management Group Hierarchy",
+    "Subscription Provisioning Automation",
+    "Policy Assignment by Management Group Level",
+    "RBAC Strategy",
+    "Subscription Lifecycle Management",
+    "Monitoring and Reporting",
+    "Summary",
+    "Nawaz Dhandala",
+    "Help improve this post"
+   ],
+   "excerpt": "As your Azure footprint grows, the question of how to organize subscriptions becomes critical. Should each team get their own subscription? Should each environment be a separate subscription? Should you use one subscription for everything? The answer depends on your organization's size, governance requirements, and operational model. In this post, I will walk through the decision framework for organizing subscriptions and management groups, with practical guidance based on patterns that work well for enterprises. Why Multiple Subscriptions At first, a single subscription seems simpler. But as you scale, a single subscription creates problems: - Subscription limits. Azure subscriptions have resource limits (e.g., 250 storage accounts per region per subscription, 25,000 VMs). You will hit these limits faster than you think. - Blast radius. An accidental policy change or RBAC modification in a single subscription affects everything. - Cost isolation. With one subscription, it is hard to allocate costs to specific teams or projects. - Autonomy. Different teams need different levels of access and different policies. The general rule: use separate subscriptions for separate concerns. Subscription Organization Patterns Pattern 1: By Environment Separate subscriptions for each environment. This is the simplest pattern and works well for small to medium organizations: graph TD ROOT[Organization] --> PROD[Production Subscription] ROOT --> STAG[Staging Subscription] ROOT --> DEV[Development Subscription] ROOT --> SANDBOX[Sandbox Subscription] Pros: Clear separation between environments, easy to apply different policies per environment. Cons: As you add applications, each environment subscription gets crowded. Pattern 2: By Application and Environment Each application gets its own"
+  },
+  {
+   "index": 11,
+   "url": "https://docs.azure.cn/en-us/governance/management-groups/create-management-group-portal",
+   "url_canonical": "https://docs.azure.cn/en-us/governance/management-groups/create-management-group-portal",
+   "title": "Quickstart: Create a management group with portal - Azure governance | Azure Docs",
+   "snippet": "1. Log into the\n   \n   Azure portal.\n2. Select\n   \n   All services &gt; Management + governance.\n3. Select\n   \n   Management Groups.\n4. Select\n   \n   + Add management group.Screenshot of the Management groups page showing child management groups and subscriptions.\n5. Leave\n   \n   Create new selected and fill in the management group ID field. [...] Management groups are containers that help you manage access, policy, and compliance across multiple subscriptions. Create these containers to build an effective and efficient hierarchy that can be used with Azure Policy and Azure Role Based Access Controls. For more information on management groups, see Organize your resources with Azure management groups. [...] ## Clean up resources\n\nTo remove the management group created, follow these steps:\n\n1. Select\n   \n   All services &gt; Management + governance.\n2. Select\n   \n   Management Groups.\n3. Find the management group created above, select it, then select\n   \n   Details next to the name. Then select Delete and confirm the prompt.\n\n## Next steps\n\nIn this quickstart, you created a management group to organize your resource hierarchy. The management group can hold subscriptions or other management groups.",
+   "domain": "docs.azure.cn",
+   "source": "web_search",
+   "query": "how to create management groups organize subscriptions for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2025-10-23T00:00:00+00:00",
+   "word_count": 490,
+   "rerank_score": 0.6030211,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Prerequisites",
+    "Create in portal",
+    "Clean up resources",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Management groups are containers that help you manage access, policy, and compliance across multiple subscriptions. Create these containers to build an effective and efficient hierarchy that can be used with Azure Policy and Azure Role Based Access Controls. For more information on management groups, see Organize your resources with Azure management groups. The first management group created in the directory could take up to 15 minutes to complete. There are processes that run the first time to set up the management groups service within Azure for your directory. You receive a notification when the process is complete. For more information, see initial setup of management groups. Prerequisites - If you don't have an Azure subscription, create a trial subscription account before you begin. - Any Microsoft Entra ID user in the tenant can create a management group without the management group write permission assigned to that user if hierarchy protection isn't enabled. This new management group becomes a child of the Root Management Group or the default management group and the creator is given an Owner role assignment. Management group service allows this ability so that role assignments aren't needed at the root level. When the Root Management Group is created, users don't have access to it. To start using management groups, the service allows the creation of the initial management groups at the"
+  },
+  {
+   "index": 12,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+   "title": "Organize your resources with management groups - Azure Governance - Azure governance | Microsoft Learn",
+   "snippet": "When any user starts using management groups, an initial setup process happens. The first step is creation of the root management group in the directory. All existing subscriptions that exist in the directory then become children of the root management group. [...] - All subscriptions and management groups fold up into one root management group within the directory.\n  \n  - All resources in the directory fold up to the root management group for global management.\n  - New subscriptions automatically default to the root management group when they're created.\n- All Azure customers can see the root management group, but not all customers have access to manage that root management group. [...] ## Hierarchy of management groups and subscriptions\n\nYou can build a flexible structure of management groups and subscriptions to organize your resources into a hierarchy for unified policy and access management. The following diagram shows an example of creating a hierarchy for governance by using management groups.\n\nDiagram of a sample management group hierarchy.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "how to create management groups organize subscriptions for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2025-07-21T00:00:00+00:00",
+   "word_count": 2442,
+   "rerank_score": 0.5798055,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Hierarchy of management groups and subscriptions",
+    "Scenario comparison",
+    "Important facts about management groups",
+    "Root management group for each directory",
+    "Important facts about the root management group",
+    "Initial setup of management groups",
+    "Management group access",
+    "Moving subscriptions and management groups",
+    "Azure custom role definition and assignment",
+    "Example definition",
+    "Issues with breaking the role definition and assignment hierarchy path",
+    "Limitations",
+    "Moving management groups and subscriptions",
+    "Auditing management groups by using activity logs",
+    "Related content"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. If your organization has many Azure subscriptions, you might need a way to efficiently manage access, policies, and compliance for those subscriptions. Management groups provide a governance scope above subscriptions. When you organize subscriptions into management groups, the governance conditions that you apply cascade by inheritance to all associated subscriptions. Management groups give you enterprise-grade management at scale, no matter what type of subscriptions you might have. However, all subscriptions within a single management group must trust the same Microsoft Entra tenant. For example, you can apply a policy to a management group that limits the regions available for virtual machine (VM) creation. This policy would be applied to all nested management groups, subscriptions, and resources to allow VM creation only in authorized regions. Hierarchy of management groups and subscriptions You can build a flexible structure of management groups and subscriptions to organize your resources into a hierarchy for unified policy and access management. The following diagram shows an example of creating a hierarchy for governance by using management groups. Diagram of a root management group that holds both management groups and subscriptions. Some child management groups hold management groups, some hold subscriptions, and some hold both. One of the examples in the sample hierarchy is four levels of management groups, with all subscriptions at the child level. You can create a hierarchy that"
+  },
+  {
+   "index": 13,
+   "url": "https://www.redfoxsec.com/blog/azure-management-groups-subscriptions-and-resource-groups-explained",
+   "url_canonical": "https://redfoxsec.com/blog/azure-management-groups-subscriptions-and-resource-groups-explained",
+   "title": "Azure Management Groups, Subscriptions & RGs Explained",
+   "snippet": "[cta]\n\n\u200dList all Management Groups:\n\n> `az account management-group list --output table`\n\n[cta]\n\n\u200dMove a subscription into a Management Group:\n\n> `az account management-group subscription add \\  \n>   --name \"Contoso-Production\" \\  \n>   --subscription \"your-subscription-id\"`\n\n[cta]\n\nAssign a policy definition at the Management Group scope using PowerShell: [...] If your team needs help evaluating whether your Azure governance structure is actually protecting your environment, Redfox Cybersecurity's cloud penetration testing services can identify gaps in your Management Group policies and RBAC configurations before attackers do.\n\n### Management Group Commands You Need to Know\n\nCreate a Management Group using Azure CLI:\n\n> `az account management-group create \\  \n>   --name \"Contoso-Production\" \\  \n>   --display-name \"Contoso Production Group\"`\n\n[cta] [...] Azure Policy can enforce mandatory tags at the resource group level, ensuring that no resource is deployed without the metadata your operations and finance teams need.\n\n### Resource Group Commands\n\nCreate a resource group:\n\n> `az group create \\  \n>   --name \"rg-contoso-prod-eastus\" \\  \n>   --location \"eastus\" \\  \n>   --tags Environment=Production Owner=CloudTeam CostCenter=12345`\n\n[cta]\n\nList all resource groups in the current subscription:\n\n> `az group list --output table`\n\n[cta]",
+   "domain": "redfoxsec.com",
+   "source": "web_search",
+   "query": "how to create management groups organize subscriptions for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-05-20T00:00:00+00:00",
+   "word_count": 1770,
+   "rerank_score": 0.5792344,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "Managing cloud infrastructure at scale is one of the most underrated challenges in enterprise IT. Azure provides a layered hierarchy to help organizations structure their environments logically, enforce policies, and control costs. At the heart of this hierarchy are three foundational constructs: Management Groups, Subscriptions, and Resource Groups. Understanding how they work, how they interact, and how to secure them is essential for any cloud architect, DevOps engineer, or security professional working in Microsoft Azure. This guide breaks down each layer in depth, walks through practical Azure CLI and PowerShell commands, and highlights the security implications your team cannot afford to overlook. Before diving into each component, it helps to visualize the full hierarchy. Azure organizes resources in four levels: Each level inherits policies and role-based access control (RBAC) from the level above it. This inheritance model means that a policy applied at the Management Group level cascades down to every subscription, resource group, and individual resource beneath it. Management Groups sit at the top of the Azure hierarchy. They are containers that help you organize multiple Azure subscriptions into a single governance structure. If your organization runs dozens or hundreds of subscriptions across business units, regions, or environments, Management Groups are the mechanism that brings order to that complexity. Every Azure tenant has a single root Management Group. All other Management Groups and subscriptions are nested beneath it. You can create up to six levels of nesting below the root, giving enterprise organizations significant flexibility in how they model"
+  },
+  {
+   "index": 14,
+   "url": "https://www.apps4rent.com/blog/azure-management-groups",
+   "url_canonical": "https://apps4rent.com/blog/azure-management-groups",
+   "title": "Azure Management Groups: Structure & Governance | Apps4Rent",
+   "snippet": "Azure management groups exist to solve exactly this. They sit above subscriptions in the resource hierarchy and let you apply policy, access control, and budgets once, at a level that every subscription and resource beneath it inherits automatically. This guide covers what management groups are, how inheritance actually works, how they differ from subscriptions and resource groups, how to create them through the portal and through code, and the design mistakes that turn a governance asset into [...] An Azure management group is a governance-scoped container that sits above subscriptions in the Azure resource hierarchy. You organize subscriptions into management groups that mirror how your organization actually operates, whether that is by environment, business unit, or compliance boundary, and then apply Azure Policy assignments and role-based access control (RBAC) at the management group level. Every subscription and resource nested beneath that management group inherits the assignment [...] `az account management-group create --name \"Production\" --display-name \"Production\" az account management-group create --name \"ProdSub-A\" --display-name \"Production Subscription A\" --parent \"Production\" az account management-group subscription add --name \"Production\" --subscription \"\"`\n\n### Azure PowerShell",
+   "domain": "apps4rent.com",
+   "source": "web_search",
+   "query": "how to create management groups organize subscriptions for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-09-10T00:00:00+00:00",
+   "word_count": 3368,
+   "rerank_score": 0.5433243,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Azure Management Groups: Organizing and Governing Subscriptions",
+    "What Are Azure Management Groups?",
+    "How Inheritance Actually Works",
+    "Management Groups vs Subscriptions vs Resource Groups",
+    "Why Management Groups Matter as You Scale",
+    "How to Create a Management Group in the Azure Portal",
+    "Step 1: Confirm your permissions",
+    "Step 2: Open Management Groups in the Azure portal",
+    "Step 3: Select Create",
+    "Step 4: Enter the management group details",
+    "Step 5: Select the parent",
+    "Step 6: Review and create",
+    "Creating Management Groups with Code",
+    "Azure CLI",
+    "Azure PowerShell",
+    "Bicep",
+    "A Realistic Reference Hierarchy",
+    "Understanding Azure Policy Effects Before You Assign at Scale",
+    "Moving Existing Subscriptions Into the Hierarchy",
+    "Common Design Mistakes That Undermine Management Groups",
+    "When Should Businesses Use Management Groups?",
+    "How Apps4Rent Helps With Azure Management Groups and Governance",
+    "Frequently Asked Questions",
+    "What is an Azure management group?",
+    "How many Azure subscriptions can a management group contain?",
+    "How many levels can an Azure management group hierarchy have?",
+    "Can a policy assigned at a management group be overridden at a lower level?",
+    "Do small businesses need Azure management groups?",
+    "Are Azure management groups part of Azure landing zones?",
+    "Can I create Azure management groups with code instead of the portal?"
+   ],
+   "excerpt": "Azure Management Groups: Organizing and Governing Subscriptions One Azure subscription is easy to manage. Ten is manageable with discipline. Fifty, spread across departments that each spin up their own subscriptions, apply their own security practices, and deploy into whatever region is convenient that week, is not something any team manages by hand. Without a structure above the subscription, governance becomes a copy-paste exercise repeated dozens of times, and it inevitably drifts: one subscription gets the policy update, another doesn\u2019t, and nobody notices until an audit or an incident forces the question. Azure management groups exist to solve exactly this. They sit above subscriptions in the resource hierarchy and let you apply policy, access control, and budgets once, at a level that every subscription and resource beneath it inherits automatically. This guide covers what management groups are, how inheritance actually works, how they differ from subscriptions and resource groups, how to create them through the portal and through code, and the design mistakes that turn a governance asset into a governance liability. What Are Azure Management Groups? An Azure management group is a governance-scoped container that sits above subscriptions in the Azure resource hierarchy. You organize subscriptions into management groups that mirror how your organization actually operates, whether that is by environment, business unit, or compliance boundary, and then apply Azure Policy assignments and role-based access control (RBAC) at the management group level. Every subscription and resource nested beneath that management group inherits the assignment automatically. The full Azure resource hierarchy,"
+  },
+  {
+   "index": 15,
+   "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+   "title": "Management groups - Cloud Adoption Framework | Microsoft Learn",
+   "snippet": "A management group tree can support up to six levels of depth. This limit doesn't include the tenant root level or the subscription level.\n\nAll new subscriptions are placed under the tenant root management group by default.\n\nFor more information, see Management groups.\n\n## Management group recommendations\n\nKeep the management group hierarchy reasonably flat, ideally with no more than three to four levels. This restriction reduces management overhead and complexity. [...] Configure a default, dedicated management group for new subscriptions. This group ensures that no subscriptions go under the root management group. This group is especially important if users have Microsoft Developer Network (MSDN) or Visual Studio benefits and subscriptions. A good candidate for this type of management group is a `sandbox` management group. For more information, see Set a default management group.\n\n`sandbox` [...] ## In this article\n\nUse management groups to organize and govern your Azure subscriptions. As the number of your subscriptions increases, management groups provide critical structure to your Azure environment and make it easier to manage your subscriptions. Use the following guidance to establish an effective management group hierarchy and organize your subscriptions according to best practices.\n\n## Management group design considerations",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "how to create management groups organize subscriptions for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.45217365,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 47, score 0.452"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://blog.atozazure.com/atozazure-management-groups",
+   "url_canonical": "https://blog.atozazure.com/atozazure-management-groups",
+   "title": "A Beginner's Guide to Management Groups in Azure",
+   "snippet": "Learn what Azure Management Groups are, how they simplify RBAC, Policy, and Cost Management across subscriptions, and how to configure them.",
+   "domain": "blog.atozazure.com",
+   "source": "web_search",
+   "query": "how to create management groups organize subscriptions for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-10-20T00:00:00+00:00",
+   "word_count": 1153,
+   "rerank_score": 0.5837973,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "The A-Z of Azure: M is for Management Groups",
+    "Introduction",
+    "What are Management Groups?",
+    "What Are Management Groups For?",
+    "How Do You Configure Them?",
+    "Creating a Management Group in the Portal",
+    "Wrapping Up",
+    "About the author",
+    "Comments",
+    "The A-Z of Azure"
+   ],
+   "excerpt": "The A-Z of Azure: M is for Management Groups How to organise your Azure subscriptions and simplify RBAC, Azure Policy, and cost management across your estate. Introduction Having previously looked at subscriptions in the series, I wanted to finish off the high-level governance piece (at least for a while) with 'Management Groups' as they go hand-in-hand with subscriptions, we'll cover what they are, what they do, and how you might configure them. What are Management Groups? If you read the previous entry on Subscriptions you might recall that I referred to them a kind of container, well that is also true of Management Groups. However unlike a subscription, Management groups dont hold resources they hold... *Drumroll, Subscriptions! and because they hold subscriptions, that means that they sit one level higher in the topology structure. By default, all Azure tenants contain what is known as a Tenant Root Group, think of it as your master management group if you will. Let's say for example you was to deploy another management group (or two), the new management group(s) would be nested underneath your 'Tenant Root Group' within the hierarchy as per the example diagram below. What Are Management Groups For? Okay, but why would I actually use management groups? Well, there are a number of reasons, including\u2014but not limited to\u2014some of the examples below. The magic word here is inheritance: anything you apply to a management group automatically cascades down to all the nested management groups, subscriptions, resource groups, and resources beneath"
+  },
+  {
+   "index": 17,
+   "url": "https://www.qlearnai.com/c/venky/az-900-azure-fundamentals/7",
+   "url_canonical": "https://qlearnai.com/c/venky/az-900-azure-fundamentals/7",
+   "title": "Organizing Azure: resources, resource groups, subscriptions and ...",
+   "snippet": "Sign in to the Azure portal and select Resource groups. \u00b7 Select Create. \u00b7 Pick your subscription, type a name such as rg-copperleaf-test , and",
+   "domain": "qlearnai.com",
+   "source": "web_search",
+   "query": "how to create management groups organize subscriptions for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 1300,
+   "rerank_score": 0.53021276,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.469; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Lesson 7 of 28 \u00b7 see all lessons",
+    "Organizing Azure: resources, resource groups, subscriptions and management groups",
+    "A team runs three copies of its app in one region. It wants the app to survive one datacenter losing power. Where should it place the copies?",
+    "A company needs to install custom drivers on the operating system of its cloud servers. Which cloud service type gives it that control?",
+    "Resources and resource groups",
+    "Copperleaf builds a two-week test of a new route algorithm: two VMs, a database and a network. Afterwards it wants to remove all of them in one step. What should it do?",
+    "Subscriptions: billing and access boundaries",
+    "Copperleaf's finance team wants the EU customer's Azure costs on a separate invoice from everything else. What should Copperleaf create?",
+    "Management groups: governing many subscriptions",
+    "Copperleaf now has six production subscriptions. It must allow new VMs only in European regions, in all six, with the least administrative effort. Where should it assign the policy?",
+    "For the following statement, select Yes if it is true, otherwise select No. A resource group can contain another resource group.",
+    "Which level for which job",
+    "Try it in the Azure portal",
+    "Exam-style practice",
+    "A resource group was created in West Europe. An engineer needs to add a VM in North Europe to the same group. What happens?",
+    "How many levels of management groups can a tree have below the root, not counting the subscription level?",
+    "A company wants developers to have full access to test resources but no access to production. It also wants test and production costs on separate invoices. What should it create?",
+    "On the job",
+    "Leaderboard",
+    "Embed this practice on your site",
+    "Sources for this lesson (7)",
+    "Sources for this lesson (7)"
+   ],
+   "excerpt": "Lesson 7 of 28 \u00b7 see all lessons - Start here: cloud concepts (skill area 1, 25-30%) - Azure architecture, compute and networking (skill area 2, 35-40%) - Storage and migration (skill area 2) - Identity, access and security (skill area 2) - Management and governance (skill area 3, 30-35%) - Final review and four mock exams 17 min Organizing Azure: resources, resource groups, subscriptions and management groups Learn the Azure resource hierarchy and how billing, access and policy flow down it. By the end of this lesson you can - Describe resources, resource groups, subscriptions and management groups - Apply the resource group rules to a scenario - Explain why a company uses several subscriptions - Trace how access and policy inherit down the hierarchy From earlier lessons \u00b7 1 of 2 A team runs three copies of its app in one region. It wants the app to survive one datacenter losing power. Where should it place the copies? Pick one answer. From earlier lessons \u00b7 2 of 2 A company needs to install custom drivers on the operating system of its cloud servers. Which cloud service type gives it that control? Pick one answer. Copperleaf's first month in Azure is messy. Test VMs sit next to the live database, and nobody knows which costs belong to which project. Finance wants a separate bill for the EU customer's work. The auditors ask a sharp question: \"Who can delete the production database, and how do you know?\" Resources and resource"
+  },
+  {
+   "index": 18,
+   "url": "https://medium.com/awesome-azure/azure-organize-and-manage-multiple-azure-subscriptions-and-resources-with-management-groups-3472170b1407",
+   "url_canonical": "https://medium.com/awesome-azure/azure-organize-and-manage-multiple-azure-subscriptions-and-resources-with-management-groups-3472170b1407",
+   "title": "Azure \u2014 Organize and Manage Multiple Azure Subscriptions and ...",
+   "snippet": "You can build a flexible structure of management groups and subscriptions to organize your resources into a hierarchy for unified policy and",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "how to create management groups organize subscriptions for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6208291,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://www.youtube.com/watch?v=SAdJuKRjDSM",
+   "url_canonical": "https://youtube.com/watch?v=SAdJuKRjDSM",
+   "title": "Azure Management Groups | Organize Subscriptions Easily -",
+   "snippet": "Download MaanavaN Mobile App for Free Courses : https://play.google.com/store/apps/details?id=com.maanavanlearncode.courses&hl=en Learn how",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "how to create management groups organize subscriptions for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://sailor.sh/blog/az-900-management-governance-cost-management-azure-policy-monitor",
+   "url_canonical": "https://sailor.sh/blog/az-900-management-governance-cost-management-azure-policy-monitor",
+   "title": "Azure Management & Governance for the AZ-900 Exam: Cost Management, Azure Policy, Resource Locks, ARM & Azure Monitor - Sailor.sh Blog",
+   "snippet": "Tags are name\u2013value metadata you attach to resources (for example `costCenter=marketing`, `env=prod`, `owner=alice`). They are how organizations answer \u201cwhich team spent this money?\u201d in Cost Management and \u201cwhich resources belong to this project?\u201d in governance reports. Two exam-relevant facts: tags are not inherited by child resources automatically (a resource does not adopt its resource group\u2019s tags \u2014 you can enforce inheritance with Azure Policy), and a resource can carry many tags. Tags are [...] - Cost analysis \u2014 visualize and break down accumulated spend by subscription, resource group, service, region, or tag.\n- Budgets \u2014 set a spending threshold on a scope and trigger alerts (or automated actions) as you approach or exceed it. A budget does not stop resources from running \u2014 it notifies. That distinction is a classic trap.\n- Exports and recommendations \u2014 schedule cost exports and surface cost-saving recommendations (which overlap with Azure Advisor\u2019s cost pillar). [...] | Mistake | The correction |\n---|\n| Thinking Azure Policy controls who can act | Policy controls what resources are allowed to be; RBAC controls who |\n| Assuming a budget stops spending | A budget alerts; it does not cap or shut down resources |\n| Confusing the Pricing Calculator with the TCO Calculator | Pricing = estimate a new build; TCO = compare vs on-premises |\n| Thinking an Owner can bypass a lock | A `CanNotDelete`/`ReadOnly` lock blocks everyone until removed |",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "Azure resource locks tags budgets comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.50476116,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 47, score 0.505"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://notes.kodekloud.com/docs/AZ900-Microsoft-Azure-Fundamentals/Cost-Management/Resource-Tags/page",
+   "url_canonical": "https://notes.kodekloud.com/docs/AZ900-Microsoft-Azure-Fundamentals/Cost-Management/Resource-Tags/page",
+   "title": "Resource Tags - KodeKloud",
+   "snippet": "Bella Innovation experienced challenges with cost tracking until they adopted Azure Resource Tags. When using Azure Cost Analysis, you can group costs by tags for detailed budgeting and expense categorization\u2014similar to generating a comprehensive budget report. The image outlines the key features of Azure Resource Tags, highlighting customizable labeling, resource management, and cost allocation and reporting.\n\n## Benefits of Using Azure Resource Tags [...] 1. Tag Suggestions:  \n   When tagging a new resource, the Azure Portal suggests tag values based on previous entries. For example, if you have used the tag \u201cdepartment\u201d with the value \u201cHR\u201d before, it will appear in the drop-down list for new entries.\n2. Cost Management Integration:  \n   After applying a tag, it can take between 8 to 24 hours for the tag to reflect in Azure Cost Management. Remember, tags affect only future costs and cannot be applied retrospectively to historical data. [...] The image lists the benefits of Azure Resource Tags, highlighting improved organization, enhanced cost management, and automation support.\n\n## Use Cases\n\nAzure Resource Tags are ideal for:\n\n- Categorizing resources for billing and management.\n- Tracking resource ownership and usage during the entire lifecycle\u2014from deployment to decommissioning.\n- Triggering automated processes based on specific tags.",
+   "domain": "notes.kodekloud.com",
+   "source": "web_search",
+   "query": "Azure resource locks tags budgets comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.124841385,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 47, score 0.125"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://www.examcollection.com/blog/az-104-azure-governance-policy-locks-budgets",
+   "url_canonical": "https://examcollection.com/blog/az-104-azure-governance-policy-locks-budgets",
+   "title": "Microsoft AZ-104: Policies, Locks and Budgets - ExamCollection",
+   "snippet": "A practical AZ-104 governance lab distinguishing Azure RBAC, Policy effects, resource locks, tags, and budgets\u2014and how to diagnose failures without",
+   "domain": "examcollection.com",
+   "source": "web_search",
+   "query": "Azure resource locks tags budgets comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-10-20T00:00:00+00:00",
+   "word_count": 1809,
+   "rerank_score": 0.6739866,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "Microsoft AZ-104: Policies, Locks and Budgets A team can have permission to deploy an Azure virtual machine and still be unable to create it. Another team can own a resource group and still be prevented from deleting a storage account. A third can stay within every technical policy and run past its monthly cloud budget. These are not variations of one access-control problem. They are different administrative controls doing different jobs. The Microsoft AZ-104 exam tests the judgment to distinguish those controls. Microsoft\u2019s April 2026 administrator objectives include resource roles and scope, management groups, subscriptions, Azure Policy, locks, tags and cost management. Rather than memorizing isolated screens, build one governed workload and deliberately make it violate each kind of constraint. Imagine a retailer with separate production and development subscriptions. A management group can organize those subscriptions under common governance. Within each subscription, resource groups provide useful lifecycle and permission scopes for an application or environment; an individual resource remains the most targeted scope. Roles and policy assignments can inherit from broader scopes, so a restriction placed at a management group may affect a new production resource group even though no one configured it locally. Decide the boundaries before granting privileges. A team responsible for one application normally does not need subscription-wide Owner. Its deployment identity may need Contributor on a designated resource group, while an access administrator controls role assignments. That separation lets operators change infrastructure without also giving them power to expand everyone else\u2019s access. Review inherited assignments as"
+  },
+  {
+   "index": 23,
+   "url": "https://samcogan.com/enforce-budgets-with-cost-management-and-logic-apps",
+   "url_canonical": "https://samcogan.com/enforce-budgets-with-cost-management-and-logic-apps",
+   "title": "Azure Spring Clean: Enforce Budgets with Cost Management and ...",
+   "snippet": "Using a resource lock is a less disruptive process than turning things off. The existing service is still allowed to run and won't impact users,",
+   "domain": "samcogan.com",
+   "source": "web_search",
+   "query": "Azure resource locks tags budgets comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3623603,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 47, score 0.362"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://north.cloud/blog/best-azure-cost-optimization-tools",
+   "url_canonical": "https://north.cloud/blog/best-azure-cost-optimization-tools",
+   "title": "15 best Azure cost optimization tools in 2026 | North.cloud",
+   "snippet": "Start by grouping spend by attributes you can trust, like subscription, resource group, or service. Then split shared resources such as AKS clusters, networking, and databases by usage or a fixed ratio. Tag policies help over time, but coverage rarely reaches 100%. North.cloud\u2019s Coststreams assigns shared spend to business units even with incomplete tags, and groupings update as your accounts change.\n\nCan I track OpenAI and Anthropic spend alongside Azure? [...] Key capabilities:\n\n- Virtual Tags: Map costs to teams or products without changing tags in Azure.\n- Shared cost splitting: Divides shared infrastructure, like clusters or databases, across the teams using it.\n- Waste detection: Flags unused resources and misconfigurations, with estimated dollar impact.\n- Anomaly detection: Monitors spend across connected providers.\n- Financial planning: Supports budgets and forecasts built on allocated spend. [...] North breaks spend down by subscription, service, region, or tag. Coststreams, North\u2019s allocation feature, assigns shared spend to business units, even with incomplete tags, and gives each owner a budget and an automated showback report. As your accounts change, allocations update with them.",
+   "domain": "north.cloud",
+   "source": "web_search",
+   "query": "Azure resource locks tags budgets comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.085870296,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 47, score 0.086"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://cramhq.com/articles/az-305-cost-governance-decision-guide-policy-budgets-advisor",
+   "url_canonical": "https://cramhq.com/articles/az-305-cost-governance-decision-guide-policy-budgets-advisor",
+   "title": "Azure Cost Governance: Policy, Budgets, Tags, or Advisor | CramHQ",
+   "snippet": "In an AZ-305 cost-governance scenario, the job the requirement names picks the control, from Policy for the tag rule to budgets for the spend alert.",
+   "domain": "cramhq.com",
+   "source": "web_search",
+   "query": "Azure resource locks tags budgets comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.25574586,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 47, score 0.256"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+   "title": "Lock your Azure resources to protect your infrastructure - Azure Resource Manager | Microsoft Learn",
+   "snippet": "`New-AzResourceLock -LockName LockGroup -LockLevel CanNotDelete -ResourceGroupName exampleresourcegroup`\n\nTo get information about a lock, use Get-AzResourceLock. To get all the locks in your subscription, use:\n\n`Get-AzResourceLock`\n\nTo get all locks for a resource, use:\n\n`Get-AzResourceLock -ResourceName examplesite -ResourceType Microsoft.Web/sites -ResourceGroupName exampleresourcegroup`\n\nTo get all locks for a resource group, use: [...] ## In this article\n\nAs an administrator, you can lock an Azure subscription, resource group, or resource to protect them from accidental user deletions and modifications. The lock overrides any user permissions.\n\nYou can set locks that prevent either deletions or modifications. In the portal, these locks are called Delete and Read-only. In the command line, these locks are called CanNotDelete and ReadOnly. [...] `\n`\n\nThe distinction means locks protect a resource from changes, but they don't restrict how a resource performs its functions. For example, a ReadOnly lock on an SQL Database logical server protects it from deletions or modifications. It allows you to create, update, or delete data in the server database. Data plane operations allow data transactions. These requests don't go to `\n\n`\n\n## Considerations before applying your locks",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure resource locks tags budgets comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.35280412,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 47, score 0.353"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://www.reddit.com/r/AZURE/comments/ixoryl/azure_master_class_part_3_governance_now_live",
+   "url_canonical": "https://reddit.com/r/AZURE/comments/ixoryl/azure_master_class_part_3_governance_now_live",
+   "title": "Azure Master Class Part 3 - Governance - Reddit",
+   "snippet": "Includes Management Groups, subscriptions, resource groups and then what we can do with them; RBAC, Azure Policy and Budgets. Also explores",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "Azure resource locks tags budgets comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6033015,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://quizlet.com/748141648/chapter-8-9-describe-cost-management-in-azure-describe-features-and-tools-in-azure-for-governance-and-compliance-flash-cards",
+   "url_canonical": "https://quizlet.com/748141648/chapter-8-9-describe-cost-management-in-azure-describe-features-and-tools-in-azure-for-governance-and-compliance-flash-cards",
+   "title": "Chapter 8 & 9 - Describe cost management in Azure ... - Quizlet",
+   "snippet": "The report allows you to compare the costs of your on-premises infrastructure with the costs using Azure products and services to host your infrastructure in",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "Azure resource locks tags budgets comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.087821834,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 47, score 0.088"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://brains4cloud.com/en/guides/az-104/deep-dive/d1-governance",
+   "url_canonical": "https://brains4cloud.com/en/guides/az-104/deep-dive/d1-governance",
+   "title": "Governance and Resource Hierarchy: explained with examples (AZ ...",
+   "snippet": "Azure organizes resources into 4 levels. Policies and RBAC assigned at higher levels are inherited downward. A child cannot override what the parent imposes.",
+   "domain": "brains4cloud.com",
+   "source": "web_search",
+   "query": "Azure resource locks tags budgets comparison for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.41435426,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 47, score 0.414"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://www.azadvertizer.net/azpolicyadvertizer/5c91215f-8ca0-4ca3-8b56-a4a3ec336d8d.html",
+   "url_canonical": "https://azadvertizer.net/azpolicyadvertizer/5c91215f-8ca0-4ca3-8b56-a4a3ec336d8d.html",
+   "title": "Resource Lock should be enabled Azure Policy",
+   "snippet": "Deploy to Azure\n\nCreates the policy definition in the management group or subscription you pick in the portal - no assignment. Where a definition with the same name exists, its latest version is overwritten - also one created in the portal; older versions stay. The deployment fails if this version adds parameters without a default value to the existing one. Needs Resource Policy Contributor (or Owner) there. ARM templates: management group \u00b7 subscription [...] |  |  |\n---|\n| Role Name | Role Id |\n| Owner ControlPlane \u00b7 privileged | 8e3af657-a8ff-443c-a75c-2fe8c4bcb635 |\n\n| Alias | Namespace | ResourceType | Path | PathIsDefault | DefaultPath | Modifiable |\n---------\n| Microsoft.Authorization/locks/level | Microsoft.Authorization | locks | properties.level | True | False |  |\n| Microsoft.Authorization/locks/notes | Microsoft.Authorization | locks | properties.notes | True | False |  |\n\nEPAC [...] Azure Policy Linter findings\n\nRepository Azure/azure-policy-linter\n\n1 findings (0 error, 1 warning, 0 informational)\n\n1{\n\n2 \"name\": \"5c91215f-8ca0-4ca3-8b56-a4a3ec336d8d\",\n\n3 \"properties\": {\n\n4 \"displayName\": \"Resource Lock should be enabled\",\n\n5 \"description\": \"With this policy: any resource that has the tag key LockLevel with the value CanNotDelete means authorized users can read and modify the resource, but they can t delete it.\",\n\n6 \"metadata\": {\n\n7 \"category\": \"Backup\",",
+   "domain": "azadvertizer.net",
+   "source": "web_search",
+   "query": "common mistakes Azure Policy management groups resource locks for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.356492,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 47, score 0.356"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://journeyofthegeek.com/2024/05/08/azure-authorization-resource-locks-and-azure-policy-denyactions",
+   "url_canonical": "https://journeyofthegeek.com/2024/05/08/azure-authorization-resource-locks-and-azure-policy-denyactions",
+   "title": "Azure Authorization \u2013 Resource Locks and Azure Policy denyActions | Journey Of The Geek",
+   "snippet": "Use resource locks when you want to prevent modification and Azure Policy denyActions when you want to prevent deletion. This will allow you to do it at scale and mitigate the Owner risk.\n Be careful where you use ReadOnly resource locks. Blocking management plane actions even when the user has the appropriate permission can be super helpful, but it can also bite you in weird ways. Pay attention to the limitations in the documentation. [...] Another consideration is resource locks only affect management plane operations (if you\u2019re unfamiliar with this concept check out my first post on authorization). Using a Storage Account as an example, a ReadOnly lock would prevent someone from modifying the CMK used to encrypt a storage account, but it wouldn\u2019t stop a user with sufficient permissions at the data plane from deleting a container or blob. Before applying a ReadOnly resource lock, make sure you understand some of the ramifications [...] Resource locks do have a number of considerations that you should be aware of before you go throwing them everywhere. One of the main considerations is that they can be removed by anyone with access to Microsoft.Authorization/\\, which will include built-in Azure RBAC roles such as Owner and User Access Administrator. It\u2019s common practice for organizations to grant the identity (service principal or managed identity) used by a CI/CD pipeline the Owner role in order for that role to create role",
+   "domain": "journeyofthegeek.com",
+   "source": "web_search",
+   "query": "common mistakes Azure Policy management groups resource locks for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28826892,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 47, score 0.288"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://www.youtube.com/watch?v=mH2wESwTONA",
+   "url_canonical": "https://youtube.com/watch?v=mH2wESwTONA",
+   "title": "Azure Resource Locks Explained | The Safety Net Even Admins Can't Bypass | AZ-900 #azurefundamentals",
+   "snippet": "but it could be disruptive if applied to a resource group containing actively managed production workloads. The general best practice is use resource group level locks for production environments where you want consistent protection across a logical set of resources. and use individual resource locks for specific high-v value resources that need special protection within a group that is otherwise unprotected. Now let's look at how you actually manage resource locks in Azure because you have [...] log to the rg- production resource group itself. Immediately, all five resources inside it and any new resource added to the group in the future are automatically protected by that lock. One action, complete protection. This inheritance behavior also means you need to think carefully about where you apply locks. If you apply a readonly lock to resource group, every resource inside it becomes readon. That might be exactly what you want for a compliance archive environment, but it could be [...] A readonly lock is equivalent to restricting all users to the reader arbback role, even owners and contributors. Locks are inherited. A lock on a resource group applies to all resources inside it automatically. Resource locks override arbback. Even an owner cannot bypass a lock. They must remove it first. Locks can be managed via the Azure portal, PowerShell, Azure CLI, or ARM templates. To modify a locked resource, two steps. Remove the lock, then perform the action. If this video helped you,",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "common mistakes Azure Policy management groups resource locks for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://saraswathilakshman.medium.com/azure-resource-groups-design-best-practices-with-real-world-examples-ee528712f494",
+   "url_canonical": "https://saraswathilakshman.medium.com/azure-resource-groups-design-best-practices-with-real-world-examples-ee528712f494",
+   "title": "Medium",
+   "snippet": "- Apply resource locks for critical infrastructure\n- Configure monitoring and alerting\n- Establish change management procedures\n\n## Common Implementation Challenges\n\nAvoiding the \u201cEverything Bucket\u201d Anti-Pattern: Don\u2019t place all resources in a single resource group. All resources in your resource group should share the same lifecycle \u2014 violating this principle creates management and security issues. [...] 1. Verify no cross-resource group dependencies\n2. Check for resource locks\n3. Confirm backup and recovery procedures\n4. Review access logs for usage patterns\n\n## Implementation Guidelines for AZ-305\n\n## Resource Group Creation Process\n\nBased on Microsoft\u2019s documentation, follow this systematic approach:\n\nDefine Scope and Purpose\n\n- Identify resources with shared lifecycle\n- Determine security boundaries\n- Plan for geographical distribution\n\nEstablish Naming Convention [...] As an administrator, you can lock an Azure subscription, resource group, or resource to protect it from accidental user deletions and modifications. The lock overrides any user permissions.\n\nLock Types Available:\n\n- CanNotDelete means authorised users can read and modify a resource, but they can\u2019t delete it\n- ReadOnly means authorised users can read a resource, but they can\u2019t delete or update it\n\nCritical Infrastructure Protection Example:",
+   "domain": "saraswathilakshman.medium.com",
+   "source": "web_search",
+   "query": "common mistakes Azure Policy management groups resource locks for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27068004,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 47, score 0.271"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://thomasvanlaere.com/posts/2021/09/azure-resource-locks",
+   "url_canonical": "https://thomasvanlaere.com/posts/2021/09/azure-resource-locks",
+   "title": "Thomas Van Laere | Azure Resource Locks",
+   "snippet": "As you can see, the lock has been created, that\u2019s excellent! When we try to delete the resource group or any of its child resources, we will get an error.\n\nThis is exactly what we wanted. Keep in mind that a \u201c`CanNotDelete`\u201d lock does give us the ability to make changes to the resource group and its children. Try modifying some tags and you will notice that those actions will still work.\n\n#### Alternative ways to manage locks [...] I would recommend that you perform a test in a separate environment prior to setting up resource locks, as activating them can have unforeseen consequences. The Microsoft docs have an up-to-date list of considerations that you should be aware of before applying a resource lock.\n\n Tags |\n Azure\n Governance\n\nRelated posts [...] > \u201cWhen you apply a lock at a parent scope, all resources within that scope inherit the same lock. Even resources you add later inherit the lock from the parent. The most restrictive lock in the inheritance takes precedence.\u201d\n\nLet\u2019s look at the locks that are currently configured on the Storage Account, you will notice that we get an entry that originates from our resource group.\n\n### Lock scoping",
+   "domain": "thomasvanlaere.com",
+   "source": "web_search",
+   "query": "common mistakes Azure Policy management groups resource locks for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.24615754,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 47, score 0.246"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+   "title": "Lock your Azure resources to protect your infrastructure - Azure Resource Manager | Microsoft Learn",
+   "snippet": "In the Settings blade for the resource, resource group, or subscription that you wish to lock, select Locks.\n\nSelect lock.\n\nSelect lock.\n\nNote\n\nYou can't add a lock to management groups.\n\nTo add a lock, select Add. If you want to create a lock at a parent level, select the parent. The currently selected resource inherits the lock from the parent. For example, you could lock the resource group to apply a lock to all its resources.\n\nAdd lock.\n\nAdd lock. [...] A read-only lock on a resource group prevents you from moving existing resources in or out of the resource group. But, you can move a resource with read-only lock to another resource group.\n\nA read-only lock on a resource group that contains an automation account prevents all runbooks from starting. These operations require a POST method request.\n\nA cannot-delete lock on a resource or resource group prevents the deletion of Azure RBAC assignments. [...] If you try to delete the infrastructure resource group, you get an error stating that the resource group is locked. If you try to delete the lock for the infrastructure resource group, you get an error stating that the lock can't be deleted because a system application owns it.\n\nInstead, delete the service, which also deletes the infrastructure resource group.\n\nFor managed applications, choose the service you deployed.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "common mistakes Azure Policy management groups resource locks for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources (query 'Azure resource locks tags budgets comparison for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://www.reddit.com/r/AZURE/comments/ouq2hb/resource_group_locks_proper_use",
+   "url_canonical": "https://reddit.com/r/AZURE/comments/ouq2hb/resource_group_locks_proper_use",
+   "title": "Resource Group Locks - Proper use : r/AZURE - Reddit",
+   "snippet": "When deploying some resources for the project, we starting to get weird errors (Conflicts, Failures, etc). Don't use locks, use RBAC.",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "common mistakes Azure Policy management groups resource locks for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.30903465,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 47, score 0.309"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://nhimg.org/azure-policy-and-management-groups-guide",
+   "url_canonical": "https://nhimg.org/azure-policy-and-management-groups-guide",
+   "title": "Azure Policy and Management Groups: Governance Guide",
+   "snippet": "denyAction details: a blocked delete returns HTTP 403. To keep a resource group delete from removing protected resources, the definition must use mode `Indexed` with `cascadeBehaviors` set to deny for resource groups. Policy assignments, deny assignments, locks, deployment stacks and subscriptions are exempt from denyAction to prevent lockout.\n\n## Deny assignments, locks and where policy stops [...] - Roll out in audit first. Assign with enforcementMode DoNotEnforce or the audit effect, read the compliance data, fix or exempt, then switch to deny using resource selectors to stage by region.\n- Exemptions are the real attack surface. Whoever can write exemptions or edit assignments can switch your guardrails off, so treat Resource Policy Contributor and management group Owner as privileged roles under PIM. [...] - Default management group: new subscriptions land under the root unless you set `defaultManagementGroup` in the root's hierarchy settings. Point it at a Sandbox or quarantine group so unmanaged subscriptions inherit restrictive policy from day one.",
+   "domain": "nhimg.org",
+   "source": "web_search",
+   "query": "common mistakes Azure Policy management groups resource locks for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.50241756,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 47, score 0.502"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://www.cloudcoffee.ch/microsoft-azure/protect-azure-resources-from-accidental-deletion-with-azure-resource-locks",
+   "url_canonical": "https://cloudcoffee.ch/microsoft-azure/protect-azure-resources-from-accidental-deletion-with-azure-resource-locks",
+   "title": "Protect Azure resources from accidental deletion with Azure Resource Locks - cloudcoffee.ch",
+   "snippet": "1. \u201cLock Name\u201d shows a meaningful name.\n2. \u201cLock Type\u201d defines how the lock should behave.  \n   There are two different options\n   \n   1. Read-Only  \n      Authorized users can read a resource but cannot delete or update it. Be careful with this setting, some resources require write permissions to run, for example a virtual server restart.\n   2. Delete  \n      Authorized users can read, write and modify resource, but not delete it.\n\nAzure Locks - Properties [...] A resource protected from accidental deletion with Azure Resource Locks can now no longer be deleted. This also applies to all underlying resources (inheritance).\n\nAzure Locks - Delete resource groupAzure Locks - Delete resource group confirmation\n\nWhen trying to delete the resource protected from accidental deletion, the following error message appears:  \n\u201cThe resource \u2026 is locked and can\u2019t be deleted\u201d\n\nAzure Locks - Delete resource group failed due of Azure Locks [...] # Protect Azure resources from accidental deletion with Azure Resource Locks\n\nAzure Resource Locks can be used to easily and effectively protect Azure subscriptions, resource groups or individual resources from accidental deletion. The lock overrides any user permissions.\n\nThis guide shows how to enable Azure Resource Locks and which properties can be configured.\n\nTable of contents\n\nhide\n\n## Prerequisites and Licensing",
+   "domain": "cloudcoffee.ch",
+   "source": "web_search",
+   "query": "common mistakes Azure Policy management groups resource locks for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.19724372,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 47, score 0.197"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+   "title": "Overview of Azure Policy - Azure Policy | Microsoft Learn",
+   "snippet": "In another example, you might want to assign a resource type allowlist definition at the management group level. Then you assign a more permissive policy (allowing more resource types) on a child management group or even directly on subscriptions. However, this example wouldn't work because Azure Policy is an explicit deny system. Instead, you need to exclude the child management group or subscription from the management group-level assignment. Then, assign the more permissive definition on the [...] definition on the child management group or subscription level. If any assignment results in a resource getting denied, then the only way to allow the resource is to modify the denying assignment. [...] ### Resources covered by Azure Policy\n\nAlthough a policy can be assigned at the management group level, only resources at the subscription or resource group level are evaluated.\n\nFor certain resource providers such as Machine configuration, Azure Kubernetes Service, and Azure Key Vault, there's a deeper integration for managing settings and objects. To find out more, go to Resource Provider modes.\n\n### Recommendations for managing policies\n\nHere are a few pointers and tips to keep in mind:",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "common mistakes Azure Policy management groups resource locks for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/governance/policy/overview (query 'Azure Policy enforce compliance standards for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/policy/tutorials/create-and-manage",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/policy/tutorials/create-and-manage",
+   "title": "Tutorial: Build policies to enforce compliance - Azure Policy | Microsoft Learn",
+   "snippet": "Screenshot of selecting the 'Assign policy' button on the Assignments page.\n4. On the Assign Policy page and Basics tab, select the Scope by selecting the ellipsis and selecting either a management group or subscription. Optionally, select a resource group. A scope determines what resources or grouping of resources the policy assignment gets enforced on. Then select Select at the bottom of the Scope page. [...] 1. Select Assignments under Authoring in the left side of the Azure Policy page.\n2. Browse through all policy assignments and open the Get Secure policy assignment.\n3. Set the Exclusion by selecting the ellipsis and selecting the resource group to exclude, LocationsExcluded in this example. Select Add to Selected Scope and then select Save.\n\n   Screenshot of the Exclusions option on the Initiative Assignment page to add an excluded resource group to the policy assignment.\n\n   Note [...] Assign a policy to enforce a condition for resources you create in the future\n Create and assign an initiative definition to track compliance for multiple resources\n Resolve a non-compliant or denied resource\n Implement a new policy across an organization\n\nIf you would like to assign a policy to identify the current compliance state of your existing resources, the quickstart articles go over how to do so.\n\n## Prerequisites",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure governance walkthrough policy assignment resource organization for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/governance/policy/tutorials/create-and-manage (query 'Azure Policy enforce compliance standards for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+   "title": "Overview of Azure Policy - Azure Policy | Microsoft Learn",
+   "snippet": "Consider organizational hierarchies when you create definitions and assignments. We recommend creating definitions at higher levels such as the management group or subscription level. Then, create the assignment at the next child level. If you create a definition at a management group, the assignment can be scoped down to a subscription or resource group within that management group. [...] After your business rules are formed, the policy definition or initiative is assigned to any scope of resources that Azure supports. For example, management groups, subscriptions, resource groups, or individual resources. The assignment applies to all resources within the Resource Manager scope of that assignment. Subscopes can be excluded, if necessary. For more information, see Scope in Azure Policy. [...] An assignment is a policy definition or initiative that was assigned to a specific scope. This scope could range from a management group to an individual resource. The term scope refers to all the resources, resource groups, subscriptions, or management groups that the definition is assigned to. All child resources inherit the assignments. This design means that a definition applied to a resource group is also applied to resources in that resource group. However, you can exclude a subscope from",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure governance walkthrough policy assignment resource organization for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/governance/policy/overview (query 'Azure Policy enforce compliance standards for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/assignment-structure",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/assignment-structure",
+   "title": "Details of the policy assignment structure - Azure Policy | Microsoft Learn",
+   "snippet": "# Azure Policy assignment structure\n\nPolicy assignments define which resources are evaluated by a policy definition or initiative. Further, the policy assignment can determine the values of parameters for that group of resources at assignment time, making it possible to reuse policy definitions that address the same resource properties with different needs for compliance.\n\nYou use JavaScript Object Notation (JSON) to create a policy assignment. The policy assignment contains elements for: [...] A resource selector can contain multiple `selectors`. To be applicable to a resource selector, a resource must meet requirements specified by all its selectors. Further, up to 10 `resourceSelectors` can be specified in a single assignment. In-scope resources are evaluated when they satisfy any one of these resource selectors.\n\n## Overrides [...] The optional `resourceSelectors` property facilitates safe deployment practices (SDP) by enabling you to gradually roll out policy assignments based on factors like resource location, resource type, or whether a resource has a location. When resource selectors are used, Azure Policy only evaluates resources that are applicable to the specifications made in the resource selectors. Resource selectors can also be used to narrow down the scope of exemptions and enrollments in the same way.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure governance walkthrough policy assignment resource organization for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12161294,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 47, score 0.122"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://www.youtube.com/watch?v=qd9vblECSrc",
+   "url_canonical": "https://youtube.com/watch?v=qd9vblECSrc",
+   "title": "Azure Policy Explained: 3 Essential Rules You Should Be Using",
+   "snippet": "[2:28] Then we got assignments. This is where you apply policies or initiatives to specific scopes like subscription or resource group or a management group. An assignment can include parameters to\n[2:36] make the policy reusable. So something like allowed locations or tags that you'll see a little bit later on in the video. We got exemptions. They're used [...] [0:47] allowed. These can be assigned at various levels like subscriptions or resource groups and they evaluate resource properties both at deployment time and on an ongoing basis with\n[0:56] thousands of built-in policies and you can create custom ones too tailored to your organization's exact needs. What really makes your policy powerful is how\n[1:03] it enables proactive governance. Instead of cleaning up mistakes after they happen, you can stop them from happening at [...] [4:10] resources. What we'll be using here is require a tag on resources. So, we'll open that one up. You can see the sort of underlying code that sort of goes\n[4:19] into the policy. What we want to do here is click on assign and then in this screen we can choose the scope. So for\n[4:27] this we're going to choose sandbox subscription. You can optionally choose a resource group. We won't do that in this case cuz we want to make sure that",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure governance walkthrough policy assignment resource organization for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://sonraisecurity.com/blog/what-is-azure-policy-all-you-need-to-know",
+   "url_canonical": "https://sonraisecurity.com/blog/what-is-azure-policy-all-you-need-to-know",
+   "title": "What is Azure Policy: All You Need to Know - Sonrai",
+   "snippet": "Start with an Audit or AuditIfNotExist Effect: Begin with policies that audit rather than enforce, to understand the impact without disrupting existing resources.Think of this as a trial run or test.\n Consider Organizational Hierarchies: Align your policies with your organizational structure for effective governance. This means first organizing your groups by roles or teams, and then applying policies to these different structures. [...] Managing a large number of Azure Policy definitions and initiatives effectively involves grouping related policies into initiatives for easier administration, using hierarchical management groups for policy assignment, and leveraging tags for organization and filtering. These practices help maintain an organized, efficient policy management framework.\n\nAuthor\n\n### Tally Shea\n\nTally Shea [...] You can organize different management groups to reflect your business (regional units, teams, etc.) or deployment stages (e.g. development, testing, production.)\n\nWith many varying scopes of policy, differing inheritance processes and hierarchical structures, Azure governance can get complicated. Below, we\u2019ll discuss challenges associated with it.\n\n## Azure Policy vs Azure Role-Based Access Control",
+   "domain": "sonraisecurity.com",
+   "source": "web_search",
+   "query": "Azure governance walkthrough policy assignment resource organization for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://sonraisecurity.com/blog/what-is-azure-policy-all-you-need-to-know (query 'Azure Policy enforce compliance standards for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://nhimg.org/azure-policy-and-management-groups-guide",
+   "url_canonical": "https://nhimg.org/azure-policy-and-management-groups-guide",
+   "title": "Azure Policy and Management Groups: Governance Guide",
+   "snippet": "Most Azure estates grow faster than anyone can review them, so the settings that matter (where data lives, whether storage is reachable from the internet, whether logs are collected) drift subscription by subscription unless something enforces them centrally. Azure Policy and management groups are the native answer: management groups give the tenant a hierarchy, and policy assignments placed on that hierarchy evaluate every resource request beneath them. This guide covers how the hierarchy and [...] - The hierarchy is the control plane for governance. Policy and role assignments made on a management group flow to every subscription and resource below it, so the shape of the tree decides how precise your guardrails can be.\n- Effects are not interchangeable in practice. Deny blocks, audit only reports, modify and deployIfNotExists change things using a managed identity, and denyAction stops deletes; pick per control, not per habit. [...] - Assignment: binds a definition or initiative to a scope (management group, subscription, resource group or resource) with parameter values. Key properties: `enforcementMode`, `notScopes`, `nonComplianceMessages`, `resourceSelectors`, `overrides`, and a managed `identity` for effects that change resources.",
+   "domain": "nhimg.org",
+   "source": "web_search",
+   "query": "Azure governance walkthrough policy assignment resource organization for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://nhimg.org/azure-policy-and-management-groups-guide (query 'common mistakes Azure Policy management groups resource locks for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://www.shankuehn.io/post/turns-out-even-i-can-mix-up-azure-policy-and-service-groups-oops",
+   "url_canonical": "https://shankuehn.io/post/turns-out-even-i-can-mix-up-azure-policy-and-service-groups-oops",
+   "title": "Turns Out Even I Can Mix Up Azure Policy and Service Groups. Oops.",
+   "snippet": "Management Groups are the scaffolding that holds your governance together. They let you apply rules and structure across subscriptions.\n\nYou might build:\n\n A root Management Group for the entire organization\n Subgroups for platform, data, shared services, dev, test, and prod\n Subgroups for business units or departments\n Subgroups for regulatory boundaries\n\nManagement Groups give you the hierarchy you need for enterprise governance at scale.\n\nReference: [...] Once you see where each item lives, the confusion disappears.\n\n# Service Groups (The Business Layer)\n\nMost engineers assume Service Groups are some Azure feature. They are not. Service Groups sit entirely outside the technical control plane. They belong to your operating model, not your architecture. Think of them as a cost and accountability taxonomy.\n\nYou group resources into meaningful categories, such as: [...] Reference:\n\n# Azure Blueprints (The Retired But Still Relevant Layer)\n\nBlueprints were Microsoft\u2019s early attempt to help organizations package together:\n\n ARM templates\n Policy assignments\n RBAC assignments\n Resource groups\n\nBlueprints made it easy to deploy repeatable, governed environments at scale. This mattered in the early days of Azure, long before Landing Zones existed.",
+   "domain": "shankuehn.io",
+   "source": "web_search",
+   "query": "Azure governance walkthrough policy assignment resource organization for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.45900398,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 47, score 0.459"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://medium.com/@enehkosi64/mastering-azure-governance-a-hands-on-lab-guide-to-management-groups-rbac-and-custom-roles-4f4c5e201db6",
+   "url_canonical": "https://medium.com/@enehkosi64/mastering-azure-governance-a-hands-on-lab-guide-to-management-groups-rbac-and-custom-roles-4f4c5e201db6",
+   "title": "Medium",
+   "snippet": "## Introduction\n\nOne of the most underappreciated yet absolutely critical pillars of enterprise Azure architecture is governance, the art of ensuring the right people have the right level of access to the right resources, and that your subscriptions are logically organized so that policies and permissions can be applied at scale.\n\nIn this lab walkthrough, we explore three foundational Azure governance concepts: [...] 1. Management Groups \u2014 how to logically organize subscriptions in a hierarchy\n2. Azure RBAC (Role-Based Access Control) \u2014 how built-in roles control access to resources\n3. Custom Roles \u2014 how to define bespoke permissions tailored to your organization\u2019s needs\n\nBy the end of this guide, you\u2019ll understand not just how to perform these tasks in the Azure Portal, but why each step matters in a real-world scenario.\n\n## Part 1: Understanding Management Groups\n\n### What Are Management Groups? [...] # Mastering Azure Governance: A Hands-On Lab Guide to Management Groups, RBAC, and Custom Roles\n\nEneh Rachel\n\nA step-by-step walkthrough of organizing Azure subscriptions, managing access with built-in roles, and building custom roles from scratch.\n\n## Introduction",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Azure governance walkthrough policy assignment resource organization for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5172057,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://getnerdio.com/blog/azure-governance-model",
+   "url_canonical": "https://getnerdio.com/blog/azure-governance-model",
+   "title": "Azure governance model: how to design one for a growing estate",
+   "snippet": "An Azure governance model is the set of structures that decide who can act on which resources and who pays for them. Azure Policy controls which resource",
+   "domain": "getnerdio.com",
+   "source": "web_search",
+   "query": "Azure governance walkthrough policy assignment resource organization for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46993434,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 47, score 0.470"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://www.whizlabs.com/labs/creating-azure-policies",
+   "url_canonical": "https://whizlabs.com/labs/creating-azure-policies",
+   "title": "Hands-on Labs for AWS, Azure, Google Cloud & Power Platform",
+   "snippet": "&lt;iframe src=\"",
+   "domain": "whizlabs.com",
+   "source": "web_search",
+   "query": "Azure governance walkthrough policy assignment resource organization for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.057456363,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 47, score 0.057"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/720850/azure-policy-and-management",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/720850/azure-policy-and-management",
+   "title": "Azure Policy and Management - Microsoft Q&A",
+   "snippet": "@Sumit Prakash Management Groups facilitate the hierarchical ordering of Azure resources into collections, at a level of scope above subscriptions. Distinct governance conditions can be applied to each management group, with Azure Policy and Azure RBACs, to manage Azure subscriptions effectively. The resources and subscriptions assigned to a management group automatically inherit the conditions applied to the management group.\n\nIn short, the answer to your question is 'Management Groups' [...] Azure Policy\n\nAn Azure service that is used to implement corporate governance and standards at scale for Azure resources.\n\nThis browser is no longer supported.\n\nUpgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.\n\nResource groups provide organizations with the ability to manage the compliance of Azure resources across multiple subscriptions.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Policy management groups resource governance documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 97,
+   "rerank_score": 0.564027,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "97 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": "An Azure service that is used to implement corporate governance and standards at scale for Azure resources. @Sumit Prakash Management Groups facilitate the hierarchical ordering of Azure resources into collections, at a level of scope above subscriptions. Distinct governance conditions can be applied to each management group, with Azure Policy and Azure RBACs, to manage Azure subscriptions effectively. The resources and subscriptions assigned to a management group automatically inherit the conditions applied to the management group. In short, the answer to your question is 'Management Groups' ---------------------------------------------------------------------------------------------------------------------- If the response helped, do \"Accept Answer\" and up-vote it"
+  },
+  {
+   "index": 51,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+   "title": "Organize your resources with management groups - Azure Governance - Azure governance | Microsoft Learn",
+   "snippet": "Azure management groups support Azure RBAC for all resource access and role definitions. Child resources that exist in the hierarchy inherit these permissions. Any Azure role can be assigned to a management group that inherits down the hierarchy to the resources.\n\nFor example, you can assign the Azure role VM Contributor to a management group. This role has no action on the management group but inherits to all VMs under that management group. [...] | Azure role name | Create | Rename | Move\\ | Delete | Assign access | Assign policy | Read |\n------------|\n| Owner | X | X | X | X | X | X | X |\n| Contributor | X | X | X | X | X |  |  |\n| Management Group Contributor | X | X | Moving Details | X | X |  |  |\n| Reader | X |  |  |  |  |  |  |\n| Management Group Reader | X |  |  |  |  |  |  |\n| Resource Policy Contributor | X |  |  |  |  |  |  |\n| User Access Administrator | X | X |  |  |  |  |  | [...] ## Hierarchy of management groups and subscriptions\n\nYou can build a flexible structure of management groups and subscriptions to organize your resources into a hierarchy for unified policy and access management. The following diagram shows an example of creating a hierarchy for governance by using management groups.\n\nDiagram of a sample management group hierarchy.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Policy management groups resource governance documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/governance/management-groups/overview (query 'how to create management groups organize subscriptions for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/management-groups/create-management-group-portal",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/management-groups/create-management-group-portal",
+   "title": "Quickstart: Create a management group with portal - Azure governance | Microsoft Learn",
+   "snippet": "# Quickstart: Create a management group\n\nManagement groups are containers that help you manage access, policy, and compliance across multiple subscriptions. Create these containers to build an effective and efficient hierarchy that can be used with Azure Policy and Azure Role Based Access Controls. For more information on management groups, see Organize your resources with Azure management groups. [...] ## Next steps\n\nIn this quickstart, you created a management group to organize your resource hierarchy. The management group can hold subscriptions or other management groups.\n\nTo learn more about management groups and how to manage your resource hierarchy, continue to:\n\nManage your resources with management groups\n\n## Feedback\n\nWas this page helpful?\n\nNo \n\nNeed help with this topic?\n\nWant to try using Ask Learn to clarify or guide you through this topic?\n\n## Additional resources [...] Screenshot of the 'Add management group' options for creating a new management group.\n6. Select Save.\n\n## Clean up resources\n\nTo remove the management group created, follow these steps:\n\n1. Select All services > Management + governance.\n2. Select Management Groups.\n3. Find the management group created above, select it, then select Details next to the name. Then select Delete and confirm the prompt.\n\n## Next steps",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Policy management groups resource governance documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2024-09-03T00:00:00+00:00",
+   "word_count": 488,
+   "rerank_score": 0.53181785,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "Jaccard 0.95 with https://docs.azure.cn/en-us/governance/management-groups/create-management-group-portal"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Prerequisites",
+    "Create in portal",
+    "Clean up resources",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Management groups are containers that help you manage access, policy, and compliance across multiple subscriptions. Create these containers to build an effective and efficient hierarchy that can be used with Azure Policy and Azure Role Based Access Controls. For more information on management groups, see Organize your resources with Azure management groups. The first management group created in the directory could take up to 15 minutes to complete. There are processes that run the first time to set up the management groups service within Azure for your directory. You receive a notification when the process is complete. For more information, see initial setup of management groups. Prerequisites - If you don't have an Azure subscription, create a free account before you begin. - Any Microsoft Entra ID user in the tenant can create a management group without the management group write permission assigned to that user if hierarchy protection isn't enabled. This new management group becomes a child of the Root Management Group or the default management group and the creator is given an Owner role assignment. Management group service allows this ability so that role assignments aren't needed at the root level. When the Root Management Group is created, users don't have access to it. To start using management groups, the service allows the creation of the initial management groups at the root"
+  },
+  {
+   "index": 53,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+   "title": "Overview of Azure Policy - Azure Policy | Microsoft Learn",
+   "snippet": "### Resources covered by Azure Policy\n\nAlthough a policy can be assigned at the management group level, only resources at the subscription or resource group level are evaluated.\n\nFor certain resource providers such as Machine configuration, Azure Kubernetes Service, and Azure Key Vault, there's a deeper integration for managing settings and objects. To find out more, go to Resource Provider modes.\n\n### Recommendations for managing policies\n\nHere are a few pointers and tips to keep in mind: [...] In another example, you might want to assign a resource type allowlist definition at the management group level. Then you assign a more permissive policy (allowing more resource types) on a child management group or even directly on subscriptions. However, this example wouldn't work because Azure Policy is an explicit deny system. Instead, you need to exclude the child management group or subscription from the management group-level assignment. Then, assign the more permissive definition on the [...] After your business rules are formed, the policy definition or initiative is assigned to any scope of resources that Azure supports. For example, management groups, subscriptions, resource groups, or individual resources. The assignment applies to all resources within the Resource Manager scope of that assignment. Subscopes can be excluded, if necessary. For more information, see Scope in Azure Policy.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Policy management groups resource governance documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/governance/policy/overview (query 'Azure Policy enforce compliance standards for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+   "title": "Management groups - Cloud Adoption Framework | Microsoft Learn",
+   "snippet": "Use resource tags to query and horizontally navigate across the management group hierarchy. You can use Azure Policy to enforce or append resource tags. Then you can group resources for search needs without having to use a complex management group hierarchy.\n\nCreate a `sandbox` management group so that you can immediately experiment with resources before you move them to production environments. The `sandbox` provides isolation from your development, test, and production environments. [...] Don't assign application teams permissions via RBAC at management group scopes. Instead, assign permissions at the individual subscription or resource group scopes that they require access to. This is normally handled during the subscription vending process. This is not recommended because of over-permissioning and security risks, and added risk from inheritance. Instead, use management groups to assign Azure policies and initiatives that apply to all subscriptions in the management group that [...] Create management groups under your landing zone management group to represent the types of workloads that you host. These groups are based on the security, compliance, connectivity, and feature needs of the workloads. With this grouping structure, you can have a set of Azure policies applied at the management group level. Use this grouping structure for all workloads that require the same security, compliance, connectivity, and feature settings.\n\n`online`\n`corp`\n`local`\n`sandbox`",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Policy management groups resource governance documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups (query 'how to create management groups organize subscriptions for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/service-groups/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/service-groups/overview",
+   "title": "Get started with Service Groups - Azure Governance | Microsoft Learn",
+   "snippet": "Use Service Groups when you need to create different topologies across multiple subscriptions without affecting governance or deployment. Use Management Groups for at-scale high privileged operations such as applying policies and RBAC across subscriptions. Use Resource Groups for managing the deployment and lifecycle of closely related resources. Use Tags for resource level metadata identification.\n\n## Prerequisites [...] | Feature | Service Groups | Management Groups | Resource Groups | Tags |\n ---  --- \n| Purpose | Flexible cross-boundary views and data aggregation | Governance hierarchy and policy inheritance | Resource lifecycle management | Resource level Metadata labeling |\n| Scope | Resources, resource groups, and subscriptions | Subscriptions only | Within a singular subscription | Individual resources | [...] | Scenario | Resource Group | Subscription | Management Group | Service Group | Tags |\n ---  ---  --- |\n| Required inheritance from assignment on scope to each member/descendant resource | Supported | Supported | Supported | Not Supported | Not Supported |\n| Consolidation of resources for reduction of Role Assignments/Policy Assignments | Supported | Supported | Supported | Not Supported | Not Supported\\ |",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Policy management groups resource governance documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-10-15T00:00:00+00:00",
+   "word_count": 1517,
+   "rerank_score": 0.5674818,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Why use Service Groups?",
+    "When to use Service Groups vs. other groupings",
+    "Prerequisites",
+    "Key capabilities",
+    "Example Scenarios",
+    "How it works",
+    "Azure Resource Manager Groupings",
+    "Scenario comparison",
+    "The Root Service Group",
+    "Role Based Access Controls"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Azure Service Groups enable you to create flexible, custom groupings of Azure resources across subscriptions and resource groups without changing the existing resource hierarchy. Use them to build virtual folders of resources for specific teams, projects, or workloads, giving each group its own view with minimal permissions. Service Groups are ideal for scenarios that require cross-boundary grouping, low privileged permissions, and aggregations of data across resources. By using these features, teams can create tailored resource collections that align with operational, organizational, or persona-based needs. This article provides an overview of Service Groups, scenarios for using them, and important facts. Important Azure Service Groups is currently in public preview. See the Supplemental Terms of Use for Microsoft Azure Previews for legal terms that apply to Azure features that are in beta, preview, or otherwise not yet released into general availability. Why use Service Groups? Service Groups solve a common challenge: your Azure resource hierarchy (Management Groups \u2192 Subscriptions \u2192 Resource Groups) may not reflect how your teams actually work. For example: - A platform team needs to see all networking resources across dozens of subscriptions. - A project lead wants a single dashboard for resources spanning production, staging, and development environments. - An application engineer needs to track a set of resources for lifecycle and management. With Service Groups, you can create these views without"
+  },
+  {
+   "index": 56,
+   "url": "https://learn.microsoft.com/en-us/azure/governance",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance",
+   "title": "Azure governance documentation | Microsoft Learn",
+   "snippet": "Overview\n\nGovernance overview\n\n# Azure governance documentation\n\nGet the most advanced set of governance capabilities of any major cloud provider.\n\nArchitecture\n\nGovernance in the Cloud Adoption Framework\n\n## Components and Services\n\n### Azure Management Groups\n\n### Azure Service Groups\n\n### Azure Blueprints\n\n### Azure Resource Graph\n\n### Cost Management\n\n## Samples\n\nPolicy definitions, compliance blueprints, resource queries and more\n\n## Developer Resources\n\n### Azure Policy",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Policy management groups resource governance documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34528238,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 47, score 0.345"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/scope",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/scope",
+   "title": "Understand scope in Azure Policy - Azure Policy | Microsoft Learn",
+   "snippet": "The location should be the resource container shared by all resources you want to use the policy definition on exist. This resource container is typically a management group near the root management group.\n\n## Assignment scopes\n\nAn assignment has several properties that set a scope. The use of these properties determines which resource for Azure Policy to evaluate and which resources count toward compliance. These properties map to the following concepts: [...] Subscription: The subscription where policy is defined and resources within that subscription can be assigned the policy definition.\n Management group: The management group where the policy is defined and resources within child management groups and child subscriptions can be assigned the policy definition. If you plan to apply the policy definition to several subscriptions, the location must be a management group that contains each subscription. [...] ## Next steps\n\n Learn about the policy definition structure.\n Understand how to programmatically create policies.\n Learn how to get compliance data.\n Learn how to remediate non-compliant resources.\n Learn more about how to Organize your resources with Azure management groups.\n\n## Feedback\n\nWas this page helpful?\n\nNo \n\nNeed help with this topic?\n\nWant to try using Ask Learn to clarify or guide you through this topic?\n\n## Additional resources\n\n Last updated on  2025-03-04",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Policy management groups resource governance documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42105237,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 47, score 0.421"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-basics",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-basics",
+   "title": "Details of Azure Policy definition structure basics - Azure Policy | Microsoft Learn",
+   "snippet": "Subscription - Only resources within that subscription can be assigned the policy definition.\n Management group - Only resources within child management groups and child subscriptions can be assigned the policy definition. If you plan to apply the policy definition to several subscriptions, the location must be a management group that contains each subscription.\n\nFor more information, see Understand scope in Azure Policy.\n\n## Next steps [...] ## Next steps\n\n For more information about policy definition structure, go to parameters, policy rule, and alias.\n For initiatives, go to initiative definition structure.\n Review examples at Azure Policy samples.\n Review Understanding policy effects.\n Understand how to programmatically create policies.\n Learn how to get compliance data.\n Learn how to remediate non-compliant resources.\n Review what a management group is with Organize your resources with Azure management groups.\n\n## Feedback [...] By using policy assignments, you can control costs and manage your resources. For example, you can specify that only certain types of virtual machines are allowed. Or, you can require that resources have a particular tag. Assignments at a scope apply to all resources at that scope and below. If a policy assignment is applied to a resource group, it's applicable to all the resources in that resource group.\n\nYou use JSON to create a policy definition that contains elements for:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Policy management groups resource governance documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.48484412,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 47, score 0.485"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-policy-rule",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-policy-rule",
+   "title": "Details of the policy definition structure policy rules - Azure Policy | Microsoft Learn",
+   "snippet": "## Next steps\n\n For more information about policy definition structure, go to basics, parameters, and alias.\n For initiatives, go to initiative definition structure.\n Review examples at Azure Policy samples.\n Review Understanding policy effects.\n Understand how to programmatically create policies.\n Learn how to get compliance data.\n Learn how to remediate non-compliant resources.\n Review what a management group is with Organize your resources with Azure management groups.\n\n## Feedback [...] This policy rule example uses the `resourceGroup` resource function to get the `name` property, combined with the `concat` array and object function to build a `like` condition that enforces the resource name to start with the resource group name.\n\n```\n{ \"if\": { \"not\": { \"field\": \"name\", \"like\": \"[concat(resourceGroup().name,'')]\" } }, \"then\": { \"effect\": \"deny\" } } \n```\n\n## Policy rule limits\n\n### Limits enforced during authoring [...] ### Value examples\n\nThis policy rule example uses `value` to compare the result of the `resourceGroup()` function and the returned `name` property to a `like` condition of `netrg`. The rule denies any resource not of the `Microsoft.Network/` `type` in any resource group whose name ends in `netrg`.\n\n```\n{ \"if\": { \"allOf\": [ { \"value\": \"[resourceGroup().name]\", \"like\": \"netrg\" }, { \"field\": \"type\", \"notLike\": \"Microsoft.Network/\" } ] }, \"then\": { \"effect\": \"deny\" } } \n```",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Policy management groups resource governance documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3284653,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 47, score 0.328"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+   "url": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+   "rank": 1,
+   "final_score": 0.6239,
+   "score_parts": {
+    "rerank": 0.1739,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/service-groups/overview",
+   "url": "https://learn.microsoft.com/en-us/azure/governance/service-groups/overview",
+   "rank": 2,
+   "final_score": 0.6202,
+   "score_parts": {
+    "rerank": 0.1702,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-16-how-to-organize-azure-subscriptions-and-management-groups-for-enterprise-governance/view",
+   "url": "https://oneuptime.com/blog/post/2026-02-16-how-to-organize-azure-subscriptions-and-management-groups-for-enterprise-governance/view",
+   "rank": 3,
+   "final_score": 0.5177,
+   "score_parts": {
+    "rerank": 0.2077,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://examcollection.com/blog/az-104-azure-governance-policy-locks-budgets",
+   "url": "https://www.examcollection.com/blog/az-104-azure-governance-policy-locks-budgets",
+   "rank": 4,
+   "final_score": 0.5122,
+   "score_parts": {
+    "rerank": 0.2022,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.azure.cn/en-us/governance/management-groups/create-management-group-portal",
+   "url": "https://docs.azure.cn/en-us/governance/management-groups/create-management-group-portal",
+   "rank": 5,
+   "final_score": 0.4909,
+   "score_parts": {
+    "rerank": 0.1809,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://blog.atozazure.com/atozazure-management-groups",
+   "url": "https://blog.atozazure.com/atozazure-management-groups",
+   "rank": 6,
+   "final_score": 0.4851,
+   "score_parts": {
+    "rerank": 0.1751,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://redfoxsec.com/blog/azure-management-groups-subscriptions-and-resource-groups-explained",
+   "url": "https://www.redfoxsec.com/blog/azure-management-groups-subscriptions-and-resource-groups-explained",
+   "rank": 7,
+   "final_score": 0.4838,
+   "score_parts": {
+    "rerank": 0.1738,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://apps4rent.com/blog/azure-management-groups",
+   "url": "https://www.apps4rent.com/blog/azure-management-groups",
+   "rank": 8,
+   "final_score": 0.473,
+   "score_parts": {
+    "rerank": 0.163,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "objectives not covered: Enforce standards with Azure Policy; Organize subscriptions with management groups; Use resource locks, tags and budgets"
+ ],
+ "retrieval_errors": []
+}

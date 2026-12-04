@@ -1,0 +1,2089 @@
+{
+ "case": "aws-saa-data-security-intermediate",
+ "variant": "baseline",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "bfa315c8-a7da-421a-b571-3d8b5015f247",
+  "input": {
+   "certification_id": 1,
+   "certification_slug": "aws-saa-c03",
+   "certification_name": "AWS Certified Solutions Architect - Associate (SAA-C03)",
+   "exam_domain_id": 3,
+   "exam_domain_name": "Determine appropriate data security controls",
+   "learning_objectives": [
+    "Encrypt data at rest with AWS KMS keys",
+    "Encrypt data in transit with TLS and AWS Certificate Manager",
+    "Protect S3 data with bucket policies, Block Public Access and Object Lock"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "completed",
+  "started_at": "2026-12-03T04:35:48.370762Z",
+  "finished_at": "2026-12-03T04:36:04.195699Z",
+  "queries": [
+   {
+    "text": "AWS KMS encrypt data at rest tutorial tutorial",
+    "intent": "how_to"
+   },
+   {
+    "text": "TLS encryption in transit AWS Certificate Manager tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "S3 bucket policies Block Public Access Object Lock tutorial",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "common mistakes AWS data encryption KMS ACM tutorial",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "S3 security configuration hands on lab tutorial",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "AWS KMS encryption data at rest official documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 54,
+   "after_rerank": 15,
+   "after_fetch": 10,
+   "after_extract": 9,
+   "after_near_dup": 9,
+   "after_judge": 9,
+   "selected": 8
+  },
+  "rejections": {
+   "https://builder.aws.com/content/3KUqlHngj6cAk31pqtM4oMKaHx7/how-to-implement-aws-kms-encryption-at-rest-explained-2026-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 54, score 0.411"
+   },
+   "https://www.youtube.com/watch?v=-ETLWaI0wPE": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=TS0UhSfzy_4": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://aws.plainenglish.io/a-beginners-hands-on-guide-to-controlling-encryption-with-aws-kms-1721eb136d1c": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 54, score 0.384"
+   },
+   "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 54, score 0.289"
+   },
+   "https://www.coursesidekick.com/information-systems/1140382": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://medium.com/@rohnux_26/encryption-of-data-using-aws-kms-b9f71f77696c": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 54, score 0.409"
+   },
+   "https://aws.amazon.com/kms": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 54, score 0.332"
+   },
+   "https://mariadb.com/docs/server/security/encryption/data-at-rest-encryption/key-management-and-encryption-plugins/aws-key-management-encryption-plugin-setup-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 52 of 54, score 0.158"
+   },
+   "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 54, score 0.322"
+   },
+   "https://grasp.study/courses/90e2588c-99a8-4964-a3f3-655f00e21070/modules/10fcba82-0f6f-4a58-9883-06e95a598e55/lessons/7493f213-8253-4169-8977-2e454b8cb0e6": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 54, score 0.423"
+   },
+   "https://docs.aws.amazon.com/acm/latest/userguide/data-protection.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.623; already 2 from docs.aws.amazon.com"
+   },
+   "https://aws.amazon.com/blogs/big-data/encrypt-data-in-transit-using-a-tls-custom-certificate-provider-with-amazon-emr": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 54, score 0.352"
+   },
+   "https://www.youtube.com/watch?v=yff-eDwizKI": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/in-transit-encryption.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 54, score 0.368"
+   },
+   "https://docs.aws.amazon.com/memorydb/latest/devguide/in-transit-encryption.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 54, score 0.257"
+   },
+   "https://medium.com/@reach2shristi.81/usage-of-ssl-tls-in-aws-a459217ef9e4": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://nhimg.org/amazon-s3-security-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 54, score 0.403"
+   },
+   "https://repost.aws/questions/QUPKYOp6dZS-GDAtT84cbUjg/s3-is-public-access-possible-when-block-all-public-access-is-on-and-object-ownership-is-bucket-owner-enforced": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 54, score 0.172"
+   },
+   "https://medium.com/@dp.manakal82/securing-your-aws-s3-buckets-a-hands-on-guide-part-1-1588894a01be": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 54, score 0.220"
+   },
+   "https://www.fogsecurity.io/blog/the-complete-guide-to-ransomware-protection-in-s3-and-kms": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 54, score 0.362"
+   },
+   "https://www.trendmicro.com/en_us/research/22/c/best-practices-s3-buckets-security-configurations.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 54, score 0.368"
+   },
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 54, score 0.368"
+   },
+   "https://www.cloudvectra.com/blog/amazon-s3-security": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 54, score 0.427"
+   },
+   "https://www.cloudquery.io/blog/find-publicly-accessible-s3-buckets-aws": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 54, score 0.261"
+   },
+   "https://awsinpractice.itassist.com/study-group/aws-certified-solutions-architect-associate/domain-1-design-secure-architectures/task-statement-1.3-determine-appropriate-data-security-controls/rotating-encryption-keys-and-renewing-certificates-1": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 54, score 0.213"
+   },
+   "https://medium.com/@mdathakhan/day-14-security-best-practices-encryption-kms-and-shared-responsibility-b7f49581683e": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 54, score 0.329"
+   },
+   "https://www.encryptionconsulting.com/aws-certificate-manager-acm-best-practices": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 54, score 0.429"
+   },
+   "https://projector-video-pdf-converter.datacamp.com/46364/chapter3.pdf": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "https://aws.plainenglish.io/how-to-secure-aws-systems-manager-session-manager-with-aws-kms-encryption-20a16ef2d91b": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 54, score 0.293"
+   },
+   "https://aws.amazon.com/kms/faqs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 54, score 0.318"
+   },
+   "https://www.devoteam.com/expert-view/complete-guide-to-aws-security": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://preporato.com/study-guide/solutions-architect-associate/module-1/topic-1-3/1-3-3": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "https://cybr.com/hands-on-labs/s3": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 54, score 0.203"
+   },
+   "https://www.pluralsight.com/resources/blog/cloud/intro-to-amazon-s3-the-aws-hands-on-labs-playlist": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 54, score 0.230"
+   },
+   "https://pwnedlabs.io/blog/testing-s3-bucket-security": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 54, score 0.389"
+   },
+   "https://aws.plainenglish.io/beyond-the-bucket-a-hands-on-guide-to-secure-s3-architectures-55dac8536dd0": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 54, score 0.220"
+   },
+   "https://blog.securelayer7.net/hands-on-aws-s3-bucket-vulnerabilities": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 53 of 54, score 0.133"
+   },
+   "https://github.com/f5devcentral/S3--EMEA-AI-Trainings--101-Hands-on-Lab": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 54 of 54, score 0.073"
+   },
+   "https://medium.com/@willygichohim/week-4-s3-security-practices-84caaed988ac": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 54, score 0.336"
+   },
+   "https://www.youtube.com/watch?v=7JiKU7ThVQ4": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 54, score 0.269"
+   },
+   "https://www.youtube.com/watch?v=Pefmh4UfvKA": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://docs.aws.amazon.com/singlesignon/latest/userguide/encryption-at-rest.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 54, score 0.327"
+   },
+   "https://aws.amazon.com/documentation-overview/kms": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 54, score 0.384"
+   },
+   "https://docs.aws.amazon.com/network-firewall/latest/developerguide/kms-encryption-at-rest.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 54, score 0.403"
+   },
+   "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/encryption-at-rest.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 54, score 0.328"
+   },
+   "https://aws.amazon.com/blogs/aws/amazon-rds-update-data-at-rest-encryption-using-aws-kms-keys": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 54, score 0.430"
+   },
+   "https://docs.aws.amazon.com/documentdb/latest/devguide/encryption-at-rest.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 54, score 0.343"
+   },
+   "https://aws.amazon.com/blogs/aws/aws-iam-identity-center-now-supports-customer-managed-kms-keys-for-encryption-at-rest": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 54, score 0.273"
+   }
+  },
+  "selected_urls": [
+   "https://dev.to/aws-builders/determine-appropriate-data-security-controls-3e45",
+   "https://docs.aws.amazon.com/kms/latest/developerguide/data-protection.html",
+   "https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/encrypt-data-at-rest.html",
+   "https://sailor.sh/blog/aws-security-specialty-acm-private-ca-certificate-management",
+   "https://www.mindmeshacademy.com/certifications/aws/aws-certified-cloudops-engineer-associate/study-guide/5-2-2-encryption-in-transit-acm-and-tls-certificate-management",
+   "https://www.h2kinfosys.com/blog/aws-encryption-key-management",
+   "https://dev.to/s3cloudhub/secure-your-aws-applications-with-ssltls-encryption-2kcl",
+   "https://cloudian.com/blog/s3-buckets-accessing-managing-and-securing-your-buckets"
+  ],
+  "unmet_constraints": [],
+  "llm_input_tokens": 40394,
+  "llm_output_tokens": 2086,
+  "search_calls": 6,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.14751820000000002,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://builder.aws.com/content/3KUqlHngj6cAk31pqtM4oMKaHx7/how-to-implement-aws-kms-encryption-at-rest-explained-2026-guide",
+   "url_canonical": "https://builder.aws.com/content/3KUqlHngj6cAk31pqtM4oMKaHx7/how-to-implement-aws-kms-encryption-at-rest-explained-2026-guide",
+   "title": "How to Implement AWS KMS: Encryption at Rest Explained (2026 Guide) | AWS Builder Center",
+   "snippet": "A bucket's default encryption setting does not prevent a caller from requesting another supported encryption configuration.\n\nTo require a particular customer managed KMS key, you can add explicit Deny conditions to the bucket policy.\n\nFor this tutorial, we'll enforce two rules:\n\n1. Every  `PutObject` request must explicitly specify  `aws:kms`.\n\n<!--THE END-->\n\n1. Every upload must explicitly provide the required=\"true\" customer managed KMS key ARN.\n\nCreate [...] The next part is controlling who can decrypt it.\n\nThat's where AWS Key Management Service (AWS KMS) comes in.\n\nIn this practical guide, you'll learn how to implement AWS KMS encryption at rest using Amazon S3, secure KMS keys with IAM and key policies, enforce encryption, troubleshoot errors, monitor operations, and automate the setup with Terraform.\n\nWe'll also cover real pricing, cleanup, and when SSE-KMS isn't the right choice.\n\nLet's build it.\n\n\ufeff [...] Without key-policy authorization or delegation, an IAM Allow statement alone might accomplish nothing.\n\n### Step 3: Create a key alias\n\n`aws kms create-alias \\ --alias-name alias/s3-app-data \\ --target-key-id \"$KMS_KEY_ARN\" \\ --region \"$AWS_REGION\"`\n\nAliases make keys easier to identify.\n\nUse the full key ARN in your encryption configuration, especially when cross-account access is involved.\n\n### Step 4: Enable automatic rotation",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "AWS KMS encrypt data at rest tutorial tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4106623,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 54, score 0.411"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://www.youtube.com/watch?v=-ETLWaI0wPE",
+   "url_canonical": "https://youtube.com/watch?v=-ETLWaI0wPE",
+   "title": "Encrypting Data at Rest by Using AWS\u00a0KMS and Auditing Key Usage with AWS CloudTrail",
+   "snippet": "00:00 - Intro\n01:02 - Launch an EC2 instance with an unencrypted root EBS volume attached.\n03:51 - Create an AWS KMS key\n05:58 - Monitor AWS KMS activity by using AWS CloudTrail\n08:14 - Encrypt the root volume of an existing EC2 instance\n15:43 - Disable the encryption key and observe the effects [...] ### Chapters\n[0:00] Intro\n[1:02] Launch an EC2 instance with an unencrypted root EBS volume attached.\n[3:51] Create an AWS KMS key\n[5:58] Monitor AWS KMS activity by using AWS CloudTrail\n[8:14] Encrypt the root volume of an existing EC2 instance\n[15:43] Disable the encryption key and observe the effects [...] ### Transcript\n[0:00] welcome this demonstration is brought to you by digital Den in this demonstration you will use the\n[0:08] AWS Key Management Service to encrypt data at rest you will create an AWS KMS key and use\n[0:16] it to encrypt Amazon elastic Block store volumes you will also see how AWS cloudtrail provides an audit log of AWS\n[0:23] KMS key usage and how disabling the key effects data access after completing this demo you should be able to",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS KMS encrypt data at rest tutorial tutorial",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://www.youtube.com/watch?v=TS0UhSfzy_4",
+   "url_canonical": "https://youtube.com/watch?v=TS0UhSfzy_4",
+   "title": "AWS KMS Tutorial for Beginners | Encryption, Keys, & Secrets Explained",
+   "snippet": "\ud83d\udcda What You\u2019ll Learn:\n\ud83d\udd10 What AWS KMS is and why encryption matters\n\ud83d\udddd\ufe0f KMS key types: AWS Managed, Customer Managed, and AWS Owned\n\u26a1 Symmetric vs Asymmetric keys explained\n\ud83d\udce6 Envelope encryption: How KMS encrypts data behind the scenes\n\u2705 Key policies, permissions, administrators vs users\n\ud83d\udd17 Using KMS with S3, EBS, RDS, Lambda, and Parameter Store\n\ud83d\udd04 Key rotation & lifecycle best practices\n\ud83d\udcb0 Cost optimization (API call costs, caching, choosing the right key type) [...] # AWS KMS Tutorial for Beginners | Encryption, Keys, & Secrets Explained\n## Channel: DheerajTechInsight (verified)\n142K subscribers\n114 likes\n\n### Description\n8,449 views\nPosted: 2025-11-24\nLearn AWS Key Management Service (KMS) in this beginner-friendly tutorial.\nWe break down how KMS creates, stores, and secures encryption keys across AWS \u2014 and how it protects your data at rest and in transit. [...] [2:04] data at rest meaning any stored data on the disk like databases, S3\n[2:10] buckets and EBS volumes. Even if someone gains access to the storage, they can't read the data without the key. It also\n[2:19] protects data in transit which is the data moving between services across the AWS network that you have. AWS handles\n[2:28] this using TLS and SSL keeping your traffic secure from interception. Many industries also have strict compliant",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS KMS encrypt data at rest tutorial tutorial",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://aws.plainenglish.io/a-beginners-hands-on-guide-to-controlling-encryption-with-aws-kms-1721eb136d1c",
+   "url_canonical": "https://aws.plainenglish.io/a-beginners-hands-on-guide-to-controlling-encryption-with-aws-kms-1721eb136d1c",
+   "title": "Medium",
+   "snippet": "I went to the S3 console, selected a bucket, and navigated to its Properties tab. Under Default encryption, I clicked \u201cEdit.\u201d Here, I selected AWS Key Management Service key (SSE-KMS) and chose my `MyFirstCMK` from the dropdown list.\n\nAfter saving the changes, any new file uploaded to this bucket would now be automatically encrypted at rest using my custom key. This is a powerful, \u201cset it and forget it\u201d way to enforce data protection policies. [...] ### Step 2: Encrypt and Decrypt a File\n\nFirst, I created a simple text file with a secret message.\n\nBash\n\n`echo \"This is my secret message\" > secret.txt`\n\nNext, I used the `aws kms encrypt` command, referencing my key by its alias, to encrypt the file. The command outputs a `CiphertextBlob`, which is the encrypted version of my file's content.\n\nBash\n\n`aws kms encrypt --key-id alias/MyFirstCMK --plaintext fileb://secret.txt --output text --query CiphertextBlob > encrypted.txt` [...] # A Beginner\u2019s Hands-On Guide to Controlling Encryption with AWS KMS\n\nAashishChaudhari\n\nA step-by-step diary of creating a custom key, encrypting files, securing an S3 bucket, and auditing key usage.\n\nWhen you store data in AWS, you\u2019re placing trust in their security, which is excellent by default. But for sensitive information, you might want an extra layer of control\u2014the ability to manage the encryption keys yourself. This is where AWS Key Management Service (KMS) becomes essential.",
+   "domain": "aws.plainenglish.io",
+   "source": "web_search",
+   "query": "AWS KMS encrypt data at rest tutorial tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38415,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 54, score 0.384"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html",
+   "url_canonical": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html",
+   "title": "Encryption of data at rest for Amazon OpenSearch Service - Amazon OpenSearch Service",
+   "snippet": "Under Encryption, select Enable encryption of data at\nrest.\n\nChoose an AWS KMS key to use, then choose Save changes.\n\nYou can also enable encryption through the configuration API. The following request\nenables encryption of data at rest on an existing domain:\n\n`{\n\"ClusterConfig\":{\n\"EncryptionAtRestOptions\":{\n\"Enabled\": true,\n\"KmsKeyId\":\"arn:aws:kms:us-east-1:123456789012:alias/my-key\"\n}\n}\n}`\n\n## Disabled or deleted KMS key [...] For more information, see Key policies in AWS KMS in the AWS Key Management Service Developer Guide.\n\n## Enabling encryption of data at rest\n\nEncryption of data at rest on new domains requires either OpenSearch or Elasticsearch 5.1\nor later. Enabling it on existing domains requires either OpenSearch or Elasticsearch 6.7 or\nlater.\n\n###### To enable encryption of data at rest (console)\n\nOpen the domain in the AWS console, then choose Actions and\nEdit security configuration. [...] OpenSearch Service supports only symmetric encryption KMS keys, not asymmetric ones. To learn how to\ncreate symmetric keys, see Create a KMS key in the\nAWS Key Management Service Developer Guide.\n\nRegardless of whether encryption at rest is enabled, all domains automatically encrypt\ncustom packages using AES-256 and OpenSearch Service-managed\nkeys.\n\n## Permissions",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS KMS encrypt data at rest tutorial tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28944245,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 54, score 0.289"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://www.coursesidekick.com/information-systems/1140382",
+   "url_canonical": "https://coursesidekick.com/information-systems/1140382",
+   "title": "Encrypting Data at Rest with AWS KMS: Lab Guide for INFO8855",
+   "snippet": "T able of Contents Lab 3 - Encrypting Data at Rest by Using AWS KMS at AWS Academy Part 1 Description Preparation Observations Task 1: Create an AWS KMS key",
+   "domain": "coursesidekick.com",
+   "source": "web_search",
+   "query": "AWS KMS encrypt data at rest tutorial tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47928494,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://medium.com/@rohnux_26/encryption-of-data-using-aws-kms-b9f71f77696c",
+   "url_canonical": "https://medium.com/@rohnux_26/encryption-of-data-using-aws-kms-b9f71f77696c",
+   "title": "Medium",
+   "snippet": "In this we have created an Encrypted AWS EBS volume using our Customer Managed KMS Key. By default, Amazon EBS uses the AWS managed CMK (aws/ebs) for the encryption of EBS volume in your account.\n\nWhen you attach an encrypted Amazon EBS volume to an EC2 instance the following types of data are encrypted:\n\n- Data at rest inside the volume\n- All data moving between the volume and the instance\n- All snapshots created from the volume\n- All volumes created from those snapshots [...] # Encryption of Data using AWS KMS\n\nRohan Gupta\n\nAWS Key Management System (KMS) is the encryption and key management service used in the AWS cloud. It performs cryptographic operations on sensitive data. With KMS, it\u2019s easy to create, delete, store, manage and control the encryption keys which are used to protect the data stored across the AWS services like EBS, EFS, S3, Redshift and Secret Manager.\n\n## KMS Features [...] Master Key : It is also known as Customer Master Key(CMK). It is used to generate encrypted data key so that encrypted key can be securely stored by your service. However, the maximum size of data that can be encrypted using the master key is 4KB. CMK is created within the KMS and cannot leave the KMS console unencrypted. AWS KMS also supports multi-Region CMKs, which let you encrypt the data in one AWS Region and decrypt it in a different AWS Region.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "AWS KMS encrypt data at rest tutorial tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40853685,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 54, score 0.409"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://aws.amazon.com/kms",
+   "url_canonical": "https://aws.amazon.com/kms",
+   "title": "Encryption Cryptography Signing - AWS Key Management Service - AWS",
+   "snippet": "Use AWS KMS to encrypt data across your AWS workloads, digitally sign data, encrypt within your applications using AWS Encryption SDK, and generate and verify message authentication codes (MACs). To watch in your local language, select this video, choose the settings icon, and pick your preferred subtitle option.\n\nMissing alt text value\n\n## Use cases\n\nActivate server-side encryption with AWS KMS using KMS keys that you control and manage.\n\nLearn more about AWS service integration [...] AWS Key Management Service\n\n Overview\n Features\n Pricing\n Getting Started\n Resources\n FAQs\n\n# AWS Key Management Service\n\nCreate and control keys used to encrypt or digitally sign your data\n\nGet started with AWS KMS\n\n## Benefits\n\nCentrally manage keys and define policies across integrated services and applications from a single point.\n\nEncrypt data within your applications with the AWS Encryption SDK data encryption library. [...] Use the AWS Encryption SDK to securely handle cryptographic operations in your applications.\n\nLearn more about the AWS Encryption SDK\n\nProtect signing operations with AWS KMS using asymmetric KMS keys.\n\nLearn more about secure data signing\n\nUse the AWS Database Encryption SDK to easily encrypt and securely search sensitive records in your databases.\n\nLearn more about the AWS Database Encryption SDK\n\n## How to get started\n\n### Learn more about AWS KMS\n\nExplore the AWS KMS developer guide",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS KMS encrypt data at rest tutorial tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33222425,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 54, score 0.332"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://mariadb.com/docs/server/security/encryption/data-at-rest-encryption/key-management-and-encryption-plugins/aws-key-management-encryption-plugin-setup-guide",
+   "url_canonical": "https://mariadb.com/docs/server/security/encryption/data-at-rest-encryption/key-management-and-encryption-plugins/aws-key-management-encryption-plugin-setup-guide",
+   "title": "Amazon Web Services (AWS) Key Management Service (KMS) Encryption Plugin Setup Guide | Server | MariaDB Documentation",
+   "snippet": "For maximum security, you should start from an empty datadir and run mariadb-install-db after configuring encryption. Then you should re-import your data so that it is fully encrypted. Use `sudo` to run `mariadb-install-db` so that it finds your credentials file:\n\n## Create Encrypted Tables [...] Note the several lines of output that refer explicitly to the \"AWS KMS plugin\". You can see that the plugin generates a \"datakey\", loads that data key, and then later generates and loads a second data key. The 2nd data key is used to encrypt temporary files and temporary tables.\n\nYou can see the encrypted keys stored on-disk in the datadir:\n\nNote that those keys are not useful alone. They are encrypted. When MariaDB starts up, the AWS KMS plugin decrypts those keys by interacting with AWS KMS. [...] ## Overview\n\nMariaDB contains a robust, full instance, at-rest encryption. This feature uses a flexible plugin interface to allow actual encryption to be done using a key management approach that meets the customer's needs. MariaDB Server includes a plugin that uses the Amazon Web Services (AWS) Key Management Service (KMS) to facilitate separation of responsibilities and remote logging & auditing of key access requests.",
+   "domain": "mariadb.com",
+   "source": "web_search",
+   "query": "AWS KMS encrypt data at rest tutorial tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15792774,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 52 of 54, score 0.158"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+   "url_canonical": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+   "title": "AWS Key Management Service - AWS Key Management Service",
+   "snippet": "When you encrypt data, you need to protect your encryption key. If you encrypt your key, you need to protect its encryption key. Eventually, you must protect the highest level encryption key (known as a root key) in the hierarchy that protects your data. That's where AWS KMS comes in.\n\nAWS KMS protects your root keys. KMS keys are created, managed, used, and deleted entirely within AWS KMS. They never leave the service unencrypted. To use or manage your KMS keys, you call AWS KMS. [...] # AWS Key Management Service\n\nAWS Key Management Service (AWS KMS) is an AWS managed service that makes it easy for you to create and control the keys used to encrypt and sign your data. The AWS KMS keys that you create in AWS KMS are protected by FIPS 140-3 Security Level 3 validated hardware security modules (HSM)\n\n## Why use AWS KMS? [...] Additionally, you can create and manage key policies in AWS KMS, ensuring that only trusted users have access to KMS keys.\n\n## AWS KMS in AWS Regions\n\nThe AWS Regions in which AWS KMS is supported are listed in AWS Key Management Service Endpoints and Quotas. If an AWS KMS feature is not supported in an AWS Region that AWS KMS supports, the regional difference is described in the topic about the feature.\n\n## AWS KMS pricing",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS KMS encrypt data at rest tutorial tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32174814,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 54, score 0.322"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://sailor.sh/blog/aws-security-specialty-acm-private-ca-certificate-management",
+   "url_canonical": "https://sailor.sh/blog/aws-security-specialty-acm-private-ca-certificate-management",
+   "title": "AWS Certificate Manager & Private CA for the SCS-C02 Exam: Certificate Lifecycle, Validation, Renewal & TLS Termination - Sailor.sh Blog",
+   "snippet": "This guide covers certificate management the way the SCS-C02 tests it: the difference between public and private certificates, how ACM handles validation and automatic renewal (and the one reason renewal silently fails), where TLS terminates across ALB, CloudFront, and API Gateway, why ACM certificates cannot be exported, and when a workload needs AWS Private CA instead. It focuses on encryption in transit and the certificate lifecycle; for encryption at rest with KMS, envelope encryption, and [...] The Data Protection domain of the SCS-C02 is built on two halves: protecting data at rest (KMS, S3 encryption, envelope encryption) and protecting data in transit (TLS, certificates, secure endpoints). Certificate management is the backbone of the in-transit half. Every HTTPS endpoint, every ALB listener on port 443, every CloudFront distribution, and every internal mTLS connection depends on X.509 certificates that must be issued, validated, deployed, rotated, and eventually renewed. The exam [...] Do not overlook a related design point: TLS can terminate at the edge/load balancer and then use separate encryption for the backend hop. For end-to-end encryption you configure HTTPS from the load balancer to the targets as well \u2014 the front-end certificate does not by itself encrypt the internal hop.\n\n## Why ACM Certificates Cannot Be Exported",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "TLS encryption in transit AWS Certificate Manager tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-08-21T00:00:00+00:00",
+   "word_count": 2809,
+   "rerank_score": 0.5232017,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Encrypt data in transit with TLS and AWS Certificate Manager"
+    ],
+    "reason": "A clear, accurate deep dive on ACM and Private CA: DNS vs email validation, renewal failures, TLS termination on ALB/CloudFront/API Gateway, the us-east-1 rule for CloudFront and non-exportable keys. It is written for SCS-C02 but applies directly to the SAA-C03 in-transit objective, while KMS and S3 protection are left to other articles."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Why Certificate Management Matters on the SCS-C02",
+    "Public vs. Private Certificates: The Core Distinction",
+    "How ACM Validation Works: DNS vs. Email",
+    "Automatic Renewal \u2014 and the One Reason It Fails",
+    "TLS Termination: Where the Certificate Lives",
+    "Why ACM Certificates Cannot Be Exported",
+    "When to Use AWS Private CA",
+    "Certificate Management Decision Cheat Sheet",
+    "Common Mistakes on This Topic",
+    "Frequently Asked Questions",
+    "What is the difference between AWS Certificate Manager and AWS Private CA?",
+    "Why did my ACM certificate expire even though ACM auto-renews?",
+    "Which Region must a certificate be in for CloudFront?",
+    "Can I export a certificate from AWS Certificate Manager?",
+    "What is the difference between DNS and email validation in ACM?",
+    "When should I use AWS Private CA instead of ACM public certificates?",
+    "Conclusion and Next Steps"
+   ],
+   "excerpt": "Certificate management is one of those SCS-C02 topics that looks small on the exam blueprint and then shows up in question after question. A scenario describes a public website whose certificate expired at 2 a.m. and asks why automatic renewal failed. Another describes an internal microservices mesh that needs mutual TLS and asks which service issues the certificates. A third asks where TLS should terminate for a CloudFront distribution and which Region the certificate must live in. None of these are hard once you understand how AWS Certificate Manager (ACM) and AWS Private Certificate Authority (Private CA) actually work \u2014 but they trip up candidates who only know \u201cACM gives you free certs.\u201d This guide covers certificate management the way the SCS-C02 tests it: the difference between public and private certificates, how ACM handles validation and automatic renewal (and the one reason renewal silently fails), where TLS terminates across ALB, CloudFront, and API Gateway, why ACM certificates cannot be exported, and when a workload needs AWS Private CA instead. It focuses on encryption in transit and the certificate lifecycle; for encryption at rest with KMS, envelope encryption, and key policies, see the companion KMS and data protection deep dive. If you are still planning your prep, start with the SCS-C02 exam guide for 2026 and the domains explained overview. Why Certificate Management Matters on the SCS-C02 The Data Protection domain of the SCS-C02 is built on two halves: protecting data at rest (KMS, S3 encryption, envelope encryption) and protecting data"
+  },
+  {
+   "index": 11,
+   "url": "https://grasp.study/courses/90e2588c-99a8-4964-a3f3-655f00e21070/modules/10fcba82-0f6f-4a58-9883-06e95a598e55/lessons/7493f213-8253-4169-8977-2e454b8cb0e6",
+   "url_canonical": "https://grasp.study/courses/90e2588c-99a8-4964-a3f3-655f00e21070/modules/10fcba82-0f6f-4a58-9883-06e95a598e55/lessons/7493f213-8253-4169-8977-2e454b8cb0e6",
+   "title": "Secure Web Apps with ACM TLS Certificates | Grasp - grasp.study",
+   "snippet": "Enable encryption in transit for web applications using TLS certificates from AWS Certificate Manager (ACM).",
+   "domain": "grasp.study",
+   "source": "web_search",
+   "query": "TLS encryption in transit AWS Certificate Manager tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4229103,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 54, score 0.423"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://docs.aws.amazon.com/acm/latest/userguide/data-protection.html",
+   "url_canonical": "https://docs.aws.amazon.com/acm/latest/userguide/data-protection.html",
+   "title": "Data protection in AWS Certificate Manager - AWS Certificate Manager",
+   "snippet": "4. Integrated services use the KMS key to decrypt the private key. Then the service uses the certificate and the decrypted (plaintext) private key to establish secure communication channels (SSL/TLS sessions) with its clients.\n5. When the certificate is disassociated from an integrated service, the grant created in step 3 is retired. This means the service can no longer use the KMS key to decrypt the certificate's private key. [...] - Use multi-factor authentication (MFA) with each account.\n- Use SSL/TLS to communicate with AWS resources. We require TLS 1.2 and recommend TLS 1.3.\n- Set up API and user activity logging with AWS CloudTrail. For information about using CloudTrail trails to capture AWS activities, see\n  \n  Working with CloudTrail trails in the AWS CloudTrail User Guide.\n- Use AWS encryption solutions, along with all default security controls within AWS services. [...] 3. When you associate the certificate with a service that is integrated with AWS Certificate Manager, ACM sends the certificate and the encrypted private key to the service. A grant is also created in AWS KMS that allows the service to use the KMS key to decrypt the certificate's private key. For more information about grants, see",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "TLS encryption in transit AWS Certificate Manager tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 720,
+   "rerank_score": 0.57637566,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Encrypt data in transit with TLS and AWS Certificate Manager"
+    ],
+    "reason": "AWS ACM documentation that is mostly boilerplate shared-responsibility text. It also explains how ACM protects certificate private keys with the aws/acm KMS key and grants so integrated services can terminate TLS. This is useful but narrow background on ACM and TLS rather than a full treatment of in-transit encryption."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.623; already 2 from docs.aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Data protection in AWS Certificate Manager",
+    "Security for certificate private keys"
+   ],
+   "excerpt": "Data protection in AWS Certificate Manager The AWS shared responsibility model applies to data protection in AWS Certificate Manager. As described in this model, AWS is responsible for protecting the global infrastructure that runs all of the AWS Cloud. You are responsible for maintaining control over your content that is hosted on this infrastructure. You are also responsible for the security configuration and management tasks for the AWS services that you use. For more information about data privacy, see Data Privacy FAQ. For information about data protection in Europe, see the General Data Protection Regulation (GDPR) Center. For data protection purposes, we recommend that you protect AWS account credentials and set up individual users with AWS IAM Identity Center or AWS Identity and Access Management (IAM). That way, each user is given only the permissions necessary to fulfill their job duties. We also recommend that you secure your data in the following ways: - Use multi-factor authentication (MFA) with each account. - Use SSL/TLS to communicate with AWS resources. We require TLS 1.2 and recommend TLS 1.3. - Set up API and user activity logging with AWS CloudTrail. For information about using CloudTrail trails to capture AWS activities, see Working with CloudTrail trails in the AWS CloudTrail User Guide. - Use AWS encryption solutions, along with all default security controls within AWS services. - Use advanced managed security services such as Amazon Macie, which assists in discovering and securing sensitive data that is stored in Amazon S3. - If you"
+  },
+  {
+   "index": 13,
+   "url": "https://aws.amazon.com/blogs/big-data/encrypt-data-in-transit-using-a-tls-custom-certificate-provider-with-amazon-emr",
+   "url_canonical": "https://aws.amazon.com/blogs/big-data/encrypt-data-in-transit-using-a-tls-custom-certificate-provider-with-amazon-emr",
+   "title": "Encrypt data in transit using a TLS custom certificate provider with Amazon EMR | AWS Big Data Blog",
+   "snippet": "In this example, for the master node, I used a certificate signed by a certificate authority (CA) and wildcard self-signed certificate for slave nodes. Depending on requirements, you can use CA certificates for all nodes or only a self-signed wildcard certificate.\n\n## Implementing in-transit encryption\n\nThis section walks you through all aspects of implementation and configuration for in-transit encryption using a custom certificate provider.\n\n### Create a self-signed wildcard certificate [...] -days \u2013 The number of days for which to certify the certificate.\n\n-subj \u2013 The subject name for a new request.  The CN must match the domain name specified in DHCP that is assigned to the virtual private cloud (VPC). The default is ec2.internal. The \u201c\\\u201d prefix is the wildcard certificate.\n\n-nodes \u2013 Allows you to create a private key without a password, which is without encryption.\n\nFor more information, see req command.\n\n### Upload certificates [...] To upload certificates to the Parameter Store, run the following AWS Command Line Interface (AWS CLI) command for each certificate file, including private keys:\n\n```\naws ssm put-parameter --name  --key-id < KMS key ID> --type SecureString --value file://\n```\n\nThe following are examples of uploaded CA and self-signed certificate files:",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "TLS encryption in transit AWS Certificate Manager tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.35160094,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 54, score 0.352"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://www.youtube.com/watch?v=yff-eDwizKI",
+   "url_canonical": "https://youtube.com/watch?v=yff-eDwizKI",
+   "title": "AWS Certificate Manager - How to Evaluate and Use ECDSA Certificates | Amazon Web Services",
+   "snippet": "a private key is used to decrypt data public key or asymmetric key algorithms are not as computationally efficient as symmetric key algorithms like AES for this reason public key algorithms like RSA are primarily used to exchange secrets between two parties initiating a TLS connection these secrets are then used by both parties to decipher the same symmetric key that actually encrypts the data in transit let's briefly compare the security and performance of these two public key algorithms in [...] hello everyone today I'd like to talk about a feature of adbs certificate manager or ACM ACM is a managed service that lets you provision manage and deploy public and private TLS certificates that you can use to securely encrypt Network traffic now you can request and use elliptic curve digital signature algorithm or ecdsa TLS certificates from ACM prior to the release of this feature you could only request certificates with an RSA 2048 key algorithm from ACM ecdsa certificates could be [...] You can now use AWS Certificate Manager (ACM) to request and use Elliptic Curve Digital Signature Algorithm (ECDSA) P-256 and P-384 Transport Layer Security (TLS) certificates to secure your network traffic. TLS certificates are used to secure network communications and to establish the identity of websites over the internet as well as resources on private networks. ACM lets you easily provision, manage, and deploy public and private TLS certificates.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "TLS encryption in transit AWS Certificate Manager tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/in-transit-encryption.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/in-transit-encryption.html",
+   "title": "ElastiCache in-transit encryption (TLS) - Amazon ElastiCache",
+   "snippet": "ElastiCache provisions a TLS certificate that includes the cluster name for the\nendpoint of each cluster that has in-transit encryption enabled. AWS Certificate Manager records\npublicly trusted TLS certificates in public, append-only\nCertificate Transparency logs. As a result, the name of a cluster with in-transit\nencryption enabled appears in public Certificate Transparency logs. Don't\ninclude confidential or sensitive information in cluster names. For more information [...] Don't include confidential or sensitive information in cluster names. When\nyou enable in-transit encryption, the cluster's TLS certificate includes\nthe cluster name, and AWS Certificate Manager records that certificate in public\nCertificate Transparency logs.\n\n## Further Valkey and Redis OSS options\n\nFor further information on options available for Valkey and Redis OSS, see the following links.\n\nAt-Rest Encryption in ElastiCache\n\nAuthenticating with the Valkey and Redis OSS AUTH command [...] about Certificate Transparency logging, see Certificate\nTransparency logging in the AWS Certificate Manager User\nGuide.",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "TLS encryption in transit AWS Certificate Manager tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36765668,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 54, score 0.368"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://docs.aws.amazon.com/memorydb/latest/devguide/in-transit-encryption.html",
+   "url_canonical": "https://docs.aws.amazon.com/memorydb/latest/devguide/in-transit-encryption.html",
+   "title": "In-transit encryption (TLS) in MemoryDB - Amazon MemoryDB",
+   "snippet": "MemoryDB provisions a TLS certificate that includes the cluster name for every cluster endpoint. AWS Certificate Manager records publicly trusted TLS certificates in public, append-only Certificate Transparency logs. As a result, every MemoryDB cluster name appears in public Certificate Transparency logs. Don't include confidential or sensitive information in cluster names. For more information about Certificate Transparency logging, see Certificate Transparency logging in the AWS Certificate [...] the AWS Certificate Manager User Guide. [...] Encrypted connections\u2014both the server and client connections are Transport Layer Security (TLS) encrypted.\n Encrypted replication\u2014data moving between a primary node and replica nodes is encrypted.\n Server authentication\u2014clients can authenticate that they are connecting to the right server.\n\nFrom 07/20/2023, TLS 1.2 is the minimum supported version for new and existing clusters. Use this link to learn more about TLS 1.2 at AWS.\n\n###### Certificate Transparency logging",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "TLS encryption in transit AWS Certificate Manager tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2568977,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 54, score 0.257"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://medium.com/@reach2shristi.81/usage-of-ssl-tls-in-aws-a459217ef9e4",
+   "url_canonical": "https://medium.com/@reach2shristi.81/usage-of-ssl-tls-in-aws-a459217ef9e4",
+   "title": "Usage of SSL/TLS in AWS",
+   "snippet": "3. Certificate Management: AWS Certificate Manager (ACM) is a service that helps you provision, manage, and deploy SSL/TLS certificates for use with AWS services. It simplifies the process of obtaining and managing SSL/TLS certificates, and it integrates seamlessly with services like CloudFront and ALB. [...] 4. Encryption in Transit: SSL/TLS is crucial for encrypting data transmitted between clients and various AWS services. It ensures that sensitive information remains confidential and protected from unauthorized access during transit. [...] Overall, SSL/TLS is a critical component in AWS to establish secure and encrypted communication channels, protect sensitive data in transit, meet compliance requirements, and ensure the integrity of data exchanged between clients and AWS services.\n\nExample:",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "TLS encryption in transit AWS Certificate Manager tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5501488,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://www.mindmeshacademy.com/certifications/aws/aws-certified-cloudops-engineer-associate/study-guide/5-2-2-encryption-in-transit-acm-and-tls-certificate-management",
+   "url_canonical": "https://mindmeshacademy.com/certifications/aws/aws-certified-cloudops-engineer-associate/study-guide/5-2-2-encryption-in-transit-acm-and-tls-certificate-management",
+   "title": "5.2.2.Encryption in Transit: ACM and TLS Certificate Management",
+   "snippet": "First Principle: Encryption in transit protects data as it moves between systems \u2014 between users and your application, between microservices, and between AWS",
+   "domain": "mindmeshacademy.com",
+   "source": "web_search",
+   "query": "TLS encryption in transit AWS Certificate Manager tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-25T00:00:00+00:00",
+   "word_count": 662,
+   "rerank_score": 0.5232017,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Encrypt data in transit with TLS and AWS Certificate Manager"
+    ],
+    "reason": "A concise, accurate guide to ACM: public vs private certificates, DNS vs email validation, renewal, ALB TLS termination and security policies, end-to-end encryption and export limits. It is written for the CloudOps exam but fits SAA-C03's in-transit objective well. It ends with a reflection question; the other objectives (KMS, S3 protection) are not covered."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "5.2.2. Encryption in Transit: ACM and TLS Certificate Management",
+    "AWS Certificate Manager (ACM):",
+    "Certificate Validation Methods:",
+    "End-to-End Encryption Pattern:"
+   ],
+   "excerpt": "5.2.2. Encryption in Transit: ACM and TLS Certificate Management \ud83d\udca1 First Principle: Encryption in transit protects data as it moves between systems \u2014 between users and your application, between microservices, and between AWS services. TLS (Transport Layer Security) is the protocol; certificates are the mechanism that proves identity and establishes the encrypted channel. The operational challenge is certificate lifecycle management: provisioning, deploying, and rotating certificates before they expire. AWS Certificate Manager (ACM): ACM provisions, manages, and renews SSL/TLS certificates for use with AWS services. Key characteristics: | Feature | Detail | |---|---| | Public certificates | Free; valid for use with ALB, CloudFront, API Gateway, Elastic Beanstalk | | Private certificates | AWS Private CA, formerly ACM Private CA (~$400/month); for internal services | | Auto-renewal | Public certificates renew automatically (no intervention needed if DNS validation) | | Export | A standard public certificate cannot be exported: its private key stays in AWS and it works only with integrated services. An exportable public certificate (chosen when you request it, charged per certificate) can be exported with its private key for EC2, containers or on-premises servers | | Region-specific | Certificates are issued per region; CloudFront requires certs in us-east-1 | Certificate Validation Methods: | Method | How It Works | Best For | |---|---|---| | DNS validation | Add CNAME record to your DNS zone; ACM checks it | Automated renewal; preferred method | | Email validation | Confirmation email to registered domain contacts | When you don't control"
+  },
+  {
+   "index": 19,
+   "url": "https://dev.to/s3cloudhub/secure-your-aws-applications-with-ssltls-encryption-2kcl",
+   "url_canonical": "https://dev.to/s3cloudhub/secure-your-aws-applications-with-ssltls-encryption-2kcl",
+   "title": "Secure Your AWS Applications with SSL/TLS Encryption",
+   "snippet": "One of the most effective ways to safeguard data in transit is through SSL/TLS encryption. This article will guide you through the process of implementing SSL/",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "TLS encryption in transit AWS Certificate Manager tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2024-09-12T00:00:00+00:00",
+   "word_count": 550,
+   "rerank_score": 0.45289946,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Encrypt data in transit with TLS and AWS Certificate Manager"
+    ],
+    "reason": "Short blog post on using ACM certificates on an ELB HTTPS listener, TLS termination and HTTPS redirects. It is correct but thin, with generic steps, no exam-level nuance (e.g. end-to-end encryption, ACM regional limits, CloudFront us-east-1), and promotional links at the end."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "In today\u2019s digital landscape, securing your applications is more critical than ever. One of the most effective ways to safeguard data in transit is through SSL/TLS encryption. This article will guide you through the process of implementing SSL/TLS encryption for your AWS applications to ensure that your data remains protected. Understanding SSL/TLS Encryption SSL (Secure Sockets Layer) and TLS (Transport Layer Security) are cryptographic protocols designed to provide secure communication over a network. While SSL is the older protocol, TLS is its successor and is more secure. Both protocols work by encrypting the data transmitted between a client and a server, preventing unauthorized access and tampering. For a visual walkthrough of the concepts covered in this article, check out my YouTube playlist: Benefits of SSL/TLS Encryption - Data Protection: Encrypts data to protect it from interception and unauthorized access. - Trust and Credibility: Users are more likely to trust and engage with a website or application that uses SSL/TLS, as indicated by the padlock symbol in the browser\u2019s address bar. - Compliance: Many regulatory standards and industry best practices require the use of encryption to protect sensitive data. Implementing SSL/TLS on AWS 1. Obtain an SSL/TLS Certificate The first step in securing your AWS applications is to obtain an SSL/TLS certificate. You can either use AWS Certificate Manager (ACM) to get a certificate or purchase one from a third-party certificate authority (CA). ACM provides a convenient and cost-effective way to manage SSL/TLS certificates within the AWS ecosystem. 2. Attach the"
+  },
+  {
+   "index": 20,
+   "url": "https://nhimg.org/amazon-s3-security-guide",
+   "url_canonical": "https://nhimg.org/amazon-s3-security-guide",
+   "title": "Amazon S3 Security: Block Public Access and Object Lock",
+   "snippet": "| Setting | Effect when true | What it does not do |\n---\n| `BlockPublicAcls` | Rejects `PutBucketAcl`, `PutObjectAcl` and uploads that carry a public ACL | Does not remove existing public ACLs |\n| `IgnorePublicAcls` | S3 ignores every public ACL on the bucket and its objects | Does not stop new public ACLs being written |\n| `BlockPublicPolicy` | Rejects `PutBucketPolicy` (and same-account access point policies) that would allow public access | Does not change an existing public policy | [...] - Turn on all four Block Public Access settings at organisation level and treat any exception as a reviewed, documented decision, because S3 enforces the most restrictive combination of organisation, account, bucket and access point settings.\n- Disable ACLs with Object Ownership set to Bucket owner enforced so that access is decided only by policies (IAM, bucket, VPC endpoint, SCP and RCP), which are far easier to review than per-object ACLs. [...] An S3 request is allowed only when the policy layers that apply to it allow it and none of them denies it. For a request inside one account, either an identity-based policy or the bucket policy can grant access. For a cross-account request, both the caller's identity policy and the bucket policy (or access point policy) must allow it. Guardrail layers such as SCPs, RCPs and VPC endpoint policies never grant anything; they only cap what the other layers can grant. Block Public Access sits across",
+   "domain": "nhimg.org",
+   "source": "web_search",
+   "query": "S3 bucket policies Block Public Access Object Lock tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40260404,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 54, score 0.403"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://cloudian.com/blog/s3-buckets-accessing-managing-and-securing-your-buckets",
+   "url_canonical": "https://cloudian.com/blog/s3-buckets-accessing-managing-and-securing-your-buckets",
+   "title": "S3 Buckets: Accessing, Managing, and Securing Your Buckets",
+   "snippet": "4. Select the AWS Region for the bucket. Select a Region near you to keep latency and cost to a minimum and to address regulatory demands. Keep in mind there are special charges for moving objects outside a region.  \n 5. In Bucket settings for Block Public Access, specify if you want to allow or block access from external networks.  \n 6. You can optionally enable the Object Lock feature in Advanced settings > Object Lock.  \n 7. Select Create bucket.\n\n## What Is S3 Bucket Policy? [...] ## Block Public S3 Buckets at the Organization Level\n\nAssign AWS accounts for public S3 utilization and stop all other S3 buckets from accidentally becoming public by putting in place S3 Block Public Access. Employ Organizations Service control policies (SCPs) to ensure that the Block Public Access setting is not alterable. S3 Block Public Access offers a degree of safety that functions at the level of the account and also on single buckets, encompassing those that you develop in the future. [...] object locking: Enables the object lock feature for a bucket. You may also wish to configure a default period of retention and mode that applies to the latest objects that are uploaded to the bucket.\n\npolicy and ACL (access control list): Both buckets and the objects stored within them are private, unless you specify otherwise. ACL and bucket policies are two ways to grant permissions for an entire bucket.",
+   "domain": "cloudian.com",
+   "source": "web_search",
+   "query": "S3 bucket policies Block Public Access Object Lock tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2024-01-18T00:00:00+00:00",
+   "word_count": 2220,
+   "rerank_score": 0.45188335,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Protect S3 data with bucket policies, Block Public Access and Object Lock"
+    ],
+    "reason": "A vendor blog giving a general S3 overview that briefly covers bucket policies, Block Public Access and Object Lock, with a short security best-practices section. It is mostly basics such as bucket naming, URL formats and subresources, so it is thin and below an intermediate learner, and it ends with Cloudian marketing. The text has some odd wording (\"develop a bucket\"), and its 100-bucket default limit is outdated."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What Is AWS S3 Bucket?",
+    "How to Use an Amazon S3 Bucket",
+    "Tutorial: Creating a Bucket",
+    "What Is S3 Bucket Policy?",
+    "S3 Bucket URLs and Other Methods to Access Your Buckets",
+    "Virtual-Hosted-Style Access",
+    "Path-Style Access",
+    "Accessing a Bucket Via S3 Access Points",
+    "Accessing a Bucket Using S3://",
+    "S3 Bucket Configuration: Understanding Subresources",
+    "Best Practices for Keeping Amazon S3 Buckets Secure",
+    "Block Public S3 Buckets at the Organization Level",
+    "Implement Role-Based Access Control",
+    "Encrypt Your Data",
+    "S3-Compatible Storage On-Premises with Cloudian"
+   ],
+   "excerpt": "What Is AWS S3 Bucket? Amazon Simple Storage Service (Amazon S3) is an object storage solution that provides data availability, performance, security and scalability. Organizations from all industries and of every size may use Amazon S3 storage to safeguard and store any amount of information for a variety of use cases, including websites, data lakes, backup and restore, mobile applications, archives, big data analytics, IoT devices, and enterprise applications. To retain your information in Amazon S3, you use resources called objects and buckets. A bucket is a container that houses objects. An object contains a file and all metadata used to describe the file. To retain an object in Amazon S3, you develop a bucket and upload the object into it. Once the object is within the bucket, you may move it, download it, or open it. When you don\u2019t require the bucket or object any longer, you can discard them to trim back on your resources. How to Use an Amazon S3 Bucket An S3 customer starts by establishing a bucket in the AWS region of their choosing and assigns it a unique name. AWS suggests that customers select regions that are geographically close to them in order to minimize costs and latency. After creating the bucket, the user chooses a storage tier based on the usage requirements for the data\u2014there are various S3 tiers ranging in terms of price, accessibility and redundancy. A single bucket can retain objects from distinct S3 storage tiers. The user may then assign"
+  },
+  {
+   "index": 22,
+   "url": "https://repost.aws/questions/QUPKYOp6dZS-GDAtT84cbUjg/s3-is-public-access-possible-when-block-all-public-access-is-on-and-object-ownership-is-bucket-owner-enforced",
+   "url_canonical": "https://repost.aws/questions/QUPKYOp6dZS-GDAtT84cbUjg/s3-is-public-access-possible-when-block-all-public-access-is-on-and-object-ownership-is-bucket-owner-enforced",
+   "title": "S3: is public access possible when Block all public access is on and object ownership is bucket owner enforced | AWS re:Post",
+   "snippet": "Go to the S3 console and navigate to your bucket\n Click on the \"Permissions\" tab\n Find the \"Block public access\" section and click \"Edit\"\n Uncheck \"Block all public access\" (you may need to uncheck all four individual settings)\n Save the changes\n\n1. After disabling Block Public Access, you can make your objects public by either:\n\nOption A: Adding a bucket policy that grants public read access: [...] This answer has not been reviewed by an expert\n\nYou can still make your objects publicly accessible even after initially setting up your bucket with \"Block all public access\" enabled and \"Bucket owner enforced\" object ownership. You don't need to destroy the bucket and start over.\n\nHere's how to make your objects publicly accessible:\n\n1. First, you need to modify the Block Public Access settings for your bucket: [...] In the \"Permissions\" tab, go to \"Bucket policy\"\n Add a policy similar to this (replace YOUR\\_BUCKET\\_NAME with your actual bucket name):\n\n```\n{ \"Version\": \"2012-10-17\", \"Statement\": [ { \"Sid\": \"PublicReadGetObject\", \"Effect\": \"Allow\", \"Principal\": \"\", \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::YOUR_BUCKET_NAME/\" } ] } \n```",
+   "domain": "repost.aws",
+   "source": "web_search",
+   "query": "S3 bucket policies Block Public Access Object Lock tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.17200519,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 54, score 0.172"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://medium.com/@dp.manakal82/securing-your-aws-s3-buckets-a-hands-on-guide-part-1-1588894a01be",
+   "url_canonical": "https://medium.com/@dp.manakal82/securing-your-aws-s3-buckets-a-hands-on-guide-part-1-1588894a01be",
+   "title": "Medium",
+   "snippet": "1. Go to the S3 console and select your bucket.\n2. In the Permissions tab, scroll to Block Public Access settings.\n3. Click Edit and enable Block all public access.\n4. Save your changes.\n\nThis ensures that no public access is allowed, even if someone mistakenly grants it via policies or ACLs.\n\n## 4. S3 Encryption [...] Often a cause of unintentional data exposure is public access to S3 buckets. Prevent such events using the Block Public Access tool. By default, when you create a bucket, block public access option is ticked. If you wish to change it, you can either do it when creating a bucket or after creating the bucket by following the below steps., [...] In this first part of securing your AWS S3 buckets, we\u2019ve covered the essential access control features, such as bucket policies, ACLs, IAM roles, blocking public access, encryption and object lock. These configurations are critical for protecting your data from unauthorized access and ensuring only trusted users can interact with your S3 resources.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "S3 bucket policies Block Public Access Object Lock tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.529045,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html",
+   "title": "Examples of Amazon S3 bucket policies - Amazon Simple Storage Service",
+   "snippet": "1. Open the Amazon S3 console at\n   \n   \n2. Choose the name of the bucket that you have configured as a static website.\n3. Choose\n   \n   Permissions.\n4. Under\n   \n   Block public access (bucket settings), choose Edit.\n5. Clear\n   \n   Block all public access, and choose Save changes.The Amazon S3 console, showing the block public access bucket settings.\n   \n   Amazon S3 turns off the Block Public Access settings for your bucket. To create a public static website, you might also have to [...] This Allow statement with a condition does not deny access granted through other mechanisms. If your bucket has ACLs enabled or other policies that grant access, principals outside your organization may still be able to access objects. To fully restrict access to only your organization, we recommend using this condition in a Deny statement (see example below), disabling ACLs by setting Object Ownership to \u201cBucket owner enforced\u201d, and enabling S3 Block Public Access. [...] The `public-read` canned ACL allows anyone in the world to view the objects in your bucket. Use caution when granting anonymous access to your Amazon S3 bucket or disabling block public access settings. When you grant anonymous access, anyone in the world can access your bucket. We recommend that you never grant anonymous access to your Amazon S3 bucket unless you specifically need to, such as with static website hosting. If you want to enable block public access settings for static website",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "S3 bucket policies Block Public Access Object Lock tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.22015837,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 54, score 0.220"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://www.fogsecurity.io/blog/the-complete-guide-to-ransomware-protection-in-s3-and-kms",
+   "url_canonical": "https://fogsecurity.io/blog/the-complete-guide-to-ransomware-protection-in-s3-and-kms",
+   "title": "The Complete Guide to Cloud-Native Ransomware Protection in Amazon S3 and KMS",
+   "snippet": "S3 Block Public Access has 4 settings:\n\n- BlockPublicAcls\n- IgnorePublicAcls\n- BlockPublicPolicy\n- RestrictPublicBuckets\n\nWe recommend setting all 4 to `true`. For more information about those settings, see AWS's documentation.\n\nTo retrieve Block Public Access Settings for an AWS account via CLI:\n\n`aws s3control get-public-access-block \\ --account-id`\n\nTo set Block Public Access Settings for an AWS account via CLI: [...] S3 comes with account and bucket-level settings for Block Public Access. Additionally, Resource Control Policies can be used as an additional layer of security to prevent external (outside your AWS Organization) access to your S3 resources.\n\nWe recommend using both account level settings and resource control policies to prevent public access to S3 data.\n\nAccount Settings: S3 Block Public Access\n\nPermissions Needed: `s3:GetAccountPublicAccessBlock` and `s3:PutAccountPublicAccessBlock` [...] `aws s3control put-public-access-block \\ --account-id \\ --public-access-block-configuration '{\"BlockPublicAcls\": true, \"IgnorePublicAcls\": true, \"BlockPublicPolicy\": true, \"RestrictPublicBuckets\": true}'`",
+   "domain": "fogsecurity.io",
+   "source": "web_search",
+   "query": "S3 bucket policies Block Public Access Object Lock tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3618866,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 54, score 0.362"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://www.trendmicro.com/en_us/research/22/c/best-practices-s3-buckets-security-configurations.html",
+   "url_canonical": "https://trendmicro.com/en_us/research/22/c/best-practices-s3-buckets-security-configurations.html",
+   "title": "10 best practices for S3 bucket security configuration | Trend Micro (US)",
+   "snippet": "For the individual S3 bucket whose objects you must block from public access, you navigate to the bucket, click the Permissions tab, and then click Edit.\n\nLike the account block, the S3 bucket block has four settings that you can enable individually or in bulk. However, in contrast to the account block, Conformity categorizes the threat level as medium because, in the event of a breach, the blast radius is limited to the specific bucket and its object as opposed to all buckets.\n\npermission [...] Conformity can identify whether a block is at the account level and the bucket level. Rule S3-027 is the S3 Block Public Access feature, which can block account-wide public access to current and future S3 buckets, objects, and access points.\n\namazon\n\nThe Block Public Access feature consists of four settings: [...] Rule S3-023 ensures that your S3 buckets have the Object Lock feature enabled to prevent stored objects from deletion during a user-defined period for policy or compliance reasons. Non-compliance is generally a tolerable level of risk, which is why the threat level is low.\n\nYou can only enable an object lock at the creation of a new S3 bucket. After uploading an object, you simply activate either a legal hold or retention on the bucket\u2019s Properties tab, depending on your use case.",
+   "domain": "trendmicro.com",
+   "source": "web_search",
+   "query": "S3 bucket policies Block Public Access Object Lock tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3679292,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 54, score 0.368"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+   "title": "Blocking public access to your Amazon S3 storage - Amazon Simple Storage Service",
+   "snippet": "Public access is granted to buckets and objects through access control lists (ACLs), access point policies, bucket policies, or all. To help ensure that all of your Amazon S3 access points, buckets, and objects have their public access blocked, we recommend that you turn on all four settings for block public access for your account. For organizations managing multiple accounts, consider using organization-level Block Public Access policies for centralized control. Additionally, we recommend [...] To use this setting effectively, we recommend that you apply it at the account level. A bucket policy can allow users to alter a bucket's block public access settings. Therefore, users who have permission to change a bucket policy could insert a policy that allows them to disable the block public access settings for the bucket. If this setting is enabled for the entire account, rather than for a specific bucket, Amazon S3 blocks public policies even if a user alters the bucket policy to disable [...] The Amazon S3 Block Public Access feature provides settings for access points, buckets, accounts, and AWS Organizations to help you manage public access to Amazon S3 resources. By default, new buckets, access points, and objects don't allow public access. However, users can modify bucket policies, access point policies, or object permissions to allow public access. S3 Block Public Access settings override these policies and permissions so that you can limit public access to these resources.",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "S3 bucket policies Block Public Access Object Lock tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3682699,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 54, score 0.368"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://www.cloudvectra.com/blog/amazon-s3-security",
+   "url_canonical": "https://cloudvectra.com/blog/amazon-s3-security",
+   "title": "Amazon S3 Security: Bucket Policies, IAM, Encryption and Common ...",
+   "snippet": "Keep all four Block Public Access settings enabled unless a reviewed delivery requirement demands otherwise. Use Bucket owner enforced Object",
+   "domain": "cloudvectra.com",
+   "source": "web_search",
+   "query": "S3 bucket policies Block Public Access Object Lock tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42691937,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 54, score 0.427"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://www.cloudquery.io/blog/find-publicly-accessible-s3-buckets-aws",
+   "url_canonical": "https://cloudquery.io/blog/find-publicly-accessible-s3-buckets-aws",
+   "title": "Find Public S3 Buckets in AWS | CloudQuery Blog",
+   "snippet": "- Bucket Policies: Define permissions at the bucket level, specifying who can access the bucket and what actions they can take.\n- Grants: Set permissions for specific users or groups, often at the object level.\n- Public Access Blocks: Provide a high-level control to restrict or block public access to buckets, overriding other permissions.\n\n### How can I ensure all my S3 buckets are encrypted? [...] - Review the bucket\u2019s permissions to understand why it\u2019s accessible.\n- Update bucket policies to restrict access.\n- Enable public access blocks to enforce restrictions at a higher level.\n- Notify your team and monitor logs for potential unauthorized access.\n\n## Try CloudQuery yourself\n\nSelf-hosted, open source, and free to start. Or schedule a demo to see the managed version. [...] Grants to AllUsers or AuthenticatedUsers allow broad access to bucket contents:\n\n### Find S3 Buckets with Disabled Public Access Blocks\n\nPublic access blocks prevent accidental exposure. This query finds buckets with these protections disabled:\n\n### How to Find All Publicly Accessible S3 Buckets in Your AWS Account\n\nUse this single query to detect all publicly accessible S3 buckets:\n\n## Beyond Public Access: Other Key S3 Security Queries\n\n### Buckets Without Encryption Enabled",
+   "domain": "cloudquery.io",
+   "source": "web_search",
+   "query": "S3 bucket policies Block Public Access Object Lock tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26106519,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 54, score 0.261"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://awsinpractice.itassist.com/study-group/aws-certified-solutions-architect-associate/domain-1-design-secure-architectures/task-statement-1.3-determine-appropriate-data-security-controls/rotating-encryption-keys-and-renewing-certificates-1",
+   "url_canonical": "https://awsinpractice.itassist.com/study-group/aws-certified-solutions-architect-associate/domain-1-design-secure-architectures/task-statement-1.3-determine-appropriate-data-security-controls/rotating-encryption-keys-and-renewing-certificates-1",
+   "title": "Rotating encryption keys and renewing certificates | AWS In Practice",
+   "snippet": "\u2714 Enable automatic key rotation for AWS-managed keys. \u2714 Manually rotate customer-managed keys annually. \u2714 Monitor KMS key usage using AWS CloudTrail. \u2714 Set up ACM for automatic SSL/TLS certificate renewal. \u2714 Use AWS Secrets Manager for automatic credential rotation.\n\n### \u26a0\ufe0f Common Mistakes & How to Avoid Them\n\nMistake\n\nImpact\n\nSolution\n\nNot rotating encryption keys\n\nIncreased risk of key compromise\n\nEnable key rotation in AWS KMS.\n\nForgetting to renew SSL/TLS certificates [...] This study guide covers: \u2714 Understanding Key Rotation vs. Certificate Renewal \u2714 AWS Services for Managing Keys & Certificates \u2714 How to Rotate Encryption Keys in AWS KMS \u2714 How to Renew SSL/TLS Certificates in ACM \u2714 Best Practices & Common Mistakes \u2714 SecureCart Use Case: Securing Customer Transactions\n\n### \ud83d\udd39 Understanding Key Rotation vs. Certificate Renewal\n\nProcess\n\nPurpose\n\nFrequency\n\nEncryption Key Rotation\n\nReduces risk of key compromise by replacing encryption keys periodically. [...] HTTPS downtime, loss of trust\n\nUse ACM for auto-renewal.\n\nDeleting old keys before re-encrypting data\n\nPermanent data loss\n\nMigrate data before deleting old keys.\n\nNot updating IAM policies after key rotation\n\nApplication failures\n\nUpdate all references to new keys.\n\n### \u2705 Summary",
+   "domain": "awsinpractice.itassist.com",
+   "source": "web_search",
+   "query": "common mistakes AWS data encryption KMS ACM tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21300077,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 54, score 0.213"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://medium.com/@mdathakhan/day-14-security-best-practices-encryption-kms-and-shared-responsibility-b7f49581683e",
+   "url_canonical": "https://medium.com/@mdathakhan/day-14-security-best-practices-encryption-kms-and-shared-responsibility-b7f49581683e",
+   "title": "Day 14 \u2014 Security Best Practices: Encryption, KMS, and Shared Responsibility | by Atha Mohammed | Medium",
+   "snippet": "\u274c Mistakes That Compromise Security\n\n\u201cSSE-S3 is fine for everything\u201d\n\n- Result: No audit trail of who decrypted what, AWS manages keys opaquely\n- Fix: SSE-KMS for sensitive data, customer-managed keys for compliance requirements\n\n\u201cHardcoded credentials in Lambda environment variables\u201d\n\n- Result: Credentials in plaintext, visible in console, no rotation\n- Fix: Secrets Manager or Parameter Store SecureString, runtime retrieval\n\n\u201cNo encryption in transit because \u2018it\u2019s internal\u2019\u201d [...] - Result: Packet sniffing in shared VPC, man-in-the-middle attacks\n- Fix: TLS everywhere (even internal), certificate pinning for sensitive services\n\n\u201cKMS key policy allows all account users\u201d\n\n- Result: Any compromised IAM role can decrypt all data\n- Fix: Specific principals only, encryption context constraints, VPC endpoint conditions\n\n\u201cIgnoring shared responsibility \u2014 \u2018AWS handles security\u2019\u201d [...] - Encrypt everything by default (AWS makes this easy)\n- Use customer-managed keys only for compliance requirements\n- Field-level encryption only for ultra-sensitive fields (SSN, PAN, health records)\n\nTL;DR (Quick Recap)",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "common mistakes AWS data encryption KMS ACM tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32943538,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 54, score 0.329"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://www.encryptionconsulting.com/aws-certificate-manager-acm-best-practices",
+   "url_canonical": "https://encryptionconsulting.com/aws-certificate-manager-acm-best-practices",
+   "title": "AWS Certificate Manager (ACM) - Best Practices",
+   "snippet": "11. Never pin an ACM-managed certificate. Automatic renewal rotates the key pair and will break the pin.\n12. Decide your key-control model up front. Document whether a workload uses native ACM/KMS keys, BYOK, or HYOK in your CP/CPS before you scale past a handful of certificates. [...] - Public certificates are logged to public Certificate Transparency logs \u2014 never put confidential information in a certificate\u2019s domain name.\n- ACM\u2019s native key-control model has no HYOK option. HYOK requires configuring AWS KMS External Key Store separately, and that only covers KMS-protected data, not ACM certificates themselves. [...] 1. Separate AWS accounts or organizational units for production versus test/development certificates, so a compromised test role can never touch a production certificate.\n2. Grant `acm:RequestCertificate`, `acm:DescribeCertificate`, and `acm:ListCertificates` to roles, not individual users, and scope them with resource ARNs where possible.\n3. Deny `kms:CreateGrant` by default, and allow it only when the `kms:EncryptionContext:aws:acm:arn` condition key matches an approved certificate ARN.",
+   "domain": "encryptionconsulting.com",
+   "source": "web_search",
+   "query": "common mistakes AWS data encryption KMS ACM tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.428784,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 54, score 0.429"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://projector-video-pdf-converter.datacamp.com/46364/chapter3.pdf",
+   "url_canonical": "https://projector-video-pdf-converter.datacamp.com/46364/chapter3.pdf",
+   "title": "Data classification, encryption, and AWS KMS",
+   "snippet": "USING DATA STORES IN AWS AWS Secrets Manager and Parameter Store USING DATA STORES IN AWS Dunieski Otano AWS Solutions Architect USING DATA STORES IN AWS The hardcoded password disaster Developer hardcodes database password in code Code pushed to public GitHub repository Attacker finds password in 12 minutes Database wiped, ransom demanded USING DATA STORES IN AWS Why never hardcode secrets Common mistakes Hardcoded in source code Plain text in config files Committed to version control [...] remove sensitive content Example \"Patient has diabetes\" ==> \"Patient has [REDACTED]\" USING DATA STORES IN AWS Implementing masking functions Create utility library mask_national_id(), mask_credit_card(), mask_email(), mask_phone() Apply consistently Before logging, displaying, transmitting Never store masked data Store original encrypted, mask on output USING DATA STORES IN AWS Compliance and testing GDPR requirements Data minimization, purpose limitation HIPAA requirements Minimum necessary [...] Definition Removing or obscuring sensitive data When to sanitize Before logging Before displaying to users Before transmitting to third parties Goal Maintain utility while protecting privacy USING DATA STORES IN AWS Full masking technique Use for Passwords, API keys, tokens Implementation Replace all characters with asterisks Example \"myPassword123\" \u2192 \"\" USING DATA STORES IN AWS Partial masking technique Use for National IDs, credit cards, phone numbers Implementation Show last 4 digits, mask",
+   "domain": "projector-video-pdf-converter.datacamp.com",
+   "source": "web_search",
+   "query": "common mistakes AWS data encryption KMS ACM tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5003668,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://dev.to/aws-builders/determine-appropriate-data-security-controls-3e45",
+   "url_canonical": "https://dev.to/aws-builders/determine-appropriate-data-security-controls-3e45",
+   "title": "Determine Appropriate Data Security Controls - DEV Community",
+   "snippet": "| Scenario | Direction |\n --- |\n| Encrypt at rest with full control | KMS customer-managed key (CMK) |\n| Simple encryption, minimal management | AWS-managed keys (service default) |\n| Encrypt data in transit / manage TLS certs | ACM + TLS listeners (ALB/NLB/CloudFront) |\n| Only certain roles can decrypt | Tight KMS key policy + least privilege |\n| Prevent accidental public S3 exposure | S3 Block Public Access + bucket policy |\n| Keep data for 7 years, no deletion | S3 Object Lock | [...] 1. [ ] Data is classified (public/internal/confidential/regulatory) and controls match sensitivity  \n  \n2. [ ] Data at rest is encrypted (often using KMS, with CMKs when control is required)  \n  \n3. [ ] Data in transit uses TLS, with certificates managed by ACM where applicable  \n  \n4. [ ] KMS key access is least-privilege (key policy + IAM), with separation of duties  \n  \n5. [ ] Backups meet RPO/RTO (snapshots, PITR, AWS Backup) and are tested [...] Common \u201cEncryption At Rest\u201d Mappings:  \n1 S3: SSE-KMS or SSE-S3 depending on requirement  \n2 EBS: encrypted volumes + snapshot encryption  \n3 RDS/Aurora: enable encryption (KMS) at creation time  \n4 DynamoDB: encryption at rest by default; can use CMKs  \n5 EFS: encryption at rest with KMS\n\n\u201cNeed control over key usage / audit / rotation\u201d \u2192 SSE-KMS with customer-managed key.\n\n### C | Encrypt Data In Transit\n\n#### ACM using TLS\n\n\u201cManage and renew certs automatically\u201d \u2192 ACM.",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "common mistakes AWS data encryption KMS ACM tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2026-02-03T00:00:00+00:00",
+   "word_count": 1384,
+   "rerank_score": 0.850382,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Encrypt data at rest with AWS KMS keys",
+     "Encrypt data in transit with TLS and AWS Certificate Manager",
+     "Protect S3 data with bucket policies, Block Public Access and Object Lock"
+    ],
+    "reason": "A study guide mapped directly to SAA-C03 Task Statement 1.3, covering KMS key types and policies, ACM/TLS, S3 Block Public Access, bucket policies and Object Lock, with scenario-to-service mappings and a cheat sheet. It is accurate but list-style and brief, without deep examples, and the recap checklist is self-assessment rather than practice exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "\ud83c\udfaf Determining appropriate data security controls is about protecting data through its full lifecycle:",
+    "Secure Data Design Questions You Should Be Able To Answer",
+    "Knowledge",
+    "1 | Data Access And Governance",
+    "2 | Data Recovery",
+    "3 | Data Retention And Classification",
+    "Common AWS Tools And Patterns",
+    "4 | Encryption And Appropriate Key Management",
+    "Skills",
+    "A | Align AWS Technologies To Meet Compliance Requirements",
+    "Typical Compliance Driven Controls",
+    "B | Encrypt Data At Rest",
+    "AWS Key Management Service (AWS KMS)",
+    "C | Encrypt Data In Transit",
+    "ACM using TLS",
+    "D | Implement Access Policies For Encryption Keys",
+    "KMS Access Is Controlled By",
+    "What To Design For:",
+    "E | Implement Data Backups And Replications",
+    "Common AWS Patterns:",
+    "F | Implement Policies For Data Access, Lifecycle, And Protection",
+    "Examples:",
+    "G | Rotate Encryption Keys And Renew Certificates",
+    "Cheat Sheet",
+    "Recap Checklist \u2705",
+    "AWS Whitepapers and Official Documentation",
+    "Encryption and Key Management",
+    "AWS Key Management Service (KMS) Developer Guide",
+    "KMS Key Policies",
+    "AWS Certificate Manager (ACM)"
+   ],
+   "excerpt": "Exam Guide: Solutions Architect - Associate \ud83d\udee1\ufe0f Domain 1: Design Secure Architectures \ud83d\udcd8 Task Statement 1.3 \ud83c\udfaf Determining appropriate data security controls is about protecting data through its full lifecycle: - Who can access it (governance) - How it\u2019s classified and retained - How it\u2019s encrypted (at rest + in transit) - How keys/certificates are managed and rotated - How data is backed up, replicated, and recovered Secure Data Design Questions You Should Be Able To Answer 1 What data is this (classification)? Public, internal, confidential, regulated (PII/PHI/PCI). 2 Where does it live? S3, EBS, RDS, DynamoDB, EFS, backups, logs, analytics. 3 Who can access it? Which roles/accounts/services? How is access audited? 4 How is it protected at rest? Encryption + key policy + separation of duties. 5 How is it protected in transit? TLS, private connectivity, certificate management. 6 How do we recover it? Backups, replication, DR strategy (RPO/RTO). 7 How long do we keep it? Retention, lifecycle policies, legal hold, deletion strategy. Knowledge 1 | Data Access And Governance Data governance on AWS usually means: - Strong IAM controls (least privilege) - Resource policies (e.g., S3 bucket policies) - Central guardrails (e.g., Organizations and SCPs in multi-account) - Visibility and auditing (CloudTrail, S3 access logs, AWS Config) \u201cPrevent unintended public exposure\u201d \u2192 tighten resource policies + block public access + least privilege. 2 | Data Recovery Recovery is about meeting RPO/RTO and surviving failures: - Backups: point-in-time restore, snapshots - Replication: same region or cross-region - DR patterns:"
+  },
+  {
+   "index": 35,
+   "url": "https://aws.plainenglish.io/how-to-secure-aws-systems-manager-session-manager-with-aws-kms-encryption-20a16ef2d91b",
+   "url_canonical": "https://aws.plainenglish.io/how-to-secure-aws-systems-manager-session-manager-with-aws-kms-encryption-20a16ef2d91b",
+   "title": "Medium",
+   "snippet": "- Create a custom AWS KMS key\n- Configure Session Manager to use it\n- Fix common permission issues\n- Validate encryption using AWS CloudTrail\n\n## Why Encrypt Session Manager with KMS?\n\nSession Manager encryption protects your interactive session at the data layer and gives you:\n\n\u2714 Control over the key (rotation, policies)  \n\u2714 Audit and access logs tied to a customer key  \n\u2714 Compliance with corporate or regulatory requirements  \n\u2714 Least-privilege encryption permissions [...] Unable to retrieve data key: Error when decrypting data key AccessDeniedException\n\n## Step 5:Enable CMK in Session Manager Preferences\n\nIn Systems Manager:\n\n- Go to Session Manager \u2192 Preferences\n- Enable KMS encryption\n- Select your key alias (`alias/ssm-session-key`)\n- Save\n\n## Step 6 :Start a Session\n\nYou should see:\n\n## Validating with CloudTrail\n\nIn CloudTrail you\u2019ll find records like:\n\n## Example: KMS GenerateDataKey [...] AWS uses envelope encryption under the hood:  \nThe Session Manager requests a data key from KMS, which itself is encrypted under the master key (CMK). Only authorized identities can generate and decrypt the data key.\n\n## Architecture Overview\n\nWhen Session Manager uses the customer CMK:\n\n- It calls `GenerateDataKey` to get a data key\n- It uses that to encrypt the session channel\n- Later calls `Decrypt` to decrypt the key\n- Requires the right IAM and key policy permissions",
+   "domain": "aws.plainenglish.io",
+   "source": "web_search",
+   "query": "common mistakes AWS data encryption KMS ACM tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29323795,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 54, score 0.293"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://aws.amazon.com/kms/faqs",
+   "url_canonical": "https://aws.amazon.com/kms/faqs",
+   "title": "FAQs | AWS Key Management Service (KMS) | Amazon Web Services (AWS)",
+   "snippet": "The network connection between AWS KMS, your XKS Proxy implementation, and your external key manager should be protected with a point-to-point encryption protocol like TLS. However, in order to protect your data leaving AWS KMS until it reaches your external key manager, AWS KMS \ufb01rst encrypts it with an internally managed KMS key in your account speci\ufb01c to each KMS key defined in your external key store. The resulting ciphertext is forwarded to your external key manager, which encrypts it using [...] #### Can a single asymmetric KMS key be used for both encryption and signing?\n\nNo. When creating a KMS key, you must specify whether the key can be used for decrypt or sign operations. An RSA key type can be used for signing or encryption operations, but not both. Elliptic curve key types can be used for only signing operations.\n\n#### Are there service limits related to asymmetric keys? [...] AWS services and client-side toolkits that integrate with AWS KMS use a method known as envelope encryption to protect your data. Under this method, AWS KMS generates data keys that are used to encrypt data locally in the AWS service or your application. The data keys are themselves encrypted under an AWS KMS key you define. Data keys are not retained or managed by AWS KMS. AWS services encrypt your data and store an encrypted copy of the data key along with the encrypted data. When a service",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "common mistakes AWS data encryption KMS ACM tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.31798777,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 54, score 0.318"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://www.devoteam.com/expert-view/complete-guide-to-aws-security",
+   "url_canonical": "https://devoteam.com/expert-view/complete-guide-to-aws-security",
+   "title": "The Complete Guide to AWS Security | Devoteam",
+   "snippet": "A fundamental best practice is to implement encryption for data both at rest and in transit. AWS provides robust encryption capabilities natively integrated across almost all of its services, offering flexible key management options. AWS Key Management Service (KMS) is the primary service recommended for managing these encryption keys. This widespread availability of encryption means that in a mature cloud security posture, encryption should be considered a default setting for all sensitive [...] KMS is not merely an encryption service. It functions as the central, highly secure, and auditable foundation for cryptographic operations across the entire AWS ecosystem. Its deep integration with numerous other AWS services means that the confidentiality and integrity of data at rest, and often in transit, fundamentally depend on the proper management and security of KMS keys. [...] KMS is a critical security control. Its configuration\u2014key policies, rotation schedules, and access controls\u2014is essential for cloud security. Compromising KMS keys would severely impact an organisation\u2019s encrypted data, highlighting its role as a cryptographic trust anchor.\n\n### AWS Secrets Manager\n\nAWS Secrets Manager is a dedicated service designed to centrally manage the lifecycle of secrets. Such as database credentials, API keys, OAuth tokens, and other sensitive configuration information.",
+   "domain": "devoteam.com",
+   "source": "web_search",
+   "query": "common mistakes AWS data encryption KMS ACM tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5112048,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://preporato.com/study-guide/solutions-architect-associate/module-1/topic-1-3/1-3-3",
+   "url_canonical": "https://preporato.com/study-guide/solutions-architect-associate/module-1/topic-1-3/1-3-3",
+   "title": "AWS KMS (Key Management Service) \u00b7 SAA-C03",
+   "snippet": "Overview. AWS Key Management Service (KMS) is a managed service that makes it easy to create and control the cryptographic keys used to protect your data.",
+   "domain": "preporato.com",
+   "source": "web_search",
+   "query": "common mistakes AWS data encryption KMS ACM tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7077487,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://www.h2kinfosys.com/blog/aws-encryption-key-management",
+   "url_canonical": "https://h2kinfosys.com/blog/aws-encryption-key-management",
+   "title": "AWS Encryption & Key Management",
+   "snippet": "Secure your cloud apps with expert insights on AWS Encryption & Key Management. Learn key concepts, tools, and best practices through DevSecOps Training.",
+   "domain": "h2kinfosys.com",
+   "source": "web_search",
+   "query": "common mistakes AWS data encryption KMS ACM tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2025-11-12T00:00:00+00:00",
+   "word_count": 1443,
+   "rerank_score": 0.53079647,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Encrypt data at rest with AWS KMS keys",
+     "Encrypt data in transit with TLS and AWS Certificate Manager"
+    ],
+    "reason": "Covers KMS (customer managed keys, rotation, CloudTrail, key policies/grants), CloudHSM, ACM for TLS, and includes a CLI example of setting SSE-KMS default encryption on an S3 bucket. It stays shallow, uses the dated 'CMK' term, has a malformed CLI quote, and is padded with repeated DevSecOps training marketing; it has no coverage of S3 bucket policies, Block Public Access or Object Lock."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Introduction:",
+    "What Is AWS Encryption & Key Management?",
+    "Understanding the Basics",
+    "Core Services Involved",
+    "Why AWS Encryption & Key Management Is Critical for DevSecOps",
+    "Seamless Integration into DevOps Pipelines",
+    "Compliance and Governance",
+    "Key Concepts in AWS Encryption & Key Management",
+    "Data at Rest vs Data in Transit",
+    "Symmetric vs Asymmetric Encryption",
+    "How AWS KMS Works",
+    "Key Features of AWS KMS",
+    "Hands-On Implementation",
+    "Automating Encryption in CI/CD",
+    "Encrypting Secrets in Code Pipelines",
+    "Integrating with Infrastructure as Code",
+    "AWS CloudHSM: Hardware-Based Key Management",
+    "What Is AWS CloudHSM?",
+    "Use Cases in DevSecOps",
+    "AWS Certificate Manager: Secure Data in Transit",
+    "What Does ACM Do?",
+    "Importance in Secure API Development",
+    "Common Mistakes in Key Management and How to Avoid Them",
+    "Mistake 1: Hardcoding Keys in Source Code",
+    "Mistake 2: Not Rotating Keys",
+    "Mistake 3: Insufficient Access Controls",
+    "Real-World Use Case: Securing Healthcare Data",
+    "Encryption in Action",
+    "Best Practices for AWS Encryption & Key Management",
+    "Implement IAM with Least Privilege"
+   ],
+   "excerpt": "Introduction: As more businesses migrate to the cloud, the need to secure data has never been more critical. Cloud environments present unique challenges and even greater risks if not configured with the right security measures. Among the core practices in cloud security, AWS Encryption & Key Management plays a central role in protecting sensitive data, managing access, and supporting compliance. In the world of DevSecOps, security is embedded directly into the DevOps pipeline. This makes understanding AWS Encryption & Key Management a foundational skill for anyone pursuing modern security strategies through DevSecOps Training. Whether you are building infrastructure as code, deploying microservices, or managing CI/CD pipelines, this post will walk you through everything you need to know about AWS Encryption & Key Management and how it aligns with DevSecOps Certification AWS programs. What Is AWS Encryption & Key Management? Understanding the Basics AWS Encryption & Key Management refers to the AWS services, tools, and techniques used to encrypt data at rest and in transit, as well as to securely manage the encryption keys involved. Encryption ensures that data is unreadable to unauthorized users, while key management handles the lifecycle of those encryption keys generation, rotation, storage, and destruction. Core Services Involved The primary services under AWS Encryption & Key Management include: - AWS Key Management Service (KMS): Manages encryption keys and integrates with other AWS services. - AWS CloudHSM: Provides hardware-based key storage for compliance-driven use cases. - AWS Certificate Manager (ACM): Manages SSL/TLS certificates for securing data in transit."
+  },
+  {
+   "index": 40,
+   "url": "https://cybr.com/hands-on-labs/s3",
+   "url_canonical": "https://cybr.com/hands-on-labs/s3",
+   "title": "Amazon S3 Hands-On Labs for Cloud Security | Cybr",
+   "snippet": "Start with bucket discovery or core operations. Then build secure access, assess risky settings, and protect data from ransomware.\n\nFind S3 buckets and inspect the data and access that they expose.\n\nOpen lab\n\nCreate a bucket and manage objects with the AWS command line.\n\nOpen lab\n\nCreate and assume an IAM role with controlled access to Amazon S3.\n\nOpen lab\n\nUse Prowler to find risky S3 settings across an AWS account.\n\nOpen lab [...] Open lab\n\nAssess an S3 bucket and apply controls that reduce ransomware risk.\n\nOpen lab\n\nAmazon S3 security topics\n\nThe S3 collection covers bucket operations, access, encryption, records, security checks, automated fixes, data theft, and ransomware scenarios.\n\nConnect IAM and Terraform to S3, then practice importing and controlling existing resources.\n\nUse limited S3 access to find buckets, exposed data, AWS account IDs, and organization IDs. [...] Bucket access restrictions, object protection, encryption, and logging and monitoring controls.\n\nCompare the scope, syntax, and permissions of S3 bucket policies, ACLs, and IAM policies.\n\nRestrictive bucket-policy examples and guidance for identifying excessive access and policy weaknesses.\n\nPrevention, detection, recovery, and security testing controls for defending S3 data against ransomware.",
+   "domain": "cybr.com",
+   "source": "web_search",
+   "query": "S3 security configuration hands on lab tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2030118,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 54, score 0.203"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://www.pluralsight.com/resources/blog/cloud/intro-to-amazon-s3-the-aws-hands-on-labs-playlist",
+   "url_canonical": "https://pluralsight.com/resources/blog/cloud/intro-to-amazon-s3-the-aws-hands-on-labs-playlist",
+   "title": "Intro to Amazon S3: The AWS Hands-on Labs playlist | Pluralsight",
+   "snippet": "Description: In this hands-on lab, you'll implement S3 bucket policies and IAM policies to learn about the various ways to secure S3 buckets and the data within them. You'll also see what services you can leverage to audit and remediate security issues.\n\nDuration: 90 minutes\n\nObjectives:\n\n- Investigate the Lab Environment\n- Provide Appropriate Team and User Access\n- Test Permissions [...] Description: In this hands-on lab, you'll configure permissions for a provided S3 bucket to provide appropriate access to a team of users and a public prefix within the S3 bucket.\n\n## Recommended next steps for learning more about S3\n\n- Ready to take your S3 knowledge to the next level? Get a deep dive into S3 and learn all you need to know in this comprehensive S3 Masterclass! It takes you from S3 novice to guru within 9 hours.\n\n<!--THE END--> [...] Watch: Automating AWS Cost Optimization  \nUsing AWS cost-effectively can be a challenge. In this free, on-demand webinar, you'll get an overview of AWS cost-optimization tools and strategies, like data storage optimization.\n\nDuration: 75 minutes\n\nObjectives:\n\n- Update the IAM Policy\n- Attach the IAM and S3 Bucket Policies\n- Test and Verify the IAM and S3 Bucket Policies\n- Enable Block Public Access in the S3 Bucket\n- Configure CloudTrail and CloudWatch for SNS Event Notifications",
+   "domain": "pluralsight.com",
+   "source": "web_search",
+   "query": "S3 security configuration hands on lab tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23025313,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 54, score 0.230"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://pwnedlabs.io/blog/testing-s3-bucket-security",
+   "url_canonical": "https://pwnedlabs.io/blog/testing-s3-bucket-security",
+   "title": "Testing S3 Bucket Security | Pwned Labs",
+   "snippet": "Turn on S3 Block Public Access at the account and bucket level, keep ACLs disabled with bucket-owner-enforced ownership, scope bucket policies to specific principals and conditions, lock down old versions, enable access logging and CloudTrail data events, and use IAM Access Analyzer and Amazon Macie to find exposure and sensitive data before an attacker does. Pwned Labs teaches both the testing and the hardening hands-on in live AWS accounts. [...] to keep it inside your organization, instead of a wildcard. Enable versioning with MFA delete on sensitive buckets, and apply lifecycle rules so rotated secrets in old versions do not linger. Encrypt with SSE-KMS and scope the key policy, so a stolen object is not readable without the key. Turn on server access logging and CloudTrail S3 data events so reads and writes are visible, since the default leaves object access untracked. Adopt the new account-regional namespace for its bucketsquatting [...] decide what an authenticated identity can do, and conditions such as the source VPC endpoint or the calling account can narrow that further. When any of these is broader than it should be, the bucket becomes readable, writable, or enumerable by someone who was never meant to have access, and storage turns into an entry point. Pwned Labs teaches how to test each of these controls hands-on in live AWS accounts.",
+   "domain": "pwnedlabs.io",
+   "source": "web_search",
+   "query": "S3 security configuration hands on lab tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38887385,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 54, score 0.389"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://aws.plainenglish.io/beyond-the-bucket-a-hands-on-guide-to-secure-s3-architectures-55dac8536dd0",
+   "url_canonical": "https://aws.plainenglish.io/beyond-the-bucket-a-hands-on-guide-to-secure-s3-architectures-55dac8536dd0",
+   "title": "Medium",
+   "snippet": "This lab is designed to give you some experience interacting with the S3 service through the AWS Console and demonstrate the use case of securely accessing objects within a private S3 bucket through an EC2 web host.\n\n### Lab To Do\u2019s\n\n1. Creating a bucket in S3\n2. Adding objects to your S3 bucket\n3. Working with objects in the S3 Console\n4. Accessing objects stored in S3\n5. Enabling bucket versioning\n6. Setting up a Lifecycle Policy\n7. Cleanup: Deleting the objects and the S3 bucket [...] Member-only story\n\n# Beyond the Bucket: A Hands-On Guide to Secure S3 Architectures\n\n## Learn to integrate EC2 with private S3 storage, automate data lifecycles, and master version control like a Cloud Architect.\n\nAllan Kariuki\n\n## Amazon S3 Overview [...] Amazon Simple Storage Service (Amazon S3) is an object storage service that offers industry-leading scalability, data availability, security, and performance. It can be used to store and retrieve any amount of data, at any time, from anywhere on the web.\n\nIf you are not a medium member you can read for free here",
+   "domain": "aws.plainenglish.io",
+   "source": "web_search",
+   "query": "S3 security configuration hands on lab tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21990697,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 54, score 0.220"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://blog.securelayer7.net/hands-on-aws-s3-bucket-vulnerabilities",
+   "url_canonical": "https://blog.securelayer7.net/hands-on-aws-s3-bucket-vulnerabilities",
+   "title": "Hands-on Amazon S3 Bucket Vulnerabilities and learn exploiting them",
+   "snippet": "aws configure\n\n- To list S3 objects/contents and common prefixes under a prefix or all S3 buckets enter below command with the target bucket name\n\naws s3 ls s3://infosec-startup.com/\n\n- To download sensitive files from the s3 bucket to your system enter the below command:\n\naws s3 cp s3://infosec-startup.com/credenitals.txt\n\n- To remove/delete any  \n  contents from bucket enter below command\n\naws s3 rm s3://infosec-startup.com/credenitals.txt [...] ### S3 Bucket is misconfigured to read all the contents publically (Unauthenticated Access to S3 Bucket)\n\nOnce we identify the bucket name, we try to list out contents in that bucket.\n\nTo List out the contents from the bucket using AWS CLI enter below command:\n\naws s3 ls s3://infosec-startup.com/\n\n### S3 bucket is vulnerable to semi-public bucket Access (READ, WRITE Permission to any authenticated user)\n\n- Configure AWS CLI using  \n  your credentials.\n\naws configure [...] <!--THE END-->\n\n- Semi-Public Bucket Access:\n  \n  - S3 bucket configured to allow access to authenticated users. In this case, a valid AWS access key and secret are required to test for this condition.\n\n<!--THE END-->",
+   "domain": "blog.securelayer7.net",
+   "source": "web_search",
+   "query": "S3 security configuration hands on lab tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.13279572,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 53 of 54, score 0.133"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://github.com/f5devcentral/S3--EMEA-AI-Trainings--101-Hands-on-Lab",
+   "url_canonical": "https://github.com/f5devcentral/S3--EMEA-AI-Trainings--101-Hands-on-Lab",
+   "title": "f5devcentral/S3--EMEA-AI-Trainings--101-Hands-on-Lab",
+   "snippet": "In this part of the lab, we will demonstrate how to leverage pre-built TCP and Client SSL profiles, introduced in TMOS v21.0 and how to configure persistence,",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "S3 security configuration hands on lab tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.07272241,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 54 of 54, score 0.073"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://medium.com/@willygichohim/week-4-s3-security-practices-84caaed988ac",
+   "url_canonical": "https://medium.com/@willygichohim/week-4-s3-security-practices-84caaed988ac",
+   "title": "Medium",
+   "snippet": "### Require HTTPS\n\nIn this exercise, we will use a bucket policy that requires the use of HTTPS.\n\n1. Head over to S3 and select our security bucket sid-security-xxx.\n2. Go to the permissions tab.\n3. Under bucker policy click edit\n4. Paste the following policy in the editor.\n\n`{ \"Statement\": [ { \"Action\": \"s3:\", \"Effect\": \"Deny\", \"Principal\": \"\", \"Resource\": \"arn:aws:s3:::BUCKET_NAME/\", \"Condition\": { \"Bool\": { \"aws:SecureTransport\": false } } } ] }` [...] `aws s3api --endpoint-url  --profile user1 head-object --key app1/file1 --bucket ${bucket}`\n\n10\\. The result should be successful due to HTTPS in our endpoint URL.\n\n### Require SSE-S3 Encryption\n\nIn this task, we will create a bucket policy that requires the use of encryption.\n\n1. Head over to our sid-security-xxx bucket.\n2. In the permissions tab, click on edit to edit the bucket policy.\n3. Paste the following bucket policy [...] ### Disable Block Public Access and Bucket ACLs in S3 Bucket\n\n1. Head over to the Sid-security-xxx bucket and click on the permissions tab.\n2. Turn off the Block public access settings which was initially on.\n\n3\\. In the ACL, we will enable ACLs. Go to the object ownership section and click on edit.\n\n4\\. Next, select the ACL enabled section, and select the checkbox I acknowledge that ACLs will be restored.\n\n5\\. Choose Save Changes at the bottom.\n\n## S3 Security Practices\n\n### Require HTTPS",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "S3 security configuration hands on lab tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33587396,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 54, score 0.336"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://www.youtube.com/watch?v=7JiKU7ThVQ4",
+   "url_canonical": "https://youtube.com/watch?v=7JiKU7ThVQ4",
+   "title": "Amazon/AWS S3 Tutorial - Versioning, Lifecycle Management & Security Policies",
+   "snippet": "\ud83c\udfc1 Timestamp:\n00:00 Introduction\n01:05 What is Amazon S3\n02:03 Amazon S3 Bucket Versioning\n03:20 Hands on Lab\n08:13 Amazon S3 Lifecycle Policies\n16:28 Amazon S3 Bucket Policies\n21:16 Best Practices\n\n\ud83d\udd17 Follow me and grow together with like-minded builders \n\ud83d\udcf2 \ud835\udc09\ud835\udc28\ud835\udc22\ud835\udc27 \ud835\udc16\ud835\udc21\ud835\udc1a\ud835\udc2d\ud835\udc2c\ud835\udc00\ud835\udc29\ud835\udc29 \ud835\udc02\ud835\udc28\ud835\udc26\ud835\udc26\ud835\udc2e\ud835\udc27\ud835\udc22\ud835\udc2d\ud835\udc32: \n\ud83d\udcfd\ufe0f \ud835\udc12\ud835\udc2e\ud835\udc1b\ud835\udc2c\ud835\udc1c\ud835\udc2b\ud835\udc22\ud835\udc1b\ud835\udc1e \ud835\udc18\ud835\udc28\ud835\udc2e\ud835\udc13\ud835\udc2e\ud835\udc1b\ud835\udc1e :    / \u2068\u202a@dheeraj-choudhary\u202c \n\ud83d\udcf0 \ud835\udc12\ud835\udc2e\ud835\udc1b\ud835\udc2c\ud835\udc1c\ud835\udc2b\ud835\udc22\ud835\udc1b\ud835\udc1e \ud835\udc0d\ud835\udc1e\ud835\udc30\ud835\udc2c\ud835\udc25\ud835\udc1e\ud835\udc2d\ud835\udc2d\ud835\udc1e\ud835\udc2b: \n\n#awscloud #cloudcomputing #awsengineer #cloudengineer #cloudengineering #techInsightneuron #dheerajtechinsights #dheerajchoudhary [...] block all public access so that uh you can access the file which is inside otherwise it is not going to allow any outside traffic to access your S3 bucket. So once you do that then comes the bucket versioning. I'm going to enable the bucket versioning to show you that how exactly the bucket versioning work. And in terms of giving a tag name, I am going to give the same name as tag over here by saying name and value. And as part of default encryption, you can select any of this encryption over [...] policies, you can allow or deny specific actions like get object or put object to your S3 bucket. And they are specially useful for things like public access control, cross account access or meeting compliance requirements. For example, you might have a bucket policy that allows only read access for a specific IM role or one that blocks all the public access for security. So in short, bucket policies give you a fine grain access and bucket level access control in S3. Now let's see how you can",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "S3 security configuration hands on lab tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html",
+   "title": "Getting started with Amazon S3 - Amazon Simple Storage Service",
+   "snippet": "- Access control lists (ACLs) \u2013 Grant read and write permissions for individual buckets and objects to authorized users. As a general rule, we recommend using S3 resource-based policies (bucket policies and access point policies) or IAM user policies for access control instead of ACLs. Policies are a simplified and more flexible access-control option. With bucket policies and access point policies, you can define rules that apply broadly across all requests to your Amazon S3 resources. For more [...] Buckets and new objects are encrypted by using server-side encryption with Amazon S3 managed keys (SSE-S3) as the base level of encryption configuration. For more information about default encryption, see\n    \n    Setting default server-side encryption behavior for Amazon S3 buckets. For more information about SSE-S3, see Using server-side encryption with Amazon S3 managed keys (SSE-S3).\n    \n    For more information about using server-side encryption to encrypt your data, see [...] - Object writer \u2013 The AWS account that uploads an object owns the object, has full control over it, and can grant other users access to it through ACLs.\n    \n    Note\n    \n    The default setting is\n    \n    Bucket owner enforced. To apply the default setting and keep ACLs disabled, only the `s3:CreateBucket` permission is needed. To enable ACLs, you must have the `s3:PutBucketOwnershipControls` permission.\n08. Under",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "S3 security configuration hands on lab tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26913247,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 54, score 0.269"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://www.youtube.com/watch?v=Pefmh4UfvKA",
+   "url_canonical": "https://youtube.com/watch?v=Pefmh4UfvKA",
+   "title": "Amazon S3 - How To Create Buckets,Set Configuration, Set Permissions",
+   "snippet": "How to create an S3 bucket in minutes\nConfiguring bucket settings for versioning, encryption, and more\nSetting up secure permissions with IAM, bucket policies, and ACLs\nBest practices for S3 management to optimize performance and security\nDon\u2019t miss this essential guide for mastering Amazon S3!\n\n\ud83d\udd17 Relevant Links:\n\nAWS S3 Documentation: \nAWS Free Tier Info: \n\ud83d\udccc Subscribe for more cloud tutorials and tips! [...] # Amazon S3 - How To Create Buckets,Set Configuration, Set Permissions\n\nUnlock the power of Amazon S3 with this step-by-step guide on creating buckets, configuring essential settings, and managing permissions effectively. Whether you\u2019re a beginner or looking to refine your S3 skills, this tutorial covers: [...] --------------Connect with us---------------------\nMedium                                          \u25ba \nDemo Reference:                          \u25ba \nGitHub Repository                        \u25ba \nBlog:                                               \u25ba \nDev:                                                 \u25ba \nYouTube Channel                         \u25ba    / @s3cloudhub  \nInstagram                                      \u25ba   / s3cloudhub  \nMedium Profile                             \u25ba   / s3cloudhub",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "S3 security configuration hands on lab tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/encryption-at-rest.html",
+   "url_canonical": "https://docs.aws.amazon.com/singlesignon/latest/userguide/encryption-at-rest.html",
+   "title": "Encryption at rest - AWS IAM Identity Center",
+   "snippet": "An encryption context is an optional set of non-secret key-value pairs that contain additional contextual information about the data. AWS KMS uses the encryption context as additional authenticated data to support authenticated encryption. When you include an encryption context in a request to encrypt data, AWS KMS binds the encryption context to the encrypted data. To decrypt data, you include the same encryption context in the request. Refer to the AWS KMS Developer Guide for more information [...] IAM Identity Center uses envelope encryption in the encryption of your workforce identity data. Your KMS key plays the role of a wrapping key that encrypts the data key that is actually used to encrypt the data.\n\nFor more information on AWS KMS, see What is AWS Key Management Service?\n\n## IAM Identity Center encryption context [...] The following encryption context can appear in AWS KMS API operations invoked by Identity Store API.\n\n```\n\n\"encryptionContext\": {\n    \"tenant-key-id\": \"12345678-1234-1234-1234-123456789012\",\n    \"aws:identitystore:identitystore-arn\": \"arn:aws:identitystore::123456789012:identitystore/d-1234567890\"\n}\n```\n\n## Using encryption context to control access to your customer managed key",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS KMS encryption data at rest official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32727093,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 54, score 0.327"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 51,
+   "url": "https://aws.amazon.com/documentation-overview/kms",
+   "url_canonical": "https://aws.amazon.com/documentation-overview/kms",
+   "title": "AWS Key Management Service Documentation",
+   "snippet": "## AWS Service Integration\n\nAWS KMS integrates with AWS services to encrypt data at rest, or to facilitate signing and verification using an AWS KMS key. To protect data at rest, integrated AWS services use envelope encryption, where a data key is used to encrypt data, and is itself encrypted under a KMS key stored in AWS KMS. For signing and verification, integrated AWS services use asymmetric RSA or ECC KMS keys in AWS KMS.\n\n## Audit Monitoring [...] AWS Key Management Service (KMS) gives you control over the cryptographic keys used to protect your data, including control over the lifecycle and permissions of your keys. You can create new keys and you can control who can manage keys separately from who can use them. The service is integrated with other AWS services, allowing you to encrypt data you store in these services and control access to the keys that decrypt it. AWS KMS is also integrated with AWS CloudTrail, which provides you the [...] AWS KMS is designed so that no one can retrieve your plaintext keys from the service. The service uses hardware security modules (HSMs) to protect the confidentiality and integrity of your keys, and these HSMs are being brought through validations. Your plaintext keys are not written to disk and only used in volatile memory of the HSMs for the time needed to perform your requested cryptographic operation. This is true regardless of whether you request AWS KMS to create keys on your behalf,",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS KMS encryption data at rest official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3839421,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 54, score 0.384"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/kms-encryption-at-rest.html",
+   "url_canonical": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/kms-encryption-at-rest.html",
+   "title": "Encryption at rest with AWS Key Management Service - AWS Network Firewall",
+   "snippet": "An encryption context is an optional set of key-value pairs that contain additional contextual information about the data. AWS KMS uses the encryption context as additional authenticated data to support authenticated encryption. When you include an encryption context in a request to encrypt data, AWS KMS binds the encryption context to the encrypted data. To decrypt data, you include the same encryption context in the request.\n\nAWS Network Firewall encryption context [...] When you create a resource, you can specify the data key by entering an AWS KMS ID, which Network Firewall uses to encrypt the identifiable personal data stored by the resource. An AWS KMS ID is a key identifier for an AWS KMS customer managed key. You can specify a key ID, key ARN, alias name, or alias ARN.\n\n### AWS Network Firewall encryption context [...] - AWS owned keys \u2014 Network Firewall uses these keys to automatically encrypt personally identifiable data. You can't view, manage, or use AWS owned keys, or audit their use. However, you don't have to take any action or change any programs to protect the keys that encrypt your data. Encryption of data at rest by default helps reduce the operational overhead and complexity involved in protecting sensitive data. At the same time, it enables you to build secure applications that meet strict",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS KMS encryption data at rest official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40260404,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 54, score 0.403"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/encrypt-data-at-rest.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/encrypt-data-at-rest.html",
+   "title": "Encrypt Data at Rest - Navigating GDPR Compliance on AWS",
+   "snippet": "Encrypted data can be securely stored at rest and can be decrypted only by a party with authorized access to the AWS KMS Key. As a result, you get confidential envelope-encrypted data, policy mechanisms for authorization and authenticated encryption, and audit logging through AWS CloudTrail. Some of the AWS foundation services have built-in encryption at rest features, providing the option to encrypt data before it is written to non-volatile storage. For example, you can encrypt Amazon EBS [...] Encrypting data at rest is vital for regulatory compliance and data protection. It helps to ensure that sensitive data saved on disks is not readable by any user or application without a valid key. AWS provides multiple options for encryption at rest and encryption key management. For example, you can use the AWS Encryption SDK with an AWS KMS Key created and managed in AWS KMS to encrypt arbitrary data. All AWS services that store customer data offer the ability to encrypt that data.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS KMS encryption data at rest official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 452,
+   "rerank_score": 0.4654124,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Encrypt data at rest with AWS KMS keys"
+    ],
+    "reason": "An AWS whitepaper section that surveys encryption at rest: KMS keys with envelope encryption and CloudTrail auditing, EBS and S3 SSE, client-side encryption, RDS TDE and NVMe instance store encryption. It is accurate but brief and general, framed around GDPR, and doesn't cover key policies or the SSE-S3/SSE-KMS/SSE-C differences in depth."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Encrypt Data at Rest"
+   ],
+   "excerpt": "Encrypt Data at Rest Encrypting data at rest is vital for regulatory compliance and data protection. It helps to ensure that sensitive data saved on disks is not readable by any user or application without a valid key. AWS provides multiple options for encryption at rest and encryption key management. For example, you can use the AWS Encryption SDK with an AWS KMS Key created and managed in AWS KMS to encrypt arbitrary data. All AWS services that store customer data offer the ability to encrypt that data. Encrypted data can be securely stored at rest and can be decrypted only by a party with authorized access to the AWS KMS Key. As a result, you get confidential envelope-encrypted data, policy mechanisms for authorization and authenticated encryption, and audit logging through AWS CloudTrail. Some of the AWS foundation services have built-in encryption at rest features, providing the option to encrypt data before it is written to non-volatile storage. For example, you can encrypt Amazon EBS volumes and configure Amazon S3 buckets for Server-Side Encryption (SSE) using AES-256 encryption. Amazon S3 also supports client-side encryption, which allows you to encrypt data before sending it to Amazon S3. AWS SDKs support client-side encryption to facilitate encryption and decryption operations of objects. Amazon RDS also supports Transparent Data Encryption (TDE). It is possible to encrypt data on Linux Amazon EC2 instance stores by using built-in Linux or Microsoft libraries. This method encrypts files transparently, which protects confidential data. As a result, applications that"
+  },
+  {
+   "index": 54,
+   "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html",
+   "url_canonical": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html",
+   "title": "Encryption of data at rest for Amazon OpenSearch Service - Amazon OpenSearch Service",
+   "snippet": "Under Encryption, select Enable encryption of data at\nrest.\n\nChoose an AWS KMS key to use, then choose Save changes.\n\nYou can also enable encryption through the configuration API. The following request\nenables encryption of data at rest on an existing domain:\n\n`{\n\"ClusterConfig\":{\n\"EncryptionAtRestOptions\":{\n\"Enabled\": true,\n\"KmsKeyId\":\"arn:aws:kms:us-east-1:123456789012:alias/my-key\"\n}\n}\n}`\n\n## Disabled or deleted KMS key [...] For more information, see Key policies in AWS KMS in the AWS Key Management Service Developer Guide.\n\n## Enabling encryption of data at rest\n\nEncryption of data at rest on new domains requires either OpenSearch or Elasticsearch 5.1\nor later. Enabling it on existing domains requires either OpenSearch or Elasticsearch 6.7 or\nlater.\n\n###### To enable encryption of data at rest (console)\n\nOpen the domain in the AWS console, then choose Actions and\nEdit security configuration. [...] OpenSearch Service supports only symmetric encryption KMS keys, not asymmetric ones. To learn how to\ncreate symmetric keys, see Create a KMS key in the\nAWS Key Management Service Developer Guide.\n\nRegardless of whether encryption at rest is enabled, all domains automatically encrypt\ncustom packages using AES-256 and OpenSearch Service-managed\nkeys.\n\n## Permissions",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS KMS encryption data at rest official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html (query 'AWS KMS encrypt data at rest tutorial tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/encryption-at-rest.html",
+   "url_canonical": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/encryption-at-rest.html",
+   "title": "Encryption of data at rest - Amazon FSx for Windows File Server",
+   "snippet": "If you use a customer managed key as your KMS key for file data encryption\nand decryption, you can enable key rotation. When you enable key rotation, AWS KMS\nautomatically rotates your key once per year. Additionally, with a\ncustomer managed key, you can choose when to disable, re-enable, delete, or\nrevoke access to your KMS key at any time. For more information, see Rotating AWS KMS keys in the AWS Key Management Service Developer Guide.\n\n## Amazon FSx Key policies for AWS KMS [...] kms:Decrypt \u2013 (Required) Decrypts\nciphertext. Ciphertext is plaintext that has been previously encrypted.\nThis permission is included in the default key policy.\n\nkms:ReEncrypt \u2013 (Optional) Encrypts\ndata on the server side with a new KMS key, without\nexposing the plaintext of the data on the client side. The data is first\ndecrypted and then re-encrypted. This permission is included in the\ndefault key policy. [...] Key policies are the primary way to control access to KMS keys. For more\ninformation on key policies, see Using key policies in AWS KMS\nin the AWS Key Management Service Developer Guide. The following list describes all\nthe AWS KMS-related permissions supported by Amazon FSx for encrypted at rest file\nsystems:\n\nkms:Encrypt \u2013 (Optional) Encrypts\nplaintext into ciphertext. This permission is included in the default\nkey policy.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS KMS encryption data at rest official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32775488,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 54, score 0.328"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://aws.amazon.com/blogs/aws/amazon-rds-update-data-at-rest-encryption-using-aws-kms-keys",
+   "url_canonical": "https://aws.amazon.com/blogs/aws/amazon-rds-update-data-at-rest-encryption-using-aws-kms-keys",
+   "title": "Amazon RDS Update \u2013 Data at Rest Encryption using AWS KMS Keys | AWS News Blog",
+   "snippet": "The encryption applies to data at rest on the underlying storage for the database instance, as well as to automated backups, read replicas, and snapshots. It is applied transparently and you don\u2019t need to make any changes to your application. You can enable encryption and choose your keys (or create new ones) when you create a new database instance:",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS KMS encryption data at rest official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4302197,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 54, score 0.430"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://docs.aws.amazon.com/kms/latest/developerguide/data-protection.html",
+   "url_canonical": "https://docs.aws.amazon.com/kms/latest/developerguide/data-protection.html",
+   "title": "Data protection in AWS Key Management Service - AWS Key Management Service",
+   "snippet": "## Data encryption\n\nThe data in AWS KMS consists of AWS KMS keys and the\nencryption key material they represent. This key material exists in plaintext only within\nAWS KMS hardware security modules (HSMs) and only when in use. Otherwise, the key material is\nencrypted and stored in durable persistent storage. [...] The key material for a KMS key is encrypted by default when it is generated in the\nHSM. The key material is decrypted only within HSM volatile memory and only for the few\nmilliseconds that it takes to use it in a cryptographic operation. Whenever the key material\nis not in active use, it is encrypted within the HSM and transferred to highly durable\n(99.999999999%), low-latency persistent storage where it remains separate and isolated from [...] ###### Topics\n\nEncryption at rest\n\nEncryption in transit\n\n### Encryption at rest",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS KMS encryption data at rest official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 1478,
+   "rerank_score": 0.5874941,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Encrypt data at rest with AWS KMS keys"
+    ],
+    "reason": "Official AWS KMS docs explaining how KMS protects key material (HSMs, custom key stores, imported keys) and its own TLS and VPC endpoint requirements. It is useful background for KMS-based encryption, but it describes KMS internals rather than how to use KMS keys to encrypt data in other services, and it does not cover ACM or S3 controls."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Data protection in AWS Key Management Service",
+    "Protecting key material",
+    "Protecting key material generated in AWS KMS",
+    "Protecting key material generated outside of AWS KMS",
+    "Data encryption",
+    "Encryption at rest",
+    "Encryption in transit",
+    "Internetwork traffic privacy"
+   ],
+   "excerpt": "Data protection in AWS Key Management Service AWS Key Management Service stores and protects your encryption keys to make them highly available while providing you with strong and flexible access control. Protecting key material By default, AWS KMS generates and protects the cryptographic key material for KMS keys. In addition, AWS KMS offers options for key material that is created and protected outside of AWS KMS. Protecting key material generated in AWS KMS When you create a KMS key, by default, AWS KMS generates and protects the cryptographic material for the KMS key. When you share a KMS key with other AWS accounts through AWS Resource Access Manager (AWS RAM), AWS KMS doesn't copy or move the KMS key or its key material. The KMS key stays in your AWS account and Region, and consumers can use it only by calling AWS KMS operations that its key policies allow. For more information, see Sharing KMS keys with AWS RAM. To safeguard key material for KMS keys, AWS KMS relies on a distributed fleet of FIPS 140-3 Security Level 3\u2013validated hardware security modules (HSMs). Each AWS KMS HSM is a dedicated, standalone hardware appliance designed to provide dedicated cryptographic functions to meet the security and scalability requirements of AWS KMS. (The HSMs that AWS KMS uses in China Regions are certified by OSCCA and comply with all pertinent Chinese regulations, but are not validated under the FIPS 140-3 Cryptographic Module Validation Program.) The key material for a KMS key is encrypted"
+  },
+  {
+   "index": 58,
+   "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/encryption-at-rest.html",
+   "url_canonical": "https://docs.aws.amazon.com/documentdb/latest/devguide/encryption-at-rest.html",
+   "title": "Encrypting Amazon DocumentDB data at rest - Amazon DocumentDB",
+   "snippet": "To get started on creating your own KMS key, see  Getting\nStarted in the AWS Key Management Service Developer Guide.\n\n###### Important\n\nYou must use a symmetric encryption KMS key to encrypt your cluster as Amazon DocumentDB supports only\nsymmetric encryption KMS keys. Do not use an asymmetric KMS key to attempt to encrypt the data in your\nAmazon DocumentDB clusters. For more information, see  Asymmetric keys in AWS KMS in the AWS Key Management Service Developer Guide. [...] Amazon DocumentDB integrates with AWS KMS and uses a method known as envelope encryption to protect\nyour data. When an Amazon DocumentDB cluster is encrypted with an AWS KMS, Amazon DocumentDB asks AWS KMS to use your KMS key to generate a ciphertext data key to encrypt the storage volume. The ciphertext data\nkey is encrypted using the KMS key that you define, and is stored along with the encrypted data [...] `--storage-encrypted`\n\nAmazon DocumentDB uses AWS KMS to retrieve and manage encryption keys, and to define the policies\nthat control how these keys can be used. If you don't specify an AWS KMS key identifier,\nAmazon DocumentDB uses the default AWS managed service KMS key.\nAmazon DocumentDB creates a separate KMS key for each AWS Region in your AWS account. For more\ninformation, see AWS Key Management Service Concepts.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS KMS encryption data at rest official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34296808,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 54, score 0.343"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://aws.amazon.com/blogs/aws/aws-iam-identity-center-now-supports-customer-managed-kms-keys-for-encryption-at-rest",
+   "url_canonical": "https://aws.amazon.com/blogs/aws/aws-iam-identity-center-now-supports-customer-managed-kms-keys-for-encryption-at-rest",
+   "title": "AWS IAM Identity Center now supports customer-managed KMS keys for encryption at rest | AWS News Blog",
+   "snippet": "You can further restrict the key usage to a specific Identity Center instance, specific application instances, or specific application administrators. The documentation contains examples of advanced key policies for your use cases.\n\nTo help protect against IAM role name changes when permission sets are recreated, use the approach described in the Custom trust policy example.\n\nPart 2: Update IAM policies to allow use of the KMS key from another AWS account [...] `{ \"Sid\": \"Allow_app_admins_to_use_the_KMS_key_via_IdentityCenter_and_IdentityStore\", \"Effect\": \"Allow\", \"Action\": \"kms:Decrypt\", \"Resource\": \"<key_ARN>\", \"Condition\": { \"StringLike\": { \"kms:ViaService\": [ \"sso..amazonaws.com\", \"identitystore..amazonaws.com\" ] } } }`\n\nThe documentation shares IAM policies template for the most common use cases.\n\nPart 3: Configure IAM Identity Center to use the key [...] With this launch, you can now use customer-managed KMS keys (CMKs) to encrypt Identity Center identity data at rest. CMKs provide you with full control over the key lifecycle, including creation, rotation, and deletion. You can configure granular access controls to keys with AWS Key Management Service (AWS KMS) key policies and IAM policies, helping to ensure that only authorized principals can access your encrypted data. At launch time, the CMK must reside in the same AWS account and Region as",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS KMS encryption data at rest official documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2734851,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 54, score 0.273"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://dev.to/aws-builders/determine-appropriate-data-security-controls-3e45",
+   "url": "https://dev.to/aws-builders/determine-appropriate-data-security-controls-3e45",
+   "rank": 1,
+   "final_score": 0.7651,
+   "score_parts": {
+    "rerank": 0.2551,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/kms/latest/developerguide/data-protection.html",
+   "url": "https://docs.aws.amazon.com/kms/latest/developerguide/data-protection.html",
+   "rank": 2,
+   "final_score": 0.6762,
+   "score_parts": {
+    "rerank": 0.1762,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/encrypt-data-at-rest.html",
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/encrypt-data-at-rest.html",
+   "rank": 3,
+   "final_score": 0.6646,
+   "score_parts": {
+    "rerank": 0.1396,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://sailor.sh/blog/aws-security-specialty-acm-private-ca-certificate-management",
+   "url": "https://sailor.sh/blog/aws-security-specialty-acm-private-ca-certificate-management",
+   "rank": 4,
+   "final_score": 0.642,
+   "score_parts": {
+    "rerank": 0.157,
+    "relevance": 0.225,
+    "quality": 0.2,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://mindmeshacademy.com/certifications/aws/aws-certified-cloudops-engineer-associate/study-guide/5-2-2-encryption-in-transit-acm-and-tls-certificate-management",
+   "url": "https://www.mindmeshacademy.com/certifications/aws/aws-certified-cloudops-engineer-associate/study-guide/5-2-2-encryption-in-transit-acm-and-tls-certificate-management",
+   "rank": 5,
+   "final_score": 0.592,
+   "score_parts": {
+    "rerank": 0.157,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://h2kinfosys.com/blog/aws-encryption-key-management",
+   "url": "https://www.h2kinfosys.com/blog/aws-encryption-key-management",
+   "rank": 6,
+   "final_score": 0.5442,
+   "score_parts": {
+    "rerank": 0.1592,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://dev.to/s3cloudhub/secure-your-aws-applications-with-ssltls-encryption-2kcl",
+   "url": "https://dev.to/s3cloudhub/secure-your-aws-applications-with-ssltls-encryption-2kcl",
+   "rank": 7,
+   "final_score": 0.3709,
+   "score_parts": {
+    "rerank": 0.1359,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": -0.15
+   }
+  },
+  {
+   "url_canonical": "https://cloudian.com/blog/s3-buckets-accessing-managing-and-securing-your-buckets",
+   "url": "https://cloudian.com/blog/s3-buckets-accessing-managing-and-securing-your-buckets",
+   "rank": 8,
+   "final_score": 0.2956,
+   "score_parts": {
+    "rerank": 0.1356,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": -0.15
+   }
+  }
+ ],
+ "gaps": [],
+ "retrieval_errors": []
+}

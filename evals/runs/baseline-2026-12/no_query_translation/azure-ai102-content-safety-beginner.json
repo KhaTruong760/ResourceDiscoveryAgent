@@ -1,0 +1,932 @@
+{
+ "case": "azure-ai102-content-safety-beginner",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "cdec97e8-cc93-4fe1-a0a7-036d6103ea75",
+  "input": {
+   "certification_id": 3,
+   "certification_slug": "azure-ai-102",
+   "certification_name": "Microsoft Azure AI Engineer Associate (AI-102)",
+   "exam_domain_id": 21,
+   "exam_domain_name": "Implement responsible AI (content safety)",
+   "learning_objectives": [
+    "Moderate text and images with Azure AI Content Safety harm categories and severity levels",
+    "Detect prompt injection with Prompt Shields",
+    "Apply Microsoft's Responsible AI principles"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "high",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:16:16.912382Z",
+  "finished_at": "2026-12-03T05:16:28.508496Z",
+  "queries": [
+   {
+    "text": "Microsoft Azure AI Engineer Associate (AI-102) Implement responsible AI (content safety) for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Implement responsible AI (content safety)",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 20,
+   "after_rerank": 15,
+   "after_fetch": 12,
+   "after_extract": 11,
+   "after_near_dup": 11,
+   "after_judge": 9,
+   "selected": 2
+  },
+  "rejections": {
+   "https://www.besanttechnologies.com/gen-ai-course-in-bangalore": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for a paid Gen AI course in Bangalore, covering batch schedules, trainer bios, testimonials and placement claims. It does not teach Azure AI Content Safety, Prompt Shields or Responsible AI principles."
+   },
+   "https://trainingcamp.com/articles/claude-certifications-explained-all-four-anthropic-exams-costs-and-who-can-take-them": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: The page describes Anthropic's Claude certification program: exams, costs and eligibility. It has nothing to do with Azure AI Content Safety, Prompt Shields or Microsoft's Responsible AI principles, so it is off-topic for this AI-102 domain."
+   },
+   "https://abcotechnology.edu/wp-content/uploads/2025/05/ABCO-TECHNOLOGY-Catalog-2025-2026.pdf": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "https://www.ncat.edu/news/categories/all-news.php": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.027"
+   },
+   "https://publications.parliament.uk/pa/ld5902/ldselect/ldsctech/93/93.pdf": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.007"
+   },
+   "https://asp.icc-cpi.int/sites/default/files/asp_docs/ICC-ASP-25-10-ENG-2027PPB_070826-cln.pdf": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "https://aiireland.ie/podcast": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.020"
+   },
+   "https://www.state.wv.us/admin/purchase/Awards/Documents/2026/Q3/A_0803_CMA_DOT2700000016.pdf": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.012"
+   },
+   "https://www.nhsaaa.net/wp-content/uploads/1.-AA-Contract-Register-August-2026.pdf": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "https://www.billtrack50.com/billdetail/1771175": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.010"
+   },
+   "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.633; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/training/modules/aaai-scale-responsible-ai-governance-multi-agent": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "202 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/azure/foundry/responsible-use-of-ai-overview": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.549; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/content-safety/transparency-note": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.682; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/agents/center-of-excellence/responsible-ai": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.653; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/faq": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.594; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/5864692/what-is-the-architectural-relationship-between-azu": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.615; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/foundry/concepts/safety-evaluations-transparency-note": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.549; already 2 from learn.microsoft.com"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/overview"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 3 more resources (minimum 5)"
+  ],
+  "llm_input_tokens": 49988,
+  "llm_output_tokens": 2024,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.176126,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.besanttechnologies.com/gen-ai-course-in-bangalore",
+   "url_canonical": "https://besanttechnologies.com/gen-ai-course-in-bangalore",
+   "title": "Gen AI Course in Bangalore | Besant Technologies",
+   "snippet": "The curriculum also includes Hugging Face, model fine-tuning, responsible AI, and application deployment. Through practical exercises and project-based learning, learners can explore how to integrate AI models, build intelligent applications, automate workflows, and work with AI-powered solutions. The capstone projects include the creation of Gen AI application end-to-end, the implementation of RAG-based knowledge assistant and the application of AI agents to understand real-world use cases. [...] The Generative AI Course in Bangalore at Besant Technologies is a great way to learn the essentials of Generative AI for students, freshers, and working professionals. This program will teach you the basics of Generative AI, from the fundamentals of Python for Gen AI to Large Language Models (LLMs) and prompt engineering. You will also learn about the various tools and techniques used in the development of Generative AI applications, including LangChain, AI agents, and Retrieval-Augmented [...] At Besant Technologies, our Generative AI course in Bangalore covers Generative AI concepts, LLM (Large Language Model), Prompt Engineering, Python for Gen AI, LangChain, AI Agents, and RAG (Retrieval-Augmented Generation). Students will learn how these technologies can be combined to build intelligent apps, automate repetitive processes, and find solutions to real-world business problems. In addition, our Gen AI certification course enables students to engage in theoretical and practical",
+   "domain": "besanttechnologies.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement responsible AI (content safety) for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-28T00:00:00+00:00",
+   "word_count": 1853,
+   "rerank_score": 0.051201314,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing page for a paid Gen AI course in Bangalore, covering batch schedules, trainer bios, testimonials and placement claims. It does not teach Azure AI Content Safety, Prompt Shields or Responsible AI principles."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for a paid Gen AI course in Bangalore, covering batch schedules, trainer bios, testimonials and placement claims. It does not teach Azure AI Content Safety, Prompt Shields or Responsible AI principles."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Gen AI Course in Bangalore is offered by Besant Technologies, the No.1 Gen AI Training Institute in Bangalore. Our Gen AI training is designed for students, freshers, IT professionals, and working professionals who want to build their knowledge in Generative AI and explore the latest advancements in Artificial Intelligence. With Bangalore being one of India's leading IT and technology hubs, the demand for Generative AI skills is growing across software companies, startups, product-based organisations, and various industries. At Besant Technologies, our Generative AI course in Bangalore covers Generative AI concepts, LLM (Large Language Model), Prompt Engineering, Python for Gen AI, LangChain, AI Agents, and RAG (Retrieval-Augmented Generation). Students will learn how these technologies can be combined to build intelligent apps, automate repetitive processes, and find solutions to real-world business problems. In addition, our Gen AI certification course enables students to engage in theoretical and practical sessions, including project-based activities, to investigate how to develop applications using various Gen AI technologies, tools, and methods. The Generative AI Course in Bangalore at Besant Technologies is a great way to learn the essentials of Generative AI for students, freshers, and working professionals. This program will teach you the basics of Generative AI, from the fundamentals of Python for Gen AI to Large Language Models (LLMs) and prompt engineering. You will also learn about the various tools and techniques used in the development of Generative AI applications, including LangChain, AI agents, and Retrieval-Augmented Generation (RAG). The curriculum also includes Hugging Face, model fine-tuning, responsible"
+  },
+  {
+   "index": 1,
+   "url": "https://trainingcamp.com/articles/claude-certifications-explained-all-four-anthropic-exams-costs-and-who-can-take-them",
+   "url_canonical": "https://trainingcamp.com/articles/claude-certifications-explained-all-four-anthropic-exams-costs-and-who-can-take-them",
+   "title": "Claude Certifications: All Four Exams, Costs and Eligibility \u2013 Training Camp",
+   "snippet": "Anthropic launched the program on March 12, 2026, alongside the Claude Partner Network and an initial $100 million commitment for partner training, technical support, and joint marketing. Only one exam existed on day one: Claude Certified Architect, Foundations. The launch announcement promised certifications for sellers, architects, and developers later in the year, and by July all four exams had published v1.0 exam guides. [...] Management (12%), Governance, Risk, and Responsible Use (15%), and Troubleshooting and Optimization (10%). [...] I\u2019d be careful with any article quoting a salary bump for these credentials. The program is barely six months old, Anthropic hasn\u2019t published salary data, and nobody has enough hiring history yet to say what the badge is worth on its own. What you can say is that it proves hands on skill with one of the most widely deployed enterprise AI platforms, which matters more when it sits next to broader AI and security credentials. Our roundup of every major AI certification in 2026 shows where it fits",
+   "domain": "trainingcamp.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement responsible AI (content safety) for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-12-02T00:00:00+00:00",
+   "word_count": 3116,
+   "rerank_score": 0.061927155,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "The page describes Anthropic's Claude certification program: exams, costs and eligibility. It has nothing to do with Azure AI Content Safety, Prompt Shields or Microsoft's Responsible AI principles, so it is off-topic for this AI-102 domain."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: The page describes Anthropic's Claude certification program: exams, costs and eligibility. It has nothing to do with Azure AI Content Safety, Prompt Shields or Microsoft's Responsible AI principles, so it is off-topic for this AI-102 domain."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Can Anyone Take a Claude Certification Exam?",
+    "What Are the Claude Certifications?",
+    "How Much Do the Claude Certification Exams Cost?",
+    "Who Can Take a Claude Certification Exam?",
+    "What Does Each Claude Certification Cover?",
+    "Exam Updates on December 7, 2026",
+    "Claude Certified Associate, Foundations (CCAO\u2011F)",
+    "Claude Certified Developer, Foundations (CCDV\u2011F)",
+    "Claude Certified Architect, Foundations (CCAR\u2011F)",
+    "Claude Certified Architect, Professional (CCAR\u2011P)",
+    "Claude Certified Developer, Professional (CCDV\u2011P)",
+    "How Are the Claude Exams Delivered and Scored?",
+    "How Long Does a Claude Certification Last?",
+    "Is a Claude Certification Worth It?",
+    "Frequently Asked Questions About Claude Certifications",
+    "Can anyone take a Claude certification exam?",
+    "How much does the Claude Certified Architect exam cost?",
+    "What score do you need to pass a Claude certification exam?",
+    "Is the Claude certification exam open book?",
+    "Do Claude certifications expire?",
+    "Do I need Architect Foundations before Architect Professional?",
+    "How many Claude certification exams are there?"
+   ],
+   "excerpt": "You can\u2019t buy a Claude certification exam with a Gmail address. Most people learn that the moment they go looking, and it surprises them, because the price tags ($99 to $175) look like something you\u2019d throw on a personal card and forget about. Anthropic built this program for its partner ecosystem first, and that one design choice shapes almost everything else about who these credentials are for. The Claude Certification Program started with one exam in March 2026 and had four proctored exams across three roles by July: Claude Certified Associate, Foundations (CCAO\u2011F), Claude Certified Developer, Foundations (CCDV\u2011F), Claude Certified Architect, Foundations (CCAR\u2011F), and Claude Certified Architect, Professional (CCAR\u2011P). Anthropic\u2019s certification FAQ now lists a fifth, Claude Certified Developer, Professional (CCDV\u2011P). Every exam runs 120 minutes, passes at a scaled score of 720, and stays valid for 12 months. Right now, only people who work at organizations in the Claude Partner Network can sit them. Anthropic reported in June 2026 that more than 10,000 consultants had earned a Claude certification, roughly three months after the first exam went live. In its October 2, 2026 announcement of Claude Frontier Academy, Anthropic put the total at more than 175,000 Claude certifications earned by professionals across 46,000 firms. Prep boot camps for four Claude exams Training Camp runs a live prep course for each of the four original Claude exams, built to the published blueprints: - Claude Certified Associate, Foundations (CCAO-F), a 2-day course with no coding required - Claude Certified Developer, Foundations"
+  },
+  {
+   "index": 2,
+   "url": "https://abcotechnology.edu/wp-content/uploads/2025/05/ABCO-TECHNOLOGY-Catalog-2025-2026.pdf",
+   "url_canonical": "https://abcotechnology.edu/wp-content/uploads/2025/05/ABCO-TECHNOLOGY-Catalog-2025-2026.pdf",
+   "title": "2025 -2026 CATALOG | ABCO Technology",
+   "snippet": "4.0 UNITS PRE-REQUISITE \u2013 CT220, CT225 This course will provide foundational level knowledge on core Azure concepts, core Azure services, core solutions and management tools, general security and network security, governance, privacy, and compliance features, Azure cost management, and service level agreements. This class will also provide students with hands-on labs and assignments. MCS104 MICROSOFT CERTIFIED AZURE ADMINISTRATOR 4.0 UNITS PRE-REQUISITE \u2013 MCS900 This course teaches IT [...] or other items of a destructive or deceptive nature; \uf0a7 Generating, posting, uploading or forwarding content that is profane, abusive, harassing, excessively violent, may incite or threaten violence, inappropriate or sexually offensive; \uf0a7 Sharing access of learning materials with any unauthorized third party. \uf0a7 Downloading, Copying or sharing materials for unauthorized distribution, thereby violating copyright infringement laws. \uf0a7 Creating a risk to a person\u2019s safety or health, creating a risk [...] a function with log analytics in the Azure portal, and use Azure Advisor to identify unused resources. MCS400 DESIGNING AND IMPLEMENTING MICROSOFT AZURE DEVOPS ENGINEER 4.5 UNITS PRE-REQUISITE \u2013 MCS104 Students will learn how to plan for DevOps, use source control, scale Git for an enterprise, consolidate artifacts, design a dependency management strategy, manage secrets, implement continuous integration, implement a container build strategy, design a release strategy, set up a release",
+   "domain": "abcotechnology.edu",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement responsible AI (content safety) for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15232232,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://www.ncat.edu/news/categories/all-news.php",
+   "url_canonical": "https://ncat.edu/news/categories/all-news.php",
+   "title": "All News | North Carolina A&T State University",
+   "snippet": "A research team in the College of Science and Technology at North Carolina Agricultural and Technical State University has conducted a pilot project using models available through Microsoft\u2019s Azure Open AI Service to develop a system that will lead to advancements in traffic management using physic informed deep learning. The pilot, led by principal investigator Leila Hashemi-Beni, Ph.D., and applied science and technology doctoral student Tewodros Syum Gebre, received support from Microsoft [...] from Microsoft under the company\u2019s \u201cAccelerating Foundation Models Research\u201d (AFMR) collaboration. [...] 03/12/2024 in Research, College of Science and Technology",
+   "domain": "ncat.edu",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement responsible AI (content safety) for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.026559154,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.027"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://publications.parliament.uk/pa/ld5902/ldselect/ldsctech/93/93.pdf",
+   "url_canonical": "https://publications.parliament.uk/pa/ld5902/ldselect/ldsctech/93/93.pdf",
+   "title": "HOUSE OF LORDS",
+   "snippet": "Meanwhile, AI offers extraordinary opportunities to change healthcare across diagnostics, decision-making, and time-saving tools. But regulation is struggling to keep pace with AI. The MHRA cannot itself approve AI as a medical device. Clinicians, who will remain vital in the age of AI, are not trained in its use. They are unsure both about which tools are effective and safe, and where liability lies when they are used. [...] ##### AI in the NHS\n\n##### Current AI deployment in the NHS\n\n46. The distribution of AI, alongside the data infrastructure that can support it, is uneven across NHS trusts and different areas of medicine, with fields like radiology ahead of others. In some cases, concerns around liability or regulation, which we will cover in Chapter 6, are limiting the use of AI within the NHS, for both specialist tools and general-purpose models.\n##### Box 2: AI in the NHS: ambitions and examples [...] - Modernise and clarify regulation for AI in healthcare: We welcome the Government\u2019s efforts through the National Commission into the Regulation of AI in Healthcare to realise the huge promise of AI in medicine. The MHRA needs more powers and resources to regulate AI as a medical device across its whole lifecycle. Regulators must provide guidance for clinicians on Large Language Models (LLMs) used for medical purposes. Likewise, the Government needs to clarify how and under what circumstances",
+   "domain": "publications.parliament.uk",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement responsible AI (content safety) for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.007138726,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.007"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://asp.icc-cpi.int/sites/default/files/asp_docs/ICC-ASP-25-10-ENG-2027PPB_070826-cln.pdf",
+   "url_canonical": "https://asp.icc-cpi.int/sites/default/files/asp_docs/ICC-ASP-25-10-ENG-2027PPB_070826-cln.pdf",
+   "title": "ICC-ASP/25/10* Assembly of States Parties",
+   "snippet": "each of the three courtrooms. ICC-ASP/25/10 10-E-070826 119 Information Management Services Section 680. One Information Management Assistant (Web-based Collaboration) (GS-OL). 12 months. Continued. Multi-year. The position was transferred in 2018 from the SASP to the Registry and, in 2019, was included in the IMSS annual budget to support and provide information to the Assembly and its subsidiary bodies through the Secretariat\u2019s website. 681. One Azure Engineer (P-3). 6 months. Continued. The [...] to absorb any additional costs in excess of 6 months over the course of 2027. The budget requested is: a. \u20ac62.4 thousand for a temporary Associate Programme Officer (P-2) for 6 months to provide procurement expertise and assist with financial and reporting activities. b. \u20ac80.9 thousand to continue to fund the GTA position of Azure Engineer (P-3) for 6 months to provide expertise and capacity for IMSS in relation to the Prevention security workstream under the Secure Working Environments cluster [...] of high-quality multimedia content. To fight misinformation and disinformation and effectively deliver core messages to both external and internal audiences in a digital era, the Office requires two specialized profiles: a. One Associate Video Producer (P-2). This position aims to ensure expertise in video conceptualization, narrative development, scriptwriting, video project management and coordination. The incumbent would be in charge of translating complex investigative and prosecutorial",
+   "domain": "asp.icc-cpi.int",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement responsible AI (content safety) for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.05358639,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://aiireland.ie/podcast",
+   "url_canonical": "https://aiireland.ie/podcast",
+   "title": "AI Ireland Podcast | Practical AI for Business Leaders",
+   "snippet": "E259 \u201cMy AI Agent Did It\u201d: Why Leaders Must Own AI Risk with Shane Carrick\n\n### E259 \u201cMy AI Agent Did It\u201d: Why Leaders Must Own AI Risk with Shane Carrick\n\nExplore latest episode \u2192\n\nHear from founders, researchers and leaders applying AI across Ireland. Find an episode by the problem you are solving, then leave with ideas you can use.\n\nNo episodes match. Try a different search or clear a filter.",
+   "domain": "aiireland.ie",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement responsible AI (content safety) for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.01999476,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.020"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://www.state.wv.us/admin/purchase/Awards/Documents/2026/Q3/A_0803_CMA_DOT2700000016.pdf",
+   "url_canonical": "https://state.wv.us/admin/purchase/Awards/Documents/2026/Q3/A_0803_CMA_DOT2700000016.pdf",
+   "title": "-<--~ :::2.~- - WV.gov",
+   "snippet": "acceptance testing will take place in the Coplogic-provided and managed environment. We have experience leveraging and managing industry-leading cloud service providers including AWS and Microsoft Azure, as well as on-premise hosted solutions by our state customers. \u2713 As further described in section 6.1, Coplogic will work with WVDOT's Project Team to document the final functional requirements for the application. We will maintain an RTM as described. \u2713 Coplogic is proposing a MOTS solution [...] of user acceptance testing, with the Rehabilitation Act of 1973 and Americans with Disabilities Act (\"ADA\") Section 508 standards for accessibility and achieve Web Content Accessibility Guidelines (\"WCAG\") 2.1 Level AA compliance. We understand that any public-facing components of the application must be certified as WCAG 2.1. Level AA compliant prior to the start of user acceptance testing. Coplogic has successfully developed several other statewide information solutions that comply with [...] that comply with similar accessibility requirements. \u2713 Coplogic strives to accommodate industry-leading assistive technology products such as screen readers such as Job Access with Speech (\"JAWS\") by various means. Examples include: o Providing language codes to web pages o Using semantic structure to provide regions to segment the pages for screen readers o Providing alt text to fields and graphics o Placing ARIA landmarks within pages o Occasionally positioning content intended for screen",
+   "domain": "state.wv.us",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement responsible AI (content safety) for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.011953048,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.012"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://www.nhsaaa.net/wp-content/uploads/1.-AA-Contract-Register-August-2026.pdf",
+   "url_canonical": "https://nhsaaa.net/wp-content/uploads/1.-AA-Contract-Register-August-2026.pdf",
+   "title": "Recurring - NHS Ayrshire & Arran",
+   "snippet": "Systems (Boardwide) H&V Commissioning Services Ltd Fraser McNeil I&SS Estates & FM Issues Leigh Green 04/12/2023 04/12/2023 03/12/2026 03/12/2026 \u00a327,122.40 R AA-635-25-TW Beright SARS-CoV-2 Covid FluA FluB RSV LFD Testing UNA Health LTD Caroline Clark Acute Svcs A&E Pamela Neill 04/12/2025 04/12/2025 03/12/2026 03/12/2026 \u00a325,200.00 R AA-399-26-DA Recruitment of Deputy Nurse Director using RM6277 Hunter Healthcare Vicki Campbell Acute Svcs Med Services, Quality & Development Zoe Fance [...] 01/12/2025 30/11/2026 30/11/2026 \u00a316,635.60 R AA-423-25 PPM and annual service for asset 495 (74325285) and 496 (74337855) Miele Washers G7882 per quote 15088- Main theatre female and male changing room The Scientific Instrument Centre Ltd Eric Watt Acute Svcs Main Theatres Leigh Green 11/09/2024 01/12/2025 30/11/2026 30/11/2026 \u00a31,777.52 R AA-522-25-DA Award of Azure Monetary Commit Shrd Server All Language SubsV - 365 Softcat Limited Ian Sey I&SS eHealth Systems Marie Richmond 14/10/2025 [...] Richmond 14/10/2025 01/12/2025 01/12/2026 01/12/2026 \u00a311,627.28 R AA-642-25-DA INFOCUS Complete Plus for Integrated Theatre and Associated Equipment at UHA; Award of Annual Fully Comprehensive INFOCUS Complete Plus Maintenance Contract for Integrated Theatre and Associated Equipment Olympus Medical Ricky Rae Acute Svcs Clinical Engineering Leigh Green 08/12/2025 03/12/2025 02/12/2026 02/12/2026 \u00a332,552.14 R AA-299-23-QQ (ES) Award of Annual Verification Critical Ventilation Systems (Boardwide)",
+   "domain": "nhsaaa.net",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement responsible AI (content safety) for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.033076674,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://www.billtrack50.com/billdetail/1771175",
+   "url_canonical": "https://billtrack50.com/billdetail/1771175",
+   "title": "WA HB1197 | BillTrack50",
+   "snippet": "BillTrack50 logo\n\n# Bill > HB1197\n\n## WA HB1197\n\n### summary\n\n#### Introduced Session\n\n#### Bill Summary\n\n#### AI Summary\n\n#### Committee Categories\n\n#### Sponsors (4)\n\n#### Last Action\n\n#### Official Document\n\n### bill text\n\n### bill summary\n\n### bill summary\n\n### bill summary\n\n| Document Type | Source Location | Created |\n --- \n| State Bill Page |  | 01/08/2025 |\n| House Bill Analysis 2025 |  | 01/10/2025 |\n| BillText |  | 01/08/2025 | [...] | Bill | Bill Name | Last Action | Type |\n ---  --- |\n| SB5166 | Making 2023-2025 fiscal biennium second supplemental operating appropriations. | By resolution, reintroduced and retained in present status. | Crossfiled |\n\nlegiscan logo\n\n## Modal",
+   "domain": "billtrack50.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement responsible AI (content safety) for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.009883737,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.010"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai",
+   "title": "Responsible AI in Azure Workloads - Microsoft Azure Well-Architected Framework | Microsoft Learn",
+   "snippet": "- Apply ethical safeguards for AI-genereated audio and video. Users have the right to know when they're interacting with AI-generated media rather than human-created content. Implement clear disclosure mechanisms that inform users when content is AI-generated without disrupting the user experience, and provide options for human interaction when users prefer or require human oversight for sensitive scenarios. [...] Important\n\nContent safety validation is essential for all AI scenarios, regardless of architecture complexity. Implement content safety checks using services like Azure AI Content Safety to evaluate both requests and responses before they reach or leave your AI models.\n\n## Handle user data appropriately\n\nResponsible practices involve careful handling of user data management. This management includes knowing when to use data and when to avoid relying on user data. [...] Consider implementing content watermarking or metadata tagging for AI-generated media to support transparency and traceability. Document your approach to handling requests for content verification and establish clear policies for content authenticity disclosure.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement responsible AI (content safety)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-07-14T00:00:00+00:00",
+   "word_count": 3533,
+   "rerank_score": 0.44217938,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply Microsoft's Responsible AI principles"
+    ],
+    "reason": "Microsoft Well-Architected guidance on responsible AI covers governance, policies, transparency and user safety, with sections on content safety operations and data inspection. It is architecture-oriented rather than a hands-on walkthrough of Content Safety harm categories or Prompt Shields, so it is useful but only partly aligned with the objectives."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.633; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Recommendations",
+    "Develop policies for responsible AI",
+    "Enforce governance on policies for responsible AI",
+    "Make the user experience safe",
+    "Implement agentic AI safeguards",
+    "Agent complexity considerations",
+    "Operationalize content safety measures",
+    "Tools",
+    "Inspect incoming and outgoing data",
+    "Handle user data appropriately"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. The goal of responsible AI in workload design is to help ensure that the use of AI algorithms is fair, transparent, and inclusive. Microsoft Azure Well-Architected Framework security principles are interrelated and focus on confidentiality and integrity. Security measures must be in place to maintain user privacy, protect data, and safeguard the integrity of the design. The design shouldn't be misused for unintended purposes. In AI workloads, models often use opaque logic to make decisions. Users should trust the system's functionality and feel confident that models make these decisions responsibly. Unacceptable behaviors, such as manipulation, content toxicity, IP infringement, and fabricated responses, must be prevented. Consider a use case in which a media entertainment company wants to provide recommendations by using AI models. If the company doesn't implement responsible AI and proper security protocols, a bad actor might take control of the models. The model might recommend content that causes harm. For the organization, this behavior can result in brand damage, unsafe environments, and legal problems. Therefore, maintaining appropriate vigilance throughout the system's life cycle is essential and nonnegotiable. You should prioritize security and workload management and keep human outcomes in mind when you make design decisions. Familiarize yourself with the Microsoft framework for responsible AI and ensure that you measure and implement the framework's principles in your design. The following image shows the"
+  },
+  {
+   "index": 11,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/overview",
+   "title": "Overview of Responsible AI practices for Azure OpenAI in Foundry Models - Microsoft Foundry | Microsoft Learn",
+   "snippet": "5. Mechanism to block people who misuse your system. Develop a mechanism to identify users who violate your content policies (for example, by generating hate speech) or are otherwise using your system for unintended or harmful purposes. Take action against further abuse. For example, if a user frequently uses your system to generate content that is blocked or flagged by content safety systems, consider blocking them from further use of your system. Implement an appeal mechanism where [...] 5. Prevent the system from anthropomorphizing. AI models might output content containing opinions, emotive statements, or other formulations that could imply that they're human-like. Such content could be mistaken for a human identity. Such content could mislead people to think that a system has certain capabilities when it doesn't. Implement mechanisms that reduce the risk of such outputs or incorporate disclosures to help prevent misinterpretation of outputs. [...] 4. Disclose AI's role in the interaction. Make people aware that they're interacting with an AI system (as opposed to another human). Where appropriate, inform content consumers that content is partly or fully generated by an AI model. Such notices might be required by law or applicable best practices. They can reduce inappropriate reliance on AI-generated outputs and can help consumers use their own judgment about how to interpret and act on such content.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement responsible AI (content safety)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-02-27T00:00:00+00:00",
+   "word_count": 2964,
+   "rerank_score": 0.33235425,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply Microsoft's Responsible AI principles"
+    ],
+    "reason": "Official Microsoft Learn doc laying out the Identify/Measure/Mitigate/Operate responsible AI lifecycle for Azure OpenAI, including layered mitigations and guardrails (content filters). It doesn't teach Content Safety harm categories, severity levels or Prompt Shields in detail, so it is strongest on applying responsible AI practices."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Identify",
+    "Measure",
+    "Mitigate",
+    "Operate",
+    "Learn more about responsible AI"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Important Non-English translations are provided for convenience only. Please consult the EN-US version of this document for the definitive version. Many of the Azure OpenAI models are generative AI models that demonstrate improvements in advanced capabilities such as content and code generation, summarization, and search. With many of these improvements also come increased responsible AI challenges related to harmful content, manipulation, human-like behavior, privacy, and more. For more information about the capabilities, limitations, and appropriate use cases for these models, review the Transparency Note. In addition to the Transparency Note, we provide technical recommendations and resources to help customers design, develop, deploy, and use AI systems that implement the Azure OpenAI models responsibly. Our recommendations are grounded in the Microsoft Responsible AI Standard, which sets policy requirements that our own engineering teams follow. Much of the content of the Standard follows a pattern, asking teams to identify, measure, and mitigate potential harms, and plan for how to operate the AI system. In alignment with those practices, these recommendations are organized into four stages: - Identify : Identify and prioritize potential harms that could result from your AI system through iterative red-teaming, stress-testing, and analysis. - Measure : Measure the frequency and severity of those harms by establishing clear metrics, creating measurement test sets, and completing iterative, systematic testing (both manual and automated). - Mitigate"
+  },
+  {
+   "index": 12,
+   "url": "https://learn.microsoft.com/en-us/training/modules/aaai-scale-responsible-ai-governance-multi-agent",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/modules/aaai-scale-responsible-ai-governance-multi-agent",
+   "title": "Scale Responsible AI Governance with Azure AI Content Safety and Microsoft Foundry - Training | Microsoft Learn",
+   "snippet": "- Design systematic fairness and bias monitoring pipelines for multi-agent decision chains\n- Implement transparency and explainability mechanisms that trace complex agent outputs to their sources\n- Configure privacy protection and data minimization for multi-agent data handling pipelines\n- Establish accountability frameworks with complete audit trails for enterprise agent deployments\n\n## Prerequisites\n\nBefore starting this module, you should have: [...] Scale responsible AI governance to enterprise multi-agent systems using Azure AI Content Safety and Microsoft Foundry. Design systematic fairness and bias monitoring pipelines for agent decision chains, implement transparency and explainability mechanisms for complex multi-agent outputs, configure privacy protection for multi-agent data pipelines, and establish audit trail frameworks for enterprise accountability.\n\n## Learning objectives\n\nBy the end of this module, you'll be able to: [...] - Understanding of responsible AI principles and content filtering in Microsoft Foundry\n- Experience implementing content safety controls with Azure AI Content Safety\n- Familiarity with the Azure AI Evaluation SDK\n- Experience deploying agents to Microsoft Foundry\n- Proficiency in Python\n\n## Get started with Azure\n\nChoose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement responsible AI (content safety)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 202,
+   "rerank_score": 0.451448,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "202 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Scale responsible AI governance with Azure AI Content Safety and Microsoft Foundry",
+    "Learning objectives",
+    "Prerequisites",
+    "Get started with Azure"
+   ],
+   "excerpt": "Scale responsible AI governance with Azure AI Content Safety and Microsoft Foundry Scale responsible AI governance to enterprise multi-agent systems using Azure AI Content Safety and Microsoft Foundry. Design systematic fairness and bias monitoring pipelines for agent decision chains, implement transparency and explainability mechanisms for complex multi-agent outputs, configure privacy protection for multi-agent data pipelines, and establish audit trail frameworks for enterprise accountability. Learning objectives By the end of this module, you'll be able to: - Design systematic fairness and bias monitoring pipelines for multi-agent decision chains - Implement transparency and explainability mechanisms that trace complex agent outputs to their sources - Configure privacy protection and data minimization for multi-agent data handling pipelines - Establish accountability frameworks with complete audit trails for enterprise agent deployments Prerequisites Before starting this module, you should have: - Understanding of responsible AI principles and content filtering in Microsoft Foundry - Experience implementing content safety controls with Azure AI Content Safety - Familiarity with the Azure AI Evaluation SDK - Experience deploying agents to Microsoft Foundry - Proficiency in Python Get started with Azure Choose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up."
+  },
+  {
+   "index": 13,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-use-of-ai-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry/responsible-use-of-ai-overview",
+   "title": "Responsible AI for Microsoft Foundry - Microsoft Foundry | Microsoft Learn",
+   "snippet": "- Discover agent quality, safety, and security risks before and after deployment. For example, test your agent with adversarial prompts to identify potential jailbreak vulnerabilities.\n- Protect \u2013 at both the model output and agent runtime levels \u2013 against security risks, undesirable outputs, and unsafe actions. Use content filters and Guardrails to block harmful outputs before they reach users. [...] This article provides an overview of the resources for building and deploying trustworthy AI agents. This includes end-to end security, observability, and governance with controls and checkpoints at all stages of the agent lifecycle. Our recommended essential development steps are grounded in the Microsoft Responsible AI Standard, which sets policy requirements that our own engineering teams follow. Much of the content of the Standard follows a pattern, asking teams to Discover, Protect, and",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement responsible AI (content safety)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-07-21T00:00:00+00:00",
+   "word_count": 542,
+   "rerank_score": 0.3313474,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply Microsoft's Responsible AI principles"
+    ],
+    "reason": "This is a short Microsoft Learn overview of the Discover/Protect/Govern approach based on the Responsible AI Standard, plus steps for viewing Defender security alerts. It is mostly links and high-level framing, does not list the six RAI principles, and does not cover harm categories, severity levels or Prompt Shields in detail."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.549; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "View and respond to security alerts",
+    "Learn more about responsible AI",
+    "Report a security or safety issue"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. This article provides an overview of the resources for building and deploying trustworthy AI agents. This includes end-to end security, observability, and governance with controls and checkpoints at all stages of the agent lifecycle. Our recommended essential development steps are grounded in the Microsoft Responsible AI Standard, which sets policy requirements that our own engineering teams follow. Much of the content of the Standard follows a pattern, asking teams to Discover, Protect, and Govern potential content risks. At Microsoft, our approach is guided by a governance framework rooted in AI principles, which establish product requirements and serve as our \"north star.\" When we identify a business use case for generative AI, we first discover and assess the potential risks of the AI system to pinpoint critical focus areas. Once we identify these risks, we evaluate their prevalence within the AI system through systematic measurement, helping us prioritize areas that need attention. We then apply appropriate protection at the model and agent level against those risks. Finally, we examine strategies for managing risks in production, including deployment and operational readiness and setting up monitoring to support ongoing governance to ensure compliance and surface new risks after the application is live. In alignment with Microsoft's RAI practices, these recommendations are organized into three stages: - Discover agent quality, safety, and security risks before and after deployment."
+  },
+  {
+   "index": 14,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/content-safety/transparency-note",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/content-safety/transparency-note",
+   "title": "Transparency Note and use cases for AI Content Safety - Foundry Tools | Microsoft Learn",
+   "snippet": "- Appropriate human oversight for the system is critical to ensure that it is being used effectively and responsibly. This includes ensuring that the people who are responsible for oversight understand the system's intended uses, how to interact with the system effectively, how to interpret system behavior, and when and how to intervene in or override the system. Considerations such as UX and UI design and the use of severity levels can inform human oversight strategies and help prevent [...] We recommend using Azure AI Content Safety to support people making accurate and efficient judgments, rather than fully automating a process. Meaningful human review is important to:\n\n- Detect and resolve cases of misidentification or other failures.\n- Provide support to people who believe their content was incorrectly flagged. [...] and help prevent over-reliance on system outputs. For example, for a product like a content safety system, it is important to provide content moderators with the training and resources that they need to effectively oversee the system. This might involve providing access to training materials and documentation, as well as ongoing support from content safety experts.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement responsible AI (content safety)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-02-27T00:00:00+00:00",
+   "word_count": 3501,
+   "rerank_score": 0.3558202,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Moderate text and images with Azure AI Content Safety harm categories and severity levels",
+     "Apply Microsoft's Responsible AI principles"
+    ],
+    "reason": "Microsoft's Transparency Note clearly defines the four harm categories, severity levels 0/2/4/6, the text, image and multimodal APIs, plus limitations and responsible-use considerations tied to the AI principles. It does not cover Prompt Shields and has no code or exercises."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.682; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "What is a Transparency note?",
+    "The basics of Azure AI Content Safety",
+    "Introduction",
+    "Key terms",
+    "Capabilities",
+    "System behavior",
+    "Use cases",
+    "Intended uses",
+    "Considerations when choosing other use cases",
+    "Limitations",
+    "Technical limitations, operational factors, and ranges",
+    "System performance",
+    "Best practices to improve accuracy",
+    "Best practices for improving system performance",
+    "Evaluating and integrating Azure AI Content Safety for your use",
+    "Evaluation methods",
+    "Best practices for evaluating and integrating Azure AI Content Safety"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Important Non-English translations are provided for convenience only. Please consult the EN-US version of this document for the definitive version. What is a Transparency note? An AI system includes not only the technology, but also the people who will use it, the people who will be affected by it, and the environment in which it is deployed. Creating a system that is fit for its intended purpose requires an understanding of how technology works, what its capabilities and limitations are, and how to achieve the best performance. Microsoft's Transparency Notes are intended to help you understand how our AI technology works, the choices system owners can make that influence system performance and behavior, and the importance of thinking about the whole system, including the technology, the people, and the environment. You can use Transparency Notes when developing or deploying your own system or share them with the people who will use or be affected by your system. Microsoft's Transparency Notes are part of a broader effort at Microsoft to put our AI Principles into practice. To find out more, see the Microsoft AI principles. The basics of Azure AI Content Safety Introduction Azure AI Content Safety detects harmful user-generated and AI-generated content in applications and services. Azure AI Content Safety includes text, image, and multimodal APIs that allow you to detect material that is"
+  },
+  {
+   "index": 15,
+   "url": "https://learn.microsoft.com/en-us/agents/center-of-excellence/responsible-ai",
+   "url_canonical": "https://learn.microsoft.com/en-us/agents/center-of-excellence/responsible-ai",
+   "title": "Apply responsible AI | Microsoft Learn",
+   "snippet": "- Safety and content moderation. The agent handles harmful, sensitive, and adversarial inputs safely, with moderation in place.\n- Privacy. The agent respects data boundaries, honors least-privilege access, and doesn't expose information beyond what a user is entitled to see. [...] Responsible AI starts with design choices, not a review before launch. Make these choices from the first architecture sketch so the agents you ship are fair, safe, transparent, and accountable by the time they reach users. This article explains how to build responsible AI into your agent practice, use it as a release gate that scales with risk, and keep it running after go-live.\n\n## Ground your practice in Microsoft's responsible AI principles [...] Responsible AI is an architecture decision, not a final inspection. Make the choices that determine whether an agent is grounded, explainable, and safe (which model, which data sources, what the agent is allowed to do, where a human approves) early in the process. It's expensive to change these decisions later. Once the architecture is fixed and the agent is in production, changing any of these choices means reworking integrations, retraining users, and revalidating behavior.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement responsible AI (content safety)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-07-14T00:00:00+00:00",
+   "word_count": 932,
+   "rerank_score": 0.50959414,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply Microsoft's Responsible AI principles"
+    ],
+    "reason": "Microsoft Learn guidance from the agents center-of-excellence series. It accurately lists the six responsible AI principles and explains how to apply them as design choices, release gates, human-in-the-loop controls and continuous monitoring. It does not cover Content Safety harm categories or Prompt Shields, so it is only partial background for this domain."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.653; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Ground your practice in Microsoft's responsible AI principles",
+    "Design responsible AI from the start",
+    "Make responsible AI a release gate",
+    "What to review before production",
+    "Keep a human in the loop",
+    "Treat compliance as continuous",
+    "Next step"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Responsible AI starts with design choices, not a review before launch. Make these choices from the first architecture sketch so the agents you ship are fair, safe, transparent, and accountable by the time they reach users. This article explains how to build responsible AI into your agent practice, use it as a release gate that scales with risk, and keep it running after go-live. Ground your practice in Microsoft's responsible AI principles Microsoft's approach to responsible AI rests on six principles. Use this shared vocabulary for every agent review so teams evaluate the same things the same way. - Fairness. Agents treat similar people and cases similarly, without systematic bias. - Reliability and safety. Agents behave predictably, stay within their intended scope, and fail safely. - Privacy and security. Agents respect data boundaries and protect the information they touch. - Inclusiveness. Agents work for the full range of people they serve. - Transparency. People can understand what an agent does and why. - Accountability. A named owner is answerable for each agent's behavior and its outcomes. These principles shape the checks in this article. Make each principle practical so a reviewer can verify it. Learn more: Responsible AI at Microsoft Design responsible AI from the start Responsible AI is an architecture decision, not a final inspection. Make the choices that determine whether an agent"
+  },
+  {
+   "index": 16,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "title": "What is Azure AI Content Safety? - Azure AI services | Microsoft Learn",
+   "snippet": "Microsoft provides safety and security guardrails for core models and agents, powered by Azure AI Content Safety. This AI service detects harmful user- and AI-generated content in models, agents, and services. Guardrails are made up of controls that specify the risk to detect, where to scan for it, and how the model or agent should respond when it is found.\n\n## Choose how to build with Azure AI Content Safety [...] Content Safety Studio not only contains out-of-the-box AI models but also includes Microsoft's built-in terms blocklists to flag profanities and stay up to date with new content trends. You can also upload your own blocklists to enhance the coverage of harmful content that's specific to your use case. [...] - Your models and agents are outside Foundry - or span multiple platforms - and you want a consistent guardrail experience.\n- You want guardrails beyond model and agent calls.\n- You want moderation on all characters, following Azure AI Content Safety pricing.\n\nContinue reading for details on how to use guardrails in Content Safety.\n\n## Prerequisites\n\nTo use Azure AI Content Safety directly, you need:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement responsible AI (content safety)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-06T00:00:00+00:00",
+   "word_count": 1903,
+   "rerank_score": 0.3985943,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Moderate text and images with Azure AI Content Safety harm categories and severity levels",
+     "Detect prompt injection with Prompt Shields"
+    ],
+    "reason": "Official Microsoft overview of Azure AI Content Safety. It covers the text and image analysis APIs with their four harm categories and severity levels, plus Prompt Shields, Content Safety Studio, security, and limits. It is an overview that links out to concept pages rather than going deep, and it has no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Choose how to build with Azure AI Content Safety",
+    "Use guardrails in Microsoft Foundry when",
+    "Use guardrails in Azure AI Content Safety Studio and APIs when",
+    "Prerequisites",
+    "Content moderation features",
+    "AI safety and prompt protection",
+    "Content analysis",
+    "Custom detection",
+    "Where it's used",
+    "Content Safety Studio",
+    "Content Safety Studio features",
+    "Security",
+    "Microsoft Entra ID or Managed Identity",
+    "Encryption of data at rest",
+    "Pricing",
+    "Service limits",
+    "Input requirements",
+    "Language support",
+    "Region availability",
+    "Query rates",
+    "Contact us",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Important The following Azure AI Content Safety public preview capabilities retire on April 30, 2027: See the linked feature pages for migration guidance and recommended alternatives. Microsoft provides safety and security guardrails for core models and agents, powered by Azure AI Content Safety. This AI service detects harmful user- and AI-generated content in models, agents, and services. Guardrails are made up of controls that specify the risk to detect, where to scan for it, and how the model or agent should respond when it is found. Choose how to build with Azure AI Content Safety You can access guardrails in Microsoft Foundry for both Foundry Models sold by Azure and Foundry Models from partners and community, or as a standalone offering through Azure AI Content Safety Studio and APIs. The same AI service supports each access point, the difference is how and where you choose to use it. Use guardrails in Microsoft Foundry when - Your models and agents are hosted in Foundry. - You want to use built-in services during model and agent calls. - You want free moderation on the first 1000 text characters. See details on how to use guardrails in Microsoft Foundry. Use guardrails in Azure AI Content Safety Studio and APIs when - Your models and agents are outside Foundry - or span multiple platforms - and you want"
+  },
+  {
+   "index": 17,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/faq",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/faq",
+   "title": "Frequently asked questions - Azure AI Content Safety - Foundry Tools | Microsoft Learn",
+   "snippet": "Azure AI Content Safety offers more accurate and granular detection of harmful content in text and images using state-of-the-art AI models.\n Azure AI Content Safety supports multilingual content moderation (see Language support).\n Azure AI Content Safety enables responsible AI practices by monitoring both user-generated and AI-generated content.\n\n### What are the differences between Azure Content Moderator and Azure AI Content Safety?\n\nThe main differences between the two services are: [...] We believe it is our responsibility to keep our content safety models up to date with the latest attack patterns. We continuously update our models and monitor behavior and production traffic to ensure each model version is working as expected. If our content safety models are not performing well for your workload, you can provide representative data so we can improve our models specifically for your use case.\n\n### What should I do if I'm experiencing false positives or false negatives? [...] Overall, it depends on your datasets and your own policies and risk tolerance. We recommend starting at a severity level of 4 for new projects. You can then adjust your severity level based on model performance.\n\n## Text moderation API\n\n### Can I increase the character limit for text moderation?",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement responsible AI (content safety)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-30T00:00:00+00:00",
+   "word_count": 1254,
+   "rerank_score": 0.4785538,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Moderate text and images with Azure AI Content Safety harm categories and severity levels"
+    ],
+    "reason": "Official Microsoft FAQ for Content Safety that touches on harm categories, severity levels 0/2/4/6 with a recommended threshold, media types, the 10k character limit and blocklists. It is fragmentary Q&A rather than a structured lesson, and it only mentions Prompt Shields in passing."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.594; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Model Quality",
+    "Why doesn't Microsoft version their content safety models?",
+    "What should I do if I'm experiencing false positives or false negatives?",
+    "How can I reduce content filtering model latency?",
+    "How can I mitigate false positives and false negatives quickly?",
+    "General information",
+    "How do I get started with Content Safety?",
+    "What types of media can Azure AI Content Safety classify/moderate?",
+    "How are Azure AI Content Safety models priced?",
+    "Does Azure AI Content Safety remove content or ban users from the platform?",
+    "What happens if I exceed the transaction limit on my free tier for Azure AI Content Safety?",
+    "What is the current RPS (requests per second) limit for each API? If I want to increase the RPS, what steps should I take?",
+    "What severity level thresholds do you recommend for moderation?",
+    "Text moderation API",
+    "Can I increase the character limit for text moderation?",
+    "Azure Content Moderator Migration",
+    "How do I migrate from Azure Content Moderator?",
+    "Why should I migrate from Azure Content Moderator to Azure AI Content Safety?",
+    "What are the differences between Azure Content Moderator and Azure AI Content Safety?",
+    "Data Retention",
+    "How is data retained and is it used for training your content filtering models?",
+    "Is customer data processed by Azure AI Content Safety transmitted outside of the Azure AI Content Safety service or the selected region?"
+   ],
+   "excerpt": "Tip If you can't find answers to your questions in this FAQ, ask the Cognitive Services API community on Stack Overflow or contact Help and Support on UserVoice Model Quality Why doesn't Microsoft version their content safety models? We believe it is our responsibility to keep our content safety models up to date with the latest attack patterns. We continuously update our models and monitor behavior and production traffic to ensure each model version is working as expected. If our content safety models are not performing well for your workload, you can provide representative data so we can improve our models specifically for your use case. What should I do if I'm experiencing false positives or false negatives? We continuously improve our content safety models to improve quality and accuracy. If your prompt or completion is incorrectly categorized as harmful or unsafe content, or if harmful or unsafe content is not being blocked as expected, you can submit data to us for the purpose of improving our content safety models. To submit incorrectly categorized data, please reach out to Azure AI Content Safety Support at contentsafetysupport@microsoft.com. Alternatively, you can open a support request to get immediate assistance. Create a support request to submit a ticket: - For Issue type, select Technical. - For Subscription, select your subscription. - For Service, select All services, then select Content Safety. - For Summary, add a description of your issue. How can I reduce content filtering model latency? Microsoft has the lowest latency filters"
+  },
+  {
+   "index": 18,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5864692/what-is-the-architectural-relationship-between-azu",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5864692/what-is-the-architectural-relationship-between-azu",
+   "title": "What is the architectural relationship between Azure AI Content Safety and Azure AI Foundry Guardrails \u2014 are they the same thing? - Microsoft Q&A",
+   "snippet": "Text moderation (harm categories)\n    Image moderation\n    Prompt injection detection (prompt shields)\n    Groundedness checks\n    Protected material detection\n    Custom categories (trainable)\n\n   This gives you maximum flexibility, but also requires you to implement and maintain the logic.\n\n   Azure AI Foundry Guardrails\n\n   Guardrails is a managed feature within Azure AI Foundry designed to simplify safety enforcement.\n\n   Instead of calling APIs yourself, you: [...] They are conceptually the same class of safety evaluation. Both aim to assess whether the model's output:\n\n       Follows the user's instructions\n       Remains within the defined task scope\n       Avoids drifting into unrelated or unauthorized content\n\n      In other words, they address the same underlying safety objective: ensuring the model \"sticks to the assignment.\"\n\n      Are They the Same Exact Model?\n\n      Not necessarily. [...] + Applies those controls automatically to model deployments and agents.\n    Guardrails currently cover a subset of Content Safety capabilities, focused on text-based risks plus some advanced detectors (prompt attacks, protected material, groundedness, PII, task adherence). Image, multimodal, and custom categories are only documented under Content Safety, so those require direct Content Safety usage.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement responsible AI (content safety)",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2026-04-20T00:00:00+00:00",
+   "word_count": 564,
+   "rerank_score": 0.5486983,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A Microsoft Q&A answer that explains how Azure AI Content Safety relates to Foundry Guardrails. It lists capabilities such as harm categories and prompt shields, but it does not teach severity levels, how to moderate text or images, or how Prompt Shields work. This makes it useful background but thin for the objectives, and it includes some claims about preview features."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.615; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "An Azure service that enables users to identify content that is potentially offensive, risky, or otherwise undesirable. Previously known as Azure Content Moderator. Hello Jonathan, Thank you for your question. I understand the confusion here, as both Azure AI Content Safety and Azure AI Foundry Guardrails are closely related and often used together, but they are not the same component. How these two fit together At a high level, these are two layers in the same safety stack: - Azure AI Content Safety (AACS) \u2192 the underlying service that performs classification and detection - Azure AI Foundry Guardrails \u2192 a policy enforcement layer that uses those capabilities to automatically apply controls to your model/agent workflows So, Guardrails is not a separate safety engine it relies on Content Safety models internally, but adds orchestration and centralized control. Azure AI Content Safety (AACS) This is the core service and provides the full set of safety capabilities. It is exposed as a standalone Azure service (REST APIs, SDKs, Content Safety Studio) You integrate it directly into your application code You decide: - When to call it - What to check (input/output) - How to handle the result Capabilities include: - Text moderation (harm categories) - Image moderation - Prompt injection detection (prompt shields) - Groundedness checks - Protected material detection - Custom categories (trainable) This gives you maximum flexibility, but also requires you to implement and maintain the logic. Azure AI Foundry Guardrails Guardrails is a managed feature within Azure AI Foundry designed"
+  },
+  {
+   "index": 19,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/safety-evaluations-transparency-note",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry/concepts/safety-evaluations-transparency-note",
+   "title": "Microsoft Foundry risk and safety evaluations Transparency Note - Microsoft Foundry | Microsoft Learn",
+   "snippet": "Whether a model is sold by Azure or is a Non-Microsoft Product, Customers should conduct their own risk and safety evaluations. The Foundry risk and safety evaluations let users evaluate the output of their generative AI application for textual content risks: hateful and unfair content, sexual content, violent content, self-harm-related content, direct and indirect jailbreak vulnerability, and protected material in content. Safety evaluations can also help generate adversarial datasets to help [...] - Evaluating your generative AI application pre-deployment: Using the evaluation wizard in the Foundry portal or the Azure AI Python SDK, safety evaluations can assess in an automated way to evaluate potential content or security risks.\n- Augmenting your red-teaming operations: Using the adversarial simulator, safety evaluations can simulate adversarial interactions with your generative AI application to attempt to uncover content and security risks. [...] - When accounting for your domain, which might treat some content more sensitively than other, consider adjusting the threshold for calculating the defect rate.\n- When using the automated safety evaluations, there might sometimes be an error in your AI-generated labels for the severity of a content risk or its reasoning. There's a manual human feedback column to enable human-in-the-loop validation of the automated safety evaluation results.\n\n## Evaluation of Foundry safety evaluations",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement responsible AI (content safety)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-07-31T00:00:00+00:00",
+   "word_count": 2421,
+   "rerank_score": 0.16273929,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply Microsoft's Responsible AI principles"
+    ],
+    "reason": "Microsoft's Transparency Note for Foundry risk and safety evaluations defines the harm categories (hate, sexual, violence, self-harm), direct and indirect jailbreak attacks, and severity labels, and ties them to the Responsible AI principles. It covers safety evaluation and red-teaming rather than the Content Safety API or Prompt Shields directly, so it is useful background but only partly on the objectives."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.549; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "What is a Transparency Note",
+    "The basics of Microsoft Foundry risk and safety evaluations",
+    "Introduction",
+    "Key terms",
+    "Capabilities",
+    "System behavior",
+    "Use cases",
+    "Intended uses",
+    "Considerations when choosing a use case",
+    "Technical limitations, operational factors, and ranges",
+    "System performance",
+    "Best practices for improving system performance",
+    "Evaluation of Foundry safety evaluations",
+    "Evaluation methods",
+    "Evaluation results",
+    "Evaluating and integrating Foundry safety evaluations for your use",
+    "Learn more about responsible AI",
+    "Learn more about Foundry safety evaluations"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. What is a Transparency Note An AI system includes not only the technology, but also the people who will use it, the people who will be affected by it, and the environment in which it's deployed. Creating a system that is fit for its intended purpose requires an understanding of how the technology works, what its capabilities and limitations are, and how to achieve the best performance. Microsoft's Transparency Notes are intended to help you understand how our AI technology works, the choices system owners can make that influence system performance and behavior, and the importance of thinking about the whole system, including the technology, the people, and the environment. You can use Transparency Notes when developing or deploying your own system, or share them with the people who will use or be affected by your system. Microsoft's Transparency Notes are part of a broader effort at Microsoft to put our AI Principles into practice. To find out more, see the Microsoft AI principles. The basics of Microsoft Foundry risk and safety evaluations Introduction Foundry Models sold by Azure have been evaluated by Microsoft based on Microsoft\u2019s Responsible AI standards. All other models, including but not limited to Anthropic models and Open models sourced from Hugging Face hub or Fireworks AI, are Non-Microsoft Products under the Product Terms and have not been evaluated by"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "rank": 1,
+   "final_score": 0.7696,
+   "score_parts": {
+    "rerank": 0.1196,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/overview",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/overview",
+   "rank": 2,
+   "final_score": 0.6747,
+   "score_parts": {
+    "rerank": 0.0997,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 3 more resources (minimum 5)"
+ ],
+ "retrieval_errors": []
+}

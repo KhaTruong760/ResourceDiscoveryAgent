@@ -1,0 +1,855 @@
+{
+ "case": "gcp-pca-provisioning-intermediate",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "c1b6c15b-36c3-41ed-9eb6-c451ca965288",
+  "input": {
+   "certification_id": 2,
+   "certification_slug": "gcp-pca",
+   "certification_name": "Google Cloud Professional Cloud Architect",
+   "exam_domain_id": 13,
+   "exam_domain_name": "Managing and provisioning a solution infrastructure",
+   "learning_objectives": [
+    "Provision infrastructure as code with Terraform on Google Cloud",
+    "Scale VMs with managed instance groups and autoscaling",
+    "Provision and configure GKE clusters"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:14:56.469153Z",
+  "finished_at": "2026-12-03T05:15:31.686802Z",
+  "queries": [
+   {
+    "text": "Google Cloud Professional Cloud Architect Managing and provisioning a solution infrastructure tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "Managing and provisioning a solution infrastructure",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 20,
+   "after_rerank": 15,
+   "after_fetch": 11,
+   "after_extract": 9,
+   "after_near_dup": 9,
+   "after_judge": 1,
+   "selected": 1
+  },
+  "rejections": {
+   "https://www.pluralsight.com/courses/google-pca-managing-provisioning-solution-infrastructure": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "281 words, need 300"
+   },
+   "https://www.besanttechnologies.com/google-cloud-architect-certification-training": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a marketing page for a paid training course (batch schedules, discounts, salary claims, reviews). It only names GCP services like GCE and GKE and does not teach Terraform, managed instance groups or GKE provisioning."
+   },
+   "https://www.nutanixbible.com/pdf/nutanix_cloud_bible_classic_edition.pdf": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "https://konghq.com/blog/engineering/dedicated-cloud-gateways-managed-redis-multi-cloud": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.053"
+   },
+   "https://bebee.com/br/jobs/enterprise-architect-google-cloud-platform-gcp-centraprise-brasilia--talent-644480026023501799": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a job posting for an Enterprise Architect role. It only lists Terraform, GKE and other GCP skills as requirements and teaches nothing about provisioning infrastructure."
+   },
+   "https://cpl.thalesgroup.com/blog/access-management/safenet-google-cloud-marketplace-release": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.057"
+   },
+   "https://docs.cloud.google.com/vertex-ai/docs/release-notes": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2014-05-01 (from the page), max age 1460 days (medium)"
+   },
+   "https://architect.salesforce.com/docs/architect/well-architected/guide/change-log.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.042"
+   },
+   "https://nairrpilot.org/pilotresources/q/awards": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.014"
+   },
+   "https://www.dlapiperdataprotection.com/countries/united-states/law.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.008"
+   },
+   "https://cloud.google.com/blog/products/management-tools/introducing-infrastructure-manager-powered-by-terraform": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "https://cloud.google.com/terms/services/index-20240115": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a legal terms-of-service summary listing Google Cloud services with one-paragraph marketing-style descriptions. It does not teach Terraform, managed instance groups, autoscaling or GKE provisioning."
+   },
+   "https://cloud.google.com/terms/services-20190625": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a 2019 legal terms page listing which services the GCP terms of service cover, with one-line marketing descriptions of each. It teaches nothing about Terraform, managed instance groups or autoscaling, or GKE provisioning."
+   },
+   "https://cloud.google.com/blog/products/devops-sre/how-config-connector-compares-for-infrastructure-management": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "https://cloud.google.com/learn/what-is-iaas": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A general marketing-style explainer of IaaS vs PaaS/SaaS, its benefits and use cases. It does not cover Terraform, managed instance groups/autoscaling, or GKE provisioning, and it is too basic for an intermediate Professional Cloud Architect learner."
+   },
+   "https://cloud.google.com/resources/containerize-your-infrastructure": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A Google Cloud marketing whitepaper arguing for Kubernetes/GKE adoption and multicloud strategy. It mentions GKE autoscaling and managed offerings only in promotional terms and gives no practical guidance on provisioning clusters, Terraform, or managed instance groups."
+   },
+   "https://cloud.google.com/infrastructure-manager/pricing": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Vendor pricing page for Infrastructure Manager (managed Terraform), covering only cost tiers by Terraform version, Cloud Build and Cloud Storage charges. It does not teach how to provision infrastructure as code."
+   },
+   "https://cloud.google.com/blog/topics/ai-infrastructure/best-practices-for-dynamic-capacity-management": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "https://cloud.google.com/learn/what-is-cloud-management": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A generic, marketing-style overview of cloud management concepts (sprawl, cost, security, observability) with no coverage of Terraform, managed instance groups/autoscaling, or GKE provisioning. It is too shallow for an intermediate PCA learner."
+   }
+  },
+  "selected_urls": [
+   "https://cloud.google.com/discover/what-is-infrastructure-as-code"
+  ],
+  "unmet_constraints": [
+   "need 1 more docs or text",
+   "need 1 more interactive",
+   "need 4 more resources (minimum 5)",
+   "objectives not covered: Scale VMs with managed instance groups and autoscaling; Provision and configure GKE clusters"
+  ],
+  "llm_input_tokens": 40315,
+  "llm_output_tokens": 1284,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.1361368,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.pluralsight.com/courses/google-pca-managing-provisioning-solution-infrastructure",
+   "url_canonical": "https://pluralsight.com/courses/google-pca-managing-provisioning-solution-infrastructure",
+   "title": "Google Professional Cloud Architect: Managing and Provisioning a Solution Infrastructure",
+   "snippet": "Title: Google Professional Cloud Architect: Managing and Provisioning a Solution Infrastructure\n* Courses Learn from the best with 6,500+ expert-led courses. * Learning paths Go from foundation to expert with curated learning journeys. * Certification prep Get test-ready with practice exams and certification paths. * Hands-on labs Test skills with 2,500+ real-world scenarios. * Sandboxes Practice skills freely and explore tools in a secure virtual environment. * Iris AI Your AI assistant throughout the learning journey. * ProServ for Pluralsight Set your org up for success with expert service consultants. * AI Academy Pragmatic AI skills for business professionals. * AI Ready Production-ready AI skills for software and DevOps teams. * Cloud Ready Structured cloud learning, from fundamentals to specialization. * Secure Ready Role-aligned security skill development and validation. 1,500+ tech insiders, business leaders, and Pluralsight Authors share their predictions on what\u2019s shifting fastest and how to stay ahead. A Cloud Guru courses and labs. Hands-on labs   Sandboxes   Iris AI. AI Academy   AI Ready   Cloud Ready   Secure Ready   Instructor-led training. Artificial intelligence   Cloud   Data   IT Ops   Security   Software development   Business & professional development. A Cloud Guru courses and labs   Security+   Data+   Complete. # Google Professional Cloud Architect: Managing and Provisioning a Solution Infrastructure. Gain the expertise to manage and provision Google Cloud infrastructure. This course will teach you how to effectively configure network topologies, storage systems, and compute resources on Google Cloud platform. Access this course and other top-rated tech content with one of our business plans. ##### Try this course for free. Access this course and other top-rated tech content with one of our individual plans. Are you aiming to pass the Google Cloud Professional Cloud Architect exam or hone your ability to manage and deploy cloud infrastructure on the Google Cloud platform? In this course, Google Professional Cloud Architect: Managing and Provisioning a Solution Infrastructure, you\u2019ll learn to configure and manage the core infrastructure components within Google Cloud. When you\u2019re finished with this course, you\u2019ll have the skills and knowledge a cloud architect needs to effectively manage and provision Google Cloud infrastructure. Victor Dantas - Pluralsight course - Google Professional Cloud Architect: Managing and Provisioning a Solution Infrastructure. IT professional with a PhD in Software-Defined Networking and certified Cloud Architect on Microsoft Azure and Google Cloud Platform (GCP).",
+   "domain": "pluralsight.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Managing and provisioning a solution infrastructure tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": 281,
+   "rerank_score": 0.878825,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "281 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Google Professional Cloud Architect: Managing and Provisioning a Solution Infrastructure",
+    "Google Professional Cloud Architect: Managing and Provisioning a Solution Infrastructure",
+    "Get started today",
+    "Try this course for free",
+    "What you'll learn"
+   ],
+   "excerpt": "- Course Google Professional Cloud Architect: Managing and Provisioning a Solution Infrastructure Gain the expertise to manage and provision Google Cloud infrastructure. This course will teach you how to effectively configure network topologies, storage systems, and compute resources on Google Cloud platform. - Course Google Professional Cloud Architect: Managing and Provisioning a Solution Infrastructure Gain the expertise to manage and provision Google Cloud infrastructure. This course will teach you how to effectively configure network topologies, storage systems, and compute resources on Google Cloud platform. Get started today Access this course and other top-rated tech content with one of our business plans. Try this course for free Access this course and other top-rated tech content with one of our individual plans. This course is included in the libraries shown below: - Cloud - Data - Security What you'll learn Are you aiming to pass the Google Cloud Professional Cloud Architect exam or hone your ability to manage and deploy cloud infrastructure on the Google Cloud platform? In this course, Google Professional Cloud Architect: Managing and Provisioning a Solution Infrastructure, you\u2019ll learn to configure and manage the core infrastructure components within Google Cloud. First, you'll explore how to configure complex network topologies, including hybrid and multicloud scenarios, while implementing robust security measures. Next, you\u2019ll discover how to configure various storage systems based on workload needs, manage data lifecycles, and ensure security and optimal network performance for data transfer. Finally, you\u2019ll learn how to provision and configure compute resources efficiently, manage infrastructure orchestration,"
+  },
+  {
+   "index": 1,
+   "url": "https://www.besanttechnologies.com/google-cloud-architect-certification-training",
+   "url_canonical": "https://besanttechnologies.com/google-cloud-architect-certification-training",
+   "title": "Google Cloud Platform Online Training | Google Cloud Certification Course",
+   "snippet": "Google Cloud Certified Certification for Professional Cloud Architect Online Training Course is designed as a structured training package by well experienced IT intellects and as per the current industry standards. In this online training course, you will learn to plan, design and implement cloud solution architecture, manage and configure the cloud solution infrastructure, build a solution for security and compliance, manage cloud architecture implementations and assure solutions and process [...] To provide in-depth knowledge in the cloud infrastructure and Google Cloud\n To support you in managing and provisioning the Google Cloud Solutions\n To help you understand the products and services available in the Google Cloud Platform and hands-on knowledge in those.\n To assist you to plan, design, develop and deploy Google Cloud Solutions with high scalability\n To deploy machine learning techniques in the Google Cloud Platform\n\nWhy Learn Google Cloud Platform (GCP)? [...] Professional Cloud Architect Online training is a highly advanced course that certainly suits for IT professionals who have good experience in various programming languages, tools, technologies in the Cloud platform and working knowledge in the Cloud environment. This course certainly suits professionals from IT background with hands-on experience and knowledge.",
+   "domain": "besanttechnologies.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Managing and provisioning a solution infrastructure tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2024-02-09T00:00:00+00:00",
+   "word_count": 3413,
+   "rerank_score": 0.657033,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing page for a paid training course (batch schedules, discounts, salary claims, reviews). It only names GCP services like GCE and GKE and does not teach Terraform, managed instance groups or GKE provisioning."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a marketing page for a paid training course (batch schedules, discounts, salary claims, reviews). It only names GCP services like GCE and GKE and does not teach Terraform, managed instance groups or GKE provisioning."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Google Cloud Platform Training Course Overview",
+    "Training Options",
+    "About the Google Cloud Certification Training Course",
+    "Google Cloud Platform Vs Aws Vs Azure",
+    "Answer 3 Simple Questions",
+    "Syllabus of Google Cloud Architect Certification Training",
+    "Looking for Master your Skills? Enroll Now on Triple Course Offer & Start Learning at 24,999!",
+    "Upcoming Batch Schedule for Google Cloud Architect Online Training",
+    "Corporate Training",
+    "Trainer Profile of Google Cloud Platform Training",
+    "Build your resume to the latest trend, and get a chance to know our Tie-Up Companies",
+    "Google Cloud Certification Training Courses",
+    "Group Discount",
+    "Key Features of Google Cloud Training",
+    "30+ Hours Course Duration",
+    "100% Job Oriented Training",
+    "Industry Expert Faculties",
+    "Free Demo Class Available",
+    "Completed 800+ Batches",
+    "Certification Guidance",
+    "Get sample resume & tie-up companies Details",
+    "Training Courses Reviews",
+    "Veena",
+    "Ragul",
+    "Divya",
+    "Anusha",
+    "Madhan",
+    "Frequently Asked Questions"
+   ],
+   "excerpt": "Google Cloud Platform Training Course Overview This Google Cloud Platform (GCP) Course will help you to become Google Certified Cloud Architect for designing, building, deploying and maintaining applications in Google Cloud. Get in-depth Practical Knowledge on Docker and Kubernetes for deploying Containerized applications with 5+ Live Projects. Explore the Machine learning and AI Services Offered by Google Cloud Platform (GCP) for Ecommerce Applications with our Online Google Cloud training Course. Our Google Cloud Course will teach you how to Migrate Applications to Cloud Computing with 100% Lab Practice for your better understanding. Improve your Cloud Computing Skills to Deploy Full Stack Applications in GCP Cloud in efficient Manner without anyone\u2019s help. Learn GCP Compute Service Such as Virtual Machine (GCE), App Engine (GAE), Container Service (GKE), Google Cloud Function and NoSQL from the basic to Advanced level with Professional trainers and updated Syllabus. Training Options We are Offering GCP Online Training with Live Instructor Led & Self-Paced Video Options on your Flexible Timing. You will get Recorded Sessions on each day Classes with High Quality. This GCP Courses will available on both weekend and weekdays according to the Students Convenient timings. Learn GCP from your Home with World Class Trainers. Hands-on practice is very helpful to earn the certification which is why it\u2019s best to take up a Google Cloud Platform (GCP) online course from a reputable training institute like Besant Technologies. Read on to know what we offer in the Google Cloud Certification Training. Along with the modules in"
+  },
+  {
+   "index": 2,
+   "url": "https://www.nutanixbible.com/pdf/nutanix_cloud_bible_classic_edition.pdf",
+   "url_canonical": "https://nutanixbible.com/pdf/nutanix_cloud_bible_classic_edition.pdf",
+   "title": "download the complete Nutanix Cloud Bible as a PDF",
+   "snippet": "NC2 on Google Cloud - Overview Solution Architecture \uf0c1 From a high-level the NC2 Portal is the main interface for provisioning Nutanix Clusters on Google Cloud and interacting with Google Cloud. [...] plane used to deploy, manage, expand, and shrink NC2 clusters in supported public clouds, including Google Cloud. The NC2 Portal is responsible for handling cluster provisioning requests and interacting with Google Cloud and the provisioned hosts. It creates cluster specific details and handles the cluster creation and helps to remediate hardware problems. [...] The provisioning process can be summarized with the following high-level steps: Create a cluster in NC2 Portal Deployment specific inputs (e.g. Region, AZ, Instance type, VPCs/Subnets, etc.) The NC2 Portal creates associated resources Host agent running on AHV checks-in with Nutanix Clusters on Google Cloud Once all hosts as up, cluster is created \u2022 \u25e6 \u2022 \u25e6 \u2022 \u25e6 \u2022 \u25e6 \u2022 \u25e6 \u2022 \u25e6 1. 2. 3. 4. 5. The following shows a high-level overview of the NC2 on Google Cloud interaction: NC2 on Google Cloud -",
+   "domain": "nutanixbible.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Managing and provisioning a solution infrastructure tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.20429464,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://konghq.com/blog/engineering/dedicated-cloud-gateways-managed-redis-multi-cloud",
+   "url_canonical": "https://konghq.com/blog/engineering/dedicated-cloud-gateways-managed-redis-multi-cloud",
+   "title": "Configuring Kong Dedicated Cloud Gateways with Managed Redis in a Multi-Cloud Environment | Kong Inc.",
+   "snippet": "Note: For those plugins that can\u2019t use Redis partial configuration, you can use [env referenceable fieldsenv referenceable fields]( directly using the information from the managed cache `state_metadata`.\n\n## Automate Multicloud Deployments with Terraform\n\nInfrastructure automation makes it easier to replicate gateway environments across clouds.\n\nExample Terraform workflow:\n\n1. Define a gateway module\n2. Parameterize cloud provider and region\n3. Deploy instances per environment [...] Example structure:\n\n```\nmodules/ dcgw/ main.tf variables.tf environments/ aws-prod/ azure-eu/ gcp-ai/ \n```\n\nA pipeline can then deploy gateways across providers consistently.\n\nBenefits include:\n\n Repeatable infrastructure\n Version controlled architecture\n Faster environment provisioning\n\n## Apply Global Governance Policies\n\nWith multiple gateways deployed, policies should be applied centrally.\n\nExamples:\n\n### Security\n\n Authentication plugins\n OAuth or API keys\n mTLS\n\n### Traffic Management [...] A VPC or virtual network\n Subnets for the gateway data plane\n Internet or private connectivity for upstream services\n\n### Infrastructure Automation (recommended)\n\nMulticloud deployments are easier to manage using the following:\n\n Terraform\n CI/CD pipelines\n Infrastructure modules per provider\n\n## Step 1: Create a Dedicated Cloud Gateway in Konnect",
+   "domain": "konghq.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Managing and provisioning a solution infrastructure tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.052526645,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.053"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://bebee.com/br/jobs/enterprise-architect-google-cloud-platform-gcp-centraprise-brasilia--talent-644480026023501799",
+   "url_canonical": "https://bebee.com/br/jobs/enterprise-architect-google-cloud-platform-gcp-centraprise-brasilia--talent-644480026023501799",
+   "title": "Enterprise Architect \u2013 Google Cloud Platform (GCP) - Centraprise",
+   "snippet": "Job Summary We are seeking an experienced Enterprise Architect to define end-to-end solution architectures, develop strategic technology blueprints, and",
+   "domain": "bebee.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Managing and provisioning a solution infrastructure tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-03T00:00:00+00:00",
+   "word_count": 731,
+   "rerank_score": 0.20697457,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a job posting for an Enterprise Architect role. It only lists Terraform, GKE and other GCP skills as requirements and teaches nothing about provisioning infrastructure."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a job posting for an Enterprise Architect role. It only lists Terraform, GKE and other GCP skills as requirements and teaches nothing about provisioning infrastructure."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Descri\u00e7\u00e3o da vaga"
+   ],
+   "excerpt": "\u2190 Voltar Descri\u00e7\u00e3o da vaga Technical Focus GCP Enterprise Architecture, Cloud Security, Data Engineering, Generative AI, and Multi-Cloud Migrations Languages Portuguese and English (Mandatory); Spanish (Preferred) Job Summary We are seeking an experienced Enterprise Architect to define end-to-end solution architectures, develop strategic technology blueprints, and establish technical governance for large-scale enterprise transformations on Google Cloud Platform (GCP). The ideal candidate will serve as a trusted technical advisor, working across multiple workstreams to resolve complex architectural challenges, guide technical decisions, and align business objectives with scalable, secure, and cost-effective cloud solutions. The role requires strong expertise in GCP cloud foundations, data and AI architecture, application modernization, security, and enterprise migrations. The candidate must be comfortable engaging with executive stakeholders, leading technical discussions, reviewing architecture and code, and coordinating with delivery teams and systems integration partners. Key Responsibilities Define end-to-end enterprise architecture, technical blueprints, and solution designs for large-scale GCP transformation initiatives. Act as a technical authority and trusted advisor across multiple workstreams, resolving architectural conflicts and guiding critical technical decisions. Develop architecture documentation, including presales scoping documents, Technical Design Documents (TDDs), architecture decision records, and knowledge transfer materials. Design and govern secure GCP landing zones, hybrid connectivity, networking, IAM, and VPC Service Controls. Translate regulatory, security, and compliance requirements into practical cloud architecture and security controls. Architect enterprise Generative AI, conversational AI, RAG, and multi-agent solutions using Vertex AI and related GCP services. Establish AI governance, deterministic validation mechanisms, guardrails, and separation between LLM-generated outputs and business logic. Design and govern"
+  },
+  {
+   "index": 5,
+   "url": "https://cpl.thalesgroup.com/blog/access-management/safenet-google-cloud-marketplace-release",
+   "url_canonical": "https://cpl.thalesgroup.com/blog/access-management/safenet-google-cloud-marketplace-release",
+   "title": "SafeNet Trusted Access Launches on Google Cloud Marketplace | Thales",
+   "snippet": "As modern organizations continue to accelerate their cloud adoption, including reliance on productivity suites like Google Workspace and AI solutions like Gemini, identity has become the new security perimeter, especially when managing a distributed workforce. Taking an identity-first approach to security means prioritizing phishing-resistant authentication, context-rich access management policies, all while automating provisioning, deprovisioning, and token management. By combining SafeNet [...] \u201cBringing SafeNet Trusted Access to Google Cloud Marketplace will help customers quickly deploy, manage, and grow the authentication and access management solution on Google Cloud's trusted, global infrastructure,\" said Dai Vu, Managing Director, Marketplace & ISV GTM Programs at Google Cloud. \u201cThales can securely scale and support customers on their digital transformation journeys.\u201d [...] combining SafeNet Trusted Access with Google Cloud\u2019s global, secure infrastructure, customers can embed advanced identity protection directly into their cloud strategy; reducing risk while maintaining a seamless user experience.",
+   "domain": "cpl.thalesgroup.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Managing and provisioning a solution infrastructure tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.056887858,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.057"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://docs.cloud.google.com/vertex-ai/docs/release-notes",
+   "url_canonical": "https://docs.cloud.google.com/vertex-ai/docs/release-notes",
+   "title": "Vertex AI release notes | Google Cloud Documentation",
+   "snippet": "- Sharing and collaborating functionality, with IAM access control.\n- Google-managed compute and runtime provisioning, with configurable runtime templates.\n- Integrations with Vertex AI and BigQuery.\n- Inline code completion with Duet AI assistance.\n- End-user credential authentication for running your notebook code.\n\nTo get started, see Introduction to Colab Enterprise or create a notebook and start coding.\n\nVertex AI\n\nModel tuning for the `chat-bison` model is now available in Preview [...] - Patched a bug that caused instances with disabled proxy access to get stuck in provisioning.\n- Removed the archived Debian 11 backports repository, resolving an issue with running\n  \n  `apt update` within the instance. [...] - Sharing and collaborating functionality, with IAM access control.\n- Google-managed compute and runtime provisioning, with configurable runtime templates.\n- Integrations with Vertex AI and BigQuery.\n- Inline code completion with Duet AI (Preview) assistance.\n- End-user credential authentication for running your notebook code.\n- Idle shutdown for runtimes (Experimental).\n\nTo get started, see Introduction to Colab Enterprise or create a notebook and start coding.\n\n## October 10, 2023",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Managing and provisioning a solution infrastructure tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2014-05-01T00:00:00+00:00",
+   "word_count": 36793,
+   "rerank_score": 0.058544792,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2014-05-01 (from the page), max age 1460 days (medium)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "December 02, 2026",
+    "20261130.00_p0 Release",
+    "20261201.00_p0 Release",
+    "December 01, 2026",
+    "20261201-2230-rc0 Release",
+    "20261201-2230-rc0 Release",
+    "M158 Release",
+    "November 30, 2026",
+    "20261130-2130-rc0 Release",
+    "End of support: December 15, 2026",
+    "End of support: December 15, 2026",
+    "End of support: December 15, 2026",
+    "November 16, 2026",
+    "20261115.00_p0 Release",
+    "20261115.00_p0 Release",
+    "November 15, 2026",
+    "20261115-2230-rc0 Release",
+    "20261115-2230-rc0 Release",
+    "M157 Release",
+    "November 14, 2026",
+    "20261114-2130-rc0 Release",
+    "November 10, 2026",
+    "November 09, 2026",
+    "November 02, 2026",
+    "20261101.00_p0 Release",
+    "20261101.00_p0 Release",
+    "November 01, 2026",
+    "20261101-2230-rc0 Release",
+    "20261101-2230-rc0 Release",
+    "20261101-2130-rc0 Release"
+   ],
+   "excerpt": "This page documents production updates to Vertex AI. You can periodically check this page for announcements about new or updated features, bug fixes, known issues, and deprecated functionality. See also: You can see the latest product updates for all of Google Cloud on the Google Cloud page, browse and filter all release notes in the Google Cloud console, or programmatically access release notes in BigQuery. To get the latest product updates delivered to you, add the URL of this page to your feed reader, or add the feed URL directly. December 02, 2026 Agent Platform Workbench 20261130.00_p0 Release Installed latest packages from upstream dependencies. Removed the legacy Gemini CLI and its JupyterLab launcher extension. Addressed reported security vulnerabilities in bundled packages. The slim images no longer install the mupdf-tools package (mutool). 20261201.00_p0 Release Installed latest packages from upstream dependencies. Updated the Antigravity CLI to version 1.5.14 (and Antigravity Hub on Debian 12 VMs). Updated the pre-installed Antigravity CLI to v1.5.21. To address reported security vulnerabilities, the image no longer includes Emacs, the operating system's pip, wheel, and setuptools packages for Python, or Ray's Java and cross-language worker support. pip in the preinstalled environments is unchanged. virtualenv no longer creates environments for Python 3.9 unless --no-seed is passed. Removed the legacy Gemini CLI and its JupyterLab launcher extension. Removed the HAProxy binary bundled by the ray-haproxy wheel from the base environment to clear HAProxy CVE findings. Ray Serve's default Python proxy is unaffected; the opt-in HAProxy proxy (RAY_SERVE_ENABLE_HA_PROXY=1) now needs a"
+  },
+  {
+   "index": 7,
+   "url": "https://architect.salesforce.com/docs/architect/well-architected/guide/change-log.html",
+   "url_canonical": "https://architect.salesforce.com/docs/architect/well-architected/guide/change-log.html",
+   "title": "Change Log | Well-Architected Framework | Salesforce Architects",
+   "snippet": "| Published | Zero-Copy Data Integration Architecture Between Salesforce Data 360 and GCP: Reference architecture for federating Data Cloud with Google Cloud Platform (BigQuery, Cloud Storage). Demonstrates zero-copy integration patterns for analytics and ML workloads spanning Salesforce and GCP. | [...] Fundamentals\n\n|  |  |\n---|\n| Published | Leveraging MuleSoft and Informatica: \u201cBetter Together\u201d: MuleSoft for application connectivity and APIs; Informatica for data integration, quality, and MDM. How to pair them for trusted scale and agentic workflows. |\n\nDecision Guides\n\n|  |  |\n---|\n| Enhanced | Data 360 Provisioning Decision Guide: Updated to new decision guide format. |\n\nDecision Guides\n\n|  |  |\n---|\n| Enhanced | Data 360 Provisioning: Updated to new decision guide format. | [...] | Published | Architecture Basics: An introduction to architecting on the Salesforce Platform's multitenant, metadata-driven architecture. Covers the three essentials every architect must understand: transactions and governor limits, the metadata-versus-data distinction, and platform APIs. |",
+   "domain": "architect.salesforce.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Managing and provisioning a solution infrastructure tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.041824818,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.042"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://nairrpilot.org/pilotresources/q/awards",
+   "url_canonical": "https://nairrpilot.org/pilotresources/q/awards",
+   "title": "https://nairrpilot.org/pilotresources/q/awards",
+   "snippet": "workflows, version control, cloud-based AI deployment environments, and agile project management practices relevant to modern AI-enabled software systems. The project will further explore reproducible and scalable classroom deployment models for AI education, including shared datasets, collaborative development workflows, cloud-based resource provisioning, and managed GPU access. Outcomes from the pilot will inform broader adoption of NAIRR-supported infrastructure in computing curricula while [...] a total of 419,328 SUs from the Indiana JetStream2 GPU cluster to support teaching a graduate course called Foundational Models for Data Science at Old Dominion University in the 2025 Spring semester. The requested infrastructure will support 3 graduate students to finish course projects in 13 weeks. We also request an extension of 4 weeks without GPU to backup and transfer data.\",2025-03-13,2026-03-12,\"Wu, Jian\",\"Old Dominion University\",\"Indiana Jetstream2 GPU\",Cloud,SUs,419328.0 [...] for all these settings.\",2025-03-12,2026-03-11,\"O'Connor, Brendan\",\"University of Massachusetts, Amherst\",\"Microsoft Azure\",Cloud,Dollars,5000.0 NAIRR240479,\"NAIRR Pilot\",\"Health Sciences\",\"Towards Multi-modal and Lifelong AI Clinical Agents System\",\"Recent advancements in generative models, such as large language models (LLMs), combined with the availability of electronic health record data, have enabled AI systems to collaborate effectively through conversations in areas like diagnostics,",
+   "domain": "nairrpilot.org",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Managing and provisioning a solution infrastructure tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.01411928,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.014"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://www.dlapiperdataprotection.com/countries/united-states/law.html",
+   "url_canonical": "https://dlapiperdataprotection.com/countries/united-states/law.html",
+   "title": "Data protection laws in the United States - Data Protection Laws of the World",
+   "snippet": "Following an appeal to the Ninth Circuit by the California Attorney General's office, the court on March 12, 2026, issued its latest decision in NetChoice, LLC v. Bonta, partially affirming and partially vacating the district court\u2019s preliminary injunction that had blocked the law\u2019s enforcement. It vacated the preliminary injunction as to this provision and remanded for further consideration. Importantly, the court observed that the age estimation requirement does not, on its face, prevent [...] (5) updates to the existing CCPA Regulations. These supplementing regulations went into effect January 1, 2026. However, businesses have a grace period to come into compliance with certain of the new requirements, including: cybersecurity audits, risk assessments, and new requirements for automated decision-making technologies. [...] There are also a number of state privacy and data security laws that can overlap with federal law(s)\u2014some of these state privacy laws are preempted in part by federal laws, while others are not. Some US states have also privacy and data security laws and regulations that apply across sectors and go beyond requirements imposed by federal laws\u2014such as data security laws, secure destruction, Social Security number privacy, online privacy, biometric information privacy, and data breach notification",
+   "domain": "dlapiperdataprotection.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Managing and provisioning a solution infrastructure tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.00758387,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.008"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://cloud.google.com/discover/what-is-infrastructure-as-code",
+   "url_canonical": "https://cloud.google.com/discover/what-is-infrastructure-as-code",
+   "title": "What is Infrastructure as Code (IaC)? | Google Cloud",
+   "snippet": "Infrastructure as Code (IaC) is a methodology for managing and provisioning computing infrastructure. It relies on machine-readable definition files for configuration, rather than manual physical hardware adjustments or interactive configuration tools. By treating infrastructure setup the same way developers treat application code, teams can automate the deployment of networks, virtual machines, Kubernetes clusters, databases, and load balancers rapidly and reliably. It serves as a component of [...] IaC works by automating the provisioning process through code, removing the need for manual settings in a cloud console. First, developers define the desired infrastructure specifications in configuration files, which are usually stored in a version control system. An automation tool, such as Terraform, then processes these files and makes the necessary API calls to the cloud provider to create, update, or delete the actual resources. This workflow typically follows a path from code [...] Infrastructure as Code (IaC) is the practice of provisioning, configuring, and managing computing infrastructure\u2014such as virtual machines, networks, storage, and security policies\u2014using machine-readable configuration files rather than manual processes or interactive consoles.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Managing and provisioning a solution infrastructure",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2026-10-15T00:00:00+00:00",
+   "word_count": 1075,
+   "rerank_score": 0.6399392,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Provision infrastructure as code with Terraform on Google Cloud"
+    ],
+    "reason": "A Google Cloud 'discover' overview explaining IaC concepts (declarative vs imperative, benefits) and naming Infrastructure Manager and Config Connector. It is mostly introductory background with only brief Terraform/Cloud Build snippets, too shallow for an intermediate architect learner."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "Last updated: 10/15/2026 Infrastructure as Code (IaC) is a methodology for managing and provisioning computing infrastructure. It relies on machine-readable definition files for configuration, rather than manual physical hardware adjustments or interactive configuration tools. By treating infrastructure setup the same way developers treat application code, teams can automate the deployment of networks, virtual machines, Kubernetes clusters, databases, and load balancers rapidly and reliably. It serves as a component of modern DevOps practices, helping enable organizations to scale with consistency and speed. Infrastructure as Code (IaC) is the practice of provisioning, configuring, and managing computing infrastructure\u2014such as virtual machines, networks, storage, and security policies\u2014using machine-readable configuration files rather than manual processes or interactive consoles. By treating infrastructure configurations like software code, teams can version-control, peer-review, test, and automate environment deployments through CI/CD pipelines\u2014eliminating configuration drift and ensuring repeatable, consistent environments at scale. IaC works by automating the provisioning process through code, removing the need for manual settings in a cloud console. First, developers define the desired infrastructure specifications in configuration files, which are usually stored in a version control system. An automation tool, such as Terraform, then processes these files and makes the necessary API calls to the cloud provider to create, update, or delete the actual resources. This workflow typically follows a path from code (definition) to version control, through a CI/CD pipeline, and finally to provisioning. When implementing IaC, teams generally choose between two approaches: declarative and imperative. The primary difference lies in whether you focus on the end"
+  },
+  {
+   "index": 11,
+   "url": "https://cloud.google.com/blog/products/management-tools/introducing-infrastructure-manager-powered-by-terraform",
+   "url_canonical": "https://cloud.google.com/blog/products/management-tools/introducing-infrastructure-manager-powered-by-terraform",
+   "title": "Infrastructure Manager: Provision Cloud with HashiCorp Terraform | Google Cloud Blog",
+   "snippet": "1. Infrastructure management: Infrastructure Manager helps you provision your Google Cloud infrastructure using Terraform and IaC approach make use of the Terraform plan/apply workflow without needing to set up build pipelines. This allows you to deploy, change, and manage your infrastructure in a safe, consistent, and repeatable way by defining resource configurations that you can version, reuse, and share. Infrastructure Manager can help you to automate and standardize your deployment [...] 2. Streamlined IaC: Quickly provision and manage Compute Engine instances, Cloud Storage buckets, BigQuery datasets, Kubernetes clusters, and more \u2014 all using Google Cloud\u2019s library of pre-packaged and recommended Terraform modules, Terraform Providers, and Jump Start Solutions. Infrastructure Manager and Terraform can take care of automation and managing dependencies. [...] Infrastructure Manager leverages the HashiCorp Terraform infrastructure provisioning tool to provide an intuitive and robust way to provision Google Cloud infrastructure that\u2019s fully integrated within the Google Cloud ecosystem. Now, you can harness the full potential of Google Cloud using Terraform's declarative syntax, reusable modules, , and Terraform infrastructure management capabilities, to reliably provision and scale your Google Cloud infrastructure.\n\nKey features and benefits",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Managing and provisioning a solution infrastructure",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5948579,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://cloud.google.com/terms/services/index-20240115",
+   "url_canonical": "https://cloud.google.com/terms/services/index-20240115",
+   "title": "Google Cloud Platform Services Summary",
+   "snippet": "Cloud Deployment Manager: Cloud\nDeployment Manager is a hosted configuration tool\nwhich allows developers and administrators to provision\nand manage their infrastructure on Google Cloud Platform.\nIt uses a declarative model which allows users to define\nor change the resources necessary to run their\napplications and will then provision and manage those\nresources. [...] Google Kubernetes Engine: Google Kubernetes Engine, powered by\nthe open source container scheduler Kubernetes, enables you to run\ncontainers on Google Cloud Platform. Kubernetes Engine takes care\nof provisioning and maintaining the underlying virtual machine cluster,\nscaling your application, and operational logistics such as logging,\nmonitoring, and cluster health management. Services include:\n\n#### Google-Managed Multi-Cloud Services",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Managing and provisioning a solution infrastructure",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 7770,
+   "rerank_score": 0.418341,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a legal terms-of-service summary listing Google Cloud services with one-paragraph marketing-style descriptions. It does not teach Terraform, managed instance groups, autoscaling or GKE provisioning."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a legal terms-of-service summary listing Google Cloud services with one-paragraph marketing-style descriptions. It does not teach Terraform, managed instance groups, autoscaling or GKE provisioning."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Google Cloud Platform Services Summary",
+    "Compute",
+    "Storage",
+    "Databases",
+    "Networking",
+    "Operations",
+    "Developer Tools",
+    "Data Analytics",
+    "AI/ML Services",
+    "API Management",
+    "Container Services",
+    "Google-Managed Multi-Cloud Services",
+    "Bare Metal",
+    "Migration",
+    "Security and Identity",
+    "Google Distributed Cloud",
+    "Sovereign Controls by Partners",
+    "User Protection Services",
+    "Serverless Computing",
+    "Internet of Things (IoT)",
+    "Management Tools",
+    "Healthcare and Life Sciences",
+    "Media and Gaming",
+    "Google Cloud Platform Premium Software",
+    "Google Cloud Platform Software"
+   ],
+   "excerpt": "Google Cloud Platform Services Summary Last modified: January 15, 2024 The complete list of services that form Google Cloud Platform is shown below. While Google offers many other services and APIs, only the services below are covered by the Google Cloud Platform terms of service, service level agreements (if applicable), and support offerings. Offerings identified below as Software or Premium Software are not Services under the Google Cloud Platform Terms of Service and the Cloud Data Processing Addendum. Services marked in *asterisks* are not available for resale under the Google Cloud Partner Advantage program, unless specifically authorized in writing by Google. Compute App Engine: App Engine enables you to build and host applications on the same systems that power Google applications. App Engine offers fast development and deployment; simple administration, with no need to worry about hardware, patches or backups; and effortless scalability. Batch: Batch is a fully-managed service that allows you to create batch jobs at scale. The service dynamically provisions certain Google Cloud resources, schedules your batch job on the resources, manages the queue for the job, and executes the job. Batch is natively integrated with Google Cloud services for storage, logging, monitoring, and more. Compute Engine: Compute Engine offers scalable and flexible virtual machine computing capabilities in the cloud, with options to utilize certain CPUs, GPUs, or Cloud TPUs. You can use Compute Engine to solve large-scale processing and analytic problems on Google's computing, storage, and networking infrastructure. Google Cloud VMware Engine (GCVE): GCVE is a managed"
+  },
+  {
+   "index": 13,
+   "url": "https://cloud.google.com/terms/services-20190625",
+   "url_canonical": "https://cloud.google.com/terms/services-20190625",
+   "title": "Google Cloud Platform Services Summary | Google Cloud Platform Terms",
+   "snippet": "- Google Cloud Deployment Manager is a hosted configuration tool which allows developers and administrators to provision and manage their infrastructure on Google Cloud Platform. It uses a declarative model which allows users to define or change the resources necessary to run their applications and will then provision and manage those resources. [...] Google Kubernetes Engine: Google Kubernetes Engine, powered by the open source container scheduler Kubernetes, enables you to run containers on Google Cloud Platform. Kubernetes Engine takes care of provisioning and maintaining the underlying virtual machine cluster, scaling your application, and operational logistics such as logging, monitoring, and cluster health management.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Managing and provisioning a solution infrastructure",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 4210,
+   "rerank_score": 0.40627348,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a 2019 legal terms page listing which services the GCP terms of service cover, with one-line marketing descriptions of each. It teaches nothing about Terraform, managed instance groups or autoscaling, or GKE provisioning."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a 2019 legal terms page listing which services the GCP terms of service cover, with one-line marketing descriptions of each. It teaches nothing about Terraform, managed instance groups or autoscaling, or GKE provisioning."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Google Cloud Platform Premium Software"
+   ],
+   "excerpt": "Last modified: June 25, 2019 The complete list of services that form Google Cloud Platform is shown below. While Google offers many other services and APIs, only the services below are covered by the Google Cloud Platform terms of service, service level agreements (if applicable), and support offerings. Offerings identified below as Software or Premium Software are not Services under the Google Cloud Platform Terms of Service and the Data Processing and Security Terms. AI Platform Notebooks: AI Platform Notebooks is a managed service that offers an integrated JupyterLab environment in which machine learning developers and data scientists can create instances running JupyterLab that come pre-installed with the latest data science and machine learning frameworks in a single click. AI Platform Training and Prediction: AI Platform Training and Prediction is a managed service that enables you to easily build machine learning models with the powerful TensorFlow framework. It provides scalable training and prediction services that work on large scale datasets. Deep Learning Containers: Deep Learning Containers are prepackaged and optimized deep learning containers for developing, testing, and deploying AI applications on TensorFlow, PyTorch, scikit learn, and other machine learning frameworks. Google Anthos: Google Anthos is a solution designed for building and managing modern applications running across hybrid cloud environments. Anthos is an integrated platform incorporating cloud-based services and software components, including: - Anthos Config Management: Anthos Config Management is a policy management solution for enabling consistent configuration across multiple Kubernetes clusters. Anthos Config Management allows you to specify one single"
+  },
+  {
+   "index": 14,
+   "url": "https://cloud.google.com/blog/products/devops-sre/how-config-connector-compares-for-infrastructure-management",
+   "url_canonical": "https://cloud.google.com/blog/products/devops-sre/how-config-connector-compares-for-infrastructure-management",
+   "title": "How Config Connector compares for infrastructure management | Google Cloud Blog",
+   "snippet": "Today many companies manage their infrastructure and configure environments using multiple tools that are either stand-alone or a part of a larger CI/CD pipeline solution. Tools such as Cloud Build in Google Cloud, HashiCorp\u2019s Terraform, or AWS CloudFormation, allow developers to use purpose-built languages such as HashiCorp\u2019s HCL or Cloud Build Configuration language to define their environment's infrastructure and/or automate its provisioning. [...] Centralized configuration management lets you manage workload and infrastructure configurations for all environments in one place and in one format.\n\nAs a managed solution, Config Connector reduces operational and maintenance overload on DevOps teams, saving time and helping to speed up onboarding new team members.\n\nYou can reference the following decision tree when deciding which tool to use when provisioning Google Cloud infrastructure: [...] Config Connector can provide a developer with a number of advantages:\n\nNative integration with GKE and Anthos Configuration Management simplifies provisioning of both Google Cloud resources and application workloads across multiple environments.\n\nAutomated reconciliation observes the infrastructure state and repairs any discrepancies between the desired and observed states without need for additional monitoring or manual intervention.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Managing and provisioning a solution infrastructure",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40105483,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://cloud.google.com/learn/what-is-iaas",
+   "url_canonical": "https://cloud.google.com/learn/what-is-iaas",
+   "title": "What is IaaS (Infrastructure as a Service)? | Google Cloud",
+   "snippet": "The CSP is responsible for managing and maintaining the infrastructure, so you can concentrate on installing, configuring, and managing software and keeping your data secure. IaaS providers also offer additional services, such as detailed billing management, logging, monitoring, storage resiliency, and security. [...] ### Infrastructure as a service (IaaS)\n\nFor IaaS models, the service provider hosts, maintains, and updates the backend infrastructure, such as compute, storage, networking, and virtualization. You manage everything else including the operating system, middleware, data, and applications.\n\nIaaS examples: Compute Engine, Cloud Storage.\n\n### Platform as a service (PaaS) [...] Storing and analyzing big data requires a lot of processing power. IaaS is an appropriate environment for big data because it can handle large workloads.\n\n### Handle spikes in traffic\n\nHandle spikes in traffic\n\nIaaS can handle unexpected traffic spikes by scaling as necessary.\n\n### Provision resources quickly\n\nProvision resources quickly\n\nIaaS makes it possible to get new projects up and running quickly when urgent business priorities arise.\n\n## Related products and services",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Managing and provisioning a solution infrastructure",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 1411,
+   "rerank_score": 0.20788968,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A general marketing-style explainer of IaaS vs PaaS/SaaS, its benefits and use cases. It does not cover Terraform, managed instance groups/autoscaling, or GKE provisioning, and it is too basic for an intermediate Professional Cloud Architect learner."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A general marketing-style explainer of IaaS vs PaaS/SaaS, its benefits and use cases. It does not cover Terraform, managed instance groups/autoscaling, or GKE provisioning, and it is too basic for an intermediate Professional Cloud Architect learner."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "IaaS, or Infrastructure as a Service, is a cloud computing model that provides on-demand access to computing resources such as servers, storage, networking, and virtualization. IaaS is attractive because acquiring computing resources to run applications or store data the traditional way requires time and capital. Organizations must purchase equipment through procurement processes that can take months. They must invest in physical spaces, typically specialized rooms with power and cooling. And after deploying the systems, they need IT professionals to manage and maintain them. All this is challenging to scale when demand spikes or business grows. You run the risk of running out of capacity or overbuilding and paying for infrastructure that you never use. These challenges are why IaaS use is steadily growing. Learn more about Google Cloud IaaS products and solutions. Infrastructure as a service (IaaS) is the on-demand availability of highly scalable computing resources as services over the internet. It eliminates the need for enterprises to procure, configure, or manage infrastructure themselves, and they only pay for what they use. IaaS in cloud computing is when you rent access to cloud infrastructure resources as individual services from a cloud service provider (CSP), including servers, virtual machines, networking resources, and storage. IaaS helps eliminate much of the complexity and costs associated with building and maintaining physical infrastructure in an on-premises data center. The CSP is responsible for managing and maintaining the infrastructure, so you can concentrate on installing, configuring, and managing software and keeping your data secure. IaaS providers"
+  },
+  {
+   "index": 16,
+   "url": "https://cloud.google.com/resources/containerize-your-infrastructure",
+   "url_canonical": "https://cloud.google.com/resources/containerize-your-infrastructure",
+   "title": "The future of infrastructure will be containerized | Google Cloud",
+   "snippet": "For workloads that don\u2019t require much control over cluster configuration, you can let your services provision and manage the cluster\u2019s underlying infrastructure, including nodes and node pools, while you only pay for the workload, not the cluster. In this way, you can eliminate cluster administration while optimizing security and saving potentially substantial amounts of money. [...] The second reason to adopt containers is orchestration. Managing VMs comes with tons of management and maintenance overhead. If you\u2019re like most companies, your team executes dozens or hundreds of steps to manage your infrastructure, and even if those steps are automated, those automation tools will still require ongoing maintenance. And that\u2019s assuming you\u2019re using industry standard automation tools such as Terraform, Puppet, Chef, and Ansible. The maintenance overhead is even worse for [...] For example, if you still need those other clusters, you can connect them to GKE Connect, which will give you a single place to manage, view, troubleshoot and debug them all, while also centrally managing things like credentials. GKE is best-of-breed Kubernetes because of its end-to-end manageability, not just because of its control plane or its multi-region or multi-zone high availability. GKE can also leverage global load balancers using the centrally managed Multi Cluster Ingress across",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Managing and provisioning a solution infrastructure",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 2667,
+   "rerank_score": 0.4352539,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A Google Cloud marketing whitepaper arguing for Kubernetes/GKE adoption and multicloud strategy. It mentions GKE autoscaling and managed offerings only in promotional terms and gives no practical guidance on provisioning clusters, Terraform, or managed instance groups."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A Google Cloud marketing whitepaper arguing for Kubernetes/GKE adoption and multicloud strategy. It mentions GKE autoscaling and managed offerings only in promotional terms and gives no practical guidance on provisioning clusters, Terraform, or managed instance groups."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Tech companies and startups are rapidly adopting managed container platforms that let them spend fewer engineering resources on maintaining infrastructure and more on road map priorities that drive business outcomes like growth, competitive advantage, and increased profitability. While most tech companies and startups today run in the cloud, many have yet to realize all the benefits of doing so. If you\u2019re in the cloud but not on Kubernetes, you\u2019re probably leveraging proprietary solutions while building and maintaining your own supplemental custom tooling. You\u2019re also leaving a lot on the table in terms of efficiency, running your own workloads on underutilized virtual machines (VMs), and potentially locking yourself in. How many tools are you using today to manage and patch your VMs? How do you upgrade your applications? And what\u2019s your VM utilization like? What you have right now might not be all that efficient. Things are breaking (outages, scalability issues, etc.) due to weaknesses in your VM architecture, or costs are spiraling out of control, or your infrastructure isn\u2019t set up to support lots of things your business needs to do: Legacy and technical debt can slow you down. That\u2019s why we\u2019re seeing this massive shift to Kubernetes. A modern architecture consisting of managed containers gives you access to proven patterns for running reliable and secure infrastructure. You can speed up your time to market and increase your productivity without sacrificing stability and security\u2014with the added benefit of helping you attract the best technical talent to work on innovation. You"
+  },
+  {
+   "index": 17,
+   "url": "https://cloud.google.com/infrastructure-manager/pricing",
+   "url_canonical": "https://cloud.google.com/infrastructure-manager/pricing",
+   "title": "Infrastructure Manager pricing | Google Cloud",
+   "snippet": "Cloud Build\n\nInfrastructure Manager uses Cloud Build to execute the provisioning of your Terraform manifests. Cloud Build charges for build-minutes consumed above a certain threshold and usually includes builds-minutes at no charge. To learn more about Cloud Build pricing, see the Cloud Build pricing sheet.\n\nCloud Storage\n\nInfrastructure Manager creates a Cloud Storage bucket to store the artifacts of your infrastructure provisioning. Standard Cloud Storage is used as the storage backend. [...] Infrastructure Manager pricing\n\nPricing overview\n\nInfrastructure Manager pricing depends on the Terraform version used by your deployments, as well as the Cloud Build execution time and Cloud Storage buckets used during provisioning:",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Managing and provisioning a solution infrastructure",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 467,
+   "rerank_score": 0.200699,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Vendor pricing page for Infrastructure Manager (managed Terraform), covering only cost tiers by Terraform version, Cloud Build and Cloud Storage charges. It does not teach how to provision infrastructure as code."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Vendor pricing page for Infrastructure Manager (managed Terraform), covering only cost tiers by Terraform version, Cloud Build and Cloud Storage charges. It does not teach how to provision infrastructure as code."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Infrastructure Manager pricing Pricing overview Infrastructure Manager pricing depends on the Terraform version used by your deployments, as well as the Cloud Build execution time and Cloud Storage buckets used during provisioning: - Terraform version licensing and resource management: - Free tier Terraform versions (1.5.7 and earlier): Distributed under the Mozilla Public License (MPL 2.0). Infrastructure Manager does not charge a resource management fee for deployments or previews that use Terraform version 1.5.7 or earlier. - Paid Terraform versions (1.16.5 or greater): Distributed under the Business Source License (BUSL). Deployments that use a paid Terraform version are charged based on the number of resources under management (RUM) beyond a monthly free tier allowance. Deployment previews are not charged. - Cloud Build: Charges apply for build-minutes used to execute Terraform configurations. - Cloud Storage: Charges apply for storing provisioning artifacts and Terraform state files. Infrastructure Manager charges for Cloud Build execution and Cloud Storage storage. For more information on Cloud Build and Storage costs, see Cloud Build pricing and Cloud Storage pricing. Terraform version pricing | Feature / Tier | Terraform versions | Free tier allowance (per billing account) | Price beyond free tier (USD) | |---|---|---|---| | Free tier Terraform (MPL 2.0) | 1.5.7 and earlier (default for new deployments and previews) | Unlimited resources | $0.00 | | Paid Terraform (BUSL) \u2014 Deployments | 1.16.5 or greater (must be explicitly specified) | First 500 resources per month (1,314,000,000 resource-seconds/month) | 0 second to 1,314,000,000 second $0.00 (Free) / 1"
+  },
+  {
+   "index": 18,
+   "url": "https://cloud.google.com/blog/topics/ai-infrastructure/best-practices-for-dynamic-capacity-management",
+   "url_canonical": "https://cloud.google.com/blog/topics/ai-infrastructure/best-practices-for-dynamic-capacity-management",
+   "title": "Best practices for dynamic capacity management | Google Cloud Blog",
+   "snippet": "How it works:If your preferred machine type is temporarily unavailable, the MIG automatically provisions a compatible alternative from your list based on real-time capacity. When combined with location flexibility \u2014 by specifying multiple zones your MIGs can search within a region \u2014 you can drastically improve your provisioning success rate. If your MIGs use Spot VMs, Compute Engine automatically integrates with Spot capacity signals to prioritize machine types that offer longer estimated [...] - Flex-start mode: Use this for latency-tolerant workloads like batch processing, model training, or offline fine-tuning. Instead of requiring resources immediately, you submit a defined duration request and the system intelligently queues your job, provisioning the resources as soon as capacity becomes available. This maximizes cost-efficiency and drastically improves your ability to obtain high-demand accelerators. [...] ### How to overcome infrastructure constraints\n\nAchieving this kind of flexibility requires a two-pronged approach: securing resources for the demand you can predict, and building automation to respond to the demand you can't. Combining the two, you can preschedule capacity for planned events and your infrastructure can adapt to unexpected changes without manual intervention.\n\n1\\. Schedule capacity for planned events",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Managing and provisioning a solution infrastructure",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.123820715,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://cloud.google.com/learn/what-is-cloud-management",
+   "url_canonical": "https://cloud.google.com/learn/what-is-cloud-management",
+   "title": "What is Cloud Management? Features & Benefits | Google Cloud",
+   "snippet": "With cloud management, you can improve overall IT performance, improve security, and ensure your costs stay under control. Here are some of the primary cloud management benefits:\n\nIt\u2019s Faster time to value\n\nCloud management cuts down on the amount of time you spend on routine tasks and maintenance. Self-service access for automated provisioning and deployments helps support agile development across the full application lifecycle to speed up delivery and reduce errors. [...] Keeping your cloud environments running smoothly requires many underlying tasks, from provisioning and orchestration of resources to automating cloud consumption and deployment, to lifecycle management of resources, cost optimization, performance monitoring, and security.\n\nLearn more about how Google Cloud management tools help you streamline your cloud, API, and application management tasks. [...] Cloud management is the process of maintaining control and oversight of cloud computing infrastructure, resources, and services in public, private, or hybrid cloud environments. With cloud management tools and technologies, IT administrators achieve control, visibility, and scalability while also being able to adapt rapidly to change.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Managing and provisioning a solution infrastructure",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 1354,
+   "rerank_score": 0.20997179,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A generic, marketing-style overview of cloud management concepts (sprawl, cost, security, observability) with no coverage of Terraform, managed instance groups/autoscaling, or GKE provisioning. It is too shallow for an intermediate PCA learner."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A generic, marketing-style overview of cloud management concepts (sprawl, cost, security, observability) with no coverage of Terraform, managed instance groups/autoscaling, or GKE provisioning. It is too shallow for an intermediate PCA learner."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Cloud management is the organized management of cloud computing products and services that operate in the cloud. It refers to the processes, strategies, policies, and technology used to help control and maintain public and private cloud, hybrid cloud, or multicloud environments. Today, you are likely operating partially or entirely in the cloud. As such, your organization needs a way to evaluate, monitor, and manage cloud computing resources, infrastructure, and services in the most efficient way possible. Keeping your cloud environments running smoothly requires many underlying tasks, from provisioning and orchestration of resources to automating cloud consumption and deployment, to lifecycle management of resources, cost optimization, performance monitoring, and security. Learn more about how Google Cloud management tools help you streamline your cloud, API, and application management tasks. Cloud management is the process of maintaining control and oversight of cloud computing infrastructure, resources, and services in public, private, or hybrid cloud environments. With cloud management tools and technologies, IT administrators achieve control, visibility, and scalability while also being able to adapt rapidly to change. As reliance on cloud computing continues to increase, many organizations are finding it difficult to manage increasingly complex architectures and gain the oversight needed to successfully implement their cloud strategies. To fully realize the potential of cloud services and solutions, it\u2019s also essential to understand the challenges with managing cloud environments you may encounter as you migrate to the cloud. Today\u2019s modern IT environments are increasingly spread out across a mix of on-premises, public and private cloud,"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://cloud.google.com/discover/what-is-infrastructure-as-code",
+   "url": "https://cloud.google.com/discover/what-is-infrastructure-as-code",
+   "rank": 1,
+   "final_score": 0.492,
+   "score_parts": {
+    "rerank": 0.192,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": -0.15
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more docs or text",
+  "need 1 more interactive",
+  "need 4 more resources (minimum 5)",
+  "objectives not covered: Scale VMs with managed instance groups and autoscaling; Provision and configure GKE clusters"
+ ],
+ "retrieval_errors": []
+}

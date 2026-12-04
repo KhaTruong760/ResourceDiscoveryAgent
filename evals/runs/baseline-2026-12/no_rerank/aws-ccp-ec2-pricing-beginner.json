@@ -1,0 +1,1864 @@
+{
+ "case": "aws-ccp-ec2-pricing-beginner",
+ "variant": "no_rerank",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "b6db264a-bd67-4d3f-a5f9-8c250668d0a4",
+  "input": {
+   "certification_id": 101,
+   "certification_slug": "aws-certified-cloud-practitioner",
+   "certification_name": "AWS Certified Cloud Practitioner",
+   "exam_domain_id": 111,
+   "exam_domain_name": "Amazon EC2 Pricing Models",
+   "learning_objectives": [
+    "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts",
+    "Pick a pricing model for a workload"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "completed",
+  "started_at": "2026-12-03T05:28:47.038240Z",
+  "finished_at": "2026-12-03T05:29:00.524832Z",
+  "queries": [
+   {
+    "text": "EC2 pricing models on-demand reserved instances spot for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "how to choose EC2 pricing model for workload for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "EC2 reserved instances vs savings plans vs spot for beginners",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "EC2 pricing mistakes common misconceptions cost optimization for beginners",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "AWS EC2 pricing models documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 50,
+   "after_cheap_vetting": 43,
+   "after_rerank": 15,
+   "after_fetch": 12,
+   "after_extract": 11,
+   "after_near_dup": 11,
+   "after_judge": 9,
+   "selected": 8
+  },
+  "rejections": {
+   "https://builder.aws.com/content/3L8Lf0OinQEFaghyLhrIVuzt3cc/understanding-amazon-ec2-pricing-a-beginners-guide-to-aws-cloud-costs": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.385; set full at 8"
+   },
+   "https://www.youtube.com/watch?v=3ruO29u11dc": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://upperedge.com/aws/which-aws-ec2-pricing-model-is-right-for-you": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://preporato.com/study-guide/solutions-architect-associate/module-4/topic-4-2/4-2-1": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "https://instances.vantage.sh": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a third-party instance comparison table tool whose extracted text is mostly repeated filter-expression help. It lists On-Demand, Reserved and Spot price columns but never explains the pricing models or how to choose between them, so it does not teach the objectives."
+   },
+   "https://www.reddit.com/r/aws/comments/13qnczb/a_mental_model_for_ec2_ondemand_pricing": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "https://www.msp360.com/resources/blog/amazon-ec2-instances-pricing-explained": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.youtube.com/watch?v=q5Dn9gcmpJg": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.flexera.com/blog/finops/aws-ec2-pricing-which-instance-type-is-right-for-you": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: The page is mainly about EC2 instance type families (general-purpose, compute-, memory-, storage-optimized, accelerated) plus API access and backup, not pricing models. Only the closing vendor sections touch Spot and commitments, and the instance details are dated (M5, P2, D2)."
+   },
+   "https://quizlet.com/study-guides/aws-ec2-instance-types-and-pricing-models-overview-39e0379b-1edd-428c-8218-1d4f85265f14": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 43"
+   },
+   "https://builder.aws.com/content/3IlI0wpbyX0mAcSzjm1GdbKhNnA/difference-between-spot-and-reserved-intance": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 43"
+   },
+   "https://www.cloudoptimo.com/blog/reserved-instances-vs-savings-plans-vs-spot-what-actually-saves-more": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 43"
+   },
+   "https://www.usage.ai/blogs/aws/compare/on-demand-vs-reserved-vs-spot": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 43"
+   },
+   "https://cloudfix.com/blog/aws-reserved-instances-vs-savings-plans": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 43"
+   },
+   "https://go-cloud.io/ec2-savings-plans": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 43"
+   },
+   "https://www.missioncloud.com/blog/ec2-spot-instances-vs-aws-savings-plans-what-are-the-potential-savings": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 43"
+   },
+   "https://www.nops.io/blog/aws-savings-plan-vs-reserved-instances": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 43"
+   },
+   "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 43"
+   },
+   "https://www.youtube.com/watch?v=KW5Ny0I3T8E": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.reddit.com/r/aws/comments/kd99a7/reserved_instance_vs_savings_plan": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 43"
+   },
+   "https://costimizer.ai/blogs/how-to-reduce-amazon-ec2-cost": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 43"
+   },
+   "https://dev.to/devops_descent/10-aws-cost-optimization-mistakes-i-see-in-real-accounts-p2e": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 43"
+   },
+   "https://www.cloudzero.com/blog/ec2-pricing": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 43"
+   },
+   "https://builder.aws.com/content/3M8NwGJBNkoWe54SRuUov2hYnQp/aws-free-tier-costly-mistakes-every-cloud-beginner-should-avoid": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 43"
+   },
+   "https://gartsolutions.com/aws-cost-optimization": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 43"
+   },
+   "https://aws.amazon.com/ec2/cost-and-capacity": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 43"
+   },
+   "https://n2ws.com/blog/aws-cost-optimization/understanding-aws-costs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 43"
+   },
+   "https://www.geeksforgeeks.org/devops/amazon-ec2-pricing": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 43"
+   },
+   "https://www.digitalocean.com/resources/articles/aws-cost-optimization": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 43"
+   },
+   "https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/amazon-ec2-cost-breakdown.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 43"
+   },
+   "https://aws.amazon.com/ec2": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 43"
+   },
+   "https://aws.amazon.com/ec2/pricing/on-demand": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 43"
+   },
+   "https://aws.amazon.com/ec2/pricing/reserved-instances": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 43"
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-best-pricing-model.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 43"
+   },
+   "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 43"
+   },
+   "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/ec2-estimates.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 43"
+   },
+   "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 43"
+   },
+   "https://aws.amazon.com/ec2/spot/pricing": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 43"
+   }
+  },
+  "selected_urls": [
+   "https://cloudburn.io/blog/amazon-ec2-pricing",
+   "https://aws.amazon.com/compare/the-difference-between-on-demand-instances-and-reserved-instances",
+   "https://www.usage.ai/blogs/aws/ec2/pricing",
+   "https://faddom.com/the-beginners-guide-to-aws-ec2-pricing",
+   "https://aws.amazon.com/ec2/pricing",
+   "https://shattered.io/aws-ec2-pricing-on-demand-vs-spot-vs-reserved-2026",
+   "https://dev.to/jeyy/choosing-the-right-ec2-instance-types-pricing-models-and-workload-fit-5bk8",
+   "https://builder.aws.com/content/3MVNYaxedvSNDZtGFBaW3JGgvt8/ec-for-beginners-launch-your-first-server-safely-instance-types-pricing-and-common-mistakes"
+  ],
+  "unmet_constraints": [],
+  "llm_input_tokens": 50609,
+  "llm_output_tokens": 2454,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "none",
+  "cost_usd": 0.18794999999999998,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://shattered.io/aws-ec2-pricing-on-demand-vs-spot-vs-reserved-2026",
+   "url_canonical": "https://shattered.io/aws-ec2-pricing-on-demand-vs-spot-vs-reserved-2026",
+   "title": "AWS EC2 Pricing 2026: On-Demand vs Spot vs Reserved",
+   "snippet": "Spot Instances sell AWS\u2019s spare EC2 capacity at a steep discount, up to 90% off On-Demand according to AWS\u2019s EC2 Spot pricing page. There\u2019s no commitment, no upfront payment, and no payment-option menu. You request capacity, AWS fills it from whatever\u2019s idle, and you pay the Spot rate for as long as that capacity stays available to you. That rate is not fixed: Spot prices are set by EC2 and adjust gradually with long-term supply and demand, they vary by Region, instance type, and Availability [...] | Pricing Model | Discount | Effective Hourly Cost | Monthly Cost (730 hrs) | Annual Cost |\n------\n| On-Demand | 0% | $1.00 | $730.00 | $8,760.00 |\n| Convertible Reserved Instance / Compute Savings Plan | 66% | $0.34 | $248.20 | $2,978.40 |\n| Standard Reserved Instance / EC2 Instance Savings Plan | 72% | $0.28 | $204.40 | $2,452.80 |\n| Spot Instance | 90% | $0.10 | $73.00 | $876.00 | [...] Each of these pricing models targets a different failure mode. On-Demand protects against over-commitment. Reserved Instances and Savings Plans protect against overpaying for workloads you already know you\u2019ll run for a year or more. Spot Instances protect against paying full price for anything that can tolerate getting interrupted. The trick is matching the workload to the model instead of defaulting to whatever EC2 charges when you launch an instance without thinking about it, which is",
+   "domain": "shattered.io",
+   "source": "web_search",
+   "query": "EC2 pricing models on-demand reserved instances spot for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-16T00:00:00+00:00",
+   "word_count": 5436,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts",
+     "Pick a pricing model for a workload"
+    ],
+    "reason": "Clearly compares On-Demand, Standard/Convertible RIs, Compute/EC2 Instance Savings Plans and Spot, citing AWS discount ceilings, and the outline has use-case and verdict sections for picking a model. Dedicated Hosts get no section, and the FinOps, adoption-data and Azure/GCP material goes beyond what the Cloud Practitioner exam needs."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What AWS EC2 Pricing Models Mean for Your Cloud Bill in 2026",
+    "On-Demand Instances: The Default, Most Expensive Option",
+    "Reserved Instances: Standard vs Convertible Explained",
+    "Savings Plans: Compute vs EC2 Instance Options",
+    "Spot Instances: Up to 90% Off, With a Catch",
+    "AWS EC2 Pricing Models Compared: Full Specs Table",
+    "Illustrative Pricing: What Each Model Costs at a $1.00/Hour Baseline",
+    "Benchmarks: Discount Percentages From Three Sources",
+    "Which AWS Services Each Pricing Model Covers",
+    "How AWS Compares to Azure Reserved VM Instances and Google Cloud CUDs",
+    "5 Real-World Use Cases for Choosing a Pricing Model",
+    "What the Adoption Data Shows",
+    "Pros and Cons of Each EC2 Pricing Model",
+    "Common Mistakes Teams Make Choosing an EC2 Pricing Model",
+    "How FinOps Teams Track and Automate This Decision",
+    "Migration Guide: Moving From On-Demand to a Committed Discount Strategy",
+    "The Verdict: Which EC2 Pricing Model Wins in 2026",
+    "Frequently Asked Questions"
+   ],
+   "excerpt": "Every AWS bill hides a choice most engineers never actually make on purpose: whether to pay full price for compute or not. Amazon Web Services sells the same virtual machine four different ways, and the gap between the cheapest and most expensive option can run past 90%. Yet a 2024 ProsperOps analysis found that 53% of AWS organizations were not using any commitment-based discount at all, according to the firm\u2019s Effective Savings Rate benchmarking report. That means over half of AWS customers pay On-Demand rates for workloads that could run dramatically cheaper under Reserved Instances, Savings Plans, or Spot capacity. This guide breaks down AWS EC2 pricing as it stands in November 2026: On-Demand, Reserved Instances (Standard and Convertible), Savings Plans (Compute and EC2 Instance), and Spot Instances. It compares the discount ceilings AWS actually publishes, stacks them against Azure and Google Cloud equivalents, and walks through a migration path for teams still paying sticker price. The goal is a clear verdict backed by sourced numbers, not a vendor pitch. Don't miss new tech stories on Google Add Shattered once in the Google app and our stories show up in your news suggestions. What AWS EC2 Pricing Models Mean for Your Cloud Bill in 2026 AWS EC2 pricing in 2026 breaks into two broad categories: pay-as-you-go and commitment-based. On-Demand and Spot Instances fall into the first group, where you pay for capacity as you consume it with no contract attached. Reserved Instances and Savings Plans fall into the second, where"
+  },
+  {
+   "index": 1,
+   "url": "https://builder.aws.com/content/3L8Lf0OinQEFaghyLhrIVuzt3cc/understanding-amazon-ec2-pricing-a-beginners-guide-to-aws-cloud-costs",
+   "url_canonical": "https://builder.aws.com/content/3L8Lf0OinQEFaghyLhrIVuzt3cc/understanding-amazon-ec2-pricing-a-beginners-guide-to-aws-cloud-costs",
+   "title": "Understanding Amazon EC2 Pricing: A Beginner\u2019s Guide to AWS Cloud Costs | AWS Builder Center",
+   "snippet": "| Pricing model | Commitment | Best use |\n---\n| On-Demand | No long-term commitment | Testing and unpredictable workloads |\n| Savings Plans | One- or three-year commitment | Consistent compute usage |\n| Reserved Instances | One- or three-year reservation | Predictable eligible EC2 usage |\n| Spot Instances | No long-term capacity commitment | Interruptible workloads |\n\n## 4. Additional Costs to Consider\n\nEC2 instance charges are not necessarily your entire AWS bill. You should also consider: [...] ### Spot Instances\n\nSpot Instances use spare AWS computing capacity and can offer substantial discounts compared with On-Demand pricing. However, AWS can interrupt Spot Instances when it needs the capacity back.\n\nThey are suitable for flexible workloads, batch processing, and fault-tolerant tasks that can handle interruptions.\n\n## 3. What Is the Difference Between These Pricing Models? [...] Reserved Instances provide discounted pricing for eligible EC2 usage when you make a commitment for a one- or three-year term. The discount and payment options depend on the reservation type and applicable conditions.\n\nThey are useful when you can forecast your long-term computing needs.\n\n### Spot Instances",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "EC2 pricing models on-demand reserved instances spot for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-24T00:00:00+00:00",
+   "word_count": 872,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts",
+     "Pick a pricing model for a workload"
+    ],
+    "reason": "A community article on AWS Builder Center that accurately explains On-Demand, Savings Plans, Reserved Instances and Spot, with a comparison table and best-use guidance. It omits Dedicated Hosts and is fairly brief, with no exam-style scenarios or exercises."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.385; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Understanding Amazon EC2 Pricing: A Beginner\u2019s Guide to AWS Cloud Costs",
+    "1. What Is Amazon EC2 Pricing?",
+    "2. Different EC2 Pricing Models",
+    "On-Demand Instances",
+    "Savings Plans",
+    "Reserved Instances",
+    "Spot Instances",
+    "3. What Is the Difference Between These Pricing Models?",
+    "4. Additional Costs to Consider",
+    "5. How to Reduce EC2 Costs",
+    "6. How to Estimate EC2 Pricing",
+    "Conclusion"
+   ],
+   "excerpt": "Understanding Amazon EC2 Pricing: A Beginner\u2019s Guide to AWS Cloud Costs Learn how Amazon EC2 pricing works, including On-Demand Instances, Savings Plans, Reserved Instances, Spot Instances, and the key strategies for reducing cloud computing costs. AI/ML Enthusiast Introduction Amazon Elastic Compute Cloud (Amazon EC2) is an AWS service that allows users to run virtual servers in the cloud. These virtual servers are called instances and can be used to host websites, run applications, process data, and develop machine learning models. Understanding EC2 pricing is important because it helps developers choose the right computing resources, manage their budgets, and avoid unnecessary cloud expenses. 1. What Is Amazon EC2 Pricing? Amazon EC2 pricing is the cost of using virtual servers and related resources on AWS. The total cost depends on several factors, including: - Instance type: The amount of CPU, memory, and computing power required. - Running time: How long the instance runs. - Operating system: The selected operating system and any applicable software licensing costs. - Region: The AWS Region where the instance is running. - Storage: The cost of attached storage, such as Amazon EBS volumes. - Data transfer: Applicable charges for transferring data between services or across networks. For example, a small development server usually costs less than a powerful server designed for machine learning or high-performance computing. 2. Different EC2 Pricing Models AWS provides several pricing options for different workloads. On-Demand Instances On-Demand pricing lets you pay for computing capacity without making a long-term commitment. It is useful"
+  },
+  {
+   "index": 2,
+   "url": "https://www.youtube.com/watch?v=3ruO29u11dc",
+   "url_canonical": "https://youtube.com/watch?v=3ruO29u11dc",
+   "title": "EC2 Pricing Models: On-Demand, Reserved & Spot Instances Explained",
+   "snippet": "don't allow you to change instance attributes like instance type or region. Convertible reserved instances offer a lower discount, but give you the flexibility to change instance types and other attributes during the term. Scheduled reserved instances let you reserve capacity for specific time windows, which is useful for workloads that run on a predictable schedule. Spot instances let you bid on unused EC2 capacity at steep discounts. You can save up to 90% compared to on demand pricing, [...] either 1 year or 3 years, and in return, you receive discounts of up to 75% compared to ondemand pricing. This model is perfect for steadystate workloads like production databases or applications that run continuously. You have three payment options, all upfront, partial upfront, or no upfront payment. The more you pay upfront, the greater your discount. There are three types of reserved instances to choose from. Standard reserved instances provide the maximum discount, but don't allow you to [...] offer savings of 25 to 75% depending on your commitment and payment option. Spot instances provide the maximum savings costing as little as 10% of the ondemand price. The key is choosing the right model based on your workload characteristics and tolerance for interruption. Each pricing model has specific use cases where it excels. Ondemand instances are best for development environments, testing, and short-term projects where you need full control. Reserved instances are ideal for production",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "EC2 pricing models on-demand reserved instances spot for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://faddom.com/the-beginners-guide-to-aws-ec2-pricing",
+   "url_canonical": "https://faddom.com/the-beginners-guide-to-aws-ec2-pricing",
+   "title": "AWS EC2 Pricing: A Beginners Guide - Faddom Software",
+   "snippet": "4. Spot instancesEC2 Spot instances enable you to request EC2 instances based on spare capacity and get it for up to 90% off the on-demand price.\n\nAWS maintains a portion of spare capacity which are available as spot instances. These are regular instances that are not in use by any customer, hence the use of spare capacity.\n\nThe \u201ccatch\u201d is that the EC2 platform can redeem the instance back with a few minute\u2019s notice. [...] - You need low cost and flexibility without up-front payment or commitment.\n- Your apps and workloads are short-term or often experience unpredictable spikes and the apps must not be interrupted.\n- You did not previously use EC2 for developing or testing apps.\n\n2. Reserved Instances (RI)Reserved instances provide up to 75% savings \u2014 significantly lower than on-demand instance pricing. Reserved instances that are assigned to specific Availability Zones (AZ), can provide a capacity reservation. [...] 1. Monitor instance utilization continuously\n   \n   Use AWS tools like CloudWatch or third-party solutions to track underutilized instances and rightsized them for optimal cost and performance.\n2. Combine pricing models strategically\n   \n   Mix On-Demand, Reserved Instances, and Spot Instances based on workload characteristics to balance cost savings with flexibility and reliability.\n3. Leverage regional cost differences",
+   "domain": "faddom.com",
+   "source": "web_search",
+   "query": "EC2 pricing models on-demand reserved instances spot for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-05T00:00:00+00:00",
+   "word_count": 1662,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts",
+     "Pick a pricing model for a workload"
+    ],
+    "reason": "Covers all five EC2 pricing models (On-Demand, RIs, Savings Plans, Spot, Dedicated Hosts) with discount figures and typical use cases, at a beginner level. Some wording is muddled or imprecise: the per-hour billing note, the odd use-case bullets and the claim that Savings Plans need upfront payment. There is also vendor marketing and an author bio, and the page has no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What Is AWS EC2 Pricing?",
+    "EC2 Instance Types",
+    "EC2 Pricing Models",
+    "Tips from the Expert",
+    "Tips for Picking Your AWS Instance",
+    "Migrate Your Application to EC2 with Faddom"
+   ],
+   "excerpt": "What Is AWS EC2 Pricing? Amazon EC2 (Elastic Compute Cloud), one of Amazon Web Services\u2019 most well-known services, offers businesses the ability to run applications on the public cloud. Developers can create instances of virtual machines and easily configure the capacity scaling of instances using the EC2 web interface. EC2 also allows users to build apps to automate scaling according to changing needs and peak periods and makes it simple to deploy virtual servers and manage storage, lessening the need to invest in hardware and helping streamline development processes. (For more information, see our Guide to Cloud Computing Costs.) EC2 pricing is based on the instance properties (size of an instance, region, and operating system) and billed on a per-hour or per-second basis: - Per-hour billing means you are billed for at least one hour each time a new instance is started. - Per-second billing means you are billed for at least 60 seconds each time a new instance is started. AWS provides several methods for EC2 instance pricing. This is part of a series of articles about application migration EC2 Instance Types - General Purpose: The most popular; used for web servers, development environments, etc. - Compute Optimized: Good for compute-intensive applications such as some scientific modeling or high-performance web servers. - Memory-Optimized: Used for anything that needs memory-intensive applications, such as real-time big data analytics, or running Hadoop or Spark. - Accelerated Computing: Include additional hardware (GPUs, FPGAs) to provide massive amounts of parallel processing for tasks such"
+  },
+  {
+   "index": 4,
+   "url": "https://aws.amazon.com/compare/the-difference-between-on-demand-instances-and-reserved-instances",
+   "url_canonical": "https://aws.amazon.com/compare/the-difference-between-on-demand-instances-and-reserved-instances",
+   "title": "On-Demand Instances vs Reserved Instances - Instance Types Comparison - AWS",
+   "snippet": "Reserved\n\nCost\n\nCharged per time unit of use\n\nFixed for one-year or three-year period\n\nCost variability\n\nCost fluctuates with usage\n\nCost is fixed irrespective of usage\n\nAvailability\n\nGuaranteed only with On-Demand Capacity reservation\n\nAlways guaranteed\n\nOn-selling\n\nOptional; Switch off if you no longer require it and no further charges apply\n\nYou can buy and sell Reserved Instances on the AWS Instances Marketplace\n\n## How to get started with EC2 instances? [...] you use, and the instance automatically scales up or down with changing workloads. In contrast, Reserved Instances provide a discounted rate and an optional capacity reservation for your instances. You rent the Reserved Instance for a fixed period at a lower per-second or per-hour rate than the equivalent On-Demand Instance. Spot Instances provide an additional instance pricing model with strict conditions. [...] On-Demand and Reserved Instances are two pricing models for Amazon Elastic Compute Cloud (EC2) instances you can provision in the AWS cloud. Functionally, both types are the same. You can choose from several different compute and memory configurations for different workloads. The difference exists only in pricing. With On-Demand Instances, you pay for computing capacity by the hour or second (with a minimum of 60 seconds) with no long-term commitment. You pay only for what you use, and the",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "EC2 pricing models on-demand reserved instances spot for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1341,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts",
+     "Pick a pricing model for a workload"
+    ],
+    "reason": "An AWS comparison page that explains On-Demand vs Reserved Instances with a savings calculation, Standard vs Convertible RIs, a short Spot section and when-to-use guidance. It barely touches Savings Plans, skips Dedicated Hosts, and has some inaccuracies: it says On-Demand instances 'automatically scale', describes Spot interruption imprecisely and garbles '0.96c'."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What\u2019s the Difference Between On-Demand Instances and Reserved Instances?",
+    "What\u2019s the difference between On-Demand Instances and Reserved Instances?",
+    "Price difference: On-Demand Instance compared with Reserved Instance",
+    "Saving calculations",
+    "How to save more",
+    "Key features: On-Demand compared with Reserved Instance",
+    "On-Demand Instances",
+    "Reserved Instances",
+    "Spot Instances",
+    "When to use: On-Demand Instance compared with Reserved Instance",
+    "Summary of differences: On-Demand compared with Reserved Instance",
+    "How to get started with EC2 instances?",
+    "Browse all cloud computing concepts",
+    "Did you find what you were looking for today?"
+   ],
+   "excerpt": "What\u2019s the Difference Between On-Demand Instances and Reserved Instances? What\u2019s the difference between On-Demand Instances and Reserved Instances? On-Demand and Reserved Instances are two pricing models for Amazon Elastic Compute Cloud (EC2) instances you can provision in the AWS cloud. Functionally, both types are the same. You can choose from several different compute and memory configurations for different workloads. The difference exists only in pricing. With On-Demand Instances, you pay for computing capacity by the hour or second (with a minimum of 60 seconds) with no long-term commitment. You pay only for what you use, and the instance automatically scales up or down with changing workloads. In contrast, Reserved Instances provide a discounted rate and an optional capacity reservation for your instances. You rent the Reserved Instance for a fixed period at a lower per-second or per-hour rate than the equivalent On-Demand Instance. Spot Instances provide an additional instance pricing model with strict conditions. Price difference: On-Demand Instance compared with Reserved Instance On-Demand Instances and Reserved Instances offer different pricing models so that organizations can choose the most appropriate configuration based on their organizational consumption and needs. Configurations of EC2 instances are available with both Reserved and On-Demand pricing. A Reserved Instance requires a lock-in contract to reserve a full instance for a given time period of either one or three years. On-Demand Instances are billed in hours and seconds and require no lock-in period\u2014they can be turned on or off at will. Compare this This is to renting a"
+  },
+  {
+   "index": 5,
+   "url": "https://upperedge.com/aws/which-aws-ec2-pricing-model-is-right-for-you",
+   "url_canonical": "https://upperedge.com/aws/which-aws-ec2-pricing-model-is-right-for-you",
+   "title": "Which AWS EC2 Pricing Model is Right for You? - UpperEdge",
+   "snippet": "If you are able to commit to a 1- to 3-year term, reserved instances can provide a significantly higher discount than on-demand pricing.  Under this model, you are charged per hour or per month and the pricing varies based on instance type and region.\n\nReserved Instances are recommended for organizations that have consumption predictability and are running applications that require reserved capacity for steady state usage.\n\n#### Discounting for Reserved Instances [...] #### Pros of Reserved Instances for AWS EC2\n\n Best for customers that can commit for a 1- to 3-year term\n Significantly higher discounting compared to On-demand\n\n#### Cons of Reserved Instances for AWS EC2\n\n Reserved instances are frequently underutilized, thereby negating the discounting to some extent\n\n#### 3. Spot Instances \u2013 The Deepest Discount [...] Again, the price you pay with Spot Instances depends on the instance type and your region but in this case, it also depends on supply and demand for Spot Instance capacity.  You are essentially bidding on spare computing capacity and pricing fluctuates every 5 minutes depending on what is currently available.  There is no upfront commitment.  If there is available capacity at or below the price you select, you\u2019ll be charged for the Spot Instance price that is in effect for the period your",
+   "domain": "upperedge.com",
+   "source": "web_search",
+   "query": "EC2 pricing models on-demand reserved instances spot for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://preporato.com/study-guide/solutions-architect-associate/module-4/topic-4-2/4-2-1",
+   "url_canonical": "https://preporato.com/study-guide/solutions-architect-associate/module-4/topic-4-2/4-2-1",
+   "title": "EC2 Pricing Models (On-Demand, Reserved, Spot) - Preporato",
+   "snippet": "On-Demand has no commitment (highest cost), Reserved Instances offer 1-3 year commitments (up to 72% savings), and Spot Instances use spare capacity (up to 90%",
+   "domain": "preporato.com",
+   "source": "web_search",
+   "query": "EC2 pricing models on-demand reserved instances spot for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://aws.amazon.com/ec2/pricing",
+   "url_canonical": "https://aws.amazon.com/ec2/pricing",
+   "title": "Amazon EC2 \u2013 Secure and resizable compute capacity \u2013 AWS",
+   "snippet": "### Savings Plan\n\nSavings Plans can help you reduce your bill by up to 72% compared to On-Demand prices in exchange for a usage commitment.\n\nLearn more\n\n### Spot Instances\n\nWith Amazon EC2 Spot Instances, you can use spare Amazon EC2 capacity in the AWS Cloud. This capacity is available at a discount of up to 90% compared to On-Demand prices.\n\nLearn more\n\n## Capacity when/how you need it\n\n### On-Demand Capacity Reservations [...] Amazon EC2\n\n Overview\n Features\n Pricing\n Instance types\n FAQs\n Getting started\n Resources\n\n# Amazon EC2 Pricing\n\nDifferent ways of paying for Amazon EC2\n\nOn-Demand pricing\n\nRequest a quote\n\n## Purchase options\n\n### On-Demand Instances\n\nOn-Demand Instances offer pay-as-you-go compute capacity by the hour or second. No upfront payment or long-term commitment are required.\n\nLearn more\n\n### Savings Plan [...] With On-Demand Capacity Reservations, you can reserve compute capacity in a specific Availability Zone. You will have access to Amazon EC2 capacity when and for as long as you need it.\n\nWe recommend On-Demand Capacity Reservations for use cases like these:\n\n Business-critical events\n High-availability requirements\n Disaster recovery\n\nLearn about capacity reservation pricing\n\nMissing alt text value\n\n### Amazon EC2 Capacity Blocks for ML",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "EC2 pricing models on-demand reserved instances spot for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 327,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "AWS's official EC2 pricing page covers Capacity Reservations, Capacity Blocks for ML, Dedicated Hosts and per-second billing with recommended use cases. The extracted text does not explain On-Demand, Reserved Instances, Savings Plans or Spot, so it only partially supports comparing the models."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Amazon EC2 Pricing",
+    "Purchase options",
+    "Capacity when/how you need it",
+    "On-Demand Capacity Reservations",
+    "Amazon EC2 Capacity Blocks for ML",
+    "Dedicated Hosts",
+    "Flexible usage with per-second billing",
+    "Estimate your monthly Amazon EC2 costs",
+    "Did you find what you were looking for today?"
+   ],
+   "excerpt": "Amazon EC2 Pricing Different ways of paying for Amazon EC2 Purchase options Capacity when/how you need it On-Demand Capacity Reservations With On-Demand Capacity Reservations, you can reserve compute capacity in a specific Availability Zone. You will have access to Amazon EC2 capacity when and for as long as you need it. We recommend On-Demand Capacity Reservations for use cases like these: - Business-critical events - High-availability requirements - Disaster recovery Amazon EC2 Capacity Blocks for ML With Amazon EC2 Capacity Blocks for ML, you can reserve GPU instances in advance for your machine learning (ML) workloads. We recommend EC2 Capacity Blocks for use cases like these: - Train and fine-tune ML models - Run experiments and build prototypes - Plan for spikes in demand for ML Dedicated Hosts A Dedicated Host is a physical Amazon EC2 server fully dedicated for your use. With Dedicated Hosts, you can use your existing server-bound software licenses. You can purchase them On-Demand (hourly) or as part of Savings Plans. We recommend Dedicated Hosts for use cases like these: - Save on licensing costs - Run workloads on dedicated physical servers - Offload host maintenance to AWS and control your maintenance event schedules Flexible usage with per-second billing Per-second billing removes the cost of unused compute time from your bill. This particularly helps workloads that run over irregular time periods. Amazon EC2 usage is billed in one-second increments, with a minimum of 60 seconds. The same is true for provisioned storage for Amazon Elastic Block"
+  },
+  {
+   "index": 8,
+   "url": "https://instances.vantage.sh",
+   "url_canonical": "https://instances.vantage.sh",
+   "title": "Amazon EC2 Instance Comparison",
+   "snippet": "Examples:\n\n- `>=4 && <=8` - Values between 4 and 8 (inclusive)\n- `2..4 || >=10` - Values from 2 to 4, or greater than or equal to 10\n- `!(2..4)` - Values not between 2 and 4\n- `<100 ? ssd : hdd` - Match SSD if storage &lt; 100, otherwise match HDD\n- `nvme` - Match NVMe storage\n\nNetwork Performance\n\nOn Demand\n\nLinux Reserved cost\n\nLinux Spot Minimum cost\n\nWindows On Demand cost\n\nWindows Reserved cost [...] - `ssd` - Matches SSD storage\n  - `hdd` - Matches HDD storage\n- Ternary operator:`condition ? trueValue : falseValue` [...] - `ssd` - Matches SSD storage\n  - `hdd` - Matches HDD storage\n- Ternary operator:`condition ? trueValue : falseValue`",
+   "domain": "instances.vantage.sh",
+   "source": "web_search",
+   "query": "EC2 pricing models on-demand reserved instances spot for beginners",
+   "intent": "explained",
+   "resource_type": "interactive",
+   "published_at": "2026-03-12T00:00:00+00:00",
+   "word_count": 779,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_hard",
+    "quality": 1,
+    "resource_type": "interactive",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a third-party instance comparison table tool whose extracted text is mostly repeated filter-expression help. It lists On-Demand, Reserved and Spot price columns but never explains the pricing models or how to choose between them, so it does not teach the objectives."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a third-party instance comparison table tool whose extracted text is mostly repeated filter-expression help. It lists On-Demand, Reserved and Spot price columns but never explains the pricing models or how to choose between them, so it does not teach the objectives."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Expression Help",
+    "Expression Help",
+    "Expression Help",
+    "Expression Help",
+    "Expression Help"
+   ],
+   "excerpt": "| Name | API Name | CoreMark Score Expression Help Expressions are used to filter the table. You can use the following syntax: Numbers: 42, 3.14 Comparisons: >10, >=20, <30, <=40 Ranges: 10..20 (inclusive range) Logical operators: && (AND), \\|\\|(OR), ! (NOT) Grouping: (expression) String methods: starts_with(\"text\") - Checks if value starts with text ends_with(\"text\") - Checks if value ends with text has(\"text\") - Checks if value contains text Storage type methods: ebs - Matches EBS storage nvme - Matches NVMe storage ssd - Matches SSD storage hdd - Matches HDD storage Ternary operator: condition ? trueValue : falseValue Examples: >=4 && <=8 - Values between 4 and 8 (inclusive) 2..4 \\|\\| >=10 - Values from 2 to 4, or greater than or equal to 10 !(2..4) - Values not between 2 and 4 <100 ? ssd : hdd - Match SSD if storage < 100, otherwise match HDD nvme - Match NVMe storage | Compute Family | FFmpeg FPS Expression Help Expressions are used to filter the table. You can use the following syntax: Numbers: 42, 3.14 Comparisons: >10, >=20, <30, <=40 Ranges: 10..20 (inclusive range) Logical operators: && (AND), \\|\\|(OR), ! (NOT) Grouping: (expression) String methods: starts_with(\"text\") - Checks if value starts with text ends_with(\"text\") - Checks if value ends with text has(\"text\") - Checks if value contains text Storage type methods: ebs - Matches EBS storage nvme - Matches NVMe storage ssd - Matches SSD storage hdd - Matches HDD storage Ternary operator: condition ? trueValue :"
+  },
+  {
+   "index": 9,
+   "url": "https://www.reddit.com/r/aws/comments/13qnczb/a_mental_model_for_ec2_ondemand_pricing",
+   "url_canonical": "https://reddit.com/r/aws/comments/13qnczb/a_mental_model_for_ec2_ondemand_pricing",
+   "title": "A mental model for EC2 on-demand pricing : r/aws - Reddit",
+   "snippet": "You can even configure a cutover price that will avoid using expensive Spot instances, and instead purchase On-demand, which you can then cover",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "EC2 pricing models on-demand reserved instances spot for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://faddom.com/the-beginners-guide-to-aws-ec2-pricing",
+   "url_canonical": "https://faddom.com/the-beginners-guide-to-aws-ec2-pricing",
+   "title": "AWS EC2 Pricing: A Beginners Guide - Faddom Software",
+   "snippet": "1. Monitor instance utilization continuously\n   \n   Use AWS tools like CloudWatch or third-party solutions to track underutilized instances and rightsized them for optimal cost and performance.\n2. Combine pricing models strategically\n   \n   Mix On-Demand, Reserved Instances, and Spot Instances based on workload characteristics to balance cost savings with flexibility and reliability.\n3. Leverage regional cost differences [...] - You need low cost and flexibility without up-front payment or commitment.\n- Your apps and workloads are short-term or often experience unpredictable spikes and the apps must not be interrupted.\n- You did not previously use EC2 for developing or testing apps.\n\n2. Reserved Instances (RI)Reserved instances provide up to 75% savings \u2014 significantly lower than on-demand instance pricing. Reserved instances that are assigned to specific Availability Zones (AZ), can provide a capacity reservation. [...] There are two options, a more flexible option for a discount, and a somewhat less flexible option for a deeper discount. Savings Plans, like Reservations, are all about balancing cost with the flexibility to maximize savings while ensuring coverage\n\nPurchase in dollars per hour rather than instances. Better flexibility across regions.\n\nLong-term commitment and upfront payments (full/partial) are needed.",
+   "domain": "faddom.com",
+   "source": "web_search",
+   "query": "how to choose EC2 pricing model for workload for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://faddom.com/the-beginners-guide-to-aws-ec2-pricing (query 'EC2 pricing models on-demand reserved instances spot for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://cloudburn.io/blog/amazon-ec2-pricing",
+   "url_canonical": "https://cloudburn.io/blog/amazon-ec2-pricing",
+   "title": "Amazon EC2 Pricing Explained: Complete Guide to AWS Costs | CloudBurn",
+   "snippet": "With a clear understanding of total costs, let's determine which pricing model fits your workload.\n\n## Choosing the Right Pricing Model\n\nSelecting a pricing model isn't about chasing the highest discount percentage. It's about matching the model to your workload characteristics. A 90% Spot discount means nothing if your application can't handle interruptions.\n\nHere's my decision framework based on real-world experience.\n\n### Decision Framework by Workload Type [...] On-Demand is the baseline pricing model. No commitments, no upfront payments, no risk of interruption. You launch an instance, use it as long as you need, and pay the posted hourly rate.\n\nWhen On-Demand makes sense:\n\n Short-term workloads that can't be predicted in advance\n Sandbox and development environments with irregular usage\n Applications that cannot tolerate any interruption\n Prototyping and testing before committing to reserved capacity\n Burst capacity when Spot isn't available [...] | Workload Characteristic | Recommended Model | Why |\n --- \n| Steady-state production (24/7) | Savings Plans | Up to 72% savings with flexibility |\n| Development/staging environments | On-Demand or Spot | Variable usage, cost flexibility needed |\n| Batch processing | Spot | Interruption-tolerant, massive savings |\n| CI/CD pipelines | Spot | Short-lived, interruptible |\n| Stateless web servers | Spot Fleet + On-Demand fallback | High availability with cost optimization |",
+   "domain": "cloudburn.io",
+   "source": "web_search",
+   "query": "how to choose EC2 pricing model for workload for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-10-12T00:00:00+00:00",
+   "word_count": 4643,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts",
+     "Pick a pricing model for a workload"
+    ],
+    "reason": "Clear comparison table and deep dives on On-Demand, Savings Plans, RIs and Spot, plus a tenancy section and a workload decision framework. Dedicated Hosts only appear under tenancy and some cost detail exceeds exam needs, but it is accurate and well suited to a beginner. No exercises or quizzes on the page."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "How EC2 Pricing Works: The Fundamentals",
+    "The Four Pricing Models at a Glance",
+    "Per-Second Billing Explained",
+    "EC2 Pricing Models Deep Dive",
+    "On-Demand Instances: Pay-As-You-Go Flexibility",
+    "Savings Plans: Up to 72% Off with Commitment",
+    "Reserved Instances: The Legacy Commitment Option",
+    "Spot Instances: Up to 90% Savings for Flexible Workloads",
+    "What Determines Your EC2 Cost",
+    "Instance Type and Size",
+    "Operating System Licensing",
+    "AWS Region Selection",
+    "Tenancy Options",
+    "Hidden Costs That Inflate Your EC2 Bill",
+    "EBS Storage Volumes",
+    "Data Transfer Charges",
+    "Elastic IP Addresses",
+    "T-Instance CPU Credits (Unlimited Mode)",
+    "Complete Cost Example: What EC2 Really Costs",
+    "Scenario: 3-Tier Web Application",
+    "Line-Item Cost Breakdown",
+    "Total Monthly Cost Comparison by Pricing Model",
+    "Choosing the Right Pricing Model",
+    "Decision Framework by Workload Type",
+    "When to Combine Pricing Models",
+    "Savings Plans vs Reserved Instances: Which to Choose",
+    "EC2 Free Tier: What You Get in 2026",
+    "Accounts Created Before July 15, 2025",
+    "New Accounts (After July 15, 2025)",
+    "Free Tier Eligible Instance Types"
+   ],
+   "excerpt": "If you've ever been surprised by your EC2 bill, you're not alone. AWS EC2 pricing involves four distinct pricing models, over 750 instance types across seven families, and hidden costs that can add 30-50% to what you expected. If you're running a small app or personal project, Amazon Lightsail pricing may offer a simpler, flat-rate alternative worth comparing first. Here's the core problem: AWS documentation explains what each pricing model is, but nobody shows you what your actual bill will look like. That's the gap I'm filling in this guide. You'll learn exactly how EC2 pricing works, see a complete real-world cost calculation (something no competitor provides), and walk away with a decision framework for choosing the most cost-effective option for your workload. I'll also cover the hidden costs that catch most teams off guard and the optimization strategies that can cut your EC2 spend significantly. If you want to estimate costs for your specific setup, try the EC2 Pricing Calculator after reading this guide. The calculator estimates paid usage without account-level Free Tier deductions or trial discounts. How EC2 Pricing Works: The Fundamentals EC2 pricing isn't a fixed monthly fee. You pay for compute time consumed, measured in instance-hours or instance-seconds depending on your operating system. This consumption-based model means your bill fluctuates based on actual usage, which can be both a blessing and a challenge. AWS offers four primary pricing models, each with different tradeoffs between cost savings and flexibility. Understanding these models is foundational to optimizing your"
+  },
+  {
+   "index": 12,
+   "url": "https://www.usage.ai/blogs/aws/ec2/pricing",
+   "url_canonical": "https://usage.ai/blogs/aws/ec2/pricing",
+   "title": "Amazon EC2 Pricing: Models, Costs, and Savings in 2026",
+   "snippet": "EC2 is cheapest when committed pricing covers the part of your workload that is genuinely stable, On-Demand absorbs the variable headroom, and Spot takes whatever can survive an interruption. Most production environments combine several of these options rather than picking one, because each workload has a different tolerance for commitment. [...] Amazon EC2 pricing is usage-based: you pay per second for the instance type, region, and OS you choose. Rates run from $0.0042/hr (t4g.nano, Linux) to over $50/hr for large GPU instances in us-east-1.   \n  \n Teams overpay when stable usage remains On-Demand or when commitments don\u2019t match actual usage.   \n  \n Five variables set the final rate:\n\nInstance type (CPU, memory, performance class)\n\nRegion (us-east-1 is typically cheapest)\n\nOperating system (Linux is the baseline) [...] ### 1. On-Demand\n\nThe default: launch instances, pay per second, stop anytime, no commitment. Maximum flexibility at the highest per-unit cost right for unpredictable workloads, short-term projects, and development environments.\n\n### 2. Savings Plans\n\nCommit to a dollar-per-hour spend rate for 1 or 3 years (AWS Savings Plans pricing). You commit to spend, not a specific instance, so instance types, regions, and OS can change without losing the discount.",
+   "domain": "usage.ai",
+   "source": "web_search",
+   "query": "how to choose EC2 pricing model for workload for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-11-28T00:00:00+00:00",
+   "word_count": 7007,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts",
+     "Pick a pricing model for a workload"
+    ],
+    "reason": "The guide gives detailed, accurate EC2 cost breakdowns with worked examples. Its outline has a section on each purchasing model (On-Demand, Savings Plans, RIs, Spot, Dedicated Hosts) with workload-fit guidance. Some billing detail (NAT, CPU credits, EC2-Other) goes beyond Cloud Practitioner needs, and the page ends with vendor promotion for Usage.ai."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "How AWS EC2 pricing works",
+    "EC2 instance pricing per hour and month",
+    "EC2 pricing by Region",
+    "Costs beyond the EC2 instance rate",
+    "EBS volumes and snapshots",
+    "Data transfer, NAT gateways, and public IPv4",
+    "Load balancer charges for EC2 applications",
+    "Operating systems and software",
+    "CPU credits: why a burstable instance can cost more",
+    "What does EC2-Other mean on your AWS bill?",
+    "How to calculate your monthly EC2 cost",
+    "EC2 pricing models and purchasing options compared",
+    "On-Demand: start with uncertain usage",
+    "Savings Plans: commit to stable hourly spend",
+    "Reserved Instances: match the configuration and scope",
+    "Spot: use for work that can recover from interruptions",
+    "Dedicated Hosts and capacity reservations",
+    "EC2 payment options: No Upfront, Partial Upfront, and All Upfront",
+    "How coverage and utilization affect EC2 savings",
+    "Estimate your own EC2 bill with AWS Pricing Calculator",
+    "EC2 Free Tier in 2026",
+    "Six steps to reduce your EC2 bill",
+    "Manage EC2 commitment costs with Usage.ai",
+    "Frequently asked questions",
+    "What is Amazon EC2 pricing per hour?",
+    "What is the cheapest EC2 instance type?",
+    "Does a stopped EC2 instance still cost money?",
+    "What is the difference between Savings Plans and Reserved Instances?",
+    "Can Reserved Instances be canceled?",
+    "How AWS EC2 pricing works"
+   ],
+   "excerpt": "AWS EC2 pricing starts with the instances you choose and how long they run. Your final bill also depends on the purchasing option, storage, networking, and any paid software your workload uses. For reference, one Linux m5.large instance in US East (N. Virginia) costs $0.096 per hour On-Demand, or $70.08 for 730 running hours, before storage and networking. The examples below show how to build a complete bill and compare purchasing options. How AWS EC2 pricing works Amazon EC2 provides compute capacity through servers called instances. Each instance type has a defined combination of virtual CPUs (vCPUs), memory, and other resources. Your rate also depends on the AWS Region (location), operating system, and tenancy, which determines how physical hardware is shared or dedicated. AWS's instance type guide explains the configurations. Build your estimate in three stages: find the instance's On-Demand rate, add storage and networking, then compare purchasing options for the usage you expect to keep. On-Demand is the baseline here because it has no long-term commitment. EC2 instance pricing per hour and month The examples below show how instance choice affects compute cost. T instances are burstable, M are general purpose, C are compute optimized, and R are memory optimized. Compare each instance's CPU, memory, and application fit alongside its price. In m7g.large, m identifies general-purpose compute, 7 is the generation, g indicates AWS Graviton processors, and large is the size. See AWS instance naming conventions. Each row is for one Linux instance, using shared tenancy and On-Demand pricing"
+  },
+  {
+   "index": 13,
+   "url": "https://builder.aws.com/content/3MVNYaxedvSNDZtGFBaW3JGgvt8/ec-for-beginners-launch-your-first-server-safely-instance-types-pricing-and-common-mistakes",
+   "url_canonical": "https://builder.aws.com/content/3MVNYaxedvSNDZtGFBaW3JGgvt8/ec-for-beginners-launch-your-first-server-safely-instance-types-pricing-and-common-mistakes",
+   "title": "EC2 for Beginners: Launch Your First Server Safely (Instance Types ...",
+   "snippet": "Choose the pricing model based on how steady your workload is. Terminate instances after practice and check for leftover storage. Restrict your security",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "how to choose EC2 pricing model for workload for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-11-23T00:00:00+00:00",
+   "word_count": 1021,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts",
+     "Pick a pricing model for a workload"
+    ],
+    "reason": "A general EC2 beginner guide with one section giving a compact table of pricing models (On-Demand, RI/Savings Plans, Spot, Dedicated Hosts) with best-fit workloads and an exam tip. The coverage is accurate but brief, and it lumps RIs and Savings Plans together. It ends with a hands-on launch-and-terminate practice task."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "EC2 for Beginners: Launch Your First Server Safely (Instance Types, Pricing, and Common Mistakes)",
+    "What is Amazon EC2?",
+    "Why it matters",
+    "The building blocks",
+    "Instance types in simple words",
+    "How to launch your first instance",
+    "EC2 pricing models",
+    "Stop vs terminate: a very important difference",
+    "Surprise-bill traps",
+    "Security basics",
+    "How EC2 connects to other services",
+    "EC2 vs Lambda: which one to pick?",
+    "Common beginner mistakes",
+    "Key takeaways",
+    "Practice"
+   ],
+   "excerpt": "EC2 for Beginners: Launch Your First Server Safely (Instance Types, Pricing, and Common Mistakes) A plain-English guide to Amazon EC2: what it is, how to launch your first instance step by step, how the pricing models work, and the mistakes that cause surprise bills. What is Amazon EC2? Amazon EC2 (Elastic Compute Cloud) lets you rent virtual computers, called instances, in the AWS cloud. You choose the size, the operating system, and how long to run it. Think of it like renting a computer by the hour instead of buying one. Why it matters Many apps, websites, and backend systems run on EC2. It is one of the most important AWS services to understand, and it appears often in cloud interviews and the Cloud Practitioner exam. The building blocks | Term | Meaning | Real-life example | |---|---|---| | Instance | The virtual server itself | The rented computer | | AMI | A template with the operating system and software | A ready-made computer setup | | Instance type | The size: CPU, memory, network | Choosing a small, medium, or large laptop | | Key pair | A file used to log in securely | The key to your room | | Security group | A firewall that controls traffic in and out | The security guard at the door | | EBS volume | The storage disk attached to the instance | The hard drive | Instance types in simple words Instance names look like t3.micro ."
+  },
+  {
+   "index": 14,
+   "url": "https://www.msp360.com/resources/blog/amazon-ec2-instances-pricing-explained",
+   "url_canonical": "https://msp360.com/resources/blog/amazon-ec2-instances-pricing-explained",
+   "title": "Amazon EC2 Instance Pricing Explained",
+   "snippet": "|  |  |  |  |  |\n------\n|  | On-demand | Spot | Reserved | Dedicated Host |\n| Best for | Apps with fluctuating demand | Maximizing cost savings | Workloads with predictable, consistent demand | Workloads that benefit from bare-metal access |\n| Discounts available (compared to on-demand) | None | Up to 90 percent off | Up to 75 percent off | None (but you can potentially save on licensing fees) |\n| Resource usage limitations | None | None | Reserved capacity | Server maximum capacity | [...] \\[hubspot type=cta portal=5442029 id=aa07fdb8-7776-46a5-9fa0-ec6e93f0f0a6]Reserved instance pricing works well for EC2 workloads whose resource consumption is predictable and consistent. For example, if you need to perform a steady stream of compute operations for data analytics, reserved pricing is likely to be the most cost-efficient option.\n\n### Dedicated Host Pricing [...] ## Conclusion\n\nEC2 pricing can vary widely depending on which pricing model you choose. Although it would be simplest to go with on-demand pricing for all of your EC2 instances, you can save significant amounts of money by identifying workloads that are good candidates for other EC2 pricing models and taking advantage of them when appropriate.",
+   "domain": "msp360.com",
+   "source": "web_search",
+   "query": "how to choose EC2 pricing model for workload for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://www.youtube.com/watch?v=q5Dn9gcmpJg",
+   "url_canonical": "https://youtube.com/watch?v=q5Dn9gcmpJg",
+   "title": "AWS re:Invent 2020: Selecting the right Amazon EC2 instance for your workloads",
+   "snippet": "to do is specify their hardware requirements and EC2 Instance Discovery will give customers a comparable list of instances to choose from and to review across price, location and performance that fit their workload requirements. EC2 Instance Discovery Customers thus have a single source of truth for latest instance types, attributes, regional and zonal offerings and pricing. Also, this service offers a search and discovery experience that is powered via the AWS EC2 management console and it [...] Amazon EC2 offers the broadest and deepest platform to run workloads ranging from simple web apps to mission-critical workloads. Now you can pick from over 300 EC2 instance types to get the best price-performance for any workload. Attend this session if you are getting started with EC2 or if you want to understand what instance type choices are right for your workloads. Learn how to get started with EC2 instance discovery and other tools that simplify the instance type discovery and selection [...] customers now have options to choose from our Graviton2-based instance offering which are this M6g, R6g, T4g or C6g or they can choose from our AMD-based instances, which we discussed earlier, as they offer lower cost compared to Intel-based instances. what if I'm unsure about my key constraints? Moving on, let's see, there could be a situation where you're unsure about your key application constraints. In that case, this is what we recommend. You start with the best-guess instance, instrument",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "how to choose EC2 pricing model for workload for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://www.flexera.com/blog/finops/aws-ec2-pricing-which-instance-type-is-right-for-you",
+   "url_canonical": "https://flexera.com/blog/finops/aws-ec2-pricing-which-instance-type-is-right-for-you",
+   "title": "Which EC2 instance type is right for you?",
+   "snippet": "### Make the most out of your long-term cloud commitments\n\nFor cost-conscious companies, reserved instances and savings plans can help reduce costs up to 72%. These commitment pricing models are often a good match for long-term deployments, and stable, predictable workloads. However, if your application needs change, or you no longer need the resources you\u2019ve committed to, you\u2019re locked in. [...] AWS EC2 pricing models offer multiple instance types and various options for cloud spending optimization, but managing it all on your own is not so simple. To address the challenges of cloud infrastructure management, including EC2 cost optimization, Spot offers a full suite of cloud management tools. These tools can help with everything from spend reporting and cost allocation, to running production and mission-critical workloads on EC2 spot instances, to maximizing utilization and ROI on EC2 [...] When comparing instance types, you need to understand the characteristics of your workload and how each instance works to select the right option. Choosing the wrong instance could degrade the performance of your application or cost you significantly in the long run. Consider any regulations or business policies that might limit your options.\n\nConsider the technical constraints for each instance type:",
+   "domain": "flexera.com",
+   "source": "web_search",
+   "query": "how to choose EC2 pricing model for workload for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-03-15T00:00:00+00:00",
+   "word_count": 2099,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "The page is mainly about EC2 instance type families (general-purpose, compute-, memory-, storage-optimized, accelerated) plus API access and backup, not pricing models. Only the closing vendor sections touch Spot and commitments, and the instance details are dated (M5, P2, D2)."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: The page is mainly about EC2 instance type families (general-purpose, compute-, memory-, storage-optimized, accelerated) plus API access and backup, not pricing models. Only the closing vendor sections touch Spot and commitments, and the instance details are dated (M5, P2, D2)."
+   },
+   "reached": "vetted",
+   "outline": [
+    "What are EC2 instances?",
+    "Amazon EC2 instance type categories",
+    "AWS EC2 instances in depth",
+    "General-purpose instances",
+    "Compute-optimized instances",
+    "Memory-optimized instances",
+    "Storage-optimized instances",
+    "Accelerated computing instances",
+    "Which EC2 instance type is right for your project?",
+    "Working with EC2 instances",
+    "Accessing EC2 instances via API",
+    "Backing up EC2 instances with AWS Backup",
+    "Measuring the performance of EC2 instances",
+    "EC2 price optimization with Spot",
+    "Reliably run workloads on spot instances for up to 90% savings",
+    "Make the most out of your long-term cloud commitments",
+    "Li-Or Amir"
+   ],
+   "excerpt": "Table of contents Do not edit: TOC will be auto-generated What are EC2 instances? An Amazon Elastic Compute Cloud (EC2) instance is a virtual server that allows you to run your applications using the Amazon Web Services (AWS) computing environment. AWS is the world\u2019s leading cloud computing platform, offering a growing number of services for application development, many of which are based on EC2. The EC2 service allows you to leverage AWS infrastructure to run workloads, scaling up to an unlimited number of virtual machines (VMs). Amazon offers several instance types with varying memory, CPU, networking, and storage configurations to provide you with the computing resources you need. Each instance type is available at different scales, allowing you to address your changing workload requirements. Amazon EC2 instance type categories Amazon EC2 offers a wide range of instance types designed for various use cases. Each instance type has a specific networking, memory, CPU, and storage capacity configuration, allowing you to choose the optimal resource allocation for your applications. Each instance type is available in one or more sizes, providing the flexibility and scalability required to meet the resource requirements of your workloads. EC2 instance types include: - General-purpose instance\u2014provides a balance of networking, memory, and compute resources and is suitable for a diverse range of workloads. This instance type is useful for applications that require equal proportions of these resources (i.e., a code repository or webserver). - Compute-optimized instance\u2014suitable for compute-intensive applications requiring high-performance computing (HPC) processors. This instance type can"
+  },
+  {
+   "index": 17,
+   "url": "https://aws.amazon.com/ec2/pricing",
+   "url_canonical": "https://aws.amazon.com/ec2/pricing",
+   "title": "Amazon EC2 \u2013 Secure and resizable compute capacity \u2013 AWS",
+   "snippet": "Per-second billing removes the cost of unused compute time from your bill. This particularly helps workloads that run over irregular time periods. Amazon EC2 usage is billed in one-second increments, with a minimum of 60 seconds. The same is true for provisioned storage for Amazon Elastic Block Store (Amazon EBS) volumes. Per-second billing applies to all purchase options. It's available across all Regions and Availability Zones for these instances: [...] Amazon EC2\n\n Overview\n Features\n Pricing\n Instance types\n FAQs\n Getting started\n Resources\n\n# Amazon EC2 Pricing\n\nDifferent ways of paying for Amazon EC2\n\nOn-Demand pricing\n\nRequest a quote\n\n## Purchase options\n\n### On-Demand Instances\n\nOn-Demand Instances offer pay-as-you-go compute capacity by the hour or second. No upfront payment or long-term commitment are required.\n\nLearn more\n\n### Savings Plan [...] ### Savings Plan\n\nSavings Plans can help you reduce your bill by up to 72% compared to On-Demand prices in exchange for a usage commitment.\n\nLearn more\n\n### Spot Instances\n\nWith Amazon EC2 Spot Instances, you can use spare Amazon EC2 capacity in the AWS Cloud. This capacity is available at a discount of up to 90% compared to On-Demand prices.\n\nLearn more\n\n## Capacity when/how you need it\n\n### On-Demand Capacity Reservations",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "how to choose EC2 pricing model for workload for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://aws.amazon.com/ec2/pricing (query 'EC2 pricing models on-demand reserved instances spot for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://dev.to/jeyy/choosing-the-right-ec2-instance-types-pricing-models-and-workload-fit-5bk8",
+   "url_canonical": "https://dev.to/jeyy/choosing-the-right-ec2-instance-types-pricing-models-and-workload-fit-5bk8",
+   "title": "Choosing the Right EC2 Instance: Types, Pricing Models, and ...",
+   "snippet": "In this article, we break down EC2 instance families, pricing options, and practical guidance for matching workloads to the right configuration.",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "how to choose EC2 pricing model for workload for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2025-12-19T00:00:00+00:00",
+   "word_count": 764,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Pick a pricing model for a workload"
+    ],
+    "reason": "Covers On-Demand, Reserved, Savings Plans and Spot with best-suited workloads, which helps learners pick a pricing model. It omits Dedicated Hosts and gives no discount figures, and about half the page is on instance families. The coverage is brief, and the claim that Savings Plans span regions is only true of Compute Savings Plans."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Understanding EC2 Instance Types",
+    "General Purpose Instances",
+    "Compute Optimized Instances",
+    "Memory Optimized Instances",
+    "Storage Optimized Instances",
+    "Accelerated Computing Instances",
+    "EC2 Pricing Models",
+    "On-Demand Instances",
+    "Reserved Instances",
+    "Savings Plans",
+    "Spot Instances",
+    "Matching Workloads to the Right Instance",
+    "Cost Optimization Considerations",
+    "Common Anti-Patterns",
+    "Conclusion"
+   ],
+   "excerpt": "In Part 1 of this series, we introduced Amazon EC2 as the foundational compute service in AWS and examined how it fits into modern cloud architectures. Once teams move beyond basic instance launches, the next critical challenge emerges: choosing the right instance type and pricing model. This decision directly affects performance, reliability, and cost. In this article, we break down EC2 instance families, pricing options, and practical guidance for matching workloads to the right configuration. Understanding EC2 Instance Types An EC2 instance type defines the combination of CPU, memory, storage, and network capacity available to an instance. AWS organizes instance types into families based on workload characteristics. Selecting the correct family is more important than selecting the largest size. General Purpose Instances General purpose instances provide a balance of compute, memory, and networking. Common families: - t (burstable performance) - m (balanced performance) Typical use cases: - Web applications - Application servers - Development and testing environments - Small to medium databases Burstable instances are cost-effective for workloads with variable CPU usage but should be monitored carefully in production. Compute Optimized Instances Compute optimized instances are designed for workloads that require high CPU performance. Common families: - c Typical use cases: - High-performance web servers - Batch processing - Media transcoding - Scientific modeling These instances provide higher CPU-to-memory ratios, making them ideal for compute-intensive tasks. Memory Optimized Instances Memory optimized instances are designed for applications that need large amounts of RAM. Common families: - r - x - z"
+  },
+  {
+   "index": 19,
+   "url": "https://quizlet.com/study-guides/aws-ec2-instance-types-and-pricing-models-overview-39e0379b-1edd-428c-8218-1d4f85265f14",
+   "url_canonical": "https://quizlet.com/study-guides/aws-ec2-instance-types-and-pricing-models-overview-39e0379b-1edd-428c-8218-1d4f85265f14",
+   "title": "AWS EC2 Instance Types and Pricing Models Overview - Quizlet",
+   "snippet": "The main pricing models include On-Demand, Reserved, Convertible Reserved, Savings Plans, Spot Instances, Dedicated Hosts, Dedicated Instances,",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "how to choose EC2 pricing model for workload for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://builder.aws.com/content/3IlI0wpbyX0mAcSzjm1GdbKhNnA/difference-between-spot-and-reserved-intance",
+   "url_canonical": "https://builder.aws.com/content/3IlI0wpbyX0mAcSzjm1GdbKhNnA/difference-between-spot-and-reserved-intance",
+   "title": "Difference between Spot and Reserved intance | AWS Builder Center",
+   "snippet": "Spot Instances are best suited to flexible, fault-tolerant workloads that can handle interruptions.They use spare EC2 capacity and can offer savings of up to 90% compared with On-Demand pricing, but AWS can reclaim the capacity with a two-minute interruption notice.\n\nA simple way to remember the difference is:\n\n> Reserved = predictable workload + long-term commitment + discounted pricing\n\n> Spot = flexible workload + interruption tolerance + potentially deeper savings [...] The key point is that\n\nReserved Instances exchange commitment for predictable savings, while Spot exchanges workload flexibility for potentially much larger savings.\n\n\ufeff\n\n# Reserved Instances: Advantages and Disadvantages\n\n## Advantages of Reserved Instances\n\n### 1. Predictable Cost Savings\n\nIf you know that a workload will run continuously, an RI can substantially reduce its EC2 cost compared with On-Demand pricing. [...] If you're unsure which EC2 purchasing model to choose, ask these questions.\n\n### Question 1: Is the workload predictable?\n\nYes \u2192Consider Reserved Instances or Savings Plans.\n\nNo \u2192Consider On-Demand or Spot depending on workload requirements.\n\n### Question 2: Can the workload tolerate interruption?\n\nYes \u2192Spot could be a strong option.\n\nNo \u2192Avoid relying on Spot for that workload.\n\n### Question 3: Will the workload run consistently for years?",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "EC2 reserved instances vs savings plans vs spot for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://www.cloudoptimo.com/blog/reserved-instances-vs-savings-plans-vs-spot-what-actually-saves-more",
+   "url_canonical": "https://cloudoptimo.com/blog/reserved-instances-vs-savings-plans-vs-spot-what-actually-saves-more",
+   "title": "Reserved Instances vs Savings Plans vs Spot: What Actually Saves More?",
+   "snippet": "Compute Savings Plans offer the greatest degree of freedom, allowing organizations to migrate from EC2 to Fargate or Lambda, or move workloads across regions, without losing their discount.The discount ceiling for Compute SPs is approximately 66%, identical to Convertible RIs.EC2 Instance Savings Plans offer deeper discounts (up to 72%) but are more rigid, mimicking the behavior of Standard RIs while retaining some size flexibility. [...] The comparison between Reserved Instances, Savings Plans, and Spot is not a matter of which \"saves more\" in isolation, but which creates the most value when integrated into a mature architectural strategy. Reserved Instances provide the deep discounts required for a predictable baseline, Savings Plans offer the agility needed for modern, evolving stacks, and Spot Instances provide the extreme cost efficiency required for fault-tolerant scaling. [...] |  |  |  |  |\n------|\n| Feature | AWS Equivalent | Azure Equivalent | GCP Equivalent |\n| Spend Commitment | Compute Savings Plan | Savings Plan for Compute | Flexible (Spend) CUD |\n| Resource Commitment | Standard RI | Reserved VM Instance | Resource-based CUD |\n| Preemptible VM | Spot Instance | Spot Virtual Machine | Spot VM |\n| Auto Discount | N/A | N/A | Sustained Use Discount |\n| Termination Fee | Marketplace Resale (12%) | 12% Penalty (Capped) | None (Locked-in) |",
+   "domain": "cloudoptimo.com",
+   "source": "web_search",
+   "query": "EC2 reserved instances vs savings plans vs spot for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://www.usage.ai/blogs/aws/compare/on-demand-vs-reserved-vs-spot",
+   "url_canonical": "https://usage.ai/blogs/aws/compare/on-demand-vs-reserved-vs-spot",
+   "title": "On-Demand vs Reserved vs Spot: AWS Guide",
+   "snippet": "For a durable baseline that may change, compare Savings Plans first: Compute Savings Plans cover eligible EC2 usage across families and Regions, plus eligible Fargate and Lambda usage, while EC2 Instance Savings Plans remain within one family and Region. Savings Plans discount usage but do not reserve EC2 capacity.\n\n### On-Demand Instances [...] | Dimension | On-Demand Instances | Reserved Instances | Spot Instances |\n------|\n| Commitment | None | One or three years | None |\n| Advertised savings | No discount | Up to 72% versus On-Demand | Up to 90% versus On-Demand |\n| Price behavior | Fixed listed rate while running | Discount applies to matching On-Demand usage | Price varies by instance type and Availability Zone | [...] This guide compares those tradeoffs, shows how utilization changes commitment economics, and provides a framework for combining all three options.\n\n## The Short Answer\n\nUse On-Demand Instances for short-term, irregular, or changing workloads that cannot be interrupted. Use Reserved Instances when eligible EC2 usage is predictable enough to match the reservation throughout its one- or three-year term.",
+   "domain": "usage.ai",
+   "source": "web_search",
+   "query": "EC2 reserved instances vs savings plans vs spot for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://cloudfix.com/blog/aws-reserved-instances-vs-savings-plans",
+   "url_canonical": "https://cloudfix.com/blog/aws-reserved-instances-vs-savings-plans",
+   "title": "AWS Reserved Instances vs Savings Plans (2026 Guide)",
+   "snippet": "- Standard Reserved Instances give the deepest EC2 discount, up to 72% off on-demand per AWS, but tie you to one instance family for the term. They are the only AWS commitment you can resell.\n- Convertible Reserved Instances trade some discount (up to 66%) for the right to exchange into other instance families, operating systems and tenancies.\n- Compute Savings Plans (up to 66%) follow your spend across EC2, Fargate and Lambda, in any Region. [...] For most teams, yes. AWS\u2019s own EC2 documentation recommends Savings Plans over RIs, calling them the easiest and most flexible way to save on compute. Standard RIs still make sense when you need zonal capacity reservations or want the option to resell. Neither removes the 1- or 3-year commitment.\n\n### Can I cancel a Reserved Instance or a Savings Plan?# [...] - Stable EC2 you\u2019re certain of for three years, and you need reserved capacity: zonal Standard RIs.\n- Stable EC2 in one family and Region, with less admin: an EC2 Instance Savings Plan.\n- A steady floor of compute across EC2, Fargate and Lambda: a Compute Savings Plan.\n- EC2 that may change family but won\u2019t shrink: Convertible RIs, with someone to run the exchanges.\n- EC2 usage that could fall, or that you\u2019re about to rightsize: Commitment-Free Discounts from RightSpend.",
+   "domain": "cloudfix.com",
+   "source": "web_search",
+   "query": "EC2 reserved instances vs savings plans vs spot for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://go-cloud.io/ec2-savings-plans",
+   "url_canonical": "https://go-cloud.io/ec2-savings-plans",
+   "title": "Maximize AWS Savings with EC2 Savings Plans in 2026",
+   "snippet": "Unlike Reserved Instances that reserve specific capacity, EC2 Savings Plans commit to spending a fixed dollar amount per hour on compute resources. You might commit to $10/hour, meaning AWS expects $10 in eligible compute spend every hour for the contract duration.\n\nHere\u2019s how it works in practice:\n\nHour 1: Your workload consumes $15 worth of On-Demand EC2 instances. The first $10 receives Savings Plan discounts (potentially saving $4\u2013$7), while the remaining $5 is billed at On-Demand rates. [...] Unlike traditional Reserved Instances that lock you into specific instance types and regions, Savings Plans commit to a dollar-per-hour spend, automatically applying discounts across instance families, sizes, operating systems, and even regions. Yet the flexibility comes with complexity: choosing between Compute and EC2 Instance Savings Plans, calculating the right commitment level, and avoiding over-commitment requires strategic planning. [...] If usage drops, you still pay the committed hourly amount. Unused commitment does not roll over, so accurate baseline planning is critical.\n\n### 5. Are Savings Plans better than Reserved Instances?\n\nSavings Plans offer more flexibility than Standard Reserved Instances, but less than Convertible RIs. They are simpler to manage and work automatically without capacity reservations.\n\n## Conclusion",
+   "domain": "go-cloud.io",
+   "source": "web_search",
+   "query": "EC2 reserved instances vs savings plans vs spot for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://www.missioncloud.com/blog/ec2-spot-instances-vs-aws-savings-plans-what-are-the-potential-savings",
+   "url_canonical": "https://missioncloud.com/blog/ec2-spot-instances-vs-aws-savings-plans-what-are-the-potential-savings",
+   "title": "EC2 Spot Instances vs. AWS Savings Plans: What are the Potential Savings?",
+   "snippet": "In contrast, AWS Savings Plans share many similarities with Reserved Instances, or just \u201cRIs.\u201d Like RIs, Savings Plans require that you commit to a 1-year or 3-year period. AWS Savings Plans are an excellent choice if you plan to utilize a baseline amount of compute performance over a longer period of time. While AWS Savings Plans offer up to 72% savings on your AWS compute costs, the average range of savings is between 20 and 50%. [...] Given these two options, which should you choose? I would recommend leaning towards EC2 Spot Instances whenever possible, as there is no time commitment, and the discounts are significant. If your application is not able to handle unexpected downtime, stores state locally, or is otherwise mission critical, then you should lean towards AWS Savings Plans.\n\n### FAQ [...] EC2 Spot instances are discounted up to 90%, depending on which EC2 instance type, AWS region, and Availability Zone you select. On average, you\u2019ll find savings between 50 and 70%. Spot instances are billed on a per-second basis, with a minimum of one minute. Keep in mind that per-second billing applies to EC2 instances running free editions of Linux, such as Amazon Linux 2, CentOS, or Ubuntu. If you\u2019re running EC2 Spot Instances with a Microsoft Windows operating system, you are billed hourly,",
+   "domain": "missioncloud.com",
+   "source": "web_search",
+   "query": "EC2 reserved instances vs savings plans vs spot for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://www.nops.io/blog/aws-savings-plan-vs-reserved-instances",
+   "url_canonical": "https://nops.io/blog/aws-savings-plan-vs-reserved-instances",
+   "title": "AWS Savings Plan VS Reserved Instances: The Complete Guide",
+   "snippet": "## AWS Savings Plan vs Reserved Instances: which is a more flexible pricing model?\n\nIf you\u2019re going to choose only one, AWS generally recommends Savings Plans over Reserved Instances, because they offer similar savings with more flexibility to accommodate your dynamic usage. And, discounts are applied automatically across all components, potentially reducing time and overhead spent on resource management. [...] Savings Plans prioritize covering usage with the highest discount rate(s) first, after purchasing affinity. They will be applied until all eligible usage is accounted for, or until your commitment is met. Any remaining usage will be charged at the On-Demand rate.  Savings Plans will apply their discount at a lower discount for usage within the purchasing account before it will \u201cfloat\u201d to another account to cover usage.  This is why it\u2019s a best practice to either buy Savings Plans from an empty [...] Compute Savings Plans are the most flexible commitment option. They allow you to apply usage across Amazon EC2, (regardless of instance family, size, AZ, region, OS, or tenancy), AWS Lambda, and AWS Fargate. \n\nFor example, you could change a c4.large instance in Ireland to an t4g.16xl instance in London and still receive the Savings Plan discount.\n\nCompute Savings Plans\n\nsource: AWS\n\n### EC2 Instance Savings Plans",
+   "domain": "nops.io",
+   "source": "web_search",
+   "query": "EC2 reserved instances vs savings plans vs spot for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html",
+   "url_canonical": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html",
+   "title": "Compute Savings Plans and Reserved Instances - Savings Plans",
+   "snippet": "Compute Savings Plans provide savings up to 66% off On-Demand, similar to Convertible\nRIs. Compute Savings Plans automatically reduce your cost on EC2 instance usage, Fargate, and Lambda.\nEC2 Instance Savings Plans offer savings up to 72% off of On-Demand, similar to Standard RIs. They also\nautomatically save you money on any instance usage within a given EC2 instance family in your\nRegion of choice. For more information, see Savings Plans types.\n\nComparing Savings Plans and RIs [...] Compute Savings Plans are a flexible pricing model that offers low prices, just like\nAmazon EC2 Reserved Instances (RI), but with added flexibility. With Savings Plans, you can reduce your bill\nby committing to a consistent amount of compute usage (measured in $/hour), instead of specific\ninstance configurations. Savings Plans give you the flexibility to use the compute option that best suits\nyour needs at low prices, without having to perform exchanges or modifications. [...] Savings Plans prices for instances running SUSE Linux Enterprise Server (SLES) are different\ncompared to the corresponding RI price.\n\nSavings Plans prices do not change based on the amount of hourly commitment.\n\nSavings Plans doesn't apply to spot usage or usage covered by RIs.\n\nSavings Plans offer lower prices compared to On-Demand pricing in exchange for a commitment, and\ncan't be cancelled during the term.\n\nWarning Javascript is disabled or is unavailable in your browser.\n\nWarning",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "EC2 reserved instances vs savings plans vs spot for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://www.youtube.com/watch?v=KW5Ny0I3T8E",
+   "url_canonical": "https://youtube.com/watch?v=KW5Ny0I3T8E",
+   "title": "Savings Plans and Reserved Instances - What purchase strategy is right for you? | AWS Events",
+   "snippet": "commitment-based offering than the reserve instance offering in the compute space specifically so savings plans apply to compute spanning ec2 fargate and Lambda and we have also introduced sagemaker savings plans I believe about a year ago as well to kind of add on to that product offering the primary difference between RIS and savings plans is that flexibility but also is how you commit so with an RI model you would commit to kind of that c5x large that I mentioned earlier for example with a [...] difference between a compute savings plan to an ec2 instant savings plan your central management is going to be a little bit easier for any of your purchases at the pay account level and the other great thing here is even if your individual business units who are running these linked accounts don't take the ownership you can still fill in the gaps and drive savings with a payer account level compute savings plan right so really no downside there you're able to maximize your savings now as it [...] elastic cache with reservations in addition to ec2 we do still have RIS available for the ec2 product if that is kind of your chosen path and we'll talk a little bit about the kind of pros and cons for each of those in the next couple slides but if you are looking to cover steady state usage on one of the other products that savings plans are not available in a reserved instance is absolutely the way to go as I mentioned before it is a specific pricing model so you purchase based on instance",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "EC2 reserved instances vs savings plans vs spot for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://www.reddit.com/r/aws/comments/kd99a7/reserved_instance_vs_savings_plan",
+   "url_canonical": "https://reddit.com/r/aws/comments/kd99a7/reserved_instance_vs_savings_plan",
+   "title": "Reserved instance vs savings plan? : r/aws - Reddit",
+   "snippet": "Overall, savings plans are better because they offer more flexibility (though are a bit harder to calculate up-front). In my opinion I think RIs",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "EC2 reserved instances vs savings plans vs spot for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://costimizer.ai/blogs/how-to-reduce-amazon-ec2-cost",
+   "url_canonical": "https://costimizer.ai/blogs/how-to-reduce-amazon-ec2-cost",
+   "title": "Amazon EC2 Cost: Why It's High and How to Cut It in 2026",
+   "snippet": "Yes. This is a common misconception. Savings Plans (SPs) give you a discount on the rate you pay, but rightsizing reduces the usage. If you have a 50% oversized instance and apply a Savings Plan, you are just paying a discounted rate for waste. Rightsize first, then commit to Savings Plans to cover the optimized baseline. [...] Instead of re-architecting everything, start by asking: Is this workload consistently busy? If yes, lock in Savings Plans or Reserved Instances, that alone can reduce compute costs by up to 30\u201360% without touching your setup.\n\nNext, look at utilization trends, not peak spikes, but averages. Many EC2 instances run below 40% CPU. Downsizing one instance size often saves more than complex optimization projects. [...] We use this across companies in the same industry, we regularly see a 10\u00d7 difference\n\nThis guide explains exactly why your Amazon EC2 bill keeps increasing and provides a roadmap on how to reduce aws cost with a special focus on:\n\nLet\u2019s start at the foundation.\n\n60-Second Summary\n\nBefore we can fix the bill, we need to understand what we are actually paying for. It sounds basic, but 90% of the waste comes from misunderstanding the fundamental building blocks.",
+   "domain": "costimizer.ai",
+   "source": "web_search",
+   "query": "EC2 pricing mistakes common misconceptions cost optimization for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://dev.to/devops_descent/10-aws-cost-optimization-mistakes-i-see-in-real-accounts-p2e",
+   "url_canonical": "https://dev.to/devops_descent/10-aws-cost-optimization-mistakes-i-see-in-real-accounts-p2e",
+   "title": "10 AWS Cost Optimization Mistakes I See in Real Accounts - DEV Community",
+   "snippet": "\ud83d\udca1 Just right-sizing EC2 often cuts costs by 30\u201360% with zero user impact.\n\n## 2. Paying On-Demand for Things That Never Turn Off\n\nWhat I see constantly:\n\nWhy it happens:\n\nWhat to do instead:\n\n\u2757 One of the fastest and safest cost wins in AWS.\n\n## 3. Resources That Everyone Forgot About (But AWS Didn\u2019t)\n\nWhat I routinely find:\n\nWhy it happens:\n\nHow teams fix this long-term:\n\n`Owner`\n`Environment`\n\n\ud83d\udca1 A single unused NAT Gateway can cost $30\u2013$50/month doing absolutely nothing. [...] After reviewing dozens of real AWS accounts\u2014startups burning runway, scale-ups growing fast, and enterprises with seven-figure bills\u2014these are the same cost mistakes I see again and again.\n\nThis is not theory.  \n  \nThis is what actually shows up in production accounts.\n\nAnd no, this isn\u2019t about being cheap.  \n  \nIt\u2019s about spending with intent instead of fear.\n\n## 1. Overprovisioned EC2 Instances (Everyone Does This)\n\nWhat I usually find:\n\n`m5.4xlarge`\n\nWhy it happens:\n\nWhat actually works: [...] \u201cOur AWS bill is too high\u2026 but we don\u2019t know why.\u201d\n\nWhat\u2019s missing:\n\nWhat actually helps:\n\n`Owner`\n`Service`\n`Environment`\n\n\u2757 If you can\u2019t attribute costs, you can\u2019t optimize them.\n\n## 10. Treating Cost Optimization as a One-Time Exercise\n\nWhat usually happens:\n\nWhy:\n\nWhat works long-term:\n\n\ud83d\udca1 Cost optimization is not a project.  \n  \nIt\u2019s a continuous habit.\n\n## Final Thought: AWS Isn\u2019t Expensive\u2014Neglect Is\n\nAWS doesn\u2019t burn money.  \n  \nUnmanaged AWS does.\n\nTeams that stay in control:",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "EC2 pricing mistakes common misconceptions cost optimization for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://go-cloud.io/ec2-savings-plans",
+   "url_canonical": "https://go-cloud.io/ec2-savings-plans",
+   "title": "Maximize AWS Savings with EC2 Savings Plans in 2026",
+   "snippet": "## How to Calculate Your EC2 Savings Plans Commitment\n\nThe most common EC2 Savings Plans mistake is committing incorrectly either over-committing and paying for unused capacity or under-committing and leaving savings on the table. Calculating the optimal AWS EC2 cost reduction with Savings Plans requires analyzing historical usage patterns, projecting future needs, and applying the 70\u201380% rule.\n\n### Step 1 \u2014 Identify Baseline Usage vs. Peak Usage [...] This comprehensive guide walks cloud engineers, FinOps practitioners, and DevOps teams through everything needed to maximize AWS Savings Plans ROI\u2014from understanding the four plan types to calculating commitments, avoiding common mistakes, and monitoring utilization effectively. Whether you\u2019re managing a startup\u2019s first AWS bill or optimizing enterprise-scale infrastructure, you\u2019ll discover actionable strategies to reduce EC2 costs without sacrificing operational flexibility. [...] EC2 Savings Plans represent the most flexible and effective mechanism for reducing EC2 costs through commitment-based pricing in 2026. By committing to consistent hourly spend rather than specific instance configurations, Savings Plans provide 40\u201372% discounts while accommodating modern cloud architectures that change instance families, migrate regions, and mix EC2 with containers and serverless. At GoCloud, we recommend leveraging these plans to optimize cloud spending efficiently.",
+   "domain": "go-cloud.io",
+   "source": "web_search",
+   "query": "EC2 pricing mistakes common misconceptions cost optimization for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://go-cloud.io/ec2-savings-plans (query 'EC2 reserved instances vs savings plans vs spot for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://www.cloudzero.com/blog/ec2-pricing",
+   "url_canonical": "https://cloudzero.com/blog/ec2-pricing",
+   "title": "Amazon EC2 pricing: what AI compute really costs",
+   "snippet": "But the hourly rate on a GPU is the most misleading number in this guide, and the one most likely to wreck a margin assumption.\n\n## What does running AI inference on EC2 actually cost?\n\nFor AI, the rate card does not tell you cost to serve. The unit that drives margin is cost per million tokens, the hourly rate divided by throughput, and it can swing several times over on the same instance. [...] On-Demand: flexibility at a premium\n\nOn-Demand has no commitment and bills per second. It is the right start for new workloads and the wrong place to leave a steady one, because it carries the highest unit price. EC2 on-demand pricing stops making financial sense once a workload runs predictably.\n\n Savings Plans: up to 72% for a commitment [...] Quick Answer\n\nAmazon EC2 pricing uses five models. On-Demand (pay per second), Savings Plans and Reserved Instances (up to 72% off steady use), Spot (up to 90% off interruptible work), and Dedicated Hosts (for licensing and compliance). A t3.micro costs about $0.0104 an hour; an 8-GPU p4d.24xlarge runs about $32.77. For AI, the rate is misleading: what drives margin is cost per inference.",
+   "domain": "cloudzero.com",
+   "source": "web_search",
+   "query": "EC2 pricing mistakes common misconceptions cost optimization for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://builder.aws.com/content/3M8NwGJBNkoWe54SRuUov2hYnQp/aws-free-tier-costly-mistakes-every-cloud-beginner-should-avoid",
+   "url_canonical": "https://builder.aws.com/content/3M8NwGJBNkoWe54SRuUov2hYnQp/aws-free-tier-costly-mistakes-every-cloud-beginner-should-avoid",
+   "title": "AWS Free Tier: 7 Costly Mistakes Every Cloud Beginner Should Avoid",
+   "snippet": "Use the AWS Pricing Calculator to estimate costs. Never assume that a service is free simply because you are learning AWS. 2. Forgetting to Stop EC2 Instances.",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "EC2 pricing mistakes common misconceptions cost optimization for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://gartsolutions.com/aws-cost-optimization",
+   "url_canonical": "https://gartsolutions.com/aws-cost-optimization",
+   "title": "AWS Cost Optimization: Top 10 Strategies, Best Practices & Real Case Overview | Gart",
+   "snippet": "by workload against a real total cost of ownership model, not as a single enterprise-wide mandate handed down once and left unexamined. On-Premise vs. AWS: What Actually Changes in Your Cost Structure Comparing a physical server to an EC2 instance on a CPU-and-RAM basis alone is a common but misleading exercise. It leaves out electricity, facility costs, the salaries of staff who manage racks and patch firmware, and the opportunity cost of capital tied up in hardware that starts depreciating [...] Compute Savings Plans apply automatically to EC2, Fargate, and Lambda \u2014 regardless of instance family, Region, OS, or tenancy. This flexibility makes them the preferred commitment vehicle for most teams.\n\nYou simply commit to a consistent dollar-per-hour spend, and AWS applies the discount automatically to your highest-spend compute resources. EC2 Instance Savings Plans are more restrictive but offer marginally higher discounts.\n\nStrategy 03 [...] Reserved Instances (RIs) remain one of the most impactful levers in AWS cost optimization. By committing to a 1- or 3-year term, you exchange flexibility for significantly lower per-hour costs. There are two main types:\n\nStandard RIs offer the highest discount \u2014 up to 72% compared to On-Demand pricing \u2014 but lock you into a specific instance type and Region. Convertible RIs give you up to 54% savings with the ability to change instance family, OS, tenancy, and payment option at any time.",
+   "domain": "gartsolutions.com",
+   "source": "web_search",
+   "query": "EC2 pricing mistakes common misconceptions cost optimization for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://aws.amazon.com/ec2/cost-and-capacity",
+   "url_canonical": "https://aws.amazon.com/ec2/cost-and-capacity",
+   "title": "Amazon EC2 Cost and Capacity Optimization | Amazon Web Services",
+   "snippet": "There are three ways to optimize compute costs, and AWS has the tools to help you with all of them. It starts with selecting the right instance to fine tune price-performance, then choosing the right EC2 purchase model for your workloads, and finally mapping usage to actual demand.\n\n## Why optimize cost and capacity?\n\n- Get the best price performance for a broad range of workloads on AWS and realize significant cost savings.\n\n<!--THE END--> [...] Flex instances are great for applications that don\u2019t fully utilize all compute resources. They deliver up to 19% better price performance than comparable non-Flex instances and provide the easiest way for you to get price performance benefits for a majority of common workloads.Accelerated Computing Instances [...] Savings Plans is a flexible pricing model that can help you reduce your bill by up to 72% compared to On-Demand prices, in exchange for a one- or three-year hourly spend commitment.Amazon EC2 Spot Instances  \nEC2 Spot Instances let you take advantage of unused EC2 capacity in the AWS cloud and are available at a discount of up to 90% compared to On-Demand prices.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "EC2 pricing mistakes common misconceptions cost optimization for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://n2ws.com/blog/aws-cost-optimization/understanding-aws-costs",
+   "url_canonical": "https://n2ws.com/blog/aws-cost-optimization/understanding-aws-costs",
+   "title": "AWS Costs Explained: 8 Proven Ways to Cut Cloud Spend (2026)",
+   "snippet": "Leverage regional pricing differences: AWS pricing varies by region. For non-latency-sensitive workloads, deploy resources in regions with lower costs. For instance, regions like US East (N. Virginia) or US West (Oregon) often have competitive pricing.\n Implement lifecycle policies for unused volumes: Unused EBS volumes can incur significant costs. Use lifecycle policies to automatically snapshot and delete inactive volumes, ensuring that unused storage doesn\u2019t add unnecessary expenses. [...] AWS charges for almost everything on a usage basis, so your bill is really the sum of dozens of small meters: compute hours, storage per GB, data leaving a Region, even each public IP address. Most overspend traces back to a handful of defaults nobody turned off. Here\u2019s how AWS backup pricing works, what drives the bill, and 8 ways to bring it down.\n\n## How Does Amazon Web Services Price Its Services? [...] Compute Optimizer not only reduces costs but also ensures workloads run efficiently without compromising performance. It supports EC2 instances, auto scaling groups, and other compute services. By continuously analyzing usage patterns, the tool helps organizations adapt to changing workload demands while maintaining cost efficiency.\n\nSource: Amazon\n\n## 7 Best Practices for Managing and Reducing AWS Costs",
+   "domain": "n2ws.com",
+   "source": "web_search",
+   "query": "EC2 pricing mistakes common misconceptions cost optimization for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://www.geeksforgeeks.org/devops/amazon-ec2-pricing",
+   "url_canonical": "https://geeksforgeeks.org/devops/amazon-ec2-pricing",
+   "title": "Amazon EC2 Pricing Explained: An EC2 Cost Tutorial - GeeksforGeeks",
+   "snippet": "- EC2 uses a consumption-based pricing model, shifting businesses from capital expenditures (CapEx) to operational expenses (OpEx).\n- EC2 offers resizable compute capacity to handle changing workloads without upfront hardware investment.\n- AWS offers On-Demand, Spot, Reserved, Savings Plans, and Dedicated Host options to match different workload and budget patterns.\n- Cost Optimization Services like Auto Scaling, Compute Optimizer, and the Pricing Calculator help minimize unnecessary spending. [...] 2. EC2 Auto Scaling: EC2 Auto Scaling automatically adjusts the number of running instances based on real-time application demand, preventing you from paying for idle capacity during low-traffic periods.\n\n3. AWS Compute Optimizer: AWS Compute Optimizer uses machine learning to analyze historical usage patterns and recommend more cost-efficient instance types for your workloads. [...] - Server Time Charges: Billing starts when an instance is launched and continues until it is terminated. Charges also apply to allocated Elastic IP addresses until they are released.\n- Instance Type Selection: EC2 instances vary in CPU, memory, networking, and storage configuration. The chosen instance type directly impacts pricing.\n- Number of Instances: Running more instances simultaneously increases overall cost proportionally.",
+   "domain": "geeksforgeeks.org",
+   "source": "web_search",
+   "query": "EC2 pricing mistakes common misconceptions cost optimization for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://www.digitalocean.com/resources/articles/aws-cost-optimization",
+   "url_canonical": "https://digitalocean.com/resources/articles/aws-cost-optimization",
+   "title": "Strategies for AWS Cost Optimization | DigitalOcean",
+   "snippet": "AWS provides tools like AWS Compute Optimizer that recommend optimal instance sizes based on historical usage patterns, which can lead to substantial cost reductions. By leveraging AWS Compute Optimizer, you can steer clear of both overprovisioning and underprovisioning Amazon EC2 instance types, Amazon EBS volumes, ECS services on AWS Fargate, and AWS Lambda functions, thanks to tailored recommendations grounded in your actual utilization data. Regularly reviewing and adjusting your instance [...] Key strategies for reducing AWS expenses include interpreting your cloud bill through the AWS Billing Dashboard and Cost Explorer, selecting the appropriate AWS region based on pricing variations and latency requirements, right-sizing instances using AWS Compute Optimizer recommendations, implementing auto-scaling policies to match workload demands, and auditing underutilized EBS volumes. [...] AWS provides various discount programs and savings plans that can lead to significant cost reductions if used wisely. Committing to a certain level of usage in exchange for reduced pricing through Reserved Instances or Savings Plans can cut costs compared to on-demand pricing. Understanding the different discount options and how they align with your usage patterns is crucial for maximizing these savings. It\u2019s important to regularly review these commitments as your needs evolve to ensure you\u2019re",
+   "domain": "digitalocean.com",
+   "source": "web_search",
+   "query": "EC2 pricing mistakes common misconceptions cost optimization for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/amazon-ec2-cost-breakdown.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/amazon-ec2-cost-breakdown.html",
+   "title": "Amazon EC2 cost breakdown - How AWS Pricing Works",
+   "snippet": "| Data transfer | Data in: 1 TB/month  Data out: 1 TB/month | 10% incremental change per day |\n| Instance scale | 4 | On average per day, there are four instances running |\n| Load Balancing | 20 GB/hour | ELB is used 24 hours per day, seven days per week. It processes a total of 20 GB/hour (data in and data out) |\n| Database | MySQL, `db.m5.large` instance with 8 GB memory, 2 vCPUs, 100 GB storage | Multi-AZ deployment with synchronous standby replica in a separate Availability Zone | [...] |  |  |  |  |\n ---  --- |\n| Service | Monthly | Annually | Con\ufb01guration |\n| ELB | $87.60 | $1,051.20 | Number of Network Load Balancers (one), Processed bytes per Network Load Balancer (NLB) for TCP (20 GB per hour) |\n| Amazon EC2 | $439.16 | $5,269.92 | Operating system (Linux), quantity (four), storage for each Amazon EC2 instance (General Purpose SSD (`gp2`)), storage amount (30 GB), instance type (`t3a.xlarge`) | [...] `t3a.xlarge` \n`gp2`\n\nData in: 1 TB/month\n\nData out: 1 TB/month\n\n`db.m5.large`\n\nThe total cost for one month is the sum of the cost of the\nrunning services and data transfer out, minus the AWS Free\nTier discount. We calculated the total cost using the\nAWS Pricing Calculator.\n\nTable: Cost breakdown",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS EC2 pricing models documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://aws.amazon.com/ec2",
+   "url_canonical": "https://aws.amazon.com/ec2",
+   "title": "Secure and resizable cloud compute \u2013 Amazon EC2 \u2013 Amazon Web Services",
+   "snippet": "EC2 charges per instance-hour or per second depending on instance type and operating system. On-Demand instances require no upfront commitment. Spot Instances offer up to 90% discount on spare capacity. Savings Plans reduce costs by up to 72% in exchange for a one- or three-year hourly spend commitment.\n\nView detailed pricing\n\n## What problems does Amazon EC2 solve?\n\n### Limited processor and instance choice [...] Select a purchase model such as On-Demand, Spot, or Savings Plans. EC2 aligns cost to your usage pattern for steady or variable demand.\n\n4\n\n### 4. Scale capacity with demand\n\nScale capacity up or down as demand changes. EC2 adds or removes instances within minutes under a 99.99% availability SLA.\n\n## What are the top Amazon EC2 use cases?\n\n### Develop for Apple platforms\n\nEC2 Mac instances let teams build, test, and sign macOS workloads on demand with pay-as-you-go pricing.\n\nLearn more",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS EC2 pricing models documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://aws.amazon.com/ec2/pricing/on-demand",
+   "url_canonical": "https://aws.amazon.com/ec2/pricing/on-demand",
+   "title": "EC2 On-Demand Instance Pricing",
+   "snippet": "Your usage for the Free Tier is calculated each month across all regions except the AWS GovCloud region, and automatically applied to your bill \u2013 unused monthly usage will not roll over. Does not include Amazon EC2 running IBM, or the AWS GovCloud Region. See offer terms for more details and other restrictions. \\ Rate tiers take into account your aggregate usage for Data Transfer Out to the Internet across Amazon EC2, Amazon S3, Amazon Glacier, Amazon RDS, Amazon Redshift, Amazon SageMaker, [...] - $0.05 per vCPU-Hour for Linux, RHEL and SLES\n- $0.096 per vCPU-Hour for Windows and Windows with SQL Web\n\nThe CPU Credit pricing is the same for all instance sizes, for On-Demand, Spot, and Reserved Instances, and across all regions.\n\nSee Unlimited Mode documentation for details on when CPU Credits are charged.\n\n## Amazon CloudWatch\n\nTo see prices, visit the Amazon Cloudwatch Pricing page.\n\n## Amazon Elastic Block Store\n\nTo learn more, visit the EBS Pricing Page.\n\n## Amazon EC2 Auto Scaling [...] Pricing is per instance-hour consumed for each instance, from the time an instance is launched until it is terminated or stopped. Each partial instance-hour consumed will be billed per-second for Linux, Windows, Windows with SQL Enterprise, Windows with SQL Standard, Windows with SQL Web, RHEL, and Ubuntu Pro Instances. SUSE Linux Enterprise Server (SLES) Instances are billed as a full hour.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS EC2 pricing models documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://aws.amazon.com/ec2/pricing/reserved-instances",
+   "url_canonical": "https://aws.amazon.com/ec2/pricing/reserved-instances",
+   "title": "Amazon EC2 - Secure and resizable compute capacity \u2013 Amazon Web Services",
+   "snippet": "Standard RIs: These provide the most significant discount (up to 72% off On-Demand) and are best suited for steady-state usage.\n Convertible RIs: These provide a discount (up to 66% off On-Demand) and the capability to change the attributes of the RI as long as the exchange results in the creation of Reserved Instances of equal or greater value. Like Standard RIs, Convertible RIs are best suited for steady-state usage.\n\nSee full pricing details in Pricing section below.\n\nRI features [...] Offering class: There are two classes of RIs: Convertible and Standard. Convertible RIs can be exchanged for different Convertible RIs of equal or greater value.\n Term: AWS offers Standard RIs for 1-year or 3-year terms. Reserved Instance Marketplace sellers also offer RIs often with shorter terms. AWS offers Convertible RIs for 1-year or 3-year terms. [...] ## Details\n\n| Characteristic | Standard | Convertible |\n --- \n| Terms (avg. discount off On-Demand) | 1yr (40%), 3yr (60%) | 1yr (31%), 3yr (54%) |\n| Change Availability Zone, instance size (for Linux OS), networking type | Yes (Using ModifyReservedInstances API and console) | Yes (Using ExchangeReservedInstances API and console) |\n| Change instance families, operating system, tenancy, and payment option |  | Yes |\n| Benefit from Price Reductions |  | Yes |\n\n## RI attributes",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS EC2 pricing models documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-best-pricing-model.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-best-pricing-model.html",
+   "title": "Select the best pricing model - Cost Optimization Pillar",
+   "snippet": "On-Demand Instances: This is the default, pay as you go pricing model. When you use resources (for example, EC2 instances or services such as DynamoDB on demand) you pay a flat rate, and you have no long-term commitments. You can increase or decrease the capacity of your resources or services based on the demands of your application. On-Demand has an hourly rate, but depending on the service, can be billed in increments of one second (for example Amazon RDS, or Linux EC2 instances). On demand [...] Use the AWS Cost Explorer\n\nTo find opportunities for Spot workloads, use an hourly view of your overall usage, and look for regular periods of changing usage or elasticity.\n\nPricing models: AWS has multiple pricing models\n\n- On-Demand Instances\n- Spot Instances\n- Commitment discounts - Savings Plans\n- Commitment discounts - Reserved Instances/Capacity\n- Geographic selection\n- Third-party agreements and pricing [...] outcomes for every part of your specific bill. For example, a solution that provides recommendations for Amazon EC2 and charges a percentage of your entire bill will increase if you use other services for which it provides no benefit. Another example is a managed service that is charged at a percentage of the cost of resources that are managed. A larger instance size may not necessarily require more management effort, but will be charged more. Ensure that these service pricing arrangements",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS EC2 pricing models documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+   "url_canonical": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+   "title": "What is Amazon EC2? - Amazon Elastic Compute Cloud",
+   "snippet": "Per-second billing\n\nRemoves the cost of unused minutes and seconds from your bill.\n\nFor a complete list of charges and prices for Amazon EC2 and more information about the purchase models, see Amazon EC2 pricing\n\n### Estimates, billing, and cost optimization\n\nTo create estimates for your AWS use cases, use the AWS Pricing Calculator [...] Pay for the instances that you use by the second, with a minimum of 60 seconds, with no long-term commitments or upfront payments.\n\nSavings Plans\n\nYou can reduce your Amazon EC2 costs by making a commitment to a consistent amount of usage, in USD per hour, for a term of 1 or 3 years.\n\nReserved Instances\n\nYou can reduce your Amazon EC2 costs by making a commitment to a specific instance configuration, including instance type and Region, for a term of 1 or 3 years.\n\nSpot Instances [...] Query API\n\nAmazon EC2 provides a Query API. These requests are HTTP or HTTPS requests that use the HTTP verbs GET or POST and a Query parameter named\n\n`Action`. For more information about the API actions for Amazon EC2, see Actions in the Amazon EC2 API Reference.\n\n## Pricing for Amazon EC2\n\nAmazon EC2 provides the following pricing options:\n\nFree Tier\n\nYou can get started with Amazon EC2 for free. To explore the Free Tier options, see AWS Free Tier\n\n.\n\nOn-Demand Instances",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS EC2 pricing models documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/ec2-estimates.html",
+   "url_canonical": "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/ec2-estimates.html",
+   "title": "Generating Amazon EC2 estimates - AWS Pricing Calculator",
+   "snippet": "The pricing model determines whether you're searching for a\npay-as-you-use instance or an instance that you can reserve in advance.\nReserving an instance isn't the same as paying for the use of an\ninstance.\n\nWhen you reserve a Reserved Instance (RI), you purchase a reservation\nfor the period of your contract. Contracts can be for either one or\nthree years.\n\nThe default value is one year. AWS Pricing Calculator uses this default because it's\nthe least costly option for trying out AWS. [...] You can have one Elastic IP (EIP) address associated with a running instance at no charge. If you associate additional EIPs with that instance, you will be charged for each additional EIP associated with that instance per hour on a pro rata basis. A small hourly charge applies when EIPs are not associated with a running instance or when they are associated with a stopped instance or unattached network interface. For more information, see Elastic IP Addresses section on the On-Demand Pricing [...] Workloads are the usage patterns that match your Amazon EC2 usage. Choosing the\nworkload that most closely matches what you use reduces the number of On-Demand and\nunused RI hours that you might purchase. It does this by covering your usage with\nthe most appropriate combination of RIs and On-Demand Instances for you. You can\ndefine more than one workload for your estimate.\n\nConstant usage",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS EC2 pricing models documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://aws.amazon.com/ec2/pricing",
+   "url_canonical": "https://aws.amazon.com/ec2/pricing",
+   "title": "Amazon EC2 \u2013 Secure and resizable compute capacity \u2013 AWS",
+   "snippet": "Amazon EC2\n\n Overview\n Features\n Pricing\n Instance types\n FAQs\n Getting started\n Resources\n\n# Amazon EC2 Pricing\n\nDifferent ways of paying for Amazon EC2\n\nOn-Demand pricing\n\nRequest a quote\n\n## Purchase options\n\n### On-Demand Instances\n\nOn-Demand Instances offer pay-as-you-go compute capacity by the hour or second. No upfront payment or long-term commitment are required.\n\nLearn more\n\n### Savings Plan [...] Per-second billing removes the cost of unused compute time from your bill. This particularly helps workloads that run over irregular time periods. Amazon EC2 usage is billed in one-second increments, with a minimum of 60 seconds. The same is true for provisioned storage for Amazon Elastic Block Store (Amazon EBS) volumes. Per-second billing applies to all purchase options. It's available across all Regions and Availability Zones for these instances: [...] ### Savings Plan\n\nSavings Plans can help you reduce your bill by up to 72% compared to On-Demand prices in exchange for a usage commitment.\n\nLearn more\n\n### Spot Instances\n\nWith Amazon EC2 Spot Instances, you can use spare Amazon EC2 capacity in the AWS Cloud. This capacity is available at a discount of up to 90% compared to On-Demand prices.\n\nLearn more\n\n## Capacity when/how you need it\n\n### On-Demand Capacity Reservations",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS EC2 pricing models documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://aws.amazon.com/ec2/pricing (query 'EC2 pricing models on-demand reserved instances spot for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+   "url_canonical": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+   "title": "Amazon EC2 billing and purchasing options - Amazon Elastic Compute Cloud",
+   "snippet": "Spot Instances \u2013 Request unused EC2 instances, which can reduce your Amazon EC2 costs significantly.\n Dedicated Hosts \u2013 Pay for a physical host that is fully dedicated to running your instances, and bring your existing per-socket, per-core, or per-VM software licenses to reduce costs.\n Dedicated Instances \u2013 Pay, by the hour, for instances that run on single-tenant hardware.\n Capacity Reservations \u2013 Reserve capacity for your EC2 instances in a specific Availability Zone. [...] On-Demand Instances \u2013 Pay, by the second, for the instances that you launch.\n Savings Plans \u2013 Reduce your Amazon EC2 costs by making a commitment to a consistent amount of usage, in USD per hour, for a term of 1 or 3 years.\n Reserved Instances \u2013 Reduce your Amazon EC2 costs by making a commitment to a consistent instance configuration, including instance type and Region, for a term of 1 or 3 years. [...] If you can't make a commitment to a specific instance configuration, but you can commit to a usage amount, purchase Savings Plans to reduce your On-Demand Instance costs. If you require a capacity reservation, purchase Reserved Instances or Capacity Reservations for a specific Availability Zone. Capacity Blocks can be used to reserve a cluster of GPU instances. Spot Instances are a cost-effective choice if you can be flexible about when your applications run and if they can be interrupted.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS EC2 pricing models documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://aws.amazon.com/ec2/spot/pricing",
+   "url_canonical": "https://aws.amazon.com/ec2/spot/pricing",
+   "title": "Amazon EC2 Spot Pricing",
+   "snippet": "### \n\nWith Spot Instances, you pay the Spot price that's in effect for the time period your instances are running. Spot Instance prices are set by Amazon EC2 and adjust gradually based on long-term trends in supply and demand for Spot Instance capacity. To learn more about pricing, visit the Spot Instance history page. The following table displays the Spot price for each region and instance type (updated every 5 minutes). [...] Note: T4g and T3 instances launch as unlimited by default. If you launch T4g or T3 Spot Instances as unlimited and plan to use them immediately and for a short duration, with no idle time for accruing CPU credits, you will incur charges for surplus credits. If the average CPU usage over a 24-hour period exceeds the baseline, you will also incur charges for surplus credits. We recommend that you launch your T4g or T3 Spot Instances in standard mode to avoid paying higher costs. For more [...] Spot Instances are available at a discount of up to 90% off compared to On-Demand pricing. To compare the current Spot prices against standard On-Demand rates, visit the Spot Instance Advisor.\n\nNote that you can now run Linux based RHEL and SUSE AMIs on Spot Instances. Learn more.\n\n### \n\n### Spot Instance Prices",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS EC2 pricing models documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 43"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://cloudburn.io/blog/amazon-ec2-pricing",
+   "url": "https://cloudburn.io/blog/amazon-ec2-pricing",
+   "rank": 1,
+   "final_score": 0.56,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/compare/the-difference-between-on-demand-instances-and-reserved-instances",
+   "url": "https://aws.amazon.com/compare/the-difference-between-on-demand-instances-and-reserved-instances",
+   "rank": 2,
+   "final_score": 0.525,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://usage.ai/blogs/aws/ec2/pricing",
+   "url": "https://www.usage.ai/blogs/aws/ec2/pricing",
+   "rank": 3,
+   "final_score": 0.51,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://faddom.com/the-beginners-guide-to-aws-ec2-pricing",
+   "url": "https://faddom.com/the-beginners-guide-to-aws-ec2-pricing",
+   "rank": 4,
+   "final_score": 0.46,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.3,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/ec2/pricing",
+   "url": "https://aws.amazon.com/ec2/pricing",
+   "rank": 5,
+   "final_score": 0.45,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://shattered.io/aws-ec2-pricing-on-demand-vs-spot-vs-reserved-2026",
+   "url": "https://shattered.io/aws-ec2-pricing-on-demand-vs-spot-vs-reserved-2026",
+   "rank": 6,
+   "final_score": 0.435,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://dev.to/jeyy/choosing-the-right-ec2-instance-types-pricing-models-and-workload-fit-5bk8",
+   "url": "https://dev.to/jeyy/choosing-the-right-ec2-instance-types-pricing-models-and-workload-fit-5bk8",
+   "rank": 7,
+   "final_score": 0.385,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://builder.aws.com/content/3MVNYaxedvSNDZtGFBaW3JGgvt8/ec-for-beginners-launch-your-first-server-safely-instance-types-pricing-and-common-mistakes",
+   "url": "https://builder.aws.com/content/3MVNYaxedvSNDZtGFBaW3JGgvt8/ec-for-beginners-launch-your-first-server-safely-instance-types-pricing-and-common-mistakes",
+   "rank": 8,
+   "final_score": 0.36,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [],
+ "retrieval_errors": []
+}

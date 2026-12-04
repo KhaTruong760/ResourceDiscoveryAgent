@@ -1,0 +1,920 @@
+{
+ "case": "gcp-pca-security-beginner",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "080368f8-6802-42d5-b58d-7046a0cb023a",
+  "input": {
+   "certification_id": 2,
+   "certification_slug": "gcp-pca",
+   "certification_name": "Google Cloud Professional Cloud Architect",
+   "exam_domain_id": 15,
+   "exam_domain_name": "Designing for security (IAM, VPC Service Controls)",
+   "learning_objectives": [
+    "Grant access with IAM roles (basic, predefined, custom) and service accounts",
+    "Protect services with VPC Service Controls perimeters",
+    "Use the resource hierarchy and organization policies"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "completed",
+  "started_at": "2026-12-03T05:14:40.755902Z",
+  "finished_at": "2026-12-03T05:14:56.447451Z",
+  "queries": [
+   {
+    "text": "Google Cloud Professional Cloud Architect Designing for security (IAM, VPC Service Controls) for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Designing for security (IAM, VPC Service Controls)",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 20,
+   "after_rerank": 15,
+   "after_fetch": 14,
+   "after_extract": 12,
+   "after_near_dup": 11,
+   "after_judge": 9,
+   "selected": 6
+  },
+  "rejections": {
+   "https://www.pluralsight.com/courses/google-pca-designing-security-compliance": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "299 words, need 300"
+   },
+   "https://certqna.com/questions/gcp-pca/designing-for-security-and-compliance": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: The page is a list of truncated practice-question stems on IAM, VPC Service Controls and org policies, with no answers or explanations, and the full set sits behind a sign-in wall. It teaches nothing on its own and looks like an exam-question bank of the kind that may reproduce real exam content."
+   },
+   "https://www.studycerts.com/google/professional-cloud-architect/questions/vpc-service-controls-signed-urls-storage-security": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.415; already 2 from studycerts.com"
+   },
+   "https://www.pass4success.com/google/exam/professional-cloud-architect": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.studycerts.com/google/professional-cloud-security-engineer/learn/uniform-bucket-access-iam-conditions-vpc-sc": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A single garbled practice question for the Security Engineer exam (not Cloud Architect), mostly marketing for a question bank. Its fragmentary explanation touches on UBLA, IAM Conditions and VPC-SC restricted.googleapis.com but teaches nothing coherently. It also assumes more than a beginner knows."
+   },
+   "https://www.systemsarchitect.io/services/gcp-iam/popular-use-cases/pt/gcp-iam-popular-use-cases-vpc-service-controls-for-data-exfiltration-prevent": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.475"
+   },
+   "https://cloud.google.com/vpc-service-controls/docs/overview?hl=bn": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://cloud.google.com/vpc-service-controls/docs/overview?hl=vi"
+   },
+   "https://cloud.google.com/iam/docs/secure-iam-vpc-sc": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.556; already 2 from cloud.google.com"
+   },
+   "https://cloud.google.com/security/vpc-service-controls": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.569; already 2 from cloud.google.com"
+   },
+   "https://cloud.google.com/blog/products/identity-security/vpc-service-controls-add-a-robust-security-layer": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.499"
+   },
+   "https://cloud.google.com/blog/products/identity-security/introducing-new-scalable-perimeter-options-with-vpc-service-controls": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.518"
+   },
+   "https://cloud.google.com/dataform/docs/vpc-service-controls": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.442"
+   },
+   "https://cloud.google.com/blog/topics/customers/how-blackline-prevents-data-exfiltration-with-vpc-service-controls": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.239"
+   },
+   "https://cloud.google.com/vpc-service-controls/docs/access-control?hl=tr": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "253 words, need 300"
+   }
+  },
+  "selected_urls": [
+   "https://cloud.google.com/vpc-service-controls/docs/overview?hl=vi",
+   "https://googlecloudarchitect.us/iam-vpc-service-controls-gcp-2-minute-security-solution",
+   "https://hadess.io/google-cloud-security",
+   "https://cloud.google.com/vpc-service-controls/docs/configure-iam-roles",
+   "https://www.studycerts.com/google/professional-cloud-architect/questions/gemini-enterprise-security-vpcsc-iam-access-control",
+   "https://www.studycerts.com/google/professional-cloud-architect/questions/secure-google-api-access-private-google-access-vpc-sc"
+  ],
+  "unmet_constraints": [],
+  "llm_input_tokens": 40732,
+  "llm_output_tokens": 2041,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.13955299999999998,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://googlecloudarchitect.us/iam-vpc-service-controls-gcp-2-minute-security-solution",
+   "url_canonical": "https://googlecloudarchitect.us/iam-vpc-service-controls-gcp-2-minute-security-solution",
+   "title": "IAM + VPC Service Controls: A Fast GCP Defense-in-Depth Security Patter - Multi Cloud Architect, Security Specialist",
+   "snippet": "A practical Google Cloud security design can begin with two complementary boundaries:\n\n1. The project and IAM boundary\n2. The VPC Service Controls perimeter\n\nThe project boundary helps organize resources, permissions, billing, APIs, and lifecycle management. VPC Service Controls adds an independent data-security perimeter around supported Google-managed services.\n\nNeither boundary is sufficient by itself.\n\n## Boundary One: Projects and IAM [...] In this model:\n\n- Workloads do not require public IP addresses.\n- Google API requests use a private network path.\n- Supported managed services are protected by a service perimeter.\n- IAM still determines which operations each identity can perform.\n- Ingress and egress rules control legitimate perimeter crossings.\n\nThis is a stronger pattern, but it requires DNS, routing, service compatibility, and dependency testing.\n\n## How to Configure VPC Service Controls [...] VPC Service Controls adds perimeter-based policy checks to these Google-managed API requests.\n\nIt can use VPC network origin as part of the trust decision, but the control operates at the Google service and API layer\u2014not as a traditional VPC firewall rule.\n\n## How IAM and VPC Service Controls Work Together\n\nIAM and VPC Service Controls perform separate evaluations.\n\nA request generally needs to satisfy both:\n\n`IAM authorization + VPC Service Controls perimeter policy = Access allowed`",
+   "domain": "googlecloudarchitect.us",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing for security (IAM, VPC Service Controls) for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-09-23T00:00:00+00:00",
+   "word_count": 3769,
+   "rerank_score": 0.65279555,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Grant access with IAM roles (basic, predefined, custom) and service accounts",
+     "Protect services with VPC Service Controls perimeters",
+     "Use the resource hierarchy and organization policies"
+    ],
+    "reason": "Clear, accurate explanation of IAM baseline (groups, least privilege, predefined/custom roles, service-account keys), project/folder hierarchy, and VPC Service Controls perimeters with a configuration walkthrough. Organization policies get only light mention, and the page has no practice exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "IAM + VPC Service Controls: A Fast GCP Defense-in-Depth Security Pattern",
+    "Overview",
+    "The Two Main Security Boundaries",
+    "Boundary One: Projects and IAM",
+    "What IAM Does",
+    "A Fast IAM Security Baseline",
+    "Use Groups for Human Access",
+    "Enforce Single Sign-On and MFA",
+    "Apply Least Privilege",
+    "Avoid Long-Lived Service-Account Keys",
+    "Separate Environments and Applications",
+    "Why IAM Alone Is Not Enough",
+    "What Are VPC Service Controls?",
+    "Why Is \u201cVPC\u201d in the Name?",
+    "How IAM and VPC Service Controls Work Together",
+    "Example: Compromised Service-Account Credential",
+    "Normal Request",
+    "Request Using Stolen Credentials",
+    "What Is a Service Perimeter?",
+    "Protecting Data Rather Than Simply Protecting Networks",
+    "Access Context Manager",
+    "Allowing On-Premises Users to Access Protected Resources",
+    "Private Google Access",
+    "private.googleapis.com Versus restricted.googleapis.com",
+    "private.googleapis.com",
+    "restricted.googleapis.com",
+    "A Practical Four-Minute Extension",
+    "How to Configure VPC Service Controls",
+    "Step 1: Create or Select an Access Policy",
+    "Step 2: Create Access Levels"
+   ],
+   "excerpt": "IAM + VPC Service Controls: A Fast GCP Defense-in-Depth Security Pattern Also read: Identity-Aware Proxy in GCP Overview Google Cloud security should never depend on a single control. Identity and Access Management determines who can access a resource and what that identity is allowed to do. VPC Service Controls adds another layer by considering the security perimeter and context from which protected Google Cloud services are accessed. Together, they create a powerful defense-in-depth model: IAM controls identity and permissions. VPC Service Controls limits where protected data can move and the contexts from which it can be accessed. This combination can reduce the impact of: - Stolen user credentials - Leaked service-account credentials - Excessive IAM permissions - Accidentally public resources - Compromised workloads - Malicious insiders - Unauthorized cross-project data transfers - Data exfiltration from managed Google Cloud services The underlying security principle can be understood in two minutes. A production implementation, however, requires careful planning, testing, logging, and application-dependency analysis. The Two Main Security Boundaries A practical Google Cloud security design can begin with two complementary boundaries: - The project and IAM boundary - The VPC Service Controls perimeter The project boundary helps organize resources, permissions, billing, APIs, and lifecycle management. VPC Service Controls adds an independent data-security perimeter around supported Google-managed services. Neither boundary is sufficient by itself. Boundary One: Projects and IAM Projects are one of the most important administrative boundaries in Google Cloud. A project contains or owns resources such as: - Compute Engine instances -"
+  },
+  {
+   "index": 1,
+   "url": "https://www.pluralsight.com/courses/google-pca-designing-security-compliance",
+   "url_canonical": "https://pluralsight.com/courses/google-pca-designing-security-compliance",
+   "title": "Google Professional Cloud Architect: Designing for Security and Compliance",
+   "snippet": "Title: Google Professional Cloud Architect: Designing for Security and Compliance\n1,500+ tech insiders, business leaders, and Pluralsight Authors share their predictions on what\u2019s shifting fastest and how to stay ahead. # Google Professional Cloud Architect: Designing for Security and Compliance. Learn to design secure and compliant solutions on Google Cloud. This course will teach you key security and compliance design strategies, as well as how to apply preventive and detective security controls. Access this course and other top-rated tech content with one of our business plans. ##### Try this course for free. Access this course and other top-rated tech content with one of our individual plans. ##### What you'll learn. Do you know how to design bulletproof architectures that meet the highest standards for security and compliance on Google Cloud? In this course, Google Professional Cloud Architect: Designing for Security and Compliance, you\u2019ll gain the ability to build secure and compliant cloud solutions from the ground up. First, you\u2019ll explore how to implement robust identity and access management (IAM) policies, structure your resource hierarchy for security, and protect your data with advanced encryption and key management strategies. Next, you\u2019ll discover the critical security controls Google Cloud offers, including VPC Service Controls, organization policies, and secure remote access patterns. Finally, you\u2019ll learn how to design for compliance, navigating complex legal and commercial requirements like HIPAA and PCI DSS, and preparing your architecture for industry audits. When you\u2019re finished with this course, you\u2019ll have the skills and knowledge needed to architect solutions that meet the highest standards of security and compliance, and to ace this crucial domain of the professional Cloud Architect exam. ### Architecting Secure Google Cloud Solutions 19m. ### Designing for Compliance 18m. Victor Dantas - Pluralsight course - Google Professional Cloud Architect: Designing for Security and Compliance. IT professional with a PhD in Software-Defined Networking and certified Cloud Architect on Microsoft Azure and Google Cloud Platform (GCP). With a background ranging from software development and systems engineering to professional services for Cloud migration, I have accumulated experience in Hybrid cloud infrastructure, cloud architecture and design, Infrastructure-as-Code (IaC) as well as Agile/DevOps practices. ### 2025 Forrester Wave\u2122 names Pluralsight as a Leader among tech skills dev platforms.",
+   "domain": "pluralsight.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing for security (IAM, VPC Service Controls) for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": 299,
+   "rerank_score": 0.83290404,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "299 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Google Professional Cloud Architect: Designing for Security and Compliance",
+    "Google Professional Cloud Architect: Designing for Security and Compliance",
+    "Get started today",
+    "Try this course for free",
+    "What you'll learn"
+   ],
+   "excerpt": "- Course Google Professional Cloud Architect: Designing for Security and Compliance Learn to design secure and compliant solutions on Google Cloud. This course will teach you key security and compliance design strategies, as well as how to apply preventive and detective security controls. - Course Google Professional Cloud Architect: Designing for Security and Compliance Learn to design secure and compliant solutions on Google Cloud. This course will teach you key security and compliance design strategies, as well as how to apply preventive and detective security controls. Get started today Access this course and other top-rated tech content with one of our business plans. Try this course for free Access this course and other top-rated tech content with one of our individual plans. This course is included in the libraries shown below: - Cloud - Security What you'll learn Do you know how to design bulletproof architectures that meet the highest standards for security and compliance on Google Cloud? In this course, Google Professional Cloud Architect: Designing for Security and Compliance, you\u2019ll gain the ability to build secure and compliant cloud solutions from the ground up. First, you\u2019ll explore how to implement robust identity and access management (IAM) policies, structure your resource hierarchy for security, and protect your data with advanced encryption and key management strategies. Next, you\u2019ll discover the critical security controls Google Cloud offers, including VPC Service Controls, organization policies, and secure remote access patterns. Finally, you\u2019ll learn how to design for compliance, navigating complex legal and commercial requirements"
+  },
+  {
+   "index": 2,
+   "url": "https://certqna.com/questions/gcp-pca/designing-for-security-and-compliance",
+   "url_canonical": "https://certqna.com/questions/gcp-pca/designing-for-security-and-compliance",
+   "title": "Designing for security and compliance Practice Questions \u2014 Google Cloud Professional Cloud Architect | CertQnA",
+   "snippet": "Title: Designing for security and compliance Practice Questions \u2014 Google Cloud Professional Cloud Architect | CertQnA\n# Designing for security and complianceQuestions. Practice questions for Designing for security and compliancetopic in Google Cloud Professional Cloud Architect. A regulated workload needs secrets replicated only to a custom set of regions selected by the organization. Which IAM role type should generally not be used in production because it is highly permissive and provides broad access to Google Cloud services? An application needs a managed service to store database passwords and API keys with versioning, rollback support, and fine-grained IAM controls. A company wants a central authorization layer for internal HTTPS applications instead of depending only on network firewalls. If you grant an IAM role on a folder, what happens to projects and resources inside that folder? A security team wants an extra layer of defense that helps prevent data exfiltration from Cloud Storage and BigQuery even if IAM permissions are misco... Before enforcing a new service perimeter, a security team wants to observe how requests would be affected without blocking traffic. A Cloud Run service is placed behind a load balancer, and the team enables IAP on the load balancer. An architect must prevent specific principals from being granted higher-privilege IAM roles even if a project owner attempts the change. Which Google Cloud service manages cryptographic keys for encrypting data with customer control over rotation and access? An architect must reduce blast radius by ensuring that GKE workloads authenticate as Google Cloud service accounts without long-lived keys. A security architect must enforce that no service account JSON keys can be created in the organization. A regulated workload requires that a CMEK key used to encrypt Cloud Storage data be located in the same region as the data and that key access events ... A workload must access workloads in another cloud without storing service account keys. Which Google Cloud service is purpose-built to centralize security findings and posture across resources? A security team wants to ensure that service accounts used by Compute Engine VMs follow least privilege and do not use the default service account wit... An architect must design a solution where multiple teams share a VPC but cannot access each other's sensitive Google-managed service data.",
+   "domain": "certqna.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing for security (IAM, VPC Service Controls) for beginners",
+   "intent": "explained",
+   "resource_type": "interactive",
+   "published_at": null,
+   "word_count": 492,
+   "rerank_score": 0.72184175,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "interactive",
+    "has_exercises": true,
+    "covers_objectives": [],
+    "reason": "The page is a list of truncated practice-question stems on IAM, VPC Service Controls and org policies, with no answers or explanations, and the full set sits behind a sign-in wall. It teaches nothing on its own and looks like an exam-question bank of the kind that may reproduce real exam content."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: The page is a list of truncated practice-question stems on IAM, VPC Service Controls and org policies, with no answers or explanations, and the full set sits behind a sign-in wall. It teaches nothing on its own and looks like an exam-question bank of the kind that may reproduce real exam content."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Designing for security and compliance Questions",
+    "Sign in to see all 108 questions"
+   ],
+   "excerpt": "Designing for security and compliance Questions Practice questions for Designing for security and compliance topic in Google Cloud Professional Cloud Architect. 108 questions covering this domain. A regulated workload needs secrets replicated only to a custom set of regions selected by the organization. Which Secret Manager replication policy be... Which IAM role type should generally not be used in production because it is highly permissive and provides broad access to Google Cloud services? An application needs a managed service to store database passwords and API keys with versioning, rollback support, and fine-grained IAM controls. Whic... A company wants sensitive Google-managed services reachable only from trusted networks, including its hybrid landing zone, while reducing data exfiltr... A company wants a central authorization layer for internal HTTPS applications instead of depending only on network firewalls. Which Google Cloud servi... If you grant an IAM role on a folder, what happens to projects and resources inside that folder? A security team wants an extra layer of defense that helps prevent data exfiltration from Cloud Storage and BigQuery even if IAM permissions are misco... Before enforcing a new service perimeter, a security team wants to observe how requests would be affected without blocking traffic. Which VPC Service ... A Cloud Run service is placed behind a load balancer, and the team enables IAP on the load balancer. Which statement is correct according to Google do... An architect must prevent specific principals from being granted higher-privilege IAM roles even if a project owner attempts the"
+  },
+  {
+   "index": 3,
+   "url": "https://www.studycerts.com/google/professional-cloud-architect/questions/secure-google-api-access-private-google-access-vpc-sc",
+   "url_canonical": "https://studycerts.com/google/professional-cloud-architect/questions/secure-google-api-access-private-google-access-vpc-sc",
+   "title": "Private Google Access with VPC Service Controls | Professional Cloud Architect",
+   "snippet": "#### Why this is optimal\n\nThis approach directly addresses both network egress constraints and perimeter data exfiltration risks. IAM permissions govern identity-based authorization, while Private Google Access and VPC Service Controls provide the required network isolation and perimeter boundaries to stop data movement to untrusted external projects.\n\nView source documentation [...] Internal network routing: Keeps all API communication strictly within Google's high-performance internal network infrastructure.\n Context-aware boundary defense: Enforces perimeter boundaries independent of Identity and Access Management (IAM) permissions, mitigating insider threat and credential theft risks.\n Zero public internet exposure: Completely removes the requirement for public IPv4 assignments or internet egress paths on compute instances interacting with Google APIs. [...] Security requirements dictate that:\n\n Compute Engine workloads must reach Google APIs securely without traversing the public internet or requiring external IP addresses.\n Data exfiltration must be strictly prevented, ensuring authorized service accounts cannot copy or export data to storage buckets or datasets residing in unauthorized external Google Cloud projects.\n\nWhich combination of architectural controls should you implement to satisfy these requirements?\n\n## Explanations",
+   "domain": "studycerts.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing for security (IAM, VPC Service Controls) for beginners",
+   "intent": "explained",
+   "resource_type": "interactive",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 466,
+   "rerank_score": 0.65966886,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "interactive",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Protect services with VPC Service Controls perimeters",
+     "Use the resource hierarchy and organization policies"
+    ],
+    "reason": "A single practice-bank question on Private Google Access plus VPC Service Controls. Its explanations briefly define VPC-SC, the Domain Restricted Sharing org policy, Cloud NAT and CMEK, but the extracted text is garbled (the requirements list is missing) and padded with marketing for the paid question bank. It presents itself as a practice question, not a reproduced real exam question."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "Prepare and test your skills Free sample question with answers and detailed explanation below. The Professional Cloud Architect practice bank has an additional 2,335 practice questions.Try 10 free realistic questions: instant score, no credit card, and no account required. An organization hosts a data-processing workload on Compute Engine instances that have only internal RFC 1918 IP addresses and no access to the public internet. The application running on these instances needs to interact programmatically with BigQuery and Cloud Storage APIs to analyze and store sensitive corporate data. Security requirements dictate that: Which combination of architectural controls should you implement to satisfy these requirements? VPC Network Peering connects two Virtual Private Cloud networks together to route private RFC 1918 traffic between them. Domain Restricted Sharing (constraints/iam.allowedPolicyMemberDomains) is an organization policy constraint that restricts IAM role bindings to specific allowed identity domains (such as a corporate Google Workspace account). The primary goal was to prevent project administrators from accidentally granting IAM roles on company projects to external Google accounts (e.g., @gmail.com users). Private Google Access allows virtual machine (VM) instances that have only internal (private) IP addresses to privately connect to the public IP addresses and endpoints of Google APIs and services without requiring external IPv4 addresses. VPC Service Controls allows security architects to define fine-grained security perimeters around Google Cloud resources (such as Cloud Storage and BigQuery) to isolate sensitive services and prevent unauthorized data egress across organizational boundaries. bigquery.googleapis.com and storage.googleapis.com within protected projects. This approach directly addresses both network"
+  },
+  {
+   "index": 4,
+   "url": "https://www.studycerts.com/google/professional-cloud-architect/questions/vpc-service-controls-signed-urls-storage-security",
+   "url_canonical": "https://studycerts.com/google/professional-cloud-architect/questions/vpc-service-controls-signed-urls-storage-security",
+   "title": "VPC Service Controls Signed URLs | Professional Cloud Architect | StudyCerts",
+   "snippet": "Persistent IAM Exposure: Granting the `roles/storage.objectViewer` role provides ongoing, persistent access to all objects in the bucket rather than time-limited, object-specific access.\n No Boundary Protection: Private Service Connect provides internal routing to APIs but does not establish a security boundary to prevent exfiltration across distinct projects or unmanaged storage targets unless combined with a VPC Service Controls perimeter. [...] ## Explanations\n\nDeploy Private Service Connect endpoints in a Shared VPC host project, and assign the `roles/storage.objectViewer` IAM role to a public Google Group containing the external auditors.\n\n### What This Option Is\n\nThis configuration uses Private Service Connect (PSC) to expose Google APIs or managed services over private internal IP addresses within a Shared VPC, while granting the `roles/storage.objectViewer` role to a Google Group.\n\n### Why It Doesn't Meet the Requirement [...] Context-Aware Security: Mitigates credential theft risks by enforcing perimeter boundaries regardless of user IAM permissions.\n No Account Overhead: External entities do not need corporate directory accounts or Google Workspace identities.\n Granular Least Privilege: Signed URLs restrict access specifically to target URI paths and single objects rather than exposing entire buckets.",
+   "domain": "studycerts.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing for security (IAM, VPC Service Controls) for beginners",
+   "intent": "explained",
+   "resource_type": "interactive",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 374,
+   "rerank_score": 0.51822984,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "interactive",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Protect services with VPC Service Controls perimeters"
+    ],
+    "reason": "A single practice question on VPC Service Controls plus signed URLs, with explanations of the answer choices. The text is fragmented, the question requirements are missing, and much of the page is marketing for a paid question bank. It reads as an original practice item, not a dump of real exam questions."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.415; already 2 from studycerts.com"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "Prepare and test your skills Free sample question with answers and detailed explanation below. The Professional Cloud Architect practice bank has an additional 2,335 practice questions.Try 10 free realistic questions: instant score, no credit card, and no account required. An enterprise stores proprietary financial analytics data inside private Cloud Storage buckets located in a dedicated project. The organization has two key security requirements: Which architectural strategy should you implement to satisfy both requirements? This approach relies on uniform bucket-level access (UBLA) to unify IAM permissions across all objects within the bucket, while attempting to attach Google Cloud Armor edge security policies directly to Cloud Storage endpoints. You needed to standardize bucket permissions exclusively via IAM policies and protect web application frontends behind an external Application Load Balancer from DDoS attacks. VPC Service Controls allows organizations to create secure network and service perimeters around sensitive Google Cloud resources, such as Cloud Storage, preventing multi-tenant service communication from crossing perimeter boundaries. Signed URLs provide time-limited, cryptographically signed access to specific Cloud Storage objects without requiring the recipient to possess Google Cloud Identity credentials or direct Identity and Access Management (IAM) roles. GET requests against designated files for a predetermined lifespan (e.g., 60 minutes). This avoids persistent IAM role assignments or tenant account provisioning. This architecture pairs foundational perimeter defense against data exfiltration with temporary, zero-footprint delegation of access to external partners. This solution activates Data Security Posture Management (DSPM) within Security Command Center (SCC) to discover sensitive assets, and uses Object Lifecycle"
+  },
+  {
+   "index": 5,
+   "url": "https://hadess.io/google-cloud-security",
+   "url_canonical": "https://hadess.io/google-cloud-security",
+   "title": "Google Cloud Security: IAM, VPC Service Controls, and BeyondCorp - HADESS",
+   "snippet": "Use predefined roles instead of primitive roles (Owner, Editor, Viewer). Primitive roles are far too broad. The Editor role grants write access to almost every service in the project. Use predefined roles like `roles/storage.objectViewer` or `roles/compute.instanceAdmin` that scope access to specific services.\n\nCreate custom roles when predefined roles are still too broad. Use IAM Recommender to identify unused permissions and generate tighter role suggestions based on actual usage. [...] Organization policies (different from IAM policies) set constraints across your GCP organization. Use them to:\n\n- Restrict which regions resources can be created in\n- Disable external IP addresses on VM instances\n- Require OS Login for SSH access to Compute instances\n- Restrict which services can be used\n\n## VPC Service Controls [...] VPC Service Controls create security perimeters around GCP services that restrict data movement. Think of them as a firewall for API-level access to services like BigQuery, Cloud Storage, and Cloud KMS.\n\nWithout VPC Service Controls, an authorized user can copy data from a BigQuery dataset to their personal project. With a service perimeter, that exfiltration is blocked even if IAM allows the operation.",
+   "domain": "hadess.io",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing for security (IAM, VPC Service Controls) for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-04-06T00:00:00+00:00",
+   "word_count": 786,
+   "rerank_score": 0.7062922,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Grant access with IAM roles (basic, predefined, custom) and service accounts",
+     "Protect services with VPC Service Controls perimeters",
+     "Use the resource hierarchy and organization policies"
+    ],
+    "reason": "A short, accurate overview of IAM role types, hierarchy inheritance, organization policy constraints and VPC Service Controls perimeters (exfiltration example, access levels, ingress/egress). It is thin, with no service account coverage or hands-on examples, and the end is padded with marketing and FAQs."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Google Cloud Security: IAM, VPC Service Controls, and BeyondCorp",
+    "IAM and Resource Hierarchy",
+    "VPC Service Controls",
+    "Security Command Center",
+    "BeyondCorp Enterprise",
+    "Next Steps",
+    "Related Guides in This Series",
+    "Take the Next Step",
+    "Frequently Asked Questions",
+    "How long does it take to learn this skill?",
+    "Do I need certifications for this skill?",
+    "What career paths use this skill?"
+   ],
+   "excerpt": "Google Cloud Security: IAM, VPC Service Controls, and BeyondCorp Part of the Cybersecurity Skills Guide \u2014 This article is one deep-dive in our complete guide series. By HADESS Team | February 28, 2026 | Updated: February 28, 2026 | 5 min read Google Cloud approaches security differently from AWS and Azure. Its IAM model uses organization-wide policies, its network security relies on VPC Service Controls, and its zero-trust model (BeyondCorp) is built into the platform. Here is what matters. IAM and Resource Hierarchy GCP IAM is hierarchical. Policies set at the organization level inherit down through folders, projects, and resources. This is powerful but dangerous \u2014 a broad role granted at the organization level applies everywhere. Use predefined roles instead of primitive roles (Owner, Editor, Viewer). Primitive roles are far too broad. The Editor role grants write access to almost every service in the project. Use predefined roles like roles/storage.objectViewer or roles/compute.instanceAdmin that scope access to specific services. Create custom roles when predefined roles are still too broad. Use IAM Recommender to identify unused permissions and generate tighter role suggestions based on actual usage. Organization policies (different from IAM policies) set constraints across your GCP organization. Use them to: - Restrict which regions resources can be created in - Disable external IP addresses on VM instances - Require OS Login for SSH access to Compute instances - Restrict which services can be used VPC Service Controls VPC Service Controls create security perimeters around GCP services that restrict data movement. Think"
+  },
+  {
+   "index": 6,
+   "url": "https://www.pass4success.com/google/exam/professional-cloud-architect",
+   "url_canonical": "https://pass4success.com/google/exam/professional-cloud-architect",
+   "title": "Free Google Professional Cloud Architect Questions - Pass Google Professional Cloud Architect",
+   "snippet": "Title: Free Google Professional Cloud Architect Questions - Pass Google Professional Cloud Architect\n* Professional-Cloud-Architect: Google Cloud Architect Professional. # Google Professional Cloud Architect Exam Questions. Exam Name: Google Cloud Architect Professional Exam. Exam Code:  Professional Cloud Architect. Analyzing and optimizing technical and business processes appeared as cost optimization and performance comparison case studies asking you to recommend BigQuery versus Spanner or right-size compute for workloads study pricing models, monitoring metrics in Cloud Monitoring, and query or autoscaling optimizations to quantify ROI and performance trade-offs. Analyzing and optimizing technical and business processes often shows up as cost and performance optimization questions that ask you to evaluate tradeoffs like committed use discounts, autoscaling, or query performance I passed and solving real billing and monitoring examples helped me spot the right levers. I recently passed the Google Certified Google Cloud Architect Professional exam, and the operations reliability section rewarded real experience with monitoring, SLOs, and incident response more than memorization. Designing for security and compliance questions were usually scenario based, forcing you to choose the right combination of IAM, KMS, VPC Service Controls, and organization policies for data residency and auditability. I passed the exam and a collection of realistic practice questions from Pass4Success helped me quickly focus on IAM, KMS, VPC Service Controls, and audit logging. Designing for security and compliance came through policy and access control vignettes that required mapping regulatory requirements to IAM, organization policies, and VPC Service Controls focus on least privilege, KMS and CMEK, and audit logging so you can explain how controls meet compliance. Designing for security and compliance brings scenario questions about least privilege, data classification, and encryption at rest and in transit I passed and real exam items required reasoning through IAM, VPC Service Controls, and KMS choices. I passed the Google Cloud Architect exam and thanks Pass4Success for providing good collection of exam questions for preparation in short time. Designing and planning a cloud solution architecture questions often present a business scenario and ask you to pick between centralized versus distributed services for latency, cost, and DR I passed the exam and found the scenario practice from Pass4Success very effective for quick, targeted prep. ## Free Google Professional Cloud Architect Exam Actual Questions.",
+   "domain": "pass4success.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing for security (IAM, VPC Service Controls) for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7646988,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://www.studycerts.com/google/professional-cloud-architect/questions/gemini-enterprise-security-vpcsc-iam-access-control",
+   "url_canonical": "https://studycerts.com/google/professional-cloud-architect/questions/gemini-enterprise-security-vpcsc-iam-access-control",
+   "title": "Gemini Enterprise VPC-SC Controls | Professional Cloud Architect | StudyCerts",
+   "snippet": "Deploy Google Cloud Armor security policies with WAF rules on an External Application Load Balancer, add `cloudaicompanion.googleapis.com` to a VPC Service Controls perimeter, and grant users the Discovery Engine Admin (`roles/discoveryengine.admin`) IAM role.\n\nEstablish Private Service Connect endpoints for Vertex AI APIs, apply an Organization Policy constraint for Resource Location Restriction, and assign employees the basic Viewer (`roles/viewer`) IAM role at the project level. [...] Establish Private Service Connect endpoints for Vertex AI APIs, apply an Organization Policy constraint for Resource Location Restriction, and assign employees the basic Viewer (`roles/viewer`) IAM role at the project level.\n\nConfigure VPC egress firewall rules to restrict outbound traffic to private Google APIs, define IAM Conditions on the Cloud Assist User (`roles/geminicloudassist.user`) role, and restrict access using a Workforce Identity Federation pool. [...] VPC Service Controls (VPC-SC) provides perimeter-based security for Google Cloud services to prevent data exfiltration and control access from unauthorized networks. In Gemini Enterprise, the underlying service is powered by the Discovery Engine API (`discoveryengine.googleapis.com`). Identity and Access Management (IAM) provides fine-grained authorization, with Discovery Engine User (`roles/discoveryengine.user`) being the dedicated predefined role for end-user app interaction.",
+   "domain": "studycerts.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing for security (IAM, VPC Service Controls) for beginners",
+   "intent": "explained",
+   "resource_type": "interactive",
+   "published_at": "2026-08-28T00:00:00+00:00",
+   "word_count": 461,
+   "rerank_score": 0.6889923,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "interactive",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Protect services with VPC Service Controls perimeters",
+     "Grant access with IAM roles (basic, predefined, custom) and service accounts"
+    ],
+    "reason": "A single practice question, apparently original vendor practice rather than a dump, about securing Gemini Enterprise with a VPC-SC perimeter and predefined IAM roles. The extracted text is garbled, answer options are fragmented, and much of the page is upsell for the paid question bank, so its teaching value is thin."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "Prepare and test your skills Free sample question with answers and detailed explanation below. The Professional Cloud Architect practice bank has an additional 2,335 practice questions.Try 10 free realistic questions: instant score, no credit card, and no account required. Your enterprise organization is deploying Gemini Enterprise to provide employees with conversational AI assistants and custom AI agents connected to sensitive internal knowledge repositories. Your security team mandates strict security and governance controls with the following requirements: Which architectural solution should you implement to satisfy these security and governance requirements? cloudaicompanion.googleapis.com to a VPC Service Controls perimeter, and grant users the Discovery Engine Admin (roles/discoveryengine.admin) IAM role. Google Cloud Armor is an edge-based network security service that inspects Layer 7 HTTP(S) traffic against Web Application Firewall (WAF) rules and DDoS attacks targeting backends behind Cloud Load Balancing. cloudaicompanion.googleapis.com is the primary API used by Gemini for Google Cloud (such as Gemini Code Assist) rather than the Gemini Enterprise platform. discoveryengine.googleapis.com), not discoveryengine.agents.* and discoveryengine.aclConfigs.* write privileges. You were deploying a custom web application on Compute Engine interacting with Gemini Code Assist backend APIs and required Layer 7 WAF inspection. roles/discoveryengine.user) IAM role. VPC Service Controls (VPC-SC) provides perimeter-based security for Google Cloud services to prevent data exfiltration and control access from unauthorized networks. In Gemini Enterprise, the underlying service is powered by the Discovery Engine API (discoveryengine.googleapis.com). Identity and Access Management (IAM) provides fine-grained authorization, with Discovery Engine User (roles/discoveryengine.user) being the dedicated predefined role for end-user app interaction. This solution"
+  },
+  {
+   "index": 8,
+   "url": "https://www.studycerts.com/google/professional-cloud-security-engineer/learn/uniform-bucket-access-iam-conditions-vpc-sc",
+   "url_canonical": "https://studycerts.com/google/professional-cloud-security-engineer/learn/uniform-bucket-access-iam-conditions-vpc-sc",
+   "title": "Uniform Bucket Access Iam Conditions Vpc Sc | Professional Cloud Security Engineer",
+   "snippet": "### What Uniform Bucket-Level Access and VPC Service Controls Are\n\nUniform bucket-level access (UBLA) unifies and simplifies access management by disabling legacy Access Control Lists (ACLs) and requiring all permissions to be granted exclusively via Cloud Identity and Access Management (IAM). VPC Service Controls (VPC-SC) provides perimeter-based security by establishing logical boundaries around Google Cloud resources and APIs, mitigating risks of unauthorized data egress and exfiltration. [...] ## Explanations\n\nRetain fine-grained object ACLs for custom prefix permissions, use IAM condition expressions on project-level IAM bindings, and configure VPC firewall rules blocking public internet IPs while directing traffic to private.googleapis.com.\n\n### What This Approach Is and Does [...] Identifying use cases for Google default encryption, customer-managed encryption keys (CMEK), and Cloud External Key Manager (EKM). rather than Google default encryption. Encryption keys must be centrally managed in a dedicated security project (prj-kms-central) to enforce separation of duties. Service agents must adhere to the principle of least privilege when accessing cryptographic resources. Which combination of Organization Policy constraints and IAM configurations should the architect",
+   "domain": "studycerts.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing for security (IAM, VPC Service Controls) for beginners",
+   "intent": "explained",
+   "resource_type": "interactive",
+   "published_at": "2026-08-28T00:00:00+00:00",
+   "word_count": 400,
+   "rerank_score": 0.61140573,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_hard",
+    "quality": 2,
+    "resource_type": "interactive",
+    "has_exercises": true,
+    "covers_objectives": [],
+    "reason": "A single garbled practice question for the Security Engineer exam (not Cloud Architect), mostly marketing for a question bank. Its fragmentary explanation touches on UBLA, IAM Conditions and VPC-SC restricted.googleapis.com but teaches nothing coherently. It also assumes more than a beginner knows."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A single garbled practice question for the Security Engineer exam (not Cloud Architect), mostly marketing for a question bank. Its fragmentary explanation touches on UBLA, IAM Conditions and VPC-SC restricted.googleapis.com but teaches nothing coherently. It also assumes more than a beginner knows."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Prepare and test your skills Free sample question with answers and detailed explanation below. The Professional Cloud Security Engineer practice bank has an additional 1,343 practice questions.Try 10 free realistic questions: instant score, no credit card, and no account required. An enterprise organization is designing a security architecture for sensitive datasets stored in Cloud Storage buckets across multiple projects. The security team has defined the following requirements: Which architectural design should the security engineer implement to satisfy all requirements? This option attempts to manage temporary access by configuring expiration timestamps within Access Control Lists (ACLs), attaching Principal Access Boundary (PAB) policies, and deploying Cloud Armor security policies to protect Cloud Storage endpoints. storage.googleapis.com to enforce data service perimeters. The architecture consisted of a custom web application deployed behind an external Application Load Balancer requiring Layer 7 WAF rules, rate limiting, and IP allowlisting. This approach relies on legacy fine-grained Access Control Lists (ACLs) to manage permissions on individual storage objects, configures IAM Conditions at the project resource level, and configures VPC egress firewall rules pointing towards private.googleapis.com. private.googleapis.com rather than restricted.googleapis.com negates VPC Service Controls protection against insider data exfiltration because The workload explicitly required legacy multi-tenant object ownership where individual external callers own distinct objects within the same bucket and VPC Service Controls perimeters were not required. This configuration enables Uniform Bucket-Level Access (UBLA) but uses HMAC keys with signed policy documents to delegate temporary access, and enables standard Private Google Access across internal VPC subnets without establishing a"
+  },
+  {
+   "index": 9,
+   "url": "https://www.systemsarchitect.io/services/gcp-iam/popular-use-cases/pt/gcp-iam-popular-use-cases-vpc-service-controls-for-data-exfiltration-prevent",
+   "url_canonical": "https://systemsarchitect.io/services/gcp-iam/popular-use-cases/pt/gcp-iam-popular-use-cases-vpc-service-controls-for-data-exfiltration-prevent",
+   "title": "VPC Service Controls for Data Exfiltration Prevention | Google Cloud IAM | SystemsArchitect | SystemsArchitect.io",
+   "snippet": "Title: VPC Service Controls for Data Exfiltration Prevention | Google Cloud IAM | SystemsArchitect | SystemsArchitect.io\n\ud83c\udf89 New: Microstack Patterns now available for 21+ AWS servicesExplore Now. |Google Cloud IAM: Popular Use Cases. # VPC Service Controls for Data Exfiltration Prevention. IAM works with VPC Service Controls to create security perimeters around sensitive Google Cloud resources, preventing data exfiltration. This is critical for organizations handling sensitive data that must remain within defined network boundaries. It ensures that even users with IAM permissions cannot move data outside approved contexts. ### Free Login Required. Please log in for free to access AI-researched content for this tab. Get access to AI-powered insights:. * **AI-researched explanations** - Detailed breakdowns for beginners and experts. * **Strategies, tutorials, and gotchas** - Best practices, common pitfalls, and expert tips. * **Code examples** - Terraform, CloudFormation, and CLI commands. * **Implementation guides** - Dashboard and CLI step-by-step instructions. Cached content is available without login. Login to generate new content. Top-level best practices lists are human-composed/edited by a cloud architect, then are further supplemented with AI for additional data points and formatting. Content for service/section content tabs uses a combination of AI-powered cloud research, manual human fact checking, and our multi-AI validation layer to ensure high accuracy. If you find information here that contains inaccuracies in either text or code, then please report this using our update request flag. Always check with multiple independent sources before implementing tips in production systems. Seeterms and conditions for more info.",
+   "domain": "systemsarchitect.io",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Designing for security (IAM, VPC Service Controls) for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47533798,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.475"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://cloud.google.com/vpc-service-controls/docs/overview?hl=vi",
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/overview?hl=vi",
+   "title": "Overview of VPC Service Controls \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "VPC Service Controls provides an extra layer of security defense for Google Cloud services that is independent of Identity and Access Management (IAM). While IAM enables granular identity-based access control, VPC Service Controls enables broader context-based perimeter security, including controlling data egress across the perimeter. We recommend using both VPC Service Controls and IAM for defense in depth. [...] The primary goal of VPC Service Controls is to control the movement of data, rather than metadata, across a service perimeter through supported services. VPC Service Controls also manages access to metadata, but there might be scenarios in which metadata can be copied and accessed without VPC Service Controls policy checks.\n\nWe recommend that you rely on IAM, including the use of custom roles, to ensure appropriate control over access to metadata.\n\n## Capabilities [...] Google Cloud also provides a restricted virtual IP that is integrated with VPC Service Controls. The restricted VIP also allows requests to be made to services supported by VPC Service Controls without exposing those requests to the internet.\n Public exposure of private data caused by misconfigured IAM policies: VPC Service Controls provides an extra layer of security by denying access from unauthorized networks, even if the data is exposed by misconfigured IAM policies.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing for security (IAM, VPC Service Controls)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-10T00:00:00+00:00",
+   "word_count": 2611,
+   "rerank_score": 0.56719416,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Protect services with VPC Service Controls perimeters"
+    ],
+    "reason": "Official Google Cloud overview of VPC Service Controls explaining service perimeters, ingress/egress rules, dry run mode, and how VPC-SC complements IAM, with concrete examples. It is accessible to a beginner, though it focuses on one objective and has no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Who should use VPC Service Controls",
+    "How VPC Service Controls reduces data exfiltration risks",
+    "Security benefits of VPC Service Controls",
+    "VPC Service Controls and metadata",
+    "Capabilities",
+    "Isolate Google Cloud resources into service perimeters",
+    "Extend perimeters to an authorized VPN or Cloud Interconnect",
+    "Control access to Google Cloud resources from the internet",
+    "Other controls to mitigate data exfiltration risks",
+    "Unsupported Services",
+    "Known limitations",
+    "Glossary",
+    "What's next"
+   ],
+   "excerpt": "This topic provides an overview of VPC Service Controls and describes its advantages and capabilities. Who should use VPC Service Controls Your organization might own intellectual property in the form of highly sensitive data, or your organization might handle sensitive data that is subject to additional data protection regulations, such as PCI DSS. Unintended loss or disclosure of sensitive data can lead to significant negative business implications. If you are migrating from on-premises to the cloud, one of your goals might be to replicate your on-premises network based security architecture as you move your data to Google Cloud. To protect your highly sensitive data, you might want to ensure that your resources can only be accessed from trusted networks. Some organizations might allow public access to resources as long as the request originates from a trusted network, which can be identified based on the IP address of the request. To mitigate data exfiltration risks, your organization might also want to ensure secure data exchange across organizational boundaries with fine-grained controls. As an administrator, you might want to ensure the following: - Clients with privileged access don't also have access to partner resources. - Clients with access to sensitive data can only read public data sets but not write to them. How VPC Service Controls reduces data exfiltration risks VPC Service Controls helps protect against accidental or targeted action by external entities or insider entities, which helps to minimize unwarranted data exfiltration risks from Google Cloud services such as Cloud Storage"
+  },
+  {
+   "index": 11,
+   "url": "https://cloud.google.com/vpc-service-controls/docs/overview?hl=bn",
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/overview?hl=bn",
+   "title": "Overview of VPC Service Controls | Google Cloud Documentation",
+   "snippet": "VPC Service Controls provides an extra layer of security defense for Google Cloud services that is independent of Identity and Access Management (IAM). While IAM enables granular identity-based access control, VPC Service Controls enables broader context-based perimeter security, including controlling data egress across the perimeter. We recommend using both VPC Service Controls and IAM for defense in depth. [...] The primary goal of VPC Service Controls is to control the movement of data, rather than metadata, across a service perimeter through supported services. VPC Service Controls also manages access to metadata, but there might be scenarios in which metadata can be copied and accessed without VPC Service Controls policy checks.\n\nWe recommend that you rely on IAM, including the use of custom roles, to ensure appropriate control over access to metadata.\n\n## Capabilities [...] - Uniform bucket-level access: To uniformly control access to your Cloud Storage buckets, consider setting up bucket-level IAM permissions. Using uniform bucket-level access lets you use other Google Cloud security features such as domain restricted sharing, Workforce Identity Federation, and IAM conditions.\n- Multi-factor authentication: We recommend using multi-factor authentication to access your Google Cloud resources.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing for security (IAM, VPC Service Controls)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-10T00:00:00+00:00",
+   "word_count": 2611,
+   "rerank_score": 0.5518883,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://cloud.google.com/vpc-service-controls/docs/overview?hl=vi"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Who should use VPC Service Controls",
+    "How VPC Service Controls reduces data exfiltration risks",
+    "Security benefits of VPC Service Controls",
+    "VPC Service Controls and metadata",
+    "Capabilities",
+    "Isolate Google Cloud resources into service perimeters",
+    "Extend perimeters to an authorized VPN or Cloud Interconnect",
+    "Control access to Google Cloud resources from the internet",
+    "Other controls to mitigate data exfiltration risks",
+    "Unsupported Services",
+    "Known limitations",
+    "Glossary",
+    "What's next"
+   ],
+   "excerpt": "This topic provides an overview of VPC Service Controls and describes its advantages and capabilities. Who should use VPC Service Controls Your organization might own intellectual property in the form of highly sensitive data, or your organization might handle sensitive data that is subject to additional data protection regulations, such as PCI DSS. Unintended loss or disclosure of sensitive data can lead to significant negative business implications. If you are migrating from on-premises to the cloud, one of your goals might be to replicate your on-premises network based security architecture as you move your data to Google Cloud. To protect your highly sensitive data, you might want to ensure that your resources can only be accessed from trusted networks. Some organizations might allow public access to resources as long as the request originates from a trusted network, which can be identified based on the IP address of the request. To mitigate data exfiltration risks, your organization might also want to ensure secure data exchange across organizational boundaries with fine-grained controls. As an administrator, you might want to ensure the following: - Clients with privileged access don't also have access to partner resources. - Clients with access to sensitive data can only read public data sets but not write to them. How VPC Service Controls reduces data exfiltration risks VPC Service Controls helps protect against accidental or targeted action by external entities or insider entities, which helps to minimize unwarranted data exfiltration risks from Google Cloud services such as Cloud Storage"
+  },
+  {
+   "index": 12,
+   "url": "https://cloud.google.com/iam/docs/secure-iam-vpc-sc",
+   "url_canonical": "https://cloud.google.com/iam/docs/secure-iam-vpc-sc",
+   "title": "Help secure IAM with VPC Service Controls | Identity and Access Management (IAM) | Google Cloud Documentation",
+   "snippet": "With VPC Service Controls, you can create perimeters, which are boundaries around your Google Cloud resources. You can then define security policies that help prevent access to supported services from outside of the perimeter. For more information about VPC Service Controls, see the VPC Service Controls overview.\n\nYou can use VPC Service Controls to help secure the following IAM-related APIs:\n\n- Identity and Access Management API\n- Security Token Service API\n- Privileged Access Manager API [...] You can help secure your Privileged Access Manager resources by using VPC Service Controls. Privileged Access Manager resources include the following:\n\n- Entitlements\n- Grants\n\nVPC Service Controls doesn't support adding folder-level or organization-level resources into a service perimeter. You can't use a perimeter to protect folder-level or organization-level Privileged Access Manager resources. VPC Service Controls protects project-level Privileged Access Manager resources. [...] ## Help secure the Identity and Access Management API\n\nYou can help secure the following Identity and Access Management (IAM) resources by using VPC Service Controls:\n\n- Custom roles\n- Service account keys\n- Service accounts\n- Workload identity pools\n- Deny policies\n- Policy bindings for principal access boundary policies\n\n### How VPC Service Controls works with IAM\n\nWhen you restrict IAM with a perimeter, only actions that use the IAM API are restricted. These actions include the following:",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing for security (IAM, VPC Service Controls)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-12-01T00:00:00+00:00",
+   "word_count": 699,
+   "rerank_score": 0.68798697,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "too_hard",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Protect services with VPC Service Controls perimeters"
+    ],
+    "reason": "Official Google docs on how VPC Service Controls perimeters apply to IAM-related APIs (custom roles, service accounts, STS, PAM). It is a narrow edge-case reference rather than a conceptual introduction, so it suits a beginner poorly, and it has no exercises."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.556; already 2 from cloud.google.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Help secure the Identity and Access Management API",
+    "How VPC Service Controls works with IAM",
+    "Help secure the Security Token Service API",
+    "Help secure the Privileged Access Manager API",
+    "Help secure the Workload Identity API",
+    "What's next"
+   ],
+   "excerpt": "With VPC Service Controls, you can create perimeters, which are boundaries around your Google Cloud resources. You can then define security policies that help prevent access to supported services from outside of the perimeter. For more information about VPC Service Controls, see the VPC Service Controls overview. You can use VPC Service Controls to help secure the following IAM-related APIs: - Identity and Access Management API - Security Token Service API - Privileged Access Manager API Help secure the Identity and Access Management API You can help secure the following Identity and Access Management (IAM) resources by using VPC Service Controls: - Custom roles - Service account keys - Service accounts - Workload identity pools - Deny policies - Policy bindings for principal access boundary policies How VPC Service Controls works with IAM When you restrict IAM with a perimeter, only actions that use the IAM API are restricted. These actions include the following: - Managing custom IAM roles - Managing workload identity pools - Managing service accounts and keys - Managing deny policies - Managing policy bindings for principal access boundary policies The perimeter doesn't restrict actions related to workforce pools and principal access boundary policies because those resources are created at the organization level. The perimeter also doesn't restrict allow policy management for resources owned by other services, like Resource Manager projects, folders, and organizations or Compute Engine virtual machine instances. To restrict allow policy management for these resources, create a perimeter that restricts the service that owns"
+  },
+  {
+   "index": 13,
+   "url": "https://cloud.google.com/security/vpc-service-controls",
+   "url_canonical": "https://cloud.google.com/security/vpc-service-controls",
+   "title": "VPC Service Controls | Google Cloud",
+   "snippet": "Key features\n\nDefine granular perimeter controls once and apply them across more than a hundred Google Cloud services and projects\u2014without managing policy per resource. Security teams can create, update, and scale perimeters as the environment grows.\n\nUse access levels to grant or deny access based on user identity, IP range, or device posture\u2014including service accounts used by automated resources and AI agents. Policies apply whether access originates from inside a VPC or over the internet. [...] Built on Google's zero-trust heritage, VPC Service Controls enforces deny-by-default access based on authorized IPs, identity, device posture, and client context using access levels to verify device posture. Covers services across your resources - including GKE, BigQuery, and Gemini Enterprise Agent Platform - keeping your data processing resources private end to end.\n\nAll features [...] Address threats including data theft, accidental exposure, and excessive access to data stored in Google Cloud services, whether the risk comes from a malicious insider, a misconfigured service, or a compromised AI pipeline. VPC Service Controls lets you tightly control what identities and services can access what data, reducing both intentional and unintentional losses.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing for security (IAM, VPC Service Controls)",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 751,
+   "rerank_score": 0.56431514,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Protect services with VPC Service Controls perimeters"
+    ],
+    "reason": "Google's product marketing page for VPC Service Controls; it describes perimeters, access levels, and ingress/egress at a high level, but it is mostly feature and benefit copy with AI promotion. It gives no configuration steps, examples or depth for self-study."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.569; already 2 from cloud.google.com"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "Prevent data exfiltration by creating isolation perimeters around cloud services, AI resources, and the networks that connect them. Help protect AI workloads and training data from exfiltration by isolating cloud services and AI resources Ensure sensitive data can only be accessed from authorized networks, identities, and devices using access levels Use native MCP integration to govern autonomous agents within perimeters, even across clouds Control which Google Cloud services and APIs are accessible from a VPC network Benefits Mitigate data exfiltration risks across cloud and AI workloads Enforce perimeters around Google Cloud, storage, and AI resources to mitigate exfiltration from external attackers, compromised service accounts, or unauthorized automated processes. Keep data private inside the VPC Private communication between cloud and on-prem VPC networks. Cloud Storage, Bigtable, BigQuery, and AI resources stay private by default. Support data sovereignty and simplify compliance. Enforce granular data boundaries to meet strict regulatory and compliance requirements. VPC Service Controls provides the operational independence needed to run sensitive workloads securely. Key features Define granular perimeter controls once and apply them across more than a hundred Google Cloud services and projects\u2014without managing policy per resource. Security teams can create, update, and scale perimeters as the environment grows. Use access levels to grant or deny access based on user identity, IP range, or device posture\u2014including service accounts used by automated resources and AI agents. Policies apply whether access originates from inside a VPC or over the internet. Create perimeters around resources like Cloud Storage, BigQuery, and Bigtable to control"
+  },
+  {
+   "index": 14,
+   "url": "https://cloud.google.com/blog/products/identity-security/vpc-service-controls-add-a-robust-security-layer",
+   "url_canonical": "https://cloud.google.com/blog/products/identity-security/vpc-service-controls-add-a-robust-security-layer",
+   "title": "Best Kept Security Secrets: VPC Service Controls add a robust security layer | Google Cloud Blog",
+   "snippet": "Like wearing two layers of clothing made from different fabrics to protect you from winter weather, VPC Service Controls may appear similar to Identity and Access Management (IAM) but they come from a different approach to implementing security. IAM enables granular identity based access control; VPC Service Controls create a security perimeter that protects your cloud resources and sets up private connectivity to Google Cloud\u2019s APIs and services. While it\u2019s recommended to use both, VPC Service [...] VPC Service Controls are used to securely share data across service perimeters with full control over what resource can connect to other resources, or outside the perimeter. This can help mitigate data exfiltration risks stemming from stolen identities, IAM policy misconfigurations, some insider threats, and compromised virtual machines. [...] A bank can use moving its services to the public cloud as an opportunity to abandon outdated access management approaches and adopt Zero Trust access. VPC Service Controls let them create granular access control policies in Access Context Manager based on attributes such as user location and IP address. For example, it would allow an analyst to only access Big Query from a corporate device on the corporate network during business hours.  These policies can help ensure the appropriate security",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing for security (IAM, VPC Service Controls)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49904844,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.499"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://cloud.google.com/vpc-service-controls/docs/configure-iam-roles",
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/configure-iam-roles",
+   "title": "Configure IAM roles in ingress and egress rules | VPC Service Controls | Google Cloud Documentation",
+   "snippet": "VPC Service Controls uses ingress and egress rules to allow access to and from the resources and clients protected by service perimeters. Optionally, you can constrain your ingress and egress rules using IAM roles. When you specify an IAM role in a rule, the rule only allows actions associated with the permissions that are part of the IAM role.\n\n## Before you begin [...] - When you use IAM roles in ingress or egress rules, violation errors might appear as insufficient IAM permissions. If you already have the required IAM permissions, check the\n  \n  VPC Service Controls audit logs to identify the reason for the violation.\n- You can't use a role-based ingress or egress rule to allow requests to\n  \n  set the IAM allow policy of a project across the perimeter boundary.\n  \n  To overcome this limitation, do the following: [...] Replace with the IAM roles that define the scope of access for the services specified in the rule. Specify a single role or a combination of roles that include all the permissions required to access the services. To specify a role, use the role name formats mentioned in `ROLE_NAME`Role components, except the following format: `projects/`.`PROJECT_ID`/roles/`IDENTIFIER`\n\nFor information about supported IAM roles, see Supported roles.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing for security (IAM, VPC Service Controls)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-12T00:00:00+00:00",
+   "word_count": 2366,
+   "rerank_score": 0.53342235,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "too_hard",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Protect services with VPC Service Controls perimeters"
+    ],
+    "reason": "Official Google docs on constraining VPC Service Controls ingress/egress rules with IAM roles, with console steps, gcloud YAML samples and support-status commands. It is accurate but a narrow, advanced how-to that assumes the learner already understands perimeters and ingress/egress rules, which is heavy for a beginner."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Before you begin",
+    "Configure IAM roles in ingress rules",
+    "Console",
+    "gcloud",
+    "Configure IAM roles in egress rules",
+    "Console",
+    "gcloud",
+    "Supported roles",
+    "Considerations",
+    "Required roles",
+    "Get the support status of an IAM role",
+    "List supported permissions",
+    "Supported products",
+    "Limitations"
+   ],
+   "excerpt": "This page describes how to use Identity and Access Management (IAM) roles in ingress and egress rules to allow access to resources protected by service perimeters. VPC Service Controls uses ingress and egress rules to allow access to and from the resources and clients protected by service perimeters. Optionally, you can constrain your ingress and egress rules using IAM roles. When you specify an IAM role in a rule, the rule only allows actions associated with the permissions that are part of the IAM role. Before you begin - Verify that you have the permissions required to complete this guide. - Read about ingress and egress rules. - If you want to use a custom role in the ingress and egress rules, make sure that you have the required permissions. Configure IAM roles in ingress rules Console When you update an ingress policy of a service perimeter or set an ingress policy during perimeter creation using the Google Cloud console, you can configure the ingress rule to use IAM roles: - When you create a perimeter or edit a perimeter in the Google Cloud console, select Ingress policy. - In the Ingress rules pane, select an existing ingress rule or click Add an ingress rule. - In the To section of your ingress policy, select Select IAM roles from the Operations or IAM roles list. - Click Add IAM roles. - In the Add IAM roles pane, select the IAM roles that you want to allow. For information about supported"
+  },
+  {
+   "index": 16,
+   "url": "https://cloud.google.com/blog/products/identity-security/introducing-new-scalable-perimeter-options-with-vpc-service-controls",
+   "url_canonical": "https://cloud.google.com/blog/products/identity-security/introducing-new-scalable-perimeter-options-with-vpc-service-controls",
+   "title": "Introducing new scalable perimeter options with VPC Service Controls | Google Cloud Blog",
+   "snippet": "VPC-SC provides a context-aware network security perimeter around your Google Cloud deployment, designed to secure your organization against data theft, even in the event of compromised credentials, identity and access management (IAM) misconfigurations, and insider threats. By extending network-layer protection across service-to-service interactions in Google Cloud's infrastructure, VPC-SC goes beyond traditional firewalls and creates an additional layer of defense that prevents access outside [...] 1. Establish your folder baseline: Identify the folders in your resource hierarchy that correspond to the boundaries you intend to enforce, and define perimeters around them so that new workloads inherit policy on creation.\n2. Run risk-free in Dry-Run mode: Observe production traffic safely without blocking active developers.\n3. Unblock traffic with Violation Analyzer and Violation Dashboard: Use automated least-privilege remediation recommendations to resolve any denials that surface. [...] Rather than just diagnosing why the violation occurred for a given denial, Violation Analyzer evaluates the blocked request against the applicable perimeter configuration, and proposes a specific configuration change, narrowly scoped by least-privilege design principles, to authorize the traffic: an ingress rule, an egress rule, an access level, or an update to VPC accessible services. This relieves pressure on administrators to broadly open up a perimeter just to resolve a violation and get an",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing for security (IAM, VPC Service Controls)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5180835,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.518"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://cloud.google.com/dataform/docs/vpc-service-controls",
+   "url_canonical": "https://cloud.google.com/dataform/docs/vpc-service-controls",
+   "title": "Configure VPC Service Controls | Dataform | Google Cloud Documentation",
+   "snippet": "VPC Service Controls is a Google Cloud feature that lets you set up a perimeter that helps guard against data exfiltration. This guide shows how to use VPC Service Controls with Dataform to help make your services more secure.\n\nVPC Service Controls provides an extra layer of defense for Google Cloud services that is independent of the protection provided by Identity and Access Management (IAM).\n\nTo learn more about VPC Service Controls, see Overview of VPC Service Controls.\n\n## Limitations [...] For more information about VPC Service Controls permissions, see Access control with IAM.\n\n## Configure VPC Service Controls\n\nYou can restrict Dataform with a VPC Service Controls service perimeter in the following ways:\n\n- Add Dataform to an existing service perimeter that restricts BigQuery.\n- Create a service perimeter that restricts both Dataform and BigQuery. [...] ### Required roles\n\nTo get the permissions that you need to configure a VPC Service Controls service perimeter, ask your administrator to grant you the Access Context Manager Editor (`roles/accesscontextmanager.policyEditor`) IAM role on the project. For more information about granting roles, see Manage access to projects, folders, and organizations.\n\nYou might also be able to get the required permissions through custom roles or other predefined roles.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing for security (IAM, VPC Service Controls)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.44174582,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.442"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://cloud.google.com/blog/topics/customers/how-blackline-prevents-data-exfiltration-with-vpc-service-controls",
+   "url_canonical": "https://cloud.google.com/blog/topics/customers/how-blackline-prevents-data-exfiltration-with-vpc-service-controls",
+   "title": "How BlackLine prevents data exfiltration with VPC Service Controls | Google Cloud Blog",
+   "snippet": "By using dry run mode, your teams can build precise, contextual ingress and egress rules based on observed traffic \u2014 without disrupting vital business workflows. Once you validate these access patterns, moving to full enforcement becomes a more confident, data-driven process. To keep perimeter maintenance more efficient and straightforward, scoped policies allow you to delegate management directly to project-level administrators, empowering the teams closest to the workload. [...] 3. Triage an event (investigate): Violation analyzer provides the identity, source, target, and operations for any violation. It cross-references identity and access management (IAM) permissions, resource ancestry, and context evaluation to identify which rule was triggered, reducing manual effort. [...] Managing these complex perimeters is a continuous process. VPC Service Controls violation analyzer helps BlackLine cloud infrastructure administrators adapt to changing API connection requirements of the business by adjusting security perimeters through approved access levels, ingress policies, and egress policies.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing for security (IAM, VPC Service Controls)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23855947,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.239"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://cloud.google.com/vpc-service-controls/docs/access-control?hl=tr",
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/access-control?hl=tr",
+   "title": "Access control with IAM | VPC Service Controls | Google Cloud Documentation",
+   "snippet": "This page describes the Identity and Access Management (IAM) roles required to configure VPC Service Controls.\n\n## Required roles\n\nThe following table lists the permissions and roles required to create and list access policies:\n\nActionRequired permissions and roles\n\nCreate an organization-level access policy or scoped policies\n\nPermission: `accesscontextmanager.policies.create`\n\nRole that provides the permission: Access Context Manager Editor role (`roles/accesscontextmanager.policyEditor`) [...] List an organization-level access policy or scoped policies\n\nPermission: `accesscontextmanager.policies.list`\n\nYou can only create, list, or delegate scoped policies if you have those permissions at the organization level. After you create a scoped policy, you can grant permission to manage the policy by adding IAM bindings on the scoped policy.\n\nPermissions granted at the organization-level apply to all access policies, including the organization-level policy and any scoped policies.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Designing for security (IAM, VPC Service Controls)",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 253,
+   "rerank_score": 0.5634506,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "253 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Required roles",
+    "Grant Manager Admin role to allow read-write access",
+    "Grant Manager Editor role to allow read-write access",
+    "Grant Manager Reader role to allow read-only access"
+   ],
+   "excerpt": "This page describes the Identity and Access Management (IAM) roles required to configure VPC Service Controls. Required roles The following table lists the permissions and roles required to create and list access policies: | Action | Required permissions and roles | |---|---| | Create an organization-level access policy or scoped policies | Permission: accesscontextmanager.policies.create Role that provides the permission: Access Context Manager Editor role (roles/accesscontextmanager.policyEditor) | | List an organization-level access policy or scoped policies | Permission: accesscontextmanager.policies.list | You can only create, list, or delegate scoped policies if you have those permissions at the organization level. After you create a scoped policy, you can grant permission to manage the policy by adding IAM bindings on the scoped policy. Permissions granted at the organization-level apply to all access policies, including the organization-level policy and any scoped policies. The following predefined IAM roles provide the necessary permissions to view or configure service perimeters and access levels: - Access Context Manager Admin (roles/accesscontextmanager.policyAdmin) - Access Context Manager Editor (roles/accesscontextmanager.policyEditor) - Access Context Manager Reader (roles/accesscontextmanager.policyReader) To grant one of these roles, use the Google Cloud console or run one of the following commands in the gcloud CLI. Replace ORGANIZATION_ID with the ID of your Google Cloud organization. Grant Manager Admin role to allow read-write access gcloud organizations add-iam-policy-binding ORGANIZATION_ID \\ --member=\"user:example@customer.org\" \\ --role=\"roles/accesscontextmanager.policyAdmin\" Grant Manager Editor role to allow read-write access gcloud organizations add-iam-policy-binding ORGANIZATION_ID \\ --member=\"user:example@customer.org\" \\ --role=\"roles/accesscontextmanager.policyEditor\" Grant Manager Reader role to allow read-only access gcloud organizations add-iam-policy-binding ORGANIZATION_ID \\"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/overview?hl=vi",
+   "url": "https://cloud.google.com/vpc-service-controls/docs/overview?hl=vi",
+   "rank": 1,
+   "final_score": 0.8702,
+   "score_parts": {
+    "rerank": 0.1702,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://googlecloudarchitect.us/iam-vpc-service-controls-gcp-2-minute-security-solution",
+   "url": "https://googlecloudarchitect.us/iam-vpc-service-controls-gcp-2-minute-security-solution",
+   "rank": 2,
+   "final_score": 0.7058,
+   "score_parts": {
+    "rerank": 0.1958,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://hadess.io/google-cloud-security",
+   "url": "https://hadess.io/google-cloud-security",
+   "rank": 3,
+   "final_score": 0.5969,
+   "score_parts": {
+    "rerank": 0.2119,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/configure-iam-roles",
+   "url": "https://cloud.google.com/vpc-service-controls/docs/configure-iam-roles",
+   "rank": 4,
+   "final_score": 0.585,
+   "score_parts": {
+    "rerank": 0.16,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": -0.15
+   }
+  },
+  {
+   "url_canonical": "https://studycerts.com/google/professional-cloud-architect/questions/gemini-enterprise-security-vpcsc-iam-access-control",
+   "url": "https://www.studycerts.com/google/professional-cloud-architect/questions/gemini-enterprise-security-vpcsc-iam-access-control",
+   "rank": 5,
+   "final_score": 0.4667,
+   "score_parts": {
+    "rerank": 0.2067,
+    "relevance": 0.15,
+    "quality": 0.05,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://studycerts.com/google/professional-cloud-architect/questions/secure-google-api-access-private-google-access-vpc-sc",
+   "url": "https://www.studycerts.com/google/professional-cloud-architect/questions/secure-google-api-access-private-google-access-vpc-sc",
+   "rank": 6,
+   "final_score": 0.4579,
+   "score_parts": {
+    "rerank": 0.1979,
+    "relevance": 0.15,
+    "quality": 0.05,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [],
+ "retrieval_errors": []
+}

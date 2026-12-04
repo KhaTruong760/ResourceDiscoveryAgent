@@ -1,0 +1,995 @@
+{
+ "case": "azure-ai102-agents-advanced",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "c681c882-fbd2-4757-905d-042956098455",
+  "input": {
+   "certification_id": 3,
+   "certification_slug": "azure-ai-102",
+   "certification_name": "Microsoft Azure AI Engineer Associate (AI-102)",
+   "exam_domain_id": 24,
+   "exam_domain_name": "Implement an agentic solution",
+   "learning_objectives": [
+    "Build agents with Azure AI Foundry Agent Service",
+    "Give agents tools with function calling and connected data",
+    "Orchestrate multiple agents with Semantic Kernel or AutoGen"
+   ],
+   "level": "advanced",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "high",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:16:42.971829Z",
+  "finished_at": "2026-12-03T05:16:57.559962Z",
+  "queries": [
+   {
+    "text": "Microsoft Azure AI Engineer Associate (AI-102) Implement an agentic solution advanced deep dive",
+    "intent": "explained"
+   },
+   {
+    "text": "Implement an agentic solution",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 19,
+   "after_rerank": 15,
+   "after_fetch": 14,
+   "after_extract": 13,
+   "after_near_dup": 13,
+   "after_judge": 2,
+   "selected": 2
+  },
+  "rejections": {
+   "https://www.newhorizons.com/resources/blog/microsoft-azure-ai-certifications": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A marketing-oriented overview of Azure AI certifications, prep resources and career paths that promotes New Horizons courses. It never teaches agents, Foundry Agent Service, function calling or Semantic Kernel/AutoGen orchestration, and its service descriptions are dated (Cognitive Services)."
+   },
+   "https://trainingcamp.com/what-is-ai-103": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a certification overview and marketing page about the AI-103 exam (fees, domains, renewal, career paths). It mentions agents, tools and orchestration only in passing and never teaches how to build agents, call functions or orchestrate them. Its claims about AI-102's retirement and replacement are also unverifiable, possibly speculative, which makes it unreliable for an AI-102 learner."
+   },
+   "https://www.oreilly.com/library/view/azure-ai-engineer/9781098169251": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://mammothclub.com/blog/azure-ai-engineer-associate-certification": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A generic, marketing-style certification overview (exam logistics, study plans, career benefits) that only names agentic solutions as a domain without teaching Foundry Agent Service, function calling, or multi-agent orchestration. It contains some questionable claims and SEO padding, and is too shallow for an advanced learner."
+   },
+   "https://www.knowledgehut.com/blog/cloud-computing/ai-103-exam-guide": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An exam-logistics blog post (format, fees, registration, domain weightings for AI-103) with course promotions; it mentions agent orchestration and connecting agents to tools only in one-line summaries and teaches none of the agentic objectives."
+   },
+   "https://github.com/envico801/AI-102-Azure-AI-Engineer-Associate": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A GitHub README study-guide overview for AI-102 that lists the exam domains, gives exam tips, and links to external resources. It only names the agentic domain and does not teach Agent Service, tool calling or multi-agent orchestration."
+   },
+   "https://opsgility.com/blog/microsoft-ai-courses-and-certifications-decoded": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A vendor training-provider blog that surveys Microsoft AI certifications (AB-730, AI-103, AI-500, etc.) and promotes Opsgility courses. It mentions agents and orchestration only as exam topic lists and teaches nothing about building agents, function calling or Semantic Kernel/AutoGen orchestration. It also includes questionable claims, such as AI-102 having been retired in June 2026."
+   },
+   "https://azure.microsoft.com/en-us/blog/ai-study-guide-the-no-cost-tools-from-microsoft-to-jump-start-your-generative-ai-journey": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A promotional blog post listing Microsoft Learn paths and Cloud Skills Challenges. It does not teach agents, Foundry Agent Service, function calling or multi-agent orchestration. It mainly points to other training and is dated (Azure AI Studio era)."
+   },
+   "https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-business-solutions-architect": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a certification overview page for a different credential (AB-100 Agentic AI Business Solutions Architect). It lists candidate competencies and prerequisite certifications but teaches nothing about building agents, function calling or multi-agent orchestration for AI-102."
+   },
+   "https://k21academy.com/azure-aiml/azure-ai-102-certification-course-k21-academy": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A promotional overview of 41 K21Academy labs for the retired AI-102 exam, giving a short summary and bullet takeaways for each lab. Agent labs exist (Labs 9\u201314: agent development, custom functions, Semantic Kernel, multi-agent), but based on the excerpt they are only described, not taught. The page advertises the labs rather than containing them, and it repeatedly pushes sharing on LinkedIn."
+   },
+   "https://learn.microsoft.com/en-us/training/paths/gh-developing-agentic-systems-1": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 19, score 0.424"
+   },
+   "https://learn.microsoft.com/en-us/training/paths/aaai-1-architect-production-grade-multi-agent-ai-solutions": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "296 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/agents": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A Microsoft Learn landing hub that lists links to Copilot Studio, Foundry, Agent 365 and other agent resources with one-line descriptions. It doesn't teach how to build Foundry agents, add tools, or orchestrate multiple agents."
+   },
+   "https://learn.microsoft.com/en-us/training/paths/aaai-3-deploy-govern-agentic-ai-solutions-azure": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 19, score 0.431"
+   },
+   "https://learn.microsoft.com/en-us/security/zero-trust/sfi/secure-agentic-systems": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 19, score 0.289"
+   },
+   "https://learn.microsoft.com/en-us/training/paths/github-agentic-systems-part-two/github-agentic-systems-part-two": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 19, score 0.286"
+   },
+   "https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-samples": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a HorizonDB (PostgreSQL) use-case catalogue that talks about agents and multi-agent patterns only in passing. It doesn't teach Foundry Agent Service, function calling setup, or Semantic Kernel/AutoGen orchestration, and the bullet-level descriptions are thin for an advanced learner."
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-agentic",
+   "https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 3 more resources (minimum 5)",
+   "objectives not covered: Orchestrate multiple agents with Semantic Kernel or AutoGen"
+  ],
+  "llm_input_tokens": 61266,
+  "llm_output_tokens": 2161,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.2109922,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.newhorizons.com/resources/blog/microsoft-azure-ai-certifications",
+   "url_canonical": "https://newhorizons.com/resources/blog/microsoft-azure-ai-certifications",
+   "title": "Your Guide to Microsoft Azure AI Certifications",
+   "snippet": "and responsible AI principles. For more advanced learners, AI-102T00: Designing and Implementing an Azure AI Solutionprovides deeper insights into building and deploying AI solutions on Azure. This four-day program covers practical topics like developing AI models with Azure Machine Learning, leveraging Cognitive Services for tasks such as natural language processing, and integrating AI capabilities into applications using APIs and SDKs. Benefits of Online Courses: Instructors often provide [...] Consultant. Job responsibilities: Professionals with the AI-900 certification can support AI projects by understanding and explaining AI concepts, evaluating AI solutions, and advising on the strategic use of AI in business. AI-102 Certified Professionals (Azure AI Engineer Associate): With hands-on expertise in coding, APIs, and Azure\u2019s AI services, AI-102 certification holders can work directly on building and deploying AI solutions. Potential roles include: AI Engineer, Machine Learning [...] Machine Learning Engineer, Data Scientist, Cloud AI Developer, and AI Solution Architect. Job responsibilities: AI-102 certified professionals design, develop, and implement AI models, integrate cognitive services into applications, and optimize machine learning solutions using Azure\u2019s tools. They often collaborate with data scientists and developers to deploy AI at scale and ensure models meet performance and accuracy standards. 2. The Growing Demand for AI Skills With the AI job market",
+   "domain": "newhorizons.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an agentic solution advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-01-02T00:00:00+00:00",
+   "word_count": 2174,
+   "rerank_score": 0.5863576,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A marketing-oriented overview of Azure AI certifications, prep resources and career paths that promotes New Horizons courses. It never teaches agents, Foundry Agent Service, function calling or Semantic Kernel/AutoGen orchestration, and its service descriptions are dated (Cognitive Services)."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A marketing-oriented overview of Azure AI certifications, prep resources and career paths that promotes New Horizons courses. It never teaches agents, Foundry Agent Service, function calling or Semantic Kernel/AutoGen orchestration, and its service descriptions are dated (Cognitive Services)."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Microsoft Azure AI Certifications: A Complete Overview",
+    "Why Pursue Azure AI Certifications?",
+    "Types of Microsoft Azure AI Certifications",
+    "Preparation Resources",
+    "1. Microsoft Learning Paths",
+    "2. Instructor Lef Training",
+    "3. Books and Study Guides",
+    "4. Hands-On Labs and Azure Free Account",
+    "5. Practice Exams and Simulations",
+    "6. Microsoft Documentation and Official Blog",
+    "7. Community Forums and Study Groups",
+    "Career Opportunities with Azure AI Certifications",
+    "1. In-Demand Roles for Azure AI Certified Professionals",
+    "2. The Growing Demand for AI Skills",
+    "3. How Azure AI Certifications Enhance Career Prospects",
+    "4. Continuous Learning and Professional Development",
+    "5. Azure AI Certification as a Stepping Stone for Other Cloud Certifications",
+    "Conclusion"
+   ],
+   "excerpt": "Microsoft Azure AI Certifications: A Complete Overview AI skills aren\u2019t just a nice-to-have\u2014they\u2019re a career-defining asset. With AI specialist roles growing 3.5 times faster than other jobs since 2016, there\u2019s never been a better time to certify your skills and stand out in this rapidly evolving field. Microsoft Azure AI certifications are more than just badges; they\u2019re gateways to the most in-demand roles in AI, from AI Engineers to Machine Learning Specialists. Why settle for the basics when you could dive into cutting-edge Azure AI capabilities that redefine what's possible in the industry? Whether you're a newcomer eager to break into AI or a seasoned programmer ready to tackle the intricate layers of Azure AI services, these certifications can propel your career to new heights. In this guide, we'll explore the paths to these certifications, break down their challenges, and share the success strategies you\u2019ll need to make your mark in the AI field. Don\u2019t just watch as AI reshapes the future\u2014be a part of it. Read the blog to start your journey today! - AI Skills Are Career-Defining: AI roles are growing rapidly, making Azure AI certifications key to standing out. - Certifications for All Levels: Azure offers pathways for beginners (AI-900) and advanced professionals (AI-102). - Practical Training Drives Careers: Resources like labs and courses prepare you for in-demand AI roles. Overview of Microsoft Azure AI Certifications As the adoption of artificial intelligence continues to rise across industries, the demand for professionals skilled in AI technologies is at"
+  },
+  {
+   "index": 1,
+   "url": "https://trainingcamp.com/what-is-ai-103",
+   "url_canonical": "https://trainingcamp.com/what-is-ai-103",
+   "title": "What Is AI-103? Azure AI Apps and Agents Guide (2026)",
+   "snippet": "The exam's full title is Developing AI Apps and Agents on Azure. You pick the model and Foundry services for a task, build retrieval-augmented generation (RAG) into an app, give agents tools, memory and approval controls, and orchestrate several agents together. The outline also reaches into image and video generation, speech, translation, document extraction and the search indexes that ground an agent's answers. Microsoft lists it as the replacement for AI-102, the Azure AI Engineer Associate [...] AI-102 split its outline into six skill areas, with generative AI and agentic solutions listed separately. AI-103 folds them into one domain worth 30 to 35 percent, the largest on the exam, and planning and managing the solution in Foundry adds another 25 to 30. Vision, text and extraction share what's left at 10 to 15 percent each. [...] The Microsoft Certified: Azure AI Apps and Agents Developer Associate, earned by passing exam AI-103, is Microsoft's role-based certification for developers who build, deploy and manage generative AI apps and agents on Microsoft Foundry. It covers planning and securing an AI solution, generative AI and agents, computer vision, text and speech analysis, and information extraction. It replaced the Azure AI Engineer Associate (AI-102), which retired on June 30, 2026.",
+   "domain": "trainingcamp.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an agentic solution advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-27T00:00:00+00:00",
+   "word_count": 3129,
+   "rerank_score": 0.66621506,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a certification overview and marketing page about the AI-103 exam (fees, domains, renewal, career paths). It mentions agents, tools and orchestration only in passing and never teaches how to build agents, call functions or orchestrate them. Its claims about AI-102's retirement and replacement are also unverifiable, possibly speculative, which makes it unreliable for an AI-102 learner."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a certification overview and marketing page about the AI-103 exam (fees, domains, renewal, career paths). It mentions agents, tools and orchestration only in passing and never teaches how to build agents, call functions or orchestrate them. Its claims about AI-102's retirement and replacement are also unverifiable, possibly speculative, which makes it unreliable for an AI-102 learner."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Hello, you are using an old browser that's unsafe and no longer supported. Please consider updating your browser to a newer version, or downloading a modern browser. The Microsoft Certified: Azure AI Apps and Agents Developer Associate is Microsoft's certification for Python developers who build generative AI apps and agents on Microsoft Foundry. This October 2026 guide covers the AI-103 exam, the five domains and weights in the April 16, 2026 outline, the 120-minute format and 700 passing score, the $165 fee, the free annual renewal, how it replaced AI-102, and the roles it leads to. The Microsoft Certified: Azure AI Apps and Agents Developer Associate, earned by passing exam AI-103, is Microsoft's role-based certification for developers who build, deploy and manage generative AI apps and agents on Microsoft Foundry. The exam's full title is Developing AI Apps and Agents on Azure. You pick the model and Foundry services for a task, build retrieval-augmented generation (RAG) into an app, give agents tools, memory and approval controls, and orchestrate several agents together. The outline also reaches into image and video generation, speech, translation, document extraction and the search indexes that ground an agent's answers. Microsoft lists it as the replacement for AI-102, the Azure AI Engineer Associate exam, which retired on June 30, 2026. AI-103 carries no formal prerequisites, but Microsoft expects experience developing apps in Python and familiarity with generative AI and Azure services. It is issued and maintained by Microsoft. The exam opened as a beta in April 2026,"
+  },
+  {
+   "index": 2,
+   "url": "https://www.oreilly.com/library/view/azure-ai-engineer/9781098169251",
+   "url_canonical": "https://oreilly.com/library/view/azure-ai-engineer/9781098169251",
+   "title": "Azure AI Engineer Associate (AI-102) Study Guide [Book]",
+   "snippet": "You'll dive deep into all the phases of AI solutions development, from requirements definition and design to development, deployment, and integration, along",
+   "domain": "oreilly.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an agentic solution advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6641271,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://mammothclub.com/blog/azure-ai-engineer-associate-certification",
+   "url_canonical": "https://mammothclub.com/blog/azure-ai-engineer-associate-certification",
+   "title": "Azure AI Engineer Associate Certification Guide 2026 | MammothClub",
+   "snippet": "- Planning and managing Azure AI solutions\n- Implementing generative AI solutions\n- Developing agentic solutions\n- Creating computer vision applications\n- Building NLP (Natural Language Processing) solutions\n- Knowledge mining and information extraction [...] Here\u2019s a simple weekly study plan table to guide your efforts:\n\n| Week | Focus Area | Activities |\n---\n| 1-2 | Azure AI Fundamentals | Review basics, set up Azure |\n| 3-4 | Generative AI & Agentic Solutions | Deep dive modules, labs |\n| 5-6 | Computer Vision & NLP | Practice scenarios, projects |\n| 7-8 | Knowledge Mining, Review | Flashcards, mock exams | [...] | Domain | Key Focus Areas |\n---|\n| Generative AI | App development, deployment, optimization |\n| Agentic Solutions | Building, managing AI agents |\n| Computer Vision | Image/video data solutions, Azure AI Vision |\n| NLP | Language models, chatbots, extraction |\n| Knowledge Mining | Search, data discovery, information extraction |",
+   "domain": "mammothclub.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an agentic solution advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-07T00:00:00+00:00",
+   "word_count": 3421,
+   "rerank_score": 0.61140573,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A generic, marketing-style certification overview (exam logistics, study plans, career benefits) that only names agentic solutions as a domain without teaching Foundry Agent Service, function calling, or multi-agent orchestration. It contains some questionable claims and SEO padding, and is too shallow for an advanced learner."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A generic, marketing-style certification overview (exam logistics, study plans, career benefits) that only names agentic solutions as a domain without teaching Foundry Agent Service, function calling, or multi-agent orchestration. It contains some questionable claims and SEO padding, and is too shallow for an advanced learner."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Understanding the Azure AI Engineer Associate Certification",
+    "Overview of the Certification",
+    "Why This Certification Matters in 2026",
+    "Eligibility, Prerequisites, and Exam Details",
+    "Prerequisites and Recommended Experience",
+    "Exam Structure and Domains",
+    "Registration and Costs",
+    "Step-by-Step Preparation Guide",
+    "Creating a Personalized Study Plan",
+    "Top Study Resources and Training Options",
+    "Tips for Effective Exam Preparation",
+    "Common Challenges and How to Overcome Them",
+    "Key Skills and Knowledge Areas Tested",
+    "Core Technical Skills",
+    "Deep Dive into Exam Domains",
+    "Real-World Scenarios and Use Cases",
+    "Responsible AI and Compliance",
+    "Maintaining and Renewing Your Certification",
+    "Renewal Requirements and Process",
+    "Tracking Industry Changes and Updates",
+    "Continuing Education and Upskilling",
+    "Value of Recertification",
+    "Career Impact and Opportunities After Certification",
+    "Professional Benefits of Certification",
+    "Industry Demand and Salary Trends",
+    "Real-World Success Stories",
+    "Additional Learning and Career Paths",
+    "Essential Resources and Support for Success",
+    "Official Microsoft Resources",
+    "Third-Party Training and Community Support"
+   ],
+   "excerpt": "The demand for the azure ai engineer associate certification is skyrocketing as artificial intelligence reshapes every industry in 2026. Earning this credential can open doors to new roles, higher salaries, and recognition in a fast-evolving tech landscape. This comprehensive guide will walk you through every step, from understanding the certification\u2019s purpose to mastering exam details and accessing top study resources. Discover how the azure ai engineer associate certification can boost your career, align with the latest AI trends, and help you stand out in a competitive market. Ready to transform your future? Let\u2019s dive into the essentials for success. Understanding the Azure AI Engineer Associate Certification The azure ai engineer associate certification has become a pivotal credential for professionals pursuing expertise in artificial intelligence on the Microsoft Azure platform. As organizations accelerate digital transformation in 2026, this certification stands out for its focus on applied AI engineering and its alignment with the latest advancements in cloud-based AI. Overview of the Certification The azure ai engineer associate certification is designed for professionals who architect, build, and deploy AI-driven solutions using Microsoft Azure. This intermediate, role-based credential validates a candidate\u2019s ability to integrate AI technologies into business workflows and deliver impactful results. Certified Azure AI Engineers master several core technologies: - Azure AI Services (including Language, Speech, and Decision) - Azure AI Search for advanced information retrieval - Azure OpenAI for generative AI applications - Azure AI Vision for image and video processing Key responsibilities for holders of the azure ai engineer"
+  },
+  {
+   "index": 4,
+   "url": "https://www.knowledgehut.com/blog/cloud-computing/ai-103-exam-guide",
+   "url_canonical": "https://knowledgehut.com/blog/cloud-computing/ai-103-exam-guide",
+   "title": "AI 103 Certification: What Changed From AI-102 in 2026?",
+   "snippet": "AI-102 concentrated on the implementation and management of Azure AI solutions through various services like language, vision, knowledge mining. AI 103 certification pays more attention to the development of generative AI apps and agentic flows. [...] AI-102 was the Azure AI Engineer Associate exam, while AI-103 is for the Azure AI Apps and Agents Developer Associate certification. AI-103 places greater emphasis on generative AI applications, agentic solutions, and Microsoft Foundry. Microsoft retired AI-102 on June 30, 2026, making AI-103 the relevant path for new candidates pursuing this role.\n\n### 5. Who should take the AI 103 certification? [...] |  |  |\n---|\n| Exam domain | Weight |\n| Plan and manage an Azure AI solution | 25-30% |\n| Implement generative AI and agentic solutions | 30-35% |\n| Implement computer vision solutions | 10-15% |\n| Implement text analysis solutions | 10-15% |\n| Implement information extraction solutions | 10-15% |\n\nAlso Read: Top Cloud Certifications\n\n### What topics are covered in each AI-103 exam domain?\n\n#### 1. Plan and manage an Azure AI solution",
+   "domain": "knowledgehut.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an agentic solution advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-23T00:00:00+00:00",
+   "word_count": 2684,
+   "rerank_score": 0.643173,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "An exam-logistics blog post (format, fees, registration, domain weightings for AI-103) with course promotions; it mentions agent orchestration and connecting agents to tools only in one-line summaries and teaches none of the agentic objectives."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An exam-logistics blog post (format, fees, registration, domain weightings for AI-103) with course promotions; it mentions agent orchestration and connecting agents to tools only in one-line summaries and teaches none of the agentic objectives."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AI-102 to AI-103: Azure AI Apps and Agents Developer Exam Guide",
+    "What is the AI 103 certification?",
+    "AI-102 vs AI-103: What has changed?",
+    "What is the AI 103 certification exam format?",
+    "How much does AI 103 certification cost in different countries?",
+    "How do you register for AI-103?",
+    "What is the AI 103 certification exam syllabus?",
+    "AI-103 exam syllabus and domain weightings",
+    "What topics are covered in each AI-103 exam domain?",
+    "1. Plan and manage an Azure AI solution",
+    "2. Implement generative AI and agentic solutions",
+    "3. Implement computer vision solutions",
+    "4. Implement text analysis solutions",
+    "5. Implement information extraction solutions",
+    "Which AI-103 exam domains should you prioritise?",
+    "How to prepare for the AI 103 certification exam?",
+    "1. Review the official AI-103 exam objectives",
+    "2. Follow the official Microsoft Learn AI-103 study resources",
+    "3. Build hands-on Azure AI projects",
+    "4. Take the official AI-103 practice assessment",
+    "How long does it take to prepare for AI-103?",
+    "Experienced Azure AI developers: 2-4 weeks",
+    "Azure developers new to AI agents: 4-8 weeks",
+    "AI developers new to Azure: 6-10 weeks",
+    "Beginners with limited Python and AI experience: 8-12 weeks or longer",
+    "Frequently Asked Questions (FAQs)",
+    "1. How difficult is the AI 103 certification exam?",
+    "2. Is AI 103 certification suitable for beginners?",
+    "3. Does AI 103 certification require coding?",
+    "4. What is the difference between AI-102 and AI 103 certification?"
+   ],
+   "excerpt": "- Blog Categories - Agile & PMP Practice Tests - Agile Testing - Agile Scrum Practice Exam - CAPM Practice Test - PRINCE2 Foundation Exam - PMP Practice Exam - Cloud Related Practice Test - Azure Infrastructure Solutions - AWS Solutions Architect - IT Related Pratice Test - ITIL Practice Test - Devops Practice Test - TOGAF\u00ae Practice Test - Other Practice Test - Oracle Primavera P6 V8 - MS Project Practice Test - Project Management & Agile - Project Management Interview Questions - Release Train Engineer Interview Questions - Agile Coach Interview Questions - Scrum Interview Questions - IT Project Manager Interview Questions More - Home - Blog - Cloud Computing - AI-102 to AI-103: Azure AI Apps and Agents Developer Exam Guide AI-102 to AI-103: Azure AI Apps and Agents Developer Exam Guide Quick Overview - The AI 103 certification validates skills in developing AI applications and agents using Microsoft Foundry and Azure services. - The AI-103 exam covers five domains, with generative AI and agentic solutions carrying the highest weightage of 30-35%. - The exam lasts 120 minutes, requires a passing score of 700 out of 1,000, and costs $165 in the United States, with regional fees varying by country. - Preparation can take 2-4 weeks for experienced Azure AI developers or 8-12 weeks or longer for beginners, depending on their Python and Azure knowledge. - This guide covers AI-102 vs AI-103 changes, exam format and fees, registration steps, syllabus, preparation resources, and study timelines. Build on"
+  },
+  {
+   "index": 5,
+   "url": "https://github.com/envico801/AI-102-Azure-AI-Engineer-Associate",
+   "url_canonical": "https://github.com/envico801/AI-102-Azure-AI-Engineer-Associate",
+   "title": "envico801/AI-102-Azure-AI-Engineer-Associate: [\u26a0\ufe0f Work in ...",
+   "snippet": "This study guide is designed for developers and AI engineers preparing for the AI-102: It covers building, managing, and deploying AI solutions. Implement an",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an agentic solution advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-04-29T00:00:00+00:00",
+   "word_count": 665,
+   "rerank_score": 0.7507177,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A GitHub README study-guide overview for AI-102 that lists the exam domains, gives exam tips, and links to external resources. It only names the agentic domain and does not teach Agent Service, tool calling or multi-agent orchestration."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A GitHub README study-guide overview for AI-102 that lists the exam domains, gives exam tips, and links to external resources. It only names the agentic domain and does not teach Agent Service, tool calling or multi-agent orchestration."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "This study guide is designed for developers and AI engineers preparing for the AI-102: Azure AI Engineer Associate certification. It covers building, managing, and deploying AI solutions using Azure AI services, including Azure AI Search, Azure OpenAI, Azure AI Studio, and more. This guide helps structure your study across planning, managing, implementing vision and NLP workloads, knowledge mining, content moderation, agentic solutions, and generative AI tasks. The AI-102 exam measures proficiency across six domains with the following weightings. Click on each objective link below to find a detailed skills breakdown mapped to specific Microsoft Learn modules and relevant documentation links. - Plan and manage an Azure AI solution (20\u201325%) - Implement generative AI solutions (15\u201320%) - Implement an agentic solution (5\u201310%) - Implement computer vision solutions (10\u201315%) - Implement natural language processing solutions (15\u201320%) - Implement knowledge mining and information extraction solutions (15\u201320%) - Pacing: The exam allows ample time (1 hour 40 minutes). Don't rush; take your time to read and understand each question thoroughly. The questions are generally concise. - Logical Thinking: Questions often involve selecting the right sequence of actions or combining multiple Azure AI services to solve a problem. Think logically about how services would naturally work together \u2013 Microsoft designs these for practical use, not to trick you. - Example: If a question asks how to process images of book pages to make their text available in multiple languages, you'd logically think: - First, I need to extract the text from the images. The Read"
+  },
+  {
+   "index": 6,
+   "url": "https://opsgility.com/blog/microsoft-ai-courses-and-certifications-decoded",
+   "url_canonical": "https://opsgility.com/blog/microsoft-ai-courses-and-certifications-decoded",
+   "title": "Microsoft AI Courses and Certifications Decoded",
+   "snippet": "- Architect multi-agent solutions (15-20%) \u2014 Designing logical architectures for multi-agent systems and workflows\n- Develop multi-agent solutions in Azure (30-35%) \u2014 Building agent ecosystems using Microsoft Agent Framework, Model Context Protocol (MCP), LangGraph, and Microsoft Foundry\n- Evaluate, optimize, and monitor multi-agent solutions (20-25%) \u2014 Performance optimization, monitoring distributed agent systems, quality assurance [...] ### Experience Level\n\nExpert / AI Solutions Architect \u2014 Requires extensive experience developing AI/ML solutions, deploying agentic systems in production, orchestrating agent logic, and working with open-source frameworks. Python proficiency and deep Azure knowledge essential.\n\n### Certification Path\n\nThe Microsoft Certified: Multi-Agent AI Solutions Expert credential has a formal prerequisite:\n\nPrerequisite Certification: [...] model lifecycle and operations\u2014training pipelines, MLOps, GenAIOps, deployment, and optimization. Both are associate-level but address different aspects of production AI.\n\nMicrosoft Certified: Multi-Agent AI Solutions Expertcredential. Early adopters gain deep expertise in Agent Framework, MCP, and LangGraph\u2014technologies defining the future of AI.\n\nAI-901:1-2 weeks for business professionals\n\nAI-103:2-4 weeks for experienced developers",
+   "domain": "opsgility.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an agentic solution advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 2608,
+   "rerank_score": 0.57437146,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A vendor training-provider blog that surveys Microsoft AI certifications (AB-730, AI-103, AI-500, etc.) and promotes Opsgility courses. It mentions agents and orchestration only as exam topic lists and teaches nothing about building agents, function calling or Semantic Kernel/AutoGen orchestration. It also includes questionable claims, such as AI-102 having been retired in June 2026."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A vendor training-provider blog that surveys Microsoft AI certifications (AB-730, AI-103, AI-500, etc.) and promotes Opsgility courses. It mentions agents and orchestration only as exam topic lists and teaches nothing about building agents, function calling or Semantic Kernel/AutoGen orchestration. It also includes questionable claims, such as AI-102 having been retired in June 2026."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Microsoft AI Courses and Certifications Decoded",
+    "Business Leadership Track",
+    "AB-730: AI Business Professional",
+    "Who This Exam Is For",
+    "What You'll Learn",
+    "Experience Level",
+    "Certification Earned",
+    "Related Training",
+    "AB-731: AI Transformation Leader",
+    "Who This Exam Is For",
+    "What You'll Learn",
+    "Experience Level",
+    "Certification Earned",
+    "AB-900: Microsoft 365 Copilot and Agent Administration Fundamentals",
+    "Who This Exam Is For",
+    "What You'll Learn",
+    "Experience Level",
+    "Certification Earned",
+    "Technical Developer Track",
+    "AI-901: Microsoft Azure AI Fundamentals",
+    "Who This Exam Is For",
+    "What You'll Learn",
+    "Experience Level",
+    "AI-103: Developing AI Apps & Agents with Azure & Python",
+    "Who This Exam Is For",
+    "What You'll Learn",
+    "Experience Level",
+    "AI-200: Developing AI Cloud Solutions on Azure",
+    "Who This Exam Is For",
+    "What You'll Learn"
+   ],
+   "excerpt": "Microsoft AI Courses and Certifications Decoded Navigating Microsoft's AI certification landscape can feel overwhelming. Eight different exams. Technical and business tracks. Different skill levels. Which one is right for you? We're demystifying the complete Microsoft AI certification ecosystem\u2014from business fundamentals (AB-730, AB-731, AB-900) to technical developer and expert tracks (AI-901, AI-103, AI-200, AI-300, AI-500)\u2014so you know exactly where to start and how to advance your AI career. Microsoft's AI certification ecosystem has evolved rapidly. While older exams like AI-900 and AI-102 were retired in June 2026, a new generation of certifications has emerged to reflect the cutting-edge realities of generative AI, multi-agent systems, production MLOps, and business AI transformation. In this guide, we break down eight critical certifications across two distinct tracks: - Business Leadership Track: AB-730 (AI Business Professional), AB-731 (AI Transformation Leader), and AB-900 (Copilot & Agent Administration Fundamentals)\u2014for decision-makers, managers, and IT administrators driving AI adoption - Technical Developer Track: AI-901, AI-103, AI-200, AI-300, and AI-500\u2014for developers, engineers, and architects building AI solutions Whether you're a business professional exploring AI possibilities or a developer building production-grade AI solutions, you'll find your path here\u2014verified against current Microsoft Learn documentation. Business Leadership Track AI fluency, productivity, and transformation leadership\u2014no coding required AB-730: AI Business Professional Who This Exam Is For Professionals from any business function\u2014marketing, sales, operations, product management, customer success, HR, finance\u2014who want to use generative AI productivity tools to improve daily work and drive business outcomes, without writing code. What You'll Learn - Understand generative AI fundamentals"
+  },
+  {
+   "index": 7,
+   "url": "https://azure.microsoft.com/en-us/blog/ai-study-guide-the-no-cost-tools-from-microsoft-to-jump-start-your-generative-ai-journey",
+   "url_canonical": "https://azure.microsoft.com/en-us/blog/ai-study-guide-the-no-cost-tools-from-microsoft-to-jump-start-your-generative-ai-journey",
+   "title": "AI study guide: The no-cost tools from Microsoft to jump start your generative AI journey | Microsoft Azure Blog",
+   "snippet": "Go beyond theory to build the future. This challenge equips you with practical skills for managing and leveraging Microsoft Azure\u2019s Cognitive Services. Learn everything from secure resource provisioning to real-time performance monitoring. You\u2019ll be crafting cutting-edge AI solutions in no time, all while preparing for Exam AI-102 and your Azure AI Engineer Associate certification. Dive into interactive tutorials, hands-on labs, and real-world scenarios. Complete the challenge within 30 days [...] Course highlight: Build a RAG-based copilot solution with your own data using Azure AI Studio (preview) module\n\n## Dive deep into generative AI with Azure OpenAI Service\n\nIf you have some familiarity with Azure and experience programming with C# or Python, you can dive right into the Microsoft comprehensive generative AI training.\n\nLearning path: Develop generative AI solutions with Azure OpenAI Service [...] For those who are more advanced in AI knowledge, or are perhaps software engineers, this learning path is for you. This path will guide you through building AI infused applications that leverage Azure AI Services, Azure AI Search, and Open AI.\n\nCourse highlight: Get started with Azure OpenAI Service module\n\n## Let\u2019s get building with Azure AI Studio",
+   "domain": "azure.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an agentic solution advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-06-11T00:00:00+00:00",
+   "word_count": 953,
+   "rerank_score": 0.5486983,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A promotional blog post listing Microsoft Learn paths and Cloud Skills Challenges. It does not teach agents, Foundry Agent Service, function calling or multi-agent orchestration. It mainly points to other training and is dated (Azure AI Studio era)."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A promotional blog post listing Microsoft Learn paths and Cloud Skills Challenges. It does not teach agents, Foundry Agent Service, function calling or multi-agent orchestration. It mainly points to other training and is dated (Azure AI Studio era)."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Azure AI",
+    "Azure AI fundamentals",
+    "Azure AI engineer",
+    "Let\u2019s get building with Azure AI Studio",
+    "Dive deep into generative AI with Azure OpenAI Service",
+    "Cloud Skills Challenges",
+    "Invest in App Innovation to Stay Ahead of the Curve",
+    "Start your AI learning today"
+   ],
+   "excerpt": "The world of AI is constantly changing. Every day it seems there are new ways we can work with generative AI and large language models. It can be hard to know where to start your own learning journey when it comes to AI. Microsoft has put together several resources to help you get started. Whether you are ready to build your own copilot or you\u2019re at the very beginning of your learning journey, read on to find the best and free resources from Microsoft on generative AI training. Let\u2019s go! Azure AI Build intelligent apps at enterprise scale with the Azure AI portfolio Azure AI fundamentals If you\u2019re just starting out in the world of AI, I highly recommend Microsoft\u2019s Azure AI Fundamentals course. It includes hands on exercises, covers Azure AI Services, and dives into the world of generative AI. You can either take the full course in one sitting or break it up and complete a few modules a day. Learning path: Azure AI fundamentals Course highlight: Fundamentals of generative AI module Azure AI engineer For those who are more advanced in AI knowledge, or are perhaps software engineers, this learning path is for you. This path will guide you through building AI infused applications that leverage Azure AI Services, Azure AI Search, and Open AI. Course highlight: Get started with Azure OpenAI Service module Let\u2019s get building with Azure AI Studio Imagine a collaborative workshop where you can build AI apps, test pre-trained models, and deploy your"
+  },
+  {
+   "index": 8,
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-business-solutions-architect",
+   "url_canonical": "https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-business-solutions-architect",
+   "title": "Microsoft Certified: Agentic AI Business Solutions Architect Expert - Certifications | Microsoft Learn",
+   "snippet": "Envisioning and defining architecture strategies to integrate AI and agents into business solutions.\n Defining the roadmap for agentic-first business processes.\n Analyzing and interpreting business and technical requirements to architect comprehensive solutions.\n Designing and prototyping AI components and showcasing transformative capabilities.\n Guiding the end-to-end implementation of AI-centric solutions, helping to ensure security, scalability, and alignment with organizational goals. [...] Proficiency in working with agents created by using Copilot Studio, AI prompts, Microsoft Foundry, and working knowledge of multiple language models to create intelligent solutions.\n Proficiency in adopting frameworks and delivering measurable outcomes aligned with enterprise success metrics and architecture patterns.\n Expertise in working with open standards and protocols, including Agent2Agent (A2A) and Model Context Protocol (MCP). [...] Expertise in architecting solutions that use AI, including generative AI and various Foundry Tools tailored to meet business objectives.\n The ability to design agentic-first solutions.\n Skills in designing multi-agent orchestrated solutions.\n Experience designing secure and scalable cross-platform AI solutions.\n Comprehensive knowledge of core Dynamics 365 products, Microsoft Power Platform, Microsoft Copilot Studio, Microsoft Foundry Tools, and Foundry Models.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an agentic solution advanced deep dive",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-21T00:00:00+00:00",
+   "word_count": 648,
+   "rerank_score": 0.45231876,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a certification overview page for a different credential (AB-100 Agentic AI Business Solutions Architect). It lists candidate competencies and prerequisite certifications but teaches nothing about building agents, function calling or multi-agent orchestration for AI-102."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a certification overview page for a different credential (AB-100 Agentic AI Business Solutions Architect). It lists candidate competencies and prerequisite certifications but teaches nothing about building agents, function calling or multi-agent orchestration for AI-102."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "As a candidate for this certification, you\u2019re an accomplished solution architect with expertise in designing and delivering AI-driven business solutions that transform business processes and foster innovation. You\u2019re experienced in creating scalable, secure, and integrated solutions that use multiple Microsoft services to address complex organizational challenges. Your competencies include: - Expertise in architecting solutions that use AI, including generative AI and various Foundry Tools tailored to meet business objectives. - The ability to design agentic-first solutions. - Skills in designing multi-agent orchestrated solutions. - Experience designing secure and scalable cross-platform AI solutions. - Comprehensive knowledge of core Dynamics 365 products, Microsoft Power Platform, Microsoft Copilot Studio, Microsoft Foundry Tools, and Foundry Models. - Proficiency in working with agents created by using Copilot Studio, AI prompts, Microsoft Foundry, and working knowledge of multiple language models to create intelligent solutions. - Proficiency in adopting frameworks and delivering measurable outcomes aligned with enterprise success metrics and architecture patterns. - Expertise in working with open standards and protocols, including Agent2Agent (A2A) and Model Context Protocol (MCP). - Expertise in responsible AI practices, helping to ensure compliance and advocating for the Microsoft Responsible AI Standard. - Strong leadership in orchestrating AI features in Microsoft business applications to optimize operations and unlock growth opportunities. - Skills in securing AI models and data workflows, including detecting and resolving vulnerabilities, enforcing data residency and access controls, safeguarding model tuning, tracking changes, maintaining audit trails, and defending against prompt manipulation. - Experience in monitoring agent performance and interpreting telemetry"
+  },
+  {
+   "index": 9,
+   "url": "https://k21academy.com/azure-aiml/azure-ai-102-certification-course-k21-academy",
+   "url_canonical": "https://k21academy.com/azure-aiml/azure-ai-102-certification-course-k21-academy",
+   "title": "Azure AI-102 Certification Associate Course",
+   "snippet": "Get certified with K21 Academy's Azure AI-102 training. Step-by-step guides and hands-on labs to help you master Azure AI and pass the exam.",
+   "domain": "k21academy.com",
+   "source": "web_search",
+   "query": "Microsoft Azure AI Engineer Associate (AI-102) Implement an agentic solution advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-17T00:00:00+00:00",
+   "word_count": 9985,
+   "rerank_score": 0.6654328,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A promotional overview of 41 K21Academy labs for the retired AI-102 exam, giving a short summary and bullet takeaways for each lab. Agent labs exist (Labs 9\u201314: agent development, custom functions, Semantic Kernel, multi-agent), but based on the excerpt they are only described, not taught. The page advertises the labs rather than containing them, and it repeatedly pushes sharing on LinkedIn."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A promotional overview of 41 K21Academy labs for the retired AI-102 exam, giving a short summary and bullet takeaways for each lab. Agent labs exist (Labs 9\u201314: agent development, custom functions, Semantic Kernel, multi-agent), but based on the excerpt they are only described, not taught. The page advertises the labs rather than containing them, and it repeatedly pushes sharing on LinkedIn."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Lab 1: Prepare for an AI development project",
+    "Lab 2: AI Foundry: Deploy & Compare Lang. Models",
+    "Lab 3: Create a Gen AI Chat App",
+    "Lab 4: Manage Chat Conversation with Prompt Flow",
+    "Lab 5: Create a generative AI app that uses your data.",
+    "Lab 6: Fine-tune a Language Model",
+    "Lab 7: Explore content filters in Azure AI Foundry",
+    "Lab 8: Evaluate generative AI performance",
+    "Lab 9: Explore AI Agent development",
+    "Lab 10: Develop an AI agent.",
+    "Lab 11: Use a custom function in an AI agent",
+    "Lab 12: Azure AI agent with the Semantic Kernel SDK",
+    "Lab 13: Develop a multi-agent solution",
+    "Lab 14: Connect AI agents to tools using Model Context Protocol (MCP)",
+    "Lab 15: Analyze Text with Azure AI Search",
+    "Lab 16: Create a Question Answering Solution",
+    "Lab 17: Create a Language Understanding Model",
+    "Lab 18: Custom Text Classification using AI Language",
+    "Lab 19: Extract Custom Entities",
+    "Lab 20: Translate Text with the Azure AI Translator",
+    "Lab 21: Create Speech-enabled App: Azure AI Speech",
+    "Lab 22: Translate speech with Azure Speech Resource",
+    "Lab 23: Develop an audio-enabled Chat App",
+    "Lab 24: Explore the Voice Live API",
+    "Lab 25: Analyze images with Azure AI Vision",
+    "Lab 26: Read Text in Images using Azure AI Vision SDK",
+    "Lab 27: Detect and Analyze Faces",
+    "Lab 28: Classify images with AI Vision custom vision",
+    "Lab 29: Detect Objects in Images with Custom Vision",
+    "Lab 30: Analyze video with Video Indexer"
+   ],
+   "excerpt": "Note: The AI-102 certification has now been retired. Please check out the latest AI-103 certification guide. Check out the link here. This blog post is your comprehensive guide to mastering the Microsoft Azure AI Engineer Associate Certification (AI-102). We\u2019ll walk you through all the essential Hands-On Labs for Azure AI-102 required to design and implement AI solutions on Azure. Whether you\u2019re pursuing self-paced learning or preparing as a team, this blog offers a detailed summary of each lab, helping you build the practical skills needed to excel in Artificial Intelligence Engineering on Microsoft Azure. Here\u2019s a quick sneak-peak of how to start learning design and implement an Azure AI solution & clear Microsoft Azure AI Engineer Associate Certification AI-102 by doing Hands-on. Source: K21Academy Lab 1: Prepare for an AI development project In this lab, you\u2019ll lay the foundation for a successful AI development project. You\u2019ll gain a deeper understanding of the tools and resources required for AI development, setting up environments, and selecting the most suitable AI models for your project. Additionally, you\u2019ll explore the essential steps for defining clear project objectives, identifying the necessary data sources, and establishing realistic timelines to ensure smooth execution. This lab will provide you with the knowledge needed to start your AI project on the right track. Source: K21Academy Key Takeaways from Lab: - Set Up in Azure AI Foundry: Sign in and create an AI hub and project to organize your development resources. - Integrate AI Services: Connect Azure AI resources like"
+  },
+  {
+   "index": 10,
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-agentic",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-agentic",
+   "title": "Develop an Agentic RAG Solution on Azure - Azure Architecture Center | Microsoft Learn",
+   "snippet": "## Implement agentic RAG by using Agent Framework\n\nAgent Framework is the successor to Semantic Kernel and AutoGen. It combines simple agent abstractions with enterprise features such as session-based state management, middleware, telemetry, and graph-based workflows. You can define retrieval as a function tool that the agent calls during its reasoning loop.\n\n### Define a retrieval function tool (C#) [...] In agentic RAG, the language model acts as the reasoning engine. It receives the user query, inspects its available tools, and generates a function call that requests specific data. The agent runtime runs the function and returns the result to the model. The model decides whether to call another tool or produce a final response. This loop is sometimes called the Reason + Act (ReAct) pattern.\n\n### Core components\n\nAn agentic RAG system has the following components: [...] ## Implement agentic RAG by using Agent Service\n\nAgent Service provides a managed platform for building, deploying, and scaling AI agents. You can use its built-in tools for retrieval or register custom function tools that wrap your own search logic.\n\n### Use built-in search tools\n\nAgent Service provides the following built-in tools that handle retrieval without custom code:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an agentic solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-06-30T00:00:00+00:00",
+   "word_count": 2565,
+   "rerank_score": 0.67527276,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Build agents with Azure AI Foundry Agent Service",
+     "Give agents tools with function calling and connected data"
+    ],
+    "reason": "Microsoft Architecture Center guide on agentic RAG that covers Foundry Agent Service built-in tools (File search, AI Search) and function calling for custom retrieval, plus tool design and reasoning-loop control. It does not cover multi-agent orchestration with Semantic Kernel or AutoGen; it uses Agent Framework single-agent examples instead."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "When to use agentic RAG",
+    "Architecture",
+    "Core components",
+    "Design retrieval as a tool",
+    "Define tool descriptions",
+    "Single tool vs. multiple tools",
+    "Tool implementation patterns",
+    "Implement agentic RAG by using Agent Service",
+    "Use built-in search tools",
+    "Use function calling for custom retrieval",
+    "Control the reasoning loop",
+    "Implement agentic RAG by using Agent Framework",
+    "Define a retrieval function tool (C#)",
+    "Define a retrieval function tool (Python)",
+    "Combine multiple function tools",
+    "Deploy as a hosted agent",
+    "Evaluate agentic RAG",
+    "Tool selection accuracy",
+    "Retrieval efficiency",
+    "End-to-end latency",
+    "Cost per request",
+    "Design considerations"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. In a standard retrieval-augmented generation (RAG) pipeline, the orchestrator follows a fixed sequence. It accepts a user query, runs a search, assembles context, and calls the language model. The orchestrator doesn't decide whether to search, which indexes to query, or how many retrieval steps to take. You make these decisions when you design the solution. Agentic RAG changes this model. Instead of a fixed pipeline, an AI agent treats retrieval as a tool that it can invoke on demand. The agent reasons about the user query, decides which tools to call, evaluates intermediate results, and iterates until it has enough context to produce a grounded answer. This approach enables multistep reasoning, dynamic query planning, and coordination across heterogeneous data sources. This article describes when agentic RAG adds value that standard RAG can't provide, how to structure retrieval as tool calls, and how to implement this pattern by using Microsoft Agent Framework and Foundry Agent Service. This article is part of a series. Read the introduction. When to use agentic RAG Standard RAG works well for queries that map to a single search against a single index. But some scenarios exceed what a fixed pipeline can handle. Consider agentic RAG when your workload has: - Multistep reasoning. The user query requires the agent to gather information from one source, analyze the result, and then query"
+  },
+  {
+   "index": 11,
+   "url": "https://learn.microsoft.com/en-us/training/paths/gh-developing-agentic-systems-1",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/paths/gh-developing-agentic-systems-1",
+   "title": "Developing in Agentic AI Systems Part 1 of 2 - Training | Microsoft Learn",
+   "snippet": "- Integrate AI agents into the software development lifecycle (SDLC) by defining agent tasks, inputs/outputs, and execution boundaries\n- Design and configure agent architectures that separate planning, reasoning, and execution to improve reliability and control\n- Implement tool use and environment interactions by configuring agent tools, permissions, and MCP servers within development environments\n\n## Prerequisites [...] Learn how agents use tools, MCP, and GitHub workflows to execute tasks safely, with clear boundaries, security controls, and scalable automation. [...] # Developing in Agentic AI Systems Part 1 of 2\n\n## At a glance\n\n- Level\n- Skill\n  \n  &nbsp;\n- Product\n\nLearn how to design, deploy, and manage agentic AI systems within the software development lifecycle.\n\nIn this learning path, you'll:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an agentic solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42419788,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 19, score 0.424"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://learn.microsoft.com/en-us/training/paths/aaai-1-architect-production-grade-multi-agent-ai-solutions",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/paths/aaai-1-architect-production-grade-multi-agent-ai-solutions",
+   "title": "Architect Production-Grade Multi-Agent AI Solutions in Azure AI-500 - Training | Microsoft Learn",
+   "snippet": "Achievement Code\n\nWould you like to request an achievement code?\n\n## Modules in this learning path\n\nDesign stateful agentic loops for production AI systems. Implement run-status handling and context accumulation, configure agent reflection and planning cycles, architect session state persistence, build fork-based session patterns, and migrate Agents v1 workloads to the Agents v2 Responses API. [...] Design enterprise-scale agent communication architectures using the A2A protocol in Azure. Implement agent discovery registries with capability-based routing, design shared state management using Azure Cosmos DB and Azure Managed Redis, configure context isolation for multitenant deployments, and build conflict detection and resolution mechanisms for collaborative agent networks. [...] Implement advanced multi-agent orchestration patterns in Microsoft Foundry. Design hub-and-spoke architectures, implement parallel agent spawning with synchronization and partial failure recovery, configure hierarchical supervisor patterns, and evaluate trade-offs across Semantic Kernel, LangGraph, AutoGen, and CrewAI.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an agentic solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 296,
+   "rerank_score": 0.5550741,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "296 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Architect production-grade multi-agent AI solutions in Azure",
+    "At a glance",
+    "Prerequisites",
+    "Modules in this learning path"
+   ],
+   "excerpt": "Architect production-grade multi-agent AI solutions in Azure At a glance - Level - Skill - Subject Production-grade multi-agent AI solutions require a deep understanding of agentic architectures, orchestration patterns, and communication strategies. This learning path will guide you through the essential concepts and best practices for building scalable and maintainable multi-agent systems in Azure. Prerequisites - Completion of AI-103 \"Develop AI agents on Azure\" or equivalent hands-on experience building and deploying agents - Working experience with Microsoft Foundry Agent Service and Microsoft Agent Framework - Familiarity with foundational multi-agent orchestration patterns (sequential, concurrent, group chat, handoff) - Basic knowledge of the A2A protocol and how to connect to a remote agent - Python programming proficiency, including async patterns and REST API consumption Achievement Code Would you like to request an achievement code? Modules in this learning path Design stateful agentic loops for production AI systems. Implement run-status handling and context accumulation, configure agent reflection and planning cycles, architect session state persistence, build fork-based session patterns, and migrate Agents v1 workloads to the Agents v2 Responses API. Implement advanced multi-agent orchestration patterns in Microsoft Foundry. Design hub-and-spoke architectures, implement parallel agent spawning with synchronization and partial failure recovery, configure hierarchical supervisor patterns, and evaluate trade-offs across Semantic Kernel, LangGraph, AutoGen, and CrewAI. Apply advanced task decomposition strategies in Microsoft Foundry multi-agent systems. Design prompt chaining workflows for complex reasoning, implement LLM-driven adaptive decomposition with meta-agent planners, configure agent handoff protocols for context-preserving transitions, and balance decomposition granularity against coordination overhead. Design"
+  },
+  {
+   "index": 13,
+   "url": "https://learn.microsoft.com/en-us/agents",
+   "url_canonical": "https://learn.microsoft.com/en-us/agents",
+   "title": "Agents hub - Start here for agentic computing at Microsoft | Microsoft Learn",
+   "snippet": "- Plan\n  \n  Align technology investments to high\u2011value business outcomes by defining success criteria a prioritized implementation plan.\n  \n  Copilot extensibility planning guide Architecting agent solutions Foundry agent lifecycle\n- Implement\n  \n  Build, configure, and deploy your solution with the right operating model, security posture, and enablement foundations.\n  \n  Extend Microsoft Copilot Choose your build approach\n- Adopt [...] ## Start your agent journey\n\nPlan for business value, implement the right foundations, drive adoption through people and processes, manage agents at scale, and continuously improve outcomes. [...] Orchestration coordinates agent behavior and can be invisible or core to your design. Microsoft supports built\u2011in, customizable, and external orchestration.\n  \n  Agent orchestration patterns Microsoft Agent Framework overview\n- Trust, safety, and governance\n  \n  Microsoft enables secure AI agent adoption through visibility, governance, and enforceable controls\u2014spanning identity, runtime safeguards, and data protection aligned with security, compliance, and Responsible AI principles.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an agentic solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-08-19T00:00:00+00:00",
+   "word_count": 590,
+   "rerank_score": 0.48484412,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A Microsoft Learn landing hub that lists links to Copilot Studio, Foundry, Agent 365 and other agent resources with one-line descriptions. It doesn't teach how to build Foundry agents, add tools, or orchestrate multiple agents."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A Microsoft Learn landing hub that lists links to Copilot Studio, Foundry, Agent 365 and other agent resources with one-line descriptions. It doesn't teach how to build Foundry agents, add tools, or orchestrate multiple agents."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Agents hub",
+    "Discover what's new",
+    "Find your place in the agent ecosystem",
+    "Explore agentic computing concepts",
+    "Start your agent journey"
+   ],
+   "excerpt": "Microsoft Agent 365 is now generally available. Learn more about the control plane for agents. Agents hub Explore Microsoft's agent ecosystem, learn key concepts, and find resources to plan, build, adopt, and continuously improve AI agents for your organization. Discover what's new - Microsoft Agent 365 - Microsoft Copilot Learn the latest ways to extend Microsoft Copilot and your AI productivity tools for work. - Microsoft Copilot Studio Learn what's new in Microsoft Copilot Studio to customize Copilot and create agents. - Microsoft Foundry Learn what's new in Microsoft Foundry, the AI app and agent factory. Find your place in the agent ecosystem From high\u2011level, guided experiences to fully customizable agent platforms, choose the right level of abstraction and control\u2014whether you\u2019re building, customizing, or adopting agents. - Ready-made and no-code agents Use built-in agents in Microsoft products, acquire agents from the Agent Store, or create new agents through guided, no\u2011code experiences. Agents in Microsoft Copilot Agents in Dynamics 365 apps Agent Builder in Microsoft Copilot - Low-code agents Build and customize agents by combining visual design, data, actions, and workflows to shape behavior with low\u2011code tools. Choose how to build your agent Copilot Studio overview Build an AI agent in Power Apps - Pro-code agents Build fully custom agents with code\u2011first tooling, from multi\u2011channel experiences to deeply integrated workflow automations. Microsoft Foundry agents overview GitHub Copilot agents overview Microsoft 365 Agents SDK Explore agentic computing concepts Explore the key concepts that shape how agents are built, coordinated, trusted, and managed"
+  },
+  {
+   "index": 14,
+   "url": "https://learn.microsoft.com/en-us/training/paths/aaai-3-deploy-govern-agentic-ai-solutions-azure",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/paths/aaai-3-deploy-govern-agentic-ai-solutions-azure",
+   "title": "Deploy and Govern Enterprise Agentic AI Solutions on Azure - Training | Microsoft Learn",
+   "snippet": "Implement enterprise CI/CD pipelines for multi-agent systems using GitHub Actions and Microsoft Foundry. Design coordinated deployment pipelines with agent version compatibility validation, implement progressive deployment strategies including canary releases, configure multi-environment agent deployments with infrastructure as code, and automate rollback triggered by quality regression detection. [...] Govern the enterprise agent lifecycle in Microsoft Foundry. Design agent versioning strategies and approval workflows for controlled production updates, implement usage quotas and cost allocation models for agent operations, establish change management and behavioral risk assessment processes, and design agent retirement workflows that minimize disruption to downstream consumers. [...] Scale responsible AI governance to enterprise multi-agent systems using Azure AI Content Safety and Microsoft Foundry. Design systematic fairness and bias monitoring pipelines for agent decision chains, implement transparency and explainability mechanisms for complex multi-agent outputs, configure privacy protection for multi-agent data pipelines, and establish audit trail frameworks for enterprise accountability.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an agentic solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.43122545,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 19, score 0.431"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/secure-agentic-systems",
+   "url_canonical": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/secure-agentic-systems",
+   "title": "Secure autonomous agentic AI systems | Microsoft Learn",
+   "snippet": "- Agents as microservices: Design agents like microservices with isolated permissions and narrowly scoped tool access. Mitigates misalignment, blast radius, and sensitive data leakage.\n- Explicit action schemas: Define allowed actions, required inputs, risk levels, execution constraints, and logging requirements. Mitigates unintended actions and unsafe tool invocation. [...] - Deterministic human\u2011in\u2011the\u2011loop (HITL): Enforce human review for high\u2011risk or irreversible actions through orchestrator logic rather than model reasoning. Mitigates oversight control gaps and misalignment.\n- Least privilege and least action design: Start with no permitted actions by default and incrementally enable capabilities based on role and risk. Assign each agent a unique, verifiable identity to enforce RBAC. Mitigates sensitive data leakage, agent sprawl, and over\u2011permissioning. [...] ## Microsoft solutions\n\nThe controls above describe what to implement. The following Microsoft solutions help operationalize these mitigations across identity, governance, runtime enforcement, and detection.\n\n### Primary control plane\n\n- Microsoft Agent 365:\n  \n  - Provides centralized inventory, governance, access boundaries, and cross\u2011agent visibility.\n  - Supports: agent sprawl prevention, least privilege, and governance. Supports: agent sprawl prevention, least privilege, governance.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an agentic solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28912625,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 19, score 0.289"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://learn.microsoft.com/en-us/training/paths/github-agentic-systems-part-two/github-agentic-systems-part-two",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/paths/github-agentic-systems-part-two/github-agentic-systems-part-two",
+   "title": "Developing in Agentic AI Systems Part 2 of 2 - Training | Microsoft Learn",
+   "snippet": "- Design reliable multi-agent systems in GitHub using observable workflows, coordinated artifacts, and safe recovery mechanisms\n- Learn how to manage agent memory and state, persist progress across environments, and evaluate agent behavior using clear success signals\n- Develop secure and compliant agent governance using GitHub-native controls, human-in-the-loop approvals, and least-privilege access\n\n## Prerequisites [...] Learn how to manage agent memory and state, persist progress across environments, and evaluate agent behavior using clear success signals.\n\nThis module covered how to design secure and compliant agent governance using GitHub-native controls, human-in-the-loop approvals, and least-privilege access. It also introduced operational safeguards to improve reliability, accountability, and recovery. [...] # Developing in agentic AI systems part 2 of 2\n\n## At a glance\n\n- Level\n- Skill\n- Product\n\nLearn how to design, deploy, and manage agentic AI systems within the software development lifecycle.\n\nIn this learning path, you'll:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an agentic solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2859304,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 19, score 0.286"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-business-solutions-architect",
+   "url_canonical": "https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-business-solutions-architect",
+   "title": "Microsoft Certified: Agentic AI Business Solutions Architect Expert - Certifications | Microsoft Learn",
+   "snippet": "Envisioning and defining architecture strategies to integrate AI and agents into business solutions.\n Defining the roadmap for agentic-first business processes.\n Analyzing and interpreting business and technical requirements to architect comprehensive solutions.\n Designing and prototyping AI components and showcasing transformative capabilities.\n Guiding the end-to-end implementation of AI-centric solutions, helping to ensure security, scalability, and alignment with organizational goals. [...] Expertise in architecting solutions that use AI, including generative AI and various Foundry Tools tailored to meet business objectives.\n The ability to design agentic-first solutions.\n Skills in designing multi-agent orchestrated solutions.\n Experience designing secure and scalable cross-platform AI solutions.\n Comprehensive knowledge of core Dynamics 365 products, Microsoft Power Platform, Microsoft Copilot Studio, Microsoft Foundry Tools, and Foundry Models. [...] Promoting and championing the adoption of AI technologies in the development lifecycle and across business units.\n Creating a cohesive application lifecycle management (ALM) strategy for agentic-first solutions.\n Creating a cohesive environment strategy for AI-powered solutions, with consideration for third-party AI solutions.\n Guiding organizations on their way to becoming AI-forward companies.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an agentic solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-business-solutions-architect (query 'Microsoft Azure AI Engineer Associate (AI-102) Implement an agentic solution advanced deep dive')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure",
+   "title": "Develop AI Agents on Azure - Training | Microsoft Learn",
+   "snippet": "This module provides engineers with the skills to begin building Microsoft Foundry Agent Service agents with Microsoft Agent Framework.\n\nLearn how to use the Microsoft Agent Framework SDK to develop your own AI agents that can collaborate for a multi-agent solution.\n\nLearn how to implement the A2A protocol to enable agent discovery, direct communication, and coordinated task execution across remote agents.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an agentic solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-02-18T00:00:00+00:00",
+   "word_count": 393,
+   "rerank_score": 0.5874941,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is the Microsoft Learn landing page for the learning path. It only lists module summaries (Foundry Agent Service, custom tools, MCP, Foundry IQ, multi-agent with Agent Framework) and teaches none of them directly. It is useful as a roadmap, but the content itself is thin."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Develop AI agents on Azure",
+    "At a glance",
+    "Prerequisites",
+    "Modules in this learning path"
+   ],
+   "excerpt": "Develop AI agents on Azure At a glance - Level - Skill - Product - Role Generative Artificial Intelligence (AI) is becoming more functional and accessible, and AI agents are a key component of this evolution. This learning path will help you understand the AI agents, including when to use them and how to build them, using Microsoft Foundry Agent Service and Microsoft Agent Framework. By the end of this learning path, you will have the skills needed to develop AI agents on Azure. Prerequisites Before starting this module, you should be familiar with fundamental AI concepts and services in Azure. Consider completing the Get started with artificial intelligence learning path first. Achievement Code Would you like to request an achievement code? Modules in this learning path Learn how to build, test, and deploy AI agents using Microsoft Foundry Agent Service through both the Azure portal and the Foundry Toolkit for Visual Studio Code. Built-in tools are useful, but they may not meet all your needs. In this module, learn how to extend the capabilities of your agent by integrating custom tools for your agent to use. Enable dynamic tool access for your Azure AI agents. Learn how to connect MCP-hosted tools and integrate them seamlessly into agent workflows. Learn how to connect AI agents with enterprise knowledge using Foundry IQ. You'll explore how Retrieval Augmented Generation (RAG) solves the knowledge problem for AI agents, discover how Foundry IQ provides a shared knowledge platform that multiple agents can access, improve"
+  },
+  {
+   "index": 19,
+   "url": "https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-samples",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/horizondb/ai/ai-samples",
+   "title": "AI and Agentic Use Cases and Sample Applications - Azure HorizonDB | Microsoft Learn",
+   "snippet": "5. Build each agent with its own tool set (search APIs, budget calculators, scheduling logic, graph queries).\n6. Point all agents at the same Azure HorizonDB instance so they coordinate through shared tables - one agent writes its findings, the next picks up exactly where the first left off.\n7. Orchestrate the agents in sequence or parallel using a multi-agent framework. [...] ### Personalized shopping (AgenticShop)\n\nTraditional search fails when a customer says \"a lightweight jacket for hiking in the rain.\" An agent can understand intent by using vector similarity, filter by availability and purchase history, and present ranked recommendations that improve with every interaction.\n\nTip\n\nTry the AgenticShop solution accelerator: a multi-agent e-commerce demo powered by LlamaIndex with observability and memory persistence.\n\nBuild with Azure HorizonDB: [...] 4. Build an agent with tools for graph traversal queries (AGE) and semantic skill matching (`pgvector`) so it can answer questions like \"Find engineers who have worked on payment systems and speak Japanese.\"\n5. Ingest employee profiles, project assignments, and skill assessments into the graph on a recurring basis.\n6. Expose the agent to hiring managers and leadership for talent search, team composition, and gap analysis.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Implement an agentic solution",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-11T00:00:00+00:00",
+   "word_count": 2392,
+   "rerank_score": 0.49113917,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a HorizonDB (PostgreSQL) use-case catalogue that talks about agents and multi-agent patterns only in passing. It doesn't teach Foundry Agent Service, function calling setup, or Semantic Kernel/AutoGen orchestration, and the bullet-level descriptions are thin for an advanced learner."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a HorizonDB (PostgreSQL) use-case catalogue that talks about agents and multi-agent patterns only in passing. It doesn't teach Foundry Agent Service, function calling setup, or Semantic Kernel/AutoGen orchestration, and the bullet-level descriptions are thin for an advanced learner."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Quick reference",
+    "Use cases",
+    "AI copilot for financial research",
+    "Fraud detection and compliance",
+    "Personalized shopping (AgenticShop)",
+    "Returns and cancellations analysis",
+    "Support ops commander",
+    "Customer churn prediction",
+    "Multi-agent trip planner",
+    "Legal research with GraphRAG",
+    "Skills and expertise mapper",
+    "Database development agent",
+    "Solution accelerators and samples"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Important The AI function guidance in this article uses the ai schema in the azure_ai extension version 2.5.6 or later. Pipeline builders use the ai.*_step() names. For earlier versions or existing azure_ai.* and azure_openai.create_embeddings() calls, see Migrate AI functions to the ai schema for version checks, API differences, upgrade steps, and the HorizonDB legacy reference. Azure HorizonDB combines relational, vector, graph, and document storage in a single engine, making it a natural foundation for AI-powered applications. Whether you're building semantic search, RAG copilots, multi-agent systems, or intelligent analytics, Azure HorizonDB provides the capabilities you need: vector search with pgvector and DiskANN, graph reasoning with Apache AGE, in-database AI functions through the azure_ai extension, Build AI apps and agents with orchestration frameworks, and Implement durable AI pipelines in Azure HorizonDB. This article is a starting point for exploring what you can build. Each use case highlights the problem, how an AI application or agent solves it, and which Azure HorizonDB features power the solution. For a comprehensive hub of app development resources, tutorials, and community content for PostgreSQL on Azure, visit the PostgreSQL Hub for Azure Developers. Quick reference | Industry | Use case | Key capabilities | |---|---|---| | Financial services | AI copilot for financial research | Hybrid search, semantic reranking, AI pipelines | | | Fraud detection & compliance | Knowledge graph,"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-agentic",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-agentic",
+   "rank": 1,
+   "final_score": 0.8276,
+   "score_parts": {
+    "rerank": 0.2026,
+    "relevance": 0.225,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure",
+   "url": "https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure",
+   "rank": 2,
+   "final_score": 0.6262,
+   "score_parts": {
+    "rerank": 0.1762,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 3 more resources (minimum 5)",
+  "objectives not covered: Orchestrate multiple agents with Semantic Kernel or AutoGen"
+ ],
+ "retrieval_errors": []
+}

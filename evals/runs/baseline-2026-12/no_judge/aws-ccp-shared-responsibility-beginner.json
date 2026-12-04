@@ -1,0 +1,2076 @@
+{
+ "case": "aws-ccp-shared-responsibility-beginner",
+ "variant": "no_judge",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "9a217f01-c70b-4d19-aafd-f26ff199f6f9",
+  "input": {
+   "certification_id": 101,
+   "certification_slug": "aws-certified-cloud-practitioner",
+   "certification_name": "AWS Certified Cloud Practitioner",
+   "exam_domain_id": 102,
+   "exam_domain_name": "Shared Responsibility Model",
+   "learning_objectives": [
+    "Tell what AWS secures from what the customer secures",
+    "Explain how responsibilities shift between EC2, RDS and Lambda"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "low",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:30:43.296828Z",
+  "finished_at": "2026-12-03T05:30:45.733659Z",
+  "queries": [
+   {
+    "text": "AWS shared responsibility model EC2 RDS Lambda for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "AWS security responsibilities customer versus AWS for beginners",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "how to determine who responsible AWS Lambda RDS security for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "common mistakes AWS shared responsibility model for beginners",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "AWS shared responsibility model hands on demo for beginners",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "AWS shared responsibility model documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 46,
+   "after_rerank": 15,
+   "after_fetch": 14,
+   "after_extract": 14,
+   "after_near_dup": 14,
+   "after_judge": 14,
+   "selected": 8
+  },
+  "rejections": {
+   "https://aws.amazon.com/compliance/shared-responsibility-model": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 46, score 0.660"
+   },
+   "https://www.youtube.com/watch?v=H4XcAcpfCA8": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://quizlet.com/908222235/shared-responsibility-model-questions-flash-cards": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 46, score 0.610"
+   },
+   "https://grasp.study/modules/aeca0737-1d1a-496c-83b2-13be0eca46ad/lessons/2380a4db-52a0-426f-af1f-64f88a48bb7a": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 46, score 0.592"
+   },
+   "https://podcasts.apple.com/br/podcast/the-shared-responsibility-boundary/id1836789493?i=1000724289806&l=en-GB": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 46, score 0.575"
+   },
+   "https://www.commvault.com/blogs/aws-shared-responsibility-model-what-you-need-to-know": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.tenable.com/blog/the-aws-shared-responsibility-model-everything-you-need-to-know": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.529; set full at 8"
+   },
+   "https://www.barracuda.com/support/glossary/aws-shared-security-model": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 46, score 0.651"
+   },
+   "https://www.cisecurity.org/insights/blog/meet-your-shared-security-responsibility-on-aws-with-cis": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.529; set full at 8"
+   },
+   "https://www.youtube.com/watch?v=o7Sd6-bGaog": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://snyk.io/blog/aws-shared-security-responsibility-model": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 46, score 0.669"
+   },
+   "https://explore.skillbuilder.aws/learn/course/155/aws-shared-responsibility-model": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 46, score 0.064"
+   },
+   "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 46, score 0.390"
+   },
+   "https://builder.aws.com/content/3MDQob1OYHZzwYcOcq3fIq7A7PY/who-patches-what-shared-responsibility-on-4-aws-services-ec2-rds-lambda-s3-for-clf-c02": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.531; already 2 from builder.aws.com"
+   },
+   "https://lumigo.io/aws-lambda-deployment/aws-lambda-security": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 46, score 0.656"
+   },
+   "https://medium.com/@cloud_tips/aws-lambda-security-best-practices-ac6cb3e23222": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 46, score 0.608"
+   },
+   "https://www.wiz.io/academy/cloud-security/aws-vulnerability-scanning": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 46, score 0.369"
+   },
+   "https://www.sysdig.com/blog/26-aws-security-best-practices": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 46, score 0.644"
+   },
+   "https://stackoverflow.com/questions/55090329/lambda-in-the-same-security-group-as-the-rds-database-is-there-a-security-issue": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 46, score 0.244"
+   },
+   "https://www.youtube.com/watch?v=L_zofnb-N5Q": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://builder.aws.com/content/3KhAxLFqh6rbkxdj4i1sqlR40XW/understanding-the-aws-shared-responsibility-model-who-secures-what-in-the-cloud": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.530; already 2 from builder.aws.com"
+   },
+   "https://www.jeeviacademy.com/common-mistakes-beginners-make-in-aws-and-how-to-avoid-them": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 46, score 0.304"
+   },
+   "https://cyberspacetechsolutions.com/blog/cloud-shared-responsibility-model": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 46, score 0.420"
+   },
+   "https://kfinancial.com/practical-control-considerations-under-the-aws-shared-responsibility-model": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 46, score 0.623"
+   },
+   "https://www.hackerone.com/blog/aws-shared-responsibility-model-3-areas-improvement-make-today-part-1": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 46, score 0.298"
+   },
+   "https://www.veeam.com/blog/aws-shared-responsibility-model.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.522; set full at 8"
+   },
+   "https://miaztechacademy.ng/shared-responsibility-model-explained-simply-a-beginners-guide-to-cloud-security": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 46, score 0.451"
+   },
+   "https://www.wiz.io/academy/cloud-security/shared-responsibility-model": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.530; set full at 8"
+   },
+   "https://medium.com/@bilal325/understanding-aws-shared-responsibility-model-a-comprehensive-guide-4dad1c90cc4": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 46, score 0.613"
+   },
+   "https://explore.skillbuilder.aws/learn/course/external/view/elearning/186/introduction-to-aws-security-token-services-sts%20?sc_channel=el": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 46, score 0.649"
+   },
+   "https://www.druva.com/blog/it-managers-uphold-your-duty-to-the-aws-shared-responsibility-model": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 46, score 0.520"
+   },
+   "https://www.youtube.com/watch?v=b0wN9mYLNpc": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://aws.amazon.com/getting-started/hands-on": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 46, score 0.111"
+   },
+   "https://aws.amazon.com/video/watch/82c6d91c1e4": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 46, score 0.052"
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-shared-responsibility.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 46, score 0.675"
+   },
+   "https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/shared-security-responsibility-model.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 46, score 0.638"
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/the-shared-responsibility-model.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 46, score 0.403"
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 46, score 0.609"
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/shared-responsibility-model-for-resiliency.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 46, score 0.499"
+   },
+   "https://aws.amazon.com/blogs/industries/applying-the-aws-shared-responsibility-model-to-your-gxp-solution": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 46, score 0.484"
+   },
+   "https://docs.aws.amazon.com/whitepapers/latest/introduction-devops-aws/shared-responsibility.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 46, score 0.632"
+   },
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-financial-services-guidance-australia/operational-resilience-aws-and-the-shared-responsibility-model.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 46, score 0.423"
+   }
+  },
+  "selected_urls": [
+   "https://docs.aws.amazon.com/workspaces-core/latest/pg/shared-model.html",
+   "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+   "https://tutorialsdojo.com/aws-shared-responsibility-model",
+   "https://chinsiang.dev/blog/aws-shared-responsibility-model",
+   "https://dev.to/aws-builders/understand-the-aws-shared-responsibility-model-4o9c",
+   "https://jhermesn.dev/easyreview/aif-c01/shared-responsibility",
+   "https://builder.aws.com/content/3MeDpzxuSNWiyHs6dIKRImOT3QM/the-aws-shared-responsibility-model-explained-simply",
+   "https://builder.aws.com/content/3LePreM3WNSjFnLazBuTZYvVZ1d/aws-shared-responsibility-model-explained-who-is-responsible-for-cloud-security"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "objectives not covered: Tell what AWS secures from what the customer secures; Explain how responsibilities shift between EC2, RDS and Lambda"
+  ],
+  "llm_input_tokens": 0,
+  "llm_output_tokens": 0,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.0,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://dev.to/aws-builders/understand-the-aws-shared-responsibility-model-4o9c",
+   "url_canonical": "https://dev.to/aws-builders/understand-the-aws-shared-responsibility-model-4o9c",
+   "title": "Understand the AWS Shared Responsibility Model - DEV Community",
+   "snippet": "### B. Amazon RDS\n\nRDS is a managed database service so AWS takes over more operational tasks.\n\nAWS handles: database engine patching/maintenance (service-dependent), backups features, underlying infrastructure  \n  \nCustomer handles: database access controls, network exposure, encryption settings, parameter choices, data, IAM\n\nYou don\u2019t manage the database host like you would on EC2, but you still control data security and access.\n\n### C. AWS Lambda [...] ### C. AWS Lambda\n\nLambda is serverless so no servers to manage.\n\nAWS handles: servers, OS, runtime infrastructure, scaling, availability of the service  \n  \nCustomer handles: function code, IAM permissions, secrets management, event/input validation, data protection\n\nYou focus on code + permissions + data, while AWS runs the platform.\n\n### Quick Comparison\n\n## \u2705 Quick Exam-Style Summary\n\n## Additional Resources\n\nShared Responsibility Model\n\n## Exam Guide: Cloud Practitioner (22 Part Series) [...] Your responsibility changes based on whether you\u2019re using IaaS, PaaS, or serverless/managed services.\n\n### A. Amazon EC2\n\nEC2 is closer to \u201cyou run a server,\u201d so you manage more.\n\nAWS handles: physical facilities, hardware, underlying infrastructure  \n  \nCustomer handles: guest OS patching, software installs, configuration, application security, data, IAM, network controls\n\nWith EC2, you are responsible for the operating system and above.\n\n### B. Amazon RDS",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "AWS shared responsibility model EC2 RDS Lambda for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-01-02T00:00:00+00:00",
+   "word_count": 696,
+   "rerank_score": 0.81979275,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "A New Dawn, A New Domain",
+    "\ud83c\udfaf What Is This Task Testing?",
+    "\ud83e\udde0 The AWS Shared Responsibility Model",
+    "1)\u2601\ufe0f AWS Responsibilities (Security OF the Cloud )",
+    "AWS typically handles:",
+    "2) \ud83e\uddd1\u200d\ud83d\udcbb Customer Responsibilities (Security IN the Cloud)",
+    "Customers typically handle:",
+    "3) \ud83e\udd1d Shared Responsibilities (Depends on Context)",
+    "4) \ud83d\udd04 How Responsibilities Shift by Service Type",
+    "A. Amazon EC2",
+    "B. Amazon RDS",
+    "C. AWS Lambda",
+    "Quick Comparison",
+    "\u2705 Quick Exam-Style Summary"
+   ],
+   "excerpt": "\ud83c\udf05 Exam Guide: Cloud Practitioner Domain 2: Security & Compliance \ud83d\udcd8Task Statement 2.1 A New Dawn, A New Domain New year, new you\u2026 and new domain on the exam. While you\u2019re setting goals like drink more water, AWS is setting goals like keep the cloud from catching fire. The catch: some security tasks are yours. Welcome to the AWS Shared Responsibility Model. \ud83c\udfaf What Is This Task Testing? You must understand: - The AWS shared responsibility model - The major components of the model - What AWS is responsible for - What the customer is responsible for - What is shared - How responsibilities shift depending on the service (e.g., Amazon EC2 vs Amazon RDS vs AWS Lambda) \ud83e\udde0 The AWS Shared Responsibility Model The simplest way to remember it: - AWS is responsible for security OF the cloud - Customers are responsible for security IN the cloud This model helps define who handles which security controls, reducing confusion and improving risk management. 1)\u2601\ufe0f AWS Responsibilities (Security OF the Cloud ) AWS is responsible for protecting the underlying infrastructure that runs AWS services. AWS typically handles: - Physical security: data centers, buildings, access controls, surveillance - Hardware and infrastructure: servers, storage, networking equipment - Virtualization layer: host OS/hypervisor for many services - Core networking: and foundational services that support the platform If it\u2019s about data centers, hardware, or the base cloud infrastructure, it\u2019s almost always AWS. 2) \ud83e\uddd1\ud83d\udcbb Customer Responsibilities (Security IN the Cloud) Customers are responsible for what they"
+  },
+  {
+   "index": 1,
+   "url": "https://chinsiang.dev/blog/aws-shared-responsibility-model",
+   "url_canonical": "https://chinsiang.dev/blog/aws-shared-responsibility-model",
+   "title": "AWS Shared Responsibility Model: What AWS and Customers Secure | Tan Chin Siang",
+   "snippet": "For the exam, start with the core distinction\u2014security of the cloud versus security in the cloud\u2014then adjust the boundary based on the service. EC2 leaves more platform management with the customer; RDS, S3, and Lambda abstract more infrastructure while retaining customer responsibility for secure configuration and data use. [...] | Service | AWS generally manages | Customer generally manages |\n---\n| Amazon EC2 | Physical infrastructure, host systems, and hypervisor | Guest OS, patches, applications, security groups, and data |\n| Amazon RDS | Underlying infrastructure, operating system, and managed database platform | Database users, schema, data, access, settings, and maintenance decisions | [...] RDS is a managed database service, so AWS manages more of the platform than it does for EC2. AWS operates the infrastructure, host systems, and managed database environment for supported configurations. The customer still controls the database as a service consumer.\n\nThe customer remains responsible for:",
+   "domain": "chinsiang.dev",
+   "source": "web_search",
+   "query": "AWS shared responsibility model EC2 RDS Lambda for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-08-19T00:00:00+00:00",
+   "word_count": 1552,
+   "rerank_score": 0.8312667,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Shared Responsibility Model: What AWS and Customers Secure",
+    "The sentence to remember",
+    "What AWS manages: security of the cloud",
+    "What the customer manages: security in the cloud",
+    "Responsibility changes by service",
+    "Example 1: Amazon EC2",
+    "Example 2: Amazon RDS",
+    "Example 3: Amazon S3",
+    "Example 4: AWS Lambda",
+    "Shared controls: both sides have a role",
+    "A practical website example",
+    "Exam-ready decision process",
+    "Conclusion"
+   ],
+   "excerpt": "AWS Cloud Practitioner Study Notes \u00b7 Part 6 AWS Shared Responsibility Model: What AWS and Customers Secure AWS Cloud Practitioner study notes explaining security of the cloud, security in the cloud, and how responsibility changes across EC2, RDS, S3, and Lambda. When an AWS security question asks, \u201cWho is responsible?\u201d, the correct answer usually depends on two things: what layer is being secured and which AWS service is being used. This is Part 6 of the AWS Cloud Practitioner Study Notes series. The previous part explained the benefits of AWS Global Infrastructure; this note explains how security responsibilities are divided across that infrastructure and the workload you run on it. The sentence to remember The AWS Shared Responsibility Model divides security into two areas: - AWS is responsible for security of the cloud. - The customer is responsible for security in the cloud. Security of the cloud means protecting the infrastructure that runs AWS services: facilities, hardware, networking, and the foundational software and virtualisation layers. Security in the cloud means protecting and configuring your workload, data, identities, applications, and service resources. This is a shared model, not a hand-off of all security work to AWS. AWS secures the platform, while the customer secures what they deploy and configure on that platform. The exact boundary changes with the service. What AWS manages: security of the cloud AWS protects the underlying infrastructure used to operate AWS services. This includes responsibilities such as: - Physical data centres and physical security - Power, cooling,"
+  },
+  {
+   "index": 2,
+   "url": "https://jhermesn.dev/easyreview/aif-c01/shared-responsibility",
+   "url_canonical": "https://jhermesn.dev/easyreview/aif-c01/shared-responsibility",
+   "title": "Shared responsibility model \u00b7 AIF-C01 \u00b7 Easy Review",
+   "snippet": "AWS is responsible for security of the cloud; EC2 is IaaS, so the customer manages the guest OS, installed software and security groups. Lambda applies managed",
+   "domain": "jhermesn.dev",
+   "source": "web_search",
+   "query": "AWS shared responsibility model EC2 RDS Lambda for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 1518,
+   "rerank_score": 0.8036831,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Security of and in the cloud",
+    "How it works",
+    "Exam cues",
+    "Remember",
+    "From the AWS docs (18)",
+    "Flashcards",
+    "All 17 cards as a list"
+   ],
+   "excerpt": "Security and compliance on AWS are shared. AWS is responsible for security of the cloud; the customer is responsible for security in the cloud, and how much that covers depends on the services chosen. Security of and in the cloud AWS and the customer share security and compliance. AWS secures the cloud itself: facilities, hardware, network, and the host software that runs the services. The customer secures what it builds in the cloud. The customer\u2019s part grows or shrinks with the services it chooses. How it works - Security of the cloud (AWS): physical security of data centers, hardware, networking, and the host operating system and virtualization layer. - Security in the cloud (customer): data, identity and access, and the configuration of whatever the customer controls. - The line moves with the service. The more AWS manages, the less the customer has to configure and patch. | Service | AWS manages | Customer manages | |---|---|---| | Amazon EC2 (IaaS) | Infrastructure up to the hypervisor | Guest OS and patches, installed software, security groups, data | | Amazon RDS | Infrastructure, OS and database engine patching | Data, access, network settings, encryption choices | | AWS Lambda | Infrastructure, OS and managed runtime updates | Function code, permissions, data | | Amazon S3, Amazon DynamoDB | Infrastructure, OS and platform | Data and encryption options, classification, IAM permissions | IT controls are split the same way: - Inherited: fully from AWS, such as physical and environmental controls. - Shared:"
+  },
+  {
+   "index": 3,
+   "url": "https://aws.amazon.com/compliance/shared-responsibility-model",
+   "url_canonical": "https://aws.amazon.com/compliance/shared-responsibility-model",
+   "title": "Shared Responsibility Model - Amazon Web Services (AWS)",
+   "snippet": "Amazon EC2 instance are responsible for management of the guest operating system (including updates and security patches), any application software or utilities installed by the customer on the instances, and the configuration of the AWS-provided firewall (called a security group) on each instance. For abstracted services, such as Amazon S3 and Amazon DynamoDB, AWS operates the infrastructure layer, the operating system, and platforms, and customers access the endpoints to store and retrieve [...] Customer responsibility will be determined by the AWS Cloud services that a customer selects. This determines the amount of configuration work the customer must perform as part of their security responsibilities. For example, a service such as Amazon Elastic Compute Cloud (Amazon EC2) is categorized as Infrastructure as a Service (IaaS) and, as such, requires the customer to perform all of the necessary security configuration and management tasks. Customers that deploy an Amazon EC2 instance [...] ### Inherited Controls\n\nControls which a customer fully inherits from AWS.\n\n### Shared Controls\n\nControls which apply to both the infrastructure layer and customer layers, but in completely separate contexts or perspectives. In a shared control, AWS provides the requirements for the infrastructure and the customer must provide their own control implementation within their use of AWS services. Examples include:\n\n### Customer Specific",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model EC2 RDS Lambda for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.66045773,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 46, score 0.660"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://www.youtube.com/watch?v=H4XcAcpfCA8",
+   "url_canonical": "https://youtube.com/watch?v=H4XcAcpfCA8",
+   "title": "AWS Shared Responsibility Model Explained (CLF-C02 Lesson 7)",
+   "snippet": "... AWS shared responsibility model explained: who protects what in the cloud, and how the line moves for EC2, RDS, Lambda and S3. AWS is",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model EC2 RDS Lambda for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://quizlet.com/908222235/shared-responsibility-model-questions-flash-cards",
+   "url_canonical": "https://quizlet.com/908222235/shared-responsibility-model-questions-flash-cards",
+   "title": "Shared responsibility model questions Flashcards | Quizlet",
+   "snippet": "B\n\nWhich tasks are customer responsibilities, according to the AWS shared responsibility model? (Choose two.)\n\nA) Patch or upgrade Amazon DynamoDB.\n\nB) Determine which Availability Zones to use for Amazon S3 buckets.\n\nC) Configure the AWS provided security group firewall.\n\nD) Select Amazon EC2 instances to run AWS Lambda on.\n\nE) Classify company assets in the AWS Cloud.\n\nA) Patch or upgrade Amazon DynamoDB.\n\nB) Determine which Availability Zones to use for Amazon S3 buckets. [...] # Shared responsibility model questions\n\nUnder the AWS shared responsibility model, which of the following is a customer responsibility?\n\nA) Installing operating system security patches for Amazon EC2 database instances\n\nB) Installing operating system patches for Amazon DynamoDB\n\nC) Installing operating system security patches for Amazon RDS database instances\n\nD) Installing security patches for the Xen and KVM hypervisors [...] C) Configure the AWS provided security group firewall.\n\nD) Select Amazon EC2 instances to run AWS Lambda on.\n\nE) Classify company assets in the AWS Cloud.\n\nC, E\n\nAccording to the AWS shared responsibility model, what are the controls that customers fully inherit from AWS? (Choose TWO)\n\nA) Awareness and Training.\n\nB) Resource Configuration Management.\n\nC) Data center security controls.\n\nD) Environmental controls.\n\nE) Communications controls.\n\nA) Awareness and Training.",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model EC2 RDS Lambda for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6097339,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 46, score 0.610"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+   "url_canonical": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+   "title": "Security in AWS Lambda - AWS Lambda",
+   "snippet": "This documentation helps you understand how to apply the shared responsibility model when using Lambda. The\nfollowing topics show you how to configure Lambda to meet your security and compliance objectives. You also learn how\nto use other AWS services that help you to monitor and secure your Lambda resources. Topics include\ncompliance validation,\ndata protection,\nidentity and access management,\ninterface VPC endpoints, and\nresilience. [...] Cloud security at AWS is the highest priority. As an AWS customer, you benefit from a data center and\nnetwork architecture that is built to meet the requirements of the most security-sensitive organizations.\n\nSecurity is a shared responsibility between AWS and you. The shared responsibility model describes this as security\nof the cloud and security in the cloud: [...] Security in the cloud \u2013 Your responsibility is determined by the\nAWS service that you use. You are also responsible for other factors including the sensitivity of your data,\nyour company's requirements, and applicable laws and regulations.",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model EC2 RDS Lambda for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 384,
+   "rerank_score": 0.6760432,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Security in AWS Lambda",
+    "Topics"
+   ],
+   "excerpt": "Security in AWS Lambda This chapter covers security, governance, and compliance for AWS Lambda. The data protection, compliance, resilience, and infrastructure security guidance applies to all Lambda compute types. Access control and encryption have compute-type-specific details: for Lambda Web Functions, see Lambda Web Function permissions, Lambda Web Function endpoint access control, and Encryption at rest for Web Functions; for Lambda MicroVMs, see Security and permissions. The remaining topics in this chapter describe Lambda Event Functions. Cloud security at AWS is the highest priority. As an AWS customer, you benefit from a data center and network architecture that is built to meet the requirements of the most security-sensitive organizations. Security is a shared responsibility between AWS and you. The shared responsibility model describes this as security of the cloud and security in the cloud: - Security of the cloud \u2013 AWS is responsible for protecting the infrastructure that runs AWS services in the AWS Cloud. AWS also provides you with services that you can use securely. Third-party auditors regularly test and verify the effectiveness of our security as part of the AWS compliance programs. To learn about the compliance programs that apply to AWS Lambda, see AWS services in Scope by Compliance Program. - Security in the cloud \u2013 Your responsibility is determined by the AWS service that you use. You are also responsible for other factors including the sensitivity of your data, your company's requirements, and applicable laws and regulations. This documentation helps you understand how to apply the shared"
+  },
+  {
+   "index": 7,
+   "url": "https://grasp.study/modules/aeca0737-1d1a-496c-83b2-13be0eca46ad/lessons/2380a4db-52a0-426f-af1f-64f88a48bb7a",
+   "url_canonical": "https://grasp.study/modules/aeca0737-1d1a-496c-83b2-13be0eca46ad/lessons/2380a4db-52a0-426f-af1f-64f88a48bb7a",
+   "title": "AWS Shared Responsibility Across EC2, Databases, and Serverless ...",
+   "snippet": "The AWS shared responsibility model is central to both the SAA-C03 exam and real architecture work. By the end, you should be able to assign responsibilities",
+   "domain": "grasp.study",
+   "source": "web_search",
+   "query": "AWS shared responsibility model EC2 RDS Lambda for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5923135,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 46, score 0.592"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://podcasts.apple.com/br/podcast/the-shared-responsibility-boundary/id1836789493?i=1000724289806&l=en-GB",
+   "url_canonical": "https://podcasts.apple.com/br/podcast/the-shared-responsibility-boundary/id1836789493?i=1000724289806&l=en-GB",
+   "title": "The Shared Responsibility Boundary - Apple Podcasts",
+   "snippet": "Examples involving Amazon EC2, Amazon RDS, Amazon S3, and AWS Lambda show how platform administration can shift without transferring ownership",
+   "domain": "podcasts.apple.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model EC2 RDS Lambda for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5752307,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 46, score 0.575"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://builder.aws.com/content/3MeDpzxuSNWiyHs6dIKRImOT3QM/the-aws-shared-responsibility-model-explained-simply",
+   "url_canonical": "https://builder.aws.com/content/3MeDpzxuSNWiyHs6dIKRImOT3QM/the-aws-shared-responsibility-model-explained-simply",
+   "title": "The AWS Shared Responsibility Model, Explained Simply",
+   "snippet": "A beginner-friendly explanation of the AWS Shared Responsibility Model, covering what AWS protects, what customers are responsible for, and how",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model EC2 RDS Lambda for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-26T00:00:00+00:00",
+   "word_count": 367,
+   "rerank_score": 0.7750779,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "The AWS Shared Responsibility Model, Explained Simply The AWS Shared Responsibility Model, Explained Simply A beginner-friendly explanation of the AWS Shared Responsibility Model, covering what AWS protects, what customers are responsible for, and how responsibilities differ across EC2, RDS, S3, and Lambda. Includes a simple real-world analogy and a quick exam tip to help Cloud Practitioner students remember the key concepts. I'm a student who like to explore systems deeply with love. Published Nov 26, 2026 Last modified Nov 26, 2026 1822 While preparing for the AWS Cloud Practitioner exam, one idea kept showing up everywhere: the Shared Responsibility Model. The name sounds heavy, but the idea is simple. The big idea AWS and you share the security job: AWS is responsible for security ofthe cloud. You are responsible for security inthe cloud. Think of an apartment building. The owner looks after the building itself: the walls, the main entrance, the lobby cameras. You look after your own apartment: you lock your door, decide who gets a key, and choose what to keep inside. What AWS looks after The physical data centers The servers, storage, and networking hardware The global infrastructure (Regions and Availability Zones) The software that runs the AWS services themselves What you look after Your data Who can access it (users, roles, and permissions in IAM) Settings you control, like security groups, bucket permissions, and encryption choices Your own applications and code Updates for the operating system on servers you manage yourself It changes depending on the"
+  },
+  {
+   "index": 10,
+   "url": "https://tutorialsdojo.com/aws-shared-responsibility-model",
+   "url_canonical": "https://tutorialsdojo.com/aws-shared-responsibility-model",
+   "title": "AWS Shared Responsibility Model",
+   "snippet": "AWS is responsible for the security \u201cof\u201d the cloud, while the customer is responsible for the security \u201cin\u201d the cloud. The distinction between \u201cof\u201d and \u201cin\u201d is significant because it defines the scope of responsibility for both AWS and the customer. The table below shows how AWS is in charge of securing the cloud infrastructure, while the customer is in charge of securing their usage and data within the cloud.\n\naws shared responsibility model [...] In a nutshell, AWS is responsible for securing the physical infrastructure that runs all of the services in the AWS Cloud, while the customer is responsible for the security of their own data processed and stored within the AWS infrastructure. Once you understand the AWS Shared Responsibility Model and how it applies to cloud operations in general, you can easily determine responsibility distribution based on your organization\u2019s specific use case. If you\u2019re not sure where to begin, there is a [...] However, one of the primary concerns when migrating a private infrastructure to a public cloud service provider is how the customer will manage their resources and ensure the integrity of the system and data. In AWS, security and compliance are shared responsibilities between the customer and AWS. This approach reduces the customer\u2019s operational burden while giving them the flexibility and control to focus more on deploying solutions that meet specific requirements.",
+   "domain": "tutorialsdojo.com",
+   "source": "web_search",
+   "query": "AWS security responsibilities customer versus AWS for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2023-04-10T00:00:00+00:00",
+   "word_count": 817,
+   "rerank_score": 0.7604555,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Shared Responsibility Model",
+    "Final Remarks"
+   ],
+   "excerpt": "Last updated on April 10, 2023 Cloud computing is changing the way businesses operate by providing scalable, pay-as-you-go infrastructure and services. The shared pool of configurable computing resources is made up of thousands of powerful physical servers located in data centers around the world and equipped with enterprise-grade processors capable of creating hundreds or even thousands of virtual machines for multiple customers. However, one of the primary concerns when migrating a private infrastructure to a public cloud service provider is how the customer will manage their resources and ensure the integrity of the system and data. In AWS, security and compliance are shared responsibilities between the customer and AWS. This approach reduces the customer\u2019s operational burden while giving them the flexibility and control to focus more on deploying solutions that meet specific requirements. AWS Shared Responsibility Model When using cloud services, it is important to understand the responsibilities of both the provider and the customer for the various components of the solution. The Shared Responsibility Model in Amazon Web Services outlines these responsibilities, specifying what AWS is responsible for and what the customer is responsible for. Additionally, it includes IT controls that are managed by either party or jointly, ensuring security and compliance throughout the cloud infrastructure. AWS is responsible for the security \u201cof\u201d the cloud, while the customer is responsible for the security \u201cin\u201d the cloud. The distinction between \u201cof\u201d and \u201cin\u201d is significant because it defines the scope of responsibility for both AWS and the customer. The table"
+  },
+  {
+   "index": 11,
+   "url": "https://builder.aws.com/content/3LePreM3WNSjFnLazBuTZYvVZ1d/aws-shared-responsibility-model-explained-who-is-responsible-for-cloud-security",
+   "url_canonical": "https://builder.aws.com/content/3LePreM3WNSjFnLazBuTZYvVZ1d/aws-shared-responsibility-model-explained-who-is-responsible-for-cloud-security",
+   "title": "AWS Shared Responsibility Model Explained: Who Is Responsible for Cloud Security? | AWS Builder Center",
+   "snippet": "The AWS Shared Responsibility Model explains how security and compliance responsibilities are divided between AWS and its customers.\n\nIn simple words,\n\nAWS is responsible for securing the cloud infrastructure, while customers are responsible for securing what they create and manage inside the cloud.\n\nThis model has two important parts:\n\n1. Security of the Cloud\n\n<!--THE END-->\n\n1. Security in the Cloud\n\nLet's understand both.\n\n## 2. Security of the Cloud \u2601\ufe0f\n\n### What Does It Mean? [...] Even though AWS provides secure infrastructure, customers must protect their own data, applications, operating systems, and configurations.\n\nFor example, imagine that I launch an Amazon EC2 instance to host my website.\n\nAWS provides and protects the underlying physical infrastructure, but I am responsible for configuring my instance properly, protecting my application, managing access, and keeping my software updated.\n\n### What Are Customers Responsible For? [...] The more AWS manages for a service, the less infrastructure management the customer generally needs to perform. However, customers always have important responsibilities for their data and access.\n\n## 7. What Happens If We Ignore the Shared Responsibility Model?\n\nUnderstanding this model is important because incorrect security configurations can create serious problems.\n\nHere are some examples:\n\n- Weak passwords: Unauthorized people may gain access to cloud accounts.\n\n<!--THE END-->",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "AWS security responsibilities customer versus AWS for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-11-05T00:00:00+00:00",
+   "word_count": 1561,
+   "rerank_score": 0.7500592,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Shared Responsibility Model Explained: Who Is Responsible for Cloud Security?",
+    "AWS Shared Responsibility Model Explained: Understanding Cloud Security \ud83d\udd10",
+    "1. What Is the AWS Shared Responsibility Model?",
+    "2. Security of the Cloud \u2601\ufe0f",
+    "What Does It Mean?",
+    "What Is AWS Responsible For?",
+    "3. Security in the Cloud \ud83d\udd12",
+    "What Does It Mean?",
+    "What Are Customers Responsible For?",
+    "4. AWS vs Customer Responsibilities: A Simple Comparison",
+    "5. A Real-Life Example: Understanding Shared Responsibility Through EC2",
+    "AWS Responsibilities",
+    "My Responsibilities",
+    "6. How Does Shared Responsibility Change with AWS Services?",
+    "Amazon EC2",
+    "Amazon S3",
+    "Amazon RDS",
+    "7. What Happens If We Ignore the Shared Responsibility Model?",
+    "8. Best Security Practices for AWS Beginners",
+    "9. What I Learned from the AWS Shared Responsibility Model",
+    "Conclusion"
+   ],
+   "excerpt": "AWS Shared Responsibility Model Explained: Who Is Responsible for Cloud Security? Understand how AWS and its customers share cloud security responsibilities. Learn the difference between security of the cloud and security in the cloud through simple explanations and real-world examples. AWS Shared Responsibility Model Explained: Understanding Cloud Security \ud83d\udd10 When I started learning about AWS and cloud computing, I came across an important question: If we store our data and run applications on AWS, who is responsible for keeping everything secure? Is AWS responsible for protecting everything, or do customers also have security responsibilities? While studying AWS Cloud Practitioner concepts, I learned about something called the AWS Shared Responsibility Model. This concept helped me understand that cloud security is not handled by AWS alone. Both AWS and its customers have different responsibilities to keep cloud environments secure. In this article, I will explain the AWS Shared Responsibility Model in simple words, with examples that helped me understand it better. 1. What Is the AWS Shared Responsibility Model? The AWS Shared Responsibility Model explains how security and compliance responsibilities are divided between AWS and its customers. In simple words, AWS is responsible for securing the cloud infrastructure, while customers are responsible for securing what they create and manage inside the cloud. This model has two important parts: - Security of the Cloud - Security in the Cloud Let's understand both. 2. Security of the Cloud \u2601\ufe0f What Does It Mean? Security of the Cloud refers to the responsibilities handled by AWS."
+  },
+  {
+   "index": 12,
+   "url": "https://www.commvault.com/blogs/aws-shared-responsibility-model-what-you-need-to-know",
+   "url_canonical": "https://commvault.com/blogs/aws-shared-responsibility-model-what-you-need-to-know",
+   "title": "AWS Shared Responsibility Model: What You Need to Know | Blog | Commvault",
+   "snippet": "Under this model, AWS is responsible for security of the cloud, while customers are responsible for security in the cloud. This means that AWS is responsible for the underlying infrastructure, such as data centers and networks, as well as managing access control to those resources. On the other hand, customers are responsible for securing their own applications and data within their AWS environment. [...] From a security standpoint, customers are responsible for securing their applications, data and credentials, as well as managing compliance requirements, while AWS is responsible for the security of its infrastructure. Amazon claims that its infrastructure is designed to be highly secure, and that it has implemented extensive controls to maintain this level of security\u2014such as physical and environmental controls, network and perimeter controls, and access controls. Additionally, AWS provides [...] AWS\u2019s Shared Responsibility Model outlines the division of responsibilities between AWS and its customers when it comes to security and compliance in the cloud. AWS manages the security of the cloud, meaning everything from the infrastructure to the physical facilities, while customers are responsible for securing their own data in the cloud and taking appropriate measures to meet specific compliance requirements. This model allows for a flexible approach to security that can be tailored to",
+   "domain": "commvault.com",
+   "source": "web_search",
+   "query": "AWS security responsibilities customer versus AWS for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7213709,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://www.tenable.com/blog/the-aws-shared-responsibility-model-everything-you-need-to-know",
+   "url_canonical": "https://tenable.com/blog/the-aws-shared-responsibility-model-everything-you-need-to-know",
+   "title": "The AWS Shared Responsibility Model: Everything You Need to Know - Blog | Tenable\u00ae",
+   "snippet": "Breaking that down, AWS is responsible for the host operating system, the virtualization layer and the physical security of the cloud servers. The customer is responsible for protecting the rest -- which is not a trivial amount of security ownership -- including network controls, configurations, IAM and customer data.\n\n  \nAWS shared responsibility model Source: [AWS]\n\n## AWS shared responsibility model challenges [...] ## What is the AWS shared responsibility model?\n\nThe AWS shared responsibility model is a framework by AWS that determines which cloud architecture components Amazon, as the cloud service provider (CSP), is responsible for securing, and which are the customer\u2019s responsibility to secure. As a rule of thumb, AWS is responsible for security of the cloud, and the customer is responsible for security in the cloud. [...] Contributing to the lack of clarity is that the level of security responsibility differs according to the kind of cloud service acquired: IaaS and PaaS require more security ownership by the customer, whereas SaaS requires the customer to do almost nothing.",
+   "domain": "tenable.com",
+   "source": "web_search",
+   "query": "AWS security responsibilities customer versus AWS for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2024-05-05T00:00:00+00:00",
+   "word_count": 1395,
+   "rerank_score": 0.72884524,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.529; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "What is the AWS shared responsibility model?",
+    "AWS shared responsibility model challenges",
+    "The risk of falling short on your AWS shared responsibility",
+    "Solutions for successful cloud security",
+    "Learn more"
+   ],
+   "excerpt": "What the shared responsibility model means, its many challenges & how to protect your cloud infrastructure. Many modern organizations are migrating their infrastructure and systems to the cloud. AWS, like other cloud providers, has a \u201cshared responsibility model\u201d that determines which cloud components AWS is responsible for securing and which are the customer\u2019s responsibility to secure. Let\u2019s take a look at what this model means, its many challenges and how organizations can better protect their cloud infrastructure and improve their cloud security posture. What is the AWS shared responsibility model? The AWS shared responsibility model is a framework by AWS that determines which cloud architecture components Amazon, as the cloud service provider (CSP), is responsible for securing, and which are the customer\u2019s responsibility to secure. As a rule of thumb, AWS is responsible for security of the cloud, and the customer is responsible for security in the cloud. Breaking that down, AWS is responsible for the host operating system, the virtualization layer and the physical security of the cloud servers. The customer is responsible for protecting the rest -- which is not a trivial amount of security ownership -- including network controls, configurations, IAM and customer data. AWS shared responsibility model [Source: AWS] AWS shared responsibility model challenges While structured and seemingly self-evident (i.e. everyone knows what is theirs to do security-wise), the shared responsibility model with AWS comes with considerable challenges. Lack of Clarity First and foremost, many cloud customers do not understand the model -- or are even"
+  },
+  {
+   "index": 14,
+   "url": "https://www.barracuda.com/support/glossary/aws-shared-security-model",
+   "url_canonical": "https://barracuda.com/support/glossary/aws-shared-security-model",
+   "title": "What is the Shared Security Model of AWS Security? | Barracuda Networks",
+   "snippet": "Patch management: AWS is responsible for patching and fixing flaws within the infrastructure, but customers are responsible for patching their guest OS and applications.\n Configuration management: AWS maintains the configuration of its infrastructure devices, but a customer is responsible for configuring their own guest operating systems, databases, and applications.\n Awareness & training: AWS trains AWS employees, but a customer must train their own employees. [...] In general, AWS considers itself responsible for the security of the cloud as a whole, while customers should maintain responsibility for the security of their specific instances. [...] ### Customer security responsibilities\n\nSecurity control responsibility on the customer side is determined by the AWS Cloud service they select. When a customer chooses any of Amazon's \u2018Infrastructure as a Service\u2019 (EC2, VPC, S3), the customer has perform all of the necessary security configuration and management tasks. This includes:",
+   "domain": "barracuda.com",
+   "source": "web_search",
+   "query": "AWS security responsibilities customer versus AWS for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.65146625,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 46, score 0.651"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://www.cisecurity.org/insights/blog/meet-your-shared-security-responsibility-on-aws-with-cis",
+   "url_canonical": "https://cisecurity.org/insights/blog/meet-your-shared-security-responsibility-on-aws-with-cis",
+   "title": "Meet Your Shared Security Responsibility on AWS with CIS",
+   "snippet": "## The AWS Shared Security Responsibility Model\n\nThe chart above shows that most of the AWS customer\u2019s accountability is for security within the cloud \u2014 like protecting the organization\u2019s data. Conversely, AWS is typically responsible for security of the cloud, including physical security of AWS infrastructure. [...] In Amazon Web Services (AWS), there\u2019s a shared security responsibility between AWS and the customer (you). Each AWS environment and service has different functions, and they also have different security needs. This shared responsibility model defines the division of responsibilities between the customer and AWS, and the grouping of these responsibilities by AWS environment/service. Conveniently, the chart below identifies where the responsibilities lie within different environments. [...] It\u2019s easier said than done to hold up the clients\u2019 end of the bargain with the shared responsibility model. No matter which AWS Cloud service is used, protection of the organization\u2019s data is always up to the organization itself. That\u2019s a big responsibility! According to Gartner, \u201cThrough 2025, at least 95% of cloud security failures will be the customer\u2019s fault.\u201d However, there are actions you can take to secure your cloud infrastructure with CIS resources.",
+   "domain": "cisecurity.org",
+   "source": "web_search",
+   "query": "AWS security responsibilities customer versus AWS for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2021-06-28T00:00:00+00:00",
+   "word_count": 643,
+   "rerank_score": 0.7316155,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.529; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Meet Your Shared Security Responsibility on AWS with CIS",
+    "The AWS Shared Security Responsibility Model",
+    "A Path to Cyber Hygiene in the Cloud",
+    "Secure Your Account on AWS Cloud",
+    "Secure Your VMs",
+    "CIS AWS Shared Responsibility Model Resource"
+   ],
+   "excerpt": "Meet Your Shared Security Responsibility on AWS with CIS Gartner forecasts that global public cloud end user spending will grow 23% in 2021. With the continuous increase in cloud computing, cloud security is more important than ever. In Amazon Web Services (AWS), there\u2019s a shared security responsibility between AWS and the customer (you). Each AWS environment and service has different functions, and they also have different security needs. This shared responsibility model defines the division of responsibilities between the customer and AWS, and the grouping of these responsibilities by AWS environment/service. Conveniently, the chart below identifies where the responsibilities lie within different environments. The AWS Shared Security Responsibility Model The chart above shows that most of the AWS customer\u2019s accountability is for security within the cloud \u2014 like protecting the organization\u2019s data. Conversely, AWS is typically responsible for security of the cloud, including physical security of AWS infrastructure. It\u2019s easier said than done to hold up the clients\u2019 end of the bargain with the shared responsibility model. No matter which AWS Cloud service is used, protection of the organization\u2019s data is always up to the organization itself. That\u2019s a big responsibility! According to Gartner, \u201cThrough 2025, at least 95% of cloud security failures will be the customer\u2019s fault.\u201d However, there are actions you can take to secure your cloud infrastructure with CIS resources. A Path to Cyber Hygiene in the Cloud Before diving into the details such as securely configuring encryption at rest for CloudTrail logs using AWS Key Management"
+  },
+  {
+   "index": 16,
+   "url": "https://aws.amazon.com/compliance/shared-responsibility-model",
+   "url_canonical": "https://aws.amazon.com/compliance/shared-responsibility-model",
+   "title": "Shared Responsibility Model - Amazon Web Services (AWS)",
+   "snippet": "Diagram illustrating the AWS shared responsibility model for security and compliance. The chart describes the division of security responsibilities between the customer (security 'in' the cloud: customer data, platform, applications, OS and firewall configuration, encryption, and traffic protection) and AWS (security 'of' the cloud: software, compute, storage, database, networking, hardware/infrastructure, regions, availability zones, edge locations). [...] Security and Compliance is a shared responsibility between AWS and the customer. This shared model can help relieve the customer\u2019s operational burden as AWS operates, manages and controls the components from the host operating system and virtualization layer down to the physical security of the facilities in which the service operates. The customer assumes responsibility and management of the guest operating system (including updates and security patches), other associated application software [...] Customer responsibility will be determined by the AWS Cloud services that a customer selects. This determines the amount of configuration work the customer must perform as part of their security responsibilities. For example, a service such as Amazon Elastic Compute Cloud (Amazon EC2) is categorized as Infrastructure as a Service (IaaS) and, as such, requires the customer to perform all of the necessary security configuration and management tasks. Customers that deploy an Amazon EC2 instance",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS security responsibilities customer versus AWS for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://aws.amazon.com/compliance/shared-responsibility-model (query 'AWS shared responsibility model EC2 RDS Lambda for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://www.youtube.com/watch?v=o7Sd6-bGaog",
+   "url_canonical": "https://youtube.com/watch?v=o7Sd6-bGaog",
+   "title": "AWS Shared Responsibility Model - Who Secures What in the Cloud?",
+   "snippet": "EC2 instance, you are responsible for patching the operating system. But for managed services like RDS, AWS handles the patching for you. You don't have to do it. You just have to uh tell them that what is the maintenance window that you prefer and it will run automatically for you. Second, application security. AWS provides the secure infrastructure but customer must build and configure their application securely. So both sides play a role over here. So it is providing physical security to [...] for securing the cloud itself while customers are responsible for securing what they put inside the cloud. By defining clear boundaries, the model eliminates confusion about who is accountable for what. This clarity prevents misunderstanding and avoids critical gap in the security. It's also essential for compliance. Many organization must meet strict industry standards like ISO, SOC or HIPPA. The shared responsibility framework helps align with those requirements. Finally, this model serves as [...] \ud83d\udc49 What you\u2019ll learn in this video:\n\u27a1\ufe0f Why security is a shared partnership between AWS & customers\n\u27a1\ufe0f AWS responsibilities: infrastructure, data centers, managed services\n\u27a1\ufe0f Customer responsibilities: data, IAM, network configs, encryption\n\u27a1\ufe0f Shared responsibilities: OS patching, monitoring, backup & recovery\n\u27a1\ufe0f Best practices: least privilege, MFA, encryption, monitoring",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS security responsibilities customer versus AWS for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://snyk.io/blog/aws-shared-security-responsibility-model",
+   "url_canonical": "https://snyk.io/blog/aws-shared-security-responsibility-model",
+   "title": "Demystifying the AWS shared security responsibility model | Snyk",
+   "snippet": "Most cloud providers use a shared security responsibility model, meaning they secure some areas of the environment but expect the customer to establish security controls in others. AWS is one of the many cloud providers that follow the concept of shared responsibility. Generally speaking, they split responsibility into two categories. AWS focuses on the security of the cloud, such as the infrastructure that runs all AWS services. The customer is responsible for the security in the cloud, such [...] AWS covers the responsibility for the security of the cloud, protecting infrastructure such as software, hardware, networks, databases, and physical facilities. They also maintain their cloud services with regular patch management, configuration management, and training courses. However, it\u2019s up to the customer to execute these updates and training programs.\n\n## Security in the cloud [...] The customer must own the responsibility for security in the cloud, including protecting customer data, implementing encryption across the environment, and enabling identity and access management (IAM) for platforms and applications.\n\nIt\u2019s also important to remember that every business\u2019s AWS environment is different, as each organization uses a combination of services that reflects their specific needs. So, each AWS customer must focus on tactics for securing their unique cloud environment.",
+   "domain": "snyk.io",
+   "source": "web_search",
+   "query": "AWS security responsibilities customer versus AWS for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6690754,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 46, score 0.669"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://explore.skillbuilder.aws/learn/course/155/aws-shared-responsibility-model",
+   "url_canonical": "https://explore.skillbuilder.aws/learn/course/155/aws-shared-responsibility-model",
+   "title": "AWS Skill Builder",
+   "snippet": "&lt;div style=\"text-align: center; padding: 20px; margin: 20px; background-color: #f8f8f8; border: 1px solid #ddd;\"&gt;&lt;h2&gt;JavaScript Required&lt;/h2&gt;&lt;p&gt;This application requires JavaScript to function properly. Please enable JavaScript in your browser settings to continue.&lt;/p&gt;&lt;/div&gt;",
+   "domain": "explore.skillbuilder.aws",
+   "source": "web_search",
+   "query": "AWS security responsibilities customer versus AWS for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "interactive",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.0637909,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 46, score 0.064"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://dev.to/aws-builders/understand-the-aws-shared-responsibility-model-4o9c",
+   "url_canonical": "https://dev.to/aws-builders/understand-the-aws-shared-responsibility-model-4o9c",
+   "title": "Understand the AWS Shared Responsibility Model - DEV Community",
+   "snippet": "### B. Amazon RDS\n\nRDS is a managed database service so AWS takes over more operational tasks.\n\nAWS handles: database engine patching/maintenance (service-dependent), backups features, underlying infrastructure  \n  \nCustomer handles: database access controls, network exposure, encryption settings, parameter choices, data, IAM\n\nYou don\u2019t manage the database host like you would on EC2, but you still control data security and access.\n\n### C. AWS Lambda [...] ### C. AWS Lambda\n\nLambda is serverless so no servers to manage.\n\nAWS handles: servers, OS, runtime infrastructure, scaling, availability of the service  \n  \nCustomer handles: function code, IAM permissions, secrets management, event/input validation, data protection\n\nYou focus on code + permissions + data, while AWS runs the platform.\n\n### Quick Comparison\n\n## \u2705 Quick Exam-Style Summary\n\n## Additional Resources\n\nShared Responsibility Model\n\n## Exam Guide: Cloud Practitioner (22 Part Series) [...] If it\u2019s about permissions, misconfiguration, data exposure, or application security, it\u2019s usually customer.\n\n## 3) \ud83e\udd1d Shared Responsibilities (Depends on Context)\n\nSome areas are shared because both AWS and the customer play a role.\n\nCommon shared areas:\n\nIf \u201cAWS provides the capability, customer must enable/configure it,\u201d that\u2019s usually shared.\n\n## 4) \ud83d\udd04 How Responsibilities Shift by Service Type",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "how to determine who responsible AWS Lambda RDS security for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://dev.to/aws-builders/understand-the-aws-shared-responsibility-model-4o9c (query 'AWS shared responsibility model EC2 RDS Lambda for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html",
+   "title": "Security in Amazon RDS - Amazon Relational Database Service",
+   "snippet": "Use AWS Identity and Access Management (IAM) policies to assign permissions that determine who is allowed\nto manage Amazon RDS\nresources. For example, you can use IAM to determine who is\nallowed to create, describe, modify, and delete DB instances\n, tag resources,\nor modify security groups. [...] Security in the cloud \u2013 Your responsibility\nis determined by the AWS service that you use. You are also responsible for other\nfactors including the sensitivity of your data, your organization's\nrequirements, and applicable laws and regulations. [...] Use the security features of your DB engine to control who can log in to the\ndatabases on a DB instance\n. These features work just as if the database\nwas on your local network.\n\n###### Note\n\nYou have to configure security only for your use cases. You don't have to configure\nsecurity access for processes that Amazon RDS manages. These include creating backups,\nreplicating data between a primary DB instance and a read replica, and other\nprocesses.",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "how to determine who responsible AWS Lambda RDS security for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3900581,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 46, score 0.390"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://builder.aws.com/content/3MDQob1OYHZzwYcOcq3fIq7A7PY/who-patches-what-shared-responsibility-on-4-aws-services-ec2-rds-lambda-s3-for-clf-c02",
+   "url_canonical": "https://builder.aws.com/content/3MDQob1OYHZzwYcOcq3fIq7A7PY/who-patches-what-shared-responsibility-on-4-aws-services-ec2-rds-lambda-s3-for-clf-c02",
+   "title": "Who patches what? Shared responsibility on 4 AWS services (EC2, RDS, Lambda, S3) for CLF-C02 | AWS Builder Center",
+   "snippet": "\"Security of the cloud vs security in the cloud\" is easy to memorize and easy to misapply. Shared responsibility questions are the ones I kept missing in my CLF-C02 practice. One select-two question in the free Official Practice Question Set on AWS Skill Builder asks which tasks belong to the customer. I picked \"patch the operating system that AWS Lambda functions use\" and skipped \"configure security groups for Amazon EC2 instances\". The official explanation: Lambda customers don't patch the [...] That matches the official practice explanation: AWS manages RDS engine patches, and the customer chooses the window.\n\n## 4. AWS Lambda: the runtime is patched for you, until it isn't\n\nThe Lambda runtimes page says Lambda curates and publishes security updates for all supported managed runtimes and container base images, and by default applies them automatically. Three caveats: [...] ## 7. What I'm taking into the exam\n\n- Managed is not \"no decisions\". RDS optional OS updates wait for you, and major engine upgrades are yours.\n\n<!--THE END-->\n\n- Serverless is not \"no patching\". Lambda patches the runtime, not your dependencies, and not after deprecation.\n\n<!--THE END-->\n\n- Always yours: security groups where they exist, IAM permissions, and choices about your data.\n\n<!--THE END-->",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "how to determine who responsible AWS Lambda RDS security for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1268,
+   "rerank_score": 0.7371019,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.531; already 2 from builder.aws.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Who patches what? Shared responsibility on 4 AWS services (EC2, RDS, Lambda, S3) for CLF-C02",
+    "1. The baseline: patching is a shared control",
+    "2. Amazon EC2: almost everything above the hypervisor is yours",
+    "3. Amazon RDS: AWS applies the patches, you mostly choose when",
+    "4. AWS Lambda: the runtime is patched for you, until it isn't",
+    "5. Amazon S3: no OS in sight, but the data decisions are yours",
+    "6. The whole thing in one table",
+    "7. What I'm taking into the exam",
+    "Your turn"
+   ],
+   "excerpt": "Who patches what? Shared responsibility on 4 AWS services (EC2, RDS, Lambda, S3) for CLF-C02 CLF-C02 Task 2.1 asks how responsibilities shift between services like Amazon RDS, AWS Lambda and Amazon EC2. I went through the official AWS docs and wrote down who actually patches the OS, the engine or runtime, and your code on EC2, RDS, Lambda and S3, plus the settings that quietly hand work back to you. One table, every claim linked. \"Security of the cloud vs security in the cloud\" is easy to memorize and easy to misapply. Shared responsibility questions are the ones I kept missing in my CLF-C02 practice. One select-two question in the free Official Practice Question Set on AWS Skill Builder asks which tasks belong to the customer. I picked \"patch the operating system that AWS Lambda functions use\" and skipped \"configure security groups for Amazon EC2 instances\". The official explanation: Lambda customers don't patch the OS, and EC2 security groups are the customer's job. The CLF-C02 exam guide (Domain 2) names this exact skill in Task 2.1: describing how AWS and customer responsibilities \"can shift, depending on the service used (for example, Amazon RDS, AWS Lambda, Amazon EC2)\". So I went back to the official docs and wrote down who applies which patch. 1. The baseline: patching is a shared control The AWS Shared Responsibility Model page says AWS operates, manages and controls the components from the host operating system and virtualization layer down to the physical security of the facilities."
+  },
+  {
+   "index": 23,
+   "url": "https://lumigo.io/aws-lambda-deployment/aws-lambda-security",
+   "url_canonical": "https://lumigo.io/aws-lambda-deployment/aws-lambda-security",
+   "title": "AWS Lambda Security - Lumigo",
+   "snippet": "There are several myths around Lambda and serverless architecture and the most common one is that whole security for these apps relies on AWS. But that is not correct. AWS follows the shared responsibility model where AWS manages the infrastructure, foundation services, and the operating system. And the customer is responsible for the security of the code, data being used by Lambda, IAM policies to access the Lambda service.\n\nShared responsibility model for Lambda diagram Image source: AWS [...] ## IAM Management for AWS Lambda\n\nIAM management in AWS typically handles users, groups, roles, and policies. For a new account by default, IAM users and roles don\u2019t have permission for Lambda resources. An IAM administrator must first create IAM policies that grant users and roles permission to perform specific API operations on the Lambda and other AWS services. The administrator must then attach those policies to the IAM users or groups that require those permissions. [...] AWS has already created many managed policies for the Lambda function. So to start quickly attach these policies to the users.\n Start with the least privileges rather than being too lenient initially and trying to tighten them later.\n For sensitive operations, enable multi-factor authentication (MFA).\n Use Policy conditions to enhance security. For example, allow a request to come only from a range of IP addresses or allow a request to come only within a specified date or time range.",
+   "domain": "lumigo.io",
+   "source": "web_search",
+   "query": "how to determine who responsible AWS Lambda RDS security for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6562404,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 46, score 0.656"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://medium.com/@cloud_tips/aws-lambda-security-best-practices-ac6cb3e23222",
+   "url_canonical": "https://medium.com/@cloud_tips/aws-lambda-security-best-practices-ac6cb3e23222",
+   "title": "AWS Lambda Security Best Practices",
+   "snippet": "AWS manages the operating system and the application platform of AWS Lambda. You are responsible for the security of your code and identity and access management to the Lambda service.\n\nPress enter or click to view image in full size\n\nImage 4\n\nShared Responsibility in AWS Lambda. Source: AWS\n\nQuick Tips [...] Ah yes- the shared responsibility model \u2014 you\u2019re probably sick of hearing of it by now! The shared responsibility model is a foundational element of the AWS security model. It helps ensure that customers are responsible for the security of their applications and data, while AWS is responsible for the security of the underlying cloud infrastructure. The shared responsibility model also helps to ensure that customers can trust the security of the AWS cloud. [...] To avoid this, you should clean up the temporary directory after every successful function execution. This can be done by adding a cleanup step to your function\u2019s code.\n\nUse IAM!\n\nYou can also use IAM roles to help secure your Lambda functions. IAM roles allow you to specify which AWS resources a Lambda function can access. You can also use IAM roles to help restrict which users can invoke your Lambda functions.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "how to determine who responsible AWS Lambda RDS security for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6083387,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 46, score 0.608"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://www.wiz.io/academy/cloud-security/aws-vulnerability-scanning",
+   "url_canonical": "https://wiz.io/academy/cloud-security/aws-vulnerability-scanning",
+   "title": "What Is AWS Vulnerability Scanning? Definition and Process | Wiz",
+   "snippet": "EC2 (IaaS): You manage OS patching, security groups, and application vulnerabilities.\n RDS/Lambda (Managed Services): AWS handles the underlying infrastructure and engine patching, while you manage database access controls, encryption settings, and secure configurations for RDS. [...] AWS is responsible for securing the cloud infrastructure, including the hypervisor, physical security, and managed service components. You are responsible for securing the operating system, applications, data, network configuration, and identity management. [...] Lambda function scanning identifies vulnerable libraries, hardcoded secrets in environment variables, and over-privileged IAM execution roles. Integrating these findings with AWS Security Hub provides a centralized view of your security posture. Automated remediation workflows help you fix issues faster by connecting scanners directly to your ticketing systems.\n\n## Advanced vulnerability prioritization techniques",
+   "domain": "wiz.io",
+   "source": "web_search",
+   "query": "how to determine who responsible AWS Lambda RDS security for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36881536,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 46, score 0.369"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://www.sysdig.com/blog/26-aws-security-best-practices",
+   "url_canonical": "https://sysdig.com/blog/26-aws-security-best-practices",
+   "title": "26 AWS security best practices to adopt in production | Sysdig",
+   "snippet": "Make sure MFA is activated and strong passwords are enforced for all of these accounts.\n\nYou\u2019re nearly set to implement AWS security best practices, but before you proceed, let\u2019s take a moment to understand the AWS Shared Responsibility Model. This model clarifies what security tasks AWS handles and what you, as the customer, are responsible for. It\u2019s crucial to know this distinction as you move forward with securing your AWS environment.\n\n## AWS shared responsibility model [...] Security and compliance are a shared responsibility between AWS and the customer. AWS manages and controls the infrastructure, including the host operating system, virtualization layer, and physical security of the data centers.\n\nAs the customer, you are responsible for managing the guest operating system (including updates and security patches), the associated application software, and the configuration of AWS security features, such as security groups and firewalls. [...] Now let\u2019s walk through service by service.\n\n### 1.- Do not allow full \u201c\\\u201d administrative privileges on IAM policies \ud83d\udfe5\n\nIf you want to detect the use of full administrative privileges with Sysdig Secure, here is a Custom Control you can define using the Terraform Sysdig Provider:\n\n### 2.- Do not attach IAM policies to users \ud83d\udfe9\n\nBy default, IAM users, groups, and roles have no access to AWS resources.",
+   "domain": "sysdig.com",
+   "source": "web_search",
+   "query": "how to determine who responsible AWS Lambda RDS security for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.644248,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 46, score 0.644"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://quizlet.com/908222235/shared-responsibility-model-questions-flash-cards",
+   "url_canonical": "https://quizlet.com/908222235/shared-responsibility-model-questions-flash-cards",
+   "title": "Shared responsibility model questions Flashcards | Quizlet",
+   "snippet": "B) Resource Configuration Management.\n\nC) Data center security controls.\n\nD) Environmental controls.\n\nE) Communications controls.\n\nC, D\n\nWho is responsible for patching the guest operating system for Amazon RDS?\n\nA) AWS Support\n\nB) The AWS Product team\n\nC) The customer Database Administrator\n\nD) Managed partners\n\nA) AWS Support\n\nB) The AWS Product team\n\nC) The customer Database Administrator\n\nD) Managed partners\n\nC [...] E) Physical security of data centers.\n\nB, D\n\nAccording to the AWS shared responsibility model, what is the sole responsibility of AWS?\n\nCorrect answer:\n\nA) Edge location management\n\nB) Patch management\n\nC) Client-side data\n\nD) Application security\n\nCorrect answer:\n\nA) Edge location management\n\nB) Patch management\n\nC) Client-side data\n\nD) Application security\n\nA\n\nWhich controls are shared under the AWS shared responsibility model?\n\nA) Patching of Amazon RDS [...] # Shared responsibility model questions\n\nUnder the AWS shared responsibility model, which of the following is a customer responsibility?\n\nA) Installing operating system security patches for Amazon EC2 database instances\n\nB) Installing operating system patches for Amazon DynamoDB\n\nC) Installing operating system security patches for Amazon RDS database instances\n\nD) Installing security patches for the Xen and KVM hypervisors",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "how to determine who responsible AWS Lambda RDS security for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://quizlet.com/908222235/shared-responsibility-model-questions-flash-cards (query 'AWS shared responsibility model EC2 RDS Lambda for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://stackoverflow.com/questions/55090329/lambda-in-the-same-security-group-as-the-rds-database-is-there-a-security-issue",
+   "url_canonical": "https://stackoverflow.com/questions/55090329/lambda-in-the-same-security-group-as-the-rds-database-is-there-a-security-issue",
+   "title": "Lambda in the same security group as the RDS database",
+   "snippet": "I want to allow a lambda to access a RDS database. What I've done: put the lambda in the database's VPC, i.e. in the same security group and subnets",
+   "domain": "stackoverflow.com",
+   "source": "web_search",
+   "query": "how to determine who responsible AWS Lambda RDS security for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.24402998,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 46, score 0.244"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://www.youtube.com/watch?v=L_zofnb-N5Q",
+   "url_canonical": "https://youtube.com/watch?v=L_zofnb-N5Q",
+   "title": "AWS Cloud Quest - Lambda Security",
+   "snippet": "Deploy an AWS Lambda function within a custom VPC that allows secure access to Amazon RDS and S3. Contents: 00:00 - Intro 03:46 - Practice",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "how to determine who responsible AWS Lambda RDS security for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://builder.aws.com/content/3KhAxLFqh6rbkxdj4i1sqlR40XW/understanding-the-aws-shared-responsibility-model-who-secures-what-in-the-cloud",
+   "url_canonical": "https://builder.aws.com/content/3KhAxLFqh6rbkxdj4i1sqlR40XW/understanding-the-aws-shared-responsibility-model-who-secures-what-in-the-cloud",
+   "title": "Understanding the AWS Shared Responsibility Model: Who Secures What in the Cloud? | AWS Builder Center",
+   "snippet": "Understanding the theory is useful, but recognizing common implementation mistakes is equally important.\n\nMistake 1: Assuming AWS automatically secures every application\n\nAWS secures its infrastructure, but vulnerabilities in customer-developed application code remain the customer's responsibility.\n\nMistake 2: Granting excessive IAM permissions\n\nAdministrator-level permissions should not be assigned to users and workloads that only require limited access. [...] Mistake 3: Exposing unnecessary network ports\n\nSecurity groups should permit only the inbound traffic required by the workload.\n\nMistake 4: Ignoring application and operating system updates\n\nCustomers operating self-managed EC2 instances must establish appropriate vulnerability and patch-management processes.\n\nMistake 5: Assuming all security logs are enabled automatically\n\nSome logging capabilities require additional configuration, and certain data collection options can introduce costs. [...] One of the most common misconceptions among cloud beginners is that once an application is deployed on Amazon Web Services (AWS), AWS becomes responsible for securing everything.\n\nIn reality, cloud security requires collaboration between the cloud provider and its customers.\n\nAWS addresses this through the\n\nShared Responsibility Model, a security framework that defines which responsibilities belong to AWS and which remain with the customer.",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "common mistakes AWS shared responsibility model for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2026-10-14T00:00:00+00:00",
+   "word_count": 2069,
+   "rerank_score": 0.7334523,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.530; already 2 from builder.aws.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Understanding the AWS Shared Responsibility Model: Who Secures What in the Cloud?",
+    "Introduction",
+    "1. What Is the AWS Shared Responsibility Model?",
+    "2. AWS Responsibilities: Security OF the Cloud",
+    "3. Customer Responsibilities: Security IN the Cloud",
+    "4. Practical Example 1: Securing an Amazon EC2 Instance",
+    "Scenario: An exposed SSH port",
+    "A more secure approach",
+    "5. Practical Example 2: Protecting Data in Amazon S3",
+    "Scenario: Excessive bucket permissions",
+    "Recommended security controls",
+    "6. Practical Example 3: IAM and the Principle of Least Privilege",
+    "Example IAM policy",
+    "7. How Security Responsibilities Change Across AWS Services",
+    "8. Monitoring and Auditing Security in AWS",
+    "Example: Investigating an IAM policy change",
+    "9. Common Shared Responsibility Mistakes",
+    "10. A Practical Security Checklist",
+    "Conclusion",
+    "References"
+   ],
+   "excerpt": "Understanding the AWS Shared Responsibility Model: Who Secures What in the Cloud? Cloud security explained through practical examples using Amazon EC2, Amazon S3, IAM, and AWS CloudTrail. Introduction Moving applications to the cloud changes how organizations manage infrastructure, but it does not eliminate their security responsibilities. One of the most common misconceptions among cloud beginners is that once an application is deployed on Amazon Web Services (AWS), AWS becomes responsible for securing everything. In reality, cloud security requires collaboration between the cloud provider and its customers. AWS addresses this through the Shared Responsibility Model, a security framework that defines which responsibilities belong to AWS and which remain with the customer. Understanding this model is essential for developers, cloud engineers, and cybersecurity professionals because even a highly secure cloud infrastructure can become vulnerable through incorrect configurations. In this article, we will explore how the AWS Shared Responsibility Model works, examine practical examples, and discuss how organizations can strengthen their security posture. 1. What Is the AWS Shared Responsibility Model? The AWS Shared Responsibility Model divides security responsibilities into two main categories: - Security OF the Cloud: The responsibility of AWS. - Security IN the Cloud: The responsibility of the customer. AWS protects the infrastructure that operates its cloud services, while customers are responsible for securely configuring and using the services they deploy. For example, AWS secures the physical servers running Amazon EC2 instances. However, customers must ensure that their EC2 instances use appropriate security groups, operating system patches, and access permissions."
+  },
+  {
+   "index": 31,
+   "url": "https://www.jeeviacademy.com/common-mistakes-beginners-make-in-aws-and-how-to-avoid-them",
+   "url_canonical": "https://jeeviacademy.com/common-mistakes-beginners-make-in-aws-and-how-to-avoid-them",
+   "title": "Common Mistakes Beginners Make in AWS (and How to Avoid ...",
+   "snippet": "Security is a shared responsibility in AWS, but beginners often assume AWS handles everything. What goes wrong: Leaving S3 buckets public; Not enabling",
+   "domain": "jeeviacademy.com",
+   "source": "web_search",
+   "query": "common mistakes AWS shared responsibility model for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3040835,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 46, score 0.304"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://cyberspacetechsolutions.com/blog/cloud-shared-responsibility-model",
+   "url_canonical": "https://cyberspacetechsolutions.com/blog/cloud-shared-responsibility-model",
+   "title": "The Cloud Shared Responsibility Model Explained",
+   "snippet": "Common Mistakes \u00b7 Assuming the provider backs up and protects your data by default \u00b7 Leaving storage buckets or databases open to the internet \u00b7 Using over-",
+   "domain": "cyberspacetechsolutions.com",
+   "source": "web_search",
+   "query": "common mistakes AWS shared responsibility model for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42048118,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 46, score 0.420"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://www.commvault.com/blogs/aws-shared-responsibility-model-what-you-need-to-know",
+   "url_canonical": "https://commvault.com/blogs/aws-shared-responsibility-model-what-you-need-to-know",
+   "title": "AWS Shared Responsibility Model: What You Need to Know | Blog | Commvault",
+   "snippet": "While the AWS Shared Responsibility Model provides a clear framework for dividing responsibilities between customers and service providers, some challenges can arise. These challenges can include understanding who has responsibility for particular elements of security, managing user access controls, and ensuring that compliance regulations are met. In this section, we\u2019ll explore some common challenges faced by organizations when implementing the Shared Responsibility Model and offer suggestions [...] In conclusion, while the AWS Shared Responsibility Model provides an excellent framework for dividing up responsibilities between providers and customers, challenges can arise when implementing it in practice. These challenges commonly include issues around compliance regulations, user access controls, and implementation of appropriate security policies. By leveraging existing AWS tools like Identity and Access Management (IAM), carefully defining areas of responsibility, and following best [...] Yes, there are common misconceptions about the AWS shared responsibility model. One of the most widespread is that customers tend to believe that once they move to the cloud, all security responsibilities shift entirely to AWS. However, this is not true, and it is important for businesses to understand how the responsibility is shared when using AWS.",
+   "domain": "commvault.com",
+   "source": "web_search",
+   "query": "common mistakes AWS shared responsibility model for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.commvault.com/blogs/aws-shared-responsibility-model-what-you-need-to-know (query 'AWS security responsibilities customer versus AWS for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://tutorialsdojo.com/aws-shared-responsibility-model",
+   "url_canonical": "https://tutorialsdojo.com/aws-shared-responsibility-model",
+   "title": "AWS Shared Responsibility Model",
+   "snippet": "AWS is responsible for the security \u201cof\u201d the cloud, while the customer is responsible for the security \u201cin\u201d the cloud. The distinction between \u201cof\u201d and \u201cin\u201d is significant because it defines the scope of responsibility for both AWS and the customer. The table below shows how AWS is in charge of securing the cloud infrastructure, while the customer is in charge of securing their usage and data within the cloud.\n\naws shared responsibility model [...] - Security \u201cin\u201d the Cloud \u2013 the customer is responsible for configuring the AWS-provided security group and virtual firewall, as well as managing the guest OS and related applications. Take note that the level of responsibility for cloud security and maintenance varies depending on the type of service used by the customer, such as Infrastructure as a Service (IaaS) or abstracted services. For example, Amazon EC2 is classified as IaaS, which means you must perform all the necessary security [...] necessary security configuration and management tasks. However, for abstracted services such as Amazon S3 and DynamoDB, AWS handles almost everything from the infrastructure layer, and you are only responsible for managing the data, classifying their assets, and applying the fine-grained permissions using IAM tools to meet the compliance requirements.",
+   "domain": "tutorialsdojo.com",
+   "source": "web_search",
+   "query": "common mistakes AWS shared responsibility model for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://tutorialsdojo.com/aws-shared-responsibility-model (query 'AWS security responsibilities customer versus AWS for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://kfinancial.com/practical-control-considerations-under-the-aws-shared-responsibility-model",
+   "url_canonical": "https://kfinancial.com/practical-control-considerations-under-the-aws-shared-responsibility-model",
+   "title": "Practical Control Considerations under the AWS Shared Responsibility Model - kfinancial.com",
+   "snippet": "- Patch Management \u2013 AWS is responsible for patching and fixing flaws within the infrastructure, but customers are responsible for patching their guest OS and applications.\n- Configuration Management \u2013 AWS maintains the configuration of its infrastructure devices, but a customer is responsible for configuring their own guest operating systems, databases, and applications. [...] This shared responsibility correlates to the necessary IT controls, which are either inherited from AWS (i.e., 100% owned by AWS), shared between the customer and AWS or customer owned. Physical and environmental controls are inherited from (owned by) AWS. On the other end of the spectrum, customer specific controls are solely the responsibility of the customer based on the application(s) they are deploying within AWS services. Examples of customer-owned controls include security zones and [...] The shared model is designed to relieve customer\u2019s operational burden as AWS operates, manages and controls the components from the host operating system and virtualization layer down to the physical security of the facilities in which the service operates. The customer assumes responsibility and management of the guest operating system (including updates and security patches), other associated application software as well as the configuration of the AWS provided security group firewall. This",
+   "domain": "kfinancial.com",
+   "source": "web_search",
+   "query": "common mistakes AWS shared responsibility model for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.62330866,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 46, score 0.623"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://www.hackerone.com/blog/aws-shared-responsibility-model-3-areas-improvement-make-today-part-1",
+   "url_canonical": "https://hackerone.com/blog/aws-shared-responsibility-model-3-areas-improvement-make-today-part-1",
+   "title": "The AWS Shared Responsibility Model: 3 Areas of Improvement to ...",
+   "snippet": "... common mistakes with firewall configuration, and proper logging and monitoring within AWS. In this post, we'll cover how to keep your",
+   "domain": "hackerone.com",
+   "source": "web_search",
+   "query": "common mistakes AWS shared responsibility model for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29834872,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 46, score 0.298"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://www.veeam.com/blog/aws-shared-responsibility-model.html",
+   "url_canonical": "https://veeam.com/blog/aws-shared-responsibility-model.html",
+   "title": "AWS Shared Responsibility: Best Practices for Cloud Security",
+   "snippet": "Don\u2019t forget that there are also shared responsibilities between the customer and AWS. As covered above, configuration and patch management are covered by both, but at different levels. This is also the case for awareness and training on tools \u2013 you must train your staff to work with AWS properly.\n\n## Impact of Service Types on Responsibility Model [...] The AWS Shared Responsibility Model defines the distribution of security and compliance responsibilities between you (the customer) and AWS. The basics can be broken down as:\n\n- AWS is responsible for the security of the cloud, i.e. the infrastructure that runs AWS Cloud services like hardware, software, networking, etc.\n- The customer is responsible for security in the cloud, e.g. operating systems, applications, network configurations and data. [...] As the customer, you will oversee protecting your own data in the AWS cloud. You will also be responsible for configuring things like Identity and Access Management, patching of your operating system, and more. The chart below highlights exactly what else you\u2019re responsible for in the cloud. As for AWS, it is their responsibility to ensure that the underlying infrastructure for it\u2019s service offerings are updated, available, and patched. AWS will also adhere to the environmental standards tied",
+   "domain": "veeam.com",
+   "source": "web_search",
+   "query": "common mistakes AWS shared responsibility model for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2024-08-07T00:00:00+00:00",
+   "word_count": 1168,
+   "rerank_score": 0.7055624,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.522; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Impact of Service Types on Responsibility Model",
+    "Resilience and Well-Architected Framework in AWS",
+    "Key Considerations for AWS Backup and Recovery",
+    "Multi-Account Protection",
+    "Cost Awareness",
+    "Adaptability to Workload Changes",
+    "How Veeam Can Help"
+   ],
+   "excerpt": "It goes without saying that the adoption of AWS \u2013 specifically for running production workloads \u2013 continues to build with unprecedented momentum. Some of you may refer to this acceleration as \u201ccloud-first,\u201d and you\u2019re all likely somewhere along this journey, from the early stages of planning and experimenting, to deploying new apps or migrating your on-prem data centers. This all makes sense \u2013 the value of the cloud is clear. It can be relatively easy to make the cloud work for you, helping transform the business for the better, from decreased costs, higher availability, or global reach. However, the cloud certainly doesn\u2019t come without its fair share of challenges, and one of those challenges can be determining what is your responsibility and that of AWS. Although AWS can take care of the underlying infrastructure, among other things, it is YOUR responsibility to secure what\u2019s in your cloud. In this blog, we will discuss the user\u2019s responsibility in the AWS cloud and the best practices of AWS Backup while keeping the shared responsibility model in mind. The AWS Shared Responsibility Model defines the distribution of security and compliance responsibilities between you (the customer) and AWS. The basics can be broken down as: - AWS is responsible for the security of the cloud, i.e. the infrastructure that runs AWS Cloud services like hardware, software, networking, etc. - The customer is responsible for security in the cloud, e.g. operating systems, applications, network configurations and data. As the customer, you will oversee protecting your"
+  },
+  {
+   "index": 38,
+   "url": "https://miaztechacademy.ng/shared-responsibility-model-explained-simply-a-beginners-guide-to-cloud-security",
+   "url_canonical": "https://miaztechacademy.ng/shared-responsibility-model-explained-simply-a-beginners-guide-to-cloud-security",
+   "title": "Shared Responsibility Model Explained Simply: A Beginner's Guide ...",
+   "snippet": "Common Mistakes Beginners Make. If you're new to cloud computing, there are several mistakes you should avoid. Mistake 1: Thinking the Cloud Means Someone",
+   "domain": "miaztechacademy.ng",
+   "source": "web_search",
+   "query": "common mistakes AWS shared responsibility model for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.45057756,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 46, score 0.451"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://aws.amazon.com/compliance/shared-responsibility-model",
+   "url_canonical": "https://aws.amazon.com/compliance/shared-responsibility-model",
+   "title": "Shared Responsibility Model - Amazon Web Services (AWS)",
+   "snippet": "Amazon EC2 instance are responsible for management of the guest operating system (including updates and security patches), any application software or utilities installed by the customer on the instances, and the configuration of the AWS-provided firewall (called a security group) on each instance. For abstracted services, such as Amazon S3 and Amazon DynamoDB, AWS operates the infrastructure layer, the operating system, and platforms, and customers access the endpoints to store and retrieve [...] The following exercises can help customers in determining the distribution of responsibility based on specific use case:\n\n### Get started\n\n#### Consider\n\nConsider employing the AWS Cloud Adoption Framework (CAF) and Well-Architected best practices to plan and execute your digital transformation at scale.\n\n#### Review\n\nReview the security functionality and configuration options of individual AWS services within the security chapters of AWS service documentation.\n\n#### Determine [...] Customer responsibility will be determined by the AWS Cloud services that a customer selects. This determines the amount of configuration work the customer must perform as part of their security responsibilities. For example, a service such as Amazon Elastic Compute Cloud (Amazon EC2) is categorized as Infrastructure as a Service (IaaS) and, as such, requires the customer to perform all of the necessary security configuration and management tasks. Customers that deploy an Amazon EC2 instance",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "common mistakes AWS shared responsibility model for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://aws.amazon.com/compliance/shared-responsibility-model (query 'AWS shared responsibility model EC2 RDS Lambda for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://www.wiz.io/academy/cloud-security/shared-responsibility-model",
+   "url_canonical": "https://wiz.io/academy/cloud-security/shared-responsibility-model",
+   "title": "The Shared Responsibility Model Explained w/Examples | Wiz",
+   "snippet": "operating system, middleware, runtime, applications, configurations, user access, and data. For instance, in AWS EC2 deployments, Amazon ensures hypervisor security and infrastructure uptime. However, configuring firewall rules, installing patches, and enforcing identity and access management (IAM) policies remain the customer's responsibility. Platform as a Service PaaS environments shift more responsibility to the CSP, including managing and securing infrastructure, operating systems, [...] code execution. For example, a team might use AWS Lambda to process uploaded images. The cloud provider automatically patches and scales the runtime\u2014but the team must restrict the function\u2019s IAM role, encrypt environment variables, and validate file inputs to prevent unauthorized access or code execution. Multi-cloud and hybrid environments In hybrid or multi-cloud deployments, customers spread workloads across various service types and cloud providers. This expansion introduces significant [...] such as AWS Lambda or Azure Functions, abstract infrastructure management almost entirely. Customers focus on code, permissions, and application logic, while CSPs maintain the runtime, operating system, and infrastructure scalability. Security responsibilities here remain easily misunderstood. While the cloud provider auto-scales and updates the infrastructure, developers must secure environment variables, define IAM roles, and validate inputs and dependencies to ensure secure code execution.",
+   "domain": "wiz.io",
+   "source": "web_search",
+   "query": "AWS shared responsibility model hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": "text",
+   "published_at": "2026-02-13T00:00:00+00:00",
+   "word_count": 2572,
+   "rerank_score": 0.7348247,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.530; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "Cloud providers secure the underlying infrastructure, but customers must protect their data, applications, configurations, and access controls across all service types. Misconfigurations account for most cloud breaches, making continuous monitoring and automated validation critical for reducing exposure and configuration drift. Responsibility boundaries shift dramatically across IaaS, PaaS, SaaS, FaaS, and serverless environments, requiring teams to document ownership clearly for each service type. Assumption gaps create dangerous vulnerabilities when teams believe cloud providers automatically enforce security measures like least-privilege access or API protection. What is the shared responsibility model, and why does it need modernization? The shared responsibility model is a framework that defines the division of cloud security responsibilities between cloud service providers (CSPs) and their customers. CSPs manage the security of the cloud infrastructure itself, while customers must secure their data, applications, and configurations. CSPs handle data center security, network hardware, and core services, including operating system patching and availability guarantees. For example, AWS secures its physical data centers and ensures the reliability of services like S3. However, AWS customers must manage access controls, configure permissions, encrypt data, and continuously monitor cloud resource usage. Many organizations mistakenly assume their CSP handles all protection measures, including data and application security. Closing this gap is critical for securing cloud environments in 2026 and beyond. The Cloud Security Workflow Handbook Get the 5-step framework for modern cloud security maturity. Why the old shared responsibility model no longer fits modern cloud environments The shared responsibility model hasn\u2019t evolved to meet the complexity of"
+  },
+  {
+   "index": 41,
+   "url": "https://www.veeam.com/blog/aws-shared-responsibility-model.html",
+   "url_canonical": "https://veeam.com/blog/aws-shared-responsibility-model.html",
+   "title": "AWS Shared Responsibility: Best Practices for Cloud Security",
+   "snippet": "The AWS Shared Responsibility Model defines the distribution of security and compliance responsibilities between you (the customer) and AWS. The basics can be broken down as:\n\n- AWS is responsible for the security of the cloud, i.e. the infrastructure that runs AWS Cloud services like hardware, software, networking, etc.\n- The customer is responsible for security in the cloud, e.g. operating systems, applications, network configurations and data. [...] As the customer, you will oversee protecting your own data in the AWS cloud. You will also be responsible for configuring things like Identity and Access Management, patching of your operating system, and more. The chart below highlights exactly what else you\u2019re responsible for in the cloud. As for AWS, it is their responsibility to ensure that the underlying infrastructure for it\u2019s service offerings are updated, available, and patched. AWS will also adhere to the environmental standards tied [...] For a deeper break down on who is responsible for what in the AWS cloud, please review the diagram below. You can see how much responsibility AWS gains as you move from an on-premises to SaaS. It is crucial to know what you are responsible for because it only takes one mistake for a bad actor to gain access to your environment.",
+   "domain": "veeam.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.veeam.com/blog/aws-shared-responsibility-model.html (query 'common mistakes AWS shared responsibility model for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://www.commvault.com/blogs/aws-shared-responsibility-model-what-you-need-to-know",
+   "url_canonical": "https://commvault.com/blogs/aws-shared-responsibility-model-what-you-need-to-know",
+   "title": "AWS Shared Responsibility Model: What You Need to Know | Blog | Commvault",
+   "snippet": "For instance, let\u2019s say you\u2019re building an application on AWS using Amazon EC2 instances. As per the shared responsibility model of AWS, while AWS takes care of physical security and availability of hardware resources underlying Amazon EC2 instances as well as networks associated with them; it\u2019s your responsibility to manage guest operating systems (including updates) and firewall configurations applied within these machines. [...] AWS\u2019s Shared Responsibility Model outlines the division of responsibilities between AWS and its customers when it comes to security and compliance in the cloud. AWS manages the security of the cloud, meaning everything from the infrastructure to the physical facilities, while customers are responsible for securing their own data in the cloud and taking appropriate measures to meet specific compliance requirements. This model allows for a flexible approach to security that can be tailored to [...] The AWS Shared Responsibility Model outlines how security and compliance responsibilities are shared between AWS and its customers, with AWS being responsible for the security of their physical infrastructure, and customers being responsible for securing their own applications and data within an AWS environment. It is important for businesses to understand this model to determine which security controls they should implement. However, businesses should also take ownership of their end of cloud",
+   "domain": "commvault.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.commvault.com/blogs/aws-shared-responsibility-model-what-you-need-to-know (query 'AWS security responsibilities customer versus AWS for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://www.tenable.com/blog/the-aws-shared-responsibility-model-everything-you-need-to-know",
+   "url_canonical": "https://tenable.com/blog/the-aws-shared-responsibility-model-everything-you-need-to-know",
+   "title": "The AWS Shared Responsibility Model: Everything You Need to Know - Blog | Tenable\u00ae",
+   "snippet": "Breaking that down, AWS is responsible for the host operating system, the virtualization layer and the physical security of the cloud servers. The customer is responsible for protecting the rest -- which is not a trivial amount of security ownership -- including network controls, configurations, IAM and customer data.\n\n  \nAWS shared responsibility model Source: [AWS]\n\n## AWS shared responsibility model challenges [...] ## What is the AWS shared responsibility model?\n\nThe AWS shared responsibility model is a framework by AWS that determines which cloud architecture components Amazon, as the cloud service provider (CSP), is responsible for securing, and which are the customer\u2019s responsibility to secure. As a rule of thumb, AWS is responsible for security of the cloud, and the customer is responsible for security in the cloud. [...] Many modern organizations are migrating their infrastructure and systems to the cloud. AWS, like other cloud providers, has a \u201cshared responsibility model\u201d that determines which cloud components AWS is responsible for securing and which are the customer\u2019s responsibility to secure. Let\u2019s take a look at what this model means, its many challenges and how organizations can better protect their cloud infrastructure and improve their cloud security posture.",
+   "domain": "tenable.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.tenable.com/blog/the-aws-shared-responsibility-model-everything-you-need-to-know (query 'AWS security responsibilities customer versus AWS for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://medium.com/@bilal325/understanding-aws-shared-responsibility-model-a-comprehensive-guide-4dad1c90cc4",
+   "url_canonical": "https://medium.com/@bilal325/understanding-aws-shared-responsibility-model-a-comprehensive-guide-4dad1c90cc4",
+   "title": "Medium",
+   "snippet": "## The AWS Shared Responsibility Model: An Overview\n\nThe AWS shared responsibility model outlines the division of security responsibilities between AWS and its customers. This model is essential for ensuring a robust security posture in the cloud.\n\n## AWS Responsibility [...] Understanding the AWS shared responsibility model is crucial for organizations leveraging AWS services. By clearly defining the security responsibilities of AWS and its customers, this model empowers businesses to implement robust security measures to protect their data and applications. Implementing IAM best practices and enforcing data encryption are vital steps towards achieving a secure cloud environment. By adhering to these practices, businesses can confidently embrace AWS while ensuring [...] to maintain a secure cloud environment. This comprehensive guide explores the AWS shared responsibility model, covering essential points and best practices for implementing effective security measures, including IAM (Identity and Access Management) and data encryption.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6133529,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 46, score 0.613"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://explore.skillbuilder.aws/learn/course/external/view/elearning/186/introduction-to-aws-security-token-services-sts%20?sc_channel=el",
+   "url_canonical": "https://explore.skillbuilder.aws/learn/course/external/view/elearning/186/introduction-to-aws-security-token-services-sts%20?sc_channel=el",
+   "title": "Unable to complete request - AWS Skill Builder",
+   "snippet": "The course explores the AWS Shared Responsibility Model, helping you clearly define security duties and boundaries between AWS and customers. You will",
+   "domain": "explore.skillbuilder.aws",
+   "source": "web_search",
+   "query": "AWS shared responsibility model hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": "interactive",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6485337,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 46, score 0.649"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://www.druva.com/blog/it-managers-uphold-your-duty-to-the-aws-shared-responsibility-model",
+   "url_canonical": "https://druva.com/blog/it-managers-uphold-your-duty-to-the-aws-shared-responsibility-model",
+   "title": "IT managers: Uphold your duty to the AWS shared responsibility model",
+   "snippet": "The AWS shared responsibility model is a shared model that establishes the operational partnership between the customer and AWS.",
+   "domain": "druva.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5199851,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 46, score 0.520"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://www.youtube.com/watch?v=b0wN9mYLNpc",
+   "url_canonical": "https://youtube.com/watch?v=b0wN9mYLNpc",
+   "title": "12 Hands on Demo for AWS IAM - Part 1 - YouTube",
+   "snippet": "12 Hands on Demo for AWS IAM - Part 1 AWS Identity and Access Management (IAM) provides fine-grained access control across all of AWS.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://aws.amazon.com/getting-started/hands-on",
+   "url_canonical": "https://aws.amazon.com/getting-started/hands-on",
+   "title": "Hands-On Tutorials for Amazon Web Services (AWS)",
+   "snippet": "Search\n\nAWS is the world's most comprehensive cloud, enabling organizations to accelerate innovation, reduce costs, and scale more efficiently\n\nMigrate to modernize \u2192 Modernize to unlock data \u2192 unlock data to run AI\n\nGet started with one of these featured services or browse all\n\nFrom startups to enterprises, find AWS solutions scaled to your needs. Access tailored resources, pricing models, and support levels.\n\nGetting Started Resource Center [...] Get started with step-by-step tutorials that help you start building on AWS\n\nDatabase\n\nLearn how to create an on-demand backup job of an Amazon Relational Database Service (Amazon RDS) database. Then, you will use a backup plan to backup Amazon RDS resources.\n\nLearn more",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.11078845,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 46, score 0.111"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://aws.amazon.com/video/watch/82c6d91c1e4",
+   "url_canonical": "https://aws.amazon.com/video/watch/82c6d91c1e4",
+   "title": "AWS Security Hub Overview and Demo - AWS",
+   "snippet": "cross-account and cross-region aggregation, review security best practice controls, set up integrations with AWS services and partners, and create custom actions for automated remediation. The video provides a practical overview of how Security Hub can help organizations improve their AWS security posture through centralized visibility, continuous compliance checks, and streamlined incident response. [...] AWS Security Hub is a powerful cloud security posture management service that provides comprehensive security monitoring and automation capabilities. In this demo, Jonathan Nguyen, a senior security consultant at AWS, walks through key features of Security Hub including multi-account setup, cross-region aggregation, automated security checks, integrations, and automated response workflows. He demonstrates how to enable Security Hub across an AWS organization, configure cross-account and [...] ## Find your next video to watch\n\nSearch more AWS TV videos\n\n### Search hundreds of videos about AWS services and emerging tech\n\nGo to video hub\n\n### Explore featured video",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS shared responsibility model hands on demo for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.051543966,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 46, score 0.052"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://aws.amazon.com/compliance/shared-responsibility-model",
+   "url_canonical": "https://aws.amazon.com/compliance/shared-responsibility-model",
+   "title": "Shared Responsibility Model - Amazon Web Services (AWS)",
+   "snippet": "Amazon EC2 instance are responsible for management of the guest operating system (including updates and security patches), any application software or utilities installed by the customer on the instances, and the configuration of the AWS-provided firewall (called a security group) on each instance. For abstracted services, such as Amazon S3 and Amazon DynamoDB, AWS operates the infrastructure layer, the operating system, and platforms, and customers access the endpoints to store and retrieve [...] Customer responsibility will be determined by the AWS Cloud services that a customer selects. This determines the amount of configuration work the customer must perform as part of their security responsibilities. For example, a service such as Amazon Elastic Compute Cloud (Amazon EC2) is categorized as Infrastructure as a Service (IaaS) and, as such, requires the customer to perform all of the necessary security configuration and management tasks. Customers that deploy an Amazon EC2 instance [...] Security and Compliance is a shared responsibility between AWS and the customer. This shared model can help relieve the customer\u2019s operational burden as AWS operates, manages and controls the components from the host operating system and virtualization layer down to the physical security of the facilities in which the service operates. The customer assumes responsibility and management of the guest operating system (including updates and security patches), other associated application software",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS shared responsibility model documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://aws.amazon.com/compliance/shared-responsibility-model (query 'AWS shared responsibility model EC2 RDS Lambda for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 51,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-shared-responsibility.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-shared-responsibility.html",
+   "title": "The shared responsibility model for security - AWS Well-Architected Framework",
+   "snippet": "for managing the infrastructure layer, the operating system, and the engine, while customers are responsible for configuring components of the database engine, the databases themselves, and the data. For abstracted services, such as Amazon S3 and Amazon DynamoDB, AWS operates the infrastructure layer, the operating system, and platforms, and customers access the endpoints to store and retrieve data. Customers are responsible for managing their data (including encryption options), classifying [...] - AWS responsibility: Identify vulnerabilities, develop and validate patches, release patches within the service's patching SLA, and notify customers of available updates through the service's documented notification mechanism.\n    - Customer responsibility: Review available updates and facilitate patching by selecting maintenance windows, applying service updates, or scheduling required restarts within the timeframes communicated by AWS. [...] Security and compliance is a shared responsibility between AWS and the customer. This shared model can help relieve the customer's operational burden as AWS operates, manages, and controls the components from the host operating system and virtualization layer down to the physical security of the facilities in which the service operates. Depending on the AWS service, the customer assumes responsibility for specific components and AWS assumes responsibility for others - specific examples will be",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS shared responsibility model documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.67501575,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 46, score 0.675"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/shared-security-responsibility-model.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/shared-security-responsibility-model.html",
+   "title": "Shared Security Responsibility Model - Navigating GDPR Compliance on AWS",
+   "snippet": "View a markdown version of this page\n\n# Shared Security Responsibility Model\n\nAWS follows a shared responsibility model for security and compliance. Under this model, AWS is responsible for the \"Security OF the Cloud\". This includes protecting the infrastructure that runs AWS services, such as data centers, networks, hardware, and the foundational software that supports services like Amazon Simple Storage Service (Amazon S3) and Amazon DynamoDB. [...] Customers are responsible for \"Security IN the Cloud\". This means configuring and managing the security of the AWS services they use. Responsibilities include managing user access, encrypting data, setting up monitoring, and implementing technical and organizational measures to meet their own compliance needs, including under the GDPR. [...] Customers, as controllers, must conduct their own Data Transfer Impact Assessments (DTIAs) for international data transfers. In line with the shared responsibility model, AWS supports customers by providing the necessary tools and resources for such transfers, but does not conduct the assessments.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS shared responsibility model documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.63777614,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 46, score 0.638"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/the-shared-responsibility-model.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/the-shared-responsibility-model.html",
+   "title": "The shared responsibility model - Sustainability Pillar",
+   "snippet": "Customers are responsible for sustainability in the cloud \u2013\noptimizing workloads and resource utilization, and minimizing the total resources required\nto be deployed for your workloads.\n\nDiagram showing the AWS shared responsibility model.\n\nShared responsibility model\n\n## Sustainability of the cloud [...] View a markdown version of this page\n\n# The shared responsibility model\n\nEnvironmental sustainability is a shared responsibility between customers and AWS.\n\nAWS is responsible for optimizing the sustainability of the\ncloud \u2013 delivering efficient, shared infrastructure, water stewardship, and sourcing\nrenewable power.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS shared responsibility model documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40302688,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 46, score 0.403"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
+   "title": "Shared responsibility - Security Pillar",
+   "snippet": "Security and Compliance is a shared responsibility between AWS and the customer. This\nshared model can help relieve the customer\u2019s operational burden as AWS operates, manages, and\ncontrols the components from the host operating system and virtualization layer down to the\nphysical security of the facilities in which the service operates. The customer assumes\nresponsibility and management of the guest operating system (including updates and security [...] AWS responsibility: Identify vulnerabilities, develop and validate patches, release patches within the service's patching SLA, and notify customers of available updates through the service's documented notification mechanism.\n\nCustomer responsibility: Review available updates and facilitate patching by selecting maintenance windows, applying service updates, or scheduling required restarts within the timeframes communicated by AWS. [...] Inherited controls: Controls that a customer fully\ninherits from AWS.\n\nPhysical and environmental controls\n\nShared controls: Controls that apply to both the\ninfrastructure layer and customer layers, but in separate contexts or perspectives. In a\nshared control, AWS provides the requirements for the infrastructure and the customer must\nprovide their own control implementation within their use of AWS services. Examples\ninclude:",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS shared responsibility model documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.60861784,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 46, score 0.609"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://docs.aws.amazon.com/workspaces-core/latest/pg/shared-model.html",
+   "url_canonical": "https://docs.aws.amazon.com/workspaces-core/latest/pg/shared-model.html",
+   "title": "Shared responsibility model - Amazon WorkSpaces Core",
+   "snippet": "Security and compliance is a shared responsibility between AWS and its partners. This shared model can help relieve your operational burden. AWS operates, manages and controls the components from the host operating system and visualization layer to the physical security of the facilities in which the service operates. The customer assumes responsibility and management of the guest operating system (including updates and security patches), other associated application software, and the [...] Customers are responsible for Windows OS updates and security patches for WorkSpaces Core Managed Instances.\n Customers must provision and attach encrypted Amazon EBS volumes for Amazon WorkSpaces Core managed instances. For more information, refer to Encryption at Rest for EBS Storage. For more information, see Data Protection in Amazon EC2.\n Additional monitoring, security, and analytic solutions. These solutions are also the responsibility of the customer or partner operating the solution. [...] Customers should carefully consider the services that they choose. Their responsibilities vary depending on the services used, the integration of those services into their IT environment, and applicable laws and regulations. The nature of this shared responsibility also provides the flexibility and customer control that permits the deployment. For more information, see Shared Responsibility Model.\n\n###### Topics",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS shared responsibility model documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 546,
+   "rerank_score": 0.67706895,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Shared responsibility model",
+    "Topics",
+    "Shared responsibilities with Amazon WorkSpaces Core",
+    "Amazon WorkSpaces Core responsibilities",
+    "Customer and partner responsibilities"
+   ],
+   "excerpt": "Shared responsibility model Security and compliance is a shared responsibility between AWS and its partners. This shared model can help relieve your operational burden. AWS operates, manages and controls the components from the host operating system and visualization layer to the physical security of the facilities in which the service operates. The customer assumes responsibility and management of the guest operating system (including updates and security patches), other associated application software, and the configuration of the security group firewall that's provided by AWS. Customers should carefully consider the services that they choose. Their responsibilities vary depending on the services used, the integration of those services into their IT environment, and applicable laws and regulations. The nature of this shared responsibility also provides the flexibility and customer control that permits the deployment. For more information, see Shared Responsibility Model. Topics Shared responsibilities with Amazon WorkSpaces Core The following responsibilities are shared between your company and Amazon WorkSpaces Core: - Compliance validation. - Amazon WorkSpaces image management for Amazon WorkSpaces Core bundles. However, customers are responsible for image managed for Amazon WorkSpaces Core Managed Instances. - AWS Identity and Access Management (IAM) for WorkSpaces. This responsibility includes IAM configurations and policies. This responsibility doesn't include access to the desktop through the customer and/or partner directory, or gateway services. Amazon WorkSpaces Core responsibilities The following responsibilities belong to Amazon WorkSpaces Core: - Infrastructure security. - Encryption at rest (which must be enabled) for Amazon WorkSpaces Core bundles. For more information, see Encrypted WorkSpaces"
+  },
+  {
+   "index": 56,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/shared-responsibility-model-for-resiliency.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/shared-responsibility-model-for-resiliency.html",
+   "title": "Shared Responsibility Model for Resiliency - Reliability Pillar",
+   "snippet": "Chart illustrating the shared resiliency model.\n\nResponsibility for resilience in and of the cloud for customers and AWS.\n\nYou can use AWS services to achieve your resilience objectives. As a customer, you are responsible for management of the following aspects of your system to achieve resilience in the cloud. For more detail on each service in particular, see AWS documentation.\n\nNetworking, quotas, and constraints [...] View a markdown version of this page\n\nShared Responsibility Model for Resiliency - Reliability Pillar\n\nDocumentationAWS Well-ArchitectedAWS Well-Architected Framework\n\n# Shared Responsibility Model for Resiliency\n\nResiliency is a shared responsibility between AWS and you. It is important that you understand how disaster recovery (DR) and availability, as part of resiliency, operate under this shared model.\n\nAWS responsibility - Resiliency of the cloud [...] Your responsibility is determined by the AWS Cloud services that you select. This determines the amount of configuration work you must perform as part of your resiliency responsibilities. For example, a service such as Amazon Elastic Compute Cloud (Amazon EC2) requires the customer to perform all of the necessary resiliency configuration and management tasks. Customers that deploy Amazon EC2 instances are responsible for deploying Amazon EC2 instances across multiple locations (such as AWS",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS shared responsibility model documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49904844,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 46, score 0.499"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://aws.amazon.com/blogs/industries/applying-the-aws-shared-responsibility-model-to-your-gxp-solution",
+   "url_canonical": "https://aws.amazon.com/blogs/industries/applying-the-aws-shared-responsibility-model-to-your-gxp-solution",
+   "title": "Applying the AWS Shared Responsibility Model to your GxP Solution | AWS for Industries",
+   "snippet": "Applying this analogy to AWS cloud-based solutions, AWS\u2019 responsibility of security \u201cof\u201d the Cloud includes hardware, global infrastructure, and how regions, availability zones, and edge locations function and operate. It also encompasses the infrastructure software responsible for compute, storage, database, and network services. AWS customers are responsible for security \u201cin\u201d the Cloud, or what they bring into it. This includes network configurations, customer-controlled encryption, identity [...] For solutions requiring GxP compliance, the shared responsibility model defines who is responsible for providing the quality system and required documentation artifacts to support it. GxP does not dictate that a solution built from managed services is any worse or better than a solution constructed and deployed with infrastructure services or container services. Quality systems are only concerned with you documenting what you are building and how you will build it, and providing evidence that [...] When using a managed service, such as Amazon S3, you are responsible for providing the documentation and evidence supporting your customer data, client-side encryption settings, and access control settings. You can reference the AWS documentation and certifications as your evidence of the AWS managed services satisfying your requirements in your documentation.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS shared responsibility model documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.48396602,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 46, score 0.484"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/introduction-devops-aws/shared-responsibility.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/introduction-devops-aws/shared-responsibility.html",
+   "title": "AWS Shared Responsibility Model - Introduction to DevOps on AWS",
+   "snippet": "For DevOps, assign permissions based on the least-privilege permissions model. This model states that \u201ca user (or service)should have the exact access rights necessary to complete their role's responsibilities\u2014no more, no less. \u201d.\n\nPermissions are maintained in IAM. You can use IAM to control who is authenticated (signed in) and authorized (has permissions) to use resources.\n\nDocument Conventions\n\nSecurity\n\nIdentity and Access Management\n\nDid this page help you? - Yes [...] Customer responsibility \u201cSecurity in the Cloud\u201d \u2013 Customer responsibility is determined by the AWS Cloud services that a customer selects. This determines the amount of configuration work the customer must perform as part of their security responsibilities. [...] This shared model can help relieve the customer\u2019s operational burden as AWS operates, manages, and controls the components from the host operating system and virtualization layer down to the physical security of the facilities in which the service operates. This is critical in the cases where customer want to understand the security of their build environments.\n\nA diagram depicting the AWS Shared Responsibility Model.\n\nAWS Shared Responsibility Model",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS shared responsibility model documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.63179934,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 46, score 0.632"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-financial-services-guidance-australia/operational-resilience-aws-and-the-shared-responsibility-model.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/aws-financial-services-guidance-australia/operational-resilience-aws-and-the-shared-responsibility-model.html",
+   "title": "Operational resilience, AWS and the Shared Responsibility Model - AWS User Guide to Financial Services Regulations and Guidelines in Australia",
+   "snippet": "However, operational resilience is a shared responsibility; AWS is responsible for making sure that the services used by our customers - the building blocks for their applications - are continuously available and making sure that we are prepared to handle a wide range of events that could affect our cloud infrastructure. AWS customers are responsible for designing, testing, and deploying their applications on AWS in a manner that achieves the availability and resiliency they need, including [...] AWS customers are responsible for their resilience in the cloud and assume the responsibility and management of the guest operating system (including updates and security patches) and other associated application software, in addition to applicable network security controls. Customers should carefully consider the services they choose because their responsibilities vary depending on the services used, the integration of those services into their IT environment, and applicable laws and [...] The responsibility of AWS customers is determined by the AWS services they select, because the service selection determines the amount of configuration work that customers must perform as part of their resiliency responsibilities. For example, a service such as Amazon Elastic Compute Cloud (Amazon EC2) requires customers to perform all the necessary resiliency configuration and management tasks. Customers that deploy Amazon EC2 instances are responsible for deploying Amazon EC2 instances across",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS shared responsibility model documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42276734,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 46, score 0.423"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.aws.amazon.com/workspaces-core/latest/pg/shared-model.html",
+   "url": "https://docs.aws.amazon.com/workspaces-core/latest/pg/shared-model.html",
+   "rank": 1,
+   "final_score": 0.6531,
+   "score_parts": {
+    "rerank": 0.2031,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+   "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+   "rank": 2,
+   "final_score": 0.6528,
+   "score_parts": {
+    "rerank": 0.2028,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://tutorialsdojo.com/aws-shared-responsibility-model",
+   "url": "https://tutorialsdojo.com/aws-shared-responsibility-model",
+   "rank": 3,
+   "final_score": 0.6181,
+   "score_parts": {
+    "rerank": 0.2281,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.14,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://chinsiang.dev/blog/aws-shared-responsibility-model",
+   "url": "https://chinsiang.dev/blog/aws-shared-responsibility-model",
+   "rank": 4,
+   "final_score": 0.5594,
+   "score_parts": {
+    "rerank": 0.2494,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://dev.to/aws-builders/understand-the-aws-shared-responsibility-model-4o9c",
+   "url": "https://dev.to/aws-builders/understand-the-aws-shared-responsibility-model-4o9c",
+   "rank": 5,
+   "final_score": 0.5559,
+   "score_parts": {
+    "rerank": 0.2459,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://jhermesn.dev/easyreview/aif-c01/shared-responsibility",
+   "url": "https://jhermesn.dev/easyreview/aif-c01/shared-responsibility",
+   "rank": 6,
+   "final_score": 0.5511,
+   "score_parts": {
+    "rerank": 0.2411,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://builder.aws.com/content/3MeDpzxuSNWiyHs6dIKRImOT3QM/the-aws-shared-responsibility-model-explained-simply",
+   "url": "https://builder.aws.com/content/3MeDpzxuSNWiyHs6dIKRImOT3QM/the-aws-shared-responsibility-model-explained-simply",
+   "rank": 7,
+   "final_score": 0.5425,
+   "score_parts": {
+    "rerank": 0.2325,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://builder.aws.com/content/3LePreM3WNSjFnLazBuTZYvVZ1d/aws-shared-responsibility-model-explained-who-is-responsible-for-cloud-security",
+   "url": "https://builder.aws.com/content/3LePreM3WNSjFnLazBuTZYvVZ1d/aws-shared-responsibility-model-explained-who-is-responsible-for-cloud-security",
+   "rank": 8,
+   "final_score": 0.535,
+   "score_parts": {
+    "rerank": 0.225,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "objectives not covered: Tell what AWS secures from what the customer secures; Explain how responsibilities shift between EC2, RDS and Lambda"
+ ],
+ "retrieval_errors": []
+}

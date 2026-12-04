@@ -1,0 +1,2072 @@
+{
+ "case": "gcp-pca-provisioning-intermediate",
+ "variant": "baseline",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "c8058170-cf68-4c56-863c-205226255ec0",
+  "input": {
+   "certification_id": 2,
+   "certification_slug": "gcp-pca",
+   "certification_name": "Google Cloud Professional Cloud Architect",
+   "exam_domain_id": 13,
+   "exam_domain_name": "Managing and provisioning a solution infrastructure",
+   "learning_objectives": [
+    "Provision infrastructure as code with Terraform on Google Cloud",
+    "Scale VMs with managed instance groups and autoscaling",
+    "Provision and configure GKE clusters"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "completed",
+  "started_at": "2026-12-03T04:38:42.984940Z",
+  "finished_at": "2026-12-03T04:39:03.336928Z",
+  "queries": [
+   {
+    "text": "Terraform Google Cloud infrastructure as code VPC tutorial",
+    "intent": "how_to"
+   },
+   {
+    "text": "managed instance groups autoscaling Google Cloud how it works tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "GKE cluster configuration deployment quick reference tutorial",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "Terraform GKE common mistakes provisioning errors tutorial",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "deploy application GKE cluster autoscaling hands on tutorial",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "Google Cloud Terraform provider infrastructure as code",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 52,
+   "after_rerank": 15,
+   "after_fetch": 13,
+   "after_extract": 12,
+   "after_near_dup": 10,
+   "after_judge": 10,
+   "selected": 8
+  },
+  "rejections": {
+   "https://www.youtube.com/watch?v=VWEHY3sH7dM": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/gcp-get-started": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "222 words, need 300"
+   },
+   "https://docs.cloud.google.com/infrastructure-manager/docs/deploy-vpc-with-terraform": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 52, score 0.389"
+   },
+   "https://dev.to/livingdevops/build-production-ready-google-cloud-infrastructure-with-terraform-in-2025-1jj7": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 52, score 0.214"
+   },
+   "https://medium.com/@truonghongcuong68/terraform-best-practices-on-google-cloud-a-practical-guide-057f96b19489": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 52, score 0.381"
+   },
+   "https://blog.devops.dev/automating-google-cloud-instance-deployment-with-terraform-and-cloud-init-a79036ad684c": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 52, score 0.187"
+   },
+   "https://github.com/terraform-google-modules/terraform-example-foundation": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 52, score 0.084"
+   },
+   "https://registry.terraform.io/providers/hashicorp/google/latest/docs/guides/getting_started": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 52, score 0.204"
+   },
+   "https://docs.cloud.google.com/compute/docs/instance-groups/creating-groups-of-managed-instances": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 52, score 0.232"
+   },
+   "https://dev.to/latchudevops/part-36-mastering-gcp-managed-instance-groups-stateless-load-balancing-autoscaling-canary-3l68": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 52, score 0.302"
+   },
+   "https://www.youtube.com/watch?v=COC143ckAFM": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://docs.cloud.google.com/compute/docs/autoscaler": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 52, score 0.351"
+   },
+   "https://cloud.google.com/instance-groups": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 52, score 0.406"
+   },
+   "https://medium.com/@me.sanjeev3d/gcp-2-managed-instance-groups-mig-5c3077e8c5d3": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 52, score 0.399"
+   },
+   "https://www.geeksforgeeks.org/cloud-computing/google-compute-engine-autoscaler-with-persistent-disks-dynamic-scaling": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 52, score 0.232"
+   },
+   "https://stackoverflow.com/questions/79236190/how-to-configure-autoscaler-in-managed-instance-group-to-autoscale-when-required": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 52, score 0.352"
+   },
+   "https://www.youtube.com/watch?v=bsG-wP9_wF8": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://devopscube.com/setup-kubernetes-cluster-google-cloud": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 52, score 0.371"
+   },
+   "https://docs.cloud.google.com/kubernetes-engine/docs/deploy-app-cluster": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 52, score 0.154"
+   },
+   "https://www.youtube.com/watch?v=nSEtIRl_tk0": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://logz.io/blog/containerized-app-gke": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 52, score 0.114"
+   },
+   "https://www.flexera.com/blog/finops/google-kubernetes-engine-working-with-gke-clusters": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 52, score 0.332"
+   },
+   "https://blog.maximeheckel.com/posts/how-i-got-started-with-kubernetes-on-gke-5f829eca98bc": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 52, score 0.141"
+   },
+   "https://reportportal.io/docs/installation-and-deployment/advanced-installation/QuickStartWithGCPGKE": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 52, score 0.237"
+   },
+   "https://curity.io/resources/learn/kubernetes-gke-idsvr-kong-phantom": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 52, score 0.121"
+   },
+   "https://medium.com/google-cloud/helm-on-gke-cluster-quick-hands-on-guide-ecffad94b0": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 52, score 0.215"
+   },
+   "https://cloud.google.com/kubernetes-engine": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 52, score 0.269"
+   },
+   "https://discuss.hashicorp.com/t/issues-with-the-provision-a-gke-cluster-tutorial/54969": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 52, score 0.197"
+   },
+   "https://discuss.hashicorp.com/t/event-exporter-gke-in-kube-system-namespace-crashes-when-deploying-gke-with-terraform/11258/5": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 52, score 0.328"
+   },
+   "https://www.hashicorp.com/en/blog/gke-cluster-setup-with-cdk-for-terraform": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 429"
+   },
+   "https://manabpokhrel7.medium.com/deploying-a-gke-cluster-using-terraform-google-cloud-iam-and-gitlab-ci-cd-9654277e35c3": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/container_cluster.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 52, score 0.318"
+   },
+   "https://mkdev.me/posts/deploying-gke-clusters-with-terraform": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 52, score 0.348"
+   },
+   "https://search.opentofu.org/provider/terraform-providers/google/v6.46.0/docs/guides/google_project_service": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 52 of 52, score 0.079"
+   },
+   "https://www.skills.google/focuses/15636?parent=catalog": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 52, score 0.195"
+   },
+   "https://dev.to/latchudevops/part-114-implementing-cluster-auto-scaler-in-google-kubernetes-engine-gkekubect-38ca": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 52, score 0.233"
+   },
+   "https://www.devopsschool.com/tutorials/google-cloud-google-kubernetes-engine-gke-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-application-hosting": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 52, score 0.355"
+   },
+   "https://www.youtube.com/watch?v=8gvFI9U_sMY": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://medium.com/@yogeshkolhatkar/scaling-and-managing-microservices-on-google-kubernetes-engine-gke-4fb7ec2b3a36": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 52, score 0.154"
+   },
+   "https://docs.cloud.google.com/kubernetes-engine/docs/learn/scalable-apps-autoscale": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 52, score 0.226"
+   },
+   "https://www.youtube.com/watch?v=BUAFNfdarBQ": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.perfectscale.io/blog/gke-cost-optimization": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 52, score 0.156"
+   },
+   "https://cloud.google.com/docs/terraform/iac-overview?hl=tr": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://cloud.google.com/docs/terraform/iac-overview?hl=pl"
+   },
+   "https://cloud.google.com/discover/what-is-infrastructure-as-code": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.458; already 2 from cloud.google.com"
+   },
+   "https://cloud.google.com/docs/terraform/iac-overview": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://cloud.google.com/docs/terraform/iac-overview?hl=pl"
+   },
+   "https://cloud.google.com/blog/products/devops-sre/infrastructure-as-code-with-terraform-and-identity-federation": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 52, score 0.362"
+   },
+   "https://cloud.google.com/docs/terraform/resource-management/managing-infrastructure-as-code": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.763; already 2 from cloud.google.com"
+   },
+   "https://cloud.google.com/blog/products/devops-sre/running-infrastructure-code-least-privilege-possible": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 52, score 0.320"
+   },
+   "https://cloud.google.com/blog/products/databases/new-terraform-provider-for-oracle-database-at-google-cloud": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 52, score 0.234"
+   },
+   "http://cloud.google.com/docs/iac": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 52, score 0.336"
+   }
+  },
+  "selected_urls": [
+   "https://docs.cloud.google.com/kubernetes-engine/docs/quickstarts/create-cluster-using-terraform",
+   "https://cloud.google.com/docs/terraform/iac-overview?hl=pl",
+   "https://cloud.google.com/docs/terraform/terraform-overview",
+   "https://learnkube.com/terraform-gke",
+   "https://stategraph.com/blog/how-to-build-gke-cluster-with-terraform",
+   "https://www.skills.google/focuses/15842?parent=catalog",
+   "https://discuss.google.dev/t/terraform-gcp-setup-guide-managing-infrastructure-like-a-pro/280355",
+   "https://prwatech.in/blog/google-cloud-platform/instance/instance-template-creation-and-creating-instance-using-instance-template"
+  ],
+  "unmet_constraints": [],
+  "llm_input_tokens": 44543,
+  "llm_output_tokens": 2342,
+  "search_calls": 6,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.16319940000000002,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.youtube.com/watch?v=VWEHY3sH7dM",
+   "url_canonical": "https://youtube.com/watch?v=VWEHY3sH7dM",
+   "title": "How to Create a GCP VPC, Subnet, Firewall, and Virtual Machine using Terraform",
+   "snippet": "# How to Create a GCP VPC, Subnet, Firewall, and Virtual Machine using Terraform\n\nIn this step-by-step tutorial, I\u2019ll guide you through \ud835\udc1c\ud835\udc2b\ud835\udc1e\ud835\udc1a\ud835\udc2d\ud835\udc22\ud835\udc27\ud835\udc20 \ud835\udc1a \ud835\udc15\ud835\udc22\ud835\udc2b\ud835\udc2d\ud835\udc2e\ud835\udc1a\ud835\udc25 \ud835\udc0f\ud835\udc2b\ud835\udc22\ud835\udc2f\ud835\udc1a\ud835\udc2d\ud835\udc1e \ud835\udc02\ud835\udc25\ud835\udc28\ud835\udc2e\ud835\udc1d (\ud835\udc15\ud835\udc0f\ud835\udc02), \ud835\udc2c\ud835\udc1e\ud835\udc2d\ud835\udc2d\ud835\udc22\ud835\udc27\ud835\udc20 \ud835\udc2e\ud835\udc29 \ud835\udc1a \ud835\udc2c\ud835\udc2e\ud835\udc1b\ud835\udc27\ud835\udc1e\ud835\udc2d, \ud835\udc1c\ud835\udc28\ud835\udc27\ud835\udc1f\ud835\udc22\ud835\udc20\ud835\udc2e\ud835\udc2b\ud835\udc22\ud835\udc27\ud835\udc20 \ud835\udc1f\ud835\udc22\ud835\udc2b\ud835\udc1e\ud835\udc30\ud835\udc1a\ud835\udc25\ud835\udc25 \ud835\udc2b\ud835\udc2e\ud835\udc25\ud835\udc1e\ud835\udc2c, \ud835\udc1a\ud835\udc27\ud835\udc1d \ud835\udc25\ud835\udc1a\ud835\udc2e\ud835\udc27\ud835\udc1c\ud835\udc21\ud835\udc22\ud835\udc27\ud835\udc20 \ud835\udc1a \ud835\udc2f\ud835\udc22\ud835\udc2b\ud835\udc2d\ud835\udc2e\ud835\udc1a\ud835\udc25 \ud835\udc26\ud835\udc1a\ud835\udc1c\ud835\udc21\ud835\udc22\ud835\udc27\ud835\udc1e (\ud835\udc15\ud835\udc0c) \ud835\udc28\ud835\udc27 \ud835\udc06\ud835\udc28\ud835\udc28\ud835\udc20\ud835\udc25\ud835\udc1e \ud835\udc02\ud835\udc25\ud835\udc28\ud835\udc2e\ud835\udc1d \ud835\udc0f\ud835\udc25\ud835\udc1a\ud835\udc2d\ud835\udc1f\ud835\udc28\ud835\udc2b\ud835\udc26 (\ud835\udc06\ud835\udc02\ud835\udc0f) \ud835\udc2e\ud835\udc2c\ud835\udc22\ud835\udc27\ud835\udc20 \ud835\udc13\ud835\udc1e\ud835\udc2b\ud835\udc2b\ud835\udc1a\ud835\udc1f\ud835\udc28\ud835\udc2b\ud835\udc26. Perfect for beginners and those familiar with Terraform and GCP, this video will help you build a scalable and secure environment with Infrastructure as Code (IaC) principles. [...] code in the proper format so now terraform apply hyphen hen Auto hyphen approve so this is the command to create infra okay so now here you can see it is going to create a Google compute Network which is VPC Network so here you can see 10 seconds has been completed and it is in the creating state so let's wait meanwhile let's come to Google cloud and let's refresh this so here you can see VPC network has been created with zero subnets why because means we have disabled this autoc creation [...] what we are going to create so here you can see right now we are going to create a VPC Network right so here you can see resource we are going to create a Google compute Network and this is our tag name VPC Network so this is going to create so here let's come to VPC networks so here you can see with name VPC Network we don't have any of the VPC so now let's create this let's come to vs code and Terra form apply so this is the command to create infra so here directly select yes so now here you",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Terraform Google Cloud infrastructure as code VPC tutorial",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/gcp-get-started",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/gcp-get-started",
+   "title": "GCP | Terraform | HashiCorp Developer",
+   "snippet": "Authenticate to Google Cloud and create a VPC network. Write and validate Terraform configuration, initialize a configuration directory, and plan and apply a configuration to create infrastructure.\n\n    Terraform\n4. 9min\n\n   Change infrastructure\n\n   Add a Google Compute Engine VM instance to a VPC by referencing the VPC in its configuration using arguments. Modify the instance by adding tags, and implement a destructive change.\n\n    Terraform\n5. 3min\n\n   Destroy infrastructure [...] Build, change, and destroy Google Cloud Platform (GCP) infrastructure using Terraform. Step-by-step, command-line tutorials will walk you through the Terraform basics for the first time.\n\nStart\n\n7 tutorials\n\n1. 3min\n\n   What is Infrastructure as Code with Terraform?\n\n   Learn how infrastructure as code lets you safely build, change, and manage infrastructure. Try Terraform.\n\n    Terraform\n    Video\n2. 7min\n\n   Install Terraform [...] Destroy Google Cloud infrastructure managed by Terraform. Evaluate the plan and confirm the destruction.\n\n    Terraform\n6. 3min\n\n   Define input variables\n\n   Declare your GCP credential location, infrastructure region and zone as variables. Reference these variables in Terraform configuration. Define them using command line flags, environment variables, .tfvars files or default values.\n\n    Terraform\n7. Query data with output values",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "Terraform Google Cloud infrastructure as code VPC tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 222,
+   "rerank_score": 0.43323857,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "222 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": "Build, change, and destroy Google Cloud Platform (GCP) infrastructure using Terraform. Step-by-step, command-line tutorials will walk you through the Terraform basics for the first time. Learn how infrastructure as code lets you safely build, change, and manage infrastructure. Try Terraform. 7min Install Terraform Install Terraform on Mac, Linux, or Windows by downloading the binary or using a package manager (Homebrew or Chocolatey). Then create a Docker container locally by following a quick-start tutorial to check that Terraform installed correctly. 10min Build infrastructure Authenticate to Google Cloud and create a VPC network. Write and validate Terraform configuration, initialize a configuration directory, and plan and apply a configuration to create infrastructure. 9min Change infrastructure Add a Google Compute Engine VM instance to a VPC by referencing the VPC in its configuration using arguments. Modify the instance by adding tags, and implement a destructive change. 3min Destroy infrastructure Destroy Google Cloud infrastructure managed by Terraform. Evaluate the plan and confirm the destruction. 3min Define input variables Declare your GCP credential location, infrastructure region and zone as variables. Reference these variables in Terraform configuration. Define them using command line flags, environment variables, .tfvars files or default values. 4min Query data with output values Output the public IP of your Google Cloud instance using output variables. Read about using outputs to query specific data from Terraform state."
+  },
+  {
+   "index": 2,
+   "url": "https://www.skills.google/focuses/15842?parent=catalog",
+   "url_canonical": "https://skills.google/focuses/15842?parent=catalog",
+   "title": "Infrastructure as Code with Terraform | Google Skills",
+   "snippet": "After this, Terraform is all done! You can go to the Cloud console to see the network you have provisioned.\n\n1. In the Google Cloud console, from the Navigation menu, navigate to VPC network. You should see the `terraform-network` has been provisioned.\n\n1. In Cloud Shell, run the `terraform show` command to inspect the current state:\n\n terraform show \n\nThese values can be referenced to configure other resources or outputs, which are covered later in this lab. [...] For this example, your compute instance will use a Debian operating system, and will be connected to the VPC Network you created earlier. Notice how this configuration refers to the network's name property with `google_compute_network.vpc_network.name` -- `google_compute_network.vpc_network` is the ID, matching the values in the block that defines the network, and `name` is a property of that resource. [...] terraform { required\\_providers { google = { source = \"hashicorp/google\" version = \"3.5.0\" } } } provider \"google\" { project = \"{{{project\\_0.project\\_id | PROJECT ID}}}\" region = \"{{{project\\_0.default\\_region | REGION}}}\" zone = \"{{{project\\_0.default\\_zone | ZONE}}}\" } resource \"google\\_compute\\_network\" \"vpc\\_network\" { name = \"terraform-network\" } \n\n### Terraform block",
+   "domain": "skills.google",
+   "source": "web_search",
+   "query": "Terraform Google Cloud infrastructure as code VPC tutorial",
+   "intent": "how_to",
+   "resource_type": "interactive",
+   "published_at": null,
+   "word_count": 3117,
+   "rerank_score": 0.52802294,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "interactive",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Provision infrastructure as code with Terraform on Google Cloud"
+    ],
+    "reason": "A Google Skills hands-on lab that walks through the Terraform init/plan/apply workflow on Google Cloud: creating a VPC and a VM, changing them, making destructive changes and setting up dependencies, with progress checks. It covers only the Terraform objective, not managed instance groups or GKE."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Before you begin"
+   ],
+   "excerpt": "Before you begin - Labs create a Google Cloud project and resources for a fixed time - Labs have a time limit and no pause feature. If you end the lab, you'll have to restart from the beginning. - On the top left of your screen, click Start lab to begin Create resources in Terraform / 30 Change the infrastructure / 20 Make destructive changes Create resource dependencies Create a bucket dependent instance / 10 This lab was developed with our partner, Hashicorp. Your personal information may be shared with Hashicorp, the lab sponsor, if you have opted-in to receive product updates, announcements, and offers in your Account Profile. Terraform is the infrastructure as code offering from HashiCorp. It is a tool for building, changing, and managing infrastructure in a safe, repeatable way. Operators and Infrastructure teams can use Terraform to manage environments with a configuration language called the HashiCorp Configuration Language (HCL) for human-readable, automated deployments. Infrastructure as code is the process of managing infrastructure in a file or files rather than manually configuring resources in a user interface. A resource in this instance is any piece of infrastructure in a given environment, such as a virtual machine, security group, network interface, etc. At a high level, Terraform allows operators to use HCL to author files containing definitions of their desired resources on almost any provider (AWS, Google Cloud, GitHub, Docker, etc.) and automates the creation of those resources at the time of apply. A simple workflow for deployment"
+  },
+  {
+   "index": 3,
+   "url": "https://docs.cloud.google.com/infrastructure-manager/docs/deploy-vpc-with-terraform",
+   "url_canonical": "https://docs.cloud.google.com/infrastructure-manager/docs/deploy-vpc-with-terraform",
+   "title": "Quickstart: Deploy a VPC with Infrastructure Manager | Google Cloud Documentation",
+   "snippet": "# Deploy a VPC with Terraform\n\nYou can deploy a Virtual Private Cloud (VPC) network by using Infrastructure Manager and the Google Cloud console. This quickstart is for cloud administrators, platform engineers, and developers who want to manage Google Cloud infrastructure as code. A VPC network provides isolated networking for resources such as virtual machine (VM) instances, databases, and apps. [...] - Git directory: `modules/vpc`\n04. Click\n    \n    Continue.\n05. In the\n    \n    Terraform details section, under Input values, enter the following values for the pre-populated module variables:\n    \n    - In the row for the `project_id` key, in the Value field, enter `<var>PROJECT_ID</var>`. Don't include quotation marks.\n    - In the row for the `network_name` key, in the Value field, enter `quickstart-vpc`. Don't include quotation marks.\n    \n    Replace [...] With Infra Manager, you define the network in a Terraform configuration instead of creating it manually. Infra Manager runs Terraform for you and stores the Terraform state. As a result, you can reproduce, update, and delete your infrastructure consistently. For more information, see Overview of Terraform on Google Cloud.\n\nIn this quickstart, you preview and create a deployment from a Terraform configuration in a public GitHub repository.\n\n## Before you begin",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "Terraform Google Cloud infrastructure as code VPC tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.388665,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 52, score 0.389"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://dev.to/livingdevops/build-production-ready-google-cloud-infrastructure-with-terraform-in-2025-1jj7",
+   "url_canonical": "https://dev.to/livingdevops/build-production-ready-google-cloud-infrastructure-with-terraform-in-2025-1jj7",
+   "title": "Build Production-Ready Google Cloud Infrastructure with Terraform in 2025 - DEV Community",
+   "snippet": "`networking.tf`\n`# VPC Network\nresource \"google_compute_network\" \"main_vpc\" {\nname = \"${var.environment}-${var.vpc_name}\"\nproject = var.project_id\nauto_create_subnetworks = false\nrouting_mode = \"REGIONAL\"\nmtu = 1460\ndescription = \"Main VPC network for ${var.environment} environment\"\n# Enable deletion protection in production\ndelete_default_routes_on_create = false\n}\n# Subnet\nresource \"google_compute_subnetwork\" \"main_subnet\" {\nname = \"${var.environment}-${var.subnet_name}\" [...] DEV Community\n\n## DEV Community\n\nAkhilesh Mishra\n\nPosted on Jul 23, 2025\n\n# Build Production-Ready Google Cloud Infrastructure with Terraform in 2025\n\n## Complete step-by-step guide to creating VPC networks, subnets, and storage buckets using Infrastructure as Code\n\nPart 1 of our comprehensive 6-part Terraform on Google Cloud series - from beginner setup to advanced DevOps automation [...] `outputs.tf`\n`output \"vpc_name\" {\nvalue = google_compute_network.main_vpc.name\ndescription = \"Name of the created VPC\"\n}\noutput \"vpc_id\" {\nvalue = google_compute_network.main_vpc.id\ndescription = \"ID of the created VPC\"\n}\noutput \"vpc_self_link\" {\nvalue = google_compute_network.main_vpc.self_link\ndescription = \"Self-link of the VPC (useful for other resources)\"\n}\noutput \"subnet_name\" {\nvalue = google_compute_subnetwork.main_subnet.name\ndescription = \"Name of the created subnet\"\n}",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "Terraform Google Cloud infrastructure as code VPC tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21373838,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 52, score 0.214"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://medium.com/@truonghongcuong68/terraform-best-practices-on-google-cloud-a-practical-guide-057f96b19489",
+   "url_canonical": "https://medium.com/@truonghongcuong68/terraform-best-practices-on-google-cloud-a-practical-guide-057f96b19489",
+   "title": "Medium",
+   "snippet": "`module \"vpc\" { source = \"terraform-google-modules/network/google\" version = \"~> 7.0\" project_id = var.project_id network_name = \"my-vpc\" subnets = [ { subnet_name = \"subnet-01\" subnet_ip = \"10.0.0.0/24\" subnet_region = \"us-central1\" }, ] }`\n\nThese modules are maintained by Google and follow best practices.\n\n## \ud83d\udd10 3. Store State Securely with Google Cloud Storage + State Locking [...] Structure your repo by separating environments and modules:\n\n`terraform/ \u251c\u2500\u2500 modules/ \u2502 \u251c\u2500\u2500 gke/ \u2502 \u2514\u2500\u2500 vpc/ \u251c\u2500\u2500 environments/ \u2502 \u251c\u2500\u2500 dev/ \u2502 \u2502 \u2514\u2500\u2500 main.tf \u2502 \u2514\u2500\u2500 prod/ \u2502 \u2514\u2500\u2500 main.tf`\n\n- Modules: Reusable for different environments\n- Environments: Use separate folders and state files for `dev`, `staging`, `prod`\n\n## \ud83d\udce6 2. Use Official GCP Modules\n\nInstead of writing everything from scratch, use Terraform Google Modules:\n\nExample \u2014 VPC module: [...] # \ud83d\ude80 Terraform Best Practices on Google Cloud: A Practical Guide\n\nCuong Truong\n\nTerraform + Google Cloud Platform (GCP) is a powerful combo for managing scalable infrastructure-as-code. But without best practices, you might end up with messy state files, costly mistakes, or unmanageable resources.\n\nThis guide outlines best practices for using Terraform effectively on GCP \u2014 from structure and security to automation and collaboration.\n\n## \ud83e\uddf1 1. Organize Your Terraform Code",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Terraform Google Cloud infrastructure as code VPC tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38110495,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 52, score 0.381"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://blog.devops.dev/automating-google-cloud-instance-deployment-with-terraform-and-cloud-init-a79036ad684c",
+   "url_canonical": "https://blog.devops.dev/automating-google-cloud-instance-deployment-with-terraform-and-cloud-init-a79036ad684c",
+   "title": "Automating Google Cloud Instance Deployment with Terraform and Cloud-Init | by Safe | DevOps.dev",
+   "snippet": "In your preferred code editor, create a directory for the project `gcp-vm` , add a `main.tf` file and`variables.tf.`\n\n`gcp-vm/ \u251c\u2500\u2500 main.tf \u251c\u2500\u2500 variables.tf`\n\nIn your `main.tf ,`define your resources and configurations. provider, specifying GCP and a vm-instance.\n\nFor best practice, you can add a VPC network, a private subnetwork, a VPC router, NAT (Network Address Translation), and finally an internet route for a private network\n\n`main.tf` config [...] `provider \"google\" { credentials = \"key.json\" project = var.project region = var.region zone = var.zone } resource \"google_project_service\" \"compute_service\" { project = var.project service = \"compute.googleapis.com\" } resource \"google_compute_network\" \"vpc_network\" { name = \"terraform-network\" auto_create_subnetworks = false delete_default_routes_on_create = true } resource \"google_compute_subnetwork\" \"vpc_subnetwork\" { name = \"terraform-subnetwork\" ip_cidr_range = \"10.0.0.0/24\" region = [...] region = \"us-central1\" network = google_compute_network.vpc_network.self_link } resource \"google_compute_router\" \"router\" { name = \"quickstart-router\" network = google_compute_network.vpc_network.self_link } resource \"google_compute_router_nat\" \"nat\" { name = \"quickstart-router-nat\" router = google_compute_router.router.name region = google_compute_router.router.region nat_ip_allocate_option = \"AUTO_ONLY\" source_subnetwork_ip_ranges_to_nat = \"ALL_SUBNETWORKS_ALL_IP_RANGES\" } resource",
+   "domain": "blog.devops.dev",
+   "source": "web_search",
+   "query": "Terraform Google Cloud infrastructure as code VPC tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.18746005,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 52, score 0.187"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://discuss.google.dev/t/terraform-gcp-setup-guide-managing-infrastructure-like-a-pro/280355",
+   "url_canonical": "https://discuss.google.dev/t/terraform-gcp-setup-guide-managing-infrastructure-like-a-pro/280355",
+   "title": "Terraform + GCP Setup Guide: Managing Infrastructure Like a Pro - Apigee - Google Developer forums",
+   "snippet": "a logical piece of infrastructure: a VPC, a GKE cluster, or a Cloud Storage bucket.&lt;/p&gt; &lt;p&gt;For example:&lt;/p&gt; &lt;pre&gt;&lt;code class=\"lang-auto\"&gt;root/ \u251c\u2500\u2500 modules/ \u2502 \u251c\u2500\u2500 vpc/ \u2502 \u251c\u2500\u2500 compute\\_instance/ \u2502 \u251c\u2500\u2500 cloud\\_storage/ \u2502 \u2514\u2500\u2500 iam\\_roles/ \u251c\u2500\u2500 envs/ \u2502 \u251c\u2500\u2500 dev/ \u2502 \u2502 \u251c\u2500\u2500 main.tf \u2502 \u2502 \u251c\u2500\u2500 variables.tf \u2502 \u2502 \u2514\u2500\u2500 terraform.tfvars \u2502 \u251c\u2500\u2500 staging/ \u2502 \u2514\u2500\u2500 prod/ \u2514\u2500\u2500 backend/ \u2514\u2500\u2500 gcs\\_backend.tf &lt;/code&gt;&lt;/pre&gt; &lt;p&gt;This folder structure separates reusable logic [...] class='post' itemprop=\"text\"&gt; &lt;p&gt;When you start working with Google Cloud Platform (GCP) at scale, managing infrastructure manually through the console becomes inefficient fast. That\u2019s where Terraform enters the game the Infrastructure as Code (IaC) tool that helps you automate, version-control, and replicate your infrastructure setup with ease.&lt;/p&gt; &lt;p&gt;However, as deployments grow across multiple environments (dev, staging, prod), and multiple teams contribute, things can [...] + GCP = Scalable, Auditable Cloud&lt;/h3&gt; &lt;p&gt;When configured right, Terraform becomes a single source of truth for your GCP environment. You can roll back, audit changes, onboard new devs, and scale resources all through code.&lt;/p&gt; &lt;p&gt;The combination of Terraform modules, remote state, IAM security, and CI/CD automation is the backbone of a reliable cloud infrastructure setup.&lt;/p&gt; &lt;hr&gt; &lt;h3&gt;&lt;a name=\"p-821650-final-thoughts-9\" class=\"anchor\"",
+   "domain": "discuss.google.dev",
+   "source": "web_search",
+   "query": "Terraform Google Cloud infrastructure as code VPC tutorial",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2025-10-28T00:00:00+00:00",
+   "word_count": 679,
+   "rerank_score": 0.5806618,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Provision infrastructure as code with Terraform on Google Cloud"
+    ],
+    "reason": "A forum post covering Terraform on GCP best practices: modules, a GCS remote backend, service accounts, and Cloud Build CI/CD. It is fairly thin, and its variable example is technically wrong, since a Terraform variable default cannot reference a data source and the 'Parameter Manager' section actually shows Secret Manager."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "The Core Problem: Configuration Chaos",
+    "The Modular Approach",
+    "Remote Backend Setup: Why It Matters",
+    "Integrating Service Accounts and IAM",
+    "Variable Management with Parameter Manager",
+    "CI/CD Integration",
+    "Common Pitfalls to Avoid",
+    "The Bigger Picture: Terraform + GCP = Scalable, Auditable Cloud",
+    "Final Thoughts"
+   ],
+   "excerpt": "When you start working with Google Cloud Platform (GCP) at scale, managing infrastructure manually through the console becomes inefficient fast. That\u2019s where Terraform enters the game the Infrastructure as Code (IaC) tool that helps you automate, version-control, and replicate your infrastructure setup with ease. However, as deployments grow across multiple environments (dev, staging, prod), and multiple teams contribute, things can get messy. This guide walks you through how to structure, manage, and scale Terraform configurations on GCP in a way that\u2019s production-ready and clean. The Core Problem: Configuration Chaos Many teams begin by setting up a single Terraform project for GCP. It works fine at first. But once you introduce multiple environments and developers, you face: - Repeated configurations across .tf files. - Inconsistent project naming conventions. - Hardcoded credentials (a huge no-no). - Difficulty in reusing modules and maintaining state consistency. This is exactly the stage where you need a proper architecture for your Terraform setup. The Modular Approach Think of Terraform not as one giant script, but as a system of reusable modules. Each module should represent a logical piece of infrastructure: a VPC, a GKE cluster, or a Cloud Storage bucket. For example: root/ \u251c\u2500\u2500 modules/ \u2502 \u251c\u2500\u2500 vpc/ \u2502 \u251c\u2500\u2500 compute_instance/ \u2502 \u251c\u2500\u2500 cloud_storage/ \u2502 \u2514\u2500\u2500 iam_roles/ \u251c\u2500\u2500 envs/ \u2502 \u251c\u2500\u2500 dev/ \u2502 \u2502 \u251c\u2500\u2500 main.tf \u2502 \u2502 \u251c\u2500\u2500 variables.tf \u2502 \u2502 \u2514\u2500\u2500 terraform.tfvars \u2502 \u251c\u2500\u2500 staging/ \u2502 \u2514\u2500\u2500 prod/ \u2514\u2500\u2500 backend/ \u2514\u2500\u2500 gcs_backend.tf This folder structure separates reusable logic (modules) from environment-specific configuration (envs). Remote"
+  },
+  {
+   "index": 8,
+   "url": "https://github.com/terraform-google-modules/terraform-example-foundation",
+   "url_canonical": "https://github.com/terraform-google-modules/terraform-example-foundation",
+   "title": "GitHub - terraform-google-modules/terraform-example-foundation: Shows how the CFT modules can be composed to build a secure cloud foundation \u00b7 GitHub",
+   "snippet": "#### Networking\n\nUnder the network folder, one project for shared vpc network, are created per environment (`development`, `nonproduction`, and `production`) which is intended to be used as a Shared VPC host project for all projects in that environment. This stage only creates the projects and enables the correct APIs, the following networks stages, 3-networks-svpc and 3-networks-hub-and-spoke, create the actual Shared VPC networks.\n\n### 2. environments [...] This step focuses on creating a Shared VPC per environment (`development`, `nonproduction`, and `production`) in a standard configuration with a reasonable security baseline. Currently, this includes: [...] ### 4. projects\n\nThis step is focused on creating service projects with a standard configuration that are attached to the Shared VPC created in the previous step and application infrastructure pipelines. Running this code as-is should generate a structure as shown below:",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "Terraform Google Cloud infrastructure as code VPC tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.0840483,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 52, score 0.084"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/guides/getting_started",
+   "url_canonical": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/guides/getting_started",
+   "title": "Getting Started with the Google Cloud provider - Terraform Registry",
+   "snippet": "Install Terraform and read the Terraform getting started guide that follows. This guide will assume basic proficiency with Terraform - it is an introduction to",
+   "domain": "registry.terraform.io",
+   "source": "web_search",
+   "query": "Terraform Google Cloud infrastructure as code VPC tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2038188,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 52, score 0.204"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://docs.cloud.google.com/compute/docs/instance-groups/creating-groups-of-managed-instances",
+   "url_canonical": "https://docs.cloud.google.com/compute/docs/instance-groups/creating-groups-of-managed-instances",
+   "title": "Basic scenarios for creating managed instance groups (MIGs) \u00a0|\u00a0 Compute Engine \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "+ Automatically resize a MIG based on increases or decreases in load by configuring an autoscaler\n  + Create a resize request in the MIG\n  + Manually set the size of a MIG\n  + Disable creation retries mode during resize\n  + Create instances with specific names in a MIG\n  + Delete specific instances from a group\n  + Abandon instances from a group\n Increase the group's size limit\n Delete the group\n\n### Change the group's VM configuration [...] | Create a MIG with autoscaling | You want your MIG to automatically create VMs in the group when demand increases and delete VMs when demand drops. |\n| Create a MIG that uses Flex-start VMs | Your workload runs for no longer than seven days, and you want to obtain highly demanded resources like GPUs or TPUs at a discounted price. |\n| Create a MIG that uses Spot VMs | Your workload can tolerate disruptions and you want to take advantage of the cost-savings associated with Spot VMs. | [...] ### Add MIG features\n\n Set up an application-based health check to automatically recreate VMs if your application does not respond as expected\n Set up a load balancer to distribute user traffic across multiple instances of your application\n\n## Tutorials\n\nTry a tutorial:\n\n Use autohealing for highly available applications\n Use load balancing for highly available applications\n Use autoscaling for highly scalable applications\n Migrate an existing workload to a stateful managed instance group",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "managed instance groups autoscaling Google Cloud how it works tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23191893,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 52, score 0.232"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://dev.to/latchudevops/part-36-mastering-gcp-managed-instance-groups-stateless-load-balancing-autoscaling-canary-3l68",
+   "url_canonical": "https://dev.to/latchudevops/part-36-mastering-gcp-managed-instance-groups-stateless-load-balancing-autoscaling-canary-3l68",
+   "title": "Part-36: Mastering GCP Managed Instance Groups (Stateless): Load Balancing, Autoscaling & Canary Deployments - DEV Community",
+   "snippet": "- MIGs support autoscaling that dynamically adds or removes VM instances from the group in response to increases or decreases in load\n- You can configure an autoscaling policy to specify how you want to scale the group.\n- In your autoscaling policy, you can set one or more signals to scale the group based on CPU utilization, load balancing capacity, Cloud Monitoring metrics and Schedules\n\n## \ud83d\udd39 Step-10: Manage Schedules [...] Reactive autoscaling works after CPU/traffic load increases. Predictive autoscaling uses machine learning to forecast traffic trends and scale before demand spikes.\n\nTo enable:\n\n- Go to Compute Engine \u2192 Instance Groups \u2192 mig-stateless\n- Click Edit\n- Under Predictive Autoscaling \u2192 click \u201cSee if predictive autoscaling can optimize your availability\u201d\n- Turn Predictive Autoscaling = ON\n\nmig23\n\nmig24 [...] With MIGs, you don\u2019t manage VMs individually. Instead, you manage the entire group. If one VM goes down, Google automatically replaces it. If demand increases, MIGs automatically scale your app.\n\n## \ud83d\udd39 Why Stateless MIGs?\n\nA stateless MIG is the most common configuration, where all VM instances are identical and do not persist unique state data.\n\nKey points:\n\n- All VMs are created using the same instance template.\n- Instance Template is mandatory.\n- Recommended for 99% of use cases.\n\nmig1",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "managed instance groups autoscaling Google Cloud how it works tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.30151674,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 52, score 0.302"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://www.youtube.com/watch?v=COC143ckAFM",
+   "url_canonical": "https://youtube.com/watch?v=COC143ckAFM",
+   "title": "EP 6. Managed Instance Groups(MIG) in Google Cloud",
+   "snippet": "[13:27] auto scaling will keep checking the cpu utilization on these servers and whenever it finds out\n[13:36] the threshold is greater than whatever you have set let's say you did set it greater than 60\n[13:45] then it will try to add more vm to it if the maximum number is set as four\n[13:53] right and whenever the cpu utilization goes less than 60 then it will delete the vm from the\n[14:01] manage instance group right so this is how managed instance group work and this is how you would attain [...] [1:27] which scale based on the demand this is also known as auto scaling let's say you set the auto scaling on cpu utilization\n[1:36] at 60 threshold so when cpu utilization for any of the vm goes above 60\n[1:46] a new vm will be added to the managed instance group based on the instance templates configuration when the cpu utilization\n[1:54] goes below 60 percent the newly added vm will be deleted from [...] [5:13] three instances in three different zones for high availability and redundancy right but for this demo purpose let's\n[5:21] select single zone and our instances will be provisioned in u.s central 1a\n[5:29] then there is an order scaling mode to automatically add or remove the instances to the group based on the\n[5:37] matrix threshold that we specify so let's say we select this option add or remove instances to the group minimum",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "managed instance groups autoscaling Google Cloud how it works tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://prwatech.in/blog/google-cloud-platform/instance/instance-template-creation-and-creating-instance-using-instance-template",
+   "url_canonical": "https://prwatech.in/blog/google-cloud-platform/instance/instance-template-creation-and-creating-instance-using-instance-template",
+   "title": "GCP Instance Templates, Managed Groups and Autoscaling",
+   "snippet": "If you want the group to grow and shrink, choose the autoscaling mode that adds and removes instances, then choose CPU utilization as the signal and set a target. The autoscaler compares the group\u2019s average CPU against that target. If the average is above it, the group scales out, up to your maximum. If it is below, the group scales in, down to your minimum. [...] Click Create instance group.\n\nThe form looks like creating a VM, but here you create several VMs with the same specification. Give the group a name, choose the location, then choose the instance template.\n\nSelect the instance template you want, then open the Autoscaling mode setting. You now choose one of two paths. Pick a fixed size, or turn autoscaling on. [...] This walks through creating a template, creating a managed instance group from it, and choosing between a fixed number of VMs and autoscaling, then covers how to change a template later.\n\nPrerequisites:\n\nOpen the console, Open the compute engine &gt; Instance Templates\n\nClick Create instance template.\n\nThe form is much like creating a single VM. Set the machine type, boot disk, networking, and anything else the VMs should have.",
+   "domain": "prwatech.in",
+   "source": "web_search",
+   "query": "managed instance groups autoscaling Google Cloud how it works tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-07T00:00:00+00:00",
+   "word_count": 475,
+   "rerank_score": 0.4766533,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Scale VMs with managed instance groups and autoscaling"
+    ],
+    "reason": "A console walkthrough of creating instance templates and a MIG with fixed size or CPU-based autoscaling, covering the MIG/autoscaling objective accurately. It is thin, with no detail on autohealing, rolling updates or other scaling signals, it has a leftover editorial note, and the promised section on changing templates does not appear in the excerpt."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "An instance template is a saved set of VM settings, such as machine type, boot disk image, labels, metadata, and networking, that you can use to create VMs again and again with the same configuration. A managed instance group, or MIG, is a collection of identical VMs created from one template, with services such as autoscaling and autohealing built in. Templates matter once you need more than one VM. Instead of filling in the same form repeatedly, and drifting slightly each time, you define the VM once. Two facts shape how you work with them. A template cannot be edited after it is created. And a group is only as good as its sizing settings, which decide how many VMs run and what you pay. This walks through creating a template, creating a managed instance group from it, and choosing between a fixed number of VMs and autoscaling, then covers how to change a template later. Prerequisites: Open the console, Open the compute engine > Instance Templates Click Create instance template. The form is much like creating a single VM. Set the machine type, boot disk, networking, and anything else the VMs should have. Click Create once you have chosen the settings. The instance template is created. Google Cloud has two kinds of instance template. A global template can be reused in different regions. A regional template can be used only in the region it was created in, which helps if you want to reduce cross region dependency or meet"
+  },
+  {
+   "index": 14,
+   "url": "https://docs.cloud.google.com/compute/docs/autoscaler",
+   "url_canonical": "https://docs.cloud.google.com/compute/docs/autoscaler",
+   "title": "Autoscaling groups of instances \u00a0|\u00a0 Compute Engine \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "Autoscaling works by adding more VMs to your MIG when there is more load (scaling out), and deleting VMs when the need for VMs is lowered (scaling in).\n\n## Prerequisites\n\nThe autoscaler uses the Compute Engine Service Agent to add and remove instances in the group. Google Cloud automatically creates this service account, as well as its IAM policy binding to the Compute Engine Service Agent role, when the Compute Engine API is enabled. [...] ## What's next\n\n1. Learn how autoscaling works in a regional MIG.\n2. If you don't have an existing MIG, review how to create a managed instance group.\n3. Create an autoscaler that scales on:\n\n    CPU utilization\n    Load balancing serving capacity\n    Cloud Monitoring metrics\n    Schedules\n4. Manage your autoscaler, for example, to get information about an autoscaler, to control the scale-in rate, or to temporarily restrict autoscaling. [...] Autoscaling is a feature of managed instance groups (MIGs). A managed instance group is a collection of virtual machine (VM) instances that are created from a common instance template. An autoscaler adds or deletes instances from a managed instance group based on the group's autoscaling policy. Although Compute Engine has both managed and unmanaged instance groups, only managed instance groups can be used with an autoscaler.",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "managed instance groups autoscaling Google Cloud how it works tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.35059974,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 52, score 0.351"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://cloud.google.com/instance-groups",
+   "url_canonical": "https://cloud.google.com/instance-groups",
+   "title": "Instance Groups | Google Cloud",
+   "snippet": "5:31\n\nHow It Works\n\nTo use MIGs, you'll first create an instance template that defines the configuration for all VMs in the group. Then create a MIG by specifying the instance template, number of VMs needed, and optionally an autoscaling and autohealing configuration. Then the MIG will create and manage VMs for you.\n\nHighly available web applications [...] Features\n\nWhen your apps require additional compute resources, autoscaled managed instance groups (MIGs) can automatically grow the number of VMs in the group to meet demand. If demand drops, autoscaled MIGs can automatically shrink to reduce your costs. You could also scale proactively using predictive or scheduled autoscaling.\n\nVIDEO\n\n4:54 [...] Google Cloud's managed instance group (MIG) is a set of virtual machines sharing the same configuration that you can manage as one entity.\n\nNew customers get $300 in free credits to spend on Google Cloud. Looking for something else? Browse other Compute Engine solutions.\n\nScale up to 4,000 VMs as one group\n\nUse ML-driven predictive autoscaling to improve response times\n\nMake your VMs highly available with stateful capabilities\n\nExplore how MIGs save time by automating your deployments\n\nFeatures",
+   "domain": "cloud.google.com",
+   "source": "web_search",
+   "query": "managed instance groups autoscaling Google Cloud how it works tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40584955,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 52, score 0.406"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://medium.com/@me.sanjeev3d/gcp-2-managed-instance-groups-mig-5c3077e8c5d3",
+   "url_canonical": "https://medium.com/@me.sanjeev3d/gcp-2-managed-instance-groups-mig-5c3077e8c5d3",
+   "title": "Medium",
+   "snippet": "1\\. Create a VM Instance: Use an instance template (e.g., my-instance-template) with a custom image.  \n2\\. Access Instance Groups: Navigate to the instance groups section in your cloud console.  \n3\\. Create a Managed Instance Group:\n\n\u2022 Select the instance template.  \n\u2022 Choose the location (single zone or multiple zones for higher availability).  \n\u2022 Configure autoscaling (mode, minimum and maximum instances, metrics).  \n\u2022 Enable auto healing and set up health checks. [...] \u2022 Zonal: Instances are located in a specific zone.  \n\u2022 Regional: Instances are distributed across multiple zones within a region, providing higher availability.\n\nCreating Managed Instance Groups: A Step-by-Step Guide\n\nStep 1: Create an Instance Template\n\nThe first requirement for creating a managed instance group is an instance template. An instance template is a blueprint for VM instances, defining machine type, image, and configuration.\n\nStep 2: Configure Autoscaling [...] For example, if you change the minimum and maximum number of instances to three, the group will update accordingly, and a third instance will be up and running shortly.\n\nPreviously, we made a basic update by changing the number of instances and adjusting the auto-scaling configuration to have a minimum and maximum of three instances. This allowed us to see the automatic scaling in action. Beyond this, there are several other updates you can perform on a managed instance group.\n\nRolling Updates",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "managed instance groups autoscaling Google Cloud how it works tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.39880496,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 52, score 0.399"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://www.geeksforgeeks.org/cloud-computing/google-compute-engine-autoscaler-with-persistent-disks-dynamic-scaling",
+   "url_canonical": "https://geeksforgeeks.org/cloud-computing/google-compute-engine-autoscaler-with-persistent-disks-dynamic-scaling",
+   "title": "Google Compute Engine Autoscaler with Persistent Disks: Dynamic Scaling - GeeksforGeeks",
+   "snippet": "In the Compute Engine section, go to \"Instance Group.\"\n\ngo-to-Instance-Group\n\ngo to Instance Group\n\nClick \"Create Instance Group\" and select \"Managed Instance group.\"\n\ncreate-instance-group\n\nCreate Instance Group\n\nConfigure the group, specifying the instance template you created, the zone, and the target size of the group.\n\n### Step 5 - Configure Autoscaler\n\nIn the \"Instance Group\" section, click at the name of the managed instance Group you created.Go to the \"Autoscaling\" tab. [...] The Google Compute Engine Autoscaler is a tool designed to automatically adjust the number of virtual machine instances in a managed instance group based on the observed load or a specified metric. This ensures that your application has the important resources to handle varying workloads efficiently. Autoscaling facilitates the optimization of useful resource usage, reduces prices, and improves the overall performance and reliability of your application.\n\n### Key Features of GCE Autoscaler [...] Automatic Scaling: GCE Autoscaler monitors the load on your instances and automatically adjusts the number of virtual machine times in the managed instance group.\n Customizable Scaling Policies: Users can define scaling rules based totally on metrics like CPU usage, HTTP load balancing serving capacity, or custom metrics. This flexibility allows for fine-tuning the autoscaling conduct consistent with precise software necessities.",
+   "domain": "geeksforgeeks.org",
+   "source": "web_search",
+   "query": "managed instance groups autoscaling Google Cloud how it works tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2324151,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 52, score 0.232"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://stackoverflow.com/questions/79236190/how-to-configure-autoscaler-in-managed-instance-group-to-autoscale-when-required",
+   "url_canonical": "https://stackoverflow.com/questions/79236190/how-to-configure-autoscaler-in-managed-instance-group-to-autoscale-when-required",
+   "title": "How to configure autoscaler in managed instance group ...",
+   "snippet": "I have successfully set up a managed instance group and load balancer using the guide available at guide. ... google-cloud-platform \u00b7 terraform",
+   "domain": "stackoverflow.com",
+   "source": "web_search",
+   "query": "managed instance groups autoscaling Google Cloud how it works tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3522023,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 52, score 0.352"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://www.youtube.com/watch?v=bsG-wP9_wF8",
+   "url_canonical": "https://youtube.com/watch?v=bsG-wP9_wF8",
+   "title": "Managed vs Unmanaged Instance Group in Google Cloud",
+   "snippet": "Get a clear understanding of Google Cloud's Instance Groups in this detailed tutorial! Learn the key differences between Managed and",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "managed instance groups autoscaling Google Cloud how it works tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://devopscube.com/setup-kubernetes-cluster-google-cloud",
+   "url_canonical": "https://devopscube.com/setup-kubernetes-cluster-google-cloud",
+   "title": "How To Configure and Setup Kubernetes Cluster On Google Cloud (GKE)",
+   "snippet": "1. Spin up the cluster in `us-central1` the region with one instance per zone (total three zones) using `g1-small`(1.7GB) machine type with autoscaling enabled.\n2. Preemptible VMs with autoscaling to a maximum of three-node per to reduce the cost of the cluster.\n3. Cluster gets deployed with custom VPC, subnets & secondary ranges we created in the previous section. [...] Finally we have arrived to the following network ranges.\n\n1. Primary subnet (For Cluster Nodes) - 10.0.1.0/24\n2. Secondary network (For pods) - 172.16.0.0/18\n3. Secondary network (For services) - 172.16.64.0/20\n\nSo here is what we are going to do.\n\n1. Create a VPC\n2. Add a subnet with pod and service secondary range networks.\n\nNow that we have finalized the network ranges let's create a VPC network. I am calling network name as `gke-network` [...] gcloud container clusters create demo-gke \\ --region us-central1 \\ --no-enable-ip-alias \\ --node-locations us-central1-a,us-central1-b,us-central1-c \\ --num-nodes 1 \\ --enable-autoscaling \\ --min-nodes 1 \\ --max-nodes 3 \\ --node-labels=env=dev \\ --machine-type g1-small \\ --enable-autorepair \\ --node-labels=type=webapps \\ --enable-vertical-pod-autoscaling \\ --preemptible \\ --disk-type pd-standard \\ --disk-size 50 \\ --enable-ip-alias \\ --network gke-network \\ --subnetwork gke-subnet-a \\",
+   "domain": "devopscube.com",
+   "source": "web_search",
+   "query": "GKE cluster configuration deployment quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.370522,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 52, score 0.371"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://docs.cloud.google.com/kubernetes-engine/docs/deploy-app-cluster",
+   "url_canonical": "https://docs.cloud.google.com/kubernetes-engine/docs/deploy-app-cluster",
+   "title": "Quickstart: Deploy an app to a GKE cluster \u00a0|\u00a0 Google Kubernetes Engine (GKE) \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "You should see one `hello-server` Pod running on your cluster.\n2. Inspect the `hello-server` Service by using `kubectl get service`:\n\n   ```\n      \n   ```\n\n   From this command's output, copy the Service's external IP address from the `EXTERNAL-IP` column.\n3. View the application from your web browser by using the external IP address with the exposed port:\n\n   ```\n    \n   ```\n\nYou have just deployed a containerized web application to GKE. [...] ```\n     \\   \n```\n\nThis command configures `kubectl` to use the cluster you created.\n\n## Deploy an application to the cluster\n\nNow that you have created a cluster, you can deploy a containerized application to it. For this quickstart, you can deploy our example web application, `hello-app`. [...] This section shows you how to create a cluster in Autopilot mode, which is the recommended cluster mode for most production use cases. You could alternatively use a GKE Standard mode cluster to do these steps.\n\nCreate an Autopilot cluster named `hello-cluster`:\n\n```\n     \\  =\n```\n\nIt might take several minutes to finish creating the cluster.\n\n### Get authentication credentials for the cluster\n\nAfter creating your cluster, you need to get authentication credentials to interact with the cluster:",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "GKE cluster configuration deployment quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15414697,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 52, score 0.154"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://www.youtube.com/watch?v=nSEtIRl_tk0",
+   "url_canonical": "https://youtube.com/watch?v=nSEtIRl_tk0",
+   "title": "Create a GKE Cluster & Deploy Nginx in 10 Minutes | Google Cloud Tutorial | DevOps Pro Junction",
+   "snippet": "- Author: DevOps Pro Junction\n- Channel: \n- Published: 2026-05-14\n- View count: 554 views\n- Chapters: Intro & Prerequisites, Enabling the GKE API, Configuring the GKE Cluster (Standard Mode), IAM & Service Account Setup, Cluster Creation & Status Check, Node Pool & Machine Configuration, Navigating to Workloads, Deploying the Nginx Container, Exposing Nginx (Service/Load Balancer), Testing the External IP, Conclusion & Cleanup\n\n## Transcript [...] [00:05:30] Navigating to Workloads\n\n[00:06:15] Deploying the Nginx Container\n\n[00:08:00] Exposing Nginx (Service/Load Balancer)\n\n[00:09:15] Testing the External IP\n\n[00:09:50] Conclusion & Cleanup\n\nLearn how to set up a Google Kubernetes Engine (GKE) cluster using the Google Cloud Console in record time. In this step-by-step tutorial, we move from a blank project to a live Nginx deployment in under 10 minutes.\n\nWhat we cover:\n\nEnabling the GKE API [...] # Create a GKE Cluster & Deploy Nginx in 10 Minutes | Google Cloud Tutorial | DevOps Pro Junction\n\n#gke #cluster #gcp \nCreate a GKE Cluster & Deploy Nginx in 10 Minutes | Google Cloud Tutorial | DevOps Pro Junction\n\nGitHub link:- \n\n[00:00:00] Intro & Prerequisites\n\n[00:00:45] Enabling the GKE API\n\n[00:01:30] Configuring the GKE Cluster (Standard Mode)\n\n[00:02:27] IAM & Service Account Setup\n\n[00:04:00] Cluster Creation & Status Check\n\n[00:04:55] Node Pool & Machine Configuration",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "GKE cluster configuration deployment quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://logz.io/blog/containerized-app-gke",
+   "url_canonical": "https://logz.io/blog/containerized-app-gke",
+   "title": "Deploying a Containerized App in Google GKE | Logz.io",
+   "snippet": "In this tutorial, we will go with the default setting, a single-zone three-node cluster, by simply clicking \u201cCreate\u201d:\n\nGKE cluster basics\n\nIn a couple of minutes, your new cluster will be created. A green check will appear in the Kubernetes cluster list, as seen below:\n\nGKE cluster list\n\nClick the \u201cConnect\u201d button, and then click \u201cRun in Cloud Shell\u201d to continue in the terminal. In the terminal, run the following command to list the nodes: [...] ```\nkubectl get nodes NAME STATUS ROLES AGE VERSION gke-hello-default-pool-d30403be-94dc Ready 3m31s v1.14.10-gke.36 gke-hello-default-pool-d30403be-b2bv Ready3m31s v1.14.10-gke.36 gke-hello-default-pool-d30403be-v9xz Ready3m28s v1.14.10-gke.36\n```\n\nThe default setup will create three nodes, as shown above. You can also run other `kubectl` commands and play around with your newly-created cluster.\n\nNext, let\u2019s deploy our containerized app to the cluster.\n\n## Containers to the Cloud [...] Authenticate to the registry with the following command, and then push the image:\n\n`gcloud auth configure-docker docker push gcr.io/${DEVSHELL_PROJECT_ID}/hello-app:v1`\n\nThe last step packaged and uploaded the container image to the registry. Now, we are ready to create a Kubernetes cluster and distribute the hello-app application over the cloud.\n\n## Creating a Kubernetes Cluster in GKE",
+   "domain": "logz.io",
+   "source": "web_search",
+   "query": "GKE cluster configuration deployment quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.11388496,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 52, score 0.114"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://www.flexera.com/blog/finops/google-kubernetes-engine-working-with-gke-clusters",
+   "url_canonical": "https://flexera.com/blog/finops/google-kubernetes-engine-working-with-gke-clusters",
+   "title": "Working with GKE clusters: A practical guide",
+   "snippet": "A GKE cluster must have at least one master and several workers (nodes), which are Compute Engine VM instances used to run Kubernetes processes. You can deploy your applications to the cluster, and they will run on the nodes.\n\nYou can create a single-node cluster using this command:\n\n```\ngcloud container clusters create example-cluster --num-nodes=1\n```\n\n### Step 3: Get the Auth Credentials for Your Cluster [...] ```\nNAME STATUS AGE gke-cluster-1-original-pool-5b4f78de-0a6b Ready 2h gke-cluster-1-original-pool-5b4f78de-9zxm Ready 2h gke-cluster-1-original-pool-5b4f78de-y6gt Ready 2h gke-cluster-1-original-pool-5b4f78de-h2b1 Ready 2h\n```\n\nStep 1: Create a new node pool\n\nYou can use the following command to create a fresh node pool called\n\n```\nnew-pool: gcloud container node-pools create new-pool --region us-central1-c --cluster example-cluster\n``` [...] Once you\u2019ve created the cluster, you need authentication credentials to enable interactions with it. Use the following command to configure `kubectl` to use the specified cluster \u2014 in this case,\n\n```\nexample-cluster: gcloud container clusters get-credentials autopilot-cluster-1 --zone us-central1\n```\n\n## How to upgrade a GKE cluster",
+   "domain": "flexera.com",
+   "source": "web_search",
+   "query": "GKE cluster configuration deployment quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33222425,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 52, score 0.332"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://blog.maximeheckel.com/posts/how-i-got-started-with-kubernetes-on-gke-5f829eca98bc",
+   "url_canonical": "https://blog.maximeheckel.com/posts/how-i-got-started-with-kubernetes-on-gke-5f829eca98bc",
+   "title": "How I got started with Kubernetes on GKE - The Blog of Maxime Heckel",
+   "snippet": "Let\u2019s save the above file on our machine and deploy these workloads by running: `kubectl apply -f PATH/FILENAME.yml`. The deployment shouldn\u2019t take more than a few seconds, and then we can verify that all our workloads are actually deployed. Run `kubectl get TYPE`, where type is any of the Kubernetes types we defined above, e.g. `kubectl get pods`, to list any Kubernetes workloads of a given type. If you want to know more about them you can run `kubectl describe TYPE NAME`, e.g. `kubectl [...] Kubernetes workloads are usually described with YAML files, which can be organized pretty much however we want. We can even multiple types of Kubernetes workloads in a single YAML file.  \n As an example, here\u2019s a YAML file containing the definition of the first workloads we\u2019ll deploy on our Kubernetes cluster:\n\nKubernetes deployment\n\n```\n\n1\n\napiVersion: apps/v1beta1\n\nkind: Deployment\n\n3\n\nmetadata:\n\n4\n\n name: website\n\n5\n\nspec:\n\n6\n\n selector:\n\n7\n\n matchLabels:\n\n8\n\n app: website\n\n9 [...] app: website\n\n9\n\n replicas: 1 # For now we declare only one replica\n\n10\n\n template: # We define pods within this field in our deployment\n\n11\n\n metadata:\n\n12\n\n labels:\n\n13\n\n app: website\n\n14\n\n spec:\n\n15\n\n containers:\n\n16\n\n - name: website\n\n17\n\n image: nginx:latest\n\n18\n\n imagePullPolicy: \"Always\"\n\n19\n\n ports:\n\n20\n\n - containerPort: 80 # The nginx container exposes port 80\n\n21\n\n22\n\n23\n\n24\n\napiVersion: v1\n\n25\n\nkind: Service\n\n26\n\nmetadata:\n\n27\n\n name: website\n\n28\n\n labels:\n\n29\n\n run: website\n\n30",
+   "domain": "blog.maximeheckel.com",
+   "source": "web_search",
+   "query": "GKE cluster configuration deployment quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.1409621,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 52, score 0.141"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://reportportal.io/docs/installation-and-deployment/advanced-installation/QuickStartWithGCPGKE",
+   "url_canonical": "https://reportportal.io/docs/installation-and-deployment/advanced-installation/QuickStartWithGCPGKE",
+   "title": "Quick Start Guide for Google Cloud Platform GKE | ReportPortal Documentation",
+   "snippet": "We recommend to create a separate IAM Service Account for working with GKE cluster.\n\n## Create a GKE cluster\u200b\n\nAll GKE clusters are created as public clusters by default.\n\nYou can create two types of GKE clusters:\n\nWe recommend to use Autopilot mode.  \nIt is a managed Kubernetes environment that reduces the operational cost.\n\n### Create a cluster in Autopilot mode\u200b\n\nIt's pretty simple to create a cluster in Autopilot mode: [...] `gcloud container clusters create-auto ${CLUSTER_NAME}\\ --location=${REPO_LOCATION}`\n\nYou can use the Google Filestore CSI driver for the Autopilot cluster.  \nIt is enabled by default.  \nMinimal storage size for Google Filestore is 1 TB.  \nCheck the pricing.\n\nMore information about creating a cluster in Autopilot mode.\n\n### Create a cluster in Standard mode\u200b\n\nFor a standard cluster you need to specify a machine type and a number of nodes. [...] `helm install\\ --setingress.class=\"gce\"\\ --setuat.superadminInitPasswd.password=${SUPERADMIN_PASSWORD}\\ --setuat.resources.requests.memory=\"1Gi\"\\ --setserviceapi.resources.requests.cpu=\"1000m\"\\ --setserviceapi.resources.requests.memory=\"2Gi\"\\ --setserviceanalyzer.resources.requests.memory=\"1Gi\"\\ --setstorage.type=\"filesystem\"\\ --setstorage.volume.storageClassName=\"standard-rwx\"\\ --setminio.install=false \\ ${RELEASE_NAME}\\",
+   "domain": "reportportal.io",
+   "source": "web_search",
+   "query": "GKE cluster configuration deployment quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23736413,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 52, score 0.237"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://curity.io/resources/learn/kubernetes-gke-idsvr-kong-phantom",
+   "url_canonical": "https://curity.io/resources/learn/kubernetes-gke-idsvr-kong-phantom",
+   "title": "Deploy to Google Kubernetes Engine (GKE) | Curity Identity Server",
+   "snippet": "URLs\n\nThis tutorial will alias the load balancer public IP address to local development domain names, which provides an easy and free way for developers to use real world URLs. However in an enterprise setup, you would create globally resolvable custom internet domain names using a paid domain name service like google cloud DNS.\n\n## Installation\n\nInstallation will create a new private GKE cluster as per the configuration options defined in `cluster-config/gke-cluster-config.json`. [...] The deployment process is automated via a simple bash script.\n\nbash\n\n12\n\n```\n\n./deploy-idsvr-gke.sh --install\n\n./deploy-idsvr-gke.sh --delete\n\n```\n\n### Installation Prerequisites\n\nThe following prerequisites must be met before proceeding ahead with the installation.\n\n A GCP project and ensure that GKE API is enabled.\n gcloud CLI installed and configured.\n Helm\n kubectl\n OpenSSL\n jq\n\nThere are a few steps needed to initialize a new google cloud project and link the `gcloud cli` with the project [...] The `idsvr-config/helm-values.yaml.template` file contains the Identity server deployment configuration. You can add any additional configurations to the file if needed.\n\nAn exhaustive set of configuration options can be found in the github repository.\n\n### NGINX & Kong Ingress Controller Configuration\n\nBefore using NGINX or Kong Ingress controllers, you must add the phantom token plugin as shown in the following Dockerfile examples:\n\ndockerfile\n\n12345678\n\n```",
+   "domain": "curity.io",
+   "source": "web_search",
+   "query": "GKE cluster configuration deployment quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.120677195,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 52, score 0.121"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://medium.com/google-cloud/helm-on-gke-cluster-quick-hands-on-guide-ecffad94b0",
+   "url_canonical": "https://medium.com/google-cloud/helm-on-gke-cluster-quick-hands-on-guide-ecffad94b0",
+   "title": "Helm on GKE cluster \u2014 quick hands-on guide",
+   "snippet": "This quick guide helps with some practicalities on getting helm running on Google Kubernetes Engine (GKE) cluster.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "GKE cluster configuration deployment quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21472473,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 52, score 0.215"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://cloud.google.com/kubernetes-engine",
+   "url_canonical": "https://cloud.google.com/kubernetes-engine",
+   "title": "Google Kubernetes Engine (GKE) | Google Cloud",
+   "snippet": "GKE attached clusters lets you register, or attach, any conformant Kubernetes cluster you\u2019ve created yourself to the GKE management environment. Attaching a cluster gives you GKE management and control over it, along with access to additional features like Config Sync, Cloud Service Mesh, and Fleets.\n\nHow It Works [...] For node pools and compute classes that don't use Autopilot, you're billed for the nodes' underlying Compute Engine instances until the nodes are deleted.\n\nRefer to Compute Engine pricing\n\nLearn more about GKE pricing. View all pricing details.\n\n### Pricing calculator\n\n### Custom quote\n\n### Start your proof of concept\n\n### Get started with one free cluster per month.\n\n### Want to learn more about GKE?\n\n### Deploy an app to a GKE cluster\n\n### Find solutions with simple click to deploy to GKE [...] Within each GKE cluster, GKE manages the Kubernetes control plane life cycle from cluster creation to deletion. With Autopilot enabled, GKE can also manage your nodes, including automated provisioning, scaling, and scheduling. Or, you can opt for more control and manage the nodes yourself.\n\nHow GKE works\n\n### Build platforms for all of your workloads\n\n#### {msg desc=\"Alternative text for a build icon\"}build{/msg}Tutorials, quickstarts, & labs",
+   "domain": "cloud.google.com",
+   "source": "web_search",
+   "query": "GKE cluster configuration deployment quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26948795,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 52, score 0.269"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://stategraph.com/blog/how-to-build-gke-cluster-with-terraform",
+   "url_canonical": "https://stategraph.com/blog/how-to-build-gke-cluster-with-terraform",
+   "title": "Provisioning Google Cloud Infrastructure with Terraform (GKE Cluster Example)",
+   "snippet": "The `depends_on` ensures Terraform waits for API activation to complete. Without this, you'll see errors about APIs being disabled even though your configuration enables them. The error message \"googleapi: Error 403: Kubernetes Engine API has not been used in project\" means Terraform tried to create the cluster before the API finished enabling. This happens because API enablement is eventually consistent - the `google_project_service` resource completes successfully, but the API isn't [...] - Without `container.admin`, you can't create the cluster itself\n- Without `compute.networkAdmin`, the VPC and subnet creation fails\n- Without `iam.serviceAccountUser`, the node pools can't use the default compute service account.\n\nGenerate a key for local testing, though we'll replace this with Workload Identity Federation in the GitHub Actions section: [...] GCP requires explicit API enablement before you can create resources. Terraform can enable APIs, but timing issues cause failures when resources try to create before their API's activated. Add explicit dependencies to prevent this:\n\n`resource\"google_container_cluster\"\"primary\"{ # ... cluster configuration ... depends_on=[ google_project_service.required_apis[\"container.googleapis.com\"], google_project_service.required_apis[\"compute.googleapis.com\"], ] }`",
+   "domain": "stategraph.com",
+   "source": "web_search",
+   "query": "Terraform GKE common mistakes provisioning errors tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2025-09-04T00:00:00+00:00",
+   "word_count": 3610,
+   "rerank_score": 0.57322514,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Provision infrastructure as code with Terraform on Google Cloud",
+     "Provision and configure GKE clusters"
+    ],
+    "reason": "A hands-on Terraform walkthrough of a GCS remote backend, API enablement, a VPC with secondary ranges and a regional GKE cluster with an autoscaling node pool and Workload Identity, with clear explanations. One claim is inaccurate: GKE's cluster management fee is the same for zonal and regional clusters, so regional does not triple control plane costs. It has no exercises and no managed instance group content."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Provisioning Google Cloud Infrastructure with Terraform (GKE Cluster Example)",
+    "Introduction",
+    "Creating a GKE Cluster with Terraform",
+    "Setting Up Your Google Cloud Service Account",
+    "Configuring Terraform State Storage",
+    "Building the Network Foundation",
+    "Defining the GKE Cluster",
+    "Integrating GitHub Actions to Automate the Deployment",
+    "Configuring Workload Identity Federation",
+    "Creating the GitHub Actions Workflow",
+    "Common GCP-Specific Challenges",
+    "API Enablement Dependencies",
+    "Project Quota Limitations",
+    "Network Peering and IP Range Conflicts",
+    "Conclusion",
+    "GKE FAQs",
+    "What is a GKE cluster?",
+    "How much does a GKE cluster cost?",
+    "What is the best way to use Google Cloud managed services from an application running in GKE?"
+   ],
+   "excerpt": "Provisioning Google Cloud Infrastructure with Terraform (GKE Cluster Example) What you'll learn: This hands-on guide walks through creating a production-ready GKE cluster using Terraform, including VPC networking, GitHub Actions automation, and Workload Identity Federation. You'll build a complete infrastructure-as-code foundation that eliminates manual configuration and scales across environments. Introduction Managing Kubernetes infrastructure through point-and-click interfaces creates undocumented configuration that then becomes a problem months later. Your GKE cluster runs smoothly until someone needs to recreate it. Nobody documented which IAM roles they assigned, what firewall rules they created, or why they chose specific node pool settings. Now you're reverse-engineering a production cluster by clicking through dozens of Cloud Console screens, trying to identify every setting that matters. Each manual configuration represents technical debt that accumulates whenever you need to replicate, modify, or troubleshoot your infrastructure. Terraform changes this dynamic by expressing your GKE cluster as code. Your networking setup, node pool specifications, and security policies exist as reviewable, version-controlled code. When you need a new cluster, you run terraform apply with different variables, rather than spending hours in the console. Changes go through pull requests where teammates can spot that your pod CIDR range overlaps with an existing VPC before it causes production issues. This guide walks through building a GKE cluster with Terraform, automating deployments through GitHub Actions, and implementing Workload Identity Federation to remove long-lived credentials from your CI/CD pipeline. You'll handle the specific challenges GCP presents: - APIs that must be explicitly enabled before use - Quota"
+  },
+  {
+   "index": 31,
+   "url": "https://discuss.hashicorp.com/t/issues-with-the-provision-a-gke-cluster-tutorial/54969",
+   "url_canonical": "https://discuss.hashicorp.com/t/issues-with-the-provision-a-gke-cluster-tutorial/54969",
+   "title": "Issues with the \"Provision a GKE Cluster\" Tutorial - HashiCorp Discuss",
+   "snippet": "You get a quota related error when the location settings for the main cluster and the node pool is set to a region. This error is described in a",
+   "domain": "discuss.hashicorp.com",
+   "source": "web_search",
+   "query": "Terraform GKE common mistakes provisioning errors tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.19691919,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 52, score 0.197"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://learnkube.com/terraform-gke",
+   "url_canonical": "https://learnkube.com/terraform-gke",
+   "title": "Provisioning Kubernetes clusters on GCP with Terraform and GKE",
+   "snippet": "The process is error-prone and doesn't scale well if you have more than a single cluster.\n\nA better option is defining a file containing all the configuration flags and using it as a blueprint to create the cluster.\n\nAnd that's precisely what you can do with infrastructure as code tools such as Terraform.\n\n## But first, let's set up the GCP account\n\nBefore you start using the gcloud CLI and Terraform, you have to install the Google Cloud SDK bundle. [...] > Warning! Before applying you should be aware that there are quota limits for the free tier account on GCP. The most critical is tied to IP address quota. To circumvent that for this tutorial purposes the Terraform code for running multiple clusters is changed to include only a single node zone instead of the default - three.\n\nYou can apply the changes and create three clusters that are exact copies with:\n\nbash [...] `terraform init`\n\nThe command will initialize Terraform and create two more folders as well as a state file.\n\nThe state file is used to keep track of the resources that have been created already.\n\nConsider this as a checkpoint, without it Terraform won't know what has been already created or updated.\n\nThere is another command that you can utilise in your undertaking with Terraform.\n\nTo quickly check if the configuration doesn't have any configuration errors you can do so with:\n\nbash",
+   "domain": "learnkube.com",
+   "source": "web_search",
+   "query": "Terraform GKE common mistakes provisioning errors tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2023-01-11T00:00:00+00:00",
+   "word_count": 6398,
+   "rerank_score": 0.6947383,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Provision infrastructure as code with Terraform on Google Cloud",
+     "Provision and configure GKE clusters"
+    ],
+    "reason": "A hands-on tutorial that provisions GKE clusters with gcloud and then Terraform, covering node autoscaling, Ingress, container-native load balancing and Terraform modules for dev/staging/prod. It is clear, with worked commands, but has no learner exercises. It is slightly dated (2023), the excerpt's claim that gcloud writes a kubeconfig in the current directory is inaccurate, and it does not cover managed instance groups for VMs."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Provisioning Kubernetes clusters on GCP with Terraform and GKE",
+    "This is part 3 of 4 of the Creating Kubernetes clusters with Terraform. More",
+    "Table of contents",
+    "Three popular options to provision a GKE cluster",
+    "But first, let's set up the GCP account",
+    "Provisioning a cluster using the gcloud CLI",
+    "Going further, provisioning a cluster using Terraform",
+    "Terraform step by step guide",
+    "The gcloud utility vs Terraform \u2014 pros and cons",
+    "Testing the cluster by deploying a simple Hello World app",
+    "Routing traffic into the cluster with an Ingress",
+    "Container-native load balancing",
+    "Fully automated Dev, Staging, Production environments with Terraform modules",
+    "Kubectl kubeconfig tips and tricks",
+    "Summary and next steps"
+   ],
+   "excerpt": "Provisioning Kubernetes clusters on GCP with Terraform and GKE January 2023 This is part 3 of 4 of the Creating Kubernetes clusters with Terraform. More TL;DR: In this article you will learn how to create clusters on the GCP Google Kubernetes Engine (GKE) with the gcloud CLI and Terraform. By the end of the tutorial, you will automate creating three clusters (dev, staging, prod) complete with the GKE Ingress in a single click. GKE is a managed Kubernetes service, which means that the Google Cloud Platform (GCP) is fully responsible for managing the cluster's control plane. In particular, GCP: - Manages Kubernetes API servers and the etcd database. - Runs the Kubernetes control-plane single or multiple availability zones. - Scales the control-plane as you add more nodes to your cluster. - Provides a mechanism to upgrade your control plane and nodes to a newer version. - Rotates certificates and keys. If you're running your cluster, you should still build all of those features. However, when you use GKE, you outsource the tasks for a price of USD0.10 per hour per cluster. The Ingress controller is enabled by default, and it's included in the pricing with the cluster. However, deploying a Load Balancer to serve traffic with that Ingress incurs in extra load balancing charges. Google Cloud Platform has a 3-month free tier promotion that includes USD300 to freely spend on any service when you sign up for a new account. If you use the free tier, you will not incur"
+  },
+  {
+   "index": 33,
+   "url": "https://discuss.hashicorp.com/t/event-exporter-gke-in-kube-system-namespace-crashes-when-deploying-gke-with-terraform/11258/5",
+   "url_canonical": "https://discuss.hashicorp.com/t/event-exporter-gke-in-kube-system-namespace-crashes-when-deploying-gke-with-terraform/11258/5",
+   "title": "Event-exporter-gke in kube-system namespace crashes when ...",
+   "snippet": "GKE Terraform Error: Failed to query available provider packages. Issues with the \"Provision a GKE Cluster\" Tutorial. Help with provisioning",
+   "domain": "discuss.hashicorp.com",
+   "source": "web_search",
+   "query": "Terraform GKE common mistakes provisioning errors tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3281423,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 52, score 0.328"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://docs.cloud.google.com/kubernetes-engine/docs/quickstarts/create-cluster-using-terraform",
+   "url_canonical": "https://docs.cloud.google.com/kubernetes-engine/docs/quickstarts/create-cluster-using-terraform",
+   "title": "Quickstart: Create a GKE cluster and deploy a workload using Terraform | Google Kubernetes Engine (GKE) | Google Cloud Documentation",
+   "snippet": "If you see an error message similar to `The network resource 'projects/PROJECT_ID/global/networks/example-network' is already being used by 'projects/PROJECT_ID/global/firewalls/example-network-yqjlfql57iydmsuzd4ot6n5v'`, do the following:\n\n1. Delete the firewall rules:\n   \n   `gcloudcomputefirewall-ruleslist--filter=\"NETWORK:example-network\"--format=\"tableno-heading\"|xargsgcloud--quietcomputefirewall-rulesdelete`\n2. Re-run the Terraform command:\n   \n   `terraformdestroy--auto-approve` [...] ## Review the Terraform files\n\nThe Google Cloud provider is a plugin that lets you manage and provision Google Cloud resources using Terraform. It serves as a bridge between Terraform configurations and Google Cloud APIs, letting you declaratively define infrastructure resources, such as virtual machines and networks.\n\nThe cluster and sample app for this tutorial are specified in two Terraform files that use the Google Cloud and Kubernetes providers. [...] `Usage: terraform [global options]`\\[args] The available commands for execution are listed below. The primary workflow commands are given first, followed by less common or more advanced commands. Main commands: init Prepare your working directory for other commands validate Check whether the configuration is valid plan Show changes required by the current configuration apply Create or update infrastructure destroy Destroy previously-created infrastructure\n2. Initialize Terraform:",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "Terraform GKE common mistakes provisioning errors tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": "2026-12-02T00:00:00+00:00",
+   "word_count": 1624,
+   "rerank_score": 0.55072874,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Provision infrastructure as code with Terraform on Google Cloud",
+     "Provision and configure GKE clusters"
+    ],
+    "reason": "Official Google Cloud quickstart that walks the learner through provisioning a VPC, subnet and Autopilot GKE cluster plus a workload with Terraform (init/plan/apply, deletion_protection, cleanup), a guided hands-on lab. It is somewhat shallow on configuration choices, the setup steps are duplicated, and it does not cover managed instance groups."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Create a cluster and deploy a workload using Terraform",
+    "Before you begin",
+    "Prepare the environment",
+    "Review the Terraform files",
+    "(Optional) Expose the application to the internet",
+    "Create a cluster and deploy an application",
+    "Verify the cluster is working",
+    "Clean up",
+    "Troubleshoot cleanup errors",
+    "What's next"
+   ],
+   "excerpt": "Create a cluster and deploy a workload using Terraform A Kubernetes cluster provides compute, storage, networking, and other services for applications, similar to a virtual data center. Apps and their associated services that run in Kubernetes are called workloads. This tutorial lets you quickly see a running Google Kubernetes Engine cluster and sample workload, all set up using Terraform. You can then explore the workload in the Google Cloud console before going on to our more in-depth learning path, or to start planning and creating your own production-ready cluster. This tutorial assumes that you are already familiar with Terraform. If you'd prefer to set up your sample cluster and workload in the Google Cloud console, see Create a cluster in the Google Cloud console. Before you begin Take the following steps to enable the Kubernetes Engine API: - Sign in to your Google Cloud account. If you're new to Google Cloud, create an account to evaluate how our products perform in real-world scenarios. New customers also get $300 in free credits to run, test, and deploy workloads. - Install the Google Cloud CLI. - If you're using an external identity provider (IdP), you must first sign in to the gcloud CLI with your federated identity. - To initialize the gcloud CLI, run the following command: gcloud init - Create or select a Google Cloud project. Roles required to select or create a project - Select a project: Selecting a project doesn't require a specific IAM role\u2014you can select any project"
+  },
+  {
+   "index": 35,
+   "url": "https://www.hashicorp.com/en/blog/gke-cluster-setup-with-cdk-for-terraform",
+   "url_canonical": "https://hashicorp.com/en/blog/gke-cluster-setup-with-cdk-for-terraform",
+   "title": "GKE Cluster Setup with CDK for Terraform",
+   "snippet": "Ensure everyone is following Kubernetes best practices.\n\nGlue the tool to deploy the server to the workload deployment tools (Helm or plain kubectl).\n\nLet\u2019s try to simplify this by using the CDK for Terraform, which allows you to express infrastructure needs in a common programming language. In this tutorial, I\u2019ll show you how to provision and manage a Google Kubernetes Engine (GKE) cluster using TypeScript via the CDK for Terraform. [...] Running `cdktf apply <stack>` for development, staging, and production deploys the workloads directly on the cluster.\n\n`cdktf apply <stack>`\nGKC workloads managed with Terraform CDK\n\n## \u00bbSummary\n\nIn this tutorial, we set out to...\n\nCreate a GKE cluster\n\nSet up platform-wide services like CertManager, Istio, Grafana, Prometheus, etc.\n\nEducate developers on how to get their service deployed\n\nEnsure everyone is following Kubernetes best practices [...] After setting up the cluster, we\u2019ll create a separate service account that we are going to use to push Docker images to the Google Container Registry. Configure this cluster with two node pools: The first one is fixed in size for the baseline infrastructure, the second one has autoscaling enabled. The cluster we create looks like this:\n\nprovisioning GKC with Terraform CDK",
+   "domain": "hashicorp.com",
+   "source": "web_search",
+   "query": "Terraform GKE common mistakes provisioning errors tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5663309,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 429"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://manabpokhrel7.medium.com/deploying-a-gke-cluster-using-terraform-google-cloud-iam-and-gitlab-ci-cd-9654277e35c3",
+   "url_canonical": "https://manabpokhrel7.medium.com/deploying-a-gke-cluster-using-terraform-google-cloud-iam-and-gitlab-ci-cd-9654277e35c3",
+   "title": "Medium",
+   "snippet": "Google Kubernetes Engine (GKE) continues to be one of the most widely deployed managed Kubernetes platforms for production workloads. This guide explains how to provision a secure GKE cluster with Terraform, configure IAM roles, authenticate using service accounts, and automate deployments using GitLab CI/CD with ArgoCD.\n\nEvery code block below is linked to the relevant Google Cloud or Terraform documentation.\n\n## 1. Architecture Overview\n\nBelow is a simplified flow of the system being built: [...] - Setting up secure GCP IAM roles\n- Creating a Terraform-specific service account\n- Provisioning GKE using Terraform\n- Authenticating with the gke-gcloud-auth-plugin\n- Automating deployment with GitLab CI/CD\n- Deploying ArgoCD and a Helm-based WordPress + Nginx + MariaDB stack\n- Organizing a production-ready GitOps folder structure\n\nThis setup provides a repeatable, scalable infrastructure foundation for modern Kubernetes-based applications. [...] ## 6. Set Local Environment Variables\n\n`export TF_VAR_project_id=\"PROJECT_ID\" export TF_VAR_service_account=\"terraform-sa@PROJECT_ID.iam.gserviceaccount.com\"`\n\n## 7. Terraform GKE Configuration\n\n(Referenced from the official Terraform Provider)\n\nTerraform docs:  \nCluster \u2192   \nNode Pool \u2192 \n\n## Cluster Resource\n\n`resource \"google_container_cluster\" \"primary\" { name = \"gke-cluster-1\" location = \"us-central1\" deletion_protection = false remove_default_node_pool = true initial_node_count = 1 }`",
+   "domain": "manabpokhrel7.medium.com",
+   "source": "web_search",
+   "query": "Terraform GKE common mistakes provisioning errors tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5942929,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/container_cluster.html",
+   "url_canonical": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/container_cluster.html",
+   "title": "google_container_cluster | Resources | hashicorp/google | Terraform",
+   "snippet": "Terraform Provision a. Learn tutorial Note On version 5.0.0+ of the provider, you must explicitly set deletion_protection = false and run",
+   "domain": "registry.terraform.io",
+   "source": "web_search",
+   "query": "Terraform GKE common mistakes provisioning errors tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3175114,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 52, score 0.318"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://mkdev.me/posts/deploying-gke-clusters-with-terraform",
+   "url_canonical": "https://mkdev.me/posts/deploying-gke-clusters-with-terraform",
+   "title": "GKE Cluster Automation: A Terraform How-To Guide - mkdev",
+   "snippet": "Discover how to deploy a GKE cluster using Terraform! We walk through using basic and advanced configurations with hands-on examples. An error",
+   "domain": "mkdev.me",
+   "source": "web_search",
+   "query": "Terraform GKE common mistakes provisioning errors tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34840176,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 52, score 0.348"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://search.opentofu.org/provider/terraform-providers/google/v6.46.0/docs/guides/google_project_service",
+   "url_canonical": "https://search.opentofu.org/provider/terraform-providers/google/v6.46.0/docs/guides/google_project_service",
+   "title": "User guide for google_project_service - terraform-providers/google",
+   "snippet": "The most common error when doing so will look like: Error: Error creating <Resource>: googleapi: Error 403: <Service> API has not been used in project",
+   "domain": "search.opentofu.org",
+   "source": "web_search",
+   "query": "Terraform GKE common mistakes provisioning errors tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.07930313,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 52 of 52, score 0.079"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://www.skills.google/focuses/15636?parent=catalog",
+   "url_canonical": "https://skills.google/focuses/15636?parent=catalog",
+   "title": "Understanding and Combining GKE Autoscaling Strategies | Google Skills",
+   "snippet": "## Objectives\n\nIn this lab, you will learn how to:\n\n Decrease number of replicas for a Deployment with Horizontal Pod Autoscaler\n Decrease CPU request of a Deployment with Vertical Pod Autoscaler\n Decrease number of nodes used in cluster with Cluster Autoscaler\n Automatically create an optimized node pool for workload with Node Auto Provisioning\n Test the autoscaling behavior against a spike in demand\n Overprovision your cluster with Pause Pods\n\n## Setup and requirements [...] In this lab, will set up and observe Horizontal Pod Autoscaling and Vertical Pod Autoscaling for pod-level scaling and Cluster Autoscaler (horizontal infrastructure solution) and Node Auto Provisioning (vertical infrastructure solution) for node-level scaling. First you'll use these autoscaling tools to save as many resources as possible and shrink your cluster's size during a period of low demand. Then you will increase the demands of your cluster and observe how autoscaling maintains [...] The output should read `enabled: true`\n\nNote: Vertical Pod Autoscaling can be enabled on an existing cluster with `gcloud container clusters update scaling-demo --enable-vertical-pod-autoscaling`\n\nTo demonstrate VPA, you will deploy the `hello-server` app.\n\n1. Apply the `hello-server` deployment to your cluster:\n\n kubectl create deployment hello-server --image=gcr.io/google-samples/hello-app:1.0 \n\n1. Ensure the deployment was successfully created:\n\n kubectl get deployment hello-server",
+   "domain": "skills.google",
+   "source": "web_search",
+   "query": "deploy application GKE cluster autoscaling hands on tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.19461295,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 52, score 0.195"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://dev.to/latchudevops/part-114-implementing-cluster-auto-scaler-in-google-kubernetes-engine-gkekubect-38ca",
+   "url_canonical": "https://dev.to/latchudevops/part-114-implementing-cluster-auto-scaler-in-google-kubernetes-engine-gkekubect-38ca",
+   "title": "Part-114: \ud83d\ude80Implementing Cluster Auto-scaler in Google Kubernetes Engine (GCP) - DEV Community",
+   "snippet": "`kubectl apply -f kube-manifests/01-as-kubernetes-deployment.yaml`\n\nCheck the pods:\n\n`kubectl get pods`\n\nView the nodes:\n\n`kubectl get nodes`\n\na1\n\na1\n\nScale up the deployment:\n\n`kubectl scale deployment myapp1-deployment --replicas=10\nkubectl scale deployment myapp1-deployment --replicas=30\nkubectl scale deployment myapp1-deployment --replicas=50\nkubectl scale deployment myapp1-deployment --replicas=70`\n\nNow, check your nodes again:\n\n`kubectl get nodes`\n\n\ud83e\udde9 Observation: [...] Explanation:\n\n## \u2699\ufe0f Step 2: Enable Node Pool Autoscaling\n\nRecommended settings:\n\n`Location Policy: Balanced\nNodes Per Zone:\nMinimum number of nodes: 1\nMaximum number of nodes: 3`\n\n\ud83d\udca1 Balanced policy ensures new nodes are evenly distributed across zones.\n\n## \ud83d\udcc4 Step 3: Review the Deployment Manifest\n\nCreate a new YAML file named 01-kubernetes-deployment.yaml under a folder named kube-manifests. [...] You\u2019ll see how GKE automatically adds nodes when resources are insufficient and removes them when the cluster is underutilized \u2014 ensuring cost efficiency and performance optimization.\n\n## \ud83c\udfd7\ufe0f Step 1: Create a GKE Cluster (Pre-requisite)\n\nLet\u2019s start by creating a GKE Standard Cluster with a default node pool.\n\n`gcloud container clusters create \"standard-public-cluster-1\" \\\n--machine-type \"e2-micro\" \\\n--disk-size \"20\" \\\n--spot \\\n--num-nodes \"1\" \\\n--region \"us-central1\"`\n\nExplanation:",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "deploy application GKE cluster autoscaling hands on tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23309521,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 52, score 0.233"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://www.devopsschool.com/tutorials/google-cloud-google-kubernetes-engine-gke-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-application-hosting",
+   "url_canonical": "https://devopsschool.com/tutorials/google-cloud-google-kubernetes-engine-gke-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-application-hosting",
+   "title": "Google Cloud Google Kubernetes Engine (GKE) Tutorial: Architecture, Pricing, Use Cases, and Hands-On Guide for Application hosting \u2013 Tutorials",
+   "snippet": "- What it does: Scales workloads and infrastructure based on demand:\n- Horizontal Pod Autoscaler (HPA)\n- Cluster autoscaler (adds/removes nodes in Standard)\n- Autopilot resource-based scaling behavior (Google-managed; model differs)\n- Why it matters: Avoid overprovisioning and handle traffic spikes.\n- Practical benefit: Better availability and lower costs during low usage.\n- Caveats: Autoscaling depends on metrics availability and correct resource requests/limits. [...] 12\\) How does GKE handle autoscaling?  \nYou can scale Pods using HPA and nodes using cluster autoscaler (Standard). Autopilot uses a different model where Google manages underlying capacity.\n\n13\\) How do I troubleshoot a failing Service LoadBalancer?  \nCheck `kubectl describe svc`, review events, confirm quotas, and validate org policy constraints around external IPs and load balancer creation. [...] Core capabilities: \u2013 Create and manage Kubernetes clusters on Google Cloud. \u2013 Run containerized workloads with Kubernetes primitives (Deployments, Services, Jobs, etc.). \u2013 Scale automatically (cluster autoscaling, horizontal pod autoscaling). \u2013 Integrate with Google Cloud networking (VPC-native clusters, load balancers). \u2013 Secure workloads using Google Cloud IAM, Workload Identity, network controls, and policy tooling. \u2013 Observe and operate workloads through Cloud Logging and Cloud Monitoring.",
+   "domain": "devopsschool.com",
+   "source": "web_search",
+   "query": "deploy application GKE cluster autoscaling hands on tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.35481355,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 52, score 0.355"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://www.youtube.com/watch?v=8gvFI9U_sMY",
+   "url_canonical": "https://youtube.com/watch?v=8gvFI9U_sMY",
+   "title": "Deploy a Simple Application on GKE Autopilot Cluster | Step-by-Step Tutorial",
+   "snippet": "it is the inbuilt feature of the autopilot cluster that we don't need to specify number of nodes or number of resources we need and it will just scale up and scale down the resources based on the requirement now this will be the node if we go to a compute engine if I show you a VM instance you won't see any instance here because in autopilot you will not have access to these autopilot nodes which you are seeing here so you will not be having a direct access to these nodes okay so that is one [...] it is working fine locally then we'll create artifact registry push our Docker image into artifact registry and from artifact registry we'll just deploy that image on the GK cluster so these two demo we are going to have in this video so in first demo we'll deploy Public Image and in second demo we'll build our own container image we'll push it to artifact registry and then deploy it on a GK cluster okay so let's go to a Google Cloud console and let's start with our first demo I'm on my Google [...] 2\ufe0f\u20e3 Deploy a Simple Application on GKE Autopilot Cluster | Step-by-Step Tutorial\nA hands-on guide to deploy your first app on GKE Autopilot.\n\ud83d\udcfa Watch here:    \u2022 Deploy a Simple Application on GKE Autopil...  \n\n3\ufe0f\u20e3 Build and Deploy a Docker Image to GKE Cluster | Step-by-Step Guide\nLearn how to create a Docker image and deploy it to a GKE cluster.\n\ud83d\udcfa Watch here:    \u2022 Build and Deploy a Docker Image to GKE Clu...  \n\nPlaylist\nLearn Google Cloud in 2025\n   \u2022 Learn Google Cloud",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "deploy application GKE cluster autoscaling hands on tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://medium.com/@yogeshkolhatkar/scaling-and-managing-microservices-on-google-kubernetes-engine-gke-4fb7ec2b3a36",
+   "url_canonical": "https://medium.com/@yogeshkolhatkar/scaling-and-managing-microservices-on-google-kubernetes-engine-gke-4fb7ec2b3a36",
+   "title": "Medium",
+   "snippet": "`apiVersion: v1 kind: Service metadata: name: my-service spec: selector: app: my-microservice ports: - protocol: TCP port: 80 targetPort: 8080 type: LoadBalancerkubectl apply -f service.yaml`\n\n## Scaling Strategies in GKE\n\n## 1. Horizontal Pod Autoscaler (HPA)\n\nHPA automatically scales the number of pods based on CPU or memory usage.\n\n`kubectl autoscale deployment my-microservice --cpu-percent=50 --min=2 --max=10`\n\n## 2. Cluster Autoscaler [...] Enables dynamic node scaling based on pod requirements.\n\n`gcloud container clusters update my-cluster \\ --enable-autoscaling \\ --min-nodes=2 \\ --max-nodes=10`\n\n## 3. Load Balancing with Ingress\n\nUse GKE Ingress to manage traffic across microservices:\n\n`apiVersion: networking.k8s.io/v1 kind: Ingress metadata: name: my-ingress spec: rules: - host: myapp.example.com http: paths: - path: / pathType: Prefix backend: service: name: my-service port: number: 80kubectl apply -f ingress.yaml` [...] # Scaling and Managing Microservices on Google Kubernetes Engine (GKE)\n\nAs cloud-native applications grow, managing and scaling microservices efficiently becomes crucial. Google Kubernetes Engine (GKE) provides a powerful platform for deploying, managing, and scaling microservices-based applications. This article explores best practices, tools, and strategies for scaling and managing microservices effectively on GKE.\n\n## Why GKE for Microservices?",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "deploy application GKE cluster autoscaling hands on tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.1543763,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 52, score 0.154"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://docs.cloud.google.com/kubernetes-engine/docs/learn/scalable-apps-autoscale",
+   "url_canonical": "https://docs.cloud.google.com/kubernetes-engine/docs/learn/scalable-apps-autoscale",
+   "title": "Learning Path: Scalable applications - Scaling \u00a0|\u00a0 Google Kubernetes Engine (GKE) \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "Other implementations are available to scale Pods that build on top of the Horizontal Pod Autoscaler, and you can also use the Vertical Pod Autoscaler to adjust a Pod's CPU and memory requests instead of the number of Pods.\n\nIn this tutorial, you configure the Horizontal Pod Autoscaler for the `userservice` Deployment using built-in metrics, and for the `frontend` Deployment using custom metrics. [...] To learn how to scale your deployments, you must complete the first tutorial to create a GKE cluster that uses Autopilot and deploy the Cymbal Bank sample microservices-based application.\n\nWe recommend that you complete this set of tutorials for scalable apps in order. As you progress through the set of tutorials, you learn new skills and use additional Google Cloud products and services. [...] When the number of users of the Cymbal Bank sample application increases, the `userservice` Service consumes more CPU resources. You use a `HorizontalPodAutoscaler` object to control how you want your application to respond to load. In the YAML manifest for the `HorizontalPodAutoscaler`, you define what Deployment to for the Horizontal Pod Autoscaler to scale, what metrics to monitor, and the minimum and maximum number of replicas you want to run.",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "deploy application GKE cluster autoscaling hands on tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.22648449,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 52, score 0.226"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://logz.io/blog/containerized-app-gke",
+   "url_canonical": "https://logz.io/blog/containerized-app-gke",
+   "title": "Deploying a Containerized App in Google GKE | Logz.io",
+   "snippet": "This article has examined the life cycle of a containerized app in Google GKE, starting from the source code. We created a Docker container image which was pushed to the registry for future use in scaling. Then, we created a Kubernetes cluster in GKE and deployed our application into it. We scaled the app with many replicas and checked its status. We reviewed the metrics and logs with potential extensions. Finally, we exposed our application to the internet. With this hands-on knowledge, you [...] - Automation: Configuration of automatic maintenance, autoscaling, and auto-provisioning.\n- Networking: Configuration of communication within the application and with the Kubernetes control plane and configuration of how clients reach the control plane. If you want to use a specific network, node subnet, or set network policy, you need to set it here.\n- Security: Configuration of cluster authentication handled by IAM and Google-managed encryption. [...] Each of the major cloud providers have a managed Kubernetes service (also known as Kubernetes-as-a-Service) which creates an isolated and supervised environment for Kubernetes clusters. These services provide the Kubernetes API setup, measure basic node health, autoscale or upgrade when needed, and maintain some security best practices.",
+   "domain": "logz.io",
+   "source": "web_search",
+   "query": "deploy application GKE cluster autoscaling hands on tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://logz.io/blog/containerized-app-gke (query 'GKE cluster configuration deployment quick reference tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://www.youtube.com/watch?v=BUAFNfdarBQ",
+   "url_canonical": "https://youtube.com/watch?v=BUAFNfdarBQ",
+   "title": "How Autoscaling Works In Kubernetes (And Beyond)? Kubernetes Tutorial",
+   "snippet": "[22:21] adding additional servers new servers will be the same size as the old servers. It doesn't have to be but in\n[22:28] many cases that's what it is. Now let me demonstrate how that works. Today I'm using GK. I think GK already comes with\n[22:37] cluster autocaler. Other managed Kubernetes services also tend to come with the cluster router scaler baked in.\n[22:45] If not, you can install it separately. I already did that in advance. So what I want to do is just show you the effect. [...] [21:01] of an application to that server and at one moment we reach the limit and then there is no capacity available for yet\n[21:09] another application or yet another replica of an application to be deployed to that server. So what do we do? We\n[21:16] scale servers horizontally by adding additional server, additional node to the cluster. And then we keep putting\n[21:24] applications there to the new server because now we have additional capacity. [...] [20:27] horizontally is done for every single request. Now let's move on and go into scaling horizontally but not\n[20:36] applications. Scaling nodes horizontally. scaling your servers, the capacity of your cluster horizontally.\n[20:46] So how does it work? What do we do with servers? On a high level, we have let's say let's go simple and say we have one\n[20:54] server and then we deploy one application and then another application and yet another application or replica",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "deploy application GKE cluster autoscaling hands on tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://www.perfectscale.io/blog/gke-cost-optimization",
+   "url_canonical": "https://perfectscale.io/blog/gke-cost-optimization",
+   "title": "GKE Cost Optimization Best Practices for 2026",
+   "snippet": "\\\\\\\\The Cluster Autoscaler automatically manages the number of nodes (the virtual machines on which your pods run) in your cluster. When there is not enough capacity to run new pods, the autoscaler adds new nodes. Conversely, when nodes become underutilized, it removes them. This dynamic adjustment helps ensure that you're only paying for the resources you actually need at any given time.Beyond simply scaling the number of nodes, node auto-provisioning goes a step further by automatically [...] For event-driven workloads, pair HPA with KEDA (Kubernetes Event-Driven Autoscaling), which scales pods based on external event sources such as message queues, HTTP traffic, or databases and can even scale idle deployments down to zero. To make scaling aggressive on the node side, combine this with the optimize-utilization Cluster Autoscaler profile, which packs pods more tightly and terminates empty nodes quickly during off-peak hours.\n\nb. Vertical Pod Autoscaler (VPA) [...] Implement aggressive autoscaling: Use Horizontal Pod Autoscaling for traffic and KEDA for event-driven scaling, paired with the optimize-utilization Cluster Autoscaler profile to terminate empty nodes quickly.",
+   "domain": "perfectscale.io",
+   "source": "web_search",
+   "query": "deploy application GKE cluster autoscaling hands on tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15637554,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 52, score 0.156"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://cloud.google.com/kubernetes-engine",
+   "url_canonical": "https://cloud.google.com/kubernetes-engine",
+   "title": "Google Kubernetes Engine (GKE) | Google Cloud",
+   "snippet": "Within each GKE cluster, GKE manages the Kubernetes control plane life cycle from cluster creation to deletion. With Autopilot enabled, GKE can also manage your nodes, including automated provisioning, scaling, and scheduling. Or, you can opt for more control and manage the nodes yourself.\n\nHow GKE works\n\n### Build platforms for all of your workloads\n\n#### {msg desc=\"Alternative text for a build icon\"}build{/msg}Tutorials, quickstarts, & labs [...] GKE Autopilot is a mode of operation in which Google manages your node infrastructure, scaling, security, and pre-configured features. With automatic capacity right-sizing and per-pod pricing, you can avoid overprovisioning, overpaying, and underutilization. With the Autopilot\u2019s container-optimized compute platform, you can get near real-time, vertically and horizontally scalable compute that provides the capacity needed, when needed, at the best price and performance. [...] How It Works\n\n### Within each GKE cluster, GKE manages the Kubernetes control plane life cycle from cluster creation to deletion. With Autopilot enabled, GKE can also manage your nodes, including automated provisioning, scaling, and scheduling. Or, you can opt for more control and manage the nodes yourself.",
+   "domain": "cloud.google.com",
+   "source": "web_search",
+   "query": "deploy application GKE cluster autoscaling hands on tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://cloud.google.com/kubernetes-engine (query 'GKE cluster configuration deployment quick reference tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://cloud.google.com/docs/terraform/iac-overview?hl=pl",
+   "url_canonical": "https://cloud.google.com/docs/terraform/iac-overview?hl=pl",
+   "title": "Infrastructure as Code on Google Cloud \u00a0|\u00a0 Terraform on Google Cloud \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "Title: Infrastructure as Code on Google Cloud \u00a0|\u00a0 Terraform on Google Cloud \u00a0|\u00a0 Google Cloud Documentation\n# Infrastructure as Code on Google Cloud Stay organized with collections Save and categorize content based on your preferences. Infrastructure as Code (IaC) is the process of provisioning and managing software application infrastructure using *code* instead of graphical user interfaces or command-line scripts. IaC lets you define your infrastructure with configuration files, which allow you to build, change, and manage your infrastructure in a safe and repeatable way. You can define resource configurations that you can version, reuse, and share. IaC lets you specify the desired state of your infrastructure. You can then deploy the same configuration multiple times to create reproducible development, test, and production environments. IaC allows you to treat your infrastructure provisioning and configuration in the same manner as you handle application code. Using IaC to set up and manage your application infrastructure is a best practice for a number of common use cases. * You can define your infrastructure based on your requirements and reuse the same configuration to create multiple environments consistently. * You can automate the creation and management of your cloud resources, including for deployment and test environments. * You can have a single source of truth for your cloud infrastructure. ## IaC tools for Google Cloud. In general, to configure and manage Google Cloud infrastructure using code, use the Terraform provider for Google Cloud. HashiCorp Terraform is an IaC tool that lets you define resources in cloud and on-premises in human-readable configuration files that you can version, reuse, and share. For more information, see Overview of Terraform on Google Cloud. If you're looking to automate the deployment of your Terraform configuration, use Infrastructure Manager (Infra Manager). Infra Manager automates the deployment and management of Google Cloud infrastructure resources using Terraform. Infra Manager lets you deploy programmatically to Google Cloud, allowing you to use this service rather than maintaining a different toolchain to work with Terraform on Google Cloud. CDKTF lets you configure Terraform using a programming language to define and provision Google Cloud infrastructure and lets you use your existing toolchain for processes like testing and dependency management. To manage Google Cloud resources through Kubernetes, use Config Controller and Config Connector.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Terraform provider infrastructure as code",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-12-01T00:00:00+00:00",
+   "word_count": 956,
+   "rerank_score": 0.68318754,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Provision infrastructure as code with Terraform on Google Cloud"
+    ],
+    "reason": "Official Google Cloud docs giving a conceptual overview of IaC benefits and of tool choices (Terraform, Infra Manager, Terraform Cloud, CDKTF, Pulumi, Config Connector, Crossplane, Ansible), which is useful for architect-level tool selection. It has no hands-on Terraform examples and no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Benefits of IaC",
+    "IaC tools for Google Cloud",
+    "What's next"
+   ],
+   "excerpt": "Infrastructure as Code (IaC) is the process of provisioning and managing software application infrastructure using code instead of graphical user interfaces or command-line scripts. Provisioning application infrastructure typically involves setting up and managing virtual machines, database connections, storage, and other infrastructure elements. Manually managing this infrastructure is time consuming and error prone, especially when managing applications at scale. IaC lets you define your infrastructure with configuration files, which allow you to build, change, and manage your infrastructure in a safe and repeatable way. You can define resource configurations that you can version, reuse, and share. IaC lets you specify the desired state of your infrastructure. You can then deploy the same configuration multiple times to create reproducible development, test, and production environments. IaC allows you to treat your infrastructure provisioning and configuration in the same manner as you handle application code. You can store your provisioning configuration logic in source control and you can take advantage of continuous integration and continuous deployment (CI/CD) pipelines. Benefits of IaC Using IaC to set up and manage your application infrastructure is a best practice for a number of common use cases. Google manages its systems with IaC, and established it as a standard practice internally. IaC offers the following benefits: - You can define your infrastructure based on your requirements and reuse the same configuration to create multiple environments consistently. - You can automate the creation and management of your cloud resources, including for deployment and test environments. - You can treat infrastructure"
+  },
+  {
+   "index": 51,
+   "url": "https://cloud.google.com/docs/terraform/iac-overview?hl=tr",
+   "url_canonical": "https://cloud.google.com/docs/terraform/iac-overview?hl=tr",
+   "title": "Infrastructure as Code on Google Cloud \u00a0|\u00a0 Terraform on Google Cloud \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "Title: Infrastructure as Code on Google Cloud \u00a0|\u00a0 Terraform on Google Cloud \u00a0|\u00a0 Google Cloud Documentation\n# Infrastructure as Code on Google Cloud Stay organized with collections Save and categorize content based on your preferences. Infrastructure as Code (IaC) is the process of provisioning and managing software application infrastructure using *code* instead of graphical user interfaces or command-line scripts. IaC lets you define your infrastructure with configuration files, which allow you to build, change, and manage your infrastructure in a safe and repeatable way. You can define resource configurations that you can version, reuse, and share. IaC lets you specify the desired state of your infrastructure. You can then deploy the same configuration multiple times to create reproducible development, test, and production environments. IaC allows you to treat your infrastructure provisioning and configuration in the same manner as you handle application code. Using IaC to set up and manage your application infrastructure is a best practice for a number of common use cases. * You can define your infrastructure based on your requirements and reuse the same configuration to create multiple environments consistently. * You can automate the creation and management of your cloud resources, including for deployment and test environments. * You can have a single source of truth for your cloud infrastructure. ## IaC tools for Google Cloud. In general, to configure and manage Google Cloud infrastructure using code, use the Terraform provider for Google Cloud. HashiCorp Terraform is an IaC tool that lets you define resources in cloud and on-premises in human-readable configuration files that you can version, reuse, and share. For more information, see Overview of Terraform on Google Cloud. If you're looking to automate the deployment of your Terraform configuration, use Infrastructure Manager (Infra Manager). Infra Manager automates the deployment and management of Google Cloud infrastructure resources using Terraform. Infra Manager lets you deploy programmatically to Google Cloud, allowing you to use this service rather than maintaining a different toolchain to work with Terraform on Google Cloud. CDKTF lets you configure Terraform using a programming language to define and provision Google Cloud infrastructure and lets you use your existing toolchain for processes like testing and dependency management. To manage Google Cloud resources through Kubernetes, use Config Controller and Config Connector.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Terraform provider infrastructure as code",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-12-01T00:00:00+00:00",
+   "word_count": 956,
+   "rerank_score": 0.68318754,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://cloud.google.com/docs/terraform/iac-overview?hl=pl"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Benefits of IaC",
+    "IaC tools for Google Cloud",
+    "What's next"
+   ],
+   "excerpt": "Infrastructure as Code (IaC) is the process of provisioning and managing software application infrastructure using code instead of graphical user interfaces or command-line scripts. Provisioning application infrastructure typically involves setting up and managing virtual machines, database connections, storage, and other infrastructure elements. Manually managing this infrastructure is time consuming and error prone, especially when managing applications at scale. IaC lets you define your infrastructure with configuration files, which allow you to build, change, and manage your infrastructure in a safe and repeatable way. You can define resource configurations that you can version, reuse, and share. IaC lets you specify the desired state of your infrastructure. You can then deploy the same configuration multiple times to create reproducible development, test, and production environments. IaC allows you to treat your infrastructure provisioning and configuration in the same manner as you handle application code. You can store your provisioning configuration logic in source control and you can take advantage of continuous integration and continuous deployment (CI/CD) pipelines. Benefits of IaC Using IaC to set up and manage your application infrastructure is a best practice for a number of common use cases. Google manages its systems with IaC, and established it as a standard practice internally. IaC offers the following benefits: - You can define your infrastructure based on your requirements and reuse the same configuration to create multiple environments consistently. - You can automate the creation and management of your cloud resources, including for deployment and test environments. - You can treat infrastructure"
+  },
+  {
+   "index": 52,
+   "url": "https://cloud.google.com/discover/what-is-infrastructure-as-code",
+   "url_canonical": "https://cloud.google.com/discover/what-is-infrastructure-as-code",
+   "title": "What is Infrastructure as Code (IaC)? | Google Cloud",
+   "snippet": "IaC works by automating the provisioning process through code, removing the need for manual settings in a cloud console. First, developers define the desired infrastructure specifications in configuration files, which are usually stored in a version control system. An automation tool, such as Terraform, then processes these files and makes the necessary API calls to the cloud provider to create, update, or delete the actual resources. This workflow typically follows a path from code [...] Once you have a design, the Google Cloud open ecosystem makes it easy to implement it as code. The platform treats open-source standards like Terraform as a first-class citizen, not an afterthought. Services like Infrastructure Manager allow you to deploy and manage Google Cloud resources using Terraform directly, while Config Connector lets you manage Google Cloud resources through Kubernetes, helping to bridge the gap between cloud infrastructure and container orchestration. [...] To make this work, your Terraform code cannot have hard-coded names. You must use variables to create unique resources for every PR.\n\nmain.tf (Snippet)\n\nIn your cloudbuild.yaml, you inject the PR number into Terraform using the \\_PR\\_NUMBER substitution variable provided by Cloud Build.\n\ncloudbuild.yaml (Snippet)\n\nThis workflow shifts IaC from a static maintenance task into a dynamic productivity tool that accelerates the review cycle.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Terraform provider infrastructure as code",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2026-10-15T00:00:00+00:00",
+   "word_count": 1075,
+   "rerank_score": 0.5278769,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Provision infrastructure as code with Terraform on Google Cloud"
+    ],
+    "reason": "A Google Cloud 'discover' overview of IaC concepts (declarative vs imperative, benefits, Infrastructure Manager, Config Connector) with a brief Terraform/Cloud Build ephemeral-environment snippet. It is general background that skims what an intermediate learner knows, without hands-on Terraform depth, and it has some marketing tone."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.458; already 2 from cloud.google.com"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "Last updated: 10/15/2026 Infrastructure as Code (IaC) is a methodology for managing and provisioning computing infrastructure. It relies on machine-readable definition files for configuration, rather than manual physical hardware adjustments or interactive configuration tools. By treating infrastructure setup the same way developers treat application code, teams can automate the deployment of networks, virtual machines, Kubernetes clusters, databases, and load balancers rapidly and reliably. It serves as a component of modern DevOps practices, helping enable organizations to scale with consistency and speed. Infrastructure as Code (IaC) is the practice of provisioning, configuring, and managing computing infrastructure\u2014such as virtual machines, networks, storage, and security policies\u2014using machine-readable configuration files rather than manual processes or interactive consoles. By treating infrastructure configurations like software code, teams can version-control, peer-review, test, and automate environment deployments through CI/CD pipelines\u2014eliminating configuration drift and ensuring repeatable, consistent environments at scale. IaC works by automating the provisioning process through code, removing the need for manual settings in a cloud console. First, developers define the desired infrastructure specifications in configuration files, which are usually stored in a version control system. An automation tool, such as Terraform, then processes these files and makes the necessary API calls to the cloud provider to create, update, or delete the actual resources. This workflow typically follows a path from code (definition) to version control, through a CI/CD pipeline, and finally to provisioning. When implementing IaC, teams generally choose between two approaches: declarative and imperative. The primary difference lies in whether you focus on the end"
+  },
+  {
+   "index": 53,
+   "url": "https://cloud.google.com/docs/terraform/iac-overview",
+   "url_canonical": "https://cloud.google.com/docs/terraform/iac-overview",
+   "title": "Infrastructure as Code on Google Cloud \u00a0|\u00a0 Terraform on Google Cloud \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "IaC allows you to treat your infrastructure provisioning and configuration in the same manner as you handle application code. You can store your provisioning configuration logic in source control and you can take advantage of continuous integration and continuous deployment (CI/CD) pipelines.\n\n## Benefits of IaC [...] Infra Manager automates the deployment and management of Google Cloud infrastructure resources using Terraform. Infra Manager lets you deploy programmatically to Google Cloud, allowing you to use this service rather than maintaining a different toolchain to work with Terraform on Google Cloud. For more information, see Infra Manager overview.\n Terraform Cloud and Terraform Enterprise [...] If you want to generate infrastructure with a general-purpose programming language instead of using Hashicorp Configuration Language (HCL), use Cloud Development Kit for Terraform (CDKTF).\n\n  CDKTF lets you configure Terraform using a programming language to define and provision Google Cloud infrastructure and lets you use your existing toolchain for processes like testing and dependency management.\n Pulumi",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Terraform provider infrastructure as code",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-12-01T00:00:00+00:00",
+   "word_count": 956,
+   "rerank_score": 0.53385985,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://cloud.google.com/docs/terraform/iac-overview?hl=pl"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Benefits of IaC",
+    "IaC tools for Google Cloud",
+    "What's next"
+   ],
+   "excerpt": "Infrastructure as Code (IaC) is the process of provisioning and managing software application infrastructure using code instead of graphical user interfaces or command-line scripts. Provisioning application infrastructure typically involves setting up and managing virtual machines, database connections, storage, and other infrastructure elements. Manually managing this infrastructure is time consuming and error prone, especially when managing applications at scale. IaC lets you define your infrastructure with configuration files, which allow you to build, change, and manage your infrastructure in a safe and repeatable way. You can define resource configurations that you can version, reuse, and share. IaC lets you specify the desired state of your infrastructure. You can then deploy the same configuration multiple times to create reproducible development, test, and production environments. IaC allows you to treat your infrastructure provisioning and configuration in the same manner as you handle application code. You can store your provisioning configuration logic in source control and you can take advantage of continuous integration and continuous deployment (CI/CD) pipelines. Benefits of IaC Using IaC to set up and manage your application infrastructure is a best practice for a number of common use cases. Google manages its systems with IaC, and established it as a standard practice internally. IaC offers the following benefits: - You can define your infrastructure based on your requirements and reuse the same configuration to create multiple environments consistently. - You can automate the creation and management of your cloud resources, including for deployment and test environments. - You can treat infrastructure"
+  },
+  {
+   "index": 54,
+   "url": "https://cloud.google.com/blog/products/devops-sre/infrastructure-as-code-with-terraform-and-identity-federation",
+   "url_canonical": "https://cloud.google.com/blog/products/devops-sre/infrastructure-as-code-with-terraform-and-identity-federation",
+   "title": "Infrastructure as Code with Terraform and Identity Federation | Google Cloud Blog",
+   "snippet": "Terraform Cloud (TFC) can help manage infrastructure as code (IaC) development for large enterprises. As the number of Google Cloud projects grows, managing access controls for Terraform Cloud projects and workspaces can become complex. Don't worry, we have a solution that is designed to be more secure than using Google Cloud service account keys, and also scales well for hundreds or even thousands of Google Cloud projects, TFC workspaces, and TFC projects using Workload Identity Federation. [...] At a high level, Terraform Cloud workspaces integrate with Workload Identity Federation to authenticate with Google Cloud, then impersonate Google Cloud service accounts to manage resources in application projects more securely. TFC workspaces are granted permission to impersonate the right service account.\n\nThe following diagram shows the components and how they interact.\n\n \n\nThis solution requires the following setup in Terraform Cloud and Google Cloud.\n\n### Terraform Cloud setup [...] 1. Create one TFC project per business unit\n2. Create workspaces under TFC projects, one for each environment\n3. Configure TFC workspace with the right pool id for deployment pipelines to run\n\n### Google Cloud setup\n\nIn Google Cloud Workload identity pools and service accounts are set up for TFC workspaces use:\n\n1\\. Setup Workload identity pools\n\na. Create one Workload identity pool for each environment.\n\nb. Create Terraform Cloud as Workload identity pool provider.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Terraform provider infrastructure as code",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36181894,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 52, score 0.362"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://cloud.google.com/docs/terraform/resource-management/managing-infrastructure-as-code",
+   "url_canonical": "https://cloud.google.com/docs/terraform/resource-management/managing-infrastructure-as-code",
+   "title": "Managing infrastructure as code with Terraform, Cloud Build, and GitOps \u00a0|\u00a0 Terraform on Google Cloud \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "The process starts when you push Terraform code to either the `dev` or `prod` branch. In this scenario, Cloud Build triggers and then applies Terraform manifests to achieve the state you want in the respective environment. On the other hand, when you push Terraform code to any other branch\u2014for example, to a feature branch\u2014Cloud Build runs to execute `terraform plan`, but nothing is applied to any environment. [...] 1. Replace the `PROJECT_ID` placeholder with the project ID in both the `terraform.tfvars` and `backend.tf` files:\n\n      ```\n      cd ~/solutions-terraform-cloudbuild-gitops sed -i s/PROJECT_ID/$PROJECT_ID/g environments//terraform.tfvars sed -i s/PROJECT_ID/$PROJECT_ID/g environments//backend.tf \n      ```\n\n      On OS X/MacOS, you might need to add two quotation marks (`\"\"`) after `sed -i`, as follows: [...] ```\n   -  id:  'tf  apply'  name:  'hashicorp/terraform:1.0.0'  entrypoint:  'sh'  args:   -  '-c'  -  |   if [ -d \"environments/$BRANCH_NAME/\" ]; then  cd environments/$BRANCH_NAME  terraform apply -auto-approve  else  echo \" SKIPPING APPLYING \"  echo \"Branch '$BRANCH_NAME' does not represent an official environment.\"  echo \"\"  fi\n   ```\n\n   ## Enforcing Cloud Build execution success before merging branches",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Terraform provider infrastructure as code",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-12-01T00:00:00+00:00",
+   "word_count": 3504,
+   "rerank_score": 0.46089602,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Provision infrastructure as code with Terraform on Google Cloud"
+    ],
+    "reason": "Official Google Cloud tutorial walking through Terraform with remote state in Cloud Storage, Cloud Build CI, and GitOps branch promotion. It is a guided hands-on lab, but it covers only the Terraform IaC objective, not MIGs or GKE."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.763; already 2 from cloud.google.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Architecture",
+    "Objectives",
+    "Costs",
+    "Prerequisites",
+    "Setting up your GitHub repository",
+    "Configuring Terraform to store state in a Cloud Storage bucket",
+    "Granting permissions to your Cloud Build service account",
+    "Directly connecting Cloud Build to your GitHub repository",
+    "Changing your environment configuration in a new feature branch",
+    "Enforcing Cloud Build execution success before merging branches",
+    "Promoting changes to the development environment",
+    "Promoting changes to the production environment",
+    "Cleanup",
+    "Deleting the project",
+    "Deleting the GitHub repository",
+    "What's next"
+   ],
+   "excerpt": "This tutorial explains how to manage infrastructure as code with Terraform and Cloud Build using the popular GitOps methodology. The term GitOps was first coined by Weaveworks, and its key concept is using a Git repository to store the environment state that you want. Terraform is a HashiCorp tool that enables you to predictably create, change, and improve your cloud infrastructure by using code. In this tutorial, you use Cloud Build (a Google Cloud continuous integration service) to automatically apply Terraform manifests to your environment. This tutorial is for developers and operators who are looking for an elegant strategy to predictably make changes to infrastructure. The article assumes you are familiar with Google Cloud, Linux, and GitHub. The State of DevOps reports identified capabilities that drive software delivery performance. This tutorial will help you with the following capabilities: Architecture To demonstrate how this tutorial applies GitOps practices for managing Terraform executions, consider the following architecture diagram. Note that it uses GitHub branches\u2014dev and prod\u2014to represent actual environments. These environments are defined by Virtual Private Cloud (VPC) networks\u2014dev and prod, respectively\u2014into a Google Cloud project. The process starts when you push Terraform code to either the dev or prod branch. In this scenario, Cloud Build triggers and then applies Terraform manifests to achieve the state you want in the respective environment. On the other hand, when you push Terraform code to any other branch\u2014for example, to a feature branch\u2014Cloud Build runs to execute terraform plan, but nothing is applied to any"
+  },
+  {
+   "index": 56,
+   "url": "https://cloud.google.com/docs/terraform/terraform-overview",
+   "url_canonical": "https://cloud.google.com/docs/terraform/terraform-overview",
+   "title": "Overview of Terraform on Google Cloud | Google Cloud Documentation",
+   "snippet": "Hashicorp Terraform is an Infrastructure as code (IaC) tool that lets you provision and manage cloud infrastructure. Terraform provides plugins called providers that lets you interact with cloud providers and other APIs. You can use the Terraform provider for Google Cloud to provision and manage Google Cloud infrastructure.\n\n## Benefits of using Terraform\n\nThis section explains some of the benefits of using Terraform to provision and manage Google Cloud infrastructure: [...] 4. Subsequently, when you run `terraform apply`, Terraform uses the mapping in the state file to compare the existing infrastructure to the code, and make updates as necessary:\n   \n   - If a resource object defined in the configuration file does not exist in the state file, Terraform creates it.\n   - If a resource object exists in the state file, but has a different configuration from your configuration file, Terraform updates the resource to match your configuration file. [...] 1. You describe the Google Cloud infrastructure you want to provision in a Terraform configuration file. You don't need to author code describing how to provision this configuration.\n2. You run the `terraform plan` command, which evaluates your configuration and generates an execution plan. You can review the plan and make changes as needed.\n3. Then, you run the `terraform apply` command, which performs the following actions:",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Terraform provider infrastructure as code",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-12-01T00:00:00+00:00",
+   "word_count": 694,
+   "rerank_score": 0.64826655,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Provision infrastructure as code with Terraform on Google Cloud"
+    ],
+    "reason": "Official Google Cloud overview of Terraform covering benefits, the plan/apply workflow, state files, modules, and the google/google-beta providers. Accurate and clear, but a short conceptual page with no code examples or exercises, and it covers only the Terraform objective."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Benefits of using Terraform",
+    "Using Terraform",
+    "Google Cloud providers",
+    "What's next"
+   ],
+   "excerpt": "Hashicorp Terraform is an Infrastructure as code (IaC) tool that lets you provision and manage cloud infrastructure. Terraform provides plugins called providers that lets you interact with cloud providers and other APIs. You can use the Terraform provider for Google Cloud to provision and manage Google Cloud infrastructure. Benefits of using Terraform This section explains some of the benefits of using Terraform to provision and manage Google Cloud infrastructure: - Terraform is the most commonly used tool to provision and automate Google Cloud infrastructure. You can use the Google Cloud provider to configure and manage all Google Cloud resources using the same declarative syntax and tooling. - Terraform lets you specify your preferred end state for your infrastructure. You can then deploy the same configuration multiple times to create reproducible development, test, and production environments. - Terraform lets you generate an execution plan that shows what Terraform will do when you apply your configuration. This lets you avoid any surprises when you modify your infrastructure through Terraform. - Terraform lets you package and reuse common code in the form of modules. Modules present standard interfaces for creating cloud resources. They simplify projects by increasing readability and allow teams to organize infrastructure in readable blocks. Additionally, Google Cloud publishes a number of opinionated deployable modules as blueprints and getting-started examples as Jump Start Solutions. - Terraform records the current state of your infrastructure and lets you manage state effectively. The Terraform state file keeps track of all resources in a deployment."
+  },
+  {
+   "index": 57,
+   "url": "https://cloud.google.com/blog/products/devops-sre/running-infrastructure-code-least-privilege-possible",
+   "url_canonical": "https://cloud.google.com/blog/products/devops-sre/running-infrastructure-code-least-privilege-possible",
+   "title": "Running Infrastructure-as-Code with the least privilege possible | Google Cloud Blog",
+   "snippet": "Terraform is an open source infrastructure as code tool that is used widely for managing google cloud resources as it lets you define resources as human-readable configuration files that you can version, reuse and share which provides flexibility of managing IAC, portability and easy collaboration among developers. When starting to use terraform to manage resources with roles like owner, editor assigned developers can focus more towards maintaining the syntax and structure of Terraform [...] - Either create the service account via Terraform configuration file or set variable with service account email in terraform.tfvars to be used.\n- Provider block used to retrieve an access token for the service account.\n\n<!--THE END-->\n\n- Add a data block to get the access token for the service account.\n\n<!--THE END-->\n\n- Include a provider block to use the access token of the given service account. [...] Terraform code should be run with the principle of least privilege to address best security practices while using IAM. Instead of restricting the user access privileges as per terraform code one can use service accounts to run Terraform code. A service account is a special type of Google Account used by different resources like virtual machines to access APIs and services. Applications can authenticate using non-human user service accounts to be authorized access to data in Google APIs.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Terraform provider infrastructure as code",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32018378,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 52, score 0.320"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://cloud.google.com/blog/products/databases/new-terraform-provider-for-oracle-database-at-google-cloud",
+   "url_canonical": "https://cloud.google.com/blog/products/databases/new-terraform-provider-for-oracle-database-at-google-cloud",
+   "title": "New Terraform provider for Oracle Database@Google Cloud | Google Cloud Blog",
+   "snippet": "Working with Terraform is simple on Google Cloud thanks to our native integration in Cloud Shell. Launch Cloud Shell from the Google Cloud console and create Terraform configuration files using our native editor or pull from your company's source code repository. You can even run the `terraform` command directly in Cloud Shell. You'll be authenticated using your Google Cloud IAM credentials and your resources will be immediately created and synchronized according to the infrastructure as code [...] Many organizations use Terraform to manage their cloud deployments through Infrastructure as Code. Today we are excited to share the general availability of Terraform providers for Oracle Database@Google Cloud. You can now deploy and manage Oracle Autonomous Database and Oracle Exadata Database Service resources using the Google Terraform provider. The release compliments the existing gcloud and Google Cloud console capabilities that we released with Oracle Database@Google Cloud at launch. [...] Ready to experience the benefits of Infrastructure as Code for Oracle Database@Google Cloud?\n\n Explore the `google` provider documentation: Autonomous Database Serverless, Exadata Infrastructure and Exadata VM Clusters\n Dive into the `oci` provider documentation: Exadata Database, Database homes, and Terraform on Oracle Cloud\n\nPosted in\n\n Databases\n Developers & Practitioners\n\n##### Related articles\n\nData Analytics\n\n### What\u2019s new with Google Data Cloud",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Terraform provider infrastructure as code",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23440705,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 52, score 0.234"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "http://cloud.google.com/docs/iac",
+   "url_canonical": "https://cloud.google.com/docs/iac",
+   "title": "Infrastructure as code | Google Cloud Documentation",
+   "snippet": "# Infrastructure as code\n\nDocumentation and resources for configuring your infrastructure using code with Google Cloud products and services\n\n#### Start your proof of concept with $300 in free credit\n\n- Get free usage of 20+ popular products, including Compute Engine and AI APIs.\n- No automatic charges, no commitment.\n\n#### Keep exploring with 20+ always-free products.\n\nAccess 20+ free products for common use cases, including AI APIs, VMs, data warehouses, and more. [...] ## Training, blog articles, and more\n\nGo to training courses, blog articles, and other related resources.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Terraform provider infrastructure as code",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3362008,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 52, score 0.336"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.cloud.google.com/kubernetes-engine/docs/quickstarts/create-cluster-using-terraform",
+   "url": "https://docs.cloud.google.com/kubernetes-engine/docs/quickstarts/create-cluster-using-terraform",
+   "rank": 1,
+   "final_score": 0.8152,
+   "score_parts": {
+    "rerank": 0.1652,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://cloud.google.com/docs/terraform/iac-overview?hl=pl",
+   "url": "https://cloud.google.com/docs/terraform/iac-overview?hl=pl",
+   "rank": 2,
+   "final_score": 0.78,
+   "score_parts": {
+    "rerank": 0.205,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://cloud.google.com/docs/terraform/terraform-overview",
+   "url": "https://cloud.google.com/docs/terraform/terraform-overview",
+   "rank": 3,
+   "final_score": 0.7695,
+   "score_parts": {
+    "rerank": 0.1945,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learnkube.com/terraform-gke",
+   "url": "https://learnkube.com/terraform-gke",
+   "rank": 4,
+   "final_score": 0.7184,
+   "score_parts": {
+    "rerank": 0.2084,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://stategraph.com/blog/how-to-build-gke-cluster-with-terraform",
+   "url": "https://stategraph.com/blog/how-to-build-gke-cluster-with-terraform",
+   "rank": 5,
+   "final_score": 0.682,
+   "score_parts": {
+    "rerank": 0.172,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://skills.google/focuses/15842?parent=catalog",
+   "url": "https://www.skills.google/focuses/15842?parent=catalog",
+   "rank": 6,
+   "final_score": 0.5934,
+   "score_parts": {
+    "rerank": 0.1584,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://discuss.google.dev/t/terraform-gcp-setup-guide-managing-infrastructure-like-a-pro/280355",
+   "url": "https://discuss.google.dev/t/terraform-gcp-setup-guide-managing-infrastructure-like-a-pro/280355",
+   "rank": 7,
+   "final_score": 0.5592,
+   "score_parts": {
+    "rerank": 0.1742,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://prwatech.in/blog/google-cloud-platform/instance/instance-template-creation-and-creating-instance-using-instance-template",
+   "url": "https://prwatech.in/blog/google-cloud-platform/instance/instance-template-creation-and-creating-instance-using-instance-template",
+   "rank": 8,
+   "final_score": 0.528,
+   "score_parts": {
+    "rerank": 0.143,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [],
+ "retrieval_errors": []
+}

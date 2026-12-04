@@ -1,0 +1,2172 @@
+{
+ "case": "azure-ai102-ai-search-intermediate",
+ "variant": "no_rerank",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "506bc530-307b-4f4b-989a-15f8fca094d3",
+  "input": {
+   "certification_id": 3,
+   "certification_slug": "azure-ai-102",
+   "certification_name": "Microsoft Azure AI Engineer Associate (AI-102)",
+   "exam_domain_id": 28,
+   "exam_domain_name": "Implement an Azure AI Search solution",
+   "learning_objectives": [
+    "Create indexes, indexers and data sources in Azure AI Search",
+    "Enrich content with AI skillsets and a knowledge store",
+    "Improve results with semantic ranking and vector search"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "high",
+   "user_id": null
+  },
+  "status": "completed",
+  "started_at": "2026-12-03T05:24:20.361537Z",
+  "finished_at": "2026-12-03T05:24:30.808965Z",
+  "queries": [
+   {
+    "text": "create Azure AI Search index indexer data source tutorial",
+    "intent": "how_to"
+   },
+   {
+    "text": "Azure AI Search skillsets knowledge store enrichment tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "semantic ranking vector search Azure AI Search tutorial",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "Azure AI Search indexing common mistakes troubleshooting tutorial",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "build Azure AI Search solution end to end tutorial",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "Azure AI Search documentation indexes indexers skillsets",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 52,
+   "after_rerank": 15,
+   "after_fetch": 13,
+   "after_extract": 13,
+   "after_near_dup": 11,
+   "after_judge": 11,
+   "selected": 8
+  },
+  "rejections": {
+   "https://github.com/MicrosoftDocs/azure-ai-docs/blob/main/articles/search/search-indexer-tutorial.md": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "https://docs.azure.cn/en-us/search/tutorial-multiple-data-sources": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "Jaccard 0.94 with https://learn.microsoft.com/en-us/AZURE/search/tutorial-multiple-data-sources"
+   },
+   "https://learn.microsoft.com/en-us/azure/search/search-indexer-tutorial": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "Jaccard 0.88 with https://docs.azure.cn/en-us/search/search-indexer-tutorial"
+   },
+   "https://learn.microsoft.com/th-th/azure/search/search-indexer-tutorial?WT.mc_id=DP-MVP-4040016": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.625; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/azure/search/tutorial-adls-gen2-indexer-acls": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.575; already 2 from learn.microsoft.com"
+   },
+   "https://github.com/MicrosoftDocs/azure-ai-docs/blob/main/articles/search/tutorial-adls-gen2-indexer-acls.md": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "https://cloudlearn.io/labs/building-a-knowledge-store-with-azure-ai-search": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.385; set full at 8"
+   },
+   "https://www.youtube.com/watch?v=AIMWCLCpu4Q": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/search/tutorial-multimodal": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 52"
+   },
+   "https://medium.com/@aneesha161994/azure-ai-search-part-5-ai-enrichment-and-skillsets-from-raw-files-to-searchable-knowledge-12b56f5a58ee": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 52"
+   },
+   "https://notes.kodekloud.com/docs/AI-102-Microsoft-Certified-Azure-AI-Engineer-Associate/Creating-a-Knowledge-Store/Implementing-a-Knowledge-Store/page": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 52"
+   },
+   "https://lobehub.com/fr/skills/comeonoliver-skillshub-azure-cognitive-search": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 52"
+   },
+   "https://www.youtube.com/watch?v=u0m5FYm2zFI": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://oneuptime.com/blog/post/2026-02-16-how-to-implement-semantic-ranking-in-azure-ai-search-for-better-relevance/view": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 52"
+   },
+   "https://www.youtube.com/watch?v=Ye6zGMikC2U": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.infoservices.com/blogs/azure/azure-vector-search-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 52"
+   },
+   "https://dev.to/pratikpathak/vector-search-in-azure-ai-search-the-ultimate-guide-for-enterprise-rag-15bc": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 52"
+   },
+   "https://learn.microsoft.com/en-us/azure/horizondb/ai/semantic-rank-function": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 52"
+   },
+   "https://alrafayglobal.com/blog/vector-search-vs-semantic-search": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 52"
+   },
+   "https://medium.com/@aneesha161994/azure-ai-search-part-9-vector-search-embeddings-ann-and-similarity-metrics-bb5f435ced2d": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 52"
+   },
+   "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 52"
+   },
+   "https://www.youtube.com/playlist?list=PLDgHYwLUl4Hi9lKBExdU6C1o08CllxmuD": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.devopsschool.com/tutorials/azure-ai-search-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-ai-machine-learning": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 52"
+   },
+   "https://www.abhinavjha.dev/learn/articles/up-skill-microsoft-foundry/lesson-6-knowledge-with-files-and-search": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 52"
+   },
+   "https://www.mehmetseckin.com/posts/that-time-an-azure-ai-search-indexer-failed-silently": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 52"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/1805090/error-while-connecting-to-data-in-the-azure-ai-sea": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 52"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/5848295/managed-identity-authentication-fails-between-azur": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 52"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/2201242/my-search-results-on-my-index-return-no-results": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 52"
+   },
+   "https://learn.microsoft.com/en-us/azure/reliability/reliability-foundry-iq": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 52"
+   },
+   "https://theblueowls.medium.com/integrating-azure-ai-search-with-your-azure-mysql-database-c6016494f58b": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 52"
+   },
+   "https://dev.to/willvelida/getting-started-with-azure-cognitive-search-in-c-266c": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 52"
+   },
+   "https://github.com/Azure-Samples/azure-search-classic-rag/blob/main/1-introduction-and-setup.ipynb": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 52"
+   },
+   "https://www.youtube.com/watch?v=aaSeRUxKwDQ": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-python-samples/python-agentic-retrieval-pipeline": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 52"
+   },
+   "https://medium.com/@krishnan.srm/azure-ai-search-demystified-96292083711c": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 52"
+   },
+   "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-tutorial-private-overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 52"
+   },
+   "https://www.youtube.com/watch?v=nGSuVr94MAU": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=nuQtFrewR0o": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://protego.me/blog/azure-ai-foundry-private-link-setup": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 52"
+   },
+   "https://microsoft.github.io/copilot-camp/pages/custom-engine/teams-ai/02-rag": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 52"
+   },
+   "https://learn.microsoft.com/en-us/azure/search/resource-training": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 52"
+   },
+   "https://www.learningtree.com/courses/develop-ai-apps-agents-azure-registration": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 52"
+   },
+   "https://learn.microsoft.com/en-us/rest/api/searchservice": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 52"
+   },
+   "https://learn.microsoft.com/en-us/dotnet/api/overview/azure/search.documents-readme?view=azure-dotnet": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 52"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/2337376/how-to-best-structure-skillsets-and-indexing-flow": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 52"
+   },
+   "https://learn.microsoft.com/en-us/javascript/api/overview/azure/search-documents-readme?view=azure-node-latest": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 52"
+   },
+   "https://learn.microsoft.com/en-us/azure/search/tutorial-skillset": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 52"
+   },
+   "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-postman-samples/rest-api-tutorial": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 52"
+   },
+   "https://learn.microsoft.com/en-us/dotnet/api/azure.search.documents.indexes.models?view=azure-dotnet": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 52"
+   },
+   "https://learn.microsoft.com/en-za/answers/questions/5777112/query-on-ai-search-index-portal-search-explorer-re": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 52"
+   },
+   "https://learn.microsoft.com/en-us/azure/search/search-sku-tier": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 52 of 52"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/AZURE/search/tutorial-multiple-data-sources",
+   "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ai-search-skillsets",
+   "https://oneuptime.com/blog/post/2026-02-16-how-to-set-up-a-knowledge-store-in-azure-ai-search-to-persist-enriched-data/view",
+   "https://docs.azure.cn/en-us/search/search-indexer-tutorial",
+   "https://docs.microsoft.com/azure/search/search-semi-structured-data",
+   "https://www.xenonstack.com/insights/ai-in-azure-cognitive-search",
+   "https://docs.azure.cn/en-us/search/tutorial-adls-gen2-indexer-acls",
+   "https://azure.microsoft.com/en-us/blog/analyze-ai-enriched-content-with-azure-search-s-knowledge-store"
+  ],
+  "unmet_constraints": [],
+  "llm_input_tokens": 55063,
+  "llm_output_tokens": 2178,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "none",
+  "cost_usd": 0.199654,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://github.com/MicrosoftDocs/azure-ai-docs/blob/main/articles/search/search-indexer-tutorial.md",
+   "url_canonical": "https://github.com/MicrosoftDocs/azure-ai-docs/blob/main/articles/search/search-indexer-tutorial.md",
+   "title": "azure-ai-docs/articles/search/search-indexer-tutorial.md at main \u00b7 MicrosoftDocs/azure-ai-docs \u00b7 GitHub",
+   "snippet": "Title: azure-ai-docs/articles/search/search-indexer-tutorial.md at main \u00b7 MicrosoftDocs/azure-ai-docs \u00b7 GitHub\n| title | C# Tutorial: Index Azure SQL Data |. | description | In this C# tutorial, you connect to Azure SQL Database, extract searchable data, and load it into an Azure AI Search index. # Tutorial: Index Azure SQL data using the .NET SDK. Learn how to configure an indexer to extract searchable data from Azure SQL Database and send it to a search index in Azure AI Search. > * Create a data source that connects to Azure SQL Database. This tutorial uses Azure AI Search for indexing and queries and Azure SQL Database as an external data source. If you have an existing Azure SQL Database resource, you can add the hotels table to it starting at the **Open query** step. :::image type=\"content\" source=\"media/search-indexer-tutorial/sql-server-config.png\" alt-text=\"Screenshot of server configuration.\":::. :::image type=\"content\" source=\"media/search-indexer-tutorial/sql-script.png\" alt-text=\"Screenshot of SQL script in a Query Editor window.\" border=\"true\":::. :::image type=\"content\" source=\"media/search-get-started-rest/get-url-key.png\" alt-text=\"Screenshot of Azure portal pages showing the HTTP endpoint and access key location for a search service.\" border=\"false\":::. The data source object is configured with settings that are specific to Azure SQL Database resources, including partial or incremental indexing for using the built-in change detection features of Azure SQL. When this column is set to true in the database, the indexer removes the corresponding document from the Azure AI Search index. WriteLine(\"Creating Azure SQL indexer...\"); var schedule = new IndexingSchedule(TimeSpan. Now}; var parameters = new IndexingParameters(){BatchSize = 100, MaxFailedItems = 0, MaxFailedItemsPerBatch = 0};// Indexer declarations require a data source and search index.// Common optional properties include a schedule, parameters, and field mappings// The field mappings below are redundant due to how the Hotel class is defined, but // we included them anyway to show the syntax var indexer = new SearchIndexer(\"hotels-sql-idxr\", dataSource. Your code runs locally in Visual Studio, connecting to your search service on Azure, which in turn connects to Azure SQL Database and retrieves the dataset. Use the Azure portal to verify object creation, and then use **Search explorer** to query the index. :::image type=\"content\" source=\"media/search-indexer-tutorial/portal-search.png\" alt-text=\"Screenshot of a Search Explorer query for the target index.\" border=\"true\":::. You can also use the Azure portal to delete indexes, indexers, and data sources.",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "create Azure AI Search index indexer data source tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://learn.microsoft.com/en-us/AZURE/search/tutorial-multiple-data-sources",
+   "url_canonical": "https://learn.microsoft.com/en-us/AZURE/search/tutorial-multiple-data-sources",
+   "title": "C# Tutorial: Index Multiple Azure Data Sources - Azure AI Search | Microsoft Learn",
+   "snippet": "Title: C# Tutorial: Index Multiple Azure Data Sources - Azure AI Search | Microsoft Learn\nThis C# tutorial uses the Azure.Search.Documents client library in the Azure SDK for .NET to index sample hotel data from an Azure Cosmos DB instance. * Index hotel data from Azure Cosmos DB. This tutorial uses Azure AI Search for indexing and queries, Azure Cosmos DB for the first data set, and Azure Blob Storage for the second data set. * Creates a new data source and an indexer that maps Azure Cosmos DB data to index fields. * Runs the indexer to load hotel data from Azure Cosmos DB. * `Program.cs` contains functions that create the Azure AI Search index, data sources, and indexers, and load the combined results into the index. ### Create Azure Cosmos DB data source and indexer. private static async Task CreateAndRunCosmosDbIndexerAsync(string indexName, SearchIndexerClient indexerClient) { // Append the database name to the connection string string cosmosConnectString = configuration[\"CosmosDBConnectionString\"] + \";Database=\" + configuration[\"CosmosDBDatabaseName\"]; SearchIndexerDataSourceConnection cosmosDbDataSource = new SearchIndexerDataSourceConnection( name: configuration[\"CosmosDBDatabaseName\"], type: SearchIndexerDataSourceType.CosmosDb, connectionString: cosmosConnectString, container: new SearchIndexerDataContainer(\"hotels\")); // The Azure Cosmos DB data source does not need to be deleted if it already exists, // but the connection string might need to be updated if it has changed. After the data source is created, the program sets up an Azure Cosmos DB indexer named `hotel-rooms-cosmos-indexer`. After the Azure Cosmos DB indexer runs, the search index contains a full set of sample hotel documents. After the data source is created, the program sets up a blob indexer named `hotel-rooms-blob-indexer`, as shown below. IndexingParameters parameters = new IndexingParameters(); parameters.Configuration.Add(\"parsingMode\", \"json\"); SearchIndexer blobIndexer = new SearchIndexer( name: \"hotel-rooms-blob-indexer\", dataSourceName: blobDataSource.Name, targetIndexName: indexName) { Parameters = parameters, Schedule = new IndexingSchedule(TimeSpan.FromDays(1)) }; // Map the Id field in the Room documents to the HotelId key field in the index blobIndexer.FieldMappings.Add(new FieldMapping(\"Id\") { TargetFieldName = \"HotelId\" }); // Reset the indexer if it already exists try { await indexerClient.GetIndexerAsync(blobIndexer.Name); await indexerClient.ResetIndexerAsync(blobIndexer.Name); } catch (RequestFailedException ex) when (ex.Status == 404) { } await indexerClient.CreateOrUpdateIndexerAsync(blobIndexer); try { // Run the indexer. Because the index is already populated with hotel data from the Azure Cosmos DB database, the blob indexer updates the existing documents in the index and adds the room details.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "create Azure AI Search index indexer data source tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 2903,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Create indexes, indexers and data sources in Azure AI Search"
+    ],
+    "reason": "Official Microsoft Learn C# tutorial that walks through creating an index, two data sources (Cosmos DB, Blob) and two indexers with field mappings to merge on a common key. It is a hands-on guided lab, but it covers only the index/indexer/data source objective, not skillsets or semantic/vector search."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Overview",
+    "Prerequisites",
+    "Prepare services",
+    "Start with Azure Cosmos DB",
+    "Azure Blob Storage",
+    "Foundry IQ",
+    "Copy an admin key and URL for Foundry IQ",
+    "Set up your environment",
+    "Map key fields",
+    "Explore the code",
+    "Create an index",
+    "Create Azure Cosmos DB data source and indexer",
+    "Create Blob Storage data source and indexer",
+    "Search",
+    "Reset and rerun",
+    "Clean up resources",
+    "Next step"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Note Foundry IQ (Azure AI Search) provides direct indexing and query APIs alongside higher-level knowledge source and knowledge base APIs for managed retrieval. Use the Azure portal, REST APIs, or Azure SDKs to configure these capabilities, or connect agents to knowledge bases in the Microsoft Foundry portal. Foundry IQ (Azure AI Search) supports importing, analyzing, and indexing data from multiple data sources into a single consolidated search index. This C# tutorial uses the Azure.Search.Documents client library in the Azure SDK for .NET to index sample hotel data from an Azure Cosmos DB instance. You then merge the data with hotel room details drawn from Azure Blob Storage documents. The result is a combined hotel search index containing hotel documents, with rooms as complex data types. In this tutorial, you: - Upload sample data to data sources - Identify the document key - Define and create the index - Index hotel data from Azure Cosmos DB - Merge hotel room data from Blob Storage Overview This tutorial uses Azure.Search.Documents to create and run multiple indexers. You upload sample data to two Azure data sources and configure an indexer that pulls from both sources to populate a single search index. The two data sets must have a value in common to support the merge. In this tutorial, that field is an ID. As long as there's"
+  },
+  {
+   "index": 2,
+   "url": "https://docs.azure.cn/en-us/search/tutorial-multiple-data-sources",
+   "url_canonical": "https://docs.azure.cn/en-us/search/tutorial-multiple-data-sources",
+   "title": "C# Tutorial: Index Multiple Azure Data Sources - Azure AI Search | Azure Docs",
+   "snippet": "This C# tutorial uses the client library in the Azure SDK for .NET to index sample hotel data from an Azure Cosmos DB instance. * Index hotel data from Azure Cosmos DB. This tutorial uses Azure AI Search for indexing and queries, Azure Cosmos DB for the first data set, and Azure Blob Storage for the second data set. * Creates a new data source and an indexer that maps Azure Cosmos DB data to index fields. * Runs the indexer to load hotel data from Azure Cosmos DB. * `Program.cs` contains functions that create the Azure AI Search index, data sources, and indexers, and load the combined results into the index. ### Create Azure Cosmos DB data source and indexer. private static async Task CreateAndRunCosmosDbIndexerAsync(string indexName, SearchIndexerClient indexerClient) { // Append the database name to the connection string string cosmosConnectString = configuration[\"CosmosDBConnectionString\"] + \";Database=\" + configuration[\"CosmosDBDatabaseName\"]; SearchIndexerDataSourceConnection cosmosDbDataSource = new SearchIndexerDataSourceConnection( name: configuration[\"CosmosDBDatabaseName\"], type: SearchIndexerDataSourceType.CosmosDb, connectionString: cosmosConnectString, container: new SearchIndexerDataContainer(\"hotels\")); // The Azure Cosmos DB data source does not need to be deleted if it already exists, // but the connection string might need to be updated if it has changed. After the data source is created, the program sets up an Azure Cosmos DB indexer named `hotel-rooms-cosmos-indexer`. After the Azure Cosmos DB indexer runs, the search index contains a full set of sample hotel documents. After the data source is created, the program sets up a blob indexer named `hotel-rooms-blob-indexer`, as shown below. IndexingParameters parameters = new IndexingParameters(); (\"parsingMode\", \"json\"); SearchIndexer blobIndexer = new SearchIndexer( name: \"hotel-rooms-blob-indexer\", dataSourceName: blobDataSource.Name, targetIndexName: indexName) { Parameters = parameters, Schedule = new IndexingSchedule(TimeSpan.FromDays(1)) }; // Map the Id field in the Room documents to the HotelId key field in the index (new FieldMapping(\"Id\") { TargetFieldName = \"HotelId\" }); // Reset the indexer if it already exists try { await indexerClient.GetIndexerAsync(blobIndexer.Name); await indexerClient.ResetIndexerAsync(blobIndexer.Name); } catch (RequestFailedException ex) when (ex.Status == 404) { } await indexerClient.CreateOrUpdateIndexerAsync(blobIndexer); try { // Run the indexer. Because the index is already populated with hotel data from the Azure Cosmos DB database, the blob indexer updates the existing documents in the index and adds the room details.",
+   "domain": "docs.azure.cn",
+   "source": "web_search",
+   "query": "create Azure AI Search index indexer data source tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": "2026-09-21T00:00:00+00:00",
+   "word_count": 2807,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "Jaccard 0.94 with https://learn.microsoft.com/en-us/AZURE/search/tutorial-multiple-data-sources"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Overview",
+    "Prerequisites",
+    "Prepare services",
+    "Start with Azure Cosmos DB",
+    "Azure Blob Storage",
+    "Azure AI Search",
+    "Copy an admin key and URL for Azure AI Search",
+    "Set up your environment",
+    "Map key fields",
+    "Explore the code",
+    "Create an index",
+    "Create Azure Cosmos DB data source and indexer",
+    "Create Blob Storage data source and indexer",
+    "Search",
+    "Reset and rerun",
+    "Clean up resources",
+    "Next step"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Note Azure AI Search is available through the Azure portal, REST APIs, and Azure SDKs. Azure AI Search supports importing, analyzing, and indexing data from multiple data sources into a single consolidated search index. This C# tutorial uses the Azure.Search.Documents client library in the Azure SDK for .NET to index sample hotel data from an Azure Cosmos DB instance. You then merge the data with hotel room details drawn from Azure Blob Storage documents. The result is a combined hotel search index containing hotel documents, with rooms as complex data types. In this tutorial, you: - Upload sample data to data sources - Identify the document key - Define and create the index - Index hotel data from Azure Cosmos DB - Merge hotel room data from Blob Storage Overview This tutorial uses Azure.Search.Documents to create and run multiple indexers. You upload sample data to two Azure data sources and configure an indexer that pulls from both sources to populate a single search index. The two data sets must have a value in common to support the merge. In this tutorial, that field is an ID. As long as there's a field in common to support the mapping, an indexer can merge data from disparate resources: structured data from Azure SQL, unstructured data from Blob Storage, or any combination of supported data sources on"
+  },
+  {
+   "index": 3,
+   "url": "https://docs.azure.cn/en-us/search/search-indexer-tutorial",
+   "url_canonical": "https://docs.azure.cn/en-us/search/search-indexer-tutorial",
+   "title": "C# Tutorial: Index Azure SQL Data | Azure Docs",
+   "snippet": "Title: C# Tutorial: Index Azure SQL Data | Azure Docs\nYou can try signing in or changing directories. # Tutorial: Index Azure SQL data using the .NET SDK. Azure AI Search is available through the Azure portal, REST APIs, and Azure SDKs. Learn how to configure an indexer to extract searchable data from Azure SQL Database and send it to a search index in Azure AI Search. In this tutorial, you use C# and the Azure SDK for .NET to:. * Create a data source that connects to Azure SQL Database. * Run an indexer to load data into an index. * Query an index as a verification step. * Azure SQL Database using SQL Server authentication. Create a service or find an existing service in your current subscription. You can use a free search service for this tutorial. Before you start, make sure you have room on your service to accept the new resources. Source code for this tutorial is in the DotNetHowToIndexer folder in the Azure-Samples/search-dotnet-getting-started GitHub repository. This tutorial uses Azure AI Search for indexing and queries and Azure SQL Database as an external data source. In practice, Azure SQL Database can be in any region. ### Start with Azure SQL Database. This tutorial provides the *hotels.sql* file in the sample download to populate the database. If you have an existing Azure SQL Database resource, you can add the hotels table to it starting at the **Open query** step. 1. Create an Azure SQL database. If you get an access denied error, copy the client IP address from the error message, open the network security page for the server, and add an inbound rule that allows access from your client. 5. In Query editor, select **Open query** and navigate to the location of *hotels.sql* file on your local computer. The next component is Azure AI Search, which you can create in the Azure portal. ### Get an admin key and URL for Azure AI Search. A search service is created with both, so if you added Azure AI Search to your subscription, follow these steps to get the necessary information:. When this column is set to true in the database, the indexer removes the corresponding document from the Azure AI Search index.",
+   "domain": "docs.azure.cn",
+   "source": "web_search",
+   "query": "create Azure AI Search index indexer data source tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2026-07-27T00:00:00+00:00",
+   "word_count": 1903,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Create indexes, indexers and data sources in Azure AI Search"
+    ],
+    "reason": "Official Azure docs tutorial (China cloud mirror) that walks step by step through creating a SQL data source, index schema, field mappings and a scheduled indexer with the .NET SDK, then querying the index. It covers only the indexing objective, not skillsets or semantic/vector search.</br>It is a hands-on guided build, which counts as a guided lab.</br>Relevance is 4 because just one objective is covered, but well."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Prerequisites",
+    "Download files",
+    "Create services",
+    "Start with Azure SQL Database",
+    "Azure AI Search",
+    "Get an admin key and URL for Azure AI Search",
+    "Set up your environment",
+    "Create the pipeline",
+    "In hotel.cs",
+    "In Program.cs",
+    "Build the solution",
+    "Search",
+    "Reset and rerun",
+    "Clean up resources",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Note Azure AI Search is available through the Azure portal, REST APIs, and Azure SDKs. Learn how to configure an indexer to extract searchable data from Azure SQL Database and send it to a search index in Azure AI Search. In this tutorial, you use C# and the Azure SDK for .NET to: - Create a data source that connects to Azure SQL Database - Create an indexer - Run an indexer to load data into an index - Query an index as a verification step Prerequisites - An Azure account with an active subscription. Create a trial subscription. - Azure SQL Database using SQL Server authentication. - Azure AI Search. Create a service or find an existing service in your current subscription. - Visual Studio. Note You can use a free search service for this tutorial. The Free tier limits you to three indexes, three indexers, and three data sources. This tutorial creates one of each. Before you start, make sure you have room on your service to accept the new resources. Download files Source code for this tutorial is in the DotNetHowToIndexer folder in the Azure-Samples/search-dotnet-getting-started GitHub repository. Create services This tutorial uses Azure AI Search for indexing and queries and Azure SQL Database as an external data source. If possible, create both services in the same region and resource group for"
+  },
+  {
+   "index": 4,
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-indexer-tutorial",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/search/search-indexer-tutorial",
+   "title": "C# Tutorial: Index Azure SQL Data - Azure AI Search | Microsoft Learn",
+   "snippet": "Title: C# Tutorial: Index Azure SQL Data - Azure AI Search | Microsoft Learn\nYou can try signing in or changing directories. # Tutorial: Index Azure SQL data using the .NET SDK. Azure AI Search is available through the Azure portal, REST APIs, and Azure SDKs. It also underpins Foundry IQ, the managed knowledge layer that transforms enterprise content into reusable, permission-aware knowledge bases for agents in the Microsoft Foundry portal. Learn how to configure an indexer to extract searchable data from Azure SQL Database and send it to a search index in Azure AI Search. In this tutorial, you use C# and the Azure SDK for .NET to:. You can use a free search service for this tutorial. Before you start, make sure you have room on your service to accept the new resources. Source code for this tutorial is in the DotNetHowToIndexer folder in the Azure-Samples/search-dotnet-getting-started GitHub repository. This tutorial uses Azure AI Search for indexing and queries and Azure SQL Database as an external data source. In practice, Azure SQL Database can be in any region. ### Start with Azure SQL Database. This tutorial provides the *hotels.sql* file in the sample download to populate the database. If you have an existing Azure SQL Database resource, you can add the hotels table to it starting at the **Open query** step. Create an Azure SQL database. You need this for the ADO.NET connection string used by the indexer. In the Azure portal, go to the new resource. On the navigation pane, select **Query editor (preview)** and enter the username and password of the server admin. If you get an access denied error, copy the client IP address from the error message, open the network security page for the server, and add an inbound rule that allows access from your client. In Query editor, select **Open query** and navigate to the location of *hotels.sql* file on your local computer. The next component is Azure AI Search, which you can create in the Azure portal. ### Get an admin key and URL for Azure AI Search. When this column is set to true in the database, the indexer removes the corresponding document from the Azure AI Search index.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "create Azure AI Search index indexer data source tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1935,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "Jaccard 0.88 with https://docs.azure.cn/en-us/search/search-indexer-tutorial"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Prerequisites",
+    "Download files",
+    "Create services",
+    "Start with Azure SQL Database",
+    "Foundry IQ",
+    "Get an admin key and URL for Foundry IQ",
+    "Set up your environment",
+    "Create the pipeline",
+    "In hotel.cs",
+    "In Program.cs",
+    "Build the solution",
+    "Search",
+    "Reset and rerun",
+    "Clean up resources",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Note Foundry IQ (Azure AI Search) provides direct indexing and query APIs alongside higher-level knowledge source and knowledge base APIs for managed retrieval. Use the Azure portal, REST APIs, or Azure SDKs to configure these capabilities, or connect agents to knowledge bases in the Microsoft Foundry portal. Learn how to configure an indexer to extract searchable data from Azure SQL Database and send it to a search index in Foundry IQ (Azure AI Search). In this tutorial, you use C# and the Azure SDK for .NET to: - Create a data source that connects to Azure SQL Database - Create an indexer - Run an indexer to load data into an index - Query an index as a verification step Prerequisites - An Azure account with an active subscription. Create an account for free. - Azure SQL Database using SQL Server authentication. - Foundry IQ. Create a service or find an existing service in your current subscription. - Visual Studio. Note You can use a free Foundry IQ service for this tutorial. The Free tier limits you to three indexes, three indexers, and three data sources. This tutorial creates one of each. Before you start, make sure you have room on your service to accept the new resources. Download files Source code for this tutorial is in the DotNetHowToIndexer folder in the Azure-Samples/search-dotnet-getting-started GitHub"
+  },
+  {
+   "index": 5,
+   "url": "https://learn.microsoft.com/th-th/azure/search/search-indexer-tutorial?WT.mc_id=DP-MVP-4040016",
+   "url_canonical": "https://learn.microsoft.com/th-th/azure/search/search-indexer-tutorial?WT.mc_id=DP-MVP-4040016",
+   "title": "C# Tutorial: Index Azure SQL Data - Azure AI Search | Microsoft Learn",
+   "snippet": "Title: C# Tutorial: Index Azure SQL Data - Azure AI Search | Microsoft Learn\n\u0e01\u0e32\u0e23\u0e40\u0e02\u0e49\u0e32\u0e16\u0e36\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e19\u0e35\u0e49\u0e15\u0e49\u0e2d\u0e07\u0e44\u0e14\u0e49\u0e23\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15 \u0e04\u0e38\u0e13\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e25\u0e2d\u0e07 \u0e25\u0e07\u0e0a\u0e37\u0e48\u0e2d\u0e40\u0e02\u0e49\u0e32\u0e43\u0e0a\u0e49\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e44\u0e14\u0e40\u0e23\u0e01\u0e17\u0e2d\u0e23\u0e35\u0e44\u0e14\u0e49. \u0e01\u0e32\u0e23\u0e40\u0e02\u0e49\u0e32\u0e16\u0e36\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e19\u0e35\u0e49\u0e15\u0e49\u0e2d\u0e07\u0e44\u0e14\u0e49\u0e23\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15 \u0e04\u0e38\u0e13\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e25\u0e2d\u0e07\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e44\u0e14\u0e40\u0e23\u0e01\u0e17\u0e2d\u0e23\u0e35\u0e44\u0e14\u0e49. # Tutorial: Index Azure SQL data using the .NET SDK. Azure AI Search is available through the Azure portal, REST APIs, and Azure SDKs. It also underpins Foundry IQ, the managed knowledge layer that transforms enterprise content into reusable, permission-aware knowledge bases for agents in the Microsoft Foundry portal. Learn how to configure an indexer to extract searchable data from Azure SQL Database and send it to a search index in Azure AI Search. In this tutorial, you use C# and the Azure SDK for .NET to:. You can use a free search service for this tutorial. Before you start, make sure you have room on your service to accept the new resources. Source code for this tutorial is in the DotNetHowToIndexer folder in the Azure-Samples/search-dotnet-getting-started GitHub repository. This tutorial uses Azure AI Search for indexing and queries and Azure SQL Database as an external data source. In practice, Azure SQL Database can be in any region. ### Start with Azure SQL Database. This tutorial provides the *hotels.sql* file in the sample download to populate the database. If you have an existing Azure SQL Database resource, you can add the hotels table to it starting at the **Open query** step. Create an Azure SQL database. You need this for the ADO.NET connection string used by the indexer. In the Azure portal, go to the new resource. On the navigation pane, select **Query editor (preview)** and enter the username and password of the server admin. If you get an access denied error, copy the client IP address from the error message, open the network security page for the server, and add an inbound rule that allows access from your client. In Query editor, select **Open query** and navigate to the location of *hotels.sql* file on your local computer. Copy the ADO.NET connection string for the database. The next component is Azure AI Search, which you can create in the Azure portal. ### Get an admin key and URL for Azure AI Search. When this column is set to true in the database, the indexer removes the corresponding document from the Azure AI Search index.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "create Azure AI Search index indexer data source tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1915,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Create indexes, indexers and data sources in Azure AI Search"
+    ],
+    "reason": "Microsoft Learn tutorial walking through creating an Azure SQL data source, index schema, and indexer with the .NET SDK, including schedules, field mappings, change detection and running/resetting the indexer. It covers only the first objective, without skillsets or semantic/vector search, but does so accurately with code, and it is a guided hands-on lab."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.625; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Prerequisites",
+    "Download files",
+    "Create services",
+    "Start with Azure SQL Database",
+    "Foundry IQ",
+    "Get an admin key and URL for Foundry IQ",
+    "Set up your environment",
+    "Create the pipeline",
+    "In hotel.cs",
+    "In Program.cs",
+    "Build the solution",
+    "Search",
+    "Reset and rerun",
+    "Clean up resources",
+    "Next steps"
+   ],
+   "excerpt": "\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e2b\u0e15\u0e38 \u0e01\u0e32\u0e23\u0e40\u0e02\u0e49\u0e32\u0e16\u0e36\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e19\u0e35\u0e49\u0e15\u0e49\u0e2d\u0e07\u0e44\u0e14\u0e49\u0e23\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15 \u0e04\u0e38\u0e13\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e25\u0e2d\u0e07 \u0e25\u0e07\u0e0a\u0e37\u0e48\u0e2d\u0e40\u0e02\u0e49\u0e32\u0e43\u0e0a\u0e49\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e44\u0e14\u0e40\u0e23\u0e01\u0e17\u0e2d\u0e23\u0e35\u0e44\u0e14\u0e49 \u0e01\u0e32\u0e23\u0e40\u0e02\u0e49\u0e32\u0e16\u0e36\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e19\u0e35\u0e49\u0e15\u0e49\u0e2d\u0e07\u0e44\u0e14\u0e49\u0e23\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15 \u0e04\u0e38\u0e13\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e25\u0e2d\u0e07\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e44\u0e14\u0e40\u0e23\u0e01\u0e17\u0e2d\u0e23\u0e35\u0e44\u0e14\u0e49 Note Foundry IQ (Azure AI Search) provides direct indexing and query APIs alongside higher-level knowledge source and knowledge base APIs for managed retrieval. Use the Azure portal, REST APIs, or Azure SDKs to configure these capabilities, or connect agents to knowledge bases in the Microsoft Foundry portal. Learn how to configure an indexer to extract searchable data from Azure SQL Database and send it to a search index in Foundry IQ (Azure AI Search). In this tutorial, you use C# and the Azure SDK for .NET to: - Create a data source that connects to Azure SQL Database - Create an indexer - Run an indexer to load data into an index - Query an index as a verification step Prerequisites - An Azure account with an active subscription. Create an account for free. - Azure SQL Database using SQL Server authentication. - Foundry IQ. Create a service or find an existing service in your current subscription. - Visual Studio. Note You can use a free Foundry IQ service for this tutorial. The Free tier limits you to three indexes, three indexers, and three data sources. This tutorial creates one of each. Before you start, make sure you have room on your service to accept the new resources. Download files Source code for this tutorial is in the DotNetHowToIndexer folder in the Azure-Samples/search-dotnet-getting-started GitHub repository. Create services This tutorial uses Foundry IQ for indexing and queries and Azure SQL Database as an external data"
+  },
+  {
+   "index": 6,
+   "url": "https://docs.azure.cn/en-us/search/tutorial-adls-gen2-indexer-acls",
+   "url_canonical": "https://docs.azure.cn/en-us/search/tutorial-adls-gen2-indexer-acls",
+   "title": "Tutorial: Index ADLS Gen2 permission metadata - Azure AI Search | Azure Docs",
+   "snippet": "Title: Tutorial: Index ADLS Gen2 permission metadata - Azure AI Search | Azure Docs\n# Tutorial: Index permission metadata from ADLS Gen2 and query with permission-filtered results. This tutorial demonstrates how to index Azure Data Lake Storage (ADLS) Gen2 Access Control Lists (ACLs) and role-based access control (RBAC) scope into a search index using an indexer. * Create an Azure AI Search index containing permission information fields. * Create and run an indexer to ingest permission information into an index from a data source. * Search the index you just created. Currently, there's no support for ACL indexing in the Azure portal. This tutorial assumes the ADLS Gen2 demo of folder structure for file `/Oregon/Portland/Data.txt`. You search service must be configured for Microsoft Entra ID authentication and authorization. The indexer connects to Azure Storage under the search service identity. The search service must have **Storage Blob Data Reader** permissions to retrieve data. In the file hierarchy, identify all `Group` and `User` sets that are assigned to containers, directories, and files. ## Create a search index for permission metadata. Create an index that contains fields for content and permission metadata. The permission filter properties are only available in the preview APIs. For demo purposes, the permission field has `retrievable` enabled so that you can check the values from the index. Modify data source configuration to specify indexer permission ingestion and the types of permission metadata that you want to index. In this tutorial, use a system-assigned managed identity for the authenticated connection. { \"name\" : \"my-adlsgen2-acl-datasource\", \"type\": \"adlsgen2\", \"indexerPermissionOptions\": [\"userIds\", \"groupIds\", \"rbacScope\"], \"credentials\": { \"connectionString\": \"ResourceId=/subscriptions//resourceGroups//providers/Microsoft.Storage/storageAccounts//;\" }, \"container\": { \"name\": \"parks\", \"query\": null } }. Indexer configuration for permission ingestion is primarily about defining `fieldMappings` from permission metadata. { \"name\" : \"my-adlsgen2-acl-indexer\", \"dataSourceName\" : \"my-adlsgen2-acl-datasource\", \"targetIndexName\" : \"my-adlsgen2-acl-index\", \"parameters\": { \"batchSize\": null, \"maxFailedItems\": 0, \"maxFailedItemsPerBatch\": 0, \"configuration\": { \"dataToExtract\": \"contentAndMetadata\", \"parsingMode\": \"delimitedText\", \"firstLineContainsHeaders\": true, \"delimitedTextDelimiter\": \",\", \"delimitedTextHeaders\": \"\" }, \"fieldMappings\": [ { \"sourceFieldName\": \"metadata_user_ids\", \"targetFieldName\": \"UserIds\" }, { \"sourceFieldName\": \"metadata_group_ids\", \"targetFieldName\": \"GroupIds\" }, { \"sourceFieldName\": \"metadata_rbac_scope\", \"targetFieldName\": \"RbacScope\" } ] } }. After indexer creation and immediate run, the file content along with permission metadata information are indexed into the index. api-version=2025-11-01-preview Authorization: Bearer {{search-token}} x-ms-query-source-authorization: {{search-token}} Content-Type: application/json { \"search\": \"*\", \"select\": \"name,description,location,GroupIds\", \"orderby\": \"name asc\" }.",
+   "domain": "docs.azure.cn",
+   "source": "web_search",
+   "query": "create Azure AI Search index indexer data source tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2026-10-10T00:00:00+00:00",
+   "word_count": 1041,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Create indexes, indexers and data sources in Azure AI Search"
+    ],
+    "reason": "Official Azure docs tutorial (Azure China mirror) that walks through creating an index, an ADLS Gen2 data source and an indexer with field mappings, then querying. Its focus is a niche preview feature (ACL/RBAC permission metadata ingestion), so it covers only the index/indexer/data source objective. The guided step-by-step lab counts as hands-on practice.</br>"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Prerequisites",
+    "Prepare sample data",
+    "Check search service configuration",
+    "Get a personal identity token for local testing",
+    "Set permissions in ADLS Gen2",
+    "Create a search index for permission metadata",
+    "Create a data source",
+    "Create and run the indexer",
+    "Run a query to check results"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Note Azure AI Search is available through the Azure portal, REST APIs, and Azure SDKs. Important Features, capabilities, or properties marked (preview) aren't covered by a service-level agreement, aren't recommended for production workloads, and might change or be constrained before they become generally available. The Azure AI Search preview terms apply to all preview functionality, whether it's standalone or part of a generally available feature. This tutorial demonstrates Azure Data Lake Storage (ADLS) Gen2 permission metadata ingestion (preview), in which an Azure AI Search indexer adds access control lists (ACLs) and role-based access control (RBAC) scope to a search index. It also shows you how to structure a query that respects user access permissions. A successful query outcome confirms the permission transfer that occurred during index. In this tutorial, you learn how to: - Configure RBAC scope and ACLs on an adlsgen2 data source - Create an Azure AI Search index containing permission information fields - Create and run an indexer to ingest permission information into an index from a data source - Search the index you just created Use a REST client to complete this tutorial and the latest preview REST API. Currently, there's no support for ACL indexing in the Azure portal. Prerequisites - An Azure account with an active subscription. Create a trial subscription. - Microsoft Entra ID authentication and authorization."
+  },
+  {
+   "index": 7,
+   "url": "https://docs.microsoft.com/azure/search/search-semi-structured-data",
+   "url_canonical": "https://docs.microsoft.com/azure/search/search-semi-structured-data",
+   "title": "Tutorial: Index Semi-Structured Data in JSON Blobs - Foundry IQ (Azure AI Search) | Microsoft Learn",
+   "snippet": "This tutorial shows you how to index nested JSON arrays, using a REST client and the Search REST APIs to:\n\n- Set up sample data and configure an `azureblob` data source\n- Create a Foundry IQ index to contain searchable content\n- Create and run an indexer to read the container and extract searchable content\n- Search the index you just created\n\n## Prerequisites [...] `### Create and run an indexer POST {{baseUrl}}/indexers?api-version=2026-10-01 HTTP/1.1 Content-Type: application/json api-key: {{apiKey}} { \"name\" : \"ny-philharmonic-indexer\", \"dataSourceName\" : \"ny-philharmonic-ds\", \"targetIndexName\" : \"ny-philharmonic-index\", \"parameters\" : { \"configuration\" : { \"parsingMode\" : \"jsonArray\", \"documentRoot\": \"/programs\"} }, \"fieldMappings\" : [ ] }`\n\nKey points: [...] ## Create and run an indexer\n\nCreate Indexer creates an indexer on your Foundry IQ service. An indexer connects to the data source, loads and indexes data, and optionally provides a schedule to automate the data refresh.\n\nThe indexer configuration includes the `jsonArray` parsing mode and a `documentRoot`.",
+   "domain": "docs.microsoft.com",
+   "source": "web_search",
+   "query": "create Azure AI Search index indexer data source tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1744,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Create indexes, indexers and data sources in Azure AI Search"
+    ],
+    "reason": "This is official Microsoft Learn documentation. It walks through creating a blob data source, an index with complex collection types, and an indexer with jsonArray parsing mode via REST, then runs queries. It is a guided hands-on tutorial covering the index/indexer/data source objective well, but it does not cover skillsets or semantic/vector search."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Prerequisites",
+    "Download files",
+    "Upload sample data to Azure Storage",
+    "Copy a Foundry IQ service URL and API key",
+    "Set up your REST file",
+    "Create a data source",
+    "Create an index",
+    "Create and run an indexer",
+    "Run queries",
+    "Reset and rerun",
+    "Clean up resources",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Note Foundry IQ (Azure AI Search) provides direct indexing and query APIs alongside higher-level knowledge source and knowledge base APIs for managed retrieval. Use the Azure portal, REST APIs, or Azure SDKs to configure these capabilities, or connect agents to knowledge bases in the Microsoft Foundry portal. Foundry IQ (Azure AI Search) can index JSON documents and arrays in Azure Blob Storage using an indexer that knows how to read semi-structured data. Semi-structured data contains tags or markings that separate content within the data. It splits the difference between unstructured data, which must be fully indexed, and formally structured data that adheres to a data model, such as a relational database schema that can be indexed on a per-field basis. This tutorial shows you how to index nested JSON arrays, using a REST client and the Search REST APIs to: - Set up sample data and configure an azureblob data source - Create a Foundry IQ index to contain searchable content - Create and run an indexer to read the container and extract searchable content - Search the index you just created Prerequisites - An Azure account with an active subscription. Create an account for free. - Azure Storage. - Foundry IQ. Create a service or find an existing service in your current subscription. - Visual Studio Code with a REST client. Note You"
+  },
+  {
+   "index": 8,
+   "url": "https://learn.microsoft.com/azure/search/tutorial-adls-gen2-indexer-acls",
+   "url_canonical": "https://learn.microsoft.com/azure/search/tutorial-adls-gen2-indexer-acls",
+   "title": "Tutorial: Index ADLS Gen2 Permission Metadata - Foundry IQ (Azure AI Search) | Microsoft Learn",
+   "snippet": "## Create a data source\n\nModify data source configuration to specify indexer permission ingestion and the types of permission metadata that you want to index.\n\nA data source needs `indexerPermissionOptions`.\n\nIn this tutorial, use a system-assigned managed identity for the authenticated connection. [...] For more information about indexing ACLs, see Use an ADLS Gen2 indexer to ingest permission metadata.\n\nIn this tutorial, you learn how to:\n\n- Configure RBAC scope and ACLs on an `adlsgen2` data source\n- Create a Foundry IQ index containing permission information fields\n- Create and run an indexer to ingest permission information into an index from a data source\n- Search the index you just created [...] Creating the indexer starts its first run. Before querying, use Get Indexer Status to confirm that the run completed successfully. Inspect errors and warnings, and verify that both files were indexed.\n\nIf you plan to use automatic ACL refresh to verify permission changes, configure an indexer schedule.\n\n## Run a query to check results\n\nNow that documents are loaded, you can issue queries against them by using Documents - Search Post (REST).",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "create Azure AI Search index indexer data source tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1332,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Create indexes, indexers and data sources in Azure AI Search"
+    ],
+    "reason": "Official Microsoft Learn tutorial that walks through creating an index, an ADLS Gen2 data source and an indexer with full REST JSON examples, then querying the index. Its focus is the niche topic of ingesting ACL/RBAC permission metadata, and it does not cover skillsets, semantic ranking or vector search."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.575; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Prerequisites",
+    "Prepare sample data",
+    "Check Foundry IQ service configuration",
+    "Get a personal identity token for local testing",
+    "Set permissions in ADLS Gen2",
+    "Create a search index for permission metadata",
+    "Create a data source",
+    "Create and run the indexer",
+    "Run a query to check results",
+    "Verify permission changes"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Note Foundry IQ (Azure AI Search) provides direct indexing and query APIs alongside higher-level knowledge source and knowledge base APIs for managed retrieval. Use the Azure portal, REST APIs, or Azure SDKs to configure these capabilities, or connect agents to knowledge bases in the Microsoft Foundry portal. This tutorial demonstrates Azure Data Lake Storage (ADLS) Gen2 permission metadata ingestion, in which a Foundry IQ (Azure AI Search) indexer adds access control lists (ACLs) and role-based access control (RBAC) scope to a search index. This functionality is generally available in REST API 2026-10-01. It also shows you how to query as allowed and denied users and verify permission changes after indexing. For more information about indexing ACLs, see Use an ADLS Gen2 indexer to ingest permission metadata. In this tutorial, you learn how to: - Configure RBAC scope and ACLs on an adlsgen2 data source - Create a Foundry IQ index containing permission information fields - Create and run an indexer to ingest permission information into an index from a data source - Search the index you just created Use a REST client and REST API 2026-10-01. Currently, there's no support for ACL indexing in the Azure portal. Prerequisites - An Azure account with an active subscription. Create an account for free. - Microsoft Entra ID authentication and authorization. Services and apps must be in"
+  },
+  {
+   "index": 9,
+   "url": "https://github.com/MicrosoftDocs/azure-ai-docs/blob/main/articles/search/tutorial-adls-gen2-indexer-acls.md",
+   "url_canonical": "https://github.com/MicrosoftDocs/azure-ai-docs/blob/main/articles/search/tutorial-adls-gen2-indexer-acls.md",
+   "title": "azure-ai-docs/articles/search/tutorial-adls-gen2-indexer-acls.md at main \u00b7 MicrosoftDocs/azure-ai-docs \u00b7 GitHub",
+   "snippet": "Title: azure-ai-docs/articles/search/tutorial-adls-gen2-indexer-acls.md at main \u00b7 MicrosoftDocs/azure-ai-docs \u00b7 GitHub\nYou signed in with another tab or window. # tutorial-adls-gen2-indexer-acls.md. | title | Tutorial: Index ADLS Gen2 Permission Metadata |. | description | Learn how to index Access Control Lists (ACLs) and Azure Role-Based Access Control (RBAC) scope from ADLS Gen2 and query with permission-filtered results in Azure AI Search. | ms.service | azure-ai-search |. # Tutorial: Index permission metadata from ADLS Gen2 and query with permission-filtered results (preview). These features and functionality are part of the 2026-08-01-preview REST API. The 2026-08-01-preview is licensed to you as part of your Azure subscription and is subject to the terms applicable to \"Previews\" in the Microsoft Product Terms, the Microsoft Products and Services Data Protection Addendum (\"DPA\"), and the Supplemental Terms of Use for Microsoft Azure Previews. Use of these services is subject to their respective terms and might result in data processing or storage outside of the Azure compliance boundary, as well as data flowing into the Azure compliance boundary. The 2026-08-01-preview can't modify access permissions that were set outside of the 2026-08-01-preview. If you use the 2026-08-01-preview with access- or permission-restricted content, a timing lag will occur before the 2026-08-01-preview recognizes changes to those access or permission restrictions. For more information, see the Azure AI Search Transparency Note. This tutorial demonstrates how to index Azure Data Lake Storage (ADLS) Gen2 access control lists (ACLs) and role-based access control (RBAC) scope into a search index using an indexer. For more information about indexing ACLs, see Use an ADLS Gen2 indexer to ingest permission metadata. In this tutorial, you learn how to:. > * Create an Azure AI Search index containing permission information fields. > * Create and run an indexer to ingest permission information into an index from a data source. Use a REST client to complete this tutorial and the latest preview REST API. This tutorial assumes the ADLS Gen2 demo of folder structure for file `/Oregon/Portland/Data.txt`. ## Create a search index for permission metadata. Create an index that contains fields for content and permission metadata. Modify data source configuration to specify indexer permission ingestion and the types of permission metadata that you want to index.",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "create Azure AI Search index indexer data source tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://azure.microsoft.com/en-us/blog/analyze-ai-enriched-content-with-azure-search-s-knowledge-store",
+   "url_canonical": "https://azure.microsoft.com/en-us/blog/analyze-ai-enriched-content-with-azure-search-s-knowledge-store",
+   "title": "Analyze AI enriched content with Azure Search\u2019s knowledge store | Microsoft Azure Blog",
+   "snippet": "## Getting started\n\nTo start using a knowledge store (preview) you will need to:\n\n1. Add a knowledge store (preview) configuration to your skillset.\n2. Optionally, add a shaper skill to the skillset to define the shape of the projected enrichment.\n3. Add a projection for tables, objects, or both to a knowledge store (preview). You may project the output of the shaper skill, or elements from the enriched document directly. [...] With the knowledge store, anyone with an Azure subscription can apply AI to find patterns, insights, or create dashboards over previously inaccessible content.\n\n## What is the knowledge store (preview)?\n\nCognitive search is the enrichment of documents with AI skills before they are added to your search index. The knowledge store allows you to project the already enriched documents as objects (blobs) in JSON format or tabular data in table storage. [...] The knowledge store feature of Azure Search, available in preview, refers to a persistence layer in cognitive search that describes a physical expression of documents created through AI enrichments. Enriched documents are projected into tables or hierarchical JSON, which you can explore using any client app that is able to access Azure Storage. In Azure Search itself, you define the physical expression or shape of the projections in the knowledge store settings within your skillset.",
+   "domain": "azure.microsoft.com",
+   "source": "web_search",
+   "query": "Azure AI Search skillsets knowledge store enrichment tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-06-25T00:00:00+00:00",
+   "word_count": 967,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Enrich content with AI skillsets and a knowledge store"
+    ],
+    "reason": "This Microsoft blog post introduces the knowledge store as a preview feature: projections to tables and blobs, the shaper skill, and using the store with Power BI and for model training. It is a dated announcement (the 'Azure Search'/'cognitive search' era) and is conceptual and marketing-leaning, with no configuration examples or exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What is the knowledge store (preview)?",
+    "Data visualization and analytics",
+    "Improving AI models",
+    "Getting started"
+   ],
+   "excerpt": "Through integration with Cognitive Services APIs, Azure Search has long had the ability to extract text and structure from images and unstructured content. Until recently, this capability was used exclusively in full text search scenarios, exemplified in demos like the JFK files which analyzes diverse content in JPEGs and makes it available for online search. The journey from visual unstructured content, to searchable structured content is enabled by a feature called cognitive search. This capability in Azure Search is now extended with the addition of a knowledge store that saves enrichments for further exploration and analysis beyond search itself. The knowledge store feature of Azure Search, available in preview, refers to a persistence layer in cognitive search that describes a physical expression of documents created through AI enrichments. Enriched documents are projected into tables or hierarchical JSON, which you can explore using any client app that is able to access Azure Storage. In Azure Search itself, you define the physical expression or shape of the projections in the knowledge store settings within your skillset. Customers are using a knowledge store (preview) in diverse ways, such as to validate the structure and accuracy of enrichments, generate training data for AI models, and ad-hoc analysis of their data. For example, the Metropolitan Museum of Art opened access to all images of public domain works in its collection. Enriching the artworks with cognitive search and the knowledge store allowed us to explore the latent relationships within the artworks on different dimensions like time"
+  },
+  {
+   "index": 11,
+   "url": "https://oneuptime.com/blog/post/2026-02-16-how-to-set-up-a-knowledge-store-in-azure-ai-search-to-persist-enriched-data/view",
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-16-how-to-set-up-a-knowledge-store-in-azure-ai-search-to-persist-enriched-data/view",
+   "title": "How to Set Up a Knowledge Store in Azure AI Search to Persist Enriched Data",
+   "snippet": "Make sure your search service has the connection string for the storage account. You will include this in the skillset definition.\n\n## Step 2: Define a Skillset with a Knowledge Store\n\nThe knowledge store is defined within the skillset. You add a `knowledgeStore` section that specifies the storage connection string and the projections you want.\n\nHere is a complete skillset definition that extracts key phrases and entities, then projects them to both table and blob storage. [...] A knowledge store is a secondary output of a skillset that persists enriched data to Azure Storage. You can write enriched data to Azure Table Storage (for structured projections) or Azure Blob Storage (for file projections and object projections). This gives you a durable, queryable store of your AI-enriched data that is independent of the search index.\n\n## How Knowledge Stores Work [...] You need:\n\n1. An Azure AI Search service (Basic tier or higher)\n2. An Azure Storage account (Standard general-purpose v2)\n3. An Azure AI services multi-service resource (for cognitive skills)\n4. A data source with documents to process\n\n## Step 1: Prepare Your Storage Account\n\nThe knowledge store writes to an Azure Storage account. You do not need to create the tables or containers ahead of time - Azure AI Search creates them automatically based on your projection definitions.",
+   "domain": "oneuptime.com",
+   "source": "web_search",
+   "query": "Azure AI Search skillsets knowledge store enrichment tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-02-16T00:00:00+00:00",
+   "word_count": 1444,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Enrich content with AI skillsets and a knowledge store",
+     "Create indexes, indexers and data sources in Azure AI Search"
+    ],
+    "reason": "A focused tutorial on knowledge stores: it explains table, object and file projections, gives a full skillset JSON with a Shaper skill, and includes index and indexer definitions plus Python code to query the store. It is accurate and practical, though the api-version shown may not be real and there are no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "How Knowledge Stores Work",
+    "Prerequisites",
+    "Step 1: Prepare Your Storage Account",
+    "Step 2: Define a Skillset with a Knowledge Store",
+    "Understanding the Shaper Skill",
+    "Step 3: Create the Index and Indexer",
+    "Step 4: Run the Indexer and Verify",
+    "Step 5: Query the Knowledge Store",
+    "Practical Use Cases",
+    "Projection Design Tips",
+    "Wrapping Up",
+    "Nawaz Dhandala",
+    "Help improve this post"
+   ],
+   "excerpt": "When you run AI enrichment through a skillset in Azure AI Search, the enriched data flows into your search index by default. But what if you also want to use that enriched data outside of search? Maybe you want to analyze extracted entities in Power BI, feed key phrases into a data pipeline, or build a separate machine learning dataset from your enriched content. That is where knowledge stores come in. A knowledge store is a secondary output of a skillset that persists enriched data to Azure Storage. You can write enriched data to Azure Table Storage (for structured projections) or Azure Blob Storage (for file projections and object projections). This gives you a durable, queryable store of your AI-enriched data that is independent of the search index. How Knowledge Stores Work During the normal enrichment pipeline, a skillset processes documents and produces an enrichment tree - a hierarchical data structure representing all the original and enriched fields for each document. Normally, only the fields you map to index fields make it through. A knowledge store lets you project parts of this enrichment tree into Azure Storage. There are three types of projections: - Table projections - write structured data to Azure Table Storage. Great for tabular data like extracted entities, key phrases, or metadata. - Object projections - write JSON objects to Azure Blob Storage. Useful when you want the full enriched document as JSON. - File projections - write binary content (like images extracted from documents) to Azure"
+  },
+  {
+   "index": 12,
+   "url": "https://www.xenonstack.com/insights/ai-in-azure-cognitive-search",
+   "url_canonical": "https://xenonstack.com/insights/ai-in-azure-cognitive-search",
+   "title": "AI in Azure Cognitive Search - Architecture and Implementation",
+   "snippet": "The data from Step 1 is enriched with the help of cognitive skills by performing atomic operations. There are many skills to choose from, and each different plays a role in enriching the data. The collection of abilities used in the pipeline is called a skillset.  Knowledge Store element is added to save enrichments; it provides an Azure storage connection and also provides projections that describe how the enrichments are stored.\n\nStep 3 : Search index and query [...] AI enrichment is a capability of Azure Cognitive Search indexing which is used to extract text from any data sources like images, blobs, and any other structured data sources. Skills are used to enrich the data gathered from the data source. Cognitive skills built into the service fall into these categories:\n\n### Natural Language Processing\n\nThese types of skills include [...] ### Image Processing\n\nThis skill includes OCR (Optical Character Recognition) and the identification of visual features. It helps identify facial detection, image interpretation, image recognition (famous people and landmarks), and various related attributes.\n\n### AI Enrichment Pipeline Steps\n\nCognitive skills being used in Azure cognitive search are based on pre-trained ML models in its service APIs.\n\nStep 1 : Connection and document cracking phase",
+   "domain": "xenonstack.com",
+   "source": "web_search",
+   "query": "Azure AI Search skillsets knowledge store enrichment tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-13T00:00:00+00:00",
+   "word_count": 2200,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Enrich content with AI skillsets and a knowledge store",
+     "Improve results with semantic ranking and vector search"
+    ],
+    "reason": "An accurate, well-sourced overview of the enrichment pipeline (indexer, skillset, knowledge store), the built-in skills, hybrid and vector search, semantic ranker, and tier limits. It is conceptual, with no code or index-definition examples and no exercises, and it ends by promoting the vendor's own AgentSearch product."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Key takeaway",
+    "What is Azure AI Search, and what happened to Azure Cognitive Search?",
+    "How does AI enrichment work in Azure AI Search?",
+    "Step 1: Import and document cracking",
+    "Step 2: Enrich with a skillset",
+    "Step 3: Index and explore",
+    "Which built-in skills can enrich your content?",
+    "How do you query enriched content?",
+    "What limits and costs should you plan for?",
+    "How do you secure and govern an enriched search index?",
+    "What is a sensible adoption sequence?",
+    "When is Azure AI Search not the right choice?",
+    "Frequently asked questions",
+    "Is Azure Cognitive Search the same as Azure AI Search?",
+    "What is AI enrichment in Azure AI Search?",
+    "Do I need vectors to use Azure AI Search?",
+    "What is the difference between classic search and agentic retrieval?",
+    "Which limits should I check before choosing a tier?"
+   ],
+   "excerpt": "Key takeaway - Azure AI Search, formerly Azure Cognitive Search: how AI enrichment, skillsets, hybrid search, limits and governance work, with a sequence to adopt it. Azure AI Search is the current name of Azure Cognitive Search, Microsoft's managed cloud service for searching your own content. Its AI enrichment feature uses skills to pull text out of images and documents, detect language, recognise entities and key phrases, and write the results into a search index that applications and agents can query. This guide explains how the enrichment pipeline works, which skills and limits matter, how to query the result, and how to govern it. For the newer agentic retrieval engine, read our companion post on Azure AI Search and agentic retrieval. All service facts below come from Microsoft Learn, read on 13 November 2026, so confirm current names, regions and prices on the official pages before you build. What is Azure AI Search, and what happened to Azure Cognitive Search? Azure AI Search is a fully managed, cloud-hosted service that connects your data to AI. It supports full-text, vector, hybrid and multimodal queries, AI enrichment, relevance tuning and enterprise security, and it can serve both traditional search apps and agents. It is the same product that many teams still know as Azure Cognitive Search. | Name | Date | What to know | |---|---|---| | Azure Search | March 2015 | The original name. | | Azure Cognitive Search | October 2019 | Renamed to reflect optional cognitive skills and"
+  },
+  {
+   "index": 13,
+   "url": "https://cloudlearn.io/labs/building-a-knowledge-store-with-azure-ai-search",
+   "url_canonical": "https://cloudlearn.io/labs/building-a-knowledge-store-with-azure-ai-search",
+   "title": "Building a Knowledge Store with Azure AI Search | CloudLearn",
+   "snippet": "You'll learn how to configure the enrichment pipeline, define knowledge store projections, and persist enriched data in multiple formats for analytics and",
+   "domain": "cloudlearn.io",
+   "source": "web_search",
+   "query": "Azure AI Search skillsets knowledge store enrichment tutorial",
+   "intent": "explained",
+   "resource_type": "interactive",
+   "published_at": "2025-10-24T00:00:00+00:00",
+   "word_count": 515,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "interactive",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Create indexes, indexers and data sources in Azure AI Search",
+     "Enrich content with AI skillsets and a knowledge store"
+    ],
+    "reason": "A landing page for a hands-on lab that has the learner configure data sources, skillsets, knowledge store projections, an index and an indexer, with automated checks. The page text itself only describes the lab and lists its curriculum, so there is little teaching content for the knowledge base.</br>"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.385; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Building a Knowledge Store with Azure AI Search",
+    "Objectives",
+    "Who is this lab for?",
+    "Verified against your live environment",
+    "Analyze Forms and Documents with Azure AI Document Intelligence",
+    "Explore Azure AI Speech Capabilities in Azure AI Foundry",
+    "Create Your First Azure AI Search Index",
+    "Not the lab you were looking for?"
+   ],
+   "excerpt": "Building a Knowledge Store with Azure AI Search Build Azure AI Search knowledge store with AI enrichment, projections, and analytics for book catalog data. Lab overview Azure AI Search is Microsoft's cloud-based search-as-a-service solution that brings enterprise-grade search capabilities to applications and data analytics workflows. Beyond traditional keyword search, it offers AI-powered enrichment that can extract insights, detect languages, identify key phrases, and transform unstructured content into structured, searchable data. A powerful feature of Azure AI Search is the knowledge store, which persists AI-enriched data to Azure Storage in multiple formats, enabling organizations to build data pipelines, create analytics dashboards, and train machine learning models without repeatedly processing the same content. In this lab, you will build a complete knowledge store solution using Azure AI Search to enrich book catalog data with AI-powered insights. You'll learn how to configure the enrichment pipeline, define knowledge store projections, and persist enriched data in multiple formats for analytics and downstream processing. Objectives Upon completion of this intermediate level lab, you will be able to: - Configure data sources and skillsets with built-in AI capabilities - Define knowledge store projections in table and object formats - Create and execute indexers to populate knowledge stores with enriched data - Explore and analyze enriched data stored in Azure Storage - Understand the differences between projection types for various analytical use cases Who is this lab for? This lab is designed for: - Data Engineers building data enrichment pipelines with Azure AI services - Cloud Solutions Architects"
+  },
+  {
+   "index": 14,
+   "url": "https://www.youtube.com/watch?v=AIMWCLCpu4Q",
+   "url_canonical": "https://youtube.com/watch?v=AIMWCLCpu4Q",
+   "title": "AI102 - Implementing Custom Skills in Azure AI Search",
+   "snippet": "# AI102 - Implementing Custom Skills in Azure AI Search\n\nThis session will explore how to extend Azure AI Search with custom skills to enrich and extract deeper insights from data. Attendees will learn how to create and integrate custom text classification and machine learning-based skills into an AI-powered search solution. Through hands-on exercises, participants will gain practical experience in enhancing search results using AI-driven enrichment techniques. [...] What will the attendees or a Start-up learn from the session?\nKnowledge of custom skills and their role in Azure AI Search enrichment.\nSkills to create, configure, and integrate custom AI models into a search solution.\nExperience in implementing text classification and machine learning-based enrichment techniques.\nBest practices for using AI-powered custom skills to improve search performance and business insights. [...] The session will focus on:\nUnderstanding Custom Skills in Azure AI Search: Overview of how AI-driven enrichment improves search quality.\nDefining the Custom Skill Schema: Structuring data for custom AI processing.\nAdding a Custom Skill: Steps to integrate custom AI models into an AI search pipeline.\nCustom Text Classification Skill: How to train and use text classification for organizing and tagging search data.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure AI Search skillsets knowledge store enrichment tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ai-search-skillsets",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ai-search-skillsets",
+   "title": "Use AI Enrichment With Image and Text Processing - Azure Architecture Center | Microsoft Learn",
+   "snippet": "You can use AI enrichment in AI Search to extract and enhance searchable, indexable text from images, blobs, and other unstructured data sources. AI enrichment uses pretrained machine learning skill sets from the Foundry Tools Vision and Language APIs. You can also create and attach custom skills to add special processing for domain-specific data. AI Search can then index and search that context.\n\nThe AI Search skills in this solution can be categorized into the following groups: [...] 1. Unstructured data in Azure Blob Storage, such as documents and images, is ingested into AI Search.\n2. To initiate the indexing process, the\n   \n   document cracking step extracts images and text from the data and then enriches the content. The enrichment steps in this process depend on the data and type of skills that you select. [...] - AI Search is a search service that enables indexing, querying, and enrichment of content by using built-in and custom AI skills. You can use AI Search to apply prebuilt AI skills to content. In this architecture, it indexes the content and powers the search user experience. This architecture also uses the service's extensibility mechanism to add custom skills, which provide specific enrichment transformations.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure AI Search skillsets knowledge store enrichment tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-09-21T00:00:00+00:00",
+   "word_count": 2671,
+   "rerank_score": null,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Enrich content with AI skillsets and a knowledge store",
+     "Create indexes, indexers and data sources in Azure AI Search"
+    ],
+    "reason": "Microsoft Architecture Center solution idea describing AI enrichment pipelines with skillsets, indexers, data sources, image projections and knowledge store in Azure AI Search (Foundry IQ). It is architecture-level guidance focused on agentic retrieval rather than step-by-step teaching, and it has no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Architecture",
+    "Data flow",
+    "Components",
+    "Alternatives",
+    "Design considerations",
+    "Security",
+    "Operations and lifecycle",
+    "Content fidelity and evaluation",
+    "Scenario details",
+    "Potential use cases",
+    "Contributors"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Solution ideas This article describes a solution idea. Your cloud architect can use this guidance to help visualize the major components for a typical implementation of this architecture. Use this article as a starting point to design a well-architected solution that aligns with your workload's specific requirements. Documents used in search and agent workloads often contain important information in both text and visual elements, such as diagrams, charts, images, and tables. Agents need access to both to provide accurate answers. Foundry IQ (Azure AI Search) provides the indexing and retrieval infrastructure, and the knowledge retrieval APIs, that connect agents to enterprise content through knowledge bases and knowledge sources. Ingestion can use a source-backed indexed knowledge source or a self-managed pipeline. The pipeline extracts and describes images, makes the descriptions searchable, and copies extracted images to a customer-owned Blob Storage asset store for multimodal grounding and application display. The original source content remains in Azure Blob Storage, Azure Data Lake Storage Gen2 (ADLS Gen2), Microsoft OneLake, or SharePoint in Microsoft 365. Note This architecture uses image serving, which is in preview and requires a supported preview REST API or SDK. Configure image serving programmatically because neither the Azure portal nor the Microsoft Foundry portal supports it. Review the Foundry IQ service preview terms, agentic retrieval feature availability, and image-serving usage support before you adopt image"
+  },
+  {
+   "index": 16,
+   "url": "https://learn.microsoft.com/en-us/azure/search/tutorial-multimodal",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/search/tutorial-multimodal",
+   "title": "Tutorial: Multimodal Chunking and Embedding with the Document Layout Skill - Azure AI Search | Microsoft Learn",
+   "snippet": "Read access to Azure Storage to retrieve the sample data.\n Write access to create the knowledge store. The search service creates the container for cropped images during skillset processing, using the name you provide in an environment variable.\n\nFollow these steps to set up the sample data. [...] There are four skillset patterns. Each one demonstrates an extraction and chunking strategy, paired with a vectorization strategy. There are two key differences in each pattern: skillset composition and `indexProjections`. Projections vary based on the outputs of each embedding skill.\n\nAll four patterns include the Shaper skill. Output from the Shaper skill creates the normalized path of images in the knowledge store and location metadata (page number and bounding polygons). [...] Extract and chunk text and images\n Vectorize text and images for similarity search\n Send cropped images to a knowledge store for retrieval by your app\n\nThis tutorial shows multiple skillsets side by side to illustrate different ways to extract, chunk, and vectorize multimodal content. It uses the Document Extraction skill and Document Layout skill for content extraction.\n\nTip",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure AI Search skillsets knowledge store enrichment tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://medium.com/@aneesha161994/azure-ai-search-part-5-ai-enrichment-and-skillsets-from-raw-files-to-searchable-knowledge-12b56f5a58ee",
+   "url_canonical": "https://medium.com/@aneesha161994/azure-ai-search-part-5-ai-enrichment-and-skillsets-from-raw-files-to-searchable-knowledge-12b56f5a58ee",
+   "title": "Medium",
+   "snippet": "## 13. Conclusion\n\nAI enrichment extends Azure AI Search beyond basic content extraction. Skillsets apply reusable processing steps, the enrichment tree organizes intermediate results, mappings control what reaches the index, and index projections support scenarios such as chunk-level retrieval.\n\nThe central design principle is simple: extract only the information your search experience needs, enrich it with the appropriate skills, and map the results deliberately into your index. [...] For instance, extracting text from a PDF gives you its words. Applying entity recognition can identify names of people, organizations, and locations within those words.\n\n## 3. What Is a Skillset?\n\nA skillset is a collection of processing steps that Azure AI Search executes as part of an enrichment pipeline.\n\nEach skill has a specific responsibility. One skill might extract text from images, while another identifies entities in that text.\n\nA typical pipeline looks like this: [...] Simply extracting text does not always make this information easy to discover.\n\nAI enrichment in Azure AI Search transforms raw content into enriched information that can be mapped to searchable index fields. It can extract text from images, identify entities, detect languages, and discover key phrases before the content is indexed.\n\nThe main building block for this process is a skillset , a collection of skills that process content during an indexing pipeline.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Azure AI Search skillsets knowledge store enrichment tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://notes.kodekloud.com/docs/AI-102-Microsoft-Certified-Azure-AI-Engineer-Associate/Creating-a-Knowledge-Store/Implementing-a-Knowledge-Store/page",
+   "url_canonical": "https://notes.kodekloud.com/docs/AI-102-Microsoft-Certified-Azure-AI-Engineer-Associate/Creating-a-Knowledge-Store/Implementing-a-Knowledge-Store/page",
+   "title": "Implementing a Knowledge Store - KodeKloud",
+   "snippet": "<!--THE END-->\n\nA screenshot of the Microsoft Azure portal showing the \"Import data\" page for an AI Search/knowledge store, with a skillset configuration panel. The form lists text cognitive skills (extract key phrases, detect language, translate to French, detect sentiment, etc.) and fields like source data field and enrichment granularity. [...] - Read blobs from the storage container\n- Execute the configured skillset to enrich content\n- Write enrichment results to the search index\n- Persist projections to the knowledge store if enabled [...] <!--THE END-->\n\nA browser screenshot of the Microsoft Azure portal showing an \"Import data\" field-mapping table for an AI Search/knowledge store, listing columns like brand, country, city, latitude, review_text and metadata with data types and checkbox/indexing options. The page includes navigation buttons at the bottom to add cognitive skills or create an indexer.",
+   "domain": "notes.kodekloud.com",
+   "source": "web_search",
+   "query": "Azure AI Search skillsets knowledge store enrichment tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://lobehub.com/fr/skills/comeonoliver-skillshub-azure-cognitive-search",
+   "url_canonical": "https://lobehub.com/fr/skills/comeonoliver-skillshub-azure-cognitive-search",
+   "title": "Azure AI Search Skill | Skills Marke... \u00b7 LobeHub",
+   "snippet": "This skill provides expert guidance for Azure AI Search. Covers troubleshooting, best practices, decision making, architecture & design patterns,",
+   "domain": "lobehub.com",
+   "source": "web_search",
+   "query": "Azure AI Search skillsets knowledge store enrichment tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://www.youtube.com/watch?v=u0m5FYm2zFI",
+   "url_canonical": "https://youtube.com/watch?v=u0m5FYm2zFI",
+   "title": "Azure AI Search Deep Dive | Keyword, Vector, Semantic, Agentic & Multimodal Search with Demo",
+   "snippet": "[30:03] well a document matches the query from a semantic perspective. It is different from the keyword relevant score and the\n[30:10] vector similarity score. This reanker score is what determines the final order of the result when the semantic ranking\n[30:17] is enabled. Now there are few important requirements to keep in mind. Semantic ranking only works on the text fields.\n[30:26] It does not work on the numeric or vector fields directly. It also requires that the content is in a supported [...] [27:33] Then the semantic ranking steps in and improves how the results are ranked and presented.\n[27:41] Now let's talk about why the semantic ranking is needed. With the keyword search, results are ranked using the\n[27:48] traditional relevant scoring. In case of the vector search, results are ranked using the similarity scores. Both approaches can return good results, but [...] [31:32] with a hybrid search where the keyword search provide the precision.\n[31:36] Vector search provides the semantic recall and semantic ranking improves the relevance and the readability.\n[31:43] So with this understanding of the semantic ranking, let's check in lab how it works. Now let's go to the semantic ranking file.\n[31:52] And in this let's install uh the packages first. All the packages are already installed because I'm in the",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "semantic ranking vector search Azure AI Search tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://oneuptime.com/blog/post/2026-02-16-how-to-implement-semantic-ranking-in-azure-ai-search-for-better-relevance/view",
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-16-how-to-implement-semantic-ranking-in-azure-ai-search-for-better-relevance/view",
+   "title": "How to Implement Semantic Ranking in Azure AI Search for Better Relevance",
+   "snippet": "```\n\n```\n\n```\n{ \"search\": \"how do I fix a slow database\", \"queryType\": \"semantic\", \"semanticConfiguration\": \"my-semantic-config\", \"captions\": \"extractive\", \"answers\": \"extractive|count-3\", \"top\": 10 }\n```\n\nThe response will include the standard search results, but re-ranked by semantic relevance. Each result will also include a `@search.rerankerScore` that reflects the semantic relevance score.\n\n## Understanding the Response\n\nHere is what a typical semantic search response looks like. [...] You can define multiple semantic configurations on the same index. This is useful when you have different document types with different field structures.\n\n## Step 3: Query with Semantic Ranking\n\nTo use semantic ranking at query time, you add the `queryType` and `semanticConfiguration` parameters to your search request.\n\nPOST your query to the search endpoint:\n\n```\n\n``` [...] 1. An Azure AI Search service on the Basic tier or higher (semantic ranking is not available on the Free tier)\n2. A search index with text content in searchable fields\n3. The semantic ranker enabled on your search service\n\nNote that semantic ranking is billed separately. Check Azure's pricing page for the latest details on costs per query.\n\n## Step 1: Enable Semantic Ranking on Your Service",
+   "domain": "oneuptime.com",
+   "source": "web_search",
+   "query": "semantic ranking vector search Azure AI Search tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://www.youtube.com/watch?v=Ye6zGMikC2U",
+   "url_canonical": "https://youtube.com/watch?v=Ye6zGMikC2U",
+   "title": "Azure AI Search (Vector Search & Semantic Ranker)",
+   "snippet": "[6:52] relevant results this leads to more accurate and relevant search results let's see how work works first\n[7:01] semantic ranking starts with a set of search results which could be documents articles or any other content like our results set found in\n[7:10] rag these results are ranked based on some initial criteria such as relevance score popularity and recency next a cross encoder like GPT is [...] [9:10] is transformed into an embedding then using Vector search we can get the most relevant information after the result set is created we can use semantic ranking to\n[9:19] rank the results to better fit the question based on semantics and Nuance the results are then set back to the\n[9:26] generative AI model to generate an answer that will appear on a client application in addition you can use a database like cosmod DB to store the [...] [18:05] helper functions here query search which we can call that search client that we called earlier to grab the top whatever results that we want the default is 10\n[18:14] but we can also redefine it in our function call then after getting those results we can embed those chunks so we can get the semantic meaning and the\n[18:22] embedding for it and then as we continue we can get the similarity score and drop that in so now we have the prompt here",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "semantic ranking vector search Azure AI Search tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://www.infoservices.com/blogs/azure/azure-vector-search-guide",
+   "url_canonical": "https://infoservices.com/blogs/azure/azure-vector-search-guide",
+   "title": "Supercharge Your Search: Implement Vector Search with Azure AI | Info Services",
+   "snippet": "## FAQ'S\n\n### 1.How can I combine semantic vector search with keyword-based ranking in Azure AI Search?\n\nTo implement hybrid search, store both text and vector embeddings in your Azure AI Search index. Then use a `scoringProfile` or `semanticConfiguration` to combine traditional full-text scoring with vector similarity using the `vector` clause in your search request for richer, more accurate results.\n\n### 2. Which embedding model should I use for multilingual vector search on Azure? [...] 4. Index Population Push your data (including vectors) into the Azure AI Search index.\n5. Querying with Vectors Convert user queries to vectors and perform a vector search, optionally combining with keyword search (hybrid search).\n6. Result Ranking & Display Fetch relevant results, apply filters/rankings, and show them in your application. [...] Ensure the same embedding model is used for both indexing and querying \u2014 vector sizes must match.\n\n### Choose the Right Similarity Metric\n\nAzure supports cosine, dotProduct, and euclidean distance. For semantic search, cosine similarity is preferred.\n\n### Hybrid Search Works Best\n\nCombine keyword + vector search for optimal relevance, especially in enterprise search.\n\n### Secure Access\n\nUse Azure Managed Identities, private endpoints, and RBAC policies to protect your search service.",
+   "domain": "infoservices.com",
+   "source": "web_search",
+   "query": "semantic ranking vector search Azure AI Search tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://dev.to/pratikpathak/vector-search-in-azure-ai-search-the-ultimate-guide-for-enterprise-rag-15bc",
+   "url_canonical": "https://dev.to/pratikpathak/vector-search-in-azure-ai-search-the-ultimate-guide-for-enterprise-rag-15bc",
+   "title": "Vector Search in Azure AI Search: The Ultimate Guide for Enterprise RAG - DEV Community",
+   "snippet": "# Full-text keyword search component vector_queries=[vector_query], # Vector semantic search component select=[\"id\", \"title\", \"content\"], top=5 ) for result in results: print(f\"RRF Score: {result['@search.score']:.4f} | {result['title']}\")` [...] Azure Cognitive Search (now officially rebranded as Azure AI Search) has quietly evolved into a world-class vector search provider. Instead of forcing you to decouple your keyword search from your semantic vector lookup, it combines both into a single cohesive engine. Let us take a deep dive into building a production-ready vector search index, configuring advanced indexing algorithms, and implementing high-speed hybrid search with reciprocal rank fusion using Python. [...] The operational flow is straightforward. You convert text content (like document chunks) into multi-dimensional floating-point vectors using an embedding model like OpenAI\u2019s text-embedding-ada-002 or text-embedding-3-small. These numeric vectors represent the semantic meaning of your text. When a user runs a query, the application converts the query text into a vector using the same model, and Azure AI Search matches documents by finding those whose vectors are nearest to the query vector.",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "semantic ranking vector search Azure AI Search tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://learn.microsoft.com/en-us/azure/horizondb/ai/semantic-rank-function",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/horizondb/ai/semantic-rank-function",
+   "title": "Semantic Reranking with the Rank() Function in Azure HorizonDB - Azure HorizonDB | Microsoft Learn",
+   "snippet": "Use `azure_ai` 2.5.6 or later. For earlier versions and existing callers, follow Migrate AI functions to the ai schema. The vector examples also require an embedding model and stored vectors generated with the same model and dimensions as the query embeddings. See Generate vector embeddings.\n\n## The rank() function\n\nThe `ai.rank()` function reranks a set of documents based on their relevance to a query using a cross-encoder model.\n\n### Syntax [...] 1. Stage 1: Retrieve a broad set of candidates cheaply (vector search, BM25, or hybrid search). This step narrows millions of documents down to the top 50-100.\n2. Stage 2: Rerank only those 50-100 candidates with a cross-encoder for precision on the results that matter most.\n\nThis pattern gives you the speed of embedding-based retrieval with the accuracy of cross-encoder scoring, at a fraction of the cost of running the cross-encoder over the entire corpus.\n\n## When to use semantic reranking [...] For the best retrieval quality, combine BM25 full-text search and vector search with Reciprocal Rank Fusion, then rerank the fused results. If you want to run this pattern as a durable, fault-tolerant workflow with automatic retries and checkpointing, see Implement durable AI pipelines in Azure HorizonDB - which supports `ai.rank_step()` as a built-in pipeline step in `azure_ai` 2.5.6 or later.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "semantic ranking vector search Azure AI Search tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://alrafayglobal.com/blog/vector-search-vs-semantic-search",
+   "url_canonical": "https://alrafayglobal.com/blog/vector-search-vs-semantic-search",
+   "title": "Vector vs Semantic Search: Enterprise Guide | ARC",
+   "snippet": "In RAG applications, hybrid search with semantic re-ranking typically achieves 15-30% higher answer quality compared to vector-only or keyword-only approaches.\n\n## Implementation on Azure AI Search\n\nAzure AI Search supports all three approaches natively:\n\n### Keyword Search\n\nBuilt-in BM25 scoring over text fields with analyzers for language-specific tokenization, stemming, and stop word removal.\n\n### Vector Search [...] ### Semantic Ranker\n\nEnable the semantic configuration to re-rank results:\n\n```\n{{ \"semanticConfiguration\": { \"semanticConfiguration\": { \"name\": \"my-semantic-config\",  \"name\": \"my-semantic-config\", \"prioritizedFields\": { \"prioritizedFields\": { \"titleField\": { \"fieldName\": \"title\" },  \"titleField\": { \"fieldName\": \"title\" }, \"contentFields\": [{ \"fieldName\": \"content\" }]  \"contentFields\": [{ \"fieldName\": \"content\" }] } } } }}}\n```\n\n### Hybrid Query\n\nCombine all three in a single query: [...] Small chunks (200 tokens) for precise retrieval\n Return the parent chunk (1000+ tokens) to the LLM for richer context\n Supported natively in Azure AI Search with integrated vectorization\n\nRecommended approach: Start with 400-800 token chunks, structure-aware splitting, and 50-100 token overlap. Measure retrieval quality and adjust based on results.\n\n## Performance and Cost Tradeoffs",
+   "domain": "alrafayglobal.com",
+   "source": "web_search",
+   "query": "semantic ranking vector search Azure AI Search tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://medium.com/@aneesha161994/azure-ai-search-part-9-vector-search-embeddings-ann-and-similarity-metrics-bb5f435ced2d",
+   "url_canonical": "https://medium.com/@aneesha161994/azure-ai-search-part-9-vector-search-embeddings-ann-and-similarity-metrics-bb5f435ced2d",
+   "title": "Medium",
+   "snippet": "### B. Query stage\n\nStep 1: Process the user\u2019s question: Generate a query vector using a compatible embedding model or a configured vectorizer.\n\nStep 2: Execute vector retrieval: Search the indexed vectors using HNSW or exhaustive KNN, depending on the use case.\n\nStep 3: Combine retrieval methods when useful : Hybrid search runs keyword and vector queries together. Azure AI Search merges the ranked results using Reciprocal Rank Fusion (RRF). [...] In Azure AI Search, these components work together to support vector and hybrid retrieval, with optional semantic ranking to improve the final ordering of results.\n\nThe central engineering lesson is this: retrieval quality, latency, and memory are connected. A good vector-search architecture balances all three using representative evaluation data rather than relying on a single algorithm or configuration. [...] For example:\n\n1. Request the top 100 candidates from a compressed index.\n2. Re-score those candidates using supported higher-fidelity vector information.\n3. Return the best 10 results.\n\nThis is an illustrative workflow; the exact settings depend on the Azure AI Search configuration.\n\nOversampling can help recover better results when quantization changes the initial ordering. However, it adds computation and does not guarantee that every relevant document will be recovered.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "semantic ranking vector search Azure AI Search tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search",
+   "title": "Choose an Azure Service for Vector Search - Azure Architecture Center | Microsoft Learn",
+   "snippet": "Support for advanced retrieval features varies by service. Azure Cosmos DB for NoSQL and Azure DocumentDB provide native hybrid search that combines full-text and vector search by using reciprocal rank fusion (RRF). Azure Cosmos DB for NoSQL also provides a semantic reranker in preview. AI Search provides hybrid search and semantic ranking as managed search features. For services that don't provide these capabilities, implement the required ranking logic in your application or database code. [...] 10. Hybrid search, which combines full-text search, vector search, and semantic ranking, is a feature in AI Search.\n11. An example of hybrid search for SQL Database and SQL Server is available.\n12. Azure Cosmos DB for NoSQL supports full-text search and full-text scoring.\n13. The semantic reranker for Azure Cosmos DB for NoSQL is in preview. It can rerank vector, full-text, or hybrid query results through supported Azure Cosmos DB SDKs. [...] 01. Semantic ranking reranks results of full-text and vector searches.\n02. Azure DocumentDB supports search and query by using text indexes.\n03. PostgreSQL supports full-text search.\n04. Azure Managed Redis supports full-text search by using the RediSearch module, including text tokenization, stemming, and ranking.\n05. SQL Server supports full-text search.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "semantic ranking vector search Azure AI Search tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://www.youtube.com/playlist?list=PLDgHYwLUl4Hi9lKBExdU6C1o08CllxmuD",
+   "url_canonical": "https://youtube.com/playlist?list=PLDgHYwLUl4Hi9lKBExdU6C1o08CllxmuD",
+   "title": "Mastering Azure AI Search: Comprehensive Tutorial Series for Data ...",
+   "snippet": "Welcome to the \"Mastering Azure AI Search: Comprehensive Tutorial Series for Data Indexing, Vector Search, Semantic Search, and Integration\" playlist!",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "semantic ranking vector search Azure AI Search tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://www.devopsschool.com/tutorials/azure-ai-search-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-ai-machine-learning",
+   "url_canonical": "https://devopsschool.com/tutorials/azure-ai-search-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-ai-machine-learning",
+   "title": "Azure AI Search Tutorial: Architecture, Pricing, Use Cases, and Hands-On Guide for AI + Machine Learning \u2013 Tutorials",
+   "snippet": "5. No results immediately after upload \u2013 Cause: Indexing is near-real-time but not always instant. \u2013 Fix: Wait a short time and retry; confirm upload results show success. [...] - Enable diagnostic logs and metrics; set alerts for:\n- Indexer failures\n- Throttling (429)\n- High latency\n- Track schema changes and indexing job runs.\n- Establish runbooks for:\n- Scale changes\n- Reindexing\n- Key rotation / credential updates\n\n### Governance/tagging/naming best practices [...] - Basic monitoring and dashboards to catch indexing errors early.\n- Why Azure AI Search was chosen\n- Quick setup and managed scaling\n- Strong query features and predictable ops\n- Ability to grow into vector search for AI features later\n- Expected outcomes\n- Feature shipped quickly without hiring search ops specialists\n- Consistent search UX and scalable performance\n- Clear cost scaling tied to replicas/partitions as customer usage grows",
+   "domain": "devopsschool.com",
+   "source": "web_search",
+   "query": "Azure AI Search indexing common mistakes troubleshooting tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://www.abhinavjha.dev/learn/articles/up-skill-microsoft-foundry/lesson-6-knowledge-with-files-and-search",
+   "url_canonical": "https://abhinavjha.dev/learn/articles/up-skill-microsoft-foundry/lesson-6-knowledge-with-files-and-search",
+   "title": "Microsoft Foundry Knowledge: Files and Azure AI Search, Intermediate Lesson 6",
+   "snippet": "- 401 or 403 errors usually mean a missing or expired token, or missing Foundry User / storage roles\u2014refresh credentials and confirm role assignment finished propagating.\n- Empty or irrelevant search results often mean indexing is incomplete or the query is too broad\u2014poll until the vector store is completed and ask narrower questions. [...] - Missing citations mean the model skipped the tool or the index lacks url/title fields\u2014instructions should require citations, and index schemas should include retrievable URL metadata.\n- DNS or \u201ccannot connect to host\u201d errors with private networking and API keys mean the connection must switch to Microsoft Entra project managed identity instead of key-based authentication. [...] ## Go deeper\n\n- Upload files, vector stores, chunk defaults, and troubleshooting:File search tool for agents\n- Index requirements, connections, query types, and private networking:Connect an Azure AI Search index to Foundry agents\n- Pick vector stores per request without new agent versions:Customize agent behavior at runtime with structured inputs\n- When to call each tool and how to validate tool usage:Tool best practices for Microsoft Foundry Agent Service",
+   "domain": "abhinavjha.dev",
+   "source": "web_search",
+   "query": "Azure AI Search indexing common mistakes troubleshooting tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://www.mehmetseckin.com/posts/that-time-an-azure-ai-search-indexer-failed-silently",
+   "url_canonical": "https://mehmetseckin.com/posts/that-time-an-azure-ai-search-indexer-failed-silently",
+   "title": "That Time an Azure AI Search Indexer Failed Silently | Mehmet Seckin",
+   "snippet": "After a lot of trial and error that I wouldn\u2019t wish on my worst enemy, I finally found the culprit: a single, incorrect value in the default JSON definition for the skill. The `\"context\"` property for the Text Split skill needs to be changed to `\"/document\"`. The default value, `\"/document/content\"`, causes the indexer to fail silently.\n\n#### The Silent Failure [...] The most frustrating part was the lack of feedback. The indexer reported success, but the index was empty. I started tearing my configuration apart, checking and rechecking every setting. Was it my data source? My index definition? My skillset?\n\n#### The Fix [...] It\u2019s a small detail, but it makes all the difference. If you\u2019re working with the Text Splitting skill in Azure AI Search and your indexer is failing silently, check the context property. It might just save you a few hours of frustration.",
+   "domain": "mehmetseckin.com",
+   "source": "web_search",
+   "query": "Azure AI Search indexing common mistakes troubleshooting tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/1805090/error-while-connecting-to-data-in-the-azure-ai-sea",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/1805090/error-while-connecting-to-data-in-the-azure-ai-sea",
+   "title": "Error while connecting to data in the 'Azure AI Search' - Microsoft Q&A",
+   "snippet": "1.Delete the existing data source in Azure AI Search.  \n2.Recreate the data source and ensure all connection details are correct.\n\nIf the problem persists,  \nHere are some links that might help resolve your issues.\n\nVideo tutorial-&gt;Microsoft Learn AI Skills Challenge: Create an Azure AI Search solution: \n\nIndexer troubleshooting guidance for Azure AI Search: [...] Receiving the error while trying to finish the exercise  -&gt; Index the documents section -&gt; Step 3\n\nI have given explicit IAM access to the storage container.\n\nAny solution to fix this will be appreciated.\n\nHi Kumar,\n\nThank you for reaching out to us on Microsoft Q&A forum.\n\nThe error \"Authorization failed\" indicates that there might be an issue with the permissions or the way the connection is being established between Azure AI Search and the Azure Blob Storage. [...] If you've verified all the above and are still encountering issues, it might be helpful to reconfigure the connection settings:\n\n1.Go to your Azure Blob Storage account.  \n2.Check the Access keys (Settings &gt; Access keys) and copy one of the keys.  \n3.In Azure AI Search, when setting up the connection string, ensure you are using the correct key.\n\nAdditionally, you can try resetting the connection:",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure AI Search indexing common mistakes troubleshooting tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5848295/managed-identity-authentication-fails-between-azur",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5848295/managed-identity-authentication-fails-between-azur",
+   "title": "Managed Identity Authentication Fails Between Azure OpenAI and Azure AI ...",
+   "snippet": "Connect your app to Azure AI Search using identities \u00b7 Troubleshooting common indexer errors and warnings in Azure AI Search \u00b7 Query on AI",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure AI Search indexing common mistakes troubleshooting tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/2201242/my-search-results-on-my-index-return-no-results",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/2201242/my-search-results-on-my-index-return-no-results",
+   "title": "My search results on my index return no results",
+   "snippet": "Go to Azure Cognitive Search \u2192 Indexes \u2192 Your Index, check the document count, and ensure records are there. If no documents are found, re-",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure AI Search indexing common mistakes troubleshooting tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-foundry-iq",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/reliability/reliability-foundry-iq",
+   "title": "Reliability in Foundry IQ (Azure AI Search) | Microsoft Learn",
+   "snippet": "Deleting an index is irreversible. If you accidentally delete an index and don't have a backup, you can rebuild the index. Rebuilding involves recreating the index on your search service and then reloading it by retrieving data from your primary data store. You need the original source data to rebuild the index. [...] Foundry IQ indexers have built-in transient fault handling. If a data source is briefly unavailable, the indexer is designed to recover and retry. It uses change tracking to resume indexing from the last successfully indexed document.\n\nIf you build any applications that interact with Foundry IQ, they should handle transient faults. Use a retry strategy with exponential backoff for both read and write operations.\n\n## Resilience to availability zone failures [...] ### Dependencies\n\nDepending on the features that you use, your search service might require other resources and models. A failure in a dependency can affect indexing or queries even when your search service is healthy. You're responsible for configuring and managing the resources and endpoints that you provide. Microsoft manages the underlying infrastructure for Azure services and the models that Foundry IQ hosts.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure AI Search indexing common mistakes troubleshooting tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://theblueowls.medium.com/integrating-azure-ai-search-with-your-azure-mysql-database-c6016494f58b",
+   "url_canonical": "https://theblueowls.medium.com/integrating-azure-ai-search-with-your-azure-mysql-database-c6016494f58b",
+   "title": "Integrating Azure AI Search with Your Azure MySQL Database - Medium",
+   "snippet": "Handling Errors and Troubleshooting. Common issues may arise during setup or execution. Use Azure monitoring tools and logs for troubleshooting.",
+   "domain": "theblueowls.medium.com",
+   "source": "web_search",
+   "query": "Azure AI Search indexing common mistakes troubleshooting tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://dev.to/willvelida/getting-started-with-azure-cognitive-search-in-c-266c",
+   "url_canonical": "https://dev.to/willvelida/getting-started-with-azure-cognitive-search-in-c-266c",
+   "title": "Getting started with Azure Cognitive Search in C# - DEV Community",
+   "snippet": "The `IndexingParameters` object can be used to specify a parsing mode. In Blob Storage, this is handy depending on if you have blobs that represent multiple documents in the same blob, or if they are represented in a single blob.\n\nYou can also define a schedule for the indexer. In this tutorial, we are defining a schedule to run the indexer once a day. You can also remove this if you want to run this manually yourself. [...] - Indexing - This is the process of loading your data into the search service and making it searchable. Inbound text is processed into tokens and stored in inverted indexes, and inbound vectors are stored in vector indexes. Documents that can be indexed by Cognitive Search are stored in JSON format, which you can either upload JSON documents directly, or use a indexer to serialize your data into JSON. [...] In this tutorial, we'll be building a simple C# console application that creates a index for our hotel room data, uses our blob storage container as our data source for our indexer, creates our indexer and then run a few queries over our Search service.\n\n### Setting up our console app\n\nFor this console application, we're going to need some keys/settings from both our Cognitive Search service and our storage account. For our search service, we'll need the following:",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "Azure AI Search indexing common mistakes troubleshooting tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://github.com/Azure-Samples/azure-search-classic-rag/blob/main/1-introduction-and-setup.ipynb",
+   "url_canonical": "https://github.com/Azure-Samples/azure-search-classic-rag/blob/main/1-introduction-and-setup.ipynb",
+   "title": "azure-search-classic-rag/1-introduction-and-setup.ipynb at main \u00b7 Azure-Samples/azure-search-classic-rag \u00b7 GitHub",
+   "snippet": "main Breadcrumbs azure-search-classic-rag / 1-introduction-and-setup.ipynb Copy path Blame More file actions Blame More file actions Latest commit History History History 443 lines (443 loc) \u00b7 29.3 KB main Breadcrumbs azure-search-classic-rag / 1-introduction-and-setup.ipynb Copy path Top File metadata and controls Preview Code Blame 443 lines (443 loc) \u00b7 29.3 KB Raw Copy raw file Download raw file Edit and raw actions Loading Viewer requires iframe.&lt;html&gt; &lt;head&gt;&lt;meta [...] GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers \u2014 talks, workshops, and what\u2019s next for GitHub. Pricing Search / Sign [...] Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Team Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "Azure AI Search indexing common mistakes troubleshooting tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://www.youtube.com/watch?v=aaSeRUxKwDQ",
+   "url_canonical": "https://youtube.com/watch?v=aaSeRUxKwDQ",
+   "title": "Azure AI Search Crash Course (2026) | Build End-to-End RAG App with LLM + Python",
+   "snippet": "\ud83d\udd39 Part 1: Azure AI Search (Keyword-Based)\nIndex documents (PDFs)\nExtract insights (key phrases, entities, locations)\nBuild a search UI to retrieve data\n\ud83d\udd39 Part 2: RAG with LLM\nIntegrate Azure OpenAI / LLM\nPass retrieved context to LLM\nGenerate natural language answers\nBuild a second UI for AI-based responses\n\ud83d\udcbb Tech Stack Used\nAzure AI Search\nPython\nFlask\nHTML, CSS\nAzure OpenAI (LLM)\n\ud83c\udfaf Why This Video is Different\nBeginner to Advanced (everything explained simply) [...] [1:07:22] give you the walk through about the code quickly. So the first file app.py. So here we have imported the details from the Azure core. We have imported the Azure credential. Then Azure AI search.\n[1:07:32] We have imported the search client. Here we are passing the key information that is required in order to connect to the AI search service. And this is the simple function that we have written in [...] This is a hands-on, end-to-end tutorial where we don\u2019t just cover theory \u2014 we actually build a working project and understand what happens behind the scenes.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "build Azure AI Search solution end to end tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-python-samples/python-agentic-retrieval-pipeline",
+   "url_canonical": "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-python-samples/python-agentic-retrieval-pipeline",
+   "title": "Tutorial: Agentic retrieval using Azure AI Search and Foundry Agent Service - Code Samples | Microsoft Learn",
+   "snippet": "| File | Description |\n --- |\n| `agent-example.ipynb` | Jupyter notebook that demonstrates agentic retrieval with Foundry Agent Service |\n| `requirements.txt` | Python package dependencies |\n| `sample.env` | Environment variable template for configuration |\n\n## Documentation\n\nThis sample accompanies Tutorial: Build an end-to-end agentic retrieval solution using Azure AI Search. Follow the documentation for prerequisites, setup instructions, and detailed explanations.\n\n## Next step [...] # Tutorial: Agentic retrieval using Azure AI Search and Foundry Agent Service\n\nBrowse code\n\nThis sample creates an agent in Foundry Agent Service that uses Azure AI Search for knowledge retrieval. You create a knowledge base, an MCP-enabled project connection, and an agent that can query the knowledge base.\n\n## What's in this sample [...] ## Next step\n\nYou can learn more about Azure AI Search on the official documentation site.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "build Azure AI Search solution end to end tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://medium.com/@krishnan.srm/azure-ai-search-demystified-96292083711c",
+   "url_canonical": "https://medium.com/@krishnan.srm/azure-ai-search-demystified-96292083711c",
+   "title": "Medium",
+   "snippet": "## Build & learn\n\nLet\u2019s build a end to end solution with AI Search and see how we can use it. As a Pre-requisite, please make sure you create a Resource group. I use all my services in Central US(AI services), I\u2019d recommend using this location for all practical purpose\n\n### 1. Create Storage account and store your data [...] We create a new storage account `sacusaisearchegdev01` and a container named `source` . This container will have all the files we want to use for AI Search. I have dumped 5 .docx files for my testing.\n\n### 2. Create Azure AI Service \u2014 Deploy Open AI & embedding models\n\nWe create a new Azure Open AI service oai-cus-aisearchkbeg-dev-01. Upon creation tap on Explore Foundry Portal and deploy a couple of model\u2019s a `gpt4.1` and `text-embedding-ada-002`\n\n### 3. Create AI Search Service [...] Creating this service is straight forward. Head over to AI foundry, select AI Search, tap on create and complete the service creation steps\n\n### 4. Create Knowledge source\n\nLet\u2019s create a JSON based setting and here\u2019s the JSON to use",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "build Azure AI Search solution end to end tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-tutorial-private-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-tutorial-private-overview",
+   "title": "Tutorial: Deploy Private Agentic Retrieval - Foundry IQ | Microsoft Learn",
+   "snippet": "Tip\n\nThis tutorial is the private network version of Tutorial: Build an end-to-end agentic retrieval solution using Azure AI Search. Both tutorials use managed identities and role-based access, but this version emphasizes private connectivity and adds inbound and outbound validation at each step.\n\n## Services in this tutorial\n\nThe deployment provisions the following services. You interact with each service differently throughout this tutorial. [...] This three-part tutorial series describes how to deploy an end-to-end private agentic retrieval architecture for Foundry IQ by using Microsoft Foundry and Azure AI Search. It explains how inbound connectivity, outbound dependencies, and retrieval runtime fit together across the deployment.\n\nIn this tutorial, you: [...] Establish inbound private connectivity between Foundry and Azure AI Search.\n Configure outbound private dependencies from Azure AI Search.\n Validate end-to-end retrieval with a knowledge source, knowledge base, project connection, and agent.\n\n## What is private agentic retrieval?",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "build Azure AI Search solution end to end tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://www.youtube.com/watch?v=nGSuVr94MAU",
+   "url_canonical": "https://youtube.com/watch?v=nGSuVr94MAU",
+   "title": "Complete Azure AI Search Masterclass! | Beginner to Expert!",
+   "snippet": "In this 90-minute Masterclass,  I guide you step-by-step through building powerful search indexes that can be used for Retrieval-Augmented Generation (RAG). Learn how to create, configure, and optimize Azure AI Search resources, import data for keyword, full-text, and hybrid search. Leverage vector embeddings to enhance search capabilities. Discover how to set up vector profiles, and import data for vectorization\u2014ideal for RAG architectures. [...] Finally, I walk you through establishing end-to-end RAG pipelines for AI agents, integrated with Microsoft Foundry (formerly known as Azure AI Foundry). Whether you're developing intelligent chatbots, knowledge bases, or advanced search solutions, this masterclass provides the practical insights, best practices, and demonstrations you need to succeed. Don't miss out\u2014boost your AI projects today! [...] using vector search, you'll need your URL for your AI search resource and also the API keys for your AI search resource which you can get here or in the sections settings under keys. Until now, we've been creating our AI search resources in the Azure portal. This is great for getting started, but as you get more advanced or may want to automate, we want to create AI search resources in code. Let's look at how we can use the Azure SDK to do just that. Just before we get into the code, there's a",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "build Azure AI Search solution end to end tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://www.youtube.com/watch?v=nuQtFrewR0o",
+   "url_canonical": "https://youtube.com/watch?v=nuQtFrewR0o",
+   "title": "Microsoft Foundry Tutorial For Beginners (2026 Guide) | Azure AI Data Engineer",
+   "snippet": "we need to discuss. Okay. And while just performing the retrieval there are like two to three different stuff that we need to discuss. Cool. But you first need to understand that Azure AI search will simply perform your end to end storing of vectors and then you can also retrieve it as well. Okay. And Azure AI search is not just a vector database. Is not just a vector database. It is just like much more than that. Why? Because you can just perform um search according to text as well. Plus you [...] your organization wants to do or you want to do. Cool. So now let's try to discuss the next topic in our list. So now let's talk about Azure AI search. Azure AI search I can say is the heart of entire agentic solution that you create using your foundry is the heart. Why you will get to know okay and Azure AI search is a vast topic. So we need to discuss this topic in detail first of all and there are so many subtopics that exist under the bigger umbrella of Azure AI search. Now if you have some [...] if you have some familiarity with rag retrieval augmented generation vector databases Azure AI search yes is built around that area but it is not the only thing that is built under Azure search. There are like multiple things. So let's try to discuss it step by step. So I used a word called rag. What is rag? Retrieval augmented generation. Okay. Retrieval augmented generation. What is this thing? What is this thing? Because everyone talks about rag application. Rag application. Rag solution.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "build Azure AI Search solution end to end tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://protego.me/blog/azure-ai-foundry-private-link-setup",
+   "url_canonical": "https://protego.me/blog/azure-ai-foundry-private-link-setup",
+   "title": "Azure AI Foundry Private Link Setup: End-to-End Guide | Protego",
+   "snippet": "1. User sends a request to a private web app or internal API\n2. The app queries Azure AI Search for relevant content\n3. The app fetches blobs or documents from Storage\n4. The app reads credentials, connection strings, or certificates from Key Vault\n5. The app sends the final enriched prompt to Azure OpenAI\n6. The answer returns through the same private application path\n\nIf any one of those dependencies still uses a public endpoint, your \"private AI architecture\" is only partially private. [...] AI Security18 min read\n\n# Azure AI Foundry Private Link Setup: Secure Azure OpenAI, AI Search, and Storage End-to-End\n\nSecuring Azure OpenAI alone is not enough if Azure AI Search, Storage, or Key Vault still expose data over public paths. This guide shows how to build an end-to-end private Azure AI Foundry architecture using Private Link, Private DNS, and segmented subnets.\n\n## Quick answer [...] Design steps:\n\n1. Create a private endpoint for the search service\n2. Link the privatelink.search.windows.net DNS zone\n3. Confirm the hostname resolves to a private IP from the compute subnet\n4. Restrict public access according to the service capabilities and your application model\n\n## 3. Azure Storage\n\nStorage often becomes the hidden weak point in AI architectures.\n\nA lot of teams private-link OpenAI and forget the blob path used for:",
+   "domain": "protego.me",
+   "source": "web_search",
+   "query": "build Azure AI Search solution end to end tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://microsoft.github.io/copilot-camp/pages/custom-engine/teams-ai/02-rag",
+   "url_canonical": "https://microsoft.github.io/copilot-camp/pages/custom-engine/teams-ai/02-rag",
+   "title": "Lab BTA2 - Index your data in Azure AI Search - Copilot Developer Camp",
+   "snippet": "```\n azureOpenAIEmbeddingDeploymentName:  process.env.AZURE_OPENAI_EMBEDDING_DEPLOYMENT_NAME, azureSearchKey:  process.env.AZURE_SEARCH_KEY, azureSearchEndpoint:  process.env.AZURE_SEARCH_ENDPOINT, indexName:  process.env.INDEX_NAME,\n```\n\n### Step 2: Configure Azure AI Search as a data source\n\nOpen `src/prompts/chat/config.json` in your project, then add `data_sources` inside the `completion` brackets: [...] Skip to content\n\n# Lab BTA2 - Index your data in Azure AI Search\n\nIn this lab you will enable Retrieval-Augmented Generation for your custom engine agent and integrate with Azure AI Search to chat with your data.\n\nIn this lab you will:\n\n Learn what is Retrieval-Augmented Generation (RAG)\n Setup Azure resources\n Upload your documents to Azure AI Search\n Prepare your custom engine agent for Vector Search\n Learn how to run and test your app\n\nGet a quick overview of the lab in this video. [...] In summary, vector search improves the search process by focusing on the meaning behind the words, enabling more accurate and relevant results.\n\n## Exercise 1: Setup Azure Resources\n\nYou'll need to complete the Azure subscription prerequisite before starting with this exercise.\n\n### Step 1: Create Azure AI Search service resource\n\n What is Azure AI Search?",
+   "domain": "microsoft.github.io",
+   "source": "web_search",
+   "query": "build Azure AI Search solution end to end tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://learn.microsoft.com/en-us/azure/search/resource-training",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/search/resource-training",
+   "title": "Training Modules - Foundry IQ (Azure AI Search) | Microsoft Learn",
+   "snippet": "## Modules\n\n## RAG-centric modules\n\n- Build a RAG-based copilot solution with your own data using Microsoft Foundry\n- Implement Retrieval Augmented Generation (RAG) with Azure OpenAI in Foundry Models [...] Training modules provide an end-to-end learning experience that helps you build skills and develop practical knowledge through a progression of exercises. Use the following links to start with learning content from Microsoft and other training providers.\n\n## Learning paths\n\nLearning paths are a collection of training modules that are organized around specific roles (like developer) or technologies (like Foundry IQ (Azure AI Search)). Foundry IQ is covered in two learning paths. [...] Note\n\nAccess to this page requires authorization. You can try signing in or changing directories.\n\nAccess to this page requires authorization. You can try changing directories.\n\nNote\n\nFoundry IQ (Azure AI Search) provides direct indexing and query APIs alongside higher-level knowledge source and knowledge base APIs for managed retrieval. Use the Azure portal, REST APIs, or Azure SDKs to configure these capabilities, or connect agents to knowledge bases in the Microsoft Foundry portal.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "build Azure AI Search solution end to end tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://www.learningtree.com/courses/develop-ai-apps-agents-azure-registration",
+   "url_canonical": "https://learningtree.com/courses/develop-ai-apps-agents-azure-registration",
+   "title": "Develop AI Apps and Agents on Azure (AI-103) | Learning Tree",
+   "snippet": "Understand Azure AI Search capabilities\n Extract and index data using indexers\n Enrich data with AI skills\n Query and search indexed data\n Persist and manage knowledge stores\n\nSelect Commercial or Government Pricing\n\n### \n\n$3,140\n\n 4-day instructor-led training course\n Hands-on learning labs included\n Microsoft Official Courseware\n After-course coaching available\n MOC exam voucher included in course tuition\n\nWould you like to take this course as a team? [...] Prepare and use Content Understanding APIs\n Build client applications for content analysis\n Process and analyze multimodal content programmatically\n\nExtract Data with Azure Document Intelligence\n\n Understand document processing and OCR capabilities\n Use prebuilt models for data extraction\n Train and implement custom models\n Extract structured data from forms and documents\n\nCreate a Knowledge Mining Solution with Azure AI Search [...] + Design and build end-to-end AI solutions using Microsoft Foundry and Azure\n  + Select, deploy, and evaluate AI models based on performance and use case\n  + Develop generative AI applications, including chat-based and tool-enabled solutions\n  + Optimize AI outputs using prompt engineering, RAG, and fine-tuning techniques\n  + Build and integrate AI agents, including multi-agent and workflow-driven solutions\n  + Create applications that process and generate text, speech, images, and video",
+   "domain": "learningtree.com",
+   "source": "web_search",
+   "query": "build Azure AI Search solution end to end tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://learn.microsoft.com/en-us/rest/api/searchservice",
+   "url_canonical": "https://learn.microsoft.com/en-us/rest/api/searchservice",
+   "title": "Search Service REST APIs - Azure AI Search | Microsoft Learn",
+   "snippet": "| Skillsets | A skillset adds external processing steps to indexer execution, and is used for applying AI or deep learning models to analyze or transform content for improved searchability in an index. The contents of a skillset are one or more skills, which can be built-in skills created by Microsoft, custom skills, or a combination of both. Built-in skills exist for image analysis, including OCR, and natural language processing. Other examples of built-in skills include entity recognition, [...] entity recognition, key phrase extraction, chunking text into logical pages, among others. A skillset is high-level standalone object that exists on a level equivalent to indexes, indexers, and data sources, but it's operational only within indexer processing. As a high-level object, you can design a skillset once, and then reference it in multiple indexers. | [...] | Indexers | Indexers provide indexing automation. An indexer connects to a data source, reads in the data, and passes it to a search engine for indexing into a target search index. Indexers read from an external source using connection information in a data source, and serialize the incoming data into JSON search documents. In addition to a data source, an indexer also requires an index. The index specifies the fields and attributes of the search documents. |",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Search documentation indexes indexers skillsets",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 51,
+   "url": "https://learn.microsoft.com/en-us/dotnet/api/overview/azure/search.documents-readme?view=azure-dotnet",
+   "url_canonical": "https://learn.microsoft.com/en-us/dotnet/api/overview/azure/search.documents-readme?view=azure-dotnet",
+   "title": "Azure AI Search client library for .NET - Azure for .NET Developers | Microsoft Learn",
+   "snippet": "- Submit queries using vector, keyword, and hybrid query forms.\n- Implement filtered queries for metadata, geospatial search, faceted navigation, or to narrow results based on filter criteria.\n- Create and manage search indexes.\n- Upload and update documents in the search index.\n- Create and manage indexers that pull data from Azure into an index.\n- Create and manage skillsets that add AI enrichment to data ingestion. [...] - Attach skillsets to an indexer to create searchable content from images and unstructured documents. A skillset leverages APIs from Azure AI Services for built-in OCR, entity recognition, key phrase extraction, language detection, text translation, and sentiment analysis. You can also add custom skills to integrate external processing of your content during data ingestion. [...] - `SearchIndexerClient` allows you to:\n  \n  - Create indexers to automatically crawl data sources\n  - Define AI powered Skillsets to transform and enrich your data\n  - New skills include `ChatCompletionSkill`, `ContentUnderstandingSkill`, and `DocumentIntelligenceLayoutSkill`\n- `KnowledgeBaseRetrievalClient` helps you:\n  \n  - Retrieve grounded responses and references from a knowledge base for agentic retrieval workflows",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Search documentation indexes indexers skillsets",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/2337376/how-to-best-structure-skillsets-and-indexing-flow",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/2337376/how-to-best-structure-skillsets-and-indexing-flow",
+   "title": "How to best structure skillsets and indexing flow for chunking, embedding, and querying uploaded files via Azure AI Search and OpenAI? - Microsoft Q&A",
+   "snippet": "Current Flow\n\n1. Upload a file to Blob Storage with metadata (e.g., `userId`, `fileName`).\n2. Indexer runs with a skillset that includes:\n    `SplitSkill` (mode: `pages`, max length 4000, overlap 300)\n    `AzureOpenAIEmbeddingSkill` for generating vector embeddings.\n3. The index projection outputs:\n    `chunk`, `chunk_vector`, `fileName`, `userId`, `blobPath`\n4. I then use Azure OpenAI with `azure_search` as the `data_source`: [...] Use `SplitSkill` with mode `\"pages\"` only if each page is semantically meaningful. Otherwise, prefer `mode: \"textChunks\"` for smarter splitting based on sentence boundaries.\n    Store original + cleaned content, you can keep both `raw_chunk` and `cleaned_chunk` for transparency/debugging or future embedding improvements.\n    Indexing Improvements: Add `embedding_timestamp` to track re-embedding needs. Use Incremental Indexing to update only new or changed files. [...] Ensure your skillset chain looks like: [Custom Text Cleanup Skill] \u279c [SplitSkill] \u279c [AzureOpenAIEmbeddingSkill]\n\n   Create a Custom Skill in Azure\n\n   > Is there a more efficient or alternative approach to achieve this overall process (splitting, embedding, indexing, and querying)? I\u2019m open to other architectural patterns or using different Azure tools.\n\n   Your current architecture is generally well-structured, but here are some key optimizations:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Search documentation indexes indexers skillsets",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://learn.microsoft.com/en-us/javascript/api/overview/azure/search-documents-readme?view=azure-node-latest",
+   "url_canonical": "https://learn.microsoft.com/en-us/javascript/api/overview/azure/search-documents-readme?view=azure-node-latest",
+   "title": "Azure AI Search client library for JavaScript | Microsoft Learn",
+   "snippet": "Attach skillsets to an indexer to create searchable content from images and unstructured documents. A skillset leverages APIs from Azure AI Services for built-in OCR, entity recognition, key phrase extraction, language detection, text translation, and sentiment analysis. You can also add custom skills to integrate external processing of your content during data ingestion. [...] Submit queries using vector, keyword, and hybrid query forms.\n Implement filtered queries for metadata, geospatial search, faceted navigation, or to narrow results based on filter criteria.\n Create and manage search indexes.\n Upload and update documents in the search index.\n Create and manage indexers that pull data from Azure into an index.\n Create and manage skillsets that add AI enrichment to data ingestion.\n Create and manage analyzers for advanced text analysis or multi-lingual content. [...] + Create, delete, update, or configure a search index\n  + Declare custom synonym maps to expand or rewrite queries\n `SearchIndexerClient` allows you to:\n\n  + Start indexers to automatically crawl data sources\n  + Define AI powered Skillsets to transform and enrich your data\n\nNote: These clients cannot function in the browser because the APIs it calls do not have support for Cross-Origin Resource Sharing (CORS).\n\n## TypeScript/JavaScript specific concepts\n\n### Documents",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Search documentation indexes indexers skillsets",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://learn.microsoft.com/en-us/azure/search/tutorial-skillset",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/search/tutorial-skillset",
+   "title": "Tutorial: Skillsets - Foundry IQ (Azure AI Search) | Microsoft Learn",
+   "snippet": "1. In the Azure portal, in the Foundry IQ service pages, expand\n   \n   Search Management &gt; Indexes.\n2. Find\n   \n   `demoindex` in the list. It should have 14 documents. If the document count is zero, the indexer is either still running or the page hasn't been refreshed yet.\n3. Select\n   \n   `demoindex` . Search Explorer is the first tab.\n4. Content is searchable as soon as the first document is loaded. To verify content exists, run an unspecified query by clicking [...] Note\n\nOutputs can be mapped to an index, used as input to a downstream skill, or both as is the case with language code. In the index, a language code is useful for filtering. For more information about skillset fundamentals, see How to define a skillset.\n\n### Step 3: Create an index\n\nCall Create Index to provide the schema used to create inverted indexes and other constructs in Foundry IQ. [...] `### Create and run an indexer POST {{baseUrl}}/indexers?api-version=2026-10-01 HTTP/1.1 Content-Type: application/json api-key: {{apiKey}} { \"name\": \"cog-search-demo-idxr\", \"description\": \"\", \"dataSourceName\" : \"cog-search-demo-ds\", \"targetIndexName\" : \"cog-search-demo-idx\", \"skillsetName\" : \"cog-search-demo-ss\", \"fieldMappings\" : [ { \"sourceFieldName\" : \"metadata_storage_path\", \"targetFieldName\" : \"metadata_storage_path\", \"mappingFunction\" : { \"name\" : \"base64Encode\" } }, { \"sourceFieldName\":",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Search documentation indexes indexers skillsets",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-postman-samples/rest-api-tutorial",
+   "url_canonical": "https://learn.microsoft.com/en-us/samples/azure-samples/azure-search-postman-samples/rest-api-tutorial",
+   "title": "Tutorial: Create a skillset in Azure AI Search using REST APIs - Code Samples | Microsoft Learn",
+   "snippet": "# Tutorial: Create a skillset in Azure AI Search using REST APIs\n\nThis sample creates a skillset that applies AI processing during indexing. Skillset steps include optical character recognition (OCR), language detection, entity recognition, and key phrase extraction.\n\n## What's in this sample\n\n| File | Description |\n---|\n| `skillset-tutorial.rest` | REST file containing requests to create a data source, indexer, skillset, and index with AI enrichment |\n\n## Documentation [...] ## Documentation\n\nThis sample accompanies Tutorial: Skillsets in Azure AI Search. Follow the documentation for prerequisites, setup instructions, and detailed explanations.\n\n## Next step\n\nYou can learn more about Azure AI Search on the official documentation site.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Search documentation indexes indexers skillsets",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://learn.microsoft.com/en-us/azure/search/tutorial-multimodal",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/search/tutorial-multimodal",
+   "title": "Tutorial: Multimodal Chunking and Embedding with the Document Layout Skill - Azure AI Search | Microsoft Learn",
+   "snippet": "## Run the indexer\n\nCreate Indexer creates an indexer on your search service. An indexer connects to the data source, loads data, runs a skillset, and indexes the enriched content. [...] ### Create and run an indexer POST {{searchUrl}}/indexers?api-version=2026-08-01-preview HTTP/1.1 Content-Type: application/json Authorization: Bearer {{token}} { \"name\": \"demo-multimodal-indexer\", \"dataSourceName\": \"demo-multimodal-ds\", \"targetIndexName\": \"demo-multimodal-index\", \"skillsetName\": \"demo-multimodal-skillset\", \"parameters\": { \"maxFailedItems\": -1, \"maxFailedItemsPerBatch\": 0, \"batchSize\": 1, \"configuration\": { \"allowSkillsetToReadFileData\": true } }, \"fieldMappings\": [ { [...] ### Create an index\n\nCreate Index (REST) creates an index on your search service. The index is similar across all skillsets, with the following exceptions:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Search documentation indexes indexers skillsets",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/search/tutorial-multimodal (query 'Azure AI Search skillsets knowledge store enrichment tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://learn.microsoft.com/en-us/dotnet/api/azure.search.documents.indexes.models?view=azure-dotnet",
+   "url_canonical": "https://learn.microsoft.com/en-us/dotnet/api/azure.search.documents.indexes.models?view=azure-dotnet",
+   "title": "Azure.Search.Documents.Indexes.Models Namespace - Azure for .NET Developers | Microsoft Learn",
+   "snippet": "| SearchIndexerSkillset | A list of skills. |\n| SearchIndexerStatus | Represents the current status and execution history of an indexer. |\n| SearchIndexerWarning | Represents an item-level warning. |\n| SearchIndexFieldReference | Field reference for a search index. |\n| SearchIndexKnowledgeSource | Knowledge Source targeting a search index. | [...] | CreatedResources | Resources created by the knowledge source. Keys represent resource types (e.g., 'datasource', 'indexer', 'skillset', 'index') and values represent resource names. | [...] | CognitiveServicesAccount | Base type for describing any Azure AI service resource attached to a skillset. Please note this is the base class. The derived classes available for instantiation are: DefaultCognitiveServicesAccount, CognitiveServicesAccountKey, AIServicesAccountKey, and AIServicesAccountIdentity. |\n| CognitiveServicesAccountKey | The multi-region account key of an Azure AI service resource that's attached to a skillset. |",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Search documentation indexes indexers skillsets",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://learn.microsoft.com/en-za/answers/questions/5777112/query-on-ai-search-index-portal-search-explorer-re",
+   "url_canonical": "https://learn.microsoft.com/en-za/answers/questions/5777112/query-on-ai-search-index-portal-search-explorer-re",
+   "title": "Query on AI Search index (portal search explorer) returns nothing - Microsoft Q&A",
+   "snippet": "I've set up an Azure AI Search with a blob storage datasource, an index with vectorizer and a skillset using Azure OpenAI Embedding skill. The index and skillset are set up to allow integrated vectorization. The creation of index, indexer and skillset succeeds and the indexer runs on the handful of uploaded PDF documents successfully. The skillset and index call a text-embedding-3-small model in a foundry resource (type = AIServices). Model is deployed successfully. Again, the indexer runs",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Search documentation indexes indexers skillsets",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://learn.microsoft.com/en-us/azure/search/search-sku-tier",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/search/search-sku-tier",
+   "title": "Choose a pricing model and service tier - Foundry IQ (Azure AI Search) | Microsoft Learn",
+   "snippet": "| Indexer `executionEnvironment` configuration parameter | Private execution is available on Basic and higher Dedicated tiers for indexers without a skillset. For indexers with a skillset, eligibility depends on the workload 1. S3 HD and Serverless use only multitenant execution. See execution environment eligibility. |\n| AI enrichment | Runs on the Free tier but not recommended for large workloads. | [...] ## Upper limits\n\nTiers determine the maximum storage of the service itself, plus the maximum number of indexes, indexers, data sources, skillsets, and synonym maps that you can create. For a full break out of all limits, see Service limits in Foundry IQ.\n\n## Partition size and speed",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Search documentation indexes indexers skillsets",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 52 of 52"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/AZURE/search/tutorial-multiple-data-sources",
+   "url": "https://learn.microsoft.com/en-us/AZURE/search/tutorial-multiple-data-sources",
+   "rank": 1,
+   "final_score": 0.625,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.225,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ai-search-skillsets",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ai-search-skillsets",
+   "rank": 2,
+   "final_score": 0.575,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-16-how-to-set-up-a-knowledge-store-in-azure-ai-search-to-persist-enriched-data/view",
+   "url": "https://oneuptime.com/blog/post/2026-02-16-how-to-set-up-a-knowledge-store-in-azure-ai-search-to-persist-enriched-data/view",
+   "rank": 3,
+   "final_score": 0.51,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.azure.cn/en-us/search/search-indexer-tutorial",
+   "url": "https://docs.azure.cn/en-us/search/search-indexer-tutorial",
+   "rank": 4,
+   "final_score": 0.485,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.225,
+    "quality": 0.2,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.microsoft.com/azure/search/search-semi-structured-data",
+   "url": "https://docs.microsoft.com/azure/search/search-semi-structured-data",
+   "rank": 5,
+   "final_score": 0.485,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.225,
+    "quality": 0.2,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://xenonstack.com/insights/ai-in-azure-cognitive-search",
+   "url": "https://www.xenonstack.com/insights/ai-in-azure-cognitive-search",
+   "rank": 6,
+   "final_score": 0.435,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.azure.cn/en-us/search/tutorial-adls-gen2-indexer-acls",
+   "url": "https://docs.azure.cn/en-us/search/tutorial-adls-gen2-indexer-acls",
+   "rank": 7,
+   "final_score": 0.435,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://azure.microsoft.com/en-us/blog/analyze-ai-enriched-content-with-azure-search-s-knowledge-store",
+   "url": "https://azure.microsoft.com/en-us/blog/analyze-ai-enriched-content-with-azure-search-s-knowledge-store",
+   "rank": 8,
+   "final_score": 0.31,
+   "score_parts": {
+    "rerank": 0.0,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [],
+ "retrieval_errors": []
+}

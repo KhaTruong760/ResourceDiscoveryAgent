@@ -1,0 +1,2135 @@
+{
+ "case": "azure-az104-rbac-beginner",
+ "variant": "no_judge",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "092181bf-5f40-422d-931b-738d27bac967",
+  "input": {
+   "certification_id": 4,
+   "certification_slug": "azure-az-104",
+   "certification_name": "Microsoft Azure Administrator Associate (AZ-104)",
+   "exam_domain_id": 30,
+   "exam_domain_name": "Manage access to Azure resources (RBAC)",
+   "learning_objectives": [
+    "Assign built-in and custom Azure roles",
+    "Choose the scope of a role assignment (management group, subscription, resource group, resource)",
+    "Tell Azure RBAC roles apart from Microsoft Entra roles"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:30:22.651792Z",
+  "finished_at": "2026-12-03T05:30:24.453874Z",
+  "queries": [
+   {
+    "text": "how to assign Azure roles RBAC step by step for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "Azure RBAC roles scope management group subscription resource group for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Azure built-in roles custom roles comparison quick reference for beginners",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "Azure RBAC roles vs Microsoft Entra roles differences for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Azure role assignment scope common mistakes pitfalls for beginners",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "Azure RBAC role assignment documentation Microsoft",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 44,
+   "after_rerank": 15,
+   "after_fetch": 13,
+   "after_extract": 13,
+   "after_near_dup": 13,
+   "after_judge": 13,
+   "selected": 8
+  },
+  "rejections": {
+   "https://devblogs.dewiride.com/blog/how-to-assign-an-azure-rbac-role-portal-and-cli": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 44, score 0.492"
+   },
+   "https://www.youtube.com/watch?v=pMc0V4RuCq0": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://medium.com/@precious.ajuru/role-based-access-control-rbac-in-azure-d32eb9d62702": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 44, score 0.655"
+   },
+   "https://learn.microsoft.com/sr-cyrl-rs/azure/role-based-access-control/role-assignments-rest": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 44, score 0.599"
+   },
+   "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.662; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal-subscription-admin": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 44, score 0.532"
+   },
+   "https://www.youtube.com/watch?v=qLRFjLsNl7s": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://sonraisecurity.com/blog/azure-rbac-explained-roles-scope-and-why-least-privilege-breaks-down": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.m365.fm/azure-rbac-simply-explained": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.524; set full at 8"
+   },
+   "https://www.youtube.com/watch?v=Y1dsVgHJhtE": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.redfoxsec.com/blog/azure-management-groups-subscriptions-and-resource-groups-explained": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 44, score 0.600"
+   },
+   "https://dev.to/azure/a-beginner-s-guide-to-role-based-access-control-on-azure-3db7": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 44, score 0.667"
+   },
+   "https://azure.msdevbuild.com/az-900/azure-architecture-and-services/azure-rbac": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 44, score 0.610"
+   },
+   "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 44, score 0.359"
+   },
+   "https://www.reddit.com/r/AZURE/comments/1c27sx5/which_roles_do_i_need_in_order_to_view_resource": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 44, score 0.337"
+   },
+   "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 44, score 0.659"
+   },
+   "https://safeguard.sh/resources/blog/designing-least-privilege-custom-roles-with-azure-rbac": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 44, score 0.590"
+   },
+   "https://www.azadvertizer.net/azpolicyadvertizer/a451c1ef-c6ca-483d-87ed-f49761e3ffb5.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.520; set full at 8"
+   },
+   "https://www.reddit.com/r/AZURE/comments/8o7z3p/a_reference_for_azure_custom_rbac_roles": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 44, score 0.490"
+   },
+   "https://medium.com/microsoft/azure-custom-role-guidance-and-azure-data-factory-custom-operator-role-daaa6d7e66df": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 44, score 0.212"
+   },
+   "https://www.youtube.com/watch?v=uzc5ut-84qc": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://blog.devgenius.io/azure-roles-assigned-roles-vs-role-assignments-030c80e0532d": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.youtube.com/watch?v=nAfJLKzdtoQ": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://tutorialsdojo.com/microsoft-entra-id-vs-role-based-access-control-rbac": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 44, score 0.584"
+   },
+   "https://medium.com/@renato.rossi.ferreira/microsoft-rbac-in-practice-role-vs-role-group-vs-entra-id-group-0e97ed3f00e3": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 44, score 0.633"
+   },
+   "https://katiekodes.com/entra-rbac-role-assignment": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 44, score 0.647"
+   },
+   "https://www.youtube.com/watch?v=MMX32nFS0S4": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.reddit.com/r/AZURE/comments/1awajyi/rbac_identity_model_for_azure_resources": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 44, score 0.473"
+   },
+   "https://www.ituonline.com/blogs/best-practices-for-implementing-role-based-access-control-in-azure-cloud-environments": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.519; set full at 8"
+   },
+   "https://petri.com/what-is-azure-rbac": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 44, score 0.425"
+   },
+   "https://veza.com/blog/azure-access-control-compliance-intelligent-access": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 44, score 0.626"
+   },
+   "https://nhimg.org/azure-rbac-and-service-principals-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 44, score 0.673"
+   },
+   "https://katiekodes.com/azure-rbac-role-assignment": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 44, score 0.606"
+   },
+   "https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshooting": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 44, score 0.472"
+   },
+   "https://www.m365.fm/community/u/mirko-p/blog/avoiding-role-assignment-pitfalls-in-azure-rbac-and-entra-id": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 44, score 0.339"
+   },
+   "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-list-portal": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 44, score 0.339"
+   },
+   "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.659; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/6000792/how-can-i-learn-about-azure-rbac-concepts": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 44, score 0.641"
+   },
+   "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-definitions": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 44, score 0.660"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/1499652/how-long-takes-to-update-all-azure-components-to-b": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 44, score 0.438"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/2110358/assign-rbac-role-in-azure-based-on-tag": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 44, score 0.342"
+   },
+   "https://learn.microsoft.com/en-us/azure/microsoft-discovery/concept-role-assignments": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 44, score 0.409"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal",
+   "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+   "https://dev.to/himora22/a-beginners-look-into-azure-active-directory-microsoft-entra-id-and-roles-in-azure-with-a-simple-exercise-2k4c",
+   "https://nhimg.org/azure-rbac-beginners-guide",
+   "https://www.m365.fm/community/u/mirko-p/blog/built-in-roles-overview-for-azure-and-microsoft-entra-id",
+   "https://cybersecjobs.com/azure-resource-roles-and-entra-directory-roles-what-to-practice",
+   "https://docs.paloaltonetworks.com/content/techdocs/en_US/cloud-ngfw-azure/administration/manage-cloud-ngfw-for-azure-tenant/cloud-ngfw-for-azure-built-in-and-custom-roles",
+   "https://saumyasingh.hashnode.dev/azure-role-based-access-control-rbac-made-easy-for-beginners"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "objectives not covered: Assign built-in and custom Azure roles; Choose the scope of a role assignment (management group, subscription, resource group, resource); Tell Azure RBAC roles apart from Microsoft Entra roles"
+  ],
+  "llm_input_tokens": 0,
+  "llm_output_tokens": 0,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.0,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://devblogs.dewiride.com/blog/how-to-assign-an-azure-rbac-role-portal-and-cli",
+   "url_canonical": "https://devblogs.dewiride.com/blog/how-to-assign-an-azure-rbac-role-portal-and-cli",
+   "title": "How to Assign an Azure RBAC Role in the Portal and Azure CLI (Step-by-Step) | Dewiride Developer Blogs",
+   "snippet": "1. Select the Review + assign tab. You can skip Conditions \u2014 most roles do not use them.\n2. Check the three parts one last time: Role, Scope and Members.\n3. Select Review + assign at the bottom of the page.\n\nReview and assign tab summarising the role Key Vault Secrets Officer, the scope of the single Key Vault, and the selected user member\n\nA notification confirms the assignment. If you miss it, it stays under the bell icon in the top bar: [...] The example gives yourself the Key Vault Secrets Officer role on one vault. Swap in your own resource, role and person \u2014 the screens are identical for every resource type.\n\n## Step 1: Open Access Control (IAM)\u200b\n\n1. In the Azure portal, open the resource. The quickest way is to type its name into the search bar at the top.\n2. In the left menu, select Access control (IAM).\n3. Select + Add, then Add role assignment. [...] Members tab showing the selected role Key Vault Secrets Officer, assign access to User group or service principal, and one selected user in the members table\n\nThe Description box is optional, but a short note such as \"Local development access for the service desk project\" helps whoever reviews access later.\n\n## Step 4: Review and Assign\u200b",
+   "domain": "devblogs.dewiride.com",
+   "source": "web_search",
+   "query": "how to assign Azure roles RBAC step by step for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4920179,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 44, score 0.492"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal",
+   "title": "Assign Azure roles using the Azure portal - Azure RBAC | Microsoft Learn",
+   "snippet": "To select who needs access, follow these steps:\n\nOn the Members tab, select User, group, or service principal to assign the selected role to one or more Microsoft Entra users, groups, or service principals (applications).\n\nScreenshot of Add role assignment page with Members tab.\n\nScreenshot of Add role assignment page with Members tab.\n\nClick Select members.\n\nFind and select the users, groups, or service principals. [...] Sign in to the Azure portal.\n\nIn the Search box at the top, search for the scope you want to grant access to. For example, search for Management groups, Subscriptions, Resource groups, or a specific resource.\n\nClick the specific resource for that scope.\n\nThe following shows an example resource group.\n\nScreenshot of resource group overview page.\n\nScreenshot of resource group overview page.\n\n## Step 2: Open the Add role assignment page [...] Click the Role assignments tab to view the role assignments at this scope.\n\nClick Add > Add role assignment.\n\nIf you don't have permissions to assign roles, the Add role assignment option will be disabled.\n\nScreenshot of Add > Add role assignment menu.\n\nScreenshot of Add > Add role assignment menu.\n\nThe Add role assignment page opens.\n\n## Step 3: Select the appropriate role\n\nTo select a role, follow these steps:\n\nOn the Role tab, select the tab for the type of role you want to assign.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "how to assign Azure roles RBAC step by step for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2026-03-17T00:00:00+00:00",
+   "word_count": 1494,
+   "rerank_score": 0.7672197,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Prerequisites",
+    "Step 1: Identify the needed scope",
+    "Step 2: Open the Add role assignment page",
+    "Step 3: Select the appropriate role",
+    "Step 4: Select who needs access",
+    "Step 5: (Optional) Add condition",
+    "Delegate condition",
+    "Storage condition",
+    "Step 6: Select assignment type",
+    "Step 7: Assign role",
+    "Edit assignment"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Azure role-based access control (Azure RBAC) is the authorization system you use to manage access to Azure resources. To grant access, you assign roles to users, groups, service principals, or managed identities at a particular scope. This article describes how to assign roles using the Azure portal. If you need to assign administrator roles in Microsoft Entra ID, see Assign Microsoft Entra roles to users. Prerequisites To assign Azure roles, you must have: - Microsoft.Authorization/roleAssignments/write permissions, such as Role Based Access Control Administrator or User Access Administrator Step 1: Identify the needed scope When you assign roles, you must specify a scope. A Scope is the set of resources the access applies to. In Azure, you can specify a scope at four levels from broad to narrow: management group, subscription, resource group, and resource. For more information, see Understand scope. - Sign in to the Azure portal. - In the Search box at the top, search for the scope you want to grant access to. For example, search for Management groups, Subscriptions, Resource groups, or a specific resource. - Click the specific resource for that scope. The following shows an example resource group. Step 2: Open the Add role assignment page Access control (IAM) is the page that you typically use to assign roles to grant access to Azure resources. It's also known as"
+  },
+  {
+   "index": 2,
+   "url": "https://www.youtube.com/watch?v=pMc0V4RuCq0",
+   "url_canonical": "https://youtube.com/watch?v=pMc0V4RuCq0",
+   "title": "14. How to Assign Azure Roles Using the Azure Portal | Step-by-Step Tutorial",
+   "snippet": "[4:30] select the role. For this example, let's select contributor role. In the details column, click view to get more details\n[4:38] about the rule. Review the permissions that this rule will grant to the user or group you are selecting. Close the page\n[4:46] and click next. Step three, select who needs access. Select user, group or service principle to assign the selected\n[4:55] role to one or more Microsoft entry users, groups or applications. You can assign the role to a manage identity as [...] [3:36] users. Contributor role grants full access to manage all resources, but does not allow assigning user roles. Reader\n[3:45] rule grants access to view all resources but does not allow making any changes.\n[3:51] In the step two, let's assign the Azour rule. Click on add and then select add role assignment. From the list, select\n[3:59] the role you want to assign. You can search for a role by name or by description. You can also filter roles [...] [5:03] well. Click on select members link from the list. Select the users, groups or service principles. You can type in in\n[5:11] the select box to search the directory for display name or email address.\n[5:16] Select David Smith and then click on select. In this example, we are assigning the contributor role to David\n[5:23] Smith for the resource group named taste app02.\n[5:28] Click next to continue. If you selected a rule that supports conditions, a conditions tab will appear and you have",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "how to assign Azure roles RBAC step by step for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://medium.com/@precious.ajuru/role-based-access-control-rbac-in-azure-d32eb9d62702",
+   "url_canonical": "https://medium.com/@precious.ajuru/role-based-access-control-rbac-in-azure-d32eb9d62702",
+   "title": "Medium",
+   "snippet": "<!--THE END-->\n\n- Go to the Role assignments tab to see who has access to the resource group.\n\n<!--THE END-->\n\n- Notice that some roles may show up as (Inherited) from a higher scope, while others are specifically assigned to this resource group.\n\n### Step-by-Step: Using Azure RBAC\n\n1. Granting Access\n\n- Sign into the Azure Portal.\n- Navigate to the resource or resource group you want to manage.\n- Select Access Control (IAM) from the left menu.\n- Click Add Role Assignment.\n\n<!--THE END--> [...] Sometimes, the first step to managing access effectively is seeing who has which roles. Here\u2019s how to do just that in the Azure portal:\n\n1. List Role Assignments for Yourself\n\n- Sign in to the Azure portal.\n- Click your Profile menu (top-right corner), and then select the ellipsis (\u2026) to see more options.\n\n<!--THE END-->\n\n- Choose My permissions. This pane displays all the roles currently assigned to you, along with the scope of each role. [...] At its core, Azure RBAC relies on role assignments to secure your Azure resources. A single role assignment binds together three essential elements: a security principal, a scope, and a role definition.\n\n1. Role Assignments: The Foundation\n\nA role assignment defines who can do what and where. Whenever you want to grant or revoke a capability (like creating a virtual machine or modifying a database), you do so by adding or removing a role assignment.\n\n2. Security Principals (Who)",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "how to assign Azure roles RBAC step by step for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6551821,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 44, score 0.655"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://learn.microsoft.com/sr-cyrl-rs/azure/role-based-access-control/role-assignments-rest",
+   "url_canonical": "https://learn.microsoft.com/sr-cyrl-rs/azure/role-based-access-control/role-assignments-rest",
+   "title": "Assign Azure roles using the REST API - Azure RBAC | Microsoft Learn",
+   "snippet": "1. Use the\n   \n   Role Definitions - List REST API or see Built-in roles to get the identifier for the role definition you want to assign.\n2. Use a GUID tool to generate a unique identifier that will be used for the role assignment identifier. The identifier has the format:\n   \n   `00000000-0000-0000-0000-000000000000`\n3. Start with the following request and body: [...] To assign a role, use the Role Assignments - Create REST API and specify the security principal, role definition, and scope. To call this API, you must have access to the `Microsoft.Authorization/roleAssignments/write` action, such as Role Based Access Control Administrator. [...] 7. Replace\n   \n   {roleDefinitionId} with the role definition identifier.\n8. Replace\n   \n   {principalId} with the object identifier of the user, group, or service principal that will be assigned the role.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "how to assign Azure roles RBAC step by step for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.59880555,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 44, score 0.599"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps",
+   "title": "Steps to assign an Azure role - Azure RBAC | Microsoft Learn",
+   "snippet": "In that article, navigate to the service category (such as compute, storage, and databases) for the resource to which you want to grant permissions. The easiest way to find what your looking for is typically to search the page for a relevant keyword, like \"blob\", \"virtual machine\", and so on.\n\nReview the roles listed for the service category and identify the specific actions you need. Again, always start with the most restrictive role. [...] You first need to determine who needs access. You can assign a role to a user, group, service principal, or managed identity. This is also called a security principal.\n\nSecurity principal for a role assignment\n\nSecurity principal for a role assignment\n\n## Step 2: Select the appropriate role [...] Scope is the set of resources that the access applies to. In Azure, you can specify a scope at four levels: management group, subscription, resource group, and resource. Scopes are structured in a parent-child relationship. Each level of hierarchy makes the scope more specific. You can assign roles at any of these levels of scope. The level you select determines how widely the role is applied. Lower levels inherit role permissions from higher levels.\n\nScope for a role assignment",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "how to assign Azure roles RBAC step by step for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2025-10-15T00:00:00+00:00",
+   "word_count": 1207,
+   "rerank_score": 0.70531887,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.662; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Step 1: Determine who needs access",
+    "Step 2: Select the appropriate role",
+    "Job function roles",
+    "Privileged administrator roles",
+    "Step 3: Identify the needed scope",
+    "Step 4: Check your prerequisites",
+    "Step 5: Assign role"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Azure role-based access control (Azure RBAC) is the authorization system you use to manage access to Azure resources. To grant access, you assign roles to users, groups, service principals, or managed identities at a particular scope. This article describes the high-level steps to assign Azure roles using the Azure portal, Azure PowerShell, Azure CLI, or the REST API. Step 1: Determine who needs access You first need to determine who needs access. You can assign a role to a user, group, service principal, or managed identity. This is also called a security principal. - User - An individual who has a profile in Microsoft Entra ID. You can also assign roles to users in other tenants. For information about users in other organizations, see Microsoft Entra B2B. - Group - A set of users created in Microsoft Entra ID. When you assign a role to a group, all users within that group have that role. - Service principal - A security identity used by applications or services to access specific Azure resources. You can think of it as a user identity (username and password or certificate) for an application. - Managed identity - An identity in Microsoft Entra ID that is automatically managed by Azure. You typically use managed identities when developing cloud applications to manage the credentials for authenticating to Azure services. Step"
+  },
+  {
+   "index": 6,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal-subscription-admin",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal-subscription-admin",
+   "title": "Assign a user as an administrator of an Azure subscription with conditions - Azure RBAC | Microsoft Learn",
+   "snippet": "Select Save to add the condition to the role assignment.\n\n## Step 6: Assign role\n\nOn the Review + assign tab, review the role assignment settings.\n\nClick Review + assign to assign the role.\n\nAfter a few moments, the user is assigned the Owner role for the subscription.\n\nScreenshot of role assignment list after assigning role.\n\nScreenshot of role assignment list after assigning role.\n\n## Related content\n\n## Feedback\n\nWas this page helpful?\n\nNeed help with this topic? [...] Screenshot of Access control (IAM) page for a subscription.\n\nScreenshot of Access control (IAM) page for a subscription.\n\nClick the Role assignments tab to view the role assignments at this scope.\n\nClick Add > Add role assignment.\n\nIf you don't have permissions to assign roles, the Add role assignment option will be disabled.\n\nScreenshot of Add > Add role assignment menu.\n\nScreenshot of Add > Add role assignment menu.\n\nThe Add role assignment page opens.\n\n## Step 3: Select the Owner role [...] Click Next.\n\n## Step 4: Select who needs access\n\nOn the Members tab, select User, group, or service principal.\n\nScreenshot of Add role assignment page with Add members tab.\n\nScreenshot of Add role assignment page with Add members tab.\n\nClick Select members.\n\nFind and select the user.\n\nYou can type in the Select box to search the directory for display name or email address.\n\nScreenshot of Select members pane.\n\nScreenshot of Select members pane.\n\nClick Save to add the user to the Members list.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "how to assign Azure roles RBAC step by step for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.53196377,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 44, score 0.532"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://www.youtube.com/watch?v=qLRFjLsNl7s",
+   "url_canonical": "https://youtube.com/watch?v=qLRFjLsNl7s",
+   "title": "What are RBAC Roles in Azure and How to Use Them",
+   "snippet": "[2:59] administrator for this example. From there, we can add assignments. Our role is selected as well as the scope.\n[3:06] Microsoft enter roles are scoped at the directory or the tenant. Select a member AADS user one for this example. There's\n[3:15] also the option to select a group. Go next to assignment type. I'm using privileged identity management. So there's an extra step. The user can be\n[3:24] eligible for a role, meaning they have to perform some action to use the role. [...] [5:10] subscription. And it works the same for management groups. The arbback role applies to a security principle, a user group, service principle or managed\n[5:19] identity at a scope and is inherited to all resources under that scope. To assign a role, we go into Azure and find the scope we want to apply the role to.\n[5:29] If we search for management groups, we can go into the management group and assign a arbback role at that scope. We can also scope to subscriptions, [...] [6:03] Next, add the user group service principle or managed identity. I'll select the same user. Go next to review\n[6:10] and assign and assign. That assigns the virtual machine contributor role to the user at the subscription scope. There's\n[6:17] an option for a deny assignment. So, we can block arbback role inheritance along the way. A deny assignment attaches a",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "how to assign Azure roles RBAC step by step for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://sonraisecurity.com/blog/azure-rbac-explained-roles-scope-and-why-least-privilege-breaks-down",
+   "url_canonical": "https://sonraisecurity.com/blog/azure-rbac-explained-roles-scope-and-why-least-privilege-breaks-down",
+   "title": "RBAC in Azure: Roles, Scope, and Least Privilege Access",
+   "snippet": "Cap subscription Owners. Microsoft recommends no more than three Owner assignments per subscription. Convert excess Owners to Contributor or scoped-down custom roles. Assign through Entra groups and review both group membership and inherited access together. Note: a user added to an Owners group three projects ago may still carry that access. [...] The model comes down to a simple formula: principal + role + scope = effective access. A security principal gets a role assignment at a specific scope. That assignment defines what operations they can perform and on which resources.\n\n## The Building Blocks: Principal, Role, Scope, and Assignment [...] You use Azure RBAC by assigning roles. Roles are how you manage permissions and access. There are four elements to know: the security principal, the role definition, the scope, and the role assignment that binds the other three together.\n\n### Security Principal: Who Gets Access\n\nAzure RBAC grants access to four identity types: users, Microsoft Entra groups, service principals, and managed identities.",
+   "domain": "sonraisecurity.com",
+   "source": "web_search",
+   "query": "how to assign Azure roles RBAC step by step for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6737291,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+   "title": "Azure built-in roles - Azure RBAC | Microsoft Learn",
+   "snippet": "Azure role-based access control (Azure RBAC) has several Azure built-in roles that you can assign to users, groups, service principals, and managed identities. Role assignments are the way you control access to Azure resources. If the built-in roles don't meet the specific needs of your organization, you can create your own Azure custom roles. For information about how to assign roles, see Steps to assign an Azure role. [...] This article lists the Azure built-in roles. If you are looking for administrator roles for Microsoft Entra ID, see Microsoft Entra built-in roles.\n\nThe following table provides a brief description of each built-in role. Click the role name to see the list of `Actions`, `NotActions`, `DataActions`, and `NotDataActions` for each role. For information about what these actions mean and how they apply to the control and data planes, see Understand Azure role definitions.\n\n## Privileged [...] | Service Group Administrator | Manage all aspects of service groups and relationships. The default role assigned to users when they create a service group. Includes an ABAC condition to constrain role assignments. | 4e50c84c-c78e-4e37-b47e-e60ffea0a775 |\n| Service Group Contributor | Manage all aspects of service groups and relationships, but does not allow you to assign roles. | 32e6a4ec-6095-4e37-b54b-12aa350ba81f |",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "how to assign Azure roles RBAC step by step for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2026-09-10T00:00:00+00:00",
+   "word_count": 13282,
+   "rerank_score": 0.74318707,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Privileged",
+    "General",
+    "Compute",
+    "Networking",
+    "Storage",
+    "Web and Mobile",
+    "Containers",
+    "Databases",
+    "Analytics",
+    "AI + machine learning",
+    "Internet of Things",
+    "Integration",
+    "Identity",
+    "Security",
+    "DevOps",
+    "Migration",
+    "Monitor",
+    "Management and governance",
+    "Hybrid + multicloud"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Azure role-based access control (Azure RBAC) has several Azure built-in roles that you can assign to users, groups, service principals, and managed identities. Role assignments are the way you control access to Azure resources. If the built-in roles don't meet the specific needs of your organization, you can create your own Azure custom roles. For information about how to assign roles, see Steps to assign an Azure role. This article lists the Azure built-in roles. If you are looking for administrator roles for Microsoft Entra ID, see Microsoft Entra built-in roles. The following table provides a brief description of each built-in role. Click the role name to see the list of Actions, NotActions, DataActions, and NotDataActions for each role. For information about what these actions mean and how they apply to the control and data planes, see Understand Azure role definitions. Privileged | Built-in role | Description | ID | |---|---|---| | Contributor | Grants full access to manage all resources, but does not allow you to assign roles in Azure RBAC, manage assignments in Azure Blueprints, or share image galleries. | b24988ac-6180-42a0-ab88-20f7382dd24c | | Owner | Grants full access to manage all resources, including the ability to assign roles in Azure RBAC. | 8e3af657-a8ff-443c-a75c-2fe8c4bcb635 | | Reservations Administrator | Lets one read and manage all the reservations in a tenant | a8889054-8d42-49c9-bc1c-52486c10e7cd |"
+  },
+  {
+   "index": 10,
+   "url": "https://www.m365.fm/azure-rbac-simply-explained",
+   "url_canonical": "https://m365.fm/azure-rbac-simply-explained",
+   "title": "Azure RBAC Simply Explained: Roles, Scope & Least Privilege",
+   "snippet": "The four sizes of scope scope comes in four sizes, and Microsoft lists them from the widest down to the narrowest. They are the management group, the subscription, the resource group, and the resource. A management group is a container that sits above subscriptions, and it exists so large organizations can arrange many subscriptions into one tree. Most beginners never touch one, and you still need to know it's there, because access granted at that level reaches every subscription underneath it. [...] underneath it. Next in the hierarchy comes the subscription, which is usually the first boundary you meet. It holds your billing, your service limits, and a set of resources that belong together. And for most people, it's the only boundary they ever think about. Below that sits the resource group, a folder inside a subscription that holds related resources. So teams tend to organize them by project, by environment, or by department. [...] Scope is the part that decides how much of your environment a single mistake can reach, so it deserves the most care when you're setting things up, only the combination carries meaning, which is the peace beginners usually miss. Contributor on one resource group. Let someone manage everything inside that folder and nothing outside it. Contributor on a whole subscription lets that same person manage every resource you own, which is a completely different outcome from the same word. Two items on",
+   "domain": "m365.fm",
+   "source": "web_search",
+   "query": "Azure RBAC roles scope management group subscription resource group for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-28T00:00:00+00:00",
+   "word_count": 3506,
+   "rerank_score": 0.7140107,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.524; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Azure Role-Based Access Control (RBAC) - Simply Explained",
+    "FAQ",
+    "What are the three parts of an Azure role assignment?",
+    "What is the difference between Azure roles and Microsoft Entra roles?",
+    "Why does adding a Reader role not reduce someone's broader access?",
+    "Guests",
+    "Related articles",
+    "Transcript",
+    "Read the full transcript",
+    "How RBAC Works in Azure",
+    "The Three Parts of an Assignment",
+    "Scope and Inheritance",
+    "Roles Worth Knowing",
+    "Least Privilege in Practice",
+    "Built-In Versus Custom Roles",
+    "Azure Roles Versus Entra Roles",
+    "Common Mistakes and Fixes",
+    "Recap and Closing Question"
+   ],
+   "excerpt": "2026-10-28 \u00b7 Season 4 Azure Role-Based Access Control (RBAC) - Simply Explained Azure role-based access control is easier to reason about when you treat it as a keycard system rather than a light switch. This explanation breaks every role assignment into three parts, walks through the four scope levels and the core built-in roles, and covers common mistakes. It suits anyone who administers an Azure subscription and wants to explain why each person has the access they do. Topics: Azure role-based access control (Azure RBAC), Least privilege, Azure management group, Managed identity, Microsoft Entra, Global Administrator, Virtual machine FAQ What are the three parts of an Azure role assignment? Each assignment has a security principal (a user, group, application identity or managed identity), a role definition that lists the allowed actions, and a scope that defines which resources the role covers. The three together determine the actual access granted. What is the difference between Azure roles and Microsoft Entra roles? Azure roles control access to Azure resources such as virtual machines, storage and networks. Microsoft Entra roles control directory resources such as users, groups, domains and licenses. A Global Administrator does not get Azure resource access by default. Why does adding a Reader role not reduce someone's broader access? Azure calculates effective permissions by adding up every assignment a person holds. A broad assignment is not cancelled by a narrow one, so someone with Reader on a subscription and Contributor on a resource group ends up with Contributor on that"
+  },
+  {
+   "index": 11,
+   "url": "https://www.youtube.com/watch?v=Y1dsVgHJhtE",
+   "url_canonical": "https://youtube.com/watch?v=Y1dsVgHJhtE",
+   "title": "Azure RBAC Explained: The Ultimate Guide for Beginners",
+   "snippet": "and the resource. A management group is a container that sits above subscriptions. And [music] it exists so large organizations can arrange many subscriptions into one tree. Most beginners never touch one, and you still need to know it's there because [music] access granted at that level reaches every subscription underneath it. Next in the hierarchy comes the subscription, which is usually the first boundary you meet. It holds [music] your billing, your service limits, and a set of resources [...] first two parts are the easy ones. You either picked the right person or you didn't and you either picked the right role or [music] you didn't. And both of those decisions tend to sort themselves out quickly. Scope is where the real trouble hides. So that's where we're going next. The four sizes of scope. Scope comes in exactly four sizes and Microsoft lists them from the widest down to [music] the narrowest. They are the management group, the subscription, the resource group, and the resource. [...] a spreadsheet. The other reason teams stick with it is that small assignments are easy to explain. When a manager asks who can touch the finance subscription, a handful of group assignments take a minute to explain. 400 individual assignments take an afternoon of digging. For the privileged roles, the [music] pattern gets tighter still. Use the narrowest scope that works, such as a single resource group instead of the whole subscription. [music] Then turn on just in time activation through",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure RBAC roles scope management group subscription resource group for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://www.redfoxsec.com/blog/azure-management-groups-subscriptions-and-resource-groups-explained",
+   "url_canonical": "https://redfoxsec.com/blog/azure-management-groups-subscriptions-and-resource-groups-explained",
+   "title": "Azure Management Groups, Subscriptions & RGs Explained",
+   "snippet": "List all subscriptions in your tenant:\n\n> `az account list --output table`\n\n[cta]\n\n\u200dSet a specific subscription as the active context:\n\n> `az account set --subscription \"your-subscription-id-or-name\"`\n\n[cta]\n\n\u200dAssign a built-in RBAC role at the subscription scope:\n\n> `az role assignment create \\  \n>   --assignee \"user@contoso.com\" \\  \n>   --role \"Reader\" \\  \n>   --scope \"/subscriptions/your-subscription-id\"`\n\n[cta]\n\n\u200dList all role assignments at the subscription scope: [...] Granting permissions at the lowest necessary scope is a core principle of least privilege. Using Management Groups for broad read access, subscriptions for environment-level contributor access, and resource groups for targeted ownership keeps your permissions model tight and auditable. [...] Each level inherits policies and role-based access control (RBAC) from the level above it. This inheritance model means that a policy applied at the Management Group level cascades down to every subscription, resource group, and individual resource beneath it.\n\n## Azure Management Groups: Governing at Scale\n\n### What Are Management Groups",
+   "domain": "redfoxsec.com",
+   "source": "web_search",
+   "query": "Azure RBAC roles scope management group subscription resource group for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6002124,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 44, score 0.600"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://www.youtube.com/watch?v=pMc0V4RuCq0",
+   "url_canonical": "https://youtube.com/watch?v=pMc0V4RuCq0",
+   "title": "14. How to Assign Azure Roles Using the Azure Portal | Step-by-Step Tutorial",
+   "snippet": "[2:06] search for the scope you want to grant access to. For example, search for management groups, subscriptions, resource groups, or specific resource.\n[2:17] In this example, we will use a resource group as the scope. The term scope refers to a set of resources with\n[2:25] specific access. It enables you to grant the relevant security principle to a certain role. Limiting the scope means [...] [1:37] Ensure your account has sufficient privileges to assign rules. Step one, identify the needed scope. When you assign rules, you must specify a scope.\n[1:49] A scope is a set of resources the access applies to. In Azour, you can specify a scope at four levels from broadest to\n[1:58] narrowest. Management group, subscription, resource group, and resources. In the search box at the top, [...] [0:31] is a system that helps you manage who has access to Azure resources, what they can do with those resources and what\n[0:39] areas they have access to. It operates on three core elements. Rules it define\n[0:46] a set of permissions like reader, contributor, owner, etc. Scope which specifies where the role assignment\n[0:55] applies. For example, subscription, resource group and resources. And third is principles. The users, groups or",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure RBAC roles scope management group subscription resource group for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://dev.to/azure/a-beginner-s-guide-to-role-based-access-control-on-azure-3db7",
+   "url_canonical": "https://dev.to/azure/a-beginner-s-guide-to-role-based-access-control-on-azure-3db7",
+   "title": "A Beginner's Guide To Role-Based Access Control on Azure. - DEV Community",
+   "snippet": "- Allow one user to manage virtual machines in a subscription and another user to manage virtual networks\n- Allow a DBA group to manage SQL databases in a subscription\n- Allow a user to manage all resources in a resource group, such as virtual machines, websites, and subnets\n- Allow an application to access all resources in a resource group\n\n## Fundamentals [...] ## Azure RBAC roles\n\nAzure includes several built-in roles that you can use. The following lists four fundamental built-in roles. The first three apply to all resource types.\n\n- Owner - Has full access to all resources including the right to delegate access to others.\n- Contributor - Can create and manage all types of Azure resources but can't grant access to others.\n- Reader - Can view existing Azure resources.\n- User Access Administrator - Lets you manage user access to Azure resources. [...] 1. The user makes a REST API call to Azure Resource Manager with the token attached.\n2. Azure Resource Manager retrieves all the role assignments and deny assignments that apply to the resource upon which the action is being taken.\n3. Azure Resource Manager narrows the role assignments that apply to this user or their group and determines what roles the user has for this resource.",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "Azure RBAC roles scope management group subscription resource group for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.66699636,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 44, score 0.667"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://azure.msdevbuild.com/az-900/azure-architecture-and-services/azure-rbac",
+   "url_canonical": "https://azure.msdevbuild.com/az-900/azure-architecture-and-services/azure-rbac",
+   "title": "Azure RBAC: Roles, Scopes and Least Privilege | AZ-900",
+   "snippet": "RBAC = who (principal) + what (role) + where (scope). Scopes are management group, subscription, resource group or resource. Permissions inherit down the",
+   "domain": "azure.msdevbuild.com",
+   "source": "web_search",
+   "query": "Azure RBAC roles scope management group subscription resource group for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6100127,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 44, score 0.610"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://nhimg.org/azure-rbac-beginners-guide",
+   "url_canonical": "https://nhimg.org/azure-rbac-beginners-guide",
+   "title": "Azure Permissions (RBAC) for Beginners",
+   "snippet": "Azure has four levels where a role can be given. From the widest, they are a management group (a folder of subscriptions) and a subscription (",
+   "domain": "nhimg.org",
+   "source": "web_search",
+   "query": "Azure RBAC roles scope management group subscription resource group for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-28T00:00:00+00:00",
+   "word_count": 2107,
+   "rerank_score": 0.74807674,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "In short",
+    "What are Azure permissions?",
+    "Why does it matter?",
+    "If you own or fund a business that uses Azure",
+    "If you have just been given an Azure login",
+    "If you manage a team",
+    "What does it look like?",
+    "How does it work?",
+    "A worked example",
+    "Myths and mistakes",
+    "What can I do this week?",
+    "Checklist",
+    "Common questions",
+    "What is the difference between Owner and Contributor?",
+    "Is Azure RBAC the same as Microsoft Entra ID?",
+    "Can I make my own role?",
+    "How do I take someone's access away?",
+    "Do apps and programs need Azure roles too?",
+    "Where next?",
+    "Key terms",
+    "Sources and further reading"
+   ],
+   "excerpt": "Azure permissions decide who can see or change things in an organisation's Microsoft Azure cloud. This guide is for anyone who has been given an Azure account, or who pays for a team that uses Azure. You do not need to be an engineer to be affected: if your business keeps files, apps or data in Azure, these settings decide who can reach them. In short - Every Azure permission answers three questions: who, what they can do, and where. - Access set high up passes down to everything below it, so a broad grant reaches a lot. - Permissions add up. Two small grants can together give more than you meant. - Give the smallest role at the narrowest level, give it to groups and keep the number of owners small. What you will learn - Explain the three parts of an Azure permission in plain words. - Spot a permission that reaches far more than it needs to. - Check who holds the most powerful role in your Azure account. - Ask your team or supplier how access is given and taken away. - Job title (role) - a named set of things someone is allowed to do, such as read or change. - Where it applies (scope) - the part of the Azure account that a permission covers. - Handing out a job (role assignment) - linking a role to a person, group or program, at one scope. This is an independent guide from NHI Mgmt Group,"
+  },
+  {
+   "index": 17,
+   "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview",
+   "title": "What is Azure Resource Manager? - Azure Resource Manager | Microsoft Learn",
+   "snippet": "## Understand scope\n\nAzure provides four levels of management scope: management groups, subscriptions, resource groups, and resources. The following diagram visualizes these layers:\n\nDiagram that illustrates the four levels of scope in Azure: management groups, subscriptions, resource groups, and resources. [...] You apply management settings at any of these levels of scope. The level you select determines how widely the setting is applied. Lower levels inherit settings from higher levels. For example, when you apply a policy to the subscription, the policy is applied to all resource groups and resources in your subscription. When you apply a policy on the resource group, that policy is applied to the resource group and all its resources. However, another resource group doesn't have that policy [...] You can deploy up to 800 instances of a resource type in each resource group. Some resource types are exempt from the 800 instance limit. For more information, see resource group limits.\n Some resources can exist outside of a resource group. These resources are deployed to the subscription, management group, or tenant. Only specific resource types are supported at these scopes.\n To create a resource group, use the Azure portal, PowerShell, the Azure CLI, or an ARM template.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure RBAC roles scope management group subscription resource group for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.35884774,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 44, score 0.359"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://www.reddit.com/r/AZURE/comments/1c27sx5/which_roles_do_i_need_in_order_to_view_resource",
+   "url_canonical": "https://reddit.com/r/AZURE/comments/1c27sx5/which_roles_do_i_need_in_order_to_view_resource",
+   "title": "Which roles do I need in order to view resource groups and the ...",
+   "snippet": "Using Azure RBAC, I would like to give certain users the right to view the following in the Azure portal:\n\n* The list of resource groups under a subscription",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "Azure RBAC roles scope management group subscription resource group for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33711678,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 44, score 0.337"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://saumyasingh.hashnode.dev/azure-role-based-access-control-rbac-made-easy-for-beginners",
+   "url_canonical": "https://saumyasingh.hashnode.dev/azure-role-based-access-control-rbac-made-easy-for-beginners",
+   "title": "Azure Role-Based Access Control (RBAC) Made Easy for Beginners",
+   "snippet": "Azure RBAC (Role-Based Access Control) is a method for managing access to Azure resources. It uses roles to define permissions and assigns them to users, groups",
+   "domain": "saumyasingh.hashnode.dev",
+   "source": "web_search",
+   "query": "Azure RBAC roles scope management group subscription resource group for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-11-28T00:00:00+00:00",
+   "word_count": 765,
+   "rerank_score": 0.72254705,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Azure Role-Based Access Control (RBAC) Made Easy for Beginners",
+    "Introduction",
+    "What is Azure RBAC?",
+    "Key Components of Azure RBAC",
+    "Understanding Azure RBAC Roles",
+    "RBAC Scopes (Where Permissions Apply)",
+    "How RBAC Works in Real Life \u2014 Example",
+    "How to Assign a Role in Azure",
+    "\ud83d\udfe6 Method 1: Azure Portal",
+    "Method 2: Azure CLI",
+    "Common RBAC Use Cases",
+    "Best Practices for RBAC Beginners",
+    "Conclusion",
+    "About the author",
+    "Comments"
+   ],
+   "excerpt": "Azure Role-Based Access Control (RBAC) Made Easy for Beginners A beginner-friendly guide to securing access in Azure the right way Introduction Cloud security isn\u2019t just about protecting infrastructure \u2014 it\u2019s also about controlling who can do what inside your environment. Azure provides multiple ways to manage access, but the most powerful and widely used is: Azure Role-Based Access Control (RBAC) RBAC helps organizations ensure users only get the permissions they need \u2014 nothing more, nothing less. In this article, you\u2019ll learn: \u2714 What Azure RBAC is \u2714 Why it\u2019s essential for cloud security \u2714 Key components (Roles, Scopes, Principals) \u2714 Real-world examples \u2714 How to assign roles in Azure (Portal + CLI) \u2714 Best practices for beginners Let\u2019s get started! What is Azure RBAC? Azure RBAC (Role-Based Access Control) is a method for managing access to Azure resources. It uses roles to define permissions and assigns them to users, groups, or applications at different scopes. In simple words: RBAC decides who (principal) can perform what (action) on which resource (scope). Key Components of Azure RBAC | Component | Meaning | Example | | Security Principal | Identity requesting access | User, Group, Service Principal | | Role Definition | Collection of permissions | Contributor, Reader, Owner | | Scope | The level where access applies | Subscription, Resource Group, Resource | Understanding Azure RBAC Roles Azure provides built-in roles to simplify access management: | Role | What They Can Do | Good Use Case | | Owner | Full access"
+  },
+  {
+   "index": 20,
+   "url": "https://www.m365.fm/community/u/mirko-p/blog/built-in-roles-overview-for-azure-and-microsoft-entra-id",
+   "url_canonical": "https://m365.fm/community/u/mirko-p/blog/built-in-roles-overview-for-azure-and-microsoft-entra-id",
+   "title": "Azure and Microsoft Entra Built-in Roles Explained \u2013 Mirko Peters",
+   "snippet": "Understanding the distinction between built-in and custom roles is key. Built-in roles are updated and secured by Microsoft, great for standard scenarios. Custom roles provide flexibility for rare or specific operational needs. Together, they give organizations a mix of trusted defaults and tailored controls\u2014all governed through the RBAC security model that\u2019s woven throughout Azure and Entra ID.\n\n## Core Administrator and Reader Roles in Microsoft 365 and Azure [...] The main distinction? Built-in roles are native and managed by Microsoft, so they evolve with the platform, while custom roles are user-created and tailored for unique scenarios. Built-in roles let you sidestep guesswork, avoid accidental over-permissioning, and focus on assigning the right access right out the gate.\n\n### Role-Based Access Control Fundamentals for Microsoft Cloud [...] - Compliance-Driven Needs: When regulatory frameworks require finer control than built-in roles provide, extend with custom permissions to bridge the gap.\n- Permission Gaps: If users need narrower access than a built-in role allows, custom roles prevent unnecessary over-permissioning.\n- Operational Segmentation: Create custom roles for specialized teams or cross-functional projects where built-ins fall short on granularity.",
+   "domain": "m365.fm",
+   "source": "web_search",
+   "query": "Azure built-in roles custom roles comparison quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-07-28T00:00:00+00:00",
+   "word_count": 4745,
+   "rerank_score": 0.7418428,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Azure and Microsoft Entra Built-in Roles Explained",
+    "Understanding Azure and Entra ID Built-In Roles",
+    "What Are Built-In Roles in Entra ID and Azure",
+    "Role-Based Access Control Fundamentals for Microsoft Cloud",
+    "Core Administrator and Reader Roles in Microsoft 365 and Azure",
+    "Global Administrator and Password Administrator Roles",
+    "User Administrator and Other Key Admin Roles",
+    "Global Reader Secure and Read-Only Access Roles",
+    "Reports Reader Usage and Security Reader Permissions",
+    "Identity, Security, and Conditional Access Administrator Roles",
+    "Authentication Administrator Extensibility Explained",
+    "Administrator Identity External and External Identities",
+    "Security Operations and Conditional Access Administrators",
+    "Workload-Specific Built-In Roles Across Microsoft Cloud Services",
+    "Intune Administrator and Device Management Roles",
+    "Teams Administrator Communications and Collaboration",
+    "Office Apps Administrator and App Management",
+    "Power Platform and Dynamics 365 Administrator Roles",
+    "Fabric Administrator and Industry-Specific Roles",
+    "Specialized, Hybrid, and Governance Roles in Microsoft Cloud",
+    "Hybrid Multicloud and Hybrid Identity Roles",
+    "Lifecycle Workflows Administrator and Tenant Governance",
+    "Guest Inviter and Data Access Administrators",
+    "Deprecated, Hidden, and Support Roles",
+    "Deprecated Roles and Roles Not Shown in Portal",
+    "Support, Feedback, and Diagnostic Roles",
+    "Next Steps and Built-In Role Assignment Best Practices",
+    "How to Assign and Audit Built-In Roles in Azure and Entra ID",
+    "General Best Practices and User Feedback",
+    "Extending Built-In Roles with Custom Permissions"
+   ],
+   "excerpt": "Azure and Microsoft Entra Built-in Roles Explained By Mirko Peters \u00b7 \u00b7 Updated Learn Azure and Microsoft Entra built-in roles, least-privilege assignment, scope choices, and practical access-governance best practices. Quick Answer: Azure and Microsoft Entra built-in roles provide predefined permissions for common administration tasks. Choose the narrowest role that lets a person complete their work, assign it at the lowest practical scope, and review privileged access regularly. This reduces standing access while keeping cloud operations efficient. Built-in roles are the engines under the hood of Azure and Microsoft Entra ID, making sure everyone has the right key to the right doors. These roles define what a user, admin, or service can\u2014or can't\u2014do within your cloud environment, and they're the backbone of role-based access control (RBAC) in the Microsoft ecosystem. Get ready to understand how they deliver security, enable daily administration, and keep operations tidy and compliant\u2014without juggling a mess of permissions one by one. Whether you\u2019re wrangling admin rights or setting up controls for sensitive data, this guide unpacks what these roles are, why they matter, and how to put them to work smartly for your organization. Understanding Azure and Entra ID Built-In Roles If you're managing Microsoft cloud environments, you can't get around the need to control who can do what. That's where Azure and Microsoft Entra ID built-in roles come in. These roles give structure to your security and access strategies\u2014they\u2019re not just arbitrary labels but carefully designed sets of permissions reflecting Microsoft\u2019s own best practices and security"
+  },
+  {
+   "index": 21,
+   "url": "https://docs.paloaltonetworks.com/content/techdocs/en_US/cloud-ngfw-azure/administration/manage-cloud-ngfw-for-azure-tenant/cloud-ngfw-for-azure-built-in-and-custom-roles",
+   "url_canonical": "https://docs.paloaltonetworks.com/content/techdocs/en_US/cloud-ngfw-azure/administration/manage-cloud-ngfw-for-azure-tenant/cloud-ngfw-for-azure-built-in-and-custom-roles",
+   "title": "Azure Built-in and Custom Roles",
+   "snippet": "Choosing the proper Azure built-in role for Cloud NGFW depends on your organization's governance model, administrative structure, and access control requirements. If your needs exceed the capabilities of built-in roles, custom roles can provide a more granular permission model. You can create a custom role with specific permissions, such as:\n\n- Creating and managing firewalls.\n- Managing Cloud NGFW rules and policies.\n- Monitoring logs and analytics.\n- Controlling network traffic. [...] - Owner: An owner has full access to manage all resources, including Cloud NGFW. Assign this role to administrators who need complete control over the creation of a NGFW, configuration and policies.\n- Contributor: A contributor can create, manage and modify Cloud NGFW and other resources but cannot assign roles. Assign this role to administrators who need complete control over the creation of a NGFW, configuration and policies. [...] ### Assign Roles\n\nYou assign roles using Azure Role-Based Access Control (Azure RBAC). You can use the Azure Portal, Azure CLI, or PowerShell to assign roles:\n\n1. Log in to the Azure Portal.\n2. Navigate to Access Control (IAM) &gt; Role Assignments.\n3. Choose the role, assign users/groups and specify the resource scope (for example, the subscription, resource group, or a specific firewall instance).",
+   "domain": "docs.paloaltonetworks.com",
+   "source": "web_search",
+   "query": "Azure built-in roles custom roles comparison quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 345,
+   "rerank_score": 0.7409441,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Azure Built-in and Custom Roles",
+    "Assign Roles"
+   ],
+   "excerpt": "Azure Built-in and Custom Roles Learn about Azure built-in and custom roles. | Where Can I Use This? | What Do I Need? | |---|---| | | Cloud NGFW subscription Palo Alto Networks Customer Support Portal account Azure Marketplace subscription | Azure provides built-in roles to help manage access to resources, including Cloud NGFW by Palo Alto Networks. These roles define permissions for users, groups, and applications in Azure Role-Based Access Control (RBAC). Below are some of the key built-in roles relevant to Cloud NGFW on Azure: - Owner: An owner has full access to manage all resources, including Cloud NGFW. Assign this role to administrators who need complete control over the creation of a NGFW, configuration and policies. - Contributor: A contributor can create, manage and modify Cloud NGFW and other resources but cannot assign roles. Assign this role to administrators who need complete control over the creation of a NGFW, configuration and policies. - LocalNGFirewallAdministrator: This role can create, update and delete Cloud NGFW resources. Assign this role to administrators who need complete control over Cloud NGFW resources. - LocalRuleStacksAdministrator: This role can create, manage Cloud NGFW policies. Assign this role to administrators who need complete control the NGFW policy configuration; this role cannot create or update firewall resources. Choosing the proper Azure built-in role for Cloud NGFW depends on your organization's governance model, administrative structure, and access control requirements. If your needs exceed the capabilities of built-in roles, custom roles can provide a more granular permission model."
+  },
+  {
+   "index": 22,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+   "title": "What is Azure role-based access control (Azure RBAC)? | Microsoft Learn",
+   "snippet": "Azure includes several built-in roles that you can use. For example, the Virtual Machine Contributor role allows a user to create and manage virtual machines. If the built-in roles don't meet the specific needs of your organization, you can create your own Azure custom roles.\n\nThis video provides a quick overview of built-in roles and custom roles. [...] You can assign roles using the Azure portal, Azure CLI, Azure PowerShell, Azure SDKs, or REST APIs.\n\nFor more information, see Steps to assign an Azure role.\n\n## Groups\n\nRole assignments are transitive for groups, which means that if a user is a member of a group and that group is a member of another group that has a role assignment, the user has the permissions in the role assignment.\n\n## Multiple role assignments [...] The way you control access to resources using Azure RBAC is to assign Azure roles. This is a key concept to understand \u2013 it's how permissions are enforced. A role assignment consists of three elements: security principal, role definition, and scope.\n\n### Security principal\n\nA security principal is an object that represents a user, group, service principal, or managed identity that is requesting access to Azure resources. You can assign a role to any of these security principals.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure built-in roles custom roles comparison quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.65861565,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 44, score 0.659"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://safeguard.sh/resources/blog/designing-least-privilege-custom-roles-with-azure-rbac",
+   "url_canonical": "https://safeguard.sh/resources/blog/designing-least-privilege-custom-roles-with-azure-rbac",
+   "title": "Azure RBAC Best Practices for Least-Privilege Roles",
+   "snippet": "The most common mistake is using wildcards inside a custom role definition, which defeats the purpose of building one in the first place. An action like `Microsoft.Storage/` inside a \"custom\" role is functionally indistinguishable from granting the built-in Storage Account Contributor role \u2014 you've done the work of writing custom RBAC roles Azure documentation recommends without capturing any of the least-privilege benefit. [...] In practice this breaks down into four habits. First, never assign Owner or Contributor as a default \"get it working\" role \u2014 Microsoft's own Azure Security Benchmark (control PA-7) flags broad built-in role usage as a top misconfiguration. Second, build custom roles from an explicit allow-list of actions rather than starting from a built-in role and trying to subtract permissions \u2014 subtraction is how wildcards survive. Third, scope assignments to the resource group or resource level whenever [...] Azure ships with over 120 built-in roles, but most of them are too broad for real teams: Contributor alone grants roughly 200+ actions across nearly every resource type. Designing least privilege Azure roles means building custom RBAC roles Azure teams actually need \u2014 scoped to specific actions, specific resource types, and specific management group or subscription boundaries. This post walks through how to do that, and where teams typically get it wrong.",
+   "domain": "safeguard.sh",
+   "source": "web_search",
+   "query": "Azure built-in roles custom roles comparison quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5900477,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 44, score 0.590"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://www.azadvertizer.net/azpolicyadvertizer/a451c1ef-c6ca-483d-87ed-f49761e3ffb5.html",
+   "url_canonical": "https://azadvertizer.net/azpolicyadvertizer/a451c1ef-c6ca-483d-87ed-f49761e3ffb5.html",
+   "title": "Audit usage of custom RBAC roles - a451c1ef-c6ca-483d-87ed-f49761e3ffb5 Azure Policy",
+   "snippet": "| Description | Audit built-in roles such as 'Owner, Contributer, Reader' instead of custom RBAC roles, which are error prone. Using custom roles is treated as an exception and requires a rigorous review and threat modeling |\n| Cloud environments | AzureCloud = true AzureUSGovernment = true AzureChinaCloud = unknown |\n| Available in AzUSGov | The Policy is available in AzureUSGovernment cloud. Version: '1.\\.\\' |\n| Mode | All |\n| Type | BuiltIn |\n| Preview | False |\n| Deprecated | False | [...] you can assign roles to users, group service principals, and managed identities. There are pre-defined built-in roles for certain resources, and these roles can be inventoried or queried through tools such as Azure CLI, Azure PowerShell, and the Azure portal. The privileges you assign to resources through Azure RBAC should always be limited to what's required by the roles. Limited privileges will complement the just-in-time (JIT) approach of Microsoft Entra Privileged Identity Management (PIM), [...] resource access through role assignments. You can assign these roles to users, group service principals, and managed identities. There are pre-defined built-in roles for certain resources, and these roles can be inventoried or queried through tools such as Azure CLI, Azure PowerShell, and the Azure portal. The privileges you assign to resources through Azure RBAC should always be limited to what's required by the roles. Limited privileges complement the just in time (JIT) approach of Microsoft",
+   "domain": "azadvertizer.net",
+   "source": "web_search",
+   "query": "Azure built-in roles custom roles comparison quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2023-01-13T00:00:00+00:00",
+   "word_count": 8296,
+   "rerank_score": 0.6994397,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.520; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "| Microsoft reference | Azure Portal Learn | | Display name | Audit usage of custom RBAC roles | | Id | a451c1ef-c6ca-483d-87ed-f49761e3ffb5 | | Version | 1.0.1 Details on versioning | | Versioning | Versions supported for Versioning: 1 1.0.1 Built-in Versioning [Preview] | | Category | General Learn | | Description | Audit built-in roles such as 'Owner, Contributer, Reader' instead of custom RBAC roles, which are error prone. Using custom roles is treated as an exception and requires a rigorous review and threat modeling | | Cloud environments | AzureCloud = true AzureUSGovernment = true AzureChinaCloud = unknown | | Available in AzUSGov | The Policy is available in AzureUSGovernment cloud. Version: '1.*.*' | | Mode | All | | Type | BuiltIn | | Preview | False | | Deprecated | False | | Compare | Compare this Policy with another\u2026 | | Effect | Default Audit Allowed Audit, Disabled | | Mermaid flowchart | | | RBAC role(s) | none | | Rule aliases | IF (1) | | Rule resource types | IF (1) | | Compliance | The following 71 compliance controls are associated with this Policy definition 'Audit usage of custom RBAC roles' (a451c1ef-c6ca-483d-87ed-f49761e3ffb5) | | Initiatives usage | | | History | | | JSON compare | compare mode: version left: version right: | | JSON | | | Alias | Namespace | ResourceType | Path | PathIsDefault | DefaultPath | Modifiable | |---|---|---|---|---|---|---| | Microsoft.Authorization/roleDefinitions/type | Microsoft.Authorization | roleDefinitions |"
+  },
+  {
+   "index": 25,
+   "url": "https://sonraisecurity.com/blog/azure-rbac-explained-roles-scope-and-why-least-privilege-breaks-down",
+   "url_canonical": "https://sonraisecurity.com/blog/azure-rbac-explained-roles-scope-and-why-least-privilege-breaks-down",
+   "title": "RBAC in Azure: Roles, Scope, and Least Privilege Access",
+   "snippet": "Replace standing privilege with just-in-time access. Microsoft Entra Privileged Identity Management (PIM) converts standing role assignments into eligible assignments that require explicit activation. An identity doesn\u2019t hold active privilege until it needs to perform a specific task. Right-size roles based on actual Activity Log usage, not role names. An identity using five permissions out of the 200 its assigned role grants is a candidate for a narrower custom role. [...] Treat service principals and managed identities as first-class identities. Audit for dormant ones (those that haven\u2019t been active for a significant time) and retire them. For active non-human identities, prefer narrow built-in roles. Key Vault Secrets User instead of Key Vault Contributor, for example. [...] Cap subscription Owners. Microsoft recommends no more than three Owner assignments per subscription. Convert excess Owners to Contributor or scoped-down custom roles. Assign through Entra groups and review both group membership and inherited access together. Note: a user added to an Owners group three projects ago may still carry that access.",
+   "domain": "sonraisecurity.com",
+   "source": "web_search",
+   "query": "Azure built-in roles custom roles comparison quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://sonraisecurity.com/blog/azure-rbac-explained-roles-scope-and-why-least-privilege-breaks-down (query 'how to assign Azure roles RBAC step by step for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+   "title": "Azure built-in roles - Azure RBAC | Microsoft Learn",
+   "snippet": "Azure role-based access control (Azure RBAC) has several Azure built-in roles that you can assign to users, groups, service principals, and managed identities. Role assignments are the way you control access to Azure resources. If the built-in roles don't meet the specific needs of your organization, you can create your own Azure custom roles. For information about how to assign roles, see Steps to assign an Azure role. [...] This article lists the Azure built-in roles. If you are looking for administrator roles for Microsoft Entra ID, see Microsoft Entra built-in roles.\n\nThe following table provides a brief description of each built-in role. Click the role name to see the list of `Actions`, `NotActions`, `DataActions`, and `NotDataActions` for each role. For information about what these actions mean and how they apply to the control and data planes, see Understand Azure role definitions.\n\n## Privileged [...] | Application Insights Snapshot Debugger | Gives user permission to view and download debug snapshots collected with the Application Insights Snapshot Debugger. Note that these permissions are not included in the Owner or Contributor roles. When giving users the Application Insights Snapshot Debugger role, you must grant the role directly to the user. The role is not recognized when it is added to a custom role. | 08954f03-6346-4c2e-81c0-ec3a5cfae23b |",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure built-in roles custom roles comparison quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles (query 'how to assign Azure roles RBAC step by step for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://www.reddit.com/r/AZURE/comments/8o7z3p/a_reference_for_azure_custom_rbac_roles",
+   "url_canonical": "https://reddit.com/r/AZURE/comments/8o7z3p/a_reference_for_azure_custom_rbac_roles",
+   "title": "A reference for azure custom rbac roles ? : r/AZURE",
+   "snippet": "Title: A reference for azure custom rbac roles ? : r/AZURE\n# A reference for azure custom rbac roles ? Skip to main contentA reference for azure custom rbac roles ? Open menu Open navigationGo to Reddit Home. Sign UpSign up for RedditLog InLog in to Reddit. Image 1 Go to AZURE. So coming from an aws background I am used to creating custom IAM roles for specialized keys, reading the docs the process of building roles seems pretty easy however it seems like there is a lot of options. Is there a detailed reference somewhere that will tell me everything I can do with roles ? Reference of where im reading right now: https://docs.microsoft.com/en-us/azure/role-based-access-control/custom-roles. PSA: Azure gives you built-in security guardrails to help ensure your launch and your infrastructure stay secure. Image 3: Thumbnail image: PSA: Azure gives you built-in security guardrails to help ensure your launch and your infrastructure stay secure. I just built a custom role applied to a security group...works pretty well..but one thing that I noticed that I haven't had too much time to test, was that if I added an allowed role (wanted to give someone power on/deallocate role for a VM) they still had the ability to remote into the machine via the portal if I didn't explicitly deny it. meaning I had to add the explicit NotActions to the JSON. I haven't had a chance to test this exhaustively yet today but hopefully I'll get to it, dealing with some other issues at the moment. \"Microsoft.Compute/virtualMachines/start/action\",. \"Microsoft.Compute/virtualMachines/deallocate/action\",. \"Microsoft.Compute/virtualMachines/performMaintenance/action\",. \"Microsoft.Compute/virtualMachines/powerOff/action\",. \"Microsoft.Compute/virtualMachines/redeploy/action\",. \"Microsoft.Compute/virtualMachines/runCommand/action\",. \"Microsoft.Compute/virtualMachines/login/action\",. \"Microsoft.Compute/virtualMachines/loginAsAdmin/action\". Like I said I may not have needed to explicitly add those NotActions, but now when I tested the user cannot remote/edit machine (didn't try delete as I don't have a test machine to try with). I created this role and a powershell with GUI interface that I'll give to the user, they can then launch the GUI, login to AzureAD with their credentials and start/deallocate their test environment as they need without bugging me. Eventually I'll do some logic to add alerts for if the server is powered on for more than a few days (to reduce our cost, they have claimed they only need it a day or two at most at a time) so if they forget to deallocate it we'll get alerted by Azure.",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "Azure built-in roles custom roles comparison quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.48982134,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 44, score 0.490"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://medium.com/microsoft/azure-custom-role-guidance-and-azure-data-factory-custom-operator-role-daaa6d7e66df",
+   "url_canonical": "https://medium.com/microsoft/azure-custom-role-guidance-and-azure-data-factory-custom-operator-role-daaa6d7e66df",
+   "title": "Azure Custom Role Guidance and Azure Data Factory ...",
+   "snippet": "Since, no such built-in Role exists for ADF I am sharing guidance on creating a custom ADF Operator Role as well as general guidance for custom",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Azure built-in roles custom roles comparison quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2118245,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 44, score 0.212"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://www.youtube.com/watch?v=uzc5ut-84qc",
+   "url_canonical": "https://youtube.com/watch?v=uzc5ut-84qc",
+   "title": "How to assign Azure role assignments to users and resource groups",
+   "snippet": "### Transcript\n[0:00] foreign\n[0:03] [Music]\n[0:07] hey welcome back Cloud Scholars I'm your host Kieran Tross I'm back with another how to video\n[0:16] today I'm going through a sign-in roles in Azure active ad what we're going to concentrate in this video is really specifically around users and\n[0:24] restricting access by resource groups as well Azure role-based access control is the authorization system you use to manage [...] [3:22] access control I am I am mean identity access management and we're going to click on role assignments here on the role assignments you only\n[3:31] see my name here because I'm the owner but I'm going to click here and click add and I'm going to add role assignment this other feature ad role\n[3:38] co-administrator and then there's custom rows as well so we're not going to go to custom rows we're going to go add a role assignment and what we're going to do is we're [...] # How to assign Azure role assignments to users and resource groups\n## Channel: Cloud Scholars\n47.8K subscribers\n41 likes\n\n### Description\n7,663 views\nPosted: 2024-02-01\nIn this short How-to video I'll show you how to assign roles through the Azure portal. \n\nOur mission is to help guide you through your cloud journey! My motto is always learning\n\nOur goal is to get you from scholar to consultant and from consultant to expert. \n\nSee you next time!",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure built-in roles custom roles comparison quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://www.m365.fm/azure-rbac-simply-explained",
+   "url_canonical": "https://m365.fm/azure-rbac-simply-explained",
+   "title": "Azure RBAC Simply Explained: Roles, Scope & Least Privilege",
+   "snippet": "Azure roles control access to Azure Resources, which means virtual machines, storage networks, and databases. Microsoft Entra roles control access to directory resources, which means users, groups, domains and licenses.\n\nThe scopes don't line up either. An Azure Role can be assigned at management Group, subscription resource group, or resource scope. An entry role is assigned at the tenant level, at an administrative unit, or on a single object, such as one application. [...] Azure roles control access to Azure resources such as virtual machines, storage and networks. Microsoft Entra roles control directory resources such as users, groups, domains and licenses. A Global Administrator does not get Azure resource access by default.\n\n### Why does adding a Reader role not reduce someone's broader access? [...] For beginners, the practical advice is short reach for a built in role first and treat a custom role as the exception.\n\nYou can explain, not the default you reach for Azure roles are not entry roles.\n\n### Azure Roles Versus Entra Roles\n\nThere's one more source of confusion, and it has nothing to do with custom roles. The word role shows up in two places in Microsoft's world, and they're separate systems with separate assignments.",
+   "domain": "m365.fm",
+   "source": "web_search",
+   "query": "Azure RBAC roles vs Microsoft Entra roles differences for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.m365.fm/azure-rbac-simply-explained (query 'Azure RBAC roles scope management group subscription resource group for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://blog.devgenius.io/azure-roles-assigned-roles-vs-role-assignments-030c80e0532d",
+   "url_canonical": "https://blog.devgenius.io/azure-roles-assigned-roles-vs-role-assignments-030c80e0532d",
+   "title": "Medium",
+   "snippet": "Here\u2019s a simple rule of thumb:\n\n## \ud83c\udf93 Real-World Analogy\n\n- Entra Roles = Giving someone the keys to manage people in your organization.\n- RBAC Roles = Giving someone the keys to specific tools or rooms (like the server room, or storage).\n\n## \ud83e\udde0 Final Takeaway:\n\n> If you\u2019re assigning a role in Entra ID, you\u2019re dealing with directory-level access. If you\u2019re assigning a role in a subscription/resource, you\u2019re managing Azure resource access. [...] ## \ud83c\udfac Scene 1: The Identity Stage \u2014 Microsoft Entra ID\n\nEnter: Assigned Roles\n\nThis isn\u2019t about resources or VMs or storage blobs. This is where you manage people power \u2014 who can do what in your directory.\n\n\ud83e\udded Found at:  \n`Microsoft Entra ID > Users > [User] > Assigned roles`\n\n\ud83d\udd10 Assigned Roles = Entra ID Roles like:\n\n- \ud83e\uddd1\u200d\ud83d\udcbc Global Administrator\n- \ud83d\udc65 User Administrator\n- \ud83d\udcf1 Application Administrator\n\n\ud83e\udde0 Think:\n\n> \u201cWho can manage users, apps, or the directory itself?\u201d [...] # \ud83c\udfad Azure Roles: \u201cAssigned Roles\u201d vs. \u201cRole Assignments\u201d\n\n## Same Actor, Different Stage?\n\nWhen navigating the Azure portal, you\u2019ve likely stumbled across two similar-sounding options:  \n\ud83d\udd39 Assigned Roles  \n\ud83d\udd39 Azure Role Assignments\n\nAt first glance, they seem interchangeable.  \nSame thing, right?  \nWrong. \ud83d\uded1\n\nThey might sound like identical twins, but they\u2019re playing on completely different stages. Let\u2019s pull back the curtain and see who\u2019s who!",
+   "domain": "blog.devgenius.io",
+   "source": "web_search",
+   "query": "Azure RBAC roles vs Microsoft Entra roles differences for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7274535,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://cybersecjobs.com/azure-resource-roles-and-entra-directory-roles-what-to-practice",
+   "url_canonical": "https://cybersecjobs.com/azure-resource-roles-and-entra-directory-roles-what-to-practice",
+   "title": "Azure Resource Roles and Entra Directory Roles: What to Practice",
+   "snippet": "Azure roles govern access to resources such as virtual machines; Microsoft Entra roles govern directory administration. To demonstrate the distinction, practice",
+   "domain": "cybersecjobs.com",
+   "source": "web_search",
+   "query": "Azure RBAC roles vs Microsoft Entra roles differences for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-26T00:00:00+00:00",
+   "word_count": 1688,
+   "rerank_score": 0.741169,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Where does identity and access management in Azure draw the boundaries?",
+    "Which Entra role should you use for a directory task?",
+    "How do you grant a resource action at resource-group scope?",
+    "How do you prove that a role does not authorize the other task?",
+    "What changes when access is inherited?",
+    "What evidence should you show a hiring manager?",
+    "Frequently Asked Questions",
+    "Does Global Administrator automatically mean Azure subscription Owner?",
+    "Does Azure Reader let me read application data?",
+    "Why did removing a direct assignment leave access working?",
+    "What should I practice before an Azure IAM interview?"
+   ],
+   "excerpt": "Identity and access management in Azure uses different role systems for cloud resources and directory administration. Azure roles govern access to resources such as virtual machines; Microsoft Entra roles govern directory administration. To demonstrate the distinction, practice a resource read and a directory user-management task with separate test identities, then verify the expected denials. That paired exercise gives a cleared cybersecurity candidate something more precise to explain than \u201cI configured permissions.\u201d You can identify the principal, task, scope, and evidence for each decision. It also exposes accidental administrative access that can make a beginner\u2019s lab appear successful for the wrong reason. - Separate the systems: label directory administration and Azure resource authorization. - Pair allowed and denied tasks: show the boundary of each assignment. - Inspect inherited access: record parent grants and group membership before drawing conclusions. - Package the evidence: keep a role matrix, sanitized results, and cleanup record. Where does identity and access management in Azure draw the boundaries? Begin with the tenant that contains the identities and the subscription containing your test resource groups. Label which tasks affect directory objects and which affect Azure resources. Shared identities do not make the authorization systems interchangeable, and an administrative title needs its service context. Microsoft\u2019s comparison of Azure roles and Microsoft Entra roles explains that they do not span both systems by default. It also documents a Global Administrator elevation path to Azure access administration. Keep that exception visible; \u201cseparate by default\u201d is more accurate than claiming the systems"
+  },
+  {
+   "index": 33,
+   "url": "https://www.youtube.com/watch?v=nAfJLKzdtoQ",
+   "url_canonical": "https://youtube.com/watch?v=nAfJLKzdtoQ",
+   "title": "Most People Confuse RBAC and Entra ID Roles",
+   "snippet": "in the tenant. The example of permissions that are common that is user administrator security administrator application or password administrator. So these are some common permissions in enter ID and also keep in mind that the permission in the Azure arbback and the permissions in the entry ID roles are completely separate and have different permissions that it will allow you to do. These roles are all [...] about managing the identity platform not your Azure resources and enter ID roles answer this question that is what can this identity do in this center tenant and here is the simplest memory trick. If it is about a resource, use Azure arbback. If it is about identity or the directory, use enter ID roles. So if it's a VM storage keyword or subscription, it's arbback. And if it's user groups, password or app registration management, it's enter ID roles. Now let us make this practical by giving you [...] systems for two different jobs. One is for Azure resources and other is for entra directory itself. And to give an idea the cloud resources in here means your virtual machines, your management group, your subscription, your resource group and identity directory is your entry id right. So entry id is a instance that is given to each organization who signs up in Azure and it has the direct relationship between your tenant. And if you want to understand more regarding hierarchy of Azure like",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure RBAC roles vs Microsoft Entra roles differences for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://dev.to/himora22/a-beginners-look-into-azure-active-directory-microsoft-entra-id-and-roles-in-azure-with-a-simple-exercise-2k4c",
+   "url_canonical": "https://dev.to/himora22/a-beginners-look-into-azure-active-directory-microsoft-entra-id-and-roles-in-azure-with-a-simple-exercise-2k4c",
+   "title": "A Beginner\u2019s Look into Azure Active Directory (Microsoft Entra ID) and Roles with a Simple Exercise - DEV Community",
+   "snippet": "Azure Roles is responsible for the access to Azure resources while Azure AD Roles controls access to resources in Azure AD (Microsoft Entra ID). These roles have their different purposes, scopes and types of roles you can assign. Below is a table highlighting the differences between Azure Active Directory Roles (Azure AD) and Azure Roles.\n\nImage description\n\n## Practical Exercise [...] - Azure Roles (or Role Based Access Control-RBAC) is a widely used access control model that allows administrators to assign specific roles to Azure users, groups, or service principals. [...] - Azure Active Directory (Azure AD) Roles is an identity and access management service that enables user and device authentication and authorization across Azure and other integrated applications. Azure Active Directory roles control access to Azure Active Directory resources such as users, groups, and applications.",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "Azure RBAC roles vs Microsoft Entra roles differences for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2024-05-13T00:00:00+00:00",
+   "word_count": 1272,
+   "rerank_score": 0.7657514,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Practical Exercise",
+    "Prerequisite",
+    "Practical Begins",
+    "Sign into Grace\u2019s Azure Portal"
+   ],
+   "excerpt": "First of all, what is Active Directory? Active Directory is a service that was previewed by Microsoft in 1999 has been in use since windows server 2000 edition. It has been a useful service in helping organisations as a Windows domain services tool that allows you to set permissions and make groups for the users and assets in your environment. Active Directory works on premises with the domain controller. This service is also available in the cloud, for Microsoft Azure it is known as Azure Active Directory (Azure AD) or by its new name Microsoft Entra ID. It is an identity and access management solution from Microsoft that helps organizations secure and manage identities for hybrid and multicloud environments. Permissions and access management solutions are given based on roles in Azure are assigned using either: - Azure Active Directory (Azure AD) Roles is an identity and access management service that enables user and device authentication and authorization across Azure and other integrated applications. Azure Active Directory roles control access to Azure Active Directory resources such as users, groups, and applications. - Azure Roles (or Role Based Access Control-RBAC) is a widely used access control model that allows administrators to assign specific roles to Azure users, groups, or service principals. Azure Roles is responsible for the access to Azure resources while Azure AD Roles controls access to resources in Azure AD (Microsoft Entra ID). These roles have their different purposes, scopes and types of roles you can assign. Below is a"
+  },
+  {
+   "index": 35,
+   "url": "https://tutorialsdojo.com/microsoft-entra-id-vs-role-based-access-control-rbac",
+   "url_canonical": "https://tutorialsdojo.com/microsoft-entra-id-vs-role-based-access-control-rbac",
+   "title": "Microsoft Entra ID vs Role-Based Access Control (RBAC)",
+   "snippet": "In this Azure Cheat Sheet, we will learn the difference between Microsoft Entra ID and Role-Based Access Control (RBAC).",
+   "domain": "tutorialsdojo.com",
+   "source": "web_search",
+   "query": "Azure RBAC roles vs Microsoft Entra roles differences for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5837973,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 44, score 0.584"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://medium.com/@renato.rossi.ferreira/microsoft-rbac-in-practice-role-vs-role-group-vs-entra-id-group-0e97ed3f00e3",
+   "url_canonical": "https://medium.com/@renato.rossi.ferreira/microsoft-rbac-in-practice-role-vs-role-group-vs-entra-id-group-0e97ed3f00e3",
+   "title": "Microsoft RBAC in Practice: Role vs Role Group vs Entra ID Group",
+   "snippet": "A beginner-friendly explanation of how permissions are organized in Microsoft Purview and Microsoft Entra ID. Renato Rossi Ferreira.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Azure RBAC roles vs Microsoft Entra roles differences for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6326168,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 44, score 0.633"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://katiekodes.com/entra-rbac-role-assignment",
+   "url_canonical": "https://katiekodes.com/entra-rbac-role-assignment",
+   "title": "Entra RBAC Role Assignment FAQ",
+   "snippet": "An Entra RBAC Role Assignment, not to be confused with an Azure RBAC Role Assignment, grants a given identity (that is, one that exists within",
+   "domain": "katiekodes.com",
+   "source": "web_search",
+   "query": "Azure RBAC roles vs Microsoft Entra roles differences for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6466616,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 44, score 0.647"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://www.youtube.com/watch?v=MMX32nFS0S4",
+   "url_canonical": "https://youtube.com/watch?v=MMX32nFS0S4",
+   "title": "Azure RBAC vs Entra RBAC - What is the Difference?",
+   "snippet": "Azure RBAC Explained with Real-Time Demo | Role-Based Access Control in Azure for Beginners \u00b7 Understand Microsoft Entra ID | AZ-104 | Episode 2.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure RBAC roles vs Microsoft Entra roles differences for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://www.reddit.com/r/AZURE/comments/1awajyi/rbac_identity_model_for_azure_resources",
+   "url_canonical": "https://reddit.com/r/AZURE/comments/1awajyi/rbac_identity_model_for_azure_resources",
+   "title": "RBAC identity model for Azure resources",
+   "snippet": "hi, was just wondering what's your strategy around managing user identities in Azure and granting them RBAC to various resources.",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "Azure RBAC roles vs Microsoft Entra roles differences for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47329262,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 44, score 0.473"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://www.ituonline.com/blogs/best-practices-for-implementing-role-based-access-control-in-azure-cloud-environments",
+   "url_canonical": "https://ituonline.com/blogs/best-practices-for-implementing-role-based-access-control-in-azure-cloud-environments",
+   "title": "Azure RBAC Best Practices For Secure Access Control",
+   "snippet": "|  |  |\n --- |\n| Primary keyword | Azure RBAC |\n| What it controls | Actions a signed-in identity can perform on Azure resources |\n| Core elements | Security principal, role definition, role assignment, and scope |\n| Best default approach | Use built-in roles, group-based assignments, and least privilege |\n| Common scope choices | Management group, subscription, resource group, resource |\n| Most common mistake | Giving broad Contributor or Owner access where a narrower role would work | [...] Giving everyone Contributor or Owner is the classic error. So is assigning permissions directly to individuals when a group would be easier to govern. Another frequent mistake is forgetting that permissions inherited from a parent scope can reach farther than expected.\n\n### The traps that create messy access models [...] Scope is the boundary that determines where a role assignment applies. Choosing the right scope is one of the fastest ways to tighten access without slowing operations. Choose too broad a scope, and you expand risk. Choose too narrow, and you create needless admin overhead.\n\n### Management group scope for platform-wide control",
+   "domain": "ituonline.com",
+   "source": "web_search",
+   "query": "Azure role assignment scope common mistakes pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2026-08-29T00:00:00+00:00",
+   "word_count": 3344,
+   "rerank_score": 0.6959795,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.519; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Microsoft SC-900: Security, Compliance & Identity Fundamentals",
+    "What Is Azure RBAC and Where Does It Fit?",
+    "The four parts that define every access decision",
+    "Why Least Privilege Matters in Azure Cloud Environments",
+    "Operational risk is the same as security risk",
+    "How Do You Design a Strong Azure RBAC Model Before You Assign Anything?",
+    "Build around job function, not individual names",
+    "Which Azure RBAC Scope Should You Use?",
+    "Management group scope for platform-wide control",
+    "Subscription and resource group scope for everyday operations",
+    "How Should You Select Built-In Roles Wisely?",
+    "Compare the actions, not just the label",
+    "When Should You Create Custom Roles?",
+    "Keep custom roles narrow and test them first",
+    "How Should You Use Groups, Service Principals, and Managed Identities?",
+    "Why managed identities are usually safer for Azure workloads",
+    "What Administrative Access Controls and Separation of Duties Should You Put in Place?",
+    "Limit high-risk roles to a very small set",
+    "How Do You Build a Repeatable Process for Role Assignment and Change Control?",
+    "Use change control to make access traceable",
+    "How Do You Audit, Monitor, and Review Azure RBAC Over Time?",
+    "Track the full history of access changes",
+    "What Common Azure RBAC Mistakes Should You Avoid?",
+    "The traps that create messy access models",
+    "What Are the Practical Implementation Steps for a New Azure Environment?",
+    "A simple rollout sequence that works",
+    "What Tools, Features, and Documentation Help With Better RBAC Governance?",
+    "Build a source of truth for access decisions",
+    "Microsoft SC-900: Security, Compliance & Identity Fundamentals",
+    "Final Recommendation: How Should You Approach Azure RBAC?"
+   ],
+   "excerpt": "Azure RBAC problems usually show up the same way: someone gets Owner on a subscription \u201cjust for now,\u201d a deployment pipeline breaks after a permissions change, or a well-meaning admin deletes a resource they didn\u2019t realize was shared. The fix is not more exceptions. It is a cleaner Azure RBAC model with tighter scope, better role choices, and a review process that keeps access under control. Microsoft SC-900: Security, Compliance & Identity Fundamentals Learn essential security, compliance, and identity fundamentals to confidently understand key concepts and improve your organization's security posture. Get this course on Udemy at the lowest price \u2192 Quick Answer Azure RBAC is the authorization layer that controls what a signed-in identity can do on Azure resources after authentication. The best practice is to apply least privilege, use the narrowest practical scope, prefer built-in roles, assign access through groups or managed identities, and review permissions regularly to reduce outage risk and audit findings. | Primary keyword | Azure RBAC | |---|---| | What it controls | Actions a signed-in identity can perform on Azure resources | | Core elements | Security principal, role definition, role assignment, and scope | | Best default approach | Use built-in roles, group-based assignments, and least privilege | | Common scope choices | Management group, subscription, resource group, resource | | Most common mistake | Giving broad Contributor or Owner access where a narrower role would work | | Governance focus | Review, audit, and remove stale permissions on a regular schedule"
+  },
+  {
+   "index": 41,
+   "url": "https://safeguard.sh/resources/blog/designing-least-privilege-custom-roles-with-azure-rbac",
+   "url_canonical": "https://safeguard.sh/resources/blog/designing-least-privilege-custom-roles-with-azure-rbac",
+   "title": "Azure RBAC Best Practices for Least-Privilege Roles",
+   "snippet": "In practice this breaks down into four habits. First, never assign Owner or Contributor as a default \"get it working\" role \u2014 Microsoft's own Azure Security Benchmark (control PA-7) flags broad built-in role usage as a top misconfiguration. Second, build custom roles from an explicit allow-list of actions rather than starting from a built-in role and trying to subtract permissions \u2014 subtraction is how wildcards survive. Third, scope assignments to the resource group or resource level whenever [...] when data access should almost always be scoped more tightly than control-plane access. Finally, teams frequently forget that custom roles are tenant-scoped objects \u2014 a role created under one subscription is visible and assignable across the whole tenant unless `AssignableScopes` explicitly limits it, which means a \"test\" role built loosely in a sandbox subscription can end up assignable in production without anyone intending it. [...] A second frequent error is forgetting `NotActions` and `NotDataActions` exist for a reason but overusing them as a shortcut \u2014 teams start from Owner and carve out exceptions instead of starting from nothing and adding permissions, which almost always leaves more access than intended. A third mistake is granting `DataActions` (which govern access to actual data inside a resource, like blob contents or Key Vault secrets) at the same broad scope as management-plane `Actions`, when data access",
+   "domain": "safeguard.sh",
+   "source": "web_search",
+   "query": "Azure role assignment scope common mistakes pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://safeguard.sh/resources/blog/designing-least-privilege-custom-roles-with-azure-rbac (query 'Azure built-in roles custom roles comparison quick reference for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://petri.com/what-is-azure-rbac",
+   "url_canonical": "https://petri.com/what-is-azure-rbac",
+   "title": "What is Azure RBAC? - Petri IT Knowledgebase",
+   "snippet": "One of the most frequent mistakes is assigning overly broad roles, like Owner, at high levels such as the subscription scope. This inadvertently",
+   "domain": "petri.com",
+   "source": "web_search",
+   "query": "Azure role assignment scope common mistakes pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4250568,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 44, score 0.425"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://devblogs.dewiride.com/blog/how-to-assign-an-azure-rbac-role-portal-and-cli",
+   "url_canonical": "https://devblogs.dewiride.com/blog/how-to-assign-an-azure-rbac-role-portal-and-cli",
+   "title": "How to Assign an Azure RBAC Role in the Portal and Azure CLI (Step-by-Step) | Dewiride Developer Blogs",
+   "snippet": "- Smallest scope that works \u2014 a single resource beats a resource group, which beats a subscription.\n- Data roles, not Owner. If someone only needs to read secrets, give them Key Vault Secrets User, not Owner.\n- Groups for people, managed identities for apps. Assign roles to an Entra group and manage membership there, instead of assigning to individuals one by one.\n- Write a description on every assignment so the next reviewer knows why it exists.\n- Remove access you no longer need. [...] ## Conclusion\u200b\n\nEvery Azure permission is a role assignment: a who, a what and a where. In the portal that is five screens on the resource's Access control (IAM) page; with the CLI it is one `az role assignment create` command. Keep the scope small, prefer data roles over Owner, and verify from the data plane \u2014 an empty `[]` that used to be a `ForbiddenByRbac` is the best proof there is. [...] Access flows downward. A role assigned on a subscription applies to every resource group and resource inside it. A role assigned on one Key Vault applies to that vault and nothing else. That is why the smallest scope that does the job is always the safest choice.\n\n## Why Owner Is Not Enough\u200b\n\nAzure splits permissions into two kinds:",
+   "domain": "devblogs.dewiride.com",
+   "source": "web_search",
+   "query": "Azure role assignment scope common mistakes pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://devblogs.dewiride.com/blog/how-to-assign-an-azure-rbac-role-portal-and-cli (query 'how to assign Azure roles RBAC step by step for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://veza.com/blog/azure-access-control-compliance-intelligent-access",
+   "url_canonical": "https://veza.com/blog/azure-access-control-compliance-intelligent-access",
+   "title": "Azure access control and compliance: a practical guide for intelligent access - Veza",
+   "snippet": "- Start from the Azure RBAC overview. Prefer built-ins. Keep customs rare, versioned, and documented with intent and JSON in source control.\n- Assign at the smallest scope that still works. Lift the scope only when you can state the business reason in one sentence.\n- Where tags and attributes are consistent, add ABAC conditions to avoid new custom roles.\n- Keep tenant-wide directory roles out of resource problems. Use Microsoft\u2019s mapping to separate the planes: RBAC and directory admin roles. [...] Why it mattersMost \u201chow did that happen\u201d moments are scope math. Inheritance across management groups, subscriptions, and resource groups, plus group nesting and DataActions, can turn a harmless grant into real power three layers down. Small scopes localize mistakes. Clean attributes let you use ABAC for precision without a sprawl of custom roles.\n\nWhat changes [...] Get unstuck: Assign at the smallest scope that still works. Prefer built-ins from the Azure RBAC overview, keep customs rare and versioned, and verify effective permissions (not just intended assignments). For path-level precision, use service data-plane ACLs where supported, e.g., ADLS access control.\n\n### Scale that outgrows human review\\#",
+   "domain": "veza.com",
+   "source": "web_search",
+   "query": "Azure role assignment scope common mistakes pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.62633044,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 44, score 0.626"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://nhimg.org/azure-rbac-and-service-principals-guide",
+   "url_canonical": "https://nhimg.org/azure-rbac-and-service-principals-guide",
+   "title": "Azure RBAC and Service Principals Guide: Role Assignments",
+   "snippet": "- Built-in or custom role: use built-in job-function roles at narrow scope first; write a custom role only when the gap is real, and keep it in code with an owner.\n- Secret, certificate, federation or managed identity: managed identity for workloads in Azure; federated credentials for CI/CD and workloads in other clouds or Kubernetes; certificates for anything else; secrets only for legacy cases, short-lived and vaulted. [...] - Ownership: every service principal has at least two accountable owners recorded outside the app object, and no user owners on privileged apps.\n- Credentials: no secrets on privileged service principals; certificates with short validity or federated credentials instead; secrets, where unavoidable, in Key Vault with expiry.\n- Scope: Microsoft notes that Contributor is a common default for automation and says to apply the least possible permissions instead. [...] ## Constraining role assignment: conditions, ABAC and deny assignments\n\nMicrosoft lists three problems with delegating through Owner or User Access Administrator: the delegate \"has unrestricted access at the role assignment scope\", \"can assign any role to any user within their scope, including themselves\", and can create further role-granting administrators.",
+   "domain": "nhimg.org",
+   "source": "web_search",
+   "query": "Azure role assignment scope common mistakes pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.67269784,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 44, score 0.673"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://katiekodes.com/azure-rbac-role-assignment",
+   "url_canonical": "https://katiekodes.com/azure-rbac-role-assignment",
+   "title": "Azure RBAC Role Assignment FAQ | Katie Kodes",
+   "snippet": "## Best practices\n\nFollow the principle of least privilege when requesting the creation of Azure RBAC Role Assignments when choosing all 3 components (role, target scope, and principal).\n\nWhen in doubt, create more role assignments, not broader Role Assignments.\n\n### Examples\n\n#### Roles\n\nCarefully look through Microsoft\u2019s \u201cbuilt-in\u201d Azure RBAC roles to find the least-powerful role that can perform a necessary task. For example: [...] As long as capabilities are tightly scoped \u2013 e.g. \u201cWebsite Contributor\u201d \u2013 this might provide a good balance between safety and convenience if a resource group encapsulates a single workload where appropriate target Azure resources \u2013 such as Azure Functions \u2013 are constantly being added and/or removed, and waiting for RBAC role assignment against each new function would critically impede productivity. [...] By default, avoid this. \u201cSubscription\u201d is likely far too broad for common corporate approaches to grouping Azure resources.",
+   "domain": "katiekodes.com",
+   "source": "web_search",
+   "query": "Azure role assignment scope common mistakes pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6055431,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 44, score 0.606"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshooting",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshooting",
+   "title": "Troubleshoot Azure RBAC | Microsoft Learn",
+   "snippet": "`You cannot add data action permissions when you have a management group as an assignable scope`\n\nCause\n\nYou're trying to create a custom role with data actions and a management group as assignable scope. Custom roles with `DataActions` can't be assigned at the management group scope.\n\n`DataActions`\n\nSolution [...] Solution\n\nWhen you assign roles or remove role assignments, it can take up to 10 minutes for changes to take effect. If you add or remove a built-in role assignment at management group scope and the built-in role has `DataActions`, the access on the data plane might not be updated for several hours. This applies only to management group scope and the data plane. Custom roles with `DataActions` can't be assigned at the management group scope.\n\n`DataActions`\n`DataActions` [...] Solution 1\n\nCheck that you're currently signed in with a user that is assigned a role that has write permission to the resource at the selected scope. For example, to manage virtual machines in a resource group, you should have the Virtual Machine Contributor role on the resource group (or parent scope). For a list of the permissions for each built-in role, see Azure built-in roles.\n\nCause 2\n\nThe currently signed in user has a role assignment with the following criteria:\n\nSolution 2",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure role assignment scope common mistakes pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4719782,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 44, score 0.472"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://www.m365.fm/community/u/mirko-p/blog/avoiding-role-assignment-pitfalls-in-azure-rbac-and-entra-id",
+   "url_canonical": "https://m365.fm/community/u/mirko-p/blog/avoiding-role-assignment-pitfalls-in-azure-rbac-and-entra-id",
+   "title": "Azure RBAC Role Assignment Pitfalls Guide \u2013 Mirko Peters - M365.FM",
+   "snippet": "Learn Azure RBAC role assignment pitfalls with practical guidance on architecture, security, governance, implementation, and real-world use.",
+   "domain": "m365.fm",
+   "source": "web_search",
+   "query": "Azure role assignment scope common mistakes pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33895233,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 44, score 0.339"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-list-portal",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-list-portal",
+   "title": "List Azure role assignments using the Azure portal - Azure RBAC | Microsoft Learn",
+   "snippet": "When you download role assignments, you should keep in mind the following criteria:\n\n If you don't have permissions to read the directory, such as the Directory Readers role, the DisplayName, SignInName, and ObjectType columns will be blank.\n Role assignments whose security principal has been deleted are not included.\n Access granted to classic administrators are not included.\n\nFollow these steps to download role assignments at a scope. [...] If you are getting close to the maximum number and you try to add more role assignments, you'll see a warning in the Add role assignment pane. For ways that you can reduce the number of role assignments, see Troubleshoot Azure RBAC limits.\n\n## Download role assignments\n\nYou can download role assignments at a scope in CSV or JSON formats. This can be helpful if you need to inspect the list in a spreadsheet or take an inventory when migrating a subscription. [...] Note\n\nIf your organization has outsourced management functions to a service provider who uses Azure Lighthouse, role assignments authorized by that service provider won't be shown here. Similarly, users in the service provider tenant won't see role assignments for users in a customer's tenant, regardless of the role they've been assigned.\n\n## Prerequisites\n\n`Microsoft.Authorization/roleAssignments/read` permission, such as Reader\n\n## List role assignments for a user or group",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure role assignment scope common mistakes pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33908364,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 44, score 0.339"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments",
+   "title": "Understand Azure role assignments - Azure RBAC | Microsoft Learn",
+   "snippet": "## Role assignment\n\nAccess to Azure resources is granted by creating a role assignment, and access is revoked by removing a role assignment.\n\nA role assignment has several components, including:\n\n- The principal, or who is assigned the role.\n- The role that they're assigned.\n- The scope at which the role is assigned.\n- The name of the role assignment, and a description that helps you to explain why the role has been assigned.\n\nFor example, you can use Azure RBAC to assign roles like: [...] ## Scope\n\nWhen you create a role assignment, you need to specify the scope at which it's applied. The scope represents the resource, or set of resources, that the principal is allowed to access. You can scope a role assignment to a single resource, a resource group, a subscription, or a management group.\n\nTip\n\nUse the smallest scope that you need to meet your requirements. [...] For example, if you need to grant a managed identity access to a single storage account, it's good security practice to create the role assignment at the scope of the storage account, not at the resource group or subscription scope.\n\nFor more information about scope, see Understand scope.\n\n## Role to assign\n\nA role assignment is associated with a role definition. The role definition specifies the permissions that the principal should have within the role assignment's scope.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure RBAC role assignment documentation Microsoft",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-05-28T00:00:00+00:00",
+   "word_count": 1287,
+   "rerank_score": 0.69820654,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.659; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Role assignment",
+    "Scope",
+    "Role to assign",
+    "Principal",
+    "Role assignments with identity not found",
+    "Name",
+    "Reusing a role assignment name",
+    "Description",
+    "Conditions"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Role assignments enable you to grant a principal (such as a user, a group, a managed identity, or a service principal) access to a specific Azure resource. This article describes the details of role assignments. Role assignment Access to Azure resources is granted by creating a role assignment, and access is revoked by removing a role assignment. A role assignment has several components, including: - The principal, or who is assigned the role. - The role that they're assigned. - The scope at which the role is assigned. - The name of the role assignment, and a description that helps you to explain why the role has been assigned. For example, you can use Azure RBAC to assign roles like: - User Sally has owner access to the storage account contoso123 in the resource group ContosoStorage. - Everybody in the Cloud Administrators group in Microsoft Entra ID has reader access to all resources in the resource group ContosoStorage. - The managed identity associated with an application is allowed to restart virtual machines within Contoso's subscription. The following shows an example of the properties in a role assignment when displayed using Azure PowerShell: { \"RoleAssignmentName\": \"00000000-0000-0000-0000-000000000000\", \"RoleAssignmentId\": \"/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000000\", \"Scope\": \"/subscriptions/11111111-1111-1111-1111-111111111111\", \"DisplayName\": \"User Name\", \"SignInName\": \"user@contoso.com\", \"RoleDefinitionName\": \"Contributor\", \"RoleDefinitionId\": \"b24988ac-6180-42a0-ab88-20f7382dd24c\", \"ObjectId\": \"22222222-2222-2222-2222-222222222222\", \"ObjectType\": \"User\", \"CanDelegate\": false, \"Description\": null, \"ConditionVersion\": null, \"Condition\": null } The following shows"
+  },
+  {
+   "index": 51,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/6000792/how-can-i-learn-about-azure-rbac-concepts",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/6000792/how-can-i-learn-about-azure-rbac-concepts",
+   "title": "How can I learn about azure RBAC concepts - Microsoft Q&A",
+   "snippet": "Start with the fundamentals of Azure RBAC by understanding the three components of a role assignment: the security principal, which identifies who receives access and can be a user, group, service principal, or managed identity; the role definition, which specifies what permissions are granted; and the scope, which determines where those permissions apply. Scope can be assigned at the management group, subscription, resource group, or individual resource level. Refer to Microsoft Learn: What is [...] For custom roles and the underlying role-definition structure, Microsoft Learn's Azure custom roles documentation explains how role definitions use permissions such as `Actions`, `NotActions`, `DataActions`, and `NotDataActions`.\n\nFinally, Microsoft's Best practices for Azure RBAC ( covers principles such as least privilege, using groups for access management, selecting appropriate scopes, and regularly reviewing and auditing role assignments. [...] The three fundamental built-in roles to understand are Reader, Contributor, and Owner. Reader can view resources but cannot make changes. Contributor can create, modify, and delete resources but cannot assign permissions to other users. Owner has full control over resources and can also assign Azure RBAC permissions to others. Microsoft Learn: Azure built-in roles.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure RBAC role assignment documentation Microsoft",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6410185,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 44, score 0.641"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal",
+   "title": "Assign Azure roles using the Azure portal - Azure RBAC | Microsoft Learn",
+   "snippet": "`Microsoft.Authorization/roleAssignments/write`\n\n## Step 1: Identify the needed scope\n\nWhen you assign roles, you must specify a scope. A Scope is the set of resources the access applies to. In Azure, you can specify a scope at four levels from broad to narrow: management group, subscription, resource group, and resource. For more information, see Understand scope.\n\nDiagram that shows the scope levels for Azure RBAC.\n\nDiagram that shows the scope levels for Azure RBAC. [...] Click the Role assignments tab to view the role assignments at this scope.\n\nClick Add > Add role assignment.\n\nIf you don't have permissions to assign roles, the Add role assignment option will be disabled.\n\nScreenshot of Add > Add role assignment menu.\n\nScreenshot of Add > Add role assignment menu.\n\nThe Add role assignment page opens.\n\n## Step 3: Select the appropriate role\n\nTo select a role, follow these steps:\n\nOn the Role tab, select the tab for the type of role you want to assign. [...] To select who needs access, follow these steps:\n\nOn the Members tab, select User, group, or service principal to assign the selected role to one or more Microsoft Entra users, groups, or service principals (applications).\n\nScreenshot of Add role assignment page with Members tab.\n\nScreenshot of Add role assignment page with Members tab.\n\nClick Select members.\n\nFind and select the users, groups, or service principals.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure RBAC role assignment documentation Microsoft",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal (query 'how to assign Azure roles RBAC step by step for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+   "title": "What is Azure role-based access control (Azure RBAC)? | Microsoft Learn",
+   "snippet": "You can assign roles using the Azure portal, Azure CLI, Azure PowerShell, Azure SDKs, or REST APIs.\n\nFor more information, see Steps to assign an Azure role.\n\n## Groups\n\nRole assignments are transitive for groups, which means that if a user is a member of a group and that group is a member of another group that has a role assignment, the user has the permissions in the role assignment.\n\n## Multiple role assignments [...] The way you control access to resources using Azure RBAC is to assign Azure roles. This is a key concept to understand \u2013 it's how permissions are enforced. A role assignment consists of three elements: security principal, role definition, and scope.\n\n### Security principal\n\nA security principal is an object that represents a user, group, service principal, or managed identity that is requesting access to Azure resources. You can assign a role to any of these security principals. [...] ### Scope\n\nScope is the set of resources that the access applies to. When you assign a role, you can further limit the actions allowed by defining a scope. This is helpful if you want to make someone a Website Contributor, but only for one resource group.\n\nIn Azure, you can specify a scope at four levels: management group, subscription, resource group, or resource. Scopes are structured in a parent-child relationship. You can assign roles at any of these levels of scope.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure RBAC role assignment documentation Microsoft",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/role-based-access-control/overview (query 'Azure built-in roles custom roles comparison quick reference for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-definitions",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-definitions",
+   "title": "Understand Azure role definitions - Azure RBAC | Microsoft Learn",
+   "snippet": "| Role is available for assignment | Example |\n---|\n| One subscription | `\"/subscriptions/{subscriptionId1}\"` |\n| Two subscriptions | `\"/subscriptions/{subscriptionId1}\", \"/subscriptions/{subscriptionId2}\"` |\n| Network resource group | `\"/subscriptions/{subscriptionId1}/resourceGroups/Network\"` |\n| One management group | `\"/providers/Microsoft.Management/managementGroups/{groupId1}\"` | [...] The `AssignableScopes` property specifies the scopes (root, management group, subscriptions, or resource groups) where a role definition can be assigned. You can make a custom role available for assignment in only the management group, subscriptions, or resource groups that require it. You must use at least one management group, subscription, or resource group. [...] | `Microsoft.Authorization/roleAssignments/write` | Create a role assignment at the specified scope. |\n| `Microsoft.Authorization/roleDefinitions/delete` | Delete the specified custom role definition. |\n| `Microsoft.Authorization/roleDefinitions/write` | Create or update a custom role definition with specified permissions and assignable scopes. |",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure RBAC role assignment documentation Microsoft",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.65966886,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 44, score 0.660"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-list-portal",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-list-portal",
+   "title": "List Azure role assignments using the Azure portal - Azure RBAC | Microsoft Learn",
+   "snippet": "You can list role assignments for system-assigned and user-assigned managed identities at a particular scope by using the Access control (IAM) blade as described earlier. This section describes how to list role assignments for just the managed identity.\n\n### System-assigned managed identity\n\n1. In the Azure portal, open a system-assigned managed identity.\n2. In the left menu, select Identity.\n3. Under Permissions, select Azure role assignments. [...] 1. In the Azure portal, select All services and then select the scope. For example, you can select Management groups, Subscriptions, Resource groups, or a resource.\n2. Select the specific resource.\n3. Select Access control (IAM).\n4. Select the Role assignments tab to view the role assignments at this scope.\n\n   If you have a Microsoft Entra ID Free or Microsoft Entra ID P1 license, your Role assignments tab is similar to the following screenshot. [...] 1. In the Azure portal, select All services and then select the scope. For example, you can select Management groups, Subscriptions, Resource groups, or a resource.\n2. Select the specific resource.\n3. Select Access control (IAM).\n4. Select the Role assignments tab and then select the Privileged tab to list the privileged administrator role assignments at this scope.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure RBAC role assignment documentation Microsoft",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-list-portal (query 'Azure role assignment scope common mistakes pitfalls for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/1499652/how-long-takes-to-update-all-azure-components-to-b",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/1499652/how-long-takes-to-update-all-azure-components-to-b",
+   "title": "How long takes to update all Azure components to be aware of role assignment conditions changes? - Microsoft Q&A",
+   "snippet": "This article describes some common solutions for issues related to Azure role-based access control (Azure RBAC).\n\nAdditional information:  Steps to assign an Azure role\n\nAssign Azure resource roles in Privileged Identity Management\n\nOnce you know the security principal, role, and scope, you can assign the role. You can assign roles using the Azure portal, Azure PowerShell, Azure CLI, Azure SDKs, or REST APIs.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure RBAC role assignment documentation Microsoft",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.43770394,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 44, score 0.438"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+   "title": "Azure built-in roles - Azure RBAC | Microsoft Learn",
+   "snippet": "Azure role-based access control (Azure RBAC) has several Azure built-in roles that you can assign to users, groups, service principals, and managed identities. Role assignments are the way you control access to Azure resources. If the built-in roles don't meet the specific needs of your organization, you can create your own Azure custom roles. For information about how to assign roles, see Steps to assign an Azure role. [...] This article lists the Azure built-in roles. If you are looking for administrator roles for Microsoft Entra ID, see Microsoft Entra built-in roles.\n\nThe following table provides a brief description of each built-in role. Click the role name to see the list of `Actions`, `NotActions`, `DataActions`, and `NotDataActions` for each role. For information about what these actions mean and how they apply to the control and data planes, see Understand Azure role definitions.\n\n## Privileged [...] | Reservations Administrator | Lets one read and manage all the reservations in a tenant | a8889054-8d42-49c9-bc1c-52486c10e7cd |\n| Role Based Access Control Administrator | Manage access to Azure resources by assigning roles using Azure RBAC. This role does not allow you to manage access using other ways, such as Azure Policy. | f58310d9-a9f6-439a-9e8d-f62e7b41a168 |\n| User Access Administrator | Lets you manage user access to Azure resources. | 18d7d88d-d35e-4fb5-a5c3-7773c20a72d9 |",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure RBAC role assignment documentation Microsoft",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles (query 'how to assign Azure roles RBAC step by step for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/2110358/assign-rbac-role-in-azure-based-on-tag",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/2110358/assign-rbac-role-in-azure-based-on-tag",
+   "title": "assign RBAC role in Azure based on tag - Microsoft Q&A",
+   "snippet": "Azure Policy alone can't directly assign RBAC roles based on tags because it focuses on compliance and enforcement of resource configurations rather than permissions. However, you can achieve your goal by combining Azure Policy with Azure Functions or Logic Apps to assign the RBAC role dynamically. Here\u2019s a solution outline that can be tired:\n\nStep-by-Step Solution: [...] Additional Considerations:\n\n- Role Assignment Limits: Make sure to monitor any role assignment limits in Azure, as you may hit constraints if you have many resources.\n- Testing: Test the Function/Logic App on a subset of resources to verify correct functionality before deploying to production.\n\nThis approach offers dynamic and scalable control over your resource access based on tags, bypassing the direct limitations of Azure Policy for RBAC assignment. [...] 4. Set up an Azure Function or Logic App that listens for Azure Resource Manager (ARM) events (like\n5. Assign the Reader Role:\n   \n   - Using the Azure Functions SDK or Logic App connectors, assign the Reader role programmatically by using the `roleAssignments` ARM API to add a role assignment to resources with the appropriate tags.\n6. Using the Azure Functions SDK or Logic App connectors, assign the\n7. Automate the Process:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure RBAC role assignment documentation Microsoft",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.341583,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 44, score 0.342"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://learn.microsoft.com/en-us/azure/microsoft-discovery/concept-role-assignments",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/microsoft-discovery/concept-role-assignments",
+   "title": "Role assignments in Microsoft Discovery | Microsoft Learn",
+   "snippet": "A role assignment is the mechanism by which access is granted or revoked in Azure. Each assignment binds a security principal (user, group, or service principal) to a role definition at a particular scope (subscription, resource group, or resource).\n\nExample: \"User Sarah Johnson has the Microsoft Discovery Platform Contributor (Preview) role assigned on the resource group `contoso-discovery-rg`.\"\n\nIn that example: [...] # Role assignments in Microsoft Discovery\n\nMicrosoft Discovery uses Azure role-based access control permissions to control who can access resources and what actions they can perform. This article explains the platform, project, and resource-specific Microsoft Discovery roles, the other Azure roles commonly required alongside them, and how to assign roles by using the Azure portal, Azure CLI, or Azure PowerShell.\n\n## Understanding role assignments [...] # Assign Platform Administrator role to a user at subscription scope az role assignment create \\ --assignee user@contoso.com \\ --role \"Microsoft Discovery Platform Administrator (Preview)\" \\ --scope \"/subscriptions/{subscription-id}\" # Assign Platform Contributor role to a user at resource group scope az role assignment create \\ --assignee user@contoso.com \\ --role \"Microsoft Discovery Platform Contributor (Preview)\" \\ --scope \"/subscriptions/{subscription-id}/resourceGroups/{rg-name}\" # Assign",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure RBAC role assignment documentation Microsoft",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40853685,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 44, score 0.409"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal",
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal",
+   "rank": 1,
+   "final_score": 0.6802,
+   "score_parts": {
+    "rerank": 0.2302,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+   "rank": 2,
+   "final_score": 0.673,
+   "score_parts": {
+    "rerank": 0.223,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://dev.to/himora22/a-beginners-look-into-azure-active-directory-microsoft-entra-id-and-roles-in-azure-with-a-simple-exercise-2k4c",
+   "url": "https://dev.to/himora22/a-beginners-look-into-azure-active-directory-microsoft-entra-id-and-roles-in-azure-with-a-simple-exercise-2k4c",
+   "rank": 3,
+   "final_score": 0.5397,
+   "score_parts": {
+    "rerank": 0.2297,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://nhimg.org/azure-rbac-beginners-guide",
+   "url": "https://nhimg.org/azure-rbac-beginners-guide",
+   "rank": 4,
+   "final_score": 0.5344,
+   "score_parts": {
+    "rerank": 0.2244,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://m365.fm/community/u/mirko-p/blog/built-in-roles-overview-for-azure-and-microsoft-entra-id",
+   "url": "https://www.m365.fm/community/u/mirko-p/blog/built-in-roles-overview-for-azure-and-microsoft-entra-id",
+   "rank": 5,
+   "final_score": 0.5326,
+   "score_parts": {
+    "rerank": 0.2226,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://cybersecjobs.com/azure-resource-roles-and-entra-directory-roles-what-to-practice",
+   "url": "https://cybersecjobs.com/azure-resource-roles-and-entra-directory-roles-what-to-practice",
+   "rank": 6,
+   "final_score": 0.5324,
+   "score_parts": {
+    "rerank": 0.2224,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.paloaltonetworks.com/content/techdocs/en_US/cloud-ngfw-azure/administration/manage-cloud-ngfw-for-azure-tenant/cloud-ngfw-for-azure-built-in-and-custom-roles",
+   "url": "https://docs.paloaltonetworks.com/content/techdocs/en_US/cloud-ngfw-azure/administration/manage-cloud-ngfw-for-azure-tenant/cloud-ngfw-for-azure-built-in-and-custom-roles",
+   "rank": 7,
+   "final_score": 0.5323,
+   "score_parts": {
+    "rerank": 0.2223,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://saumyasingh.hashnode.dev/azure-role-based-access-control-rbac-made-easy-for-beginners",
+   "url": "https://saumyasingh.hashnode.dev/azure-role-based-access-control-rbac-made-easy-for-beginners",
+   "rank": 8,
+   "final_score": 0.5268,
+   "score_parts": {
+    "rerank": 0.2168,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "objectives not covered: Assign built-in and custom Azure roles; Choose the scope of a role assignment (management group, subscription, resource group, resource); Tell Azure RBAC roles apart from Microsoft Entra roles"
+ ],
+ "retrieval_errors": []
+}

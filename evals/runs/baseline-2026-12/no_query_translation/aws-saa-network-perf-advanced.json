@@ -1,0 +1,768 @@
+{
+ "case": "aws-saa-network-perf-advanced",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "e540404c-414f-47ab-8758-dc1ef2cc2886",
+  "input": {
+   "certification_id": 1,
+   "certification_slug": "aws-saa-c03",
+   "certification_name": "AWS Certified Solutions Architect - Associate (SAA-C03)",
+   "exam_domain_id": 7,
+   "exam_domain_name": "Design high-performing and scalable network architectures",
+   "learning_objectives": [
+    "Choose between CloudFront and Global Accelerator for global performance",
+    "Connect VPCs at scale with peering, Transit Gateway and PrivateLink",
+    "Choose hybrid connectivity between Direct Connect and Site-to-Site VPN"
+   ],
+   "level": "advanced",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:13:47.125665Z",
+  "finished_at": "2026-12-03T05:13:57.262225Z",
+  "queries": [
+   {
+    "text": "AWS Certified Solutions Architect - Associate (SAA-C03) Design high-performing and scalable network architectures advanced deep dive",
+    "intent": "explained"
+   },
+   {
+    "text": "Design high-performing and scalable network architectures",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 20,
+   "after_rerank": 15,
+   "after_fetch": 5,
+   "after_extract": 5,
+   "after_near_dup": 3,
+   "after_judge": 1,
+   "selected": 1
+  },
+  "rejections": {
+   "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-vd": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-mock-exams": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.osbornetraining.org/product/aws-certified-solutions-architect-associate-saa-c03": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "https://www.udemy.com/course/aws-solutions-architect-associate-saa-c03-practice-exam-2023": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.udemy.com/course/aws-solutions-architect-associate-saa-c03-practice-exam": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://elandi.ai/exam-prep/aws-certified-solutions-architect-associate-saa-c03/2026": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "https://www.examlabs.com/certification/understanding-the-aws-certified-solutions-architect-associate-saa-c03": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A general SAA-C03 exam overview and career/study-strategy article from an exam-prep vendor; networking appears only briefly (a CloudFront bullet and one later section on peering/hybrid connectivity) without substantive comparison of CloudFront vs Global Accelerator, Transit Gateway/PrivateLink, or Direct Connect vs VPN. Generic, padded content too shallow for an advanced learner."
+   },
+   "https://www.oreilly.com/videos/aws-certified-solutions/9780138057374": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-exams": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-2024": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://aws.amazon.com/blogs/networking-and-content-delivery/build-resilient-and-scalable-multicloud-connectivity-architectures-with-aws-interconnect-multicloud": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.494"
+   },
+   "https://aws.amazon.com/blogs/apn/building-a-secure-and-scalable-enterprise-landing-zone-on-aws-with-dxc-multi-account-strategy": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.326"
+   },
+   "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.548"
+   },
+   "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html?ans=sec&amp%3Bsec=prep": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.547"
+   },
+   "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is the official SAA-C03 exam guide listing for Domain 3. Task 3.4 names CloudFront, Global Accelerator, VPN, Direct Connect and PrivateLink only as knowledge areas, with no explanation or comparisons. It is useful for scoping study but teaches none of the objectives."
+   },
+   "https://docs.aws.amazon.com/id_id/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html"
+   },
+   "https://docs.aws.amazon.com/de_de/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html"
+   },
+   "https://aws.amazon.com/what-is/network-topology": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.433"
+   },
+   "https://docs.aws.amazon.com/pdfs/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.pdf": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   }
+  },
+  "selected_urls": [
+   "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/transit-gateway.html"
+  ],
+  "unmet_constraints": [
+   "need 1 more docs or text",
+   "need 1 more interactive",
+   "need 4 more resources (minimum 5)",
+   "objectives not covered: Choose between CloudFront and Global Accelerator for global performance; Choose hybrid connectivity between Direct Connect and Site-to-Site VPN"
+  ],
+  "llm_input_tokens": 12958,
+  "llm_output_tokens": 561,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.0514426,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-vd",
+   "url_canonical": "https://udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-vd",
+   "title": "AWS Certified Solutions Architect Associate (SAA-C03)",
+   "snippet": "Title: AWS Certified Solutions Architect Associate (SAA-C03)\nTurn what you know into an opportunity and reach millions around the world. AWS Certified Solutions Architect Associate (SAA-C03). 3.   AWS Certified Solutions Architect - Associate. Prepare for your AWS Certified Solutions Architect Associate (SAA-C03) 2026 Exam 325 high-quality practice test question. *   Exam readiness for an upcoming AWS SAA-C03. *   Apply principles to design scalable and loosely coupled architectures. *   Determine and implement high-performing storage, compute, and network solutions. *   Design cost-optimized solutions for storage, compute, and databases. *   Demonstrate the ability to design secure access to AWS resources. ## Included in This Course. ### Practice Tests. *   AWS Certified Solutions Architect Associate (SAA-C03) Set 1 65 questions. Unlock success in your AWS Certified Solutions Architect Associate SAA-C03 2026 exam with our meticulously crafted practice tests. Elevate your confidence with 5 tests, each comprising 65 verified questions, covering the comprehensive syllabus. 1.   **Design Secure Architectures (30%):**. *   Secure access to AWS resources. 2.   **Design Resilient Architectures (26%):**. *   Scalable and loosely coupled architectures. 3.   **Design High-Performing Architectures (24%):**. *   High-performing and scalable storage solutions. *   High-performing database and network architectures. 4.   **Design Cost-Optimized Architectures (20%):**. *   Cost-optimized storage, compute, database solutions. *   Those aiming for 100% success in AWS Solutions Architect Associate SAA-C03. *   Individuals testing or enhancing their knowledge in AWS Solutions Architect Associate SAA-C03. *   Anyone preparing for AWS Certified Solutions Architect Associate SAA-C03. *   Aspiring individuals looking to ace the Amazon AWS Certified Solutions Architect - Associate SAA-C03 Exam. *   Students seeking career and salary advancement through AWS certification. *   Expertly curated content for AWS Solutions Architect Associate SAA-C03. *   Career and income advancement opportunities with AWS certification. *   Subtle, effective preparation for the AWS Certified Solutions Architect Associate SAA-C03 exam. Prepare with confidence, excel in your exam, and advance your career with our thoughtfully designed AWS Solutions Architect Associate SAA-C03 practice tests. Embark on your certification journey with our comprehensive course and elevate your AWS expertise. ## Who this course is for:. *   This course is designed for aspiring AWS Solutions Architect Associate SAA-C03 exam candidates, IT professionals, developers, engineers, and cloud enthusiasts seeking to enhance their AWS architecture skills and secure certification for career advancement.",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design high-performing and scalable network architectures advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.8302782,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-mock-exams",
+   "url_canonical": "https://udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-mock-exams",
+   "title": "AWS Solutions Architect Associate SAA-C03 Mock Exams 2026",
+   "snippet": "Title: AWS Solutions Architect Associate SAA-C03 Mock Exams 2026\n# AWS Solutions Architect Associate SAA-C03 Mock Exams 2026. ## What you'll learn. ## Explore related topics. ## Included in This Course. ### Practice Tests. ## Description. Unlock your success on the **AWS Certified Solutions Architect Associate SAA-C03 Mock Exams 2026** exam with the ultimate preparation tool. Whether you are a cloud professional looking to validate your architecture credentials or a newcomer entering the world of cloud computing, these practice exams are designed to mirror the exact difficulty, structure, and pacing of the actual AWS test. With **6 Full-Length Practice Exams**, you won't just memorize answers\u2014you will master the underlying architectural and operational principles required to pass on your first attempt. **Target the Exact Exam Structure**. This course is meticulously mapped directly to the official AWS exam blueprint across all four critical domains, ensuring zero surprises on test day:. **Content Domain 1: Design Secure Architectures (30% of scored content)** \u2013 Master secure access to AWS resources, secure workloads and applications, and data security controls. **Content Domain 2: Design Resilient Architectures (26% of scored content)** \u2013 Understand highly available and/or fault-tolerant architectures, disaster recovery strategies, and scalable design. **Content Domain 3: Design High-Performing Architectures (24% of scored content)** \u2013 Deep dive into high-performing and scalable storage, compute, networking, and database solutions. **Content Domain 4: Design Cost-Optimized Architectures (20% of scored content)** \u2013 Learn to navigate cost-effective storage, compute, databases, and network architectures without sacrificing performance. **What Makes This Course Different?**. **Comprehensive Explanations:** Every single question includes a detailed breakdown of why the correct answer is right and why the distractors are wrong. **Up-to-Date for 2026:** Fully updated to include the latest AWS services, features, and architectural best practices reflecting current exam standards. By completing all six practice exams in this course, you\u2019ll build a deep, confident understanding of the AWS ecosystem, sharpen your situational troubleshooting skills under real test conditions, and drastically reduce test anxiety. Take control of your cloud career. Enroll today and clear the **AWS Certified Solutions Architect Associate SAA-C03 Mock Exams 2026** with flying colors! ## Who this course is for:.",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design high-performing and scalable network architectures advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6836946,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://www.osbornetraining.org/product/aws-certified-solutions-architect-associate-saa-c03",
+   "url_canonical": "https://osbornetraining.org/product/aws-certified-solutions-architect-associate-saa-c03",
+   "title": "AWS Certified Solutions Architect \u2013 Associate (SAA-C03) | Osborne Training",
+   "snippet": "Title: AWS Certified Solutions Architect \u2013 Associate (SAA-C03) | Osborne Training\nAWS Certified Solutions Architect \u2013 Associate (SAA-C03) | Osborne Training. # AWS Certified Solutions Architect \u2013 Associate (SAA-C03). AWS Certified Solutions Architect \u2013 Associate course. # AWS Certified Solutions Architect \u2013 Associate (SAA-C03). This complete prep package ensures you gain both **practical cloud architecture skills** and **confidence to pass the AWS Solutions Architect \u2013 Associate exam**. | \u00a3116.35 | 1st May 2026 1:00 am |. | \u00a367.13 | 1st May 2026 1:00 am |. The **AWS Certified Solutions Architect \u2013 Associate (SAA-C03)** course helps you build the essential knowledge and practical skills needed to design secure, resilient, high-performing, and cost-optimized solutions on the AWS Cloud. This self-paced training blends expert-led lessons with hands-on exercises, real-world scenarios, quizzes, and exam prep content to thoroughly cover the latest AWS SAA-C03 exam objectives. By completing this course, you\u2019ll understand how to architect and deploy scalable applications using core AWS services, apply best practices from the AWS Well-Architected Framework, and confidently prepare for the AWS Certified Solutions Architect \u2013 Associate certification. Anyone preparing for the **AWS Certified Solutions Architect \u2013 Associate (SAA-C03)** exam. Design **secure, resilient, and cost-efficient AWS solutions** for real use cases. Confidently prepare for and take the **AWS Solutions Architect \u2013 Associate exam**. **Lesson 1: Understanding the Foundations of AWS Architecture (1 hour and 48 minutes)**. **Lesson 2: The AWS Well-Architected Framework (36 minutes)**. **Lesson 3: Designing Secure Access to AWS Resources (1 hour and 24 minutes)**. **Lesson 7: Designing Highly Available and Fault-Tolerant Architecture (1 hour and 24 minutes)**. **Lesson 8: High-Performing and Scalable Storage Solutions (1 hour and 24 minutes)**. **Lesson 9: Designing High-Performing and Elastic Compute Solutions (1 hour)**. **Lesson 10: Determining High-Performing Database Solutions (1 hour and 12 minutes)**. **Lesson 11: High-Performing and Scalable Networking Architecture (1 hour and 24 minutes)**. **Lesson 12: Designing Cost-Optimized Storage Solutions (1 hour and 12 minutes)**. **Lesson 13: Designing Cost-Effective Compute Solutions (36 minutes)**. **Lesson 14: Designing Cost-Effective Database Solutions (36 minutes)**. **Lesson 15: Designing Cost-Effective Network Architectures (24 minutes)**. The **AWS Certified Solutions Architect \u2013 Associate (SAA-C03)** certification exam tests your ability to design secure, resilient, high-performance, and cost-effective architectures using AWS services. AWS Certified Solutions Architect \u2013 Associate course.",
+   "domain": "osbornetraining.org",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design high-performing and scalable network architectures advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7559439,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://www.udemy.com/course/aws-solutions-architect-associate-saa-c03-practice-exam-2023",
+   "url_canonical": "https://udemy.com/course/aws-solutions-architect-associate-saa-c03-practice-exam-2023",
+   "title": "AWS Solutions Architect Associate SAA-C03 Practice Exam 2026",
+   "snippet": "C: Determine appropriate data security controls\n\nDomain 2: Design Resilient Architectures\n\nA: Design scalable and loosely coupled architectures.\n\nB: Design highly available and/or fault-tolerant architectures.\n\nDomain 3: Design High-Performing Architectures\n\nA: Determine high-performing and/or scalable storage solutions.\n\nB: Design high-performing and elastic compute solutions.\n\nC: Determine high-performing database solutions\n\nD: Determine high-performing and/or scalable network architectures [...] The exam details:\n\n\u00b7 \\Maximum Number of Questions 65\n\n\u00b7 \\Questions, either multiple choice or multiple response\n\n\u00b7 \\130 Minutes\n\n\u00b7 \\Passing Score 70%\n\nModules:\n\nDomain % of Exam Domain\n\n1: Design Secure Architectures 30%\n\n2: Design Resilient Architectures 26%\n\n3: Design High-Performing Architectures 24%\n\n4: Design Cost-Optimized Architectures 20%\n\nTOTAL-100%\n\nDomain 1: Design Secure Architectures\n\nA: Design secure access to AWS resources.\n\nB: Design secure workloads and applications [...] E: Determine high-performing data ingestion and transformation solutions.\n\nDomain 4: Design Cost-Optimized Architectures\n\nA: Design cost-optimized storage solutions\n\nB: Design cost-optimized compute solutions.\n\nC: Design cost-optimized database solutions.\n\nD: Design cost-optimized network architectures.\n\nWho this course is for:\n\n\u00b7 Want to 100 % AWS Solutions Architect Associate SAA-C03? Do this course!",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design high-performing and scalable network architectures advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6907474,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://www.udemy.com/course/aws-solutions-architect-associate-saa-c03-practice-exam",
+   "url_canonical": "https://udemy.com/course/aws-solutions-architect-associate-saa-c03-practice-exam",
+   "title": "AWS Solutions Architect Associate SAA-C03 Practice Exam 2026",
+   "snippet": "Title: AWS Solutions Architect Associate SAA-C03 Practice Exam 2026\nAWS Solutions Architect Associate SAA-C03 Practice Exam 2026. Master AWS architecture design, cost optimization, security & exam strategies with 1020 realistic exam questions. ## **Prepare for your certification with this course.**. AWS Certified Solutions Architect \u2013 Associate. * Master AWS security best practices including IAM policies, encryption, VPCs, and security groups to design secure access and protect workloads on AWS. * Apply high-performing solutions for data storage, compute, databases, and network architectures using services like S3, RDS, DynamoDB, CloudFront, and Lambda. **Ace Your AWS Certified Solutions Architect \u2013 Associate (SAA-C03) Exam with Confidence**. Prepare to pass your AWS Solutions Architect Associate certification exam on your first attempt with this comprehensive practice exam course featuring **6 full-length practice tests and 1020 expertly crafted questions**. Designed to mirror the real SAA-C03 exam format, difficulty level, and timing, this course gives you the realistic preparation you need to succeed. Each practice question is meticulously crafted to test your knowledge of essential AWS services including Amazon EC2, VPC, S3, RDS, Lambda, and more. This course thoroughly covers every exam objective you'll encounter: designing secure architectures and workloads, implementing highly available and fault-tolerant systems, creating scalable and loosely coupled architectures, determining high-performing storage and database solutions, designing elastic compute and network architectures, implementing data ingestion and transformation solutions, and optimizing costs across storage, compute, database, and network resources. By the end of this course, you'll not only feel exam-ready but also gain the practical confidence to design well-architected cloud solutions in your day-to-day operations. Whether you're a cloud engineer, DevOps professional, solutions architect, or IT administrator looking to validate your AWS expertise, this course is your perfect companion for certification success. Join thousands of successful students and start your journey toward becoming an AWS Certified Solutions Architect today! ## Who this course is for:. * IT professionals and cloud engineers preparing for the AWS Certified Solutions Architect - Associate (SAA-C03) certification exam. ### AWS Solutions Architect Associate (SAA-C03) Exam Prep Course. ### Practice Test AWS Solutions Architect Associate SAA C03. ### The Ultimate AWS Certified Solutions Architect - Associate. ### AWS Solutions Architect Associate SAA-C03. ### AWS Certified Solutions Architect Associate 2026 \u2013 SAA-C03. ### Master AWS Certified Solutions Architect Professional.",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design high-performing and scalable network architectures advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.73868835,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://elandi.ai/exam-prep/aws-certified-solutions-architect-associate-saa-c03/2026",
+   "url_canonical": "https://elandi.ai/exam-prep/aws-certified-solutions-architect-associate-saa-c03/2026",
+   "title": "AWS Certified Solutions Architect \u2013 Associate (SAA-C03) Exam Prep | Elandi",
+   "snippet": "Title: AWS Certified Solutions Architect \u2013 Associate (SAA-C03) Exam Prep | Elandi\n# AWS Certified Solutions Architect \u2013 Associate (SAA-C03). Helpful information and relevant policies for AWS Certification candidates regarding test day procedures, including check-in steps, ID requirements, testing rules, and exam functionality. Start my AWS Certified Solutions Architect \u2013 Associate (SAA-C03) plan. Know what AWS Certified Solutions Architect \u2013 Associate (SAA-C03) asks on the day. Select one option from a collection of options. Select all options that apply from a collection of options. ## What AWS Certified Solutions Architect \u2013 Associate (SAA-C03) covers. Every exam domain \u2014 so practice maps to what the exam actually weights. ### Design Secure Architectures. Covers designing secure access to AWS resources, secure workloads and applications, and appropriate data security controls. ### Design Resilient Architectures. Covers designing scalable and loosely coupled architectures, and highly available and/or fault-tolerant architectures. ### Design High-Performing Architectures. Covers high-performing storage, compute, database, network architectures, and data ingestion and transformation solutions. ### Design Cost-Optimized Architectures. Covers cost-optimized storage, compute, database, and network architectures. ## Inside the AWS Certified Solutions Architect \u2013 Associate (SAA-C03) plan. ### Designing Secure Architectures: Identity and Access. Master IAM policies, roles, federation, and resource-based access controls that underpin secure AWS architectures, the highest-weighted exam domain. Scenario Practice: Access Control Design. ### Designing Secure Architectures: Data and Network Protection. Apply encryption, key management, and network-layer security controls (NACLs, security groups, WAF, Shield) to protect data at rest and in transit. Scenario Practice: Secure Data and Network Design. ### Designing Resilient Architectures: High Availability Patterns. Design fault-tolerant, highly available architectures using Multi-AZ deployments, Auto Scaling, load balancing, and DNS failover. Multi-AZ Subnet and VPC Design for Resilience. Scenario Practice: High Availability and DR Design. ### Designing Resilient Architectures: Decoupling and Loose Coupling. Scenario Practice: Decoupled and Fault-Tolerant Design. ### Designing High-Performing Architectures: Compute and Storage. Select and optimize EC2 instance types, storage options, and caching layers for performance-sensitive workloads. Scenario Practice: Performance-Optimized Compute and Storage. ### Designing High-Performing Architectures: Database and Network. Select performant database services and design networking (VPC, load balancers, DirectConnect, Global Accelerator) for scale. Scenario Practice: Database and Network Performance Design. Scenario Practice: VPC Design Problems. Start preparing for AWS Certified Solutions Architect \u2013 Associate (SAA-C03) for free today.",
+   "domain": "elandi.ai",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design high-performing and scalable network architectures advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7969415,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://www.examlabs.com/certification/understanding-the-aws-certified-solutions-architect-associate-saa-c03",
+   "url_canonical": "https://examlabs.com/certification/understanding-the-aws-certified-solutions-architect-associate-saa-c03",
+   "title": "Understanding the AWS Certified Solutions Architect \u2013 Associate (SAA-C03) - ExamLabs",
+   "snippet": "Understanding the AWS Certified Solutions Architect \u2013 Associate (SAA-C03). Among the plethora of certifications offered in the cloud ecosystem, the AWS Certified Solutions Architect \u2013 Associate (SAA-C03) remains one of the most sought-after credentials for cloud professionals. Designed for individuals who perform a solutions architect role, this certification validates the ability to design resilient, high-performing, secure, and cost-optimized architectures on AWS. Among these, the AWS Certified Solutions Architect \u2013 Associate serves as a gateway to advanced roles and a crucial stepping stone for engineers aiming to establish authority in cloud design and infrastructure. The SAA-C03 exam is intended for individuals with at least one year of hands-on experience designing distributed systems on AWS. The AWS Certified Solutions Architect \u2013 Associate (SAA-C03) exam consists of 65 questions, with a time limit of 130 minutes. To succeed in the SAA-C03 exam, familiarity with a core set of AWS services is essential. Several misconceptions circulate about the AWS Certified Solutions Architect \u2013 Associate exam. The AWS Certified Solutions Architect \u2013 Associate (SAA-C03) is more than just a credential; it is a testament to your ability to design scalable, secure, and cost-efficient systems in the cloud. ## **Deep Dive into AWS Architectures and Real-World Design Strategies for the SAA-C03 Exam**. As we progress further into the intricacies of the AWS Certified Solutions Architect \u2013 Associate (SAA-C03) certification, Part 2 of our series pivots from theoretical foundations to real-world architectural patterns and problem-solving scenarios. Security is integral to every AWS architecture and appears prominently on the SAA-C03 exam. * Control routing using VPC route tables and Network ACLs. Hybrid architecture questions are common in the exam and test your understanding of AWS\u2019s ability to integrate seamlessly with legacy systems. The AWS Certified Solutions Architect \u2013 Associate (SAA-C03) is not an exam you pass by accident. 1. 7 Expert Tips to Pass the AWS Certified Solutions Architect Associate (SAA-C03) Exam Exam\"). 2. AWS Solutions Architect Associate: Choosing Between SAA-C02 and SAA-C03 Exams. 5. How I Successfully Passed the AWS Solutions Architect Associate Exam (SAA-C03)\"). 6. How to Prepare for the AWS Certified Solutions Architect \u2013 Associate Exam. 7. New AWS Certified Solutions Architect Associate Beta Exam Announced.",
+   "domain": "examlabs.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design high-performing and scalable network architectures advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 4644,
+   "rerank_score": 0.81204927,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A general SAA-C03 exam overview and career/study-strategy article from an exam-prep vendor; networking appears only briefly (a CloudFront bullet and one later section on peering/hybrid connectivity) without substantive comparison of CloudFront vs Global Accelerator, Transit Gateway/PrivateLink, or Direct Connect vs VPN. Generic, padded content too shallow for an advanced learner."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A general SAA-C03 exam overview and career/study-strategy article from an exam-prep vendor; networking appears only briefly (a CloudFront bullet and one later section on peering/hybrid connectivity) without substantive comparison of CloudFront vs Global Accelerator, Transit Gateway/PrivateLink, or Direct Connect vs VPN. Generic, padded content too shallow for an advanced learner."
+   },
+   "reached": "vetted",
+   "outline": [
+    "The Evolution of AWS and Its Certification Portfolio",
+    "Who Should Consider the SAA-C03 Certification?",
+    "An Overview of the SAA-C03 Exam Structure",
+    "Domain 1: Design Secure Architectures",
+    "Domain 2: Design Resilient Architectures",
+    "Domain 3: Design High-Performing Architectures",
+    "Domain 4: Design Cost-Optimized Architectures",
+    "Key AWS Services to Master for SAA-C03",
+    "The Role of the Well-Architected Framework",
+    "Prerequisites and Ideal Skill Set",
+    "Common Myths About the SAA-C03 Exam",
+    "Choosing the Right Study Resources",
+    "Building the Foundation",
+    "Deep Dive into AWS Architectures and Real-World Design Strategies for the SAA-C03 Exam",
+    "Architectural Thinking: The Bedrock of the SAA-C03 Certification",
+    "Scenario-Based Design: A Core Feature of the Exam",
+    "Designing for High Availability and Fault Tolerance",
+    "Scenario: Multi-AZ Web Application",
+    "Building Secure Applications: Identity, Access, and Data Protection",
+    "Scenario: Secure Access to S3 Buckets",
+    "Optimizing for Performance: Compute, Storage, and Network Design",
+    "Scenario: High Throughput, Low Latency Data Processing",
+    "Storage Decisions: Choosing the Right Tool for the Job",
+    "Scenario: Application Logs Storage with Occasional Access",
+    "Cost Optimization Strategies: Pay for What You Use",
+    "Scenario: Dev/Test Environment",
+    "Networking and VPC Design: Segmentation, Peering, and Hybrid Connectivity",
+    "Scenario: Connecting On-Premises Infrastructure to AWS",
+    "Databases: Choosing the Appropriate Engine and Design Model",
+    "Scenario: User Profile Management for a Mobile App"
+   ],
+   "excerpt": "The cloud landscape is no longer the frontier of futuristic thinking-it is the bedrock of modern digital architecture. Among the plethora of certifications offered in the cloud ecosystem, the Amazon AWS Certified Solutions Architect \u2013 Associate (SAA-C03) remains one of the most sought-after credentials for cloud professionals. Designed for individuals who perform a solutions architect role, this certification validates the ability to design resilient, high-performing, secure, and cost-optimized architectures on AWS. This first part of the three-part series will explore the origins of the certification, its relevance in today\u2019s industry, the structure of the SAA-C03 exam, and the foundational concepts you need to internalize before diving into deep technical preparation. The Evolution of AWS and Its Certification Portfolio Amazon Web Services (AWS) emerged in the mid-2000s as a subsidiary of Amazon.com, initially offering storage and compute services. Since then, it has grown into a comprehensive platform comprising over 200 fully featured services. As businesses migrated en masse to the cloud, the demand for skilled professionals capable of architecting and managing AWS solutions surged dramatically. In response to this demand, AWS launched a certification pathway that spans foundational, associate, professional, and specialty levels. Among these, the AWS Certified Solutions Architect \u2013 Associate serves as a gateway to advanced roles and a crucial stepping stone for engineers aiming to establish authority in cloud design and infrastructure. Who Should Consider the SAA-C03 Certification? The SAA-C03 exam is intended for individuals with at least one year of hands-on experience designing distributed systems on AWS."
+  },
+  {
+   "index": 7,
+   "url": "https://www.oreilly.com/videos/aws-certified-solutions/9780138057374",
+   "url_canonical": "https://oreilly.com/videos/aws-certified-solutions/9780138057374",
+   "title": "AWS Certified Solutions Architect Associate (SAA-C03) [Video]",
+   "snippet": "# AWS Certified Solutions Architect Associate (SAA-C03). 8 Hours of Video Instruction and Test-Taking Strategies for the Topics Covered by the AWS Certified Solutions Architect--Associate Exam. *AWS Certified Solutions Architect Associate (SAA-C03) Complete Video Course* will give you the edge to take the SAA-C03 exam. Chad Smith, best-selling author and trainer, has built this course so you can easily understand the objectives in the exam while also learning how to apply this knowledge in the workplace. The SAA-C03 exam focuses on the Well-Architected Framework and this course provides a deep dive into each pillar so you can fully understand the theory and practice of being an AWS Solutions Architect. You\u2019ll begin with an overview of the exam and best question strategies, before moving on to how to understand how to design secure, resilient, high-performing, and design-cost optimized architectures. By the end of the course, you will have a solid understanding of the AWS Well-Architected Framework, AWS networking, security services, and the AWS global infrastructure. This comprehensive video course acts as a complete study solution. Sign up for live training on hands-on AWS training with Chad Smith:. AWS Certified Solutions Architect Associate (SAA-C03) Crash Course. * Module 2: Design Secure Architectures. * Module 3: Design Resilient Architectures. * Module 4: Design High-Performing Architectures. * Module 5: Design Cost-Optimized Architectures. Chad is a Certified Architect for both Amazon Web Services and Google Cloud Platform. * Use architectural patterns to design resilient, highly available, and decoupled infrastructures. * Pass the AWS Certified Solutions Architecture Associate SAA-C03 exam. * Strong understanding of the AWS ecosystem and infrastructure architecture. * Anyone studying for the exam as well as AWS Architects. These professional and personal technology videos feature world-leading author instructors published by your trusted technology brands: Addison-Wesley, Cisco Press, Pearson IT Certification, Sams, and Que Topics include: IT Certification, Network Security, Cisco Technology, Programming, Web Development, Mobile Development, and more. ### AWS Certified Solutions Architect Associate (SAA-C03)Mike Meyers, Tom Carpenter. ### AWS Certified Solutions Architect - Professional (SAP-C02)Chad Smith. ### AWS Certified Developer - Associate (DVA-C02)Nick Garner. ### AWS Certified Solutions Architect - Associate (SAA-C03) Cert Guide, 2nd EditionMark Wilkins.",
+   "domain": "oreilly.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design high-performing and scalable network architectures advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.72675586,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-exams",
+   "url_canonical": "https://udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-exams",
+   "title": "AWS Certified Solutions Architect Associate SAA-C03 Exams",
+   "snippet": "Title: AWS Certified Solutions Architect Associate SAA-C03 Exams\n# AWS Certified Solutions Architect Associate SAA-C03 Exams. ### Practice Tests. Want to maximize your chances of passing your **AWS Certified Architect Associate** exam the first time? Then these popular **AWS Architect Associate practice exams** are for you! These 6 sets of **AWS practice tests** (5 with 65. practice questions each, the last one contain 250 questions) reflect the difficulty of the Amazon Web Services exam questions and are the most similar to the real AWS certification exam experienceavailable on Udemy With this AWS Certification practice exam course, you'll know when you are ready to take your **AWS Certified Architect certification** exam. Each practice exam has the same format, style, time limit, and passing score as the real AWS exam (130 min to answer 65 questions). All questions are unique and conform to the latest AWS SAA-C03 exam blueprint. If you want easy to pass questions, then these practice tests are not for you! Our students love these high-quality practice tests because they simulate the actual certification exam and help them understand the AWS concepts. Our practice tests will prepare you thoroughly for the real exam so that you get to pass your exam the first time with confidence. **AWS SAA-C03 (AWS Certified Architect Associate** **) practice exams**. **The questions are as per the SAA-C03 exam syllabus** of the official documentation. There are 6 Full-Length Practice tests (390+ unique and high-quality questions) for the **AWS Certified Architect Associate**  **exam**. **100% Exam Coverage -** Tests are updated regularly to keep them up to date with the current syllabus. Tests represent a summary of the real-time experience in the AWS cloud & other cloud providers (Azure, Google). **Domain 1: Design Resilient Architectures 30%**. **Domain 2: Design High-Performing Architectures 28%**. **Domain 3: Design Secure Applications and Architectures 24%**. **Domain 4: Design Cost-Optimized Architectures 18%**. Identify elastic and scalable compute solutions for a workload. Select high-performing and scalable storage solutions for a workload. Select high-performing networking solutions for a workload. Choose high-performing database solutions for a workload. Design secure access to AWS resources. Identify cost-effective storage solutions. Identify cost-effective compute and database services. Design cost-optimized network architectures.",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design high-performing and scalable network architectures advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.78294516,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-2024",
+   "url_canonical": "https://udemy.com/course/aws-certified-solutions-architect-associate-saa-c03-2024",
+   "title": "AWS Certified Solutions Architect - Associate SAA-C03 2024",
+   "snippet": "Title: AWS Certified Solutions Architect - Associate SAA-C03 2024\nTurn what you know into an opportunity and reach millions around the world. AWS Certified Solutions Architect - Associate SAA-C03 2024. AWS Certified Solutions Architect - Associate SAA-C03 2024: Mastering the Essentials. ## **Prepare for your certification with this course.**. AWS Certified Solutions Architect \u2013 Associate. Issued by Amazon Web Services Training and Certification. * Understand AWS Core Services: Gain comprehensive knowledge of AWS core services such as EC2, S3, VPC, and IAM, including how to set up, configure, and effective. * Design Resilient Architectures: Learn to design resilient and scalable systems on AWS. * Define Performant Architectures: Develop skills to create cost-effective, high-performing solutions on AWS. Learn how to optimize the use of AWS services to imp. Elevate your expertise in cloud architecture with our in-depth course, tailored for the AWS Certified Solutions Architect - Associate SAA-C03 2024 exam. This detailed program is designed to provide aspiring and experienced cloud professionals with the knowledge needed to excel in designing scalable, reliable, and efficient solutions using Amazon Web Services. Through this course, you will dive deep into AWS core services, best practices, and the latest architectural guidelines recommended by AWS. Starting with the basics of cloud computing, the course will guide you through essential AWS services such as EC2, S3, RDS, VPC, Route 53, and many more. You will learn how to design fault-tolerant architectures that align with business objectives and regulatory requirements. Key topics such as data security, network design, elasticity and scalability, and cost optimization will be thoroughly covered. The course includes hands-on labs, real-world scenarios, and quizzes to reinforce learning and prepare you for practical application. By the end of the course, you will not only be prepared to pass the AWS certification exam but will also possess the skills necessary to design and deploy robust applications on AWS. Designed by AWS certified professionals, this course combines up-to-date content with interactive learning tools to help you succeed in your goal to become an AWS Certified Solutions Architect - Associate. Whether you are looking to boost your career, help your organization transition to the cloud, or simply improve your understanding of AWS cloud architecture, this course is your pathway to achieving those objectives.",
+   "domain": "udemy.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design high-performing and scalable network architectures advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7327644,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/build-resilient-and-scalable-multicloud-connectivity-architectures-with-aws-interconnect-multicloud",
+   "url_canonical": "https://aws.amazon.com/blogs/networking-and-content-delivery/build-resilient-and-scalable-multicloud-connectivity-architectures-with-aws-interconnect-multicloud",
+   "title": "Build resilient and scalable multicloud connectivity architectures with AWS Interconnect \u2013 multicloud | Networking & Content Delivery",
+   "snippet": "This architecture is suited for global enterprises requiring high availability, performance, and operational flexibility for multicloud connectivity across multiple geographic regions. Use this pattern for workloads distributed across multiple AWS and Google Cloud regions that require optimized routing based on geographic proximity with comprehensive failover capabilities. Consider this architecture when implementing different routing policies, bandwidth allocations, or traffic engineering [...] Enterprises are building distributed applications that span multiple cloud environments to optimize for resilience, data locality, and specialized services communication. These architectures require consistent, private, and high-performance network connectivity between clouds without exposing traffic to the public internet. Amazon Web Services (AWS) announced AWS Interconnect \u2013 multicloud, a new capability that enables private, managed Layer 3 connectivity between AWS and other Cloud Service [...] AWS Interconnect \u2013 multicloud extends the power of AWS Direct Connect to multicloud architectures, enabling private, elastic, and high-performance connectivity between AWS and Google Cloud Platform. By removing the complexity of physical provisioning and introducing API-driven control, Interconnect \u2013 multicloud unifies hybrid and multicloud networking into a single, simplified experience. Whether you operate a single Amazon VPC, aggregate connectivity regionally with AWS Transit Gateway, or",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design high-performing and scalable network architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49436116,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.494"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://aws.amazon.com/blogs/apn/building-a-secure-and-scalable-enterprise-landing-zone-on-aws-with-dxc-multi-account-strategy",
+   "url_canonical": "https://aws.amazon.com/blogs/apn/building-a-secure-and-scalable-enterprise-landing-zone-on-aws-with-dxc-multi-account-strategy",
+   "title": "Building a Secure and Scalable Enterprise Landing Zone on AWS with DXC\u2019s Multi-Account Strategy | AWS Partner Network (APN) Blog",
+   "snippet": "These design decisions will help you create a secure, scalable, and well-performing network architecture on AWS. Design decisions are based on the guiding principles with a landing zone, which is a well-architected, multi-account AWS environment that\u2019s scalable and secure as base, and other principles depicted in the following diagram.\n\nDXC-Multi-Account-Strategy-3\n\nFigure 3 \u2013 Architectural guiding principles. [...] Separating management VPCs per region is a common practice in AWS architecture for several reasons, including regional resilience, reduced network latency, and compliance, as well as data sovereignty, network segmentation and isolation, scalability and performance, and localized resource access.\n\nDXC-Multi-Account-Strategy-6\n\nFigure 7 \u2013 Multi-region deployment.\n\n## Network Baseline [...] When designing your infrastructure on AWS, there are several important decisions to consider to ensure optimal performance, security, and cost-effectiveness. Here are some key design decisions to keep in mind:\n\n- Choosing the right AWS region\n- Architecting for high availability\n- Security and access control\n- Scalability and elasticity\n- Data storage and database selection\n- Network design and connectivity\n- Cost optimization\n- Monitoring and logging\n\n## Solution Design Approach",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design high-performing and scalable network architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32553178,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.326"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html",
+   "title": "Building a Scalable and Secure Multi-VPC AWS Network Infrastructure - Building a Scalable and Secure Multi-VPC AWS Network Infrastructure",
+   "snippet": "This whitepaper describes best practices for creating scalable and secure network\narchitectures in a large network using AWS services such as Amazon Virtual Private Cloud (Amazon VPC), AWS Transit Gateway, AWS PrivateLink, Direct Connect, Gateway Load Balancer,\nAWS Network Firewall, and Amazon Route 53. It demonstrates solutions for\nmanaging growing infrastructure\u2014ensuring scalability, high availability, and security while\nkeeping overhead costs low.\n\n## Introduction [...] Key considerations:\n\nPlan your IP addressing scheme (both public and private IPs) up front and select\nan IP address management tool to allocate, manage, and track IP address usage\nacross all of your workloads.\n\nUse hierarchical and summarized IP addressing schemes.\n\nPlan for consistent IP assignment based on environment, AWS Region, organization, or business unit.\n\nDesignate distinct IP CIDRs (both IPv4 and IPv6) for on-premises and cloud networks. [...] The\nAWS\nWell-Architected Framework helps you understand the pros\nand cons of the decisions you make when building systems in the\ncloud. The six pillars of the Framework allow you to learn\narchitectural best practices for designing and operating reliable,\nsecure, efficient, cost-effective, and sustainable systems. Using\nthe\nAWS Well-Architected Tool, available at no charge in the\nAWS Management Console, you can review your workloads against",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design high-performing and scalable network architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.54753727,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.548"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html?ans=sec&amp%3Bsec=prep",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html?amp%3Bsec=prep&ans=sec",
+   "title": "Building a Scalable and Secure Multi-VPC AWS Network Infrastructure - Building a Scalable and Secure Multi-VPC AWS Network Infrastructure",
+   "snippet": "This whitepaper describes best practices for creating scalable and secure network architectures in a large network using AWS services such as Amazon Virtual Private Cloud (Amazon VPC), AWS Transit Gateway, AWS PrivateLink, Direct Connect, Gateway Load Balancer, AWS Network Firewall, and Amazon Route 53. It demonstrates solutions for managing growing infrastructure\u2014ensuring scalability, high availability, and security while keeping overhead costs low.\n\n## Introduction [...] The AWS Well-Architected Framework helps you understand the pros and cons of the decisions you make when building systems in the cloud. The six pillars of the Framework allow you to learn architectural best practices for designing and operating reliable, secure, efficient, cost-effective, and sustainable systems. Using the AWS Well-Architected Tool, available at no charge in the AWS Management Console, you can review your workloads against these best practices by answering a set of questions [...] - Plan your IP addressing scheme (both public and private IPs) up front and select an IP address management tool to allocate, manage, and track IP address usage across all of your workloads.\n- Use hierarchical and summarized IP addressing schemes.\n- Plan for consistent IP assignment based on environment, AWS Region, organization, or business unit.\n- Designate distinct IP CIDRs (both IPv4 and IPv6) for on-premises and cloud networks.\n- Proactively prevent and track overlapping IP CIDRs.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design high-performing and scalable network architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.54666615,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.547"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+   "url_canonical": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+   "title": "Content Domain 3: Design High-Performing Architectures - AWS Certified Solutions Architect - Associate",
+   "snippet": "Skills in:\n\n- Creating a network topology for various architectures (for example, global, hybrid, multi-tier)\n- Determining network configurations that can scale to accommodate future needs\n- Determining the appropriate placement of resources to meet business requirements\n- Selecting the appropriate load balancing strategy\n\n## Task 3.5: Determine high-performing data ingestion and transformation solutions\n\nKnowledge of: [...] - AWS compute services with appropriate use cases (for example, AWS Batch, Amazon EMR, AWS Fargate)\n- Distributed computing concepts supported by AWS global infrastructure and edge services\n- Queuing and messaging concepts (for example, publish/subscribe)\n- Scalability capabilities with appropriate use cases (for example, Amazon EC2 Auto Scaling, AWS Auto Scaling)\n- Serverless technologies and patterns (for example, AWS Lambda, Fargate) [...] Knowledge of:\n\n- Edge networking services with appropriate use cases (for example, Amazon CloudFront, AWS Global Accelerator)\n- How to design network architecture (for example, subnet tiers, routing, IP addressing)\n- Load balancing concepts (for example, Application Load Balancer \\[ALB])\n- Network connection options (for example, AWS VPN, AWS Direct Connect, AWS PrivateLink)\n\nSkills in:",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design high-performing and scalable network architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 636,
+   "rerank_score": 0.8325776,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is the official SAA-C03 exam guide listing for Domain 3. Task 3.4 names CloudFront, Global Accelerator, VPN, Direct Connect and PrivateLink only as knowledge areas, with no explanation or comparisons. It is useful for scoping study but teaches none of the objectives."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is the official SAA-C03 exam guide listing for Domain 3. Task 3.4 names CloudFront, Global Accelerator, VPN, Direct Connect and PrivateLink only as knowledge areas, with no explanation or comparisons. It is useful for scoping study but teaches none of the objectives."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Content Domain 3: Design High-Performing Architectures",
+    "Tasks",
+    "Task 3.1: Determine high-performing and/or scalable storage solutions",
+    "Task 3.2: Design high-performing and elastic compute solutions",
+    "Task 3.3: Determine high-performing database solutions",
+    "Task 3.4: Determine high-performing and/or scalable network architectures",
+    "Task 3.5: Determine high-performing data ingestion and transformation solutions"
+   ],
+   "excerpt": "Content Domain 3: Design High-Performing Architectures Tasks - Task 3.1: Determine high-performing and/or scalable storage solutions - Task 3.2: Design high-performing and elastic compute solutions - Task 3.3: Determine high-performing database solutions - Task 3.4: Determine high-performing and/or scalable network architectures - Task 3.5: Determine high-performing data ingestion and transformation solutions Task 3.1: Determine high-performing and/or scalable storage solutions Knowledge of: - Hybrid storage solutions to meet business requirements - Storage services with appropriate use cases (for example, Amazon S3, Amazon EFS, Amazon EBS) - Storage types with associated characteristics (for example, object, file, block) Skills in: - Determining storage services and configurations that meet performance demands - Determining storage services that can scale to accommodate future needs Task 3.2: Design high-performing and elastic compute solutions Knowledge of: - AWS compute services with appropriate use cases (for example, AWS Batch, Amazon EMR, AWS Fargate) - Distributed computing concepts supported by AWS global infrastructure and edge services - Queuing and messaging concepts (for example, publish/subscribe) - Scalability capabilities with appropriate use cases (for example, Amazon EC2 Auto Scaling, AWS Auto Scaling) - Serverless technologies and patterns (for example, AWS Lambda, Fargate) - The orchestration of containers (for example, Amazon ECS, Amazon EKS) Skills in: - Decoupling workloads so that components can scale independently - Identifying metrics and conditions to perform scaling actions - Selecting the appropriate compute options and features (for example, EC2 instance types) to meet business requirements - Selecting the appropriate resource type and size (for example, the amount"
+  },
+  {
+   "index": 15,
+   "url": "https://docs.aws.amazon.com/id_id/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+   "url_canonical": "https://docs.aws.amazon.com/id_id/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+   "title": "Content Domain 3: Design High-Performing Architectures - AWS Certified Solutions Architect - Associate",
+   "snippet": "Skills in:\n\n- Creating a network topology for various architectures (for example, global, hybrid, multi-tier)\n- Determining network configurations that can scale to accommodate future needs\n- Determining the appropriate placement of resources to meet business requirements\n- Selecting the appropriate load balancing strategy\n\n## Task 3.5: Determine high-performing data ingestion and transformation solutions\n\nKnowledge of: [...] - AWS compute services with appropriate use cases (for example, AWS Batch, Amazon EMR, AWS Fargate)\n- Distributed computing concepts supported by AWS global infrastructure and edge services\n- Queuing and messaging concepts (for example, publish/subscribe)\n- Scalability capabilities with appropriate use cases (for example, Amazon EC2 Auto Scaling, AWS Auto Scaling)\n- Serverless technologies and patterns (for example, AWS Lambda, Fargate) [...] Knowledge of:\n\n- Edge networking services with appropriate use cases (for example, Amazon CloudFront, AWS Global Accelerator)\n- How to design network architecture (for example, subnet tiers, routing, IP addressing)\n- Load balancing concepts (for example, Application Load Balancer \\[ALB])\n- Network connection options (for example, AWS VPN, AWS Direct Connect, AWS PrivateLink)\n\nSkills in:",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design high-performing and scalable network architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 636,
+   "rerank_score": 0.8325776,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Content Domain 3: Design High-Performing Architectures",
+    "Tasks",
+    "Task 3.1: Determine high-performing and/or scalable storage solutions",
+    "Task 3.2: Design high-performing and elastic compute solutions",
+    "Task 3.3: Determine high-performing database solutions",
+    "Task 3.4: Determine high-performing and/or scalable network architectures",
+    "Task 3.5: Determine high-performing data ingestion and transformation solutions"
+   ],
+   "excerpt": "Content Domain 3: Design High-Performing Architectures Tasks - Task 3.1: Determine high-performing and/or scalable storage solutions - Task 3.2: Design high-performing and elastic compute solutions - Task 3.3: Determine high-performing database solutions - Task 3.4: Determine high-performing and/or scalable network architectures - Task 3.5: Determine high-performing data ingestion and transformation solutions Task 3.1: Determine high-performing and/or scalable storage solutions Knowledge of: - Hybrid storage solutions to meet business requirements - Storage services with appropriate use cases (for example, Amazon S3, Amazon EFS, Amazon EBS) - Storage types with associated characteristics (for example, object, file, block) Skills in: - Determining storage services and configurations that meet performance demands - Determining storage services that can scale to accommodate future needs Task 3.2: Design high-performing and elastic compute solutions Knowledge of: - AWS compute services with appropriate use cases (for example, AWS Batch, Amazon EMR, AWS Fargate) - Distributed computing concepts supported by AWS global infrastructure and edge services - Queuing and messaging concepts (for example, publish/subscribe) - Scalability capabilities with appropriate use cases (for example, Amazon EC2 Auto Scaling, AWS Auto Scaling) - Serverless technologies and patterns (for example, AWS Lambda, Fargate) - The orchestration of containers (for example, Amazon ECS, Amazon EKS) Skills in: - Decoupling workloads so that components can scale independently - Identifying metrics and conditions to perform scaling actions - Selecting the appropriate compute options and features (for example, EC2 instance types) to meet business requirements - Selecting the appropriate resource type and size (for example, the amount"
+  },
+  {
+   "index": 16,
+   "url": "https://docs.aws.amazon.com/de_de/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+   "url_canonical": "https://docs.aws.amazon.com/de_de/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+   "title": "Content Domain 3: Design High-Performing Architectures - AWS Certified Solutions Architect - Associate",
+   "snippet": "Skills in:\n\n- Creating a network topology for various architectures (for example, global, hybrid, multi-tier)\n- Determining network configurations that can scale to accommodate future needs\n- Determining the appropriate placement of resources to meet business requirements\n- Selecting the appropriate load balancing strategy\n\n## Task 3.5: Determine high-performing data ingestion and transformation solutions\n\nKnowledge of: [...] - AWS compute services with appropriate use cases (for example, AWS Batch, Amazon EMR, AWS Fargate)\n- Distributed computing concepts supported by AWS global infrastructure and edge services\n- Queuing and messaging concepts (for example, publish/subscribe)\n- Scalability capabilities with appropriate use cases (for example, Amazon EC2 Auto Scaling, AWS Auto Scaling)\n- Serverless technologies and patterns (for example, AWS Lambda, Fargate) [...] Knowledge of:\n\n- Edge networking services with appropriate use cases (for example, Amazon CloudFront, AWS Global Accelerator)\n- How to design network architecture (for example, subnet tiers, routing, IP addressing)\n- Load balancing concepts (for example, Application Load Balancer \\[ALB])\n- Network connection options (for example, AWS VPN, AWS Direct Connect, AWS PrivateLink)\n\nSkills in:",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design high-performing and scalable network architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 636,
+   "rerank_score": 0.8325776,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Content Domain 3: Design High-Performing Architectures",
+    "Tasks",
+    "Task 3.1: Determine high-performing and/or scalable storage solutions",
+    "Task 3.2: Design high-performing and elastic compute solutions",
+    "Task 3.3: Determine high-performing database solutions",
+    "Task 3.4: Determine high-performing and/or scalable network architectures",
+    "Task 3.5: Determine high-performing data ingestion and transformation solutions"
+   ],
+   "excerpt": "Content Domain 3: Design High-Performing Architectures Tasks - Task 3.1: Determine high-performing and/or scalable storage solutions - Task 3.2: Design high-performing and elastic compute solutions - Task 3.3: Determine high-performing database solutions - Task 3.4: Determine high-performing and/or scalable network architectures - Task 3.5: Determine high-performing data ingestion and transformation solutions Task 3.1: Determine high-performing and/or scalable storage solutions Knowledge of: - Hybrid storage solutions to meet business requirements - Storage services with appropriate use cases (for example, Amazon S3, Amazon EFS, Amazon EBS) - Storage types with associated characteristics (for example, object, file, block) Skills in: - Determining storage services and configurations that meet performance demands - Determining storage services that can scale to accommodate future needs Task 3.2: Design high-performing and elastic compute solutions Knowledge of: - AWS compute services with appropriate use cases (for example, AWS Batch, Amazon EMR, AWS Fargate) - Distributed computing concepts supported by AWS global infrastructure and edge services - Queuing and messaging concepts (for example, publish/subscribe) - Scalability capabilities with appropriate use cases (for example, Amazon EC2 Auto Scaling, AWS Auto Scaling) - Serverless technologies and patterns (for example, AWS Lambda, Fargate) - The orchestration of containers (for example, Amazon ECS, Amazon EKS) Skills in: - Decoupling workloads so that components can scale independently - Identifying metrics and conditions to perform scaling actions - Selecting the appropriate compute options and features (for example, EC2 instance types) to meet business requirements - Selecting the appropriate resource type and size (for example, the amount"
+  },
+  {
+   "index": 17,
+   "url": "https://aws.amazon.com/what-is/network-topology",
+   "url_canonical": "https://aws.amazon.com/what-is/network-topology",
+   "title": "What is Network Topology? - Network Design Explained - AWS",
+   "snippet": "## What are the types of network topologies?\n\nYou can use various network topologies to build cost-effective, high-performance, and scalable network architectures. Here are some common network topology design patterns.\n\n### Point-to-point topology\n\nPoint-to-point topology connects two nodes with a single link. It is the simplest form of network topologies. Both nodes can exchange data without concerns of interference from other devices.\n\n### Bus topology [...] ### Bandwidth\n\nDetermine the bandwidth your devices currently use and the network capacity you will need as usage grows. Some applications, such as video streaming, might require a low-latency network and be less tolerant to traffic bottlenecks. In such cases, choose high-performance topologies such as a star or a mesh. Meanwhile, IoT systems that transmit smaller sensor data packets can use ring or bus topologies.\n\n### Location of resources [...] ## What are some network topology design considerations?\n\nWhen designing network topology, consider these factors to balance cost, performance, scalability, and security.\n\n### Bandwidth",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design high-performing and scalable network architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.43323857,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.433"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/transit-gateway.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/transit-gateway.html",
+   "title": "AWS Transit Gateway - Building a Scalable and Secure Multi-VPC AWS Network Infrastructure",
+   "snippet": "Transit Gateway also allows you to establish connectivity between SD-WAN infrastructure and AWS using Transit Gateway Connect. Use a Transit Gateway Connect attachment with Border Gateway Protocol (BGP) for dynamic routing and Generic Routing Encapsulation (GRE) tunnel protocol for high performance, delivering up to 20 Gbps total bandwidth per Connect attachment (up to four Transit Gateway Connect peers per Connect attachment). By using Transit Gateway Connect, you can integrate both [...] gateways are highly available by design; for redundancy, use a single gateway in each Region. However, there is a valid case for creating multiple gateways to limit miscon\ufb01guration blast radius, segregate control plane operations, and administrative ease-of-use. [...] Transit Gateway enables customers to connect thousands of VPCs. You can attach all your hybrid connectivity (VPN and Direct Connect connections) to a single gateway, consolidating and controlling your organization's entire AWS routing configuration in one place (refer to the following figure). Transit Gateway controls how traffic is routed among all the connected spoke networks using route tables. This hub-and-spoke model simplifies management and reduces operational costs because VPCs only",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design high-performing and scalable network architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 494,
+   "rerank_score": 0.61307496,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Connect VPCs at scale with peering, Transit Gateway and PrivateLink"
+    ],
+    "reason": "AWS whitepaper section explaining Transit Gateway's hub-and-spoke model, route table isolation, inter-Region peering, RAM sharing and Connect attachments. It is accurate and relevant to VPC connectivity at scale. It is short and does not compare Transit Gateway with VPC peering or PrivateLink in depth."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Transit Gateway"
+   ],
+   "excerpt": "AWS Transit Gateway AWS Transit Gateway provides a hub and spoke design for connecting VPCs and on-premises networks as a fully managed service without requiring you to provision third-party virtual appliances. No VPN overlay is required, and AWS manages high availability and scalability. Transit Gateway enables customers to connect thousands of VPCs. You can attach all your hybrid connectivity (VPN and Direct Connect connections) to a single gateway, consolidating and controlling your organization's entire AWS routing configuration in one place (refer to the following figure). Transit Gateway controls how traffic is routed among all the connected spoke networks using route tables. This hub-and-spoke model simplifies management and reduces operational costs because VPCs only connect to the Transit Gateway instance to gain access to the connected networks. Transit Gateway is a Regional resource and can connect thousands of VPCs within the same AWS Region. You can connect multiple gateways over a single Direct Connect connection for hybrid connectivity. Typically, you can use just one Transit Gateway instance connecting all your VPC instances in a given Region, and use Transit Gateway routing tables to isolate them wherever needed. Note that you do not need additional transit gateways for high availability, because transit gateways are highly available by design; for redundancy, use a single gateway in each Region. However, there is a valid case for creating multiple gateways to limit miscon\ufb01guration blast radius, segregate control plane operations, and administrative ease-of-use. With Transit Gateway peering, customers can peer their Transit Gateway instances within same"
+  },
+  {
+   "index": 19,
+   "url": "https://docs.aws.amazon.com/pdfs/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.pdf",
+   "url_canonical": "https://docs.aws.amazon.com/pdfs/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.pdf",
+   "title": "AWS Certified Solutions Architect - Associate - Exam Guide ...",
+   "snippet": "scalable network architectures Knowledge of: \u2022 Edge networking services with appropriate use cases (for example, Amazon CloudFront, AWS Global Accelerator) \u2022 How to design network architecture (for example, subnet tiers, routing, IP addressing) \u2022 Load balancing concepts (for example, Application Load Balancer [ALB]) \u2022 Network connection options (for example, AWS VPN, AWS Direct Connect, AWS PrivateLink) Skills in: \u2022 Creating a network topology for various architectures (for example, global, [...] of legacy applications and applications not built for the cloud (for example, when application changes are not possible) \u2022 Using purpose-built AWS services for workloads Content Domain 3: Design High-Performing Architectures Tasks \u2022 Task 3.1: Determine high-performing and/or scalable storage solutions \u2022 Task 3.2: Design high-performing and elastic compute solutions \u2022 Task 3.3: Determine high-performing database solutions \u2022 Task 3.4: Determine high-performing and/or scalable network [...] data backups and replications \u2022 Implementing policies for data access, lifecycle, and protection \u2022 Rotating encryption keys and renewing certi\ufb01cates Task 1.3: Determine appropriate data security controls 5 AWS Certi\ufb01ed Solutions Architect - Associate Exam Guide (SAA-C03) Content Domain 2: Design Resilient Architectures Tasks \u2022 Task 2.1: Design scalable and loosely coupled architectures \u2022 Task 2.2: Design highly available and/or fault-tolerant architectures Task 2.1: Design scalable and loosely",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design high-performing and scalable network architectures",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.8665964,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/transit-gateway.html",
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/transit-gateway.html",
+   "rank": 1,
+   "final_score": 0.7589,
+   "score_parts": {
+    "rerank": 0.1839,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more docs or text",
+  "need 1 more interactive",
+  "need 4 more resources (minimum 5)",
+  "objectives not covered: Choose between CloudFront and Global Accelerator for global performance; Choose hybrid connectivity between Direct Connect and Site-to-Site VPN"
+ ],
+ "retrieval_errors": []
+}

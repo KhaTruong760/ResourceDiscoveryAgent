@@ -1,0 +1,931 @@
+{
+ "case": "azure-az104-governance-beginner",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "9d186f50-af21-4577-8322-70d0aa335a24",
+  "input": {
+   "certification_id": 4,
+   "certification_slug": "azure-az-104",
+   "certification_name": "Microsoft Azure Administrator Associate (AZ-104)",
+   "exam_domain_id": 31,
+   "exam_domain_name": "Manage Azure subscriptions and governance",
+   "learning_objectives": [
+    "Enforce standards with Azure Policy",
+    "Organize subscriptions with management groups",
+    "Use resource locks, tags and budgets"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:17:45.279685Z",
+  "finished_at": "2026-12-03T05:17:59.548523Z",
+  "queries": [
+   {
+    "text": "Microsoft Azure Administrator Associate (AZ-104) Manage Azure subscriptions and governance for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Manage Azure subscriptions and governance",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 20,
+   "after_rerank": 15,
+   "after_fetch": 14,
+   "after_extract": 12,
+   "after_near_dup": 12,
+   "after_judge": 7,
+   "selected": 2
+  },
+  "rejections": {
+   "https://www.melomar-it.com/blog/blog.html": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a blog index of SRE and platform-engineering post teasers (SLOs, observability, incident response, AI). It does not cover Azure Policy, management groups, resource locks, tags or budgets."
+   },
+   "https://www.azureprep.com/blog/microsoft-azure-vs-aws-certification": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.334"
+   },
+   "https://www.flane.nl/en/microsoft": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing landing page for Fast Lane's paid Microsoft training courses. It teaches nothing about Azure Policy, management groups, locks, tags or budgets."
+   },
+   "https://www.hectorfastlane.pl/en/microsoft": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for Fast Lane's paid Microsoft training courses. It teaches nothing about Azure Policy, management groups, locks, tags or budgets."
+   },
+   "https://trainocate.com/in/campaigns/start-your-cloud-career-with-microsoft-training-and-certification": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for paid Trainocate training. It lists course schedules and prices and the benefits of certification, and teaches nothing about Azure Policy, management groups, locks, tags or budgets."
+   },
+   "https://www.docsity.com/en/docs/actual-20262027-az-104-microsoft-azure-administrator-exam-questions-with-accurate-answer/16291678": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.state.wv.us/admin/purchase/Awards/Documents/2026/Q3/A_0803_CMA_DOT2700000016.pdf": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.033"
+   },
+   "https://www.examcert.app/blog/cissp-vs-cisa-which-harder": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.025"
+   },
+   "https://trainingcamp.com/articles/claude-certifications-explained-all-four-anthropic-exams-costs-and-who-can-take-them": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.035"
+   },
+   "https://www.green.com.br/en": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.018"
+   },
+   "https://learn.microsoft.com/en-us/azure/governance/management-groups/manage": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.808; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-setup-guide/initial-subscriptions": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.644; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/720850/azure-policy-and-management": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "97 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-subscriptions": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.499; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.725; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/manage-azure-subscription-policy": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.641; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/role-based-access-control/resource-provider-operations": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Microsoft reference index of resource provider permissions for RBAC custom roles. It is a lookup table, not teaching material, and does not explain Azure Policy, management groups, locks, tags or budgets."
+   },
+   "https://learn.microsoft.com/en-us/training/modules/design-governance": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "93 words, need 300"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+   "https://learn.microsoft.com/en-us/answers/questions/2070496/how-i-can-create-a-separate-management-groups-in-a"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 3 more resources (minimum 5)"
+  ],
+  "llm_input_tokens": 53514,
+  "llm_output_tokens": 1896,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.18196320000000002,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.melomar-it.com/blog/blog.html",
+   "url_canonical": "https://melomar-it.com/blog/blog.html",
+   "title": "SRE & Platform Engineering Authority | Blog",
+   "snippet": "evaluate and manage cloud-based services, applications, and infrastructure. AZ-104 \u201cMicrosoft Azure Administrator Associate\u201d",
+   "domain": "melomar-it.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Manage Azure subscriptions and governance for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-05-04T00:00:00+00:00",
+   "word_count": 4838,
+   "rerank_score": 0.64880073,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a blog index of SRE and platform-engineering post teasers (SLOs, observability, incident response, AI). It does not cover Azure Policy, management groups, resource locks, tags or budgets."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a blog index of SRE and platform-engineering post teasers (SLOs, observability, incident response, AI). It does not cover Azure Policy, management groups, resource locks, tags or budgets."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Practical advice on SRE, Platform Engineering, SLOs, and making reliability a repeatable habit. Master the art of incident response and conduct blameless post-mortems for continuous improvement. Explore different SRE operating models, from embedded SREs to centralized platform teams. Learn how to identify, measure, and eliminate manual, repetitive work to focus on high-value engineering tasks. Discover why observability is critical for SRE and the difference between monitoring and observability. Understand the concept of Error Budgets in SRE and how to use them to manage feature velocity and system stability. Learn what a Service Level Objective (SLO) is, why it matters for SRE, and how to define meaningful reliability targets. Discover what an Internal Developer Platform (IDP) is, how it differs from a developer portal, and why it's essential for platform engineering and reducing cognitive load. There is always someone who wants 100% reliability, 100% uptime, 100% certainty, 100% confidence, and ideally by next quarter without reducing feature velocity. There is a special kind of optimism that appears in technology companies right before engineering gets invited to a \u201cquick alignment meeting. Somewhere in every organization, there is a roadmap bursting with ambition. It has glossy feature names, strategic themes, and enough arrows pointing upward to... My SLO strategy used to be \u201chope, dashboards, and a strong coffee.\u201d Apparently that is not an official framework. Announcing MeloSlo Early Beta: The SLO... Our runbook says reliability is a feature, but somehow the dashboard keeps interpreting that as \u201ccreativity is a feature\u201d too. Why do"
+  },
+  {
+   "index": 1,
+   "url": "https://www.azureprep.com/blog/microsoft-azure-vs-aws-certification",
+   "url_canonical": "https://azureprep.com/blog/microsoft-azure-vs-aws-certification",
+   "title": "Azure vs AWS Certification: A Full Comparison | AzurePrep",
+   "snippet": "| Aspect | Azure (AZ-104) | AWS (SOA-C03) |\n---\n| Name | Azure Administrator | CloudOps Engineer (formerly SysOps Administrator) |\n| Focus | Resource management | Operations automation |\n| Duration | 100 minutes | 130 minutes |\n| Difficulty | Moderate | Moderate-Hard |\n| Hands-on | Minimal | Multiple choice and multiple response only |\n\nDeveloper: [...] Go straight to associate level:\n\n- AZ-104 for system administrators\n- AI-200 for developers (the current developer exam; AZ-204 retired 31 July 2026)\n- Corresponding AWS certifications for AWS environments\n\n### Architects and technical leaders\n\nExpert certifications set you apart:\n\n- AZ-305 + AZ-400 for Azure expertise\n- SAP-C02 for AWS architecture leadership\n- Consider multi-cloud for consulting roles\n\n### The widest range of job options\n\nCombine certifications that complement each other: [...] Both platforms have tiered certification paths running from foundational to expert level.\n\n### Foundational level\n\n| Aspect | Azure (AZ-900) | AWS (CLF-C02) |\n---\n| Name | Azure Fundamentals | Cloud Practitioner |\n| Duration | 45 minutes | 90 minutes |\n| Questions | 40-60 | 65 |\n| Cost | $99 | $100 |\n| Difficulty | Easy | Easy |\n| Validity | Lifetime | 3 years |\n\nAZ-900 covers:\n\n- Azure architecture concepts\n- Core Azure services\n- Security, privacy, compliance\n- Azure pricing and support",
+   "domain": "azureprep.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Manage Azure subscriptions and governance for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3339163,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.334"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://www.flane.nl/en/microsoft",
+   "url_canonical": "https://flane.nl/en/microsoft",
+   "title": "Microsoft Training >> Book Your Course \u2013 Fast Lane",
+   "snippet": "##### Azure Fundamentals\n\n Microsoft Cloud for Sustainability (IC-002T00)\n Introduction to Cloud Infrastructure (AZ-900T00)\n Microsoft Cloud for Healthcare (IC-001T00)\n\n##### Azure Administration\n\n Microsoft Azure Administrator (AZ-104T00)\n Configure and operate Microsoft Azure Virtual Desktop (AZ-140T00)\n\n##### Azure Architecting\n\n Design Microsoft Azure Infrastructure Solutions (AZ-305T00)\n\n##### Azure Speciality [...] Choose from beginner to expert-level training in Microsoft\u2019s most in-demand technologies. All tracks include live instruction, official labs, and exam preparation.\n\n Azure Fundamentals / Administrator / Architect\n Microsoft 365 Fundamentals / Security Administrator\n Power BI Data Analyst\n Teams Voice Engineer / Messaging Administrator\n Dynamics 365 (CRM & ERP paths)\n Power Platform App Maker / Functional Consultant\n SC-Series Security, Compliance & Identity certifications [...] Automate Azure Load Testing by using GitHub (AZ-2006)\n Deploy and administer Linux virtual machines on Azure (AZ-1007)\n Administer Active Directory Domain Services (AZ-1008)\n Configure secure access to your workloads using Azure virtual networking (AZ-1002)\n Secure storage for Azure Files and Azure Blob Storage (AZ-1003)\n Deploy and configure Azure Monitor (AZ-1004)\n Implement security through a pipeline using Azure DevOps (AZ-2001)",
+   "domain": "flane.nl",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Manage Azure subscriptions and governance for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-12-01T00:00:00+00:00",
+   "word_count": 900,
+   "rerank_score": 0.55072874,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing landing page for Fast Lane's paid Microsoft training courses. It teaches nothing about Azure Policy, management groups, locks, tags or budgets."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing landing page for Fast Lane's paid Microsoft training courses. It teaches nothing about Azure Policy, management groups, locks, tags or budgets."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Official Microsoft Trainingfor Professionals and Teams",
+    "Why It Matters",
+    "What You\u2019ll Get",
+    "Microsoft-certified training, updated with every release",
+    "Official prep for industry-recognized certifications",
+    "Hands-on labs and live instructor-led delivery",
+    "Flexible formats: virtual, in-person, or hybrid",
+    "Dedicated support from registration to exam day",
+    "Digital credentials and exam vouchers included",
+    "Microsoft Training by Product / Technology",
+    "Master Classes & Workshops",
+    "AI, Copilot, Power BI & Data Analytics",
+    "Azure Infrastructure",
+    "Azure Digital & App Innovation",
+    "Security, Compliance & Identity",
+    "Modern Workplace (Microsoft 365)",
+    "Business Apps (Power Platform, Dynamics 365)",
+    "Office",
+    "Who This Training Is For",
+    "IT Professionals",
+    "Team Leads & Managers",
+    "Business Users",
+    "Security & Compliance Leads",
+    "Early-Career Professionals",
+    "Career Changers",
+    "Explore Training Tracks",
+    "See What\u2019s Coming Up",
+    "Why Choose Fast Lane?",
+    "FAQs",
+    "Your Next Move Starts Here"
+   ],
+   "excerpt": "Official Microsoft Training for Professionals and Teams Official Microsoft courses. Certified instructors. Real career outcomes. Built for how you work and where you want to go. Microsoft Copilot Skills Achieve more with your everyday AI companion \u00bb View portfolio Skill up. Cyber up. Security, Compliance & Identity Trainings \u00bb Learn more Why It Matters Modern business runs on Microsoft. From cloud to security, collaboration to compliance, the tools that keep teams moving are the same ones reshaping how industries compete. That means knowing Microsoft tools isn\u2019t just a nice-to-have. It\u2019s your competitive edge. Fast Lane delivers Microsoft training that\u2019s official, focused, and led by experts with real-world experience. This isn\u2019t about memorizing. It\u2019s about mastering. Whether you\u2019re deploying Azure, managing Microsoft 365, or using Power BI to improve reporting, we teach what matters. We don\u2019t rely on slides. We train using real scenarios. As a Microsoft-authorized Learning Partner, we offer official courses, certified instructors, and support from start to certification. This is where knowledge becomes confidence, and confidence becomes momentum. What You\u2019ll Get Microsoft-certified training, updated with every release Official prep for industry-recognized certifications Hands-on labs and live instructor-led delivery Flexible formats: virtual, in-person, or hybrid Dedicated support from registration to exam day Digital credentials and exam vouchers included Train at your own pace or your team\u2019s. You can study from the office, from home, or in a classroom. The learning fits around your schedule, not the other way around. Your place. Your pace. Our expertise. Microsoft Training by Product"
+  },
+  {
+   "index": 3,
+   "url": "https://www.hectorfastlane.pl/en/microsoft",
+   "url_canonical": "https://hectorfastlane.pl/en/microsoft",
+   "title": "Microsoft Training \u2013 Hector Fast Lane",
+   "snippet": "Introduction to Cloud Infrastructure (AZ-900T00)\n Implement data engineering solutions using Azure Databricks (DP-750T00)\n\n###### Azure Architecting\n\n Design Microsoft Azure Infrastructure Solutions (AZ-305T00)\n\n###### Azure Administration\n\n Microsoft Azure Administrator (AZ-104T00)\n Design and Implement Microsoft Azure Network Solutions (AZ-700T00)\n Configure and operate Microsoft Azure Virtual Desktop (AZ-140T00)\n\n###### Azure Specialty [...] | AZ-1004 | Deploy and configure Azure Monitor Course language: J\u0119zyk polski |  | Warszawa   Enroll for classroom training   Enroll for online training  Time zone: Central European Time (CET) |\n| AZ-1007 | Deploy and administer Linux virtual machines on Azure Course language: J\u0119zyk polski |  | Warszawa   Enroll for classroom training   Enroll for online training  Time zone: Central European Time (CET) | [...] Deploy and administer Linux virtual machines on Azure (AZ-1007)\n Administer Active Directory Domain Services (AZ-1008)\n Configure secure access to your workloads using Azure virtual networking (AZ-1002)\n Deploy and configure Azure Monitor (AZ-1004)\n Deploy cloud-native apps using Azure Container Apps (AZ-2003)\n Secure storage for Azure Files and Azure Blob Storage (AZ-1003)\n\n###### Azure Fundamentals",
+   "domain": "hectorfastlane.pl",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Manage Azure subscriptions and governance for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-12-01T00:00:00+00:00",
+   "word_count": 1041,
+   "rerank_score": 0.42062396,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing page for Fast Lane's paid Microsoft training courses. It teaches nothing about Azure Policy, management groups, locks, tags or budgets."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for Fast Lane's paid Microsoft training courses. It teaches nothing about Azure Policy, management groups, locks, tags or budgets."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "As a global Microsoft Partner, Fast Lane offers the full range of Microsoft training, from entry-level to high-end specialist courses. All our instructors are Microsoft-certified specialists with extensive practical experience. Scenario-based credentials to verify in-demand technical skills \u00bb Learn more Microsoft Trainings by Product / Technology Do you have any questions about our Microsoft training offerings? Simply let us know your requirements using our contact form or call us at +48 22 639 25 40 | +48 22 639 25 42 and we will be happy to advise! Master Classes & Workshops Show Microsoft Master Classes: Azure, Advanced Security, PowerShell ...Hide training programs Instructor-led Online Training: This is an Instructor-Led Online course. If you have any questions about our online courses, feel free to contact us via phone or Email anytime. This is a FLEX course, which is delivered both virtually and in the classroom. Official Microsoft courses. Certified instructors. Real career outcomes. Built for how you work and where you want to go. Modern business runs on Microsoft. From AI and cloud to security, collaboration to compliance, the tools that keep teams moving are the same ones reshaping how industries compete. That means knowing Microsoft tools isn\u2019t just a nice-to-have. It\u2019s your competitive edge. Fast Lane delivers Microsoft training that\u2019s official, focused, and led by experts with real-world experience. This isn\u2019t about memorizing. It\u2019s about mastering. Whether you\u2019re deploying Azure, managing Microsoft 365, or using Power BI to improve reporting, we teach what matters. We don\u2019t rely on slides."
+  },
+  {
+   "index": 4,
+   "url": "https://trainocate.com/in/campaigns/start-your-cloud-career-with-microsoft-training-and-certification",
+   "url_canonical": "https://trainocate.com/in/campaigns/start-your-cloud-career-with-microsoft-training-and-certification",
+   "title": "Boost your Cloud & AI career with Microsoft Training! - Trainocate",
+   "snippet": "Introduction to AI in Azure, INR 15,000/-, \u231b 1 Day. Select Date, 04-12-2026 \u00b7 17-12-2026. Book Now Outline. AZ-104T00, Microsoft Azure Administrator, INR",
+   "domain": "trainocate.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Manage Azure subscriptions and governance for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 669,
+   "rerank_score": 0.4465194,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing page for paid Trainocate training. It lists course schedules and prices and the benefits of certification, and teaches nothing about Azure Policy, management groups, locks, tags or budgets."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for paid Trainocate training. It lists course schedules and prices and the benefits of certification, and teaches nothing about Azure Policy, management groups, locks, tags or budgets."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Boost your Cloud & AI career with Microsoft Training!",
+    "Top Upcoming Schedules",
+    "How will you benefit from being Microsoft certified?",
+    "Why Trainocate for Microsoft Certification?"
+   ],
+   "excerpt": "Discover the endless opportunities of Microsoft Certification with Trainocate, the leading provider of technology training. Enhance your technical expertise and master the latest Microsoft solutions. Whether you want to achieve Microsoft certifications or upgrade your team\u2019s skills, Trainocate offers comprehensive training, expert guidance, and interactive learning experiences. Start your journey to tech excellence, turning dreams into reality in the dynamic world of technology! Boost your Cloud & AI career with Microsoft Training! Explore Microsoft Certification with Trainocate, the leader in tech training. Enhance your expertise and master Microsoft solutions with our comprehensive courses and expert guidance. Achieve certifications and upgrade your team's skills to turn tech dreams into reality. Top Upcoming Schedules | Code | Course Name | Price | Duration | Date | Action | |---|---|---|---|---|---| | AI-901T00 | Introduction to AI in Azure | INR 15,000/- | \u231b 1 Day | | | | AZ-104T00 | Microsoft Azure Administrator | INR 60,000/- | \u231b 4 Days | | | | SC-900T00 | Introduction to Microsoft Security, Compliance, and Identity | INR 15,000/- | \u231b 1 Day | | | | AI-200T00 | Develop AI cloud solutions on Azure | INR 75,000/- | \u231b 5 Days | | | | AZ-305T00 | Designing Microsoft Azure Infrastructure Solutions | INR 60,000/- | \u231b 4 Days | | | | PL-300T00 | Design and Manage Analytics Solutions Using Power BI | INR 45,000/- | \u231b 3 Days | | | | SC-200T00 | Defend against cyberthreats with Microsoft's security operations platform"
+  },
+  {
+   "index": 5,
+   "url": "https://www.docsity.com/en/docs/actual-20262027-az-104-microsoft-azure-administrator-exam-questions-with-accurate-answer/16291678",
+   "url_canonical": "https://docsity.com/en/docs/actual-20262027-az-104-microsoft-azure-administrator-exam-questions-with-accurate-answer/16291678",
+   "title": "ACTUAL 2026/2027 AZ-104; MICROSOFT AZURE ...",
+   "snippet": "ACTUAL 2026/2027 AZ-104; MICROSOFT AZURE ADMINISTRATOR EXAM QUESTIONS WITH ACCURATE ANSWER, Exams of Networking. IT & Technical CertificationsNetworking.",
+   "domain": "docsity.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Manage Azure subscriptions and governance for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.45217365,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://www.state.wv.us/admin/purchase/Awards/Documents/2026/Q3/A_0803_CMA_DOT2700000016.pdf",
+   "url_canonical": "https://state.wv.us/admin/purchase/Awards/Documents/2026/Q3/A_0803_CMA_DOT2700000016.pdf",
+   "title": "-<--~ :::2.~-",
+   "snippet": "administration over transactions, forms access, field updates, row locking, interfacing events, data queries and other types of authorizations using RBAC. \u2713 Cop logic provides a security administrator function/role that allows for separate controls for view, add, change, inactivate update, approve, and query access privileges. \u2713 Coplogic uses industry standard security safeguards, including encryption of data in transit and at rest to support secure communications authentication, authorization, [...] acceptance testing will take place in the Coplogic-provided and managed environment. We have experience leveraging and managing industry-leading cloud service providers including AWS and Microsoft Azure, as well as on-premise hosted solutions by our state customers. \u2713 As further described in section 6.1, Coplogic will work with WVDOT's Project Team to document the final functional requirements for the application. We will maintain an RTM as described. \u2713 Coplogic is proposing a MOTS solution [...] Manager. All requests can be provided to this individual. S/he will log the change requests, categorize, manage, and report back on the status on the control items via an online tool. A unique change control number will be assigned to each change request, allowing for tracking and reporting. Once a request for change has been made by WVDOT, the Coplogic's Consulting Manager will log the item(s) and coordinate any necessary meetings and communications with individuals within our organization to",
+   "domain": "state.wv.us",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Manage Azure subscriptions and governance for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.03270392,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.033"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://www.examcert.app/blog/cissp-vs-cisa-which-harder",
+   "url_canonical": "https://examcert.app/blog/cissp-vs-cisa-which-harder",
+   "title": "CISSP vs CISA: Which Is Actually Harder? Honest Comparison 2026 | ExamCert",
+   "snippet": "CISA goes deeper into IT governance, business continuity planning, and acquisition processes than CISSP does. If these topics bore you (and let's be honest, they bore most people), studying them thoroughly is its own kind of painful.\n\n### ISACA's Question Style [...] If you've never worked in audit, CISA's way of thinking feels alien. It's not about fixing problems \u2014 it's about identifying risks, documenting findings, and recommending controls based on established frameworks. Security engineers often struggle with this because their instinct is to solve rather than report.\n\n### Governance Depth [...] In short: CISSP's breadth is what kills people. CISA goes deep into audit and governance, and it's no walk in the park. But CISSP covers eight massive domains, and the adaptive testing format means the exam literally adjusts to punish your weaknesses.\n\nHere's the thing though \u2014 \"harder\" doesn't mean \"better for your career.\" That depends entirely on what you actually do for a living. So let's break this down properly.\n\n## What Each Exam Actually Tests\n\n### CISSP: The Mile-Wide Security Exam",
+   "domain": "examcert.app",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Manage Azure subscriptions and governance for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.024518725,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.025"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://trainingcamp.com/articles/claude-certifications-explained-all-four-anthropic-exams-costs-and-who-can-take-them",
+   "url_canonical": "https://trainingcamp.com/articles/claude-certifications-explained-all-four-anthropic-exams-costs-and-who-can-take-them",
+   "title": "Claude Certifications: All Four Exams, Costs and Eligibility \u2013 Training Camp",
+   "snippet": "Anthropic launched the program on March 12, 2026, alongside the Claude Partner Network and an initial $100 million commitment for partner training, technical support, and joint marketing. Only one exam existed on day one: Claude Certified Architect, Foundations. The launch announcement promised certifications for sellers, architects, and developers later in the year, and by July all four exams had published v1.0 exam guides. [...] Management (12%), Governance, Risk, and Responsible Use (15%), and Troubleshooting and Optimization (10%). [...] Read the sample questions in the guide before you decide you\u2019re ready. They reward design judgment, like knowing when a business rule needs a programmatic gate instead of a stronger instruction in the system prompt. The guide also lists what\u2019s out of scope, including fine tuning, API pricing calculations, and cloud provider configuration, which saves you from studying the wrong things.\n\n### Claude Certified Architect, Professional (CCAR\u2011P)",
+   "domain": "trainingcamp.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Manage Azure subscriptions and governance for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.03480542,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.035"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://www.green.com.br/en",
+   "url_canonical": "https://green.com.br/en",
+   "title": "IT Courses and IT Certifications - Green Technology",
+   "snippet": "## Technology and content aligned for a unique experience.\n\nOur expert and dynamic instructors, with years of experience, facilitate the entire training process. Using cutting-edge technology, we provide rich experiences and interaction that transform content into learning.\n\nIn addition to exclusive content, we offer official courses that effectively prepare students for certifications, and we are established as the largest Pearson VUE Examination Center in the Americas.",
+   "domain": "green.com.br",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Manage Azure subscriptions and governance for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.018406695,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.018"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/management-groups/manage",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/management-groups/manage",
+   "title": "Manage your Azure subscriptions at scale with management groups - Azure Governance - Azure governance | Microsoft Learn",
+   "snippet": "If your organization has many subscriptions, you might need a way to efficiently manage access, policies, and compliance for those subscriptions. Azure management groups provide a level of scope above subscriptions. You organize subscriptions into containers called management groups and apply your governance conditions to the management groups. All subscriptions within a management group automatically inherit the conditions applied to the management group. [...] 1. Sign in to the Azure portal.\n2. Select All services. In the Filter services text box, enter Management groups and select it from the list.\n3. The page for management group hierarchy appears. On this page, you can explore all the management groups and subscriptions that you have access to. Selecting the group name takes you to a lower level in the hierarchy. The navigation works the same as a file explorer does. [...] ## Move management groups and subscriptions\n\nOne reason to create a management group is to bundle subscriptions together. Only management groups and subscriptions can become children of another management group. A subscription that moves to a management group inherits all user access and policies from the parent management group.\n\nYou can move subscriptions between management groups. A subscription can have only one parent management group.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage Azure subscriptions and governance",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2024-09-06T00:00:00+00:00",
+   "word_count": 2048,
+   "rerank_score": 0.61140573,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Organize subscriptions with management groups"
+    ],
+    "reason": "Official Microsoft Learn documentation on managing management groups: renaming, deleting, viewing and moving subscriptions and groups via portal, PowerShell and CLI, with permission requirements explained. It covers the management groups objective thoroughly but not policy, locks, tags or budgets, and it has no practice exercises."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.808; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Change the name of a management group",
+    "Change the name in the portal",
+    "Change the name in Azure PowerShell",
+    "Change the name in the Azure CLI",
+    "Delete a management group",
+    "Delete a management group in the portal",
+    "Delete a management group in Azure PowerShell",
+    "Delete a management group in the Azure CLI",
+    "View management groups",
+    "View management groups in the portal",
+    "View management groups in Azure PowerShell",
+    "View management groups in the Azure CLI",
+    "Move management groups and subscriptions",
+    "Add an existing subscription to a management group in the portal",
+    "Remove a subscription from a management group in the portal",
+    "Move a subscription in Azure PowerShell",
+    "Move a subscription in the Azure CLI",
+    "Move a subscription in an ARM template",
+    "Move a management group in the portal",
+    "Move a management group in Azure PowerShell",
+    "Move a management group in the Azure CLI",
+    "Audit management groups by using activity logs",
+    "Reference management groups from other resource providers",
+    "Related content"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. If your organization has many subscriptions, you might need a way to efficiently manage access, policies, and compliance for those subscriptions. Azure management groups provide a level of scope above subscriptions. You organize subscriptions into containers called management groups and apply your governance conditions to the management groups. All subscriptions within a management group automatically inherit the conditions applied to the management group. Management groups give you enterprise-grade management at a large scale no matter what type of subscription you have. To learn more about management groups, see Organize your resources with Azure management groups. Note This article provides steps about how to delete personal data from the device or service and can be used to support your obligations under the GDPR. For general information about GDPR, see the GDPR section of the Microsoft Trust Center and the GDPR section of the Service Trust portal. Important Azure Resource Manager user tokens and management group cache last for 30 minutes before they're forced to refresh. Any action like moving a management group or subscription might take up to 30 minutes to appear. To see the updates sooner, you need to update your token by refreshing the browser, signing in and out, or requesting a new token. For the Azure PowerShell actions in this article, keep in mind that AzManagementGroup-related cmdlets mention that -GroupId is an"
+  },
+  {
+   "index": 11,
+   "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-setup-guide/initial-subscriptions",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-setup-guide/initial-subscriptions",
+   "title": "Create and scale Azure subscriptions - Cloud Adoption Framework | Microsoft Learn",
+   "snippet": "1. Use management groups to govern subscriptions. Management groups enable hierarchical organization and policy inheritance, simplifying governance at scale. Group related subscriptions and enforce governance policies using Azure Policy. For advanced scenarios, see Azure landing zone management groups. [...] 2. Establish subscription creation and management processes. Define clear processes for who can request new subscriptions, approves them, and how you configure them (policy, access, budgets). Standardized processes ensure that all subscriptions meet your governance requirements while providing audit trails and accountability for subscription management activities. [...] 1. Conduct regular access reviews. Review subscription access quarterly or annually to ensure alignment with business needs. Use Microsoft Entra Privileged Identity Management (PIM) to manage and audit privileged access.\n2. Plan for subscription lifecycle management. Define processes for decommissioning unused subscriptions, transferring resources, and maintaining compliance. Effective lifecycle management prevents sprawl and keeps your environment organized and cost-effective.\n\n## Next step",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage Azure subscriptions and governance",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-10-03T00:00:00+00:00",
+   "word_count": 1131,
+   "rerank_score": 0.6479992,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Enforce standards with Azure Policy",
+     "Organize subscriptions with management groups",
+     "Use resource locks, tags and budgets"
+    ],
+    "reason": "Microsoft Cloud Adoption Framework guidance on subscription setup that mentions management groups, Azure Policy, budgets and tags as best practices. It stays at a strategic level and mostly links out rather than explaining how these features work, and it does not cover resource locks, so it is useful background but thin for exam prep."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.644; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Start with subscription policies",
+    "Create your initial subscriptions",
+    "Govern your subscriptions",
+    "Scale your subscriptions",
+    "Monitor subscriptions"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. This article helps you create your subscriptions the right way from day one. Subscriptions are the foundation for organizing, securing, and managing your cloud resources. A thoughtful setup now saves you time, money, and effort as your business grows. Prerequisite: Create an Azure account. Startups see if you qualify for Azure credits. Start with subscription policies Before you create your first subscription, it's important to define the appropriate way to deploy and manage them. Subscriptions help you manage access, costs, and security, so having a plan upfront helps you scale later. Here's how to get started: - Use management groups to govern subscriptions. Management groups enable hierarchical organization and policy inheritance, simplifying governance at scale. Group related subscriptions and enforce governance policies using Azure Policy. For advanced scenarios, see Azure landing zone management groups. - Establish subscription creation and management processes. Define clear processes for who can request new subscriptions, approves them, and how you configure them (policy, access, budgets). Standardized processes ensure that all subscriptions meet your governance requirements while providing audit trails and accountability for subscription management activities. - Use subscriptions to separate workloads. Avoid placing multiple workload environments in the same subscription. Create separate subscriptions for production, nonproduction, and sandbox environments. Each environment requires distinct governance policies and access controls. This separation protects production workloads, supports innovation, and simplifies cost tracking,"
+  },
+  {
+   "index": 12,
+   "url": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+   "title": "Organize your resources with management groups - Azure Governance - Azure governance | Microsoft Learn",
+   "snippet": "- All subscriptions and management groups fold up into one root management group within the directory.\n  \n  - All resources in the directory fold up to the root management group for global management.\n  - New subscriptions automatically default to the root management group when they're created.\n- All Azure customers can see the root management group, but not all customers have access to manage that root management group. [...] If your organization has many Azure subscriptions, you might need a way to efficiently manage access, policies, and compliance for those subscriptions. Management groups provide a governance scope above subscriptions. When you organize subscriptions into management groups, the governance conditions that you apply cascade by inheritance to all associated subscriptions. [...] Another scenario where you would use management groups is to provide user access to multiple subscriptions. By moving multiple subscriptions under a management group, you can create one Azure role assignment on the management group. The role inherits that access to all the subscriptions. One assignment on the management group can enable users to have access to everything they need, instead of scripting Azure role-based access control (RBAC) over different subscriptions.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage Azure subscriptions and governance",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-07-21T00:00:00+00:00",
+   "word_count": 2442,
+   "rerank_score": 0.6562404,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Organize subscriptions with management groups"
+    ],
+    "reason": "Official Microsoft Learn overview of management groups covering hierarchy, inheritance of policy and RBAC, root management group, limits, required roles and moving subscriptions, which maps squarely to the management groups objective. It is clear, accurate reference text with diagrams and tables but no practice exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Hierarchy of management groups and subscriptions",
+    "Scenario comparison",
+    "Important facts about management groups",
+    "Root management group for each directory",
+    "Important facts about the root management group",
+    "Initial setup of management groups",
+    "Management group access",
+    "Moving subscriptions and management groups",
+    "Azure custom role definition and assignment",
+    "Example definition",
+    "Issues with breaking the role definition and assignment hierarchy path",
+    "Limitations",
+    "Moving management groups and subscriptions",
+    "Auditing management groups by using activity logs",
+    "Related content"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. If your organization has many Azure subscriptions, you might need a way to efficiently manage access, policies, and compliance for those subscriptions. Management groups provide a governance scope above subscriptions. When you organize subscriptions into management groups, the governance conditions that you apply cascade by inheritance to all associated subscriptions. Management groups give you enterprise-grade management at scale, no matter what type of subscriptions you might have. However, all subscriptions within a single management group must trust the same Microsoft Entra tenant. For example, you can apply a policy to a management group that limits the regions available for virtual machine (VM) creation. This policy would be applied to all nested management groups, subscriptions, and resources to allow VM creation only in authorized regions. Hierarchy of management groups and subscriptions You can build a flexible structure of management groups and subscriptions to organize your resources into a hierarchy for unified policy and access management. The following diagram shows an example of creating a hierarchy for governance by using management groups. Diagram of a root management group that holds both management groups and subscriptions. Some child management groups hold management groups, some hold subscriptions, and some hold both. One of the examples in the sample hierarchy is four levels of management groups, with all subscriptions at the child level. You can create a hierarchy that"
+  },
+  {
+   "index": 13,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/2070496/how-i-can-create-a-separate-management-groups-in-a",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/2070496/how-i-can-create-a-separate-management-groups-in-a",
+   "title": "How I can create a separate management groups in Azure subscription for Dev, test and prod environments so we can better manage and see the costs and all other management of Azure and business units across the organization? - Microsoft Q&A",
+   "snippet": "Azure Management Groups allow you to organize your resources and apply governance at different levels. By default, all subscriptions are part of a single root management group. One reason to create a management group is to bundle subscriptions together. Only management groups and subscriptions can become children of another management group. A subscription that moves to a management group inherits all user access and policies from the parent management group. [...] You can move subscriptions between management groups. A subscription can have only one parent management group.\n\nImportant facts about management groups\n\nEach management group and subscription can support only one parent.\n\nEach management group can have many children.\n\nIn Azure, a subscription can only belong to one management group at a time. Since you have only one subscription, it cannot be assigned to multiple management groups for Dev, Test, and Prod environments. [...] Given this limitation, to effectively manage and segregate your Dev, Test, and Prod environments within a single subscription, you can use Resource Groups, Management Tags, and Azure Policies. Here's an updated step-by-step guide to help you achieve your goal.\n\n\\-\n\n`rg-dev`, `rg-test`, `rg-prod`.`BusinessUnitSales`, `Marketing`, `Finance`",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage Azure subscriptions and governance",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2024-09-15T00:00:00+00:00",
+   "word_count": 656,
+   "rerank_score": 0.5342973,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Enforce standards with Azure Policy",
+     "Organize subscriptions with management groups",
+     "Use resource locks, tags and budgets"
+    ],
+    "reason": "A Microsoft Q&A answer that explains management group basics (one parent, inheritance), then gives portal steps for resource groups, tags, Azure Policy assignment, RBAC and budgets. It is accurate but forum-style and shallow, and it does not cover resource locks."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "A Microsoft offering that enables tracking of cloud usage and expenditures for Azure and other cloud providers. Understand Management Groups in Azure Azure Management Groups allow you to organize your resources and apply governance at different levels. By default, all subscriptions are part of a single root management group. One reason to create a management group is to bundle subscriptions together. Only management groups and subscriptions can become children of another management group. A subscription that moves to a management group inherits all user access and policies from the parent management group. You can move subscriptions between management groups. A subscription can have only one parent management group. Important facts about management groups Each management group and subscription can support only one parent. Each management group can have many children. https://learn.microsoft.com/en-us/azure/governance/management-groups/overview In Azure, a subscription can only belong to one management group at a time. Since you have only one subscription, it cannot be assigned to multiple management groups for Dev, Test, and Prod environments. Given this limitation, to effectively manage and segregate your Dev, Test, and Prod environments within a single subscription, you can use Resource Groups, Management Tags, and Azure Policies. Here's an updated step-by-step guide to help you achieve your goal. - - Step 1: Understand Organizational Options within a Subscription - Resource Groups: Logical containers that hold related resources for an Azure solution, which can be used to separate environments. - Tags: Key-value pairs that allow you to categorize resources and resource groups. - Azure Policies:"
+  },
+  {
+   "index": 14,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/720850/azure-policy-and-management",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/720850/azure-policy-and-management",
+   "title": "Azure Policy and Management - Microsoft Q&A",
+   "snippet": "@Sumit Prakash Management Groups facilitate the hierarchical ordering of Azure resources into collections, at a level of scope above subscriptions. Distinct governance conditions can be applied to each management group, with Azure Policy and Azure RBACs, to manage Azure subscriptions effectively. The resources and subscriptions assigned to a management group automatically inherit the conditions applied to the management group.\n\nIn short, the answer to your question is 'Management Groups' [...] Azure Policy\n\nAn Azure service that is used to implement corporate governance and standards at scale for Azure resources.\n\nThis browser is no longer supported.\n\nUpgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.\n\nResource groups provide organizations with the ability to manage the compliance of Azure resources across multiple subscriptions. [...] \\----------------------------------------------------------------------------------------------------------------------\n\nIf the response helped, do \"Accept Answer\" and up-vote it\n\nSame question:-\n\nWhich of the following can be used to manage governance across multiple Azure subscriptions?",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage Azure subscriptions and governance",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 97,
+   "rerank_score": 0.5962692,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "97 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": "An Azure service that is used to implement corporate governance and standards at scale for Azure resources. @Sumit Prakash Management Groups facilitate the hierarchical ordering of Azure resources into collections, at a level of scope above subscriptions. Distinct governance conditions can be applied to each management group, with Azure Policy and Azure RBACs, to manage Azure subscriptions effectively. The resources and subscriptions assigned to a management group automatically inherit the conditions applied to the management group. In short, the answer to your question is 'Management Groups' ---------------------------------------------------------------------------------------------------------------------- If the response helped, do \"Accept Answer\" and up-vote it"
+  },
+  {
+   "index": 15,
+   "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-subscriptions",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-subscriptions",
+   "title": "Subscription considerations and recommendations - Cloud Adoption Framework | Microsoft Learn",
+   "snippet": "- Subscriptions serve as boundaries for scale, quota, cost, governance, security, and identity controls for Azure resources that are contained within them.\n  \n  - If you need to group together many subscriptions of the same workload archetype, create them under a management group. See Management groups design area for more information.\n- If you need to group together many subscriptions of the same workload archetype, create them under a management group. See [...] - Group subscriptions together under management groups, which are aligned with your management group structure and policy requirements. Group subscriptions to ensure that subscriptions with the same set of policies and Azure role assignments come from the same management group. See\n  \n  Management groups design area for more information.\n- Establish a separate dedicated platform subscriptions for\n  \n  `management`, `security`, `connectivity`, and `identity`. [...] - Environment types\n- Ownership and governance models\n- Organizational structures\n- Application portfolios\n- Regions\n\nTip\n\nFor more information about subscriptions, see the YouTube video: Azure landing zones - How many subscriptions should I use in Azure?\n\nNote\n\nIf you use Enterprise Agreements, Microsoft Customer Agreements (Enterprise), or Microsoft Partner Agreements (CSP), review the subscription limits in Billing accounts and scopes in the Azure portal.\n\n## Subscription considerations",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage Azure subscriptions and governance",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-12-19T00:00:00+00:00",
+   "word_count": 2150,
+   "rerank_score": 0.49567938,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "too_hard",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Organize subscriptions with management groups"
+    ],
+    "reason": "Microsoft's Cloud Adoption Framework guidance on landing-zone subscription design, covering subscriptions as governance boundaries, management group placement, quotas, tenant transfer and cost considerations. It is architectural design advice rather than an admin how-to, so it is only partial for AZ-104 and pitched above a beginner, with no exercises or hands-on steps for Policy, locks, tags or budgets."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.499; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Subscription considerations",
+    "Organization and governance design considerations",
+    "Multiple region considerations",
+    "Quota and capacity design considerations",
+    "Tenant transfer restriction design considerations",
+    "Cost management design considerations",
+    "Subscription recommendations",
+    "Organization and governance recommendations",
+    "Operational excellence recommendations",
+    "Multiple regions recommendations",
+    "Quota and capacity recommendations",
+    "Tenant transfer restriction recommendations"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Subscriptions are a unit of management, billing, and scale within Azure. They play a critical role when you design for large-scale Azure adoption. This article helps you capture subscription requirements and design target subscriptions based on critical factors that vary depending on: - Environment types - Ownership and governance models - Organizational structures - Application portfolios - Regions Tip For more information about subscriptions, see the YouTube video: Azure landing zones - How many subscriptions should I use in Azure? Note If you use Enterprise Agreements, Microsoft Customer Agreements (Enterprise), or Microsoft Partner Agreements (CSP), review the subscription limits in Billing accounts and scopes in the Azure portal. Subscription considerations The following sections contain considerations to help you plan and create subscriptions for Azure. Organization and governance design considerations - Subscriptions serve as boundaries for scale, quota, cost, governance, security, and identity controls for Azure resources that are contained within them. - If you need to group together many subscriptions of the same workload archetype, create them under a management group. See Management groups design area for more information. - Subscriptions serve as a scale unit so component workloads can scale within platform subscription limits. Make sure you consider subscription resource limits as you design your workloads. - Subscriptions provide a management boundary for governance and isolation that clearly separates concerns. - Create separate"
+  },
+  {
+   "index": 16,
+   "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+   "title": "Management groups - Cloud Adoption Framework | Microsoft Learn",
+   "snippet": "## In this article\n\nUse management groups to organize and govern your Azure subscriptions. As the number of your subscriptions increases, management groups provide critical structure to your Azure environment and make it easier to manage your subscriptions. Use the following guidance to establish an effective management group hierarchy and organize your subscriptions according to best practices.\n\n## Management group design considerations [...] Don't assign application teams permissions via RBAC at management group scopes. Instead, assign permissions at the individual subscription or resource group scopes that they require access to. This is normally handled during the subscription vending process. This is not recommended because of over-permissioning and security risks, and added risk from inheritance. Instead, use management groups to assign Azure policies and initiatives that apply to all subscriptions in the management group that [...] `sandbox`\n`sandbox`\n\nCreate a platform management group under the root management group to support common platform policies and Azure role assignments. This grouping structure ensures that you can apply various policies to the subscriptions in your Azure foundation. This approach also centralizes the billing for common resources in one set of foundational subscriptions.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage Azure subscriptions and governance",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-12-19T00:00:00+00:00",
+   "word_count": 1627,
+   "rerank_score": 0.5005133,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Organize subscriptions with management groups"
+    ],
+    "reason": "Microsoft's Cloud Adoption Framework guidance on designing management group hierarchies (six-level depth limit, default placement under the tenant root, RBAC and policy scoping, landing zone structure). It is accurate and well organised, but architecture-focused rather than exam how-to, and it touches on Azure Policy and tags only in passing."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.725; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Management group design considerations",
+    "Management group recommendations",
+    "Management groups in the Azure landing zone architecture",
+    "Next step"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Use management groups to organize and govern your Azure subscriptions. As the number of your subscriptions increases, management groups provide critical structure to your Azure environment and make it easier to manage your subscriptions. Use the following guidance to establish an effective management group hierarchy and organize your subscriptions according to best practices. Management group design considerations Management group structures within a Microsoft Entra tenant support organizational mapping. Consider your management group structure thoroughly when your organization plans its Azure adoption at scale. - Determine how your organization separates out services that specific teams own or operate. - Determine whether you have specific functions that you need to keep separate for reasons like business requirements, operational requirements, regulatory requirements, data residency, data security, or data sovereignty compliance. - Use management groups to aggregate policy and initiative assignments via Azure Policy. - Enable Azure role-based access control (RBAC) authorization for management group operations to override the default authorization. By default, any principal, like a user principal or service principal, within a Microsoft Entra tenant can create new management groups. For more information, see How to protect your resource hierarchy. Also consider the following factors: - A management group tree can support up to six levels of depth. This limit doesn't include the tenant root level or the subscription level. - All new subscriptions are placed"
+  },
+  {
+   "index": 17,
+   "url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/manage-azure-subscription-policy",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/manage-azure-subscription-policy",
+   "title": "Manage Azure subscription policies - Microsoft Cost Management | Microsoft Learn",
+   "snippet": "### Exempted Users\n\nFor governance reasons, global administrators can block all subscription directory moves - in to or out of the current directory. However they might want to allow specific users to do both operations. For both situations, they can configure a list of exempted users that allows these users to bypass all the policy settings that apply to everyone else.\n\n#### Important note [...] 1. Sign in to the Azure portal.\n2. Navigate to Subscriptions. Manage Policies is shown on the command bar.   Screenshot of the Azure Subscriptions blade with the Manage Policies button highlighted.\n3. Select Manage Policies to view details about the current subscription policies set for the directory. A global administrator with elevated permissions can make edits to the settings including adding or removing exempted users. [...] ## Prerequisites\n\n Only directory global administrators with direct role assignment can edit subscription policies. Before editing subscription policies, the global administrator must Elevate access to manage all Azure subscriptions and management groups. Then they can edit subscription policies.\n All other users can only read the current policy setting.\n Subscriptions transferred into or out of a directory must remain associated with a Billing Tenant to ensure billing occurs correctly.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage Azure subscriptions and governance",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-04-26T00:00:00+00:00",
+   "word_count": 790,
+   "rerank_score": 0.47139415,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Microsoft docs on subscription transfer policies (moving subscriptions into or out of Entra ID directories). This is subscription governance background, not Azure Policy, management groups, locks, tags or budgets, so it is relevant but only partially aligned with the listed objectives. It is clear and accurate with portal steps."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.641; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Prerequisites",
+    "Available subscription policy settings",
+    "Subscriptions leaving a Microsoft Entra ID directory",
+    "Subscriptions entering a Microsoft Entra ID directory",
+    "Exempted Users",
+    "Important note",
+    "Setting subscription policy",
+    "Read subscription policy"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. This article helps you to configure Azure subscription policies to control the movement of Azure subscriptions from and into directories. The default behavior of these two policies is set to Allow no users (recommended) to help protect tenants from unauthorized subscription transfers. Global administrators can change these settings to Allow all users if needed. Note that the setting of Allow all users allows all authorized users, including authorized guest users on a subscription, to be able to transfer them. It does not mean all users in a directory. Important To improve tenant security, on May 1st, 2026, Microsoft updated the default behavior for subscription transfer policies. Subscriptions can no longer be transferred in to or out of your directory unless a global administrator explicitly allows it. If your organization previously set an explicit policy, that choice continues to be respected \u2014 no action is needed. If your organization never configured these policies and your workflows rely on users being able to move subscriptions in or out of your tenant, those workflows will break as a result of this change. To restore the previous behavior, a global administrator can update either policy to Allow all users. Prerequisites - Only directory global administrators with direct role assignment can edit subscription policies. Before editing subscription policies, the global administrator must Elevate access to manage all Azure subscriptions"
+  },
+  {
+   "index": 18,
+   "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/resource-provider-operations",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/role-based-access-control/resource-provider-operations",
+   "title": "Azure permissions - Azure RBAC | Microsoft Learn",
+   "snippet": "| Microsoft.Maintenance | Azure Maintenance Azure Update Manager |\n| Microsoft.ManagedOps |\n| Microsoft.ManagedServices | Azure Lighthouse |\n| Microsoft.Management | Use management groups to efficiently apply governance controls and manage groups of Azure subscriptions. | Management Groups |\n| Microsoft.PolicyInsights | Summarize policy states for the subscription level policy definition. | Azure Policy | [...] | Resource provider | Description | Azure service |\n --- \n| Microsoft.Advisor | Your personalized Azure best practices recommendation engine. | Azure Advisor |\n| Microsoft.Authorization | Azure Policy Azure RBAC Azure Resource Manager |\n| Microsoft.Automation | Simplify cloud management with process automation. | Automation |\n| Microsoft.Billing | Manage your subscriptions and see usage and billing. | Cost Management + Billing |\n| Microsoft.BillingBenefits | Azure savings plans |",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage Azure subscriptions and governance",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-07-01T00:00:00+00:00",
+   "word_count": 2166,
+   "rerank_score": 0.5482629,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_hard",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Microsoft reference index of resource provider permissions for RBAC custom roles. It is a lookup table, not teaching material, and does not explain Azure Policy, management groups, locks, tags or budgets."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Microsoft reference index of resource provider permissions for RBAC custom roles. It is a lookup table, not teaching material, and does not explain Azure Policy, management groups, locks, tags or budgets."
+   },
+   "reached": "vetted",
+   "outline": [
+    "General",
+    "Compute",
+    "Networking",
+    "Storage",
+    "Web and Mobile",
+    "Containers",
+    "Databases",
+    "Analytics",
+    "AI + machine learning",
+    "Internet of Things",
+    "Integration",
+    "Identity",
+    "Security",
+    "DevOps",
+    "Migration",
+    "Monitor",
+    "Management and governance",
+    "Hybrid + multicloud"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. This article lists the permissions for Azure resource providers, which are used in built-in roles. You can use these permissions in your own Azure custom roles to provide granular access control to resources in Azure. The permissions are always evolving. To get the latest permissions, use Get-AzProviderOperation or az provider operation list. Click the resource provider name in the following list to see the list of permissions. General | Resource provider | Description | Azure service | |---|---|---| | Microsoft.Addons | | core | | Microsoft.Capacity | | core | | Microsoft.Commerce | | core | | Microsoft.Marketplace | | core | | Microsoft.MarketplaceOrdering | | core | | Microsoft.Quota | | Azure Quotas | | Microsoft.Subscription | | core | | Microsoft.Support | | core | Compute | Resource provider | Description | Azure service | |---|---|---| | microsoft.app | | Azure Container Apps | | Microsoft.AppPlatform | A fully managed Spring Cloud service, built and operated with Pivotal. | Azure Spring Apps | | Microsoft.AVS | | Azure VMware Solution | | Microsoft.AzureFleet | | Azure Compute Fleet | | Microsoft.Batch | Cloud-scale job scheduling and compute management. | Batch | | Microsoft.Compute | Access cloud compute capacity and scale on demand (such as virtual machines) and only pay for the resources you use. | Virtual Machines Virtual Machine Scale Sets |"
+  },
+  {
+   "index": 19,
+   "url": "https://learn.microsoft.com/en-us/training/modules/design-governance",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/modules/design-governance",
+   "title": "Design Governance - Training | Microsoft Learn",
+   "snippet": "# Design governance\n\nAzure Architects design and recommend governance solutions.\n\n## Learning objectives\n\nIn this module, you learn how to:\n\n- Design for governance.\n- Design for management groups.\n- Design for Azure subscriptions.\n- Design for resource groups.\n- Design for resource tagging.\n- Design for Azure Policy.\n- Design for Azure role-based access control.\n- Design for Azure landing zones.\n\n## Prerequisites [...] ## Prerequisites\n\n- Conceptual knowledge of governance policies, resource organization, and subscription management.\n- Working experience with organizing resources, applying governance policies, and enforcing compliance requirements.\n\nTake the module assessment",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Manage Azure subscriptions and governance",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 93,
+   "rerank_score": 0.54956865,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "93 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Design governance",
+    "Learning objectives",
+    "Prerequisites"
+   ],
+   "excerpt": "Design governance Advanced Solution Architect Azure Policy Azure Resource Manager Azure Architects design and recommend governance solutions. Learning objectives In this module, you learn how to: - Design for governance. - Design for management groups. - Design for Azure subscriptions. - Design for resource groups. - Design for resource tagging. - Design for Azure Policy. - Design for Azure role-based access control. - Design for Azure landing zones. Prerequisites - Conceptual knowledge of governance policies, resource organization, and subscription management. - Working experience with organizing resources, applying governance policies, and enforcing compliance requirements."
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+   "url": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
+   "rank": 1,
+   "final_score": 0.8969,
+   "score_parts": {
+    "rerank": 0.1969,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/2070496/how-i-can-create-a-separate-management-groups-in-a",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/2070496/how-i-can-create-a-separate-management-groups-in-a",
+   "rank": 2,
+   "final_score": 0.6853,
+   "score_parts": {
+    "rerank": 0.1603,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 3 more resources (minimum 5)"
+ ],
+ "retrieval_errors": []
+}

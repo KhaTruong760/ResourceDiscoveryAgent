@@ -1,0 +1,2164 @@
+{
+ "case": "gcp-pca-resources-intermediate",
+ "variant": "baseline",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "7a44db9b-b612-49cc-9b29-ddb5ee870a35",
+  "input": {
+   "certification_id": 2,
+   "certification_slug": "gcp-pca",
+   "certification_name": "Google Cloud Professional Cloud Architect",
+   "exam_domain_id": 12,
+   "exam_domain_name": "Designing network, storage and compute resources",
+   "learning_objectives": [
+    "Choose a compute option (Compute Engine, GKE, Cloud Run, App Engine)",
+    "Choose a storage or database service (Cloud Storage, Cloud SQL, Spanner, Bigtable, Firestore)",
+    "Design VPC networks with Shared VPC and VPC peering"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "completed",
+  "started_at": "2026-12-03T04:37:44.928756Z",
+  "finished_at": "2026-12-03T04:38:07.103149Z",
+  "queries": [
+   {
+    "text": "Compute Engine vs GKE vs Cloud Run vs App Engine tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "how to design VPC network with Shared VPC peering tutorial",
+    "intent": "how_to"
+   },
+   {
+    "text": "Cloud Storage Cloud SQL Spanner Bigtable Firestore comparison tutorial",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "common mistakes Google Cloud compute storage architecture tutorial",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "deploy application GKE Cloud Run networking storage tutorial",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "Google Cloud Architecture Framework compute storage networking documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 51,
+   "after_rerank": 15,
+   "after_fetch": 10,
+   "after_extract": 8,
+   "after_near_dup": 8,
+   "after_judge": 7,
+   "selected": 7
+  },
+  "rejections": {
+   "https://cloud.google.com/blog/topics/developers-practitioners/where-should-i-run-my-stuff-choosing-google-cloud-compute-option": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2021-07-19 (from the page), max age 1460 days (medium)"
+   },
+   "https://tutorialsdojo.com/google-cloud-functions-vs-app-engine-vs-cloud-run-vs-gke": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 51, score 0.278"
+   },
+   "https://medium.com/google-cloud/choosing-between-gke-and-cloud-run-46f57b87035c": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://northflank.com/blog/app-engine-vs-cloud-run": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 51, score 0.203"
+   },
+   "https://encore.dev/articles/cloud-run-vs-gke": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 51, score 0.244"
+   },
+   "https://docs.cloud.google.com/appengine/migration-center/run/compare-gae-with-run": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 51, score 0.222"
+   },
+   "https://www.youtube.com/watch?v=x12EOsVt2oU": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://stackoverflow.com/questions/55696299/when-to-use-google-app-engine-flex-vs-google-cloud-run": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 51, score 0.153"
+   },
+   "https://www.reddit.com/r/googlecloud/comments/zibuea/cloud_run_vs_appengine": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 51, score 0.293"
+   },
+   "https://aws.plainenglish.io/complete-guide-to-aws-vpc-peering-connecting-private-networks-across-aws-18746372c850": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 51, score 0.097"
+   },
+   "https://dev.to/christiana_orji/a-comprehensive-guide-to-vpc-peering-in-gcp-and-azure-1ki7": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 51, score 0.162"
+   },
+   "https://cloud.google.com/blog/products/networking/inter-network-communication-design-with-ncc-vpc-peering": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 51, score 0.300"
+   },
+   "https://repost.aws/questions/QUWSijdpf3QRG6Q1NC356eXA/vpc-peering-architecture-best-practices-for-common-design-challenges": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 51, score 0.135"
+   },
+   "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-peering.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 51, score 0.228"
+   },
+   "https://www.youtube.com/watch?v=liQk1piVdxE": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://medium.com/@gadikoyachandrareddy/gcp-networking-deep-dive-shared-vpc-nat-firewalls-peering-ncc-vpn-interview-ready-guide-4b31edb23564": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.youtube.com/watch?v=PcEEZnAAJ24": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://medium.com/@zaigam22/cloud-sql-vs-spanner-vs-bigtable-vs-bigquery-vs-firestore-48a74b031592": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.youtube.com/watch?v=xRjWZwh5Ip4": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://cloud.google.com/blog/topics/developers-practitioners/databases-google-cloud-part-2-options-glance": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2022-10-27 (from the page), max age 1460 days (medium)"
+   },
+   "https://www.yugabyte.com/blog/new-to-google-cloud-databases-5-areas-of-confusion-that-you-better-be-aware-of": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 51, score 0.246"
+   },
+   "https://cloudmasterit.com/en/blog/gcp-cdl-database-storage-selection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 51, score 0.345"
+   },
+   "https://notes.kodekloud.com/docs/Google-Cloud-Professional-Data-Engineer-Certification/Database-SQL-NoSQL-and-memory/Cloud-SQL-vs-Cloud-Spanner/page": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 51, score 0.267"
+   },
+   "https://quizlet.com/study-guides/google-cloud-data-storage-options-services-and-use-cases-41aa6a90-bc63-4233-a317-6278597fe189": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.devopsschool.com/tutorials/google-cloud-local-ssd-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-compute": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 51, score 0.148"
+   },
+   "https://iaee.substack.com/p/infrastructure-on-google-cloudintuitively": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 51, score 0.196"
+   },
+   "https://www.youtube.com/watch?v=lvZk_sc8u5I": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://docs.cloud.google.com/compute/docs/disks": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 51, score 0.249"
+   },
+   "https://vishalbulbule.medium.com/10-common-cloud-architecture-mistakes-and-how-to-avoid-them-for-cost-savings-and-performance-8bbd3673408a": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 51, score 0.124"
+   },
+   "https://immune.institute/en/blog/disenar-una-arquitectura-cloud-segura": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 51, score 0.114"
+   },
+   "https://cloud.google.com/discover": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 51, score 0.257"
+   },
+   "https://solutionsreview.com/data-storage/google-cloud-storage-challenges": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 51, score 0.122"
+   },
+   "https://www.hycu.com/blog/google-cloud-backup-complete-baas-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 51, score 0.115"
+   },
+   "https://discuss.google.dev/c/google-cloud/cloud-community-articles/184": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 51, score 0.088"
+   },
+   "https://thenewstack.io/tutorial-deploying-a-web-application-on-google-cloud-run": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 51, score 0.131"
+   },
+   "https://www.youtube.com/watch?v=qaxwf3BIZIQ": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=-_9fotoQZbc": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://logz.io/blog/containerized-app-gke": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 51, score 0.127"
+   },
+   "https://googlecloudplatform.github.io/scion/hosted/ha/setup-gcp": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 51, score 0.173"
+   },
+   "https://medium.com/google-developer-experts/this-is-cloud-run-a-decision-guide-for-developers-ce3c81f7a181": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/gke-and-cloud-run": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 51, score 0.315"
+   },
+   "https://www.skills.google/focuses/10445?parent=catalog": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 51, score 0.144"
+   },
+   "https://cloud.google.com/run": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 51, score 0.214"
+   },
+   "https://cloud.google.com/docs/compute-area#expandable-2": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 51, score 0.369"
+   },
+   "https://cloud.google.com/docs/compute-area#expandable-1": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://cloud.google.com/docs/compute-area#expandable-2 (query 'Google Cloud Architecture Framework compute storage networking documentation')"
+   },
+   "https://cloud.google.com/architecture/single-zone-deployment-compute-engine": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 51, score 0.254"
+   },
+   "https://cloud.google.com/architecture/enterprise-app-oracle-exadata-database-compute-engine": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 51, score 0.275"
+   },
+   "https://cloud.google.com/adoption-framework": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 51, score 0.195"
+   },
+   "https://cloud.google.com/learn/training/cloud-infrastructure": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a Google Cloud training catalog page listing course and skill badge titles for the Cloud Engineer and Cloud Architect learning paths. It teaches no content on compute selection, storage choice or VPC design, and only links to courses elsewhere."
+   },
+   "https://cloud.google.com/learn/what-is-cloud-architecture": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 51, score 0.345"
+   },
+   "https://cloud.google.com/blog/topics/solutions-how-tos/optimize-your-system-design-using-architecture-framework-principles": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 51, score 0.221"
+   },
+   "https://cloud.google.com/architecture/oracle-peoplesoft-with-oci-exadata": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 51, score 0.307"
+   }
+  },
+  "selected_urls": [
+   "https://docs.cloud.google.com/architecture/best-practices-vpc-design",
+   "https://cloud.google.com/architecture/enterprise-app-oracle-database-compute-engine",
+   "https://oneuptime.com/blog/post/2026-02-17-how-to-choose-between-shared-vpc-and-vpc-peering-for-multi-project-networking-on-gcp/view",
+   "https://jayendrapatil.com/google-cloud-app-engine-vs-cloud-run-vs-gke",
+   "https://jayendrapatil.com/google-cloud-spanner-vs-firestore-vs-cloud-sql",
+   "https://dataroots.io/blog/best-practices-for-choosing-a-database-on-google-cloud-platform-gcp",
+   "https://brains4cloud.com/en/guides/cdl/deep-dive/d2-data-storage"
+  ],
+  "unmet_constraints": [],
+  "llm_input_tokens": 42825,
+  "llm_output_tokens": 2124,
+  "search_calls": 6,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.1639686,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://jayendrapatil.com/google-cloud-app-engine-vs-cloud-run-vs-gke",
+   "url_canonical": "https://jayendrapatil.com/google-cloud-app-engine-vs-cloud-run-vs-gke",
+   "title": "App Engine vs Cloud Run vs GKE \u2013 Compute Compared",
+   "snippet": "1. Do you need Kubernetes-specific features? (StatefulSets, DaemonSets, service mesh, custom operators) \u2192 GKE\n2. Is your workload stateless and request-driven? \u2192 Consider Cloud Run\n3. Do you need scale-to-zero with container flexibility? \u2192 Cloud Run\n4. Do you prefer deploying code without containers? \u2192 App Engine Standard\n5. Do you need GPUs with serverless scaling? \u2192 Cloud Run (single L4) or GKE (multi-GPU) [...] - Application-centric model: one App Engine application per Google Cloud project.\n- Applications consist of services (microservices), each with multiple versions.\n- Standard: runs in Google\u2019s sandboxed infrastructure with language-specific runtimes.\n- Flexible: runs on Compute Engine VMs in Docker containers managed by Google.\n- Built-in services (Memcache, Task Queues) tightly integrated but create vendor lock-in.\n- Automatic load balancing across instances within a service. [...] - App Engine Standard: use scale-to-zero for low-traffic apps; leverage free tier quotas.\n- Cloud Run: use \u201cCPU only allocated during request processing\u201d for bursty traffic; switch to \u201cCPU always allocated\u201d (30% cheaper per vCPU-second) for steady traffic.\n- GKE Autopilot: right-size pod resource requests; use Flex CUDs for predictable workloads (28% savings on 1-year, 46% on 3-year).",
+   "domain": "jayendrapatil.com",
+   "source": "web_search",
+   "query": "Compute Engine vs GKE vs Cloud Run vs App Engine tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-07-03T00:00:00+00:00",
+   "word_count": 2874,
+   "rerank_score": 0.44492707,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Choose a compute option (Compute Engine, GKE, Cloud Run, App Engine)"
+    ],
+    "reason": "A detailed comparison of App Engine, Cloud Run and GKE, with tables on scaling, cold starts and pricing, plus use-case guidance, a decision flowchart, exam tips and practice questions with hidden answers. It covers the compute-choice objective well but barely touches Compute Engine, storage or VPC design. A few details (e.g. App Engine Standard listed with Shared VPC networking) could use verification."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "App Engine vs Cloud Run vs GKE \u2013 Google Cloud Compute Services Compared",
+    "Overview",
+    "Service Overview",
+    "App Engine",
+    "Cloud Run",
+    "Google Kubernetes Engine (GKE)",
+    "Detailed Comparison Table",
+    "Architecture Comparison",
+    "App Engine Architecture",
+    "Cloud Run Architecture",
+    "GKE Architecture",
+    "Scaling Comparison",
+    "Scale-to-Zero",
+    "Autoscaling Behavior",
+    "Cold Start Comparison",
+    "Pricing Comparison",
+    "Cost Optimization Tips",
+    "Use Cases \u2014 When to Choose Each",
+    "Choose App Engine When:",
+    "Choose Cloud Run When:",
+    "Choose GKE When:",
+    "Decision Flowchart",
+    "Quick Decision Guide",
+    "Migration Paths",
+    "Google Cloud Certification Exam Tips",
+    "Practice Questions",
+    "Show Answer",
+    "Show Answer",
+    "Show Answer",
+    "Show Answer"
+   ],
+   "excerpt": "App Engine vs Cloud Run vs GKE \u2013 Google Cloud Compute Services Compared Overview Google Cloud offers multiple compute platforms for running applications, each with different levels of abstraction, control, and operational overhead. App Engine, Cloud Run, and Google Kubernetes Engine (GKE) represent three distinct approaches to application hosting \u2014 from fully managed PaaS to container-native serverless to full Kubernetes orchestration. This guide provides a comprehensive comparison to help you choose the right compute platform based on your application requirements, team expertise, and operational preferences. Service Overview App Engine - App Engine is Google Cloud\u2019s original Platform-as-a-Service (PaaS), launched in 2008. - Designed for web applications and mobile backends with minimal infrastructure management. - Offers two environments: - Standard Environment \u2014 sandboxed runtime with specific language versions, scales to zero, free daily quotas. - Flexible Environment \u2014 runs on Compute Engine VMs, supports custom runtimes via Docker, minimum 1 instance always running. - Supports Python, Java, Node.js, Go, PHP, Ruby (Standard); any language via custom Docker images (Flexible). - Provides built-in services: Memcache, Task Queues, Cron, Identity-Aware Proxy. - One application per project with multiple services and versions for traffic splitting. - Google recommends Cloud Run for new serverless workloads; App Engine remains fully supported. Cloud Run - Cloud Run is a fully managed serverless platform for running stateless containers. - Accepts any container image that listens for HTTP requests or processes events (via Eventarc). - Scales automatically from zero to thousands of instances based on incoming traffic. - Supports"
+  },
+  {
+   "index": 1,
+   "url": "https://cloud.google.com/blog/topics/developers-practitioners/where-should-i-run-my-stuff-choosing-google-cloud-compute-option",
+   "url_canonical": "https://cloud.google.com/blog/topics/developers-practitioners/where-should-i-run-my-stuff-choosing-google-cloud-compute-option",
+   "title": "Where should I run my stuff? Choosing a Google Cloud compute option | Google Cloud Blog",
+   "snippet": "### What are your team dynamics like?\n\nIf you have a small team of developers and you want their attention focused on the code, then a serverless option such as Cloud Run or App Engine is  a good choice because you won\u2019t have to have a team managing the infrastructure, scale, and operations. If you have bigger teams, along with your own tools and processes, then Compute Engine or GKE makes more sense because it enables you to define your own process for CI/CD, security, scale, and operations. [...] Use Cloud Run if you just need to deploy a containerized application in a programming language of your choice with HTTP/s and websocket support. Examples: websites, APIs, data processing apps, webhooks.\n\nUse App Engine if you want to deploy and host a web based application (HTTP/s) in a serverless platform. Examples: web applications, mobile app backends [...] Cloud Run - A fully managed serverless platform that runs individual containers. You give code or a container to Cloud Run, and it hosts and auto scales as needed to respond to web and other events.\n\nApp Engine - A fully managed serverless platform for complete web applications. App Engine handles the networking, application scaling, and database scaling. You write a web application in one of the supported languages, deploy to App Engine, and it handles scaling, updating versions, and so on.",
+   "domain": "cloud.google.com",
+   "source": "web_search",
+   "query": "Compute Engine vs GKE vs Cloud Run vs App Engine tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2021-07-19T00:00:00+00:00",
+   "word_count": 958,
+   "rerank_score": 0.5889134,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2021-07-19 (from the page), max age 1460 days (medium)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Where should I run my stuff? Choosing a Google Cloud compute option",
+    "Priyanka Vergadia",
+    "Brian Dorsey",
+    "What are these services?",
+    "What level of abstraction do you need?",
+    "What is your use case?",
+    "Need portability with open source?",
+    "What are your team dynamics like?",
+    "What type of billing model do you prefer?",
+    "Conclusion"
+   ],
+   "excerpt": "Where should I run my stuff? Choosing a Google Cloud compute option Priyanka Vergadia Staff Developer Advocate, Google Cloud Brian Dorsey Developer Advocate Where should you run your workload? It depends...Choosing the right infrastructure options to run your application is critical, both for the success of your application and for the team that is managing and developing it. This post breaks down some of the most important factors that you need to consider when deciding where you should run your stuff! Click to enlarge What are these services? Compute Engine - Virtual machines. You reserve a configuration of CPU, memory, disk, and GPUs, and decide what OS and additional software to run. Kubernetes Engine - Managed Kubernetes clusters. Kubernetes is an open-source system for automating deployment, scaling, and management of containerized applications. You create a cluster and configure which containers to run; Kubernetes keeps them running and manages scaling, updates and connectivity. Cloud Run - A fully managed serverless platform that runs individual containers. You give code or a container to Cloud Run, and it hosts and auto scales as needed to respond to web and other events. App Engine - A fully managed serverless platform for complete web applications. App Engine handles the networking, application scaling, and database scaling. You write a web application in one of the supported languages, deploy to App Engine, and it handles scaling, updating versions, and so on. Cloud Functions - Event-driven serverless functions. You write individual function code and Cloud Functions calls your"
+  },
+  {
+   "index": 2,
+   "url": "https://tutorialsdojo.com/google-cloud-functions-vs-app-engine-vs-cloud-run-vs-gke",
+   "url_canonical": "https://tutorialsdojo.com/google-cloud-functions-vs-app-engine-vs-cloud-run-vs-gke",
+   "title": "Google Cloud Functions vs App Engine vs Cloud Run vs GKE - Tutorials Dojo",
+   "snippet": "container ecosystem like Cloud Build, Artifact Registry, Docker.   Your container instances run in a secure sandbox environment isolated from other resources.   With Cloud Run, you can automatically scale up or down from zero to N depending on traffic.   Cloud Run services are regional and are automatically replicated across multiple zones.   Cloud Run provides an out-of-the-box integration with Cloud Monitoring, Cloud Logging, Cloud Trace, and Error Reporting to monitor the health performance [...] versions of your application, A/B test it, and perform incremental feature rollouts by using traffic splitting.   App Engine easily integrates with Cloud Monitoring and Cloud Logging to monitor your app\u2019s health and performance. It also works with Cloud Debugger and Error Reporting to help you diagnose and fix bugs quickly.   You can run your applications in App Engine using the standard or flexible environments. You are allowed to simultaneously use both environments for your application to [...] You can eliminate operational overhead expenses by enabling auto-repair, auto-upgrade, and release channels   GKE lets you reserve a CIDR range for your cluster, allowing your cluster IPs to coexist with private network IPs via Google Cloud VPN.   With GKE, you can choose clusters designed to the availability, version stability, isolation, and pod traffic requirements of your mission-critical workloads.   You can automatically scale your application deployment up and down based on CPU and",
+   "domain": "tutorialsdojo.com",
+   "source": "web_search",
+   "query": "Compute Engine vs GKE vs Cloud Run vs App Engine tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27758604,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 51, score 0.278"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://medium.com/google-cloud/choosing-between-gke-and-cloud-run-46f57b87035c",
+   "url_canonical": "https://medium.com/google-cloud/choosing-between-gke-and-cloud-run-46f57b87035c",
+   "title": "Choosing Between GKE and Cloud Run",
+   "snippet": "Sitemap\n\nOpen in app\n\nSign up\n\nSign in\n\n epoch, you crammed all that code in a container. Now you\u2019re left asking yourself: how should I deploy this to GCP?\n\nThere\u2019s a number of ways to run a containerized workload on GCP: on a Google Compute Engine (GCE) instance, possibly backed by a managed instance group (MIG); App Engine Flex; on Cloud Run, a managed service for running containers; or \u2014 perhaps most complex of all \u2014 on a Google Kubernetes Engine (GKE) cluster. [...] There are no bad choices. Or maybe there are no bad choices _remaining_. We\u2019ve already removed a couple from our list for good reasons: AppEngine due to the higher level of boilerplate, opinionated setup, project structure and, to some extent, its limited support for programming languages and versions (despite having support for a custom runtime environment); and GCE, a bit of a legacy choice, which avoids the complexity of considering/maintaining the operating system of a VM and the components [...] While it\u2019s a drop-dead simple managed service for running a container, it is the more limited platform\u2013that is, it supports the narrowest set of use cases, and is therefore a great place to begin an evaluation. Generally speaking, Cloud Run tends to be really useful for synchronous, event-driven applications and microservices. The canonical example of a synchronous, event-driven application is web application, but Cloud Run also supports asynchronous events from services like Cloud Tasks. Cloud",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Compute Engine vs GKE vs Cloud Run vs App Engine tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.44767818,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://northflank.com/blog/app-engine-vs-cloud-run",
+   "url_canonical": "https://northflank.com/blog/app-engine-vs-cloud-run",
+   "title": "App Engine vs. Cloud Run: A real-world engineering comparison | Blog \u2014 Northflank",
+   "snippet": "A good rule of thumb: if your traffic is spiky or you want scale-to-zero, choose Cloud Run. For steady traffic, App Engine may be cheaper or easier to estimate.\n\n### Pricing verdict:\n\n App Engine is cost-predictable but potentially wasteful.\n Cloud Run is cost-efficient, especially for low-traffic or bursty workloads.\n\n## Security and networking: Both solid, slightly different strengths [...] Google Cloud Run takes a different approach. It\u2019s based on containers. You bring your own Docker image (or use Cloud Build to create one), and Cloud Run runs it in a serverless fashion. You\u2019re not limited by language or runtime, and you can configure things more granularly. It\u2019s technically closer to Kubernetes and Knative than traditional PaaS, but Google\u2019s abstraction makes it feel almost as easy to use as App Engine. [...] | Category | App Engine | Cloud Run |\n --- \n| Philosophy | Classic PaaS \u2013 Google manages almost everything | Container-first \u2013 you bring the code, Google runs it |\n| Developer experience | Simple CLI deploys, great for fast MVPs and small teams | Requires Docker knowledge, better for experienced or polyglot teams |\n| Flexibility | Limited runtime access and customization | Full control over runtime, language, and binaries |",
+   "domain": "northflank.com",
+   "source": "web_search",
+   "query": "Compute Engine vs GKE vs Cloud Run vs App Engine tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2025855,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 51, score 0.203"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://encore.dev/articles/cloud-run-vs-gke",
+   "url_canonical": "https://encore.dev/articles/cloud-run-vs-gke",
+   "title": "Cloud Run vs GKE (2026): Scaling, Pricing, Operations Compared \u2013 Encore",
+   "snippet": "GKE gives you a Kubernetes cluster whose control plane Google runs. In Autopilot mode Google also manages nodes and bills per Pod resource request; in Standard mode you manage node pools and pay for the underlying Compute Engine VMs. Both carry the cluster management fee of $0.10 per cluster per hour, with a free tier credit that covers one Autopilot or zonal cluster per billing account. [...] On Google Cloud, a containerized backend usually runs on Cloud Run or on Google Kubernetes Engine. Cloud Run is the shorter path: push a container, get an HTTPS endpoint that scales with traffic. GKE gives you the Kubernetes API and everything that comes with it, which matters once you need sidecars, custom networking or workloads that do not fit the request model. [...] Pick Cloud Run for HTTP services with uneven traffic where scale to zero and minimal operations matter most. Pick GKE when you need Kubernetes itself: existing Helm charts, operators, a service mesh, or a platform team that already runs clusters.",
+   "domain": "encore.dev",
+   "source": "web_search",
+   "query": "Compute Engine vs GKE vs Cloud Run vs App Engine tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.24382739,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 51, score 0.244"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://docs.cloud.google.com/appengine/migration-center/run/compare-gae-with-run",
+   "url_canonical": "https://docs.cloud.google.com/appengine/migration-center/run/compare-gae-with-run",
+   "title": "Compare App Engine and Cloud Run \u00a0|\u00a0 App Engine migration center \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "By default, the target utilization for CPU and concurrency for a Cloud Run service is 60%. To optimize for cost and performance, you can customize these values. For more information, see Configure custom scaling controls for services.\n\nApp Engine flexible environment uses the Compute Engine Autoscaler, and therefore has very different scaling characteristics than both App Engine standard environment and Cloud Run.\n\n## Migrate scaling controls from App Engine to Cloud Run [...] | Configuration setting | App Engine standard environment | App Engine flexible environment | Cloud Run |\n ---  --- |\n| Compute resources | F1 | 1 vCPU, .6GB | 1 vCPU, 512MB |\n| Maximum concurrency (requests) | 10 | None | 80 |\n| Request timeout |  Automatic scaling: 10 minutes  Manual/Basic scaling: 24 hours | 60 minutes | 5 minutes |\n| CPU utilization target | 60% | 50% | 60% |\n| Maximum instances | None | 20 | 100 |\n| Minimum instances | 0 | 2 | 0 |\n\n### Entrypoint [...] Cloud Run does not have a top-level Application resource, or the corresponding `default` service.\n Cloud Run services in the same project can be deployed to different regions. In App Engine, all services in the project are in the same region.\n Cloud Run uses the term Revision, instead of Version, to align with the Knative resource model.",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "Compute Engine vs GKE vs Cloud Run vs App Engine tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.22197445,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 51, score 0.222"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://www.youtube.com/watch?v=x12EOsVt2oU",
+   "url_canonical": "https://youtube.com/watch?v=x12EOsVt2oU",
+   "title": "Moving from GKE to Cloud Run",
+   "snippet": "traffic at night or on weekends. If they use Cloud Run, they can scale the application to zero so they don't have to pay for those times. Got it. So let's say we want to move the application to Cloud Run. How would we do that? Well this application was running on Kubernetes Engine already. So it is in a container. Here it is in Artifact Registry. First let's talk about permissions. We can run our Cloud Run service under the default Compute Engine service account. This service account has most [...] # Moving from GKE to Cloud Run\n\nDeciding between Google Kubernetes Engine (GKE) and Cloud Run for your containerized application? The good news is, you can start with either and adapt later!  In this video, Mofi Rahman joins Martin Omander to demonstrate how to migrate an application from GKE to Cloud Run, detailing all the necessary steps. This practical guide covers the flexibility of Google Cloud's container platforms and how to switch between them as your needs evolve. [...] it gave the URL to my application on Cloud Run. Let me open it in my browser. And there it is. My application used to run on Google Kubernetes Engine, but it is now running on Cloud Run. That was easy! Yeah, if it's a 100 meter race to deploy an application, with Cloud Run we only have to run the first 50. Cloud Run does the rest. I like that. So next time someone asks me whether to use Cloud Run or Kubernetes Engine, what should I tell them? Most importantly, use containers.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Compute Engine vs GKE vs Cloud Run vs App Engine tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://stackoverflow.com/questions/55696299/when-to-use-google-app-engine-flex-vs-google-cloud-run",
+   "url_canonical": "https://stackoverflow.com/questions/55696299/when-to-use-google-app-engine-flex-vs-google-cloud-run",
+   "title": "When to use Google App Engine Flex vs Google Cloud Run - Stack Overflow",
+   "snippet": "I want to deploy containerized code using one of Google's serverless options. From what I understand Google has two options for this:\n\nI've watched the 2019 Google Next talk Where Should I Run My Code? Choosing From 5+ Compute Options. And I read Jerry101's answer to the general question \"What is the difference between Google App Engine and Google Cloud Run?\".\n\nTo me it basically sounds like Cloud Run is the answer to the limitations of using Google App Engine Flexible Environment. [...] The reasons I can think of to choose App Engine Flexible Environment over Cloud Run are:\n\n- Legacy - if your code currently relies on App Engine Flex you might not want to deal with moving it\n- Track record - App Engine Flex has been around for a while in general availability and in that sense has a track record, whereas Cloud Run is just in Beta [...] But those are both operation type considerations. Neither is a concern for me. Is there a technical advantage to choosing App Engine Flex over Cloud Run?\n\nThanks\n\nNote: The beta Serverless VPC Access for App Engine is only available for the standard environment as of this question posting April 2019, not for Flex, so that's not a consideration in the question of App Engine Flex vs Cloud Run",
+   "domain": "stackoverflow.com",
+   "source": "web_search",
+   "query": "Compute Engine vs GKE vs Cloud Run vs App Engine tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15323243,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 51, score 0.153"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://www.reddit.com/r/googlecloud/comments/zibuea/cloud_run_vs_appengine",
+   "url_canonical": "https://reddit.com/r/googlecloud/comments/zibuea/cloud_run_vs_appengine",
+   "title": "cloud run vs appengine? : r/googlecloud - Reddit",
+   "snippet": "Cloud Run is superior to App Engine, Cloud Run lets you use containers, any programming language, any web framework, and include your own",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "Compute Engine vs GKE vs Cloud Run vs App Engine tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29250988,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 51, score 0.293"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://oneuptime.com/blog/post/2026-02-17-how-to-choose-between-shared-vpc-and-vpc-peering-for-multi-project-networking-on-gcp/view",
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-17-how-to-choose-between-shared-vpc-and-vpc-peering-for-multi-project-networking-on-gcp/view",
+   "title": "How to Choose Between Shared VPC and VPC Peering for Multi-Project Networking",
+   "snippet": "`graph TD H[Host Project - Central VPC] --> S1[Service Project - Frontend] H --> S2[Service Project - Backend] H --> S3[Service Project - Data] H --> S4[Service Project - ML] H --> I[Internet via Cloud NAT] H --> V[VPN to On-Premise]`\n\n### Limited Peering for Specific Connections\n\nGood for smaller environments with clear boundaries:\n\n`graph TD P[Production VPC] <--> M[Monitoring VPC] P <--> S[Staging VPC] D[Dev VPC] <--> S`\n\n## Decision Checklist [...] `# Step 1: Enable Shared VPC on the host project gcloud compute shared-vpc enable host-project # Step 2: Create the shared network in the host project gcloud compute networks create shared-network \\ --project=host-project \\ --subnet-mode=custom # Create subnets for different teams or environments gcloud compute networks subnets create frontend-subnet \\ --project=host-project \\ --network=shared-network \\ --region=us-central1 \\ --range=10.0.1.0/24 gcloud compute networks subnets create [...] The biggest limitation of VPC Peering is that it is not transitive. If Project A peers with Project B, and Project B peers with Project C, Project A cannot reach Project C through Project B.\n\n`Shared VPC: A <--> B <--> C (all can communicate) VPC Peering: A <--> B B <--> C A cannot reach C`\n\nIf you need A-to-C communication with peering, you must create a direct peering connection between them. This creates a full mesh that becomes hard to manage at scale:",
+   "domain": "oneuptime.com",
+   "source": "web_search",
+   "query": "how to design VPC network with Shared VPC peering tutorial",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-02-17T00:00:00+00:00",
+   "word_count": 1383,
+   "rerank_score": 0.5450684,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Design VPC networks with Shared VPC and VPC peering"
+    ],
+    "reason": "A focused comparison of Shared VPC and VPC Peering, with a feature table, gcloud examples, the non-transitivity limitation and a decision checklist, which maps directly to the VPC design objective. It is mostly accurate, but calling Shared VPC 'transitive' is loose wording, since it is a single network. There are worked examples but no practice exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "The Core Difference",
+    "Feature Comparison",
+    "When to Use Shared VPC",
+    "Centralized Network Management",
+    "Centralized Firewall Management",
+    "Deploying Resources in Service Projects",
+    "Use Shared VPC When",
+    "When to Use VPC Peering",
+    "Independent Team Networking",
+    "Cross-Organization Connectivity",
+    "Service-to-Service Communication",
+    "Use VPC Peering When",
+    "The Non-Transitive Problem with VPC Peering",
+    "Architecture Patterns",
+    "Hub-and-Spoke with Shared VPC",
+    "Limited Peering for Specific Connections",
+    "Decision Checklist",
+    "Conclusion",
+    "Nawaz Dhandala",
+    "Help improve this post"
+   ],
+   "excerpt": "When your GCP environment grows beyond a single project, you need a way for resources in different projects to communicate. Google Cloud gives you two main options: Shared VPC and VPC Peering. They solve the same basic problem - cross-project networking - but with fundamentally different approaches and trade-offs. The Core Difference Shared VPC lets multiple projects share a single VPC network. One project (the host project) owns the network, and other projects (service projects) deploy resources into subnets of that shared network. All resources share the same IP space, firewall rules, and routes. VPC Peering connects two independent VPC networks. Each project keeps its own VPC with its own IP ranges, firewall rules, and routes. Peering exchanges routes between them so resources can communicate using internal IP addresses. Think of Shared VPC as multiple teams working in the same office building (shared infrastructure). VPC Peering is like two separate office buildings connected by a private route. Feature Comparison | Feature | Shared VPC | VPC Peering | |---|---|---| | Network ownership | Centralized (host project) | Independent per project | | IP address management | Centralized | Per project | | Firewall rules | Centralized (host project) | Per project | | Routes | Shared across projects | Exchanged between peers | | Transitive connectivity | Yes (all service projects can communicate) | No (A-B and B-C does not mean A-C) | | Max connections | Quota-based service project attachments per host | Quota-based peerings per VPC network |"
+  },
+  {
+   "index": 11,
+   "url": "https://docs.cloud.google.com/architecture/best-practices-vpc-design",
+   "url_canonical": "https://docs.cloud.google.com/architecture/best-practices-vpc-design",
+   "title": "Best practices and reference architectures for VPC design | Cloud Architecture Center | Google Cloud Documentation",
+   "snippet": "VPC Network Peering enables two VPC networks to connect with each other internally over Google's SDN, whether or not they belong to the same project or the same organization. VPC Network Peering merges the control plane and flow propagation between each peer, allowing the same forwarding characteristics as if all the VMs were in the same VPC network. When VPC networks are peered, all subnets, alias IP ranges, and internal forwarding rules are accessible, and each VPC network maintains its own [...] The following diagram illustrates a centralized hybrid connectivity design using NCC:\n\nAlternatively, you can use VPC Network Peering and custom advertised routes to provide access to shared hybrid connections, if you won't exceed resource limits and you require the use of NVAs.\n\nThe following diagram illustrates centralized hybrid connectivity with VPC Network Peering custom routes: [...] When you use VPC Network Peering, ensure that the totals of the resources needed for all directly connected peers don't exceed the limits on VM instances, number of peering connections, and internal forwarding rules.",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "how to design VPC network with Shared VPC peering tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2025-01-30T00:00:00+00:00",
+   "word_count": 7114,
+   "rerank_score": 0.40443742,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Design VPC networks with Shared VPC and VPC peering"
+    ],
+    "reason": "This is Google's official Architecture Center guide to VPC design. It covers custom mode networks, subnet grouping, Shared VPC host and service project patterns, and subnet-level networkUser grants, and the outline shows further sections on VPC Network Peering, NCC and hybrid connectivity. It is accurate, well structured and practical, aimed at architects who already know the basics, but it has no exercises and covers only the networking objective."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "General principles and first steps",
+    "Identify decision makers, timelines, and pre-work",
+    "Consider VPC network design early",
+    "Keep it simple",
+    "Use clear naming conventions",
+    "Addresses and subnets",
+    "Use custom mode VPC networks",
+    "Group applications into fewer subnets with larger address ranges",
+    "Single VPC network and Shared VPC",
+    "Start with a single VPC network for resources that have common requirements",
+    "Use Shared VPC for administration of multiple working groups",
+    "Grant the network user role at the subnet level",
+    "Use a single host project if resources require multiple network interfaces",
+    "Use multiple host projects if resource requirements exceed the quota of a single project",
+    "Use multiple host projects if you need separate administration policies for each VPC network",
+    "Deciding whether to create multiple VPC networks",
+    "Create a single VPC network per project to map VPC resource quotas to projects",
+    "Create a VPC network for each autonomous team, with shared services in a common VPC network",
+    "Create VPC networks in different projects for independent IAM controls",
+    "Isolate sensitive data in its own VPC network",
+    "Connecting multiple VPC networks",
+    "Choose the VPC connection method that meets your cost, performance, and security needs",
+    "Use NCC VPC spokes",
+    "Use VPC Network Peering if you need to insert NVAs or if your application doesn't support Private Service Connect",
+    "Use external routing if you don't need private IP address communication",
+    "Use Cloud VPN to connect VPC networks that host service access points that are not transitively reachable over NCC",
+    "Use virtual appliances to control traffic between VPC networks through a cloud device",
+    "Service connectivity",
+    "Hybrid design: connecting an on-premises environment",
+    "Use dynamic routing when possible"
+   ],
+   "excerpt": "This guide introduces best practices and typical enterprise architectures for the design of Virtual Private Cloud (VPC) with Google Cloud. This guide is for cloud network architects and system architects who are already familiar with Google Cloud networking concepts. General principles and first steps Identify decision makers, timelines, and pre-work. Consider VPC network design early. Keep it simple. Use clear naming conventions. Identify decision makers, timelines, and pre-work As a first step in your VPC network design, identify the decision makers, timelines, and pre-work necessary to ensure that you can address stakeholder requirements. Stakeholders might include application owners, security architects, solution architects, and operations managers. The stakeholders themselves might change depending on whether you are planning your VPC network for a project, a line of business, or the entire organization. Part of the pre-work is to get the team acquainted with concepts and terminology around VPC network design. Useful documents include the following: - Resource Manager documentation - Identity and Access Management (IAM) documentation - Virtual Private Cloud documentation Consider VPC network design early Make VPC network design an early part of designing your organizational setup in Google Cloud. It can be disruptive to your organization if you later need to change fundamental things such as how your network is segmented or where your workloads are located. Different VPC network configurations can have significant implications for routing, scale, and security. Careful planning and deep understanding of your specific considerations helps you to create a solid architectural foundation for incremental workloads."
+  },
+  {
+   "index": 12,
+   "url": "https://aws.plainenglish.io/complete-guide-to-aws-vpc-peering-connecting-private-networks-across-aws-18746372c850",
+   "url_canonical": "https://aws.plainenglish.io/complete-guide-to-aws-vpc-peering-connecting-private-networks-across-aws-18746372c850",
+   "title": "Complete Guide to AWS VPC Peering: Connecting Private Networks Across AWS | by Sanjal S Eralil | AWS in Plain English",
+   "snippet": "Private Connection:\n\n- Traffic never traverses the public internet\n- Uses AWS\u2019s private global network backbone\n- Encrypted in transit automatically\n\nNon-Transitive:\n\n- If VPC-A peers with VPC-B, and VPC-B peers with VPC-C\n- VPC-A CANNOT reach VPC-C through VPC-B\n- Each peering relationship must be explicit\n\nOne-to-One:\n\n- Each peering connection links exactly two VPCs\n- To connect 3 VPCs, you need 3 peering connections (A\u2194B, B\u2194C, A\u2194C)\n\nFlexible: [...] ## 3. When to Use VPC Peering\n\n### Ideal Use Cases\n\n\u2705 Connecting application tiers across VPCs\n\n- Front-end VPC needs to access back-end database VPC\n- Microservices in different VPCs need to communicate\n\n\u2705 Shared services architecture\n\n- Multiple application VPCs accessing a central monitoring/logging VPC\n- Multiple environments (dev, test, prod) accessing shared services\n\n\u2705 Cross-account access [...] Why 2 Availability Zones?\n\n- High availability: If one AZ fails, workloads continue in the other\n- Separate NAT Gateways: If NAT in AZ1 fails, AZ2 pods still have internet access\n\n## 2. What is VPC Peering?\n\n### Definition\n\nVPC Peering creates a private network connection between two VPCs using AWS\u2019s internal network infrastructure. Once established, resources in peered VPCs can communicate using private IP addresses as if they were in the same network.\n\n### Key Characteristics",
+   "domain": "aws.plainenglish.io",
+   "source": "web_search",
+   "query": "how to design VPC network with Shared VPC peering tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.09664629,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 51, score 0.097"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://dev.to/christiana_orji/a-comprehensive-guide-to-vpc-peering-in-gcp-and-azure-1ki7",
+   "url_canonical": "https://dev.to/christiana_orji/a-comprehensive-guide-to-vpc-peering-in-gcp-and-azure-1ki7",
+   "title": "A Comprehensive Guide to VPC Peering in GCP and Azure - DEV Community",
+   "snippet": "<!--THE END-->\n\n- Let's name it peer-a-to-b\n- In VPC network, select your vpc-a\n- In peer VPC network, select \"in another project\"\n- Go to your project-b, click it and copy the ID\n- Paste it under \"in peer VPC network\" in your project-a\n\n<!--THE END-->\n\n- Type vpc-b in VPC network name\n- Configure Routes by enabling \" Export custom routes\" and \"Import custom routes\"\n- Create\n\nGo to your project-b [...] - search VPC network, then click VPC peering\n- Click on create connection\n- Click continue\n- Let's name it peer-b-to-a\n- Your VPC network, choose vpc-a\n- Choose another network\n- Then put the ID of project-a\n- Then put vpc-a under name of vpc network\n- Configure Routes by enabling \"Export custom routes\" and \"Import custom routes\"\n- Click create\n\nStep 6: Test Connectivity [...] <!--THE END-->\n\n- Click on other, and type ICMP\n\n-Go to your project-b and repeat the above steps\n\n- Name it allow-vpc-peering\n- Source IP, put 10.0.0.0/24 (project-a subnet)\n\nStep 5: Establish VPC Peering\n\n- Go to your project-a\n- Search VPC network\n- Click on vpc-a peering\n- Click create VPC connection\n- Click continue\n\n<!--THE END-->",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "how to design VPC network with Shared VPC peering tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.16226083,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 51, score 0.162"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://cloud.google.com/blog/products/networking/inter-network-communication-design-with-ncc-vpc-peering",
+   "url_canonical": "https://cloud.google.com/blog/products/networking/inter-network-communication-design-with-ncc-vpc-peering",
+   "title": "Inter-network communication design with ncc vpc peering | Google Cloud Blog",
+   "snippet": "To understand how to think about designing your network, let's look at the flow of a packet from an external network to an application located in workload VPC network 1 located in Google Cloud. This design is focused on the use of VPC Network Peering. The network is composed of an external network (on-prem and other clouds), and the Google Cloud network (transit VPC, services access VPC, managed services VPC, workloads VPC).\n\nThis design uses the following services for its end-to-end solution: [...] In this more modern design, we use Network Connectivity Center with a star configuration and interconnect spokes. To understand how to think about designing your network in this configuration, let's look at the flow of a packet from an external network to an application located in the workload VPC 1. [...] As your cloud projects grow and you add additional networks, you need inter-network communication. Cross-Cloud Network provides a set of functionality and architectures for any-to-any connectivity leveraging Google\u2019s software-defined global scaled backbone to connect your distributed applications.\n\nLet\u2019s look at two architectural patterns: one based on VPC Network Peering, and the other on Network Connectivity Center.\n\n### #1 - Inter-VPC communication with VPC Network Peering example pattern",
+   "domain": "cloud.google.com",
+   "source": "web_search",
+   "query": "how to design VPC network with Shared VPC peering tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29973045,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 51, score 0.300"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://repost.aws/questions/QUWSijdpf3QRG6Q1NC356eXA/vpc-peering-architecture-best-practices-for-common-design-challenges",
+   "url_canonical": "https://repost.aws/questions/QUWSijdpf3QRG6Q1NC356eXA/vpc-peering-architecture-best-practices-for-common-design-challenges",
+   "title": "VPC Peering Architecture: Best Practices for Common Design Challenges | AWS re:Post",
+   "snippet": "IP overlap: In general, don't do this. VPC peering is very strict and even if it wasn't I strongly recommend that you do not use overlapping IP addresses unless you have a very specific and good reason (of which there are extremely few). Ref: \n\nMulti-VPC connectivity: Peering is good up until it isn't - either you run into hard limits; or the overhead of maintaining a lot of routes and a lot of peering connections is not worth it. Transit Gateway or Cloud WAN are the appropriate services to use. [...] Route tables: I don't know what you're asking for here. You need route tables - as you get more peering connections they are going to get more complex. Transit Gateway/Cloud WAN make that much easier by acting as that \"core router\".\n\nScaling peering: In general we would recommend that you don't have a large number of peering connections because you need to maintain it - or write the automation to do that. There's nothing specifically \"wrong\" there, just that it is effort for you. [...] Security: You need to be a lot more specific about what you're looking for here. What \"guarantees\" are required? What security features are mandatory for you?\n\nSecurity Groups/NACLs: I would start with security groups and use NACLs only when necessary. There is a far larger conversation to be had here but the vast majority of what most customers want to do can be done with Security Groups which makes your life easier - especially for future maintenance.",
+   "domain": "repost.aws",
+   "source": "web_search",
+   "query": "how to design VPC network with Shared VPC peering tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.13524376,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 51, score 0.135"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-peering.html",
+   "url_canonical": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-peering.html",
+   "title": "Connect VPCs using VPC peering - Amazon Virtual Private Cloud",
+   "snippet": "The process of creating a VPC peering connection uses the existing VPC infrastructure\nto establish this connection, without the requirement of a gateway, AWS Site-to-Site VPN, or any additional\nphysical hardware. This design ensures that there is no single point of failure or bandwidth\nbottleneck. [...] A VPC peering connection is a networking connection between two VPCs that enables you to\nroute traffic between them privately. Resources in peered VPCs can communicate with each other\nas if they are within the same network. You can create a VPC peering connection between your own\nVPCs, with a VPC in another AWS account, or with a VPC in a different AWS Region. Traffic\nbetween peered VPCs never traverses the public internet.\n\nFor more information, see the Amazon VPC Peering Guide. [...] One of the key advantages of a VPC peering connection is the ability to connect VPCs across\ndifferent AWS accounts or even different AWS Regions. This flexibility allows organizations\nto seamlessly integrate their cloud resources, whether they are within the same account or\nspread across multiple accounts and geographic locations. The private nature of the connection\nalso ensures that all data traffic between the peered VPCs remains within the AWS network,",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "how to design VPC network with Shared VPC peering tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.22751264,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 51, score 0.228"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://www.youtube.com/watch?v=liQk1piVdxE",
+   "url_canonical": "https://youtube.com/watch?v=liQk1piVdxE",
+   "title": "Ep. 12 VPC Peering and Shared VPC in Google Cloud Explained",
+   "snippet": "Welcome to another exciting GCP video tutorial. In this tutorial, you will learn all about VPC Peering and Shared VPC in Google Cloud and",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "how to design VPC network with Shared VPC peering tutorial",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://medium.com/@gadikoyachandrareddy/gcp-networking-deep-dive-shared-vpc-nat-firewalls-peering-ncc-vpn-interview-ready-guide-4b31edb23564",
+   "url_canonical": "https://medium.com/@gadikoyachandrareddy/gcp-networking-deep-dive-shared-vpc-nat-firewalls-peering-ncc-vpn-interview-ready-guide-4b31edb23564",
+   "title": "GCP Networking Deep Dive: Shared VPC, NAT, Firewalls, Peering ...",
+   "snippet": "Go to Console \u2192 VPC network \u2192 Shared VPC. Select the project you want to act as the Host Project. Click Set up Shared VPC. Click Save and",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "how to design VPC network with Shared VPC peering tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4678915,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://www.youtube.com/watch?v=PcEEZnAAJ24",
+   "url_canonical": "https://youtube.com/watch?v=PcEEZnAAJ24",
+   "title": "[ GCP 17 ] Creating VPC peering connections in Google Cloud",
+   "snippet": "In this video, I will show you how to create VPC peering connections in Google Cloud Platform. Google Cloud Platform Playlist:",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "how to design VPC network with Shared VPC peering tutorial",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://jayendrapatil.com/google-cloud-spanner-vs-firestore-vs-cloud-sql",
+   "url_canonical": "https://jayendrapatil.com/google-cloud-spanner-vs-firestore-vs-cloud-sql",
+   "title": "Spanner vs Firestore vs Cloud SQL \u2013 GCP Databases",
+   "snippet": "- Cost at high scale: Spanner provides best price-performance for high-throughput global workloads; Cloud SQL becomes expensive when hitting vertical limits; Firestore operation costs can grow with high read volumes\n- Global writes: Only Spanner supports consistent multi-region writes natively\n- Developer experience: Firestore offers the fastest path from idea to production with real-time SDKs; Cloud SQL offers familiar tooling; Spanner requires understanding distributed database concepts [...] Answer: C \u2013\n\nExplanation: Firestore in Native mode provides built-in real-time synchronization, offline support for mobile SDKs, automatic serverless scaling (including scaling to zero), and a generous free tier \u2014 making it ideal for startups with unpredictable growth. Cloud Spanner\u2019s minimum cost (~$65/month) and Cloud SQL\u2019s always-on instances are overkill for early-stage apps. Bigtable doesn\u2019t provide real-time sync or offline support.\n\n### Question 3 [...] - Scale direction: Spanner scales horizontally (add nodes), Cloud SQL scales vertically (bigger instance), Firestore scales automatically (serverless)\n- Cost at low scale: Firestore is cheapest (free tier, pay-per-use); Cloud SQL moderate (small instances from ~$7/month); Spanner highest minimum (~$65/month)",
+   "domain": "jayendrapatil.com",
+   "source": "web_search",
+   "query": "Cloud Storage Cloud SQL Spanner Bigtable Firestore comparison tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-07-03T00:00:00+00:00",
+   "word_count": 3046,
+   "rerank_score": 0.42477044,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Choose a storage or database service (Cloud Storage, Cloud SQL, Spanner, Bigtable, Firestore)"
+    ],
+    "reason": "A detailed, structured comparison of Spanner, Firestore and Cloud SQL across data model, scaling, consistency, pricing, SLA and global distribution, with 'when to choose' guidance, exam tips and practice questions with answers. It covers only three of the storage services (no Cloud Storage or Bigtable), and some specifics are very recent or preview features that could date quickly."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "\ud83d\udccb Post Overview",
+    "Overview",
+    "Data Model",
+    "Cloud Spanner",
+    "Firestore",
+    "Cloud SQL",
+    "Scaling",
+    "Cloud Spanner",
+    "Firestore",
+    "Cloud SQL",
+    "Consistency Model",
+    "Cloud Spanner",
+    "Firestore",
+    "Cloud SQL",
+    "Pricing Model",
+    "Cloud Spanner",
+    "Firestore",
+    "Cloud SQL",
+    "Availability & SLA",
+    "Cloud Spanner",
+    "Firestore",
+    "Cloud SQL",
+    "Global Distribution",
+    "Cloud Spanner",
+    "Firestore",
+    "Cloud SQL",
+    "Transactions",
+    "Cloud Spanner",
+    "Firestore",
+    "Cloud SQL"
+   ],
+   "excerpt": "\ud83d\udccb Post Overview This comprehensive comparison covers Google Cloud\u2019s three primary database services \u2014 Cloud Spanner, Firestore, and Cloud SQL \u2014 analyzing their data models, scaling capabilities, consistency guarantees, pricing, availability, global distribution, and transaction support to help you choose the right database for your workload. Last updated: June 2026 Overview - Cloud Spanner is a fully managed, globally distributed, horizontally scalable relational database with strong (external) consistency, designed for mission-critical OLTP workloads requiring unlimited scale. - Firestore is a fully managed, serverless NoSQL document database with real-time synchronization, offline support, and automatic scaling \u2014 ideal for mobile/web apps and rapid development. - Cloud SQL is a fully managed relational database service supporting MySQL, PostgreSQL, and SQL Server \u2014 best suited for traditional applications needing familiar RDBMS capabilities within a single region. Data Model Cloud Spanner - Relational data model with schemas, tables, rows, and columns - Supports both GoogleSQL and PostgreSQL interface (dialect) - Multi-model support (2024-2025): relational, graph (Spanner Graph), key-value, vector search (ANN with ScaNN), and full-text search in a single database - Interleaved tables for parent-child relationships with data co-location - Secondary indexes, JSON columns, and JSON indexing - Maximum row size: 100 MB; maximum database size: virtually unlimited Firestore - NoSQL document-oriented data model with collections and documents - Schema-flexible: documents contain fields with various data types (strings, numbers, booleans, arrays, maps, references, timestamps, geopoints) - Hierarchical data with subcollections and nested documents - Two modes: Native mode (document DB with real-time) and Datastore mode"
+  },
+  {
+   "index": 21,
+   "url": "https://medium.com/@zaigam22/cloud-sql-vs-spanner-vs-bigtable-vs-bigquery-vs-firestore-48a74b031592",
+   "url_canonical": "https://medium.com/@zaigam22/cloud-sql-vs-spanner-vs-bigtable-vs-bigquery-vs-firestore-48a74b031592",
+   "title": "Medium",
+   "snippet": "NeedBest choiceStandard relational appCloud SQLGlobal relational at scale, ACIDSpannerHuge NoSQL throughput, time series/IoTBigtableReal-time mobile/web appFirestoreAnalytics, dashboards, reportingBigQuery\n\n### Conclusion\n\nStart with the two questions \u2014 transactional or analytical? and SQL or NoSQL? \u2014 and the right service usually picks itself. For most apps, Cloud SQL is the sensible default; reach for Spanner, Bigtable, Firestore, or BigQuery when your scale or access pattern demands it. [...] - When should I use Bigtable instead of Firestore? Use Bigtable for massive analytical/time-series throughput with key-based access; Firestore for app data needing real-time sync and document queries.\n- Which Google Cloud database is cheapest? It depends on workload, but Cloud SQL is usually the most economical starting point for small-to-mid relational apps. [...] - Is BigQuery a database or a data warehouse? A data warehouse for analytics \u2014 not a transactional database.\n- What\u2019s the difference between Cloud SQL and Spanner? Cloud SQL scales vertically in a single region; Spanner scales horizontally across regions with 99.999% availability and external consistency.\n- Is Firestore the same as Datastore? They share a storage engine. Firestore Native mode is recommended for new apps; Datastore mode supports legacy Datastore API apps.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Cloud Storage Cloud SQL Spanner Bigtable Firestore comparison tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4920179,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://www.youtube.com/watch?v=xRjWZwh5Ip4",
+   "url_canonical": "https://youtube.com/watch?v=xRjWZwh5Ip4",
+   "title": "Cloud SQL, Cloud Spanner, or Firestore?",
+   "snippet": "can grow with your application\u2019s traffic and data volume across multiple regions. Cloud Spanner has a consistency of SQL databases like Cloud SQL with the scalability of NoSQL databases like Firestore. You could say that the benefits span across both products. So when would you use Cloud SQL or Firestore. Well, if cost is an issue and you only need a regional, not globally scalable SQL database, then go with Cloud SQL. Similarly, if cost is a concern and you need global scalability, but not [...] # Cloud SQL, Cloud Spanner, or Firestore?\n\nBe a Cloud Digital Leader! \n\nWhat's the difference between Cloud SQL, Cloud Spanner, and Firestore, and how do you know when to choose one over the other? This video breaks it down to help you on your journey to become Cloud Digital Leader certified. \n\nTo learn more, take the full course here: \n\n- Author: Google Cloud\n- Channel: \n- Published: 2024-05-24\n- View count: 4,622 views\n\n## Transcript [...] If you want to be Cloud Digital Leader certified, you need to know this. Let's say you need a relational database that can easily grow with your applications, traffic, and data volume across multiple regions. What Cloud product do you use? Cloud SQL, Cloud Spanner, or Firestore? The answer is Cloud Spanner. Why? Because it's a relational database meaning it comes with all the benefits of SQL, but it also has the ability to horizontally scale globally. Therefore, it can grow with your",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Cloud Storage Cloud SQL Spanner Bigtable Firestore comparison tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://brains4cloud.com/en/guides/cdl/deep-dive/d2-data-storage",
+   "url_canonical": "https://brains4cloud.com/en/guides/cdl/deep-dive/d2-data-storage",
+   "title": "Storage and databases in Google Cloud: explained with examples (CDL)",
+   "snippet": "| Dimension | Firestore | Bigtable |\n --- \n| Model | Nested JSON documents with collections | Wide table: rows + columns (sparse) |\n| Scale | TB (automatic) | Petabytes (horizontal) |\n| Latency | Milliseconds (real-time queries) | Sub-10ms for reads/writes |\n| Queries | Complex queries with composite indexes | Only by row key and range scans (no SQL) |\n| RT sync | Yes \u2014 real-time listeners for clients | No \u2014 batch/streaming processing | [...] Brains4Cloud\n\nESEN\n\nPractice  CDL\n\nTopic 1 of 3\n\nD2 \u00b7 Exploring data with Google Cloud\n\n# Storage and databases in Google Cloud\n\nA complete guide to choosing the right storage service: Cloud Storage, Cloud SQL, Firestore, Bigtable, Spanner, and more.\n\n The complete storage map\n Cloud Storage in depth\n Databases: detailed comparison\n The value of data: conceptual foundations\n AlloyDB \u2014 high-performance PostgreSQL\n Data Governance\n\n## The complete storage map [...] | Service | Type | Scale | Best for |\n ---  --- |\n| Cloud Storage | Objects | Unlimited | Files, images, backups, data lakes, static content |\n| Cloud SQL | Relational SQL | TB | OLTP web apps with MySQL, PostgreSQL, or SQL Server |\n| Cloud Spanner | Distributed global SQL | Petabytes | Global-scale SQL with strong consistency and 99.999% availability |\n| AlloyDB | PostgreSQL compatible | TB | Enterprise OLTP + OLAP workloads on PostgreSQL with 4x performance and a built-in columnar engine |",
+   "domain": "brains4cloud.com",
+   "source": "web_search",
+   "query": "Cloud Storage Cloud SQL Spanner Bigtable Firestore comparison tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-09-27T00:00:00+00:00",
+   "word_count": 1111,
+   "rerank_score": 0.61196244,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "too_easy",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Choose a storage or database service (Cloud Storage, Cloud SQL, Spanner, Bigtable, Firestore)"
+    ],
+    "reason": "A CDL-oriented guide with comparison tables for Cloud Storage classes, Cloud SQL vs Spanner, Firestore vs Bigtable and AlloyDB, which directly supports the storage selection objective. It is pitched at the entry-level Cloud Digital Leader exam, has some imprecise figures (e.g. Spanner pricing) and includes padding on governance, so it is shallow for an intermediate PCA learner; it ends with one self-check question."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "Topic 1 of 3 A complete guide to choosing the right storage service: Cloud Storage, Cloud SQL, Firestore, Bigtable, Spanner, and more. Golden rule for the CDL: first ask yourself what type of data? (objects, relational, NoSQL, analytical) and then at what scale? (small/medium vs petabytes). | Service | Type | Scale | Best for | |---|---|---|---| | Cloud Storage | Objects | Unlimited | Files, images, backups, data lakes, static content | | Cloud SQL | Relational SQL | TB | OLTP web apps with MySQL, PostgreSQL, or SQL Server | | Cloud Spanner | Distributed global SQL | Petabytes | Global-scale SQL with strong consistency and 99.999% availability | | AlloyDB | PostgreSQL compatible | TB | Enterprise OLTP + OLAP workloads on PostgreSQL with 4x performance and a built-in columnar engine | | Firestore | NoSQL document | TB | Mobile/web apps with real-time data and sync | | Bigtable | NoSQL columnar | Petabytes | Time series, IoT, AdTech at massive scale with sub-10ms latency | | Memorystore | In-memory cache | GB-TB | Managed Redis/Memcached for session and query caching | | BigQuery | Analytical data warehouse | Petabytes | Historical data analysis, reporting, ML with SQL | The 4 storage classes Class Standard SLA 99.99% Access Unlimited with no extra charge Typical use Active data: app images, websites, frequently accessed data Nearline 99.95% Min 30 days, charged per access Monthly backups, data accessed ~once a month Coldline Min 90 days, charged per access Quarterly"
+  },
+  {
+   "index": 24,
+   "url": "https://dataroots.io/blog/best-practices-for-choosing-a-database-on-google-cloud-platform-gcp",
+   "url_canonical": "https://dataroots.io/blog/best-practices-for-choosing-a-database-on-google-cloud-platform-gcp",
+   "title": "Best Practices for Selecting a Database on Google Cloud Platform",
+   "snippet": "| Feature | Cloud SQL | BigQuery | Cloud Spanner | Bigtable | Cloud Datastore | Firestore |\n---------\n| Database Type | Relational | Data Warehouse | Relational & NoSQL | NoSQL | NoSQL | NoSQL |\n| Use Case | Traditional DB Apps | Analytics, OLAP | Globally-distributed, mission-critical apps | Time-series Data | Web & Mobile Apps | Real-time Apps |\n| Scaling | Vertical, Manual | Horizontal, Auto | Horizontal, Auto | Horizontal, Auto | Horizontal, Auto | Horizontal, Auto | [...] GCP provides both relational and NoSQL database options. Relational databases, like Cloud SQL (MySQL, PostgreSQL) and Cloud Spanner, are suitable for structured data with complex relationships, ensuring ACID (Atomicity, Consistency, Isolation, Durability) transactions and strong consistency. NoSQL databases, such as Cloud Firestore, Cloud Datastore, and Bigtable, are best suited for large-scale, unstructured or semi-structured data with high scalability and eventual consistency. [...] 3. Cloud Spanner: Cloud Spanner is a globally-distributed, horizontally-scalable database service that provides both relational and NoSQL capabilities. It combines the benefits of traditional relational databases with the scalability of NoSQL databases. Cloud Spanner offers strong consistency and global ACID transactions, making it an excellent choice for mission-critical, globally-distributed applications.",
+   "domain": "dataroots.io",
+   "source": "web_search",
+   "query": "Cloud Storage Cloud SQL Spanner Bigtable Firestore comparison tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 1367,
+   "rerank_score": 0.38574538,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a storage or database service (Cloud Storage, Cloud SQL, Spanner, Bigtable, Firestore)"
+    ],
+    "reason": "Blog post offering general database selection criteria, short service overviews and a comparison table covering Cloud SQL, Spanner, Bigtable, Firestore and BigQuery; it omits Cloud Storage. Several table entries are wrong or outdated (Bigtable listed as eventually consistent with secondary indexes, Spanner and Bigtable as on-demand pricing, Firestore using GQL, Cloud SQL limited to 30TB), so it is risky for exam prep."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "How to choose your database on GCP?",
+    "Understand Your Data and Use Case:",
+    "Choose Between Relational and NoSQL Databases:",
+    "Consider Scalability:",
+    "Evaluate Performance Requirements:",
+    "Factor in Geographic Distribution:",
+    "Security and Compliance:",
+    "Cost Optimisation:",
+    "Evaluate Database Management and Operations:",
+    "Commonly Used Databases on GCP",
+    "Comparison"
+   ],
+   "excerpt": "By Dishani Sen In our previous blog, we gently introduced GCP for data engineering and shared a lite edition of best practices, when it comes to data storage, security and machine learning. In this one, we will dive deep into choosing a database on GCP. The importance of a database in data engineering cannot be overstated. Data engineering is the backbone of any data-driven organisation, responsible for designing, building, and maintaining the infrastructure and systems that enable efficient and effective data processing and analysis. A well-chosen and well-designed database plays a central role in the success of data engineering efforts Migrating to Google Cloud Platform (GCP) can bring numerous benefits to an organisation, including improved scalability, agility, and cost-effectiveness. However, the success of a migration largely depends on choosing the correct database for your specific needs. How to choose your database on GCP? Google Cloud Platform (GCP) offers a wide array of database services, each tailored to specific use cases. In this blog, we'll explore the best practices for selecting the ideal database on GCP to meet the needs of your technical projects. Let's jump in! Understand Your Data and Use Case: Before making any decisions, take the time to understand your data and the requirements of your application. Consider the volume of data, the read and write patterns, the required data structure, and any specific performance or compliance needs. Different databases excel in distinct scenarios, so a thorough assessment of your use case is the first step to a"
+  },
+  {
+   "index": 25,
+   "url": "https://cloud.google.com/blog/topics/developers-practitioners/databases-google-cloud-part-2-options-glance",
+   "url_canonical": "https://cloud.google.com/blog/topics/developers-practitioners/databases-google-cloud-part-2-options-glance",
+   "title": "Databases on Google Cloud part 2 - Options at a glance | Google Cloud Blog",
+   "snippet": "- If you need full SQL support for an online transaction processing (OLTP) system, consider\n  \n  Cloud Spanner or Cloud SQL\n- If you need interactive querying in an online analytical processing (OLAP) system, consider\n  \n  BigQuery\n- If you need to store highly structured objects in a document database, with support for ACID transactions and SQL-like queries, consider\n  \n  Firestore\n- For in-memory data storage with low latency, consider\n  \n  Memorystore [...] A database options decision tree showing design considerations leading to choices among BigQuery, Cloud Bigtable, Cloud Storage, Cloud Memorystore, Cloud SQL, Cloud Spanner, Cloud Firestore, Firebase Realtime Database, Prometheus, and AlloyDB A database options decision tree showing design considerations leading to choices among BigQuery, Cloud Bigtable, Cloud Storage, Cloud Memorystore, Cloud SQL, Cloud Spanner, Cloud Firestore, Firebase Realtime Database, Prometheus, and AlloyDB [...] ### Cloud Spanner\n\n1. Relational, horizontally scalable, global database with strong consistency\n2. Supports schemas, ACID transactions, and SQL queries (ANSI 2011)\n3. Scales horizontally in regions, but can also scale across regions for workloads that have more stringent availability requirements\n4. Handles large amounts of data and for high transactional consistency\n5. Preferred when you require sharding for higher throughput, access and low latency",
+   "domain": "cloud.google.com",
+   "source": "web_search",
+   "query": "Cloud Storage Cloud SQL Spanner Bigtable Firestore comparison tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": "2022-10-27T00:00:00+00:00",
+   "word_count": 2671,
+   "rerank_score": 0.49567938,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2022-10-27 (from the page), max age 1460 days (medium)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Databases on Google Cloud part 2 - Options at a glance",
+    "Abirami Sukumaran",
+    "A guide to databases on Google Cloud: Part 2 - Options at a glance",
+    "Google Cloud Storage Options",
+    "Cloud SQL",
+    "Cloud Spanner",
+    "BigQuery",
+    "Cloud Firestore (Cloud Datastore)",
+    "Cloud Bigtable",
+    "Cloud Storage",
+    "Firebase Realtime Database"
+   ],
+   "excerpt": "Databases on Google Cloud part 2 - Options at a glance Abirami Sukumaran Staff Developer Advocate A guide to databases on Google Cloud: Part 2 - Options at a glance Isaac Newton said, \u201cIf I have seen farther than others it is because I have stood on the shoulders of giants.\u201d He meant that in order to explain the Law of Gravity, he used the work of major thinkers who came before him in order to make intellectual progress (as-in giving credit). In the 1640\u2019s (yes, the time of the English Civil War and the start of the mini Ice Age), we can say the Age of Reason began and the word \u201cdata\u201d was also (re)born in a way. Why? Hard to assert a specific reason, it could be apropos of all those events of that decade, and somewhere amidst all that, the scientists and Churchmen (rather Churchman, Henry Hammond who really coined the term data) started to pen down their credit in books and there was a continued proliferation of data to reason their finding (and most times to reason why their work was better than that of the others). And thus comes to us the word datum from the Latin verb dare (it means \u201cto give\u201d, not the English dare). Dare to Recap History? Data is history captured through language (it has become the future as well, but that is for another day). Now we all like history (well, most of us). But it is highly likely the"
+  },
+  {
+   "index": 26,
+   "url": "https://www.yugabyte.com/blog/new-to-google-cloud-databases-5-areas-of-confusion-that-you-better-be-aware-of",
+   "url_canonical": "https://yugabyte.com/blog/new-to-google-cloud-databases-5-areas-of-confusion-that-you-better-be-aware-of",
+   "title": "New to Google Cloud Databases? 5 Areas of Confusion That You Better Be Aware of | Yugabyte",
+   "snippet": "Need for horizontal write scalability either in the same region or across multiple regions is the single driver for choosing Cloud Spanner over Cloud SQL. But as we know in real-world cases, we can never predict when exactly we need to horizontal scale. Whenever such a situation arises, the application has to be re-written and the database has to be migrated from Cloud SQL to Cloud Spanner. Both these tasks can turn out to be painful in practice.\n\n### Cloud Spanner vs. Cloud BigTable [...] Google\u2019s recommendation is to pick BigTable for single-region analytics use cases and Spanner for multi-region operational use cases. This distinction is also very hard to implement in practice. A time series app for a custom DevOps monitoring use case looks very similar to the early days of a SaaS infrastructure monitoring platform built by New Relic and Datadog. The latter use case requires multi-region scalability and strongly consistent secondary indexes. Going with BigTable on day 1 will [...] ### Cloud Spanner\n\nGlobally distributed, highly available relational databaseservice with both single region and multi-region deployment configurations. Inserts and updates are through a custom API while reads and DDL operations are though a Spanner-specific flavor of SQL. Good for distributed OLTP apps such as retail product catalog, SaaS user identity and online gaming.\n\n## NoSQL Databases\n\n### Cloud BigTable",
+   "domain": "yugabyte.com",
+   "source": "web_search",
+   "query": "Cloud Storage Cloud SQL Spanner Bigtable Firestore comparison tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.24603528,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 51, score 0.246"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://cloudmasterit.com/en/blog/gcp-cdl-database-storage-selection",
+   "url_canonical": "https://cloudmasterit.com/en/blog/gcp-cdl-database-storage-selection",
+   "title": "Cloud SQL, AlloyDB, Spanner, Bigtable, Firestore, and Autoclass",
+   "snippet": "How to pick the right store from Cloud Storage, BigQuery, Cloud SQL, AlloyDB, Spanner, Bigtable, and Firestore with four questions, plus AlloyDB",
+   "domain": "cloudmasterit.com",
+   "source": "web_search",
+   "query": "Cloud Storage Cloud SQL Spanner Bigtable Firestore comparison tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34481892,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 51, score 0.345"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://notes.kodekloud.com/docs/Google-Cloud-Professional-Data-Engineer-Certification/Database-SQL-NoSQL-and-memory/Cloud-SQL-vs-Cloud-Spanner/page",
+   "url_canonical": "https://notes.kodekloud.com/docs/Google-Cloud-Professional-Data-Engineer-Certification/Database-SQL-NoSQL-and-memory/Cloud-SQL-vs-Cloud-Spanner/page",
+   "title": "Cloud SQL vs Cloud Spanner",
+   "snippet": "In this lesson we compare Cloud SQL and Cloud Spanner \u2014 two managed relational database services on Google Cloud that solve different problems and target",
+   "domain": "notes.kodekloud.com",
+   "source": "web_search",
+   "query": "Cloud Storage Cloud SQL Spanner Bigtable Firestore comparison tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26683867,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 51, score 0.267"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://quizlet.com/study-guides/google-cloud-data-storage-options-services-and-use-cases-41aa6a90-bc63-4233-a317-6278597fe189",
+   "url_canonical": "https://quizlet.com/study-guides/google-cloud-data-storage-options-services-and-use-cases-41aa6a90-bc63-4233-a317-6278597fe189",
+   "title": "Google Cloud Data Storage Options: Services and Use Cases Study Guide",
+   "snippet": "Key services include Cloud Storage, Firestore, Bigtable, Cloud SQL, Spanner, and BigQuery. Each service has specific use cases, advantages, and",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "Cloud Storage Cloud SQL Spanner Bigtable Firestore comparison tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49450764,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://www.devopsschool.com/tutorials/google-cloud-local-ssd-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-compute",
+   "url_canonical": "https://devopsschool.com/tutorials/google-cloud-local-ssd-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-compute",
+   "title": "Google Cloud Local SSD Tutorial: Architecture, Pricing, Use Cases, and Hands-On Guide for Compute \u2013 Tutorials",
+   "snippet": "- Local SSD is best for non-authoritative and non-sensitive temporary data unless you have validated encryption/key-management requirements with official docs and internal compliance.\n- Ensure data classification policies explicitly allow ephemeral local storage for the chosen data type.\n\n### Common security mistakes [...] - Using Local SSD does not itself incur network charges, but the typical pattern is:\n- Download from Cloud Storage to Local SSD \u2192 local compute \u2192 upload results.\n- If your compute and storage are in different regions/zones, data transfer can dominate cost and latency. Prefer co-locating compute and storage in the same region when possible.\n\n### How to optimize cost [...] ### Architectures\n\n- Tiered storage architecture: Durable store (Cloud Storage / PD / Hyperdisk) + Local SSD cache tier.\n- Ephemeral compute: Autoscaled instance groups where each VM uses Local SSD for scratch.\n- Pipeline staging: Dataflow-like patterns on VMs: download \u2192 process \u2192 upload.\n\n### Production vs dev/test usage",
+   "domain": "devopsschool.com",
+   "source": "web_search",
+   "query": "common mistakes Google Cloud compute storage architecture tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.1477644,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 51, score 0.148"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://iaee.substack.com/p/infrastructure-on-google-cloudintuitively",
+   "url_canonical": "https://iaee.substack.com/p/infrastructure-on-google-cloudintuitively",
+   "title": "Infrastructure on Google Cloud\u2014Intuitively and Exhaustively Explained",
+   "snippet": "GCS, Google Cloud Storage, is neither of these things. It\u2019s a distributed object store that exposes an abstraction called \u201cBlob Storage.\u201d In blob storage, there is no folder structure. Instead, it\u2019s a flat \u201ckey-value\u201d storage system, where everything you upload has a specific name. These names can look like a folder structure, like \u201cimages/designs/set-design-1.pdf\u201d, but in reality that entire URI is a key, not a specific subdirectory. [...] As a quick editorial note, I wanted to use firebase to make this example \u201ceasier\u201d, which I think it is in some respects. However, I think the abstraction around firebase auth and firestore adds a level of confustion in this section. Future examples will use more GCP native approaches, which might be more intuitive.\n\n## Google Cloud Storage\n\nIn most cloud environments there are three key, fundamental types of storage: object storage, block storage, and file storage. [...] Block storage works by saving all data into fixed-size blocks. If you have a large file, it\u2019s saved across numerous blocks. They don\u2019t have to be close to each other, but when you have a hard drive that takes time to move around in physical space, having your data fragmented around your hard drive makes reads slower. Defragmentation is the process of moving stuff around so that data representing the same thing are next to each other. This isn\u2019t practically required anymore, as storage has",
+   "domain": "iaee.substack.com",
+   "source": "web_search",
+   "query": "common mistakes Google Cloud compute storage architecture tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.19594806,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 51, score 0.196"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://www.youtube.com/watch?v=lvZk_sc8u5I",
+   "url_canonical": "https://youtube.com/watch?v=lvZk_sc8u5I",
+   "title": "Google Cloud Full Course for Beginners [2025] | GCP Tutorial with Hands-On Labs | GCP Crash Course",
+   "snippet": "so whenever you create a bucket you specify the type of storage class that bucket belongs to and all the objects inside that bucket will inherit that storage class unless it is specified otherwise so it defines the object's availability and pricing model it also defines how fast the requested data can be retrieved from the bucket so there are four type of storage classes that gcp support standard storage class near line Co line and archival let's see the differences between all those four so [...] you use parallel composite uploads to upload larger files using GS udle a block storage is a type of storage which emulates the behavior of a physical hard drive these data diss are stored in blocks and are attached to the compute in Google Cloud it means they are attached to compute engine or a kubernetes engine which is gke then we have a concept of persistent disc because a block storage can be persistent or non-persistent in nature a persistent disc is a high performance block storage that [...] year so there is a minimum storage duration that you should be aware about before storing your data in either of these storage classes standard has a very small duration because it is frequently accessed data and it should be typically stored for a brief duration you store data for a minimum of 30 days in nearline storage minimum of 90 days for cold Line storage and for archival storage you store for at least 365 days let's see the cost associated with each of these so because standard is used",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "common mistakes Google Cloud compute storage architecture tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://docs.cloud.google.com/compute/docs/disks",
+   "url_canonical": "https://docs.cloud.google.com/compute/docs/disks",
+   "title": "Choose a disk type \u00a0|\u00a0 Compute Engine \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "1. Determine whether you need durable or temporary block storage. For example, the boot volume for a compute instance must use durable block storage.\n2. If you need to use temporary block storage, use Local SSD if Local SSD is available for your machine series. If you need durable storage, continue to the next step.\n3. If you need to use durable block storage, use Hyperdisk if it's available for your machine series. If your machine series doesn't support Hyperdisk, use Persistent Disk. [...] Unlike Hyperdisk, Persistent Disk performance depends on provisioned capacity. Consequently, to improve a Persistent Disk volume's performance, you must increase its size.\n Better overall performance: Hyperdisk has higher IOPS and throughput limits than Persistent Disk.\n\n## Choose a type of block storage\n\nTo decide between Local SSD, Hyperdisk and Persistent Disk, follow these steps: [...] Temporary, or ephemeral, block storage offers the fastest performance among all block storage types, with the tradeoff that the stored data is lost if the VM stops for any reason. Data is lost if you stop, suspend, or restart the VM, or if the VM crashes or fails.\n\nBecause of its ephemeral nature, use temporary block storage for only scratch data, caches such as `tempdb` for Microsoft SQL Server, or storage for flash-optimized databases. You can't use temporary block storage as a boot volume.",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "common mistakes Google Cloud compute storage architecture tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.24917352,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 51, score 0.249"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://vishalbulbule.medium.com/10-common-cloud-architecture-mistakes-and-how-to-avoid-them-for-cost-savings-and-performance-8bbd3673408a",
+   "url_canonical": "https://vishalbulbule.medium.com/10-common-cloud-architecture-mistakes-and-how-to-avoid-them-for-cost-savings-and-performance-8bbd3673408a",
+   "title": "Medium",
+   "snippet": "- Over-Provisioning Resources: Provisioning without considering cloud scalability can lead to excessive resource use and higher costs.\n- Not Leveraging Managed Services: Avoiding cloud-native managed services leads to increased management complexity and missed cost savings.\n- Poor Data Storage and Access Choices: Using high-cost storage unnecessarily and neglecting data egress costs can drive up expenses. [...] In One of case study I read , Snapchat Early on, Snapchat faced scaling issues on Google Cloud due to architecture that wasn\u2019t cloud-native, leading to high infrastructure costs. They later re-architected for improved performance and cost efficiency, optimizing storage and leveraging managed services.\n\nHow to Avoid: [...] In this post, we\u2019ll walk through 10 of the most common mistakes companies make when setting up their cloud architecture. These mistakes often lead to security vulnerabilities, unexpected costs, and performance issues. To help businesses avoid these pitfalls, this blog will explore some of the most common mistakes in cloud computing, backed by data points and real-world examples from major companies. We will also discuss how cloud platforms like Google Cloud, AWS, and others provide tools to",
+   "domain": "vishalbulbule.medium.com",
+   "source": "web_search",
+   "query": "common mistakes Google Cloud compute storage architecture tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12394791,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 51, score 0.124"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://immune.institute/en/blog/disenar-una-arquitectura-cloud-segura",
+   "url_canonical": "https://immune.institute/en/blog/disenar-una-arquitectura-cloud-segura",
+   "title": "How to optimally design a secure cloud architecture",
+   "snippet": "Common mistakes in cloud architecture. One of the most frequent mistakes is to transfer a traditional setup to the cloud without rethinking the design.",
+   "domain": "immune.institute",
+   "source": "web_search",
+   "query": "common mistakes Google Cloud compute storage architecture tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.11429952,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 51, score 0.114"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://cloud.google.com/discover",
+   "url_canonical": "https://cloud.google.com/discover",
+   "title": "Learn about Cloud Computing | Google Cloud",
+   "snippet": "- What are arm based processors?Learn about arm based processors and how they can be an energy efficient CPU architecture.\n- What is binary large object storage?Learn about binary large object storage, a method for storing large amounts of unstructured data\u2014such as images, videos, audio files, and backups\u2014as single objects (blobs) in a database.\n- What is cloud architecture?Learn about how cloud architecture works, its components, layers, and more. [...] - What is cloud migration?Learn more about the types of cloud migration, how it works, and the benefits of migrating to the cloud.\n- What is cloud scalability?Discover how cloud scalability allows your infrastructure to grow or shrink dynamically to meet changing business and user demands.\n- What is cloud storage as a service?Learn about cloud storage as a service, a business model where a cloud provider rents data storage to users over the internet. [...] Storage\n\nTell us what you\u2019re solving for. A Google Cloud expert will help you find the best solution.\n\n- ##### Work with a trusted partner\n  \n  Find a partner\n- ##### Start using Google Cloud\n  \n  Try it free\n- ##### Deploy ready-to-go solutions\n  \n  Explore marketplace\n\n<!--THE END-->\n\n- Accelerate your digital transformation\n- Whether your business is early in its journey or well on its way to digital transformation, Google Cloud can help solve your toughest challenges.\n\n<!--THE END-->",
+   "domain": "cloud.google.com",
+   "source": "web_search",
+   "query": "common mistakes Google Cloud compute storage architecture tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.25693265,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 51, score 0.257"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://solutionsreview.com/data-storage/google-cloud-storage-challenges",
+   "url_canonical": "https://solutionsreview.com/data-storage/google-cloud-storage-challenges",
+   "title": "6 Google Cloud Storage Challenges to Know Right Now",
+   "snippet": "Image 23TANK Thinking: Data-Driven Decisions That Actually WorkBest Practices \n   Image 24We Built the Detector Before We Built a Way to Tell the TruthBest Practices \n   Image 25Masterclass 101: How to Calculate the Value of Enterprise StorageBest Practices \n   Image 26Intersystems Summit 2026: A Peek Into Converged AI WorkloadsBest Practices [...] Image 16: Infinidat Ad\n\n### Expert Insights [...] # 6 Google Cloud Storage Challenges to Know Right Now\n\n   \n\nTim King\n\nExecutive Editor at Solutions Review\n\nTim is Solutions Review's Executive Editor covering the human impact of AI on the future of work and learning. He is also the Media Strategist behind Insight Jam (1M+ on YouTube) events and programming.A 2017 and 2018 Most Influential Business Journalist and 2021 \"Who's Who\" in multiple categories, Tim is a recognized thought leader in enterprise tech and AI.\n\nImage 11: Tim King",
+   "domain": "solutionsreview.com",
+   "source": "web_search",
+   "query": "common mistakes Google Cloud compute storage architecture tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.122491956,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 51, score 0.122"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://www.hycu.com/blog/google-cloud-backup-complete-baas-guide",
+   "url_canonical": "https://hycu.com/blog/google-cloud-backup-complete-baas-guide",
+   "title": "Google Cloud Backup: The Complete BaaS Guide | HYCU | HYCU",
+   "snippet": "The technical flow has four steps when migrating Compute Engine workloads from on-premises.\n\nRecover the production VM disk image from the existing backup. Export to an SMB or NFS target accessible from the migration workstation.\n\nInstall the Google Cloud SDK on the workstation.\n\nCreate a Cloud Storage bucket in the destination project and upload the VM disk files. [...] It should. SAP HANA needs application-aware backup integrated with HANA's log management. GKE needs container, persistent volume, and namespace granularity. BigQuery needs dataset and table-level backup. A vendor that only handles Compute Engine VMs is missing most of what runs in modern GCP.\n\n## Try it against your environment [...] Disaster recovery using GCP. Google Cloud as a DR target for on-premises or other-cloud workloads. The economic model matters. Store backup copies continuously in GCP at low cost, but only consume compute and high-performance storage when DR is actually declared. Most of the year you pay for storage. On the rare day disaster strikes you pay for compute. That is a fraction of always-on DR cost.\n\n## How GCP lift-and-shift actually works with backup data",
+   "domain": "hycu.com",
+   "source": "web_search",
+   "query": "common mistakes Google Cloud compute storage architecture tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.11459644,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 51, score 0.115"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://discuss.google.dev/c/google-cloud/cloud-community-articles/184",
+   "url_canonical": "https://discuss.google.dev/c/google-cloud/cloud-community-articles/184",
+   "title": "Community Articles - Google Developer forums",
+   "snippet": "class=\"main-link\" itemprop='itemListElement' itemscope itemtype=' &lt;meta itemprop='position' content='10'&gt; &lt;span class=\"link-top-line\"&gt; &lt;a itemprop='url' href=' class='title raw-link raw-topic-link'&gt;How to isolate multi-tenant workloads on Google Cloud with cell-based architecture and shuffle sharding&lt;/a&gt; &lt;/span&gt; &lt;div class=\"link-bottom-line\"&gt; &lt;a href='/c/google-cloud/cloud-community-articles/184' class='badge-wrapper bullet'&gt; &lt;span [...] itemtype=' &lt;meta itemprop='position' content='30'&gt; &lt;span class=\"link-top-line\"&gt; &lt;a itemprop='url' href=' class='title raw-link raw-topic-link'&gt;The Stateful Worker problem: Architecting a Scalable GKE Autopilot host for your LiveKit Agent&lt;/a&gt; &lt;/span&gt; &lt;div class=\"link-bottom-line\"&gt; &lt;a href='/c/google-cloud/cloud-community-articles/184' class='badge-wrapper bullet'&gt; &lt;span class='badge-category-bg' style='background-color: #8AB4F8'&gt;&lt;/span&gt; [...] Modern AI and cloud-native platforms rarely run a single workload profile. We often need to serve stateless APIs alongside GPU-accelerated inference or batch compute jobs\u2014and both require isolated private networking, pre&hellip; &lt;/p&gt; &lt;/td&gt; &lt;td class='posters'&gt; &lt;a rel='nofollow' href=\" class=\"latest\"&gt; &lt;img width=\"25\" height=\"25\" src=\"/user\\_avatar/discuss.google.dev/subhrajyoti\\_sau/25/265595\\_2.png\" class=\"avatar\" title='subhrajyoti\\_sau - Original Poster, Most Recent",
+   "domain": "discuss.google.dev",
+   "source": "web_search",
+   "query": "common mistakes Google Cloud compute storage architecture tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.087915756,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 51, score 0.088"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://thenewstack.io/tutorial-deploying-a-web-application-on-google-cloud-run",
+   "url_canonical": "https://thenewstack.io/tutorial-deploying-a-web-application-on-google-cloud-run",
+   "title": "Tutorial: Deploying a Web Application on Google Cloud Run - The New Stack",
+   "snippet": "0%\n\n\u2713\n\nI don't use JavaScript\n\n0%\n\nThanks for your opinion! Subscribe below to get the final results, published exclusively in our TNS Update newsletter:\n\nNEW! Try Stackie AI\n\nARCHITECTURE\n\nCloud Native Ecosystem   Containers   Databases   Edge Computing   Infrastructure as Code   Linux   Microservices   Open Source   Networking   Storage\n\nENGINEERING [...] THE NEW STACK\n\nAbout / Contact   Sponsors   Advertise With Us   Contributions\n\nPODCASTS EBOOKS EVENTS WEBINARS NEWSLETTER CONTRIBUTE\n\nARCHITECTURE   ENGINEERING   OPERATIONS   PROGRAMMING\n\nCloud Native Ecosystem   Containers   Databases   Edge Computing   Infrastructure as Code   Linux   Microservices   Open Source   Networking   Storage\n\nWhy Nvidia gave OpenShell to the CNCF\n\nNov 11th 2026 2:13pm, by   Frederic Lardinois [...] Google Cloud Run is a serverless environment to run containers. For the background and context of this latest Google Cloud Platform (GCP) service, refer to my previous article. In this tutorial, we will deploy a web application based on Node.js and MongoDB to the Cloud Run platform. Since Cloud Run is meant to host and scale stateless web applications, we will use mLab service to persist data. Since both mLab and Cloud Run are serverless, we just need to focus on the code and business logic",
+   "domain": "thenewstack.io",
+   "source": "web_search",
+   "query": "deploy application GKE Cloud Run networking storage tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.13131823,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 51, score 0.131"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://www.youtube.com/watch?v=qaxwf3BIZIQ",
+   "url_canonical": "https://youtube.com/watch?v=qaxwf3BIZIQ",
+   "title": "Google Cloud Run Explained with Demo | Deploy Your First Containerized App on GCP",
+   "snippet": "shared with PC or internet traffic or allow direct access from the internet so I'll just use allow access from the internet now again you might get confused between authentication and Ingress so this is for your authentication your roles and permission and this is related to the networking from where application can be accessed so again I'll keep it all so anyone can access now we will not go into advanc setting in this section where we have volume networking and security and I'll simply create [...] or a cloud storage bucket now let me give you one example so suppose you have one task which has to be executed as soon as there is a file uploaded in the storage bucket so in that case you can use cloud run if you want to use in the containers okay I'll show you the cloud function if you want to use directly the source code but suppose if you have a shell script with lot of data processing and that is not supported in a cloud function so you can execute that sh script in the container and you [...] all kubernetes subjects are managing it is difficult to manage all this stuff just for a small application because kubernetes is not easy platform it is a complex and require lot of setup even though it is the managed KU this engine so in that case if you have small scale application you can go ahead and use a cloud Run Okay so example when we should use a cloud run so if you have event driven application example if your app is triggered by Google Pub sub event or file upload or a cloud storage",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "deploy application GKE Cloud Run networking storage tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://www.youtube.com/watch?v=-_9fotoQZbc",
+   "url_canonical": "https://youtube.com/watch?v=-_9fotoQZbc",
+   "title": "Deploying a Cloud Run Function with GCS Trigger | Step-by-Step Tutorial",
+   "snippet": "[1:25] this application is not able to handle the size which is greater than 2 MB then it will just simply check the file size\n[1:32] and then it will move to the destination bucket invalid folder okay so this is the simple demo we are going to create\n[1:39] so first we'll create our Cloud function code then we'll go to Google Cloud console and we'll just see how we can\n[1:48] create this storage bucket for source and destination and then we'll try to test our demo okay so let me go to the [...] [2:43] option we have when we want to use a GCS bucket trigger okay first let me create one storage bucket as\n[2:53] well okay and now so what name we can give so I'll just give the name as a GCS trigger\n[3:02] demo okay and instead of https trigger here we will go with the cloud storage Google Cloud Storage or cloud storage\n[3:11] bucket now let me go to the buckets and let me create one bucket [...] [9:58] have code in my vs code okay so this is my simple code so this is nothing but as we did so just it is getting the bucket\n[10:07] name and file name from the metadata event metadata okay and then it is just creating the storage client object and\n[10:16] then it is checking the file size okay e file size is more than 2 MB so this is\n[10:24] bytes This Is kilobytes megabyte and 2 megabytes so if a file size is more than",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "deploy application GKE Cloud Run networking storage tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://logz.io/blog/containerized-app-gke",
+   "url_canonical": "https://logz.io/blog/containerized-app-gke",
+   "title": "Deploying a Containerized App in Google GKE | Logz.io",
+   "snippet": "Kubernetes manages containers inside a logical grouping, called a pod, and encapsulates them with the network and storage to provide some level of isolation and segmentation. The pods are managed via Controllers which provide different capabilities to manage the life cycle of the pod, these include Deployments, StatefulSets, DaemonSets, and never other replication lifecycle types. Deployments focus on scalable and reliable applications. StatefulSets focus on stateful application management, [...] - Automation: Configuration of automatic maintenance, autoscaling, and auto-provisioning.\n- Networking: Configuration of communication within the application and with the Kubernetes control plane and configuration of how clients reach the control plane. If you want to use a specific network, node subnet, or set network policy, you need to set it here.\n- Security: Configuration of cluster authentication handled by IAM and Google-managed encryption. [...] The Service details page lists the networking configuration from the point of view of a Kubernetes cluster. In addition, there is an external IP assigned to the service enabling access from the internet. It\u2019s created by GCP TCP Load Balancer by default for zonal and regional clusters. Let\u2019s check the TCP load balancer in Network services &gt; Load Balancer by clicking the load balancer in the previous view:\n\nGCP TCP Load Balancer details",
+   "domain": "logz.io",
+   "source": "web_search",
+   "query": "deploy application GKE Cloud Run networking storage tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.1269044,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 51, score 0.127"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://googlecloudplatform.github.io/scion/hosted/ha/setup-gcp",
+   "url_canonical": "https://googlecloudplatform.github.io/scion/hosted/ha/setup-gcp",
+   "title": "Deploy on GCP (Cloud Run + GKE) | Scion",
+   "snippet": "| Component | GCP Service | Purpose |\n---\n| Hub | Cloud Run (HA, multi-instance) | Control plane, API, web UI |\n| Database | Cloud SQL PostgreSQL | Durable state (Ent AutoMigrate) |\n| Agent Runtime | GKE Autopilot | Isolated agent pods |\n| Auth | Identity-Aware Proxy (IAP) | Zero-trust access control |\n| Secrets | Secret Manager + CSI Driver | Secure secret distribution |\n| Storage | GCS | Templates, artifacts, hub data |\n| Images | Artifact Registry | Container image repository | [...] \u2014 see note below admin_emails: - your-admin@example.com# Admin email addresses hub_name: scion-hub-ha storage: provider: gcs bucket: BUCKET_NAME_PLACEHOLDER broker: enabled: true host: 127.0.0.1` [...] - Symptoms: Handlers return a generic dispatch timeout: `failed to launch container: pods \"test-project--test22\" not found`.\n- Cause: Your Hub project includes a default `scratchpad` shared directory, which mounts a `ReadWriteMany` PVC. If GKE Autopilot only has the default `standard-rwo` storage class (which only supports `ReadWriteOnce`), GKE Autopilot fails to bind the volume and immediately destroys the pod.",
+   "domain": "googlecloudplatform.github.io",
+   "source": "web_search",
+   "query": "deploy application GKE Cloud Run networking storage tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.17305082,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 51, score 0.173"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://medium.com/google-developer-experts/this-is-cloud-run-a-decision-guide-for-developers-ce3c81f7a181",
+   "url_canonical": "https://medium.com/google-developer-experts/this-is-cloud-run-a-decision-guide-for-developers-ce3c81f7a181",
+   "title": "Medium",
+   "snippet": "For most sidecar patterns (proxies, observability agents, log processors), Cloud Run\u2019s implementation is sufficient. For complex pod topologies with init containers and multiple ingress points, GKE remains the answer.\n\n## Networking Depth\n\nCloud Run\u2019s networking has improved with Direct VPC egress (placing instances directly on your VPC without a connector), but teams still hit walls with: [...] You\u2019re moving to Kubernetes because you need something Cloud Run doesn\u2019t offer: complex pod topologies, full service mesh, multi-GPU inference, or unlimited connection lifetimes. That means you\u2019re not just moving a container; you\u2019re evolving your architecture. What was an in-memory cache on Cloud Run becomes a Redis cluster backed by persistent volumes on GKE. What was a single ingress container with an Envoy sidecar becomes a pod with init containers, network policies, and custom scheduling [...] - Local disk persistence beyond the instance lifecycle. The local filesystem is ephemeral. When the instance is gone, so is everything on disk. That said, Cloud Run now supports mounting Cloud Storage buckets via FUSE and NFS file shares via Filestore, giving you read/write access to persistent shared storage. Cloud Storage mounts are eventually consistent (no file locking, last write wins), while Filestore gives you full POSIX semantics. Neither is local disk, but for many use cases they close",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "deploy application GKE Cloud Run networking storage tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40570828,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/gke-and-cloud-run",
+   "url_canonical": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/gke-and-cloud-run",
+   "title": "GKE and Cloud Run \u00a0|\u00a0 Google Kubernetes Engine (GKE) \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "| Deployment and management | Manage the Kubernetes clusters, including node configuration, networking, scaling, and upgrades.  Google Cloud manages the underlying infrastructure and provides tools for simplifying cluster operations, but you're still responsible for the core Kubernetes aspects. | Run containers directly on top of Google Cloud's scalable infrastructure.  All you have to do is provide source code or a container image, and Cloud Run can build the container for you. You don't have [...] Easy integration with other Google Cloud services. For example, for event-driven processing, you can use Cloud Run functions to initiate batch processing jobs on Cloud Run, and enable seamless workflows.\n2. Product inventory management is a stateful service that requires fine-grained control and potentially custom storage solutions. You decide to use GKE to deploy this service as it offers persistent storage and lets you attach volumes for product data persistence and reliability. [...] You can implement continuous delivery to either GKE resources or Cloud Run services by using Cloud Deploy. Or, if you prefer, simultaneously deploy your application to both GKE and Cloud Run using parallel deployment.",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "deploy application GKE Cloud Run networking storage tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.31475624,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 51, score 0.315"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://www.skills.google/focuses/10445?parent=catalog",
+   "url_canonical": "https://skills.google/focuses/10445?parent=catalog",
+   "title": "Deploy Your Website on Cloud Run | Google Skills",
+   "snippet": "Now that you have the source files ready to go, it is time to Dockerize your application!\n\nNormally you would have to take a two step approach that entails building a docker container and pushing it to a registry to store the image for GKE to pull from. Cloud Build let's you build the Docker container and put the image in Artifact Registry with a single command! [...] Cloud Build will compress the files from the directory and move them to a Cloud Storage bucket. The build process will then take all the files from the bucket and use the Dockerfile, which is present in the same directory, to run the Docker build process.\n\nYou must create a repository before you can push any images to it. Pushing an image can't trigger creation of a repository and the Cloud Build service account does not have permissions to create repositories. [...] Cloud Run brings \"serverless\" development to containers and can be run either on your own Google Kubernetes Engine (GKE) clusters or on a fully managed PaaS solution provided by Cloud Run. You will be running the latter scenario in this lab.\n\nThe exercises are ordered to reflect a common cloud developer experience:\n\nIn this lab, you learn how to perform the following tasks:",
+   "domain": "skills.google",
+   "source": "web_search",
+   "query": "deploy application GKE Cloud Run networking storage tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.14418527,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 51, score 0.144"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://cloud.google.com/run",
+   "url_canonical": "https://cloud.google.com/run",
+   "title": "Cloud Run | Google Cloud",
+   "snippet": "Features\n\nYou can write code using your favorite language, framework, and libraries, package it up as a container, run \"gcloud run deploy,\" and your app will be live with everything it needs to run in production. Building a container is completely optional. If you're using Go, Node.js, Python, Java, .NET Core, or Ruby, you can use the source-based deployment option that builds the container for you, using the best practices for the language you're using. [...] Build your web app using your favorite stack, access your SQL database, and render dynamic HTML pages. Cloud Run also gives you the ability to scale to zero when there are no requests coming to your website.\n\nIn this codelab, you'll begin with a Docker image created via Cloud Build, which you trigger in Cloud Shell. Then, you'll deploy that image to Cloud Run with a command in Cloud Shell.\n\nHost LLMs with Cloud Run GPUs [...] Cloud Run jobs allow you to perform batch processing, with instances running in parallel. Execute run-to-completion jobs that do not respond to HTTP requests\u2014all on a serverless platform. Let your jobs run for up to 24 hours.\n\nSend traffic to a VPC network directly and connect with all the services you have running on the VPC.\n\nDeploy and host a website with Cloud Run",
+   "domain": "cloud.google.com",
+   "source": "web_search",
+   "query": "deploy application GKE Cloud Run networking storage tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21383686,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 51, score 0.214"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://discuss.google.dev/c/google-cloud/cloud-community-articles/184",
+   "url_canonical": "https://discuss.google.dev/c/google-cloud/cloud-community-articles/184",
+   "title": "Community Articles - Google Developer forums",
+   "snippet": "raw-link raw-topic-link'&gt;How we can build a multi-node-pool GKE Standard GPU cluster with VPC-native networking, Gateway API, and Certificate Manager&lt;/a&gt; &lt;/span&gt; &lt;div class=\"link-bottom-line\"&gt; &lt;a href='/c/google-cloud/cloud-community-articles/184' class='badge-wrapper bullet'&gt; &lt;span class='badge-category-bg' style='background-color: #8AB4F8'&gt;&lt;/span&gt; &lt;span class='badge-category clear-badge'&gt; &lt;span class='category-name'&gt;Community [...] &lt;a href=' class='discourse-tag'&gt;googler-article&lt;/a&gt; ,&nbsp; &lt;a href=' class='discourse-tag'&gt;compute-engine&lt;/a&gt; ,&nbsp; &lt;a href=' class='discourse-tag'&gt;gke&lt;/a&gt; ,&nbsp; &lt;a href=' class='discourse-tag'&gt;google-kubernetes-engine-gke&lt;/a&gt; &lt;/div&gt; &lt;/div&gt; &lt;p class='excerpt'&gt; By Ewelina Sk\u0142odowska, Product Manager, Google Kubernetes Engine It is 2 a.m. and your on-call engineer gets paged. A deployment that scaled fine yesterday is sitting [...] Articles&lt;/span&gt; &lt;/span&gt; &lt;/a&gt; &lt;div class=\"discourse-tags\"&gt; &lt;a href=' class='discourse-tag'&gt;googler-article&lt;/a&gt; ,&nbsp; &lt;a href=' class='discourse-tag'&gt;compute-engine&lt;/a&gt; ,&nbsp; &lt;a href=' class='discourse-tag'&gt;graphics-processing-units-gpus&lt;/a&gt; ,&nbsp; &lt;a href=' class='discourse-tag'&gt;networking&lt;/a&gt; ,&nbsp; &lt;a href=' class='discourse-tag'&gt;gke&lt;/a&gt; &lt;/div&gt; &lt;/div&gt; &lt;p class='excerpt'&gt; Modern AI and",
+   "domain": "discuss.google.dev",
+   "source": "web_search",
+   "query": "deploy application GKE Cloud Run networking storage tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://discuss.google.dev/c/google-cloud/cloud-community-articles/184 (query 'common mistakes Google Cloud compute storage architecture tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://cloud.google.com/architecture/enterprise-app-oracle-database-compute-engine",
+   "url_canonical": "https://cloud.google.com/architecture/enterprise-app-oracle-database-compute-engine",
+   "title": "Enterprise application with Oracle Database on Compute Engine \u00a0|\u00a0 Cloud Architecture Center \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "When you design storage for your workloads, consider the functional\ncharacteristics of the workloads, resilience requirements, performance\nexpectations, and cost goals. For more information, see\nDesign an optimal storage strategy for your cloud workload.\n\n#### Network design\n\nChoose a network design that meets your business and technical requirements. You\ncan use a single VPC network or multiple VPC networks. For more information, see\nthe following documentation: [...] Compute Engine has a per-VM limit for egress\nnetwork bandwidth.\nThis limit depends on the VM's machine type and whether traffic is routed\nthrough the same VPC network as the source VM. For VMs with certain machine\ntypes, to improve network performance, you can get a higher maximum egress\nbandwidth by enabling Tier\\_1 networking.\n\n#### Hyperdisk storage performance [...] #### Storage options\n\nFor the Compute Engine VMs in the architecture, you can use\nGoogle Cloud Hyperdisk\nor\nPersistent Disk\nboot volumes. Hyperdisk volumes provide better performance,\nflexibility, and efficiency than Persistent Disk. With\nGoogle Cloud Hyperdisk Balanced,\nyou can provision IOPS and throughput separately and dynamically, which lets you\ntune the volume to a wide variety of workloads.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Architecture Framework compute storage networking documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-08-13T00:00:00+00:00",
+   "word_count": 5150,
+   "rerank_score": 0.4977301,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a compute option (Compute Engine, GKE, Cloud Run, App Engine)"
+    ],
+    "reason": "This is a Google Cloud Architecture Center reference architecture for Oracle on Compute Engine. It covers compute choices (VMs vs GKE vs Cloud Run), MIGs, zonal and regional resilience, Hyperdisk and Cloud Storage backups, and network design. It is accurate and well structured, but specific to one workload, and it only touches Shared VPC and peering in passing."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Architecture",
+    "Products used",
+    "Design considerations",
+    "System design",
+    "Region selection",
+    "Compute infrastructure",
+    "Storage options",
+    "Network design",
+    "Security, privacy, and compliance",
+    "Protection against external threats",
+    "External access for VMs",
+    "Service account privileges",
+    "SSH security",
+    "Disk encryption",
+    "Network security",
+    "More security considerations",
+    "Reliability",
+    "Robustness against VM failures",
+    "VM autohealing",
+    "Robustness against zone outages",
+    "Robustness against region outages",
+    "MIG autoscaling",
+    "MIG size limit",
+    "VM placement",
+    "VM capacity planning",
+    "Block storage availability",
+    "Stateful storage",
+    "Backup and recovery",
+    "More reliability considerations",
+    "Cost optimization"
+   ],
+   "excerpt": "This document provides a reference architecture to help you build the infrastructure to host a highly available enterprise application that uses an Oracle database, with the entire stack deployed on Compute Engine VMs. You can use this reference architecture to efficiently rehost (lift and shift) on-premises applications that use Oracle databases to Google Cloud. This document also includes guidance to help you build an Oracle Database topology in Google Cloud that meets Oracle's maximum availability architecture (MAA) requirements. The intended audience for this document is cloud architects and Oracle database administrators. The document assumes that you're familiar with Compute Engine and Oracle Database. If you use Oracle Exadata or Oracle Real Application Clusters (Oracle RAC) to run Oracle databases on-premises, you can efficiently migrate your applications to Google Cloud and run your databases on Oracle Database@Google Cloud. For more information, see Enterprise application on Compute Engine with Oracle Exadata. Architecture The following diagram shows the infrastructure for a multi-tier enterprise application that uses Oracle Database. The web tier, application tier, and Oracle Database instances are hosted on Compute Engine VMs. The web tier and application tier run in active-active mode on VMs that are distributed across two zones within a Google Cloud region. The primary and standby database instances are deployed in separate zones. This architecture is aligned with the regional deployment archetype, which helps to ensure that your Google Cloud topology is robust against single-zone outages1. The architecture that's shown in the preceding diagram includes the following components: |"
+  },
+  {
+   "index": 51,
+   "url": "https://cloud.google.com/docs/compute-area#expandable-2",
+   "url_canonical": "https://cloud.google.com/docs/compute-area",
+   "title": "Compute | Google Cloud Documentation",
+   "snippet": "Deploy preconfigured, Google-validated images with drivers, networking, and Slurm for AI/ML and HPC workloads.\n\n### Block storage\n\nExpand this section to see relevant products and documentation.\n\ndescription\n\n#### Local SSD\n\nProvide always-encrypted solid-state storage for Compute Engine VMs.\n\ndescription\n\n#### Persistent Disk\n\nUse durable network storage devices that your virtual machine (VM) instances can access like physical disks in a desktop or a server.\n\ndescription\n\n#### Hyperdisk [...] ## Explore compute in Google Cloud\n\nRead documentation and Cloud Architecture Center articles about compute-related products, capabilities, and procedures.\n\naccount\\_tree\n\n### Google Cloud deployment archetypes\n\nLearn about the six deployment archetypes, including the use cases and design considerations for each deployment archetype.\n\nopen\\_in\\_new\n\naccount\\_tree\n\n### Optimize resource usage [...] Set up permissions uses IAM roles to control access to your VMs.\n\n#### Cloud Storage\n\nStore objects with global edge caching.\n\n#### Shielded VM\n\nVMs on Google Cloud hardened by a set of security controls that help defend against rootkits and bootkits.\n\n#### Confidential VM\n\nA type of virtual machine that enables enhanced performance and security for high-memory workloads using AMD Secure Encrypted Virtualization (SEV).\n\naccount\\_tree\n\n#### Cluster Services for OpenShift",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Architecture Framework compute storage networking documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36922464,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 51, score 0.369"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://cloud.google.com/docs/compute-area#expandable-1",
+   "url_canonical": "https://cloud.google.com/docs/compute-area",
+   "title": "Compute | Google Cloud Documentation",
+   "snippet": "Deploy preconfigured, Google-validated images with drivers, networking, and Slurm for AI/ML and HPC workloads.\n\n### Block storage\n\nExpand this section to see relevant products and documentation.\n\ndescription\n\n#### Local SSD\n\nProvide always-encrypted solid-state storage for Compute Engine VMs.\n\ndescription\n\n#### Persistent Disk\n\nUse durable network storage devices that your virtual machine (VM) instances can access like physical disks in a desktop or a server.\n\ndescription\n\n#### Hyperdisk [...] ## Explore compute in Google Cloud\n\nRead documentation and Cloud Architecture Center articles about compute-related products, capabilities, and procedures.\n\naccount\\_tree\n\n### Google Cloud deployment archetypes\n\nLearn about the six deployment archetypes, including the use cases and design considerations for each deployment archetype.\n\nopen\\_in\\_new\n\naccount\\_tree\n\n### Optimize resource usage [...] Set up permissions uses IAM roles to control access to your VMs.\n\n#### Cloud Storage\n\nStore objects with global edge caching.\n\n#### Shielded VM\n\nVMs on Google Cloud hardened by a set of security controls that help defend against rootkits and bootkits.\n\n#### Confidential VM\n\nA type of virtual machine that enables enhanced performance and security for high-memory workloads using AMD Secure Encrypted Virtualization (SEV).\n\naccount\\_tree\n\n#### Cluster Services for OpenShift",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Architecture Framework compute storage networking documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://cloud.google.com/docs/compute-area#expandable-2 (query 'Google Cloud Architecture Framework compute storage networking documentation')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://cloud.google.com/architecture/single-zone-deployment-compute-engine",
+   "url_canonical": "https://cloud.google.com/architecture/single-zone-deployment-compute-engine",
+   "title": "Single-zone deployment on Compute Engine \u00a0|\u00a0 Cloud Architecture Center \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "The architecture is based on the infrastructure as a service (IaaS) cloud model. You provision the required infrastructure resources (compute, networking, and storage) in Google Cloud. You retain full control over the infrastructure and responsibility for the operating system, middleware, and higher layers of the application stack. To learn more about IaaS and other cloud models, see PaaS vs. IaaS vs. SaaS vs. CaaS: How are they different? [...] #### Storage services\n\nThe architecture shown in this document uses zonal Persistent Disk volumes for all the tiers. For more durable persistent storage, you can use regional Persistent Disk volumes, which provide synchronous replication of data across two zones within a region. [...] Low-latency, low-cost networking between application components: A single-zone architecture might be well suited for applications such as batch computing that need low-latency and high-bandwidth network connections among the compute nodes. With a single-zone deployment, there's no cross-zone network traffic, and you don't incur costs for intra-zone traffic.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Architecture Framework compute storage networking documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2543751,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 51, score 0.254"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://cloud.google.com/architecture/enterprise-app-oracle-exadata-database-compute-engine",
+   "url_canonical": "https://cloud.google.com/architecture/enterprise-app-oracle-exadata-database-compute-engine",
+   "title": "Enterprise application on Compute Engine with Oracle Exadata \u00a0|\u00a0 Cloud Architecture Center \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "Network traffic between the application VMs and the Oracle Exadata\nnetwork is routed through a low-latency Partner Interconnect\nconnection that Google sets up.\n\nExadata Infrastructure uses\nRDMA over Converged Ethernet (RoCE)\nfor high bandwidth and low latency networking among its database servers and\nstorage servers. The servers exchange data directly in main memory without\ninvolving the processor, cache, or operating system.\n\n#### More performance considerations [...] Oracle sets up and manages the required compute, storage, and networking infrastructure in a data center within a Google Cloud region on hardware that's dedicated for your project. | [...] When you design storage for your workloads, consider the functional\ncharacteristics of the workloads, resilience requirements, performance\nexpectations, and cost goals. For more information, see\nDesign an optimal storage strategy for your cloud workload.\n\n#### Oracle Database@Google Cloud network design",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Architecture Framework compute storage networking documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27516183,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 51, score 0.275"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://cloud.google.com/adoption-framework",
+   "url_canonical": "https://cloud.google.com/adoption-framework",
+   "title": "Adoption Framework | Google Cloud",
+   "snippet": "Cross-Cloud Networking\n\n  Simplify hybrid and multicloud networking, and secure your workloads, data, and users.\n\n High Performance Computing (HPC)\n\n  Compute, storage, and networking options to support any high-performance workload.\n\n VMware\n\n  Fully managed, native VMware Cloud Foundation software stack on Google Cloud.\n\n SAP\n\n  Certified infrastructure and AI solutions for running SAP applications and SAP HANA.\n\n Windows [...] Transfer Appliance\n Storage Transfer Service\n VMware Engine\n Networking\n Cloud Armor\n Cloud CDN and Media CDN\n Cloud DNS\n Cloud Load Balancing\n Cloud NAT\n Cloud Connectivity\n Network Connectivity Center\n Network Intelligence Center\n Network Service Tiers\n Virtual Private Cloud\n Private Service Connect\n See all networking products\n Operations\n Cloud Logging\n Cloud Monitoring\n Error Reporting\n Managed Service for Prometheus\n Cloud Trace\n Cloud Profiler\n Cloud Quotas [...] Streamlined data warehouse and data lake migration tooling and incentives.\n\n Rapid Migration and Modernization Program\n\n  End-to-end migration program to simplify your path to the cloud.\n\n Transfer Appliance\n\n  Storage server for moving large volumes of data to Google Cloud.\n\n Storage Transfer Service\n\n  Data transfers from online and on-premises sources to Cloud Storage.\n\n VMware Engine\n\n  Migrate and run your VMware workloads natively on Google Cloud.\n\n \n\n  Networking\n\n Cloud Armor",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Architecture Framework compute storage networking documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.19516458,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 51, score 0.195"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://cloud.google.com/learn/training/cloud-infrastructure",
+   "url_canonical": "https://cloud.google.com/learn/training/cloud-infrastructure",
+   "title": "Cloud Infrastructure & Architecture \u00a0|\u00a0 Google Cloud Training",
+   "snippet": "Products\n\nWhat you'll learn\n\nGoogle Compute Engine, Cloud Logging, Cloud Monitoring, Networking, Cloud Shell, Cloud IAM, Cloud SDK, Google Cloud Storage, Cloud Identity, Load Balancing, Resource Manager, Deployment Manager, VPC, Google Kubernetes Engine\n\n#### Take the next step\n\nCertification\n\nStudy for the Professional Cloud Architect exam\nLearn more\n\n### Resources\n\nSwitch to Google Cloud from AWS\n\nSwitch to Google Cloud from Azure\n\nExplore Google Cloud documentation for Google Compute [...] What you'll learn\n\nGoogle Compute Engine, Cloud Logging, Cloud Monitoring, Networking, Cloud Shell, Cloud IAM, Cloud SDK, Google Cloud Storage, Cloud Identity, Load Balancing, Resource Manager, Deployment Manager, VPC, Google Kubernetes Engine\n\n#### Take the next step\n\nCertification\n\nStudy for the Professional Cloud Engineer exam\nLearn more\n\n### Cloud Architect learning path",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Architecture Framework compute storage networking documentation",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 346,
+   "rerank_score": 0.5717911,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a Google Cloud training catalog page listing course and skill badge titles for the Cloud Engineer and Cloud Architect learning paths. It teaches no content on compute selection, storage choice or VPC design, and only links to courses elsewhere."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a Google Cloud training catalog page listing course and skill badge titles for the Cloud Engineer and Cloud Architect learning paths. It teaches no content on compute selection, storage choice or VPC design, and only links to courses elsewhere."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Jump to role-based learning path",
+    "Infrastructure modernization",
+    "Cloud Engineer learning path",
+    "Preparing for Your Associate Cloud Engineer Journey",
+    "Google Cloud Fundamentals: Core Infrastructure",
+    "Architecting with Google Compute Engine",
+    "Getting Started with Google Kubernetes Engine",
+    "Logging, Monitoring and Observability in Google Cloud",
+    "Getting Started with Terraform for Google Cloud",
+    "Getting Started: Create and Manage Cloud Resources",
+    "Perform Foundational Infrastructure Tasks in Google Cloud",
+    "Set Up and Configure a Cloud Environment in Google Cloud",
+    "Automating Infrastructure on Google Cloud with Terraform",
+    "Related information",
+    "Take the next step",
+    "Cloud Architect learning path",
+    "Preparing for the Professional Cloud Architect Exam",
+    "Google Cloud Fundamentals: Core Infrastructure",
+    "Architecting with Google Compute Engine",
+    "Architecting with Google Cloud: Design and Process",
+    "Getting Started with Google Kubernetes Engine",
+    "Logging, Monitoring and Observability in Google Cloud",
+    "Create and Manage Cloud Resources",
+    "Perform Foundational Infrastructure Tasks in Google Cloud",
+    "Set Up and Configure a Cloud Environment in Google Cloud",
+    "Automating Infrastructure on Google Cloud with Terraform",
+    "Deploy and Manage Cloud Environments",
+    "Optimize Costs for Google Kubernetes Engine",
+    "Related information"
+   ],
+   "excerpt": "Jump to role-based learning path Infrastructure modernization Google Cloud runs on the same global infrastructure that powers YouTube, Gmail, and other Google products used by billions of people around the world. Learn about Google Cloud's approach to infrastructure and implementing, deploying, migrating, and maintaining applications. Cloud Engineer learning path Cloud Engineer deploys applications, monitors operations, and manages enterprise solutions. Visit Google Skills for the latest recommended role-based learning activities. Course Preparing for Your Associate Cloud Engineer Journey Course Google Cloud Fundamentals: Core Infrastructure Course Architecting with Google Compute Engine Course Getting Started with Google Kubernetes Engine Course Logging, Monitoring and Observability in Google Cloud Course Getting Started with Terraform for Google Cloud Skill badge Getting Started: Create and Manage Cloud Resources Skill badge Perform Foundational Infrastructure Tasks in Google Cloud Skill badge Set Up and Configure a Cloud Environment in Google Cloud Skill badge Automating Infrastructure on Google Cloud with Terraform Related information - What you'll learn Google Compute Engine, Cloud Logging, Cloud Monitoring, Networking, Cloud Shell, Cloud IAM, Cloud SDK, Google Cloud Storage, Cloud Identity, Load Balancing, Resource Manager, Deployment Manager, VPC, Google Kubernetes Engine Take the next step Cloud Architect learning path Cloud Architects design, develop, and manage robust and scalable cloud architecture solutions. Visit Google Skills for the latest recommended role-based learning activities. Course Preparing for the Professional Cloud Architect Exam Course Google Cloud Fundamentals: Core Infrastructure Course Architecting with Google Compute Engine Course Architecting with Google Cloud: Design and Process Course Getting Started with Google Kubernetes"
+  },
+  {
+   "index": 57,
+   "url": "https://cloud.google.com/learn/what-is-cloud-architecture",
+   "url_canonical": "https://cloud.google.com/learn/what-is-cloud-architecture",
+   "title": "What is cloud architecture? Benefits & Components | Google Cloud",
+   "snippet": "The back end contains all the cloud computing resources, services, data storage, and applications offered by a cloud service provider. A network is used to connect the frontend and backend cloud architecture components, enabling data to be sent back and forth between them. When users interact with the front end (or client-side interface), it sends queries to the back end using middleware where the service model carries out the specific task or request. [...] Runtime cloud: Runtime cloud provides the environment where services are run, acting as an operating system that handles the execution of service tasks and management. Runtimes use virtualization technology to create hypervisors that represent all your services, including apps, servers, storage, and networking. [...] Explore how Google Cloud helps you design cloud architecture to match your business needs. Use our Architecture Framework for guidance, recommendations, and best practices to build and migrate your workloads to the cloud. Use our Architecture Diagramming Tool for pre-built reference architectures and customizing them to your use cases.\n\n# Cloud architecture defined",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Architecture Framework compute storage networking documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34508374,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 51, score 0.345"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://cloud.google.com/blog/topics/solutions-how-tos/optimize-your-system-design-using-architecture-framework-principles",
+   "url_canonical": "https://cloud.google.com/blog/topics/solutions-how-tos/optimize-your-system-design-using-architecture-framework-principles",
+   "title": "Optimize your system design using Architecture Framework Principles | Google Cloud Blog",
+   "snippet": "Resource labels and tags best practices were added to simplify resource management.\n The compute section is now reorganized to focus on choosing, designing, operating, and scaling compute workloads.\n The database section is reorganized into topics like selection, migration, and operating database workloads, and highlights best practices around workflow management.\n The data analytics section now includes sections on data lifecycle, data processing, and transformation. [...] Solutions and How-to's\n\n# Optimize your system design using Architecture Framework Principles\n\nDecember 16, 2021\n\n##### Omkar Suram\n\nProduct Manager\n\n##### Rob Rosen\n\nDirector Solutions Architecture, Google Cloud\n\nTo help our customers on their path to success with Google Cloud, we published the Google Cloud Architecture Framework - a set of canonical best practices for building and operating workloads that are secure, efficient, resilient, high performing, and cost effective. [...] The System Design Pillar is the foundational pillar of the Architecture Framework, which includes Google Cloud products, features, and design principles to help you define the architecture, components, and data you need to satisfy your business and system requirements.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Architecture Framework compute storage networking documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.22053583,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 51, score 0.221"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://cloud.google.com/architecture/oracle-peoplesoft-with-oci-exadata",
+   "url_canonical": "https://cloud.google.com/architecture/oracle-peoplesoft-with-oci-exadata",
+   "title": "Oracle PeopleSoft on Compute Engine with Oracle Exadata | Cloud Architecture Center | Google Cloud Documentation",
+   "snippet": "Network traffic between the application VMs and the Oracle Exadata network is routed through a low-latency Partner Interconnect connection that Google sets up.\n\nExadata Infrastructure uses RDMA over Converged Ethernet (RoCE) for high bandwidth and low latency networking among its database servers and storage servers. The servers exchange data directly in main memory without involving the processor, cache, or operating system. [...] - Virtual Private Cloud (VPC): A virtual system that provides global, scalable networking functionality for your Google Cloud workloads. VPC includes VPC Network Peering, Private Service Connect, private services access, and Shared VPC.\n- Cloud Interconnect: A service that extends your external network to the Google network through a high-availability, low-latency connection. [...] #### Network performance\n\nCompute Engine has a per-VM limit for egress network bandwidth. This limit depends on the VM's machine type and whether traffic is routed through the same VPC network as the source VM. For VMs with certain machine types, you can get a higher maximum egress bandwidth by enabling Tier\\_1 networking. For more information, see Configure per VM Tier\\_1 networking performance.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud Architecture Framework compute storage networking documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.30716103,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 51, score 0.307"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.cloud.google.com/architecture/best-practices-vpc-design",
+   "url": "https://docs.cloud.google.com/architecture/best-practices-vpc-design",
+   "rank": 1,
+   "final_score": 0.8213,
+   "score_parts": {
+    "rerank": 0.1213,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://cloud.google.com/architecture/enterprise-app-oracle-database-compute-engine",
+   "url": "https://cloud.google.com/architecture/enterprise-app-oracle-database-compute-engine",
+   "rank": 2,
+   "final_score": 0.7743,
+   "score_parts": {
+    "rerank": 0.1493,
+    "relevance": 0.225,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-17-how-to-choose-between-shared-vpc-and-vpc-peering-for-multi-project-networking-on-gcp/view",
+   "url": "https://oneuptime.com/blog/post/2026-02-17-how-to-choose-between-shared-vpc-and-vpc-peering-for-multi-project-networking-on-gcp/view",
+   "rank": 3,
+   "final_score": 0.5985,
+   "score_parts": {
+    "rerank": 0.1635,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://jayendrapatil.com/google-cloud-app-engine-vs-cloud-run-vs-gke",
+   "url": "https://jayendrapatil.com/google-cloud-app-engine-vs-cloud-run-vs-gke",
+   "rank": 4,
+   "final_score": 0.5685,
+   "score_parts": {
+    "rerank": 0.1335,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://jayendrapatil.com/google-cloud-spanner-vs-firestore-vs-cloud-sql",
+   "url": "https://jayendrapatil.com/google-cloud-spanner-vs-firestore-vs-cloud-sql",
+   "rank": 5,
+   "final_score": 0.5624,
+   "score_parts": {
+    "rerank": 0.1274,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://dataroots.io/blog/best-practices-for-choosing-a-database-on-google-cloud-platform-gcp",
+   "url": "https://dataroots.io/blog/best-practices-for-choosing-a-database-on-google-cloud-platform-gcp",
+   "rank": 6,
+   "final_score": 0.4507,
+   "score_parts": {
+    "rerank": 0.1157,
+    "relevance": 0.225,
+    "quality": 0.05,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://brains4cloud.com/en/guides/cdl/deep-dive/d2-data-storage",
+   "url": "https://brains4cloud.com/en/guides/cdl/deep-dive/d2-data-storage",
+   "rank": 7,
+   "final_score": 0.4186,
+   "score_parts": {
+    "rerank": 0.1836,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": -0.15
+   }
+  }
+ ],
+ "gaps": [],
+ "retrieval_errors": []
+}

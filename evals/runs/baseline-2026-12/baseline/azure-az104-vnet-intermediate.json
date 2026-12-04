@@ -1,0 +1,2148 @@
+{
+ "case": "azure-az104-vnet-intermediate",
+ "variant": "baseline",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "1c159a6d-ae3a-4330-a3ca-596d74b9d19c",
+  "input": {
+   "certification_id": 4,
+   "certification_slug": "azure-az-104",
+   "certification_name": "Microsoft Azure Administrator Associate (AZ-104)",
+   "exam_domain_id": 35,
+   "exam_domain_name": "Implement and manage virtual networking",
+   "learning_objectives": [
+    "Connect virtual networks with VNet peering",
+    "Filter traffic with network security groups and application security groups",
+    "Route traffic with user-defined routes and private endpoints"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "completed",
+  "started_at": "2026-12-03T04:42:56.825659Z",
+  "finished_at": "2026-12-03T04:43:14.467105Z",
+  "queries": [
+   {
+    "text": "VNet peering Azure connect virtual networks tutorial",
+    "intent": "how_to"
+   },
+   {
+    "text": "network security groups application security groups filtering tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "Azure user-defined routes private endpoints cheatsheet tutorial",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "common mistakes VNet peering NSG configuration tutorial",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "Azure virtual networking lab setup walkthrough tutorial",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "Azure virtual networking implementation management documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 49,
+   "after_rerank": 15,
+   "after_fetch": 14,
+   "after_extract": 10,
+   "after_near_dup": 10,
+   "after_judge": 9,
+   "selected": 8
+  },
+  "rejections": {
+   "https://www.youtube.com/watch?v=WB2h2-sDaQo": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.geeksforgeeks.org/cloud-computing/what-is-azure-virtual-network-peering": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.468; set full at 8"
+   },
+   "https://docs.azure.cn/en-us/virtual-network/create-peering-different-subscriptions": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 49, score 0.289"
+   },
+   "https://learn.microsoft.com/en-us/azure/databricks/security/network/classic/vnet-peering": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 49, score 0.340"
+   },
+   "https://learn.microsoft.com/en-us/azure/virtual-network": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "37 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 49, score 0.398"
+   },
+   "https://microsoftlearning.github.io/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/Instructions/Demos/DEMO_01_virtual_networks.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 49, score 0.417"
+   },
+   "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-vnet-vnet-resource-manager-portal": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 49, score 0.378"
+   },
+   "https://docs.azure.cn/en-us/virtual-network/tutorial-filter-network-traffic": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 49, score 0.385"
+   },
+   "https://www.youtube.com/watch?v=_qW4eJy7QOU": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 49, score 0.296"
+   },
+   "https://www.azadvertizer.net/azpolicyadvertizer/f6de0be7-9a8a-4b8a-b349-43cf02d22f7c.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 49, score 0.414"
+   },
+   "https://github.com/MicrosoftDocs/azure-docs/blob/main/articles/networking/design-guide/network-application-security-groups.md": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2016-11-02 (from the page), max age 1460 days (medium)"
+   },
+   "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 49, score 0.054"
+   },
+   "https://quizlet.com/study-guides/network-security-groups-configuration-rules-and-best-practice-84347172-188f-4991-90bd-676a8fee3ac6": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 49, score 0.383"
+   },
+   "https://www.reddit.com/r/AZURE/comments/1n5guxw/azure_nsg_explained_network_security_groups": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 49, score 0.282"
+   },
+   "https://www.certifythecloud.com/resources/nsg-vs-asg-vs-azure-firewall-az-104": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 49, score 0.377"
+   },
+   "https://notes.kodekloud.com/docs/Microsoft-Azure-Security-Technologies-AZ-500/Network-Security/Explore-Network-Security-Groups-NSG/page": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 49, score 0.280"
+   },
+   "https://network-cheatsheet.azure.cloud63.fr": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 49, score 0.225"
+   },
+   "https://learn.secbyte.org/blog/az-700-cheatsheet-azure-networking-concepts": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 49, score 0.194"
+   },
+   "https://medium.com/@codebob75/application-network-security-in-azure-subnets-endpoints-dns-nsgs-with-terraform-code-0bcabdb3a65b": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 49, score 0.137"
+   },
+   "https://sailor.sh/blog/az-900-networking-virtual-networks-subnets-peering-vpn-gateway-expressroute-endpoints": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 49, score 0.321"
+   },
+   "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 49, score 0.408"
+   },
+   "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 49, score 0.359"
+   },
+   "https://azure.msdevbuild.com/az-104/networking/service-endpoints-and-private-endpoints": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 49, score 0.405"
+   },
+   "https://learn.microsoft.com/en-us/azure/azure-local/concepts/private-path-network-overview?view=azloc-2611": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 49, score 0.091"
+   },
+   "https://cloudtechbyvictor.com/blog/azure-vnet-peering-non-transitive-hub-spoke-routing": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 49, score 0.191"
+   },
+   "https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-network/virtual-network-troubleshoot-peering-issues": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 49, score 0.274"
+   },
+   "https://www.reddit.com/r/AZURE/comments/14d7g9h/nsg_between_peered_vnets": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "https://www.youtube.com/watch?v=NFi4XIFSJqc": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/support/azure/virtual-network/virtual-network-troubleshoot-peering-sync-route-issues.md": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 49, score 0.101"
+   },
+   "https://techcommunity.microsoft.com/blog/azurenetworkingblog/lab-manage-virtual-networks-at-scale-with-azure-virtual-network-manager-avnm/4389602": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 49, score 0.328"
+   },
+   "https://learn.microsoft.com/en-us/azure/virtual-network/quickstart-create-virtual-network": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 49, score 0.208"
+   },
+   "https://medium.com/@lumenyx/the-speed-runners-beginner-lab-to-the-azure-cloud-lab-04-implement-virtual-networking-d18e9d55c060": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 49, score 0.344"
+   },
+   "https://charbelnemnom.com/az-700-exam-study-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 49, score 0.370"
+   },
+   "https://www.youtube.com/watch?v=4L_c7GbF-8A": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=DFdOi0QVso4": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learnomate.org/master-azure-networking-lab-guide": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A short promotional blog post that only lists the topics of a lab guide (NSGs, Private Link, VPN, load balancing) without teaching any of them. It ends by advertising Learnomate's paid training and contains no actual labs, steps or explanations of peering, NSGs/ASGs or UDRs."
+   },
+   "https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator/blob/master/Instructions/Labs/LAB_04-Implement_Virtual_Networking.md": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2020-01-29 (from the page), max age 1460 days (medium)"
+   },
+   "https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 49, score 0.343"
+   },
+   "https://learn.microsoft.com/en-us/azure/networking/networking-overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 49, score 0.427"
+   },
+   "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/virtual-network-peering": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 49, score 0.260"
+   },
+   "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "127 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 49, score 0.379"
+   },
+   "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-connectivity-configuration": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 49, score 0.298"
+   },
+   "https://learn.microsoft.com/en-us/azure/virtual-network/network-overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 49, score 0.416"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-connect-virtual-networks",
+   "https://jhooq.com/azure-vnet-peering-step-by-step",
+   "https://cloudlearn.io/blogs/azure-virtual-networks-complete-guide-vnets-subnets-security",
+   "https://oneuptime.com/blog/post/2026-02-16-how-to-fix-vnet-peering-connectivity-issues-between-azure-virtual-networks/view",
+   "https://tutorialsdojo.com/azure-virtual-network-vnet",
+   "https://www.microsoftpressstore.com/articles/article.aspx?p=3203550",
+   "https://docs.azure.cn/en-us/virtual-network/virtual-networks-faq",
+   "https://www.savemycert.com/cheat-sheet/azure-administrator-associate"
+  ],
+  "unmet_constraints": [],
+  "llm_input_tokens": 50338,
+  "llm_output_tokens": 2241,
+  "search_calls": 6,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.18463919999999995,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-connect-virtual-networks",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-connect-virtual-networks",
+   "title": "Tutorial: Connect virtual networks with peering | Microsoft Learn",
+   "snippet": "```\naz network vnet peering create \\ --name vnet-2-to-vnet-1 \\ --resource-group test-rg \\ --vnet-name vnet-2 \\ --remote-vnet $vNet1Id \\ --allow-vnet-access \n```\n\nIn the output returned after the previous command executes, you see the peeringState is Connected. Azure also changed the peering state of the vnet-1-to-vnet-2 peering to Connected. Confirm the peering state for the vnet-1-to-vnet-2 peering changed to Connected with az network vnet peering show. [...] ```\naz network vnet peering create \\ --name vnet-1-to-vnet-2 \\ --resource-group test-rg \\ --vnet-name vnet-1 \\ --remote-vnet $vNet2Id \\ --allow-vnet-access \n```\n\nIn the output returned after the previous command executes, you see the peeringState is Initiated. The peering remains in the Initiated state until you create the peering from vnet-2 to vnet-1. Create a peering from vnet-2 to vnet-1. [...] ```\n# Get the id for vnet-1. vNet1Id=$(az network vnet show \\ --resource-group test-rg \\ --name vnet-1 \\ --query id --out tsv) # Get the id for vnet-2. vNet2Id=$(az network vnet show \\ --resource-group test-rg \\ --name vnet-2 \\ --query id \\ --out tsv) \n```\n\nCreate a peering from vnet-1 to vnet-2 with az network vnet peering create. If the `--allow-vnet-access` parameter isn't specified, a peering is established, but no communication can flow through it.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "VNet peering Azure connect virtual networks tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2026-02-13T00:00:00+00:00",
+   "word_count": 1663,
+   "rerank_score": 0.63452125,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Connect virtual networks with VNet peering"
+    ],
+    "reason": "Official Microsoft Learn tutorial that walks through creating two VNets, configuring two-way peering (including forwarded-traffic and gateway settings), and verifying connectivity with ping via Bastion. It is a guided hands-on lab centred on one objective and offers limited conceptual depth beyond the steps."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Prerequisites",
+    "Create a resource group",
+    "Create a virtual network",
+    "Create a second virtual network",
+    "Deploy Azure Bastion",
+    "Peer virtual networks",
+    "Create virtual network peer",
+    "Create virtual machines",
+    "Connect to a virtual machine",
+    "Communicate between virtual machines",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. You can connect virtual networks to each other with virtual network peering. These virtual networks can be in the same region or different regions (also known as global virtual network peering). Once virtual networks are peered, resources in both virtual networks can communicate with each other over a low-latency, high-bandwidth connection using the Microsoft backbone network. In this tutorial, you learn how to: - Create virtual networks - Connect two virtual networks with virtual network peering - Deploy a virtual machine (VM) into each virtual network - Communicate between virtual machines Prerequisites - An Azure account with an active subscription. You can create an account for free. Create a resource group - Sign in to the Azure portal. - In the search box at the top of the portal, enter Resource group. Select Resource groups in the search results. - Select + Create. - In the Basics tab of Create a resource group, enter, or select the following information: Setting Value Subscription Select your subscription. Resource group Enter test-rg. Region Select East US 2. - Select Review + create. - Select Create. Create a virtual network - In the search box at the top of the portal, enter Virtual network. Select Virtual networks in the search results. - Select + Create. - On the Basics tab of Create virtual network, enter, or select the"
+  },
+  {
+   "index": 1,
+   "url": "https://www.youtube.com/watch?v=WB2h2-sDaQo",
+   "url_canonical": "https://youtube.com/watch?v=WB2h2-sDaQo",
+   "title": "Azure VNet Peering Explained | Full Demo | Connect Two VNets Step by Step - Part 4",
+   "snippet": "click on virtual networks and here let's say I'm just going to use this dev demo vnet to create the peering. So let's click on this particular vnet and in the settings section which you can see over here click on expand this setting section you will find the options for a peering. So click on peering over here and here you can see there is no peering right now. So we need to click on add over here and here we need to enter the remote peering link name. So here if you take a look onto the [...] public subnet and then we are going to create a one private subnet in each vet. So here you can see these are the private subnet. So let's get get back to our Azure portal and create our public and private subnet in both the vnets. Here is my Azure portal. Go back to home. Click on vinet over here. Go to virtual networks. Uh first select the dev demo vnet. And here in the settings section you will find the options for subnets. So click on subnets over here. And here you will find a plus option [...] North. And the IP range for that particular VNET is 11.0.0. 0.0/16. So let's get back to our Azure portal. Click on the home and here in the search box you can type VNET. Click on virtual networks over here. Here you will find the option to create a VNET. So click on that and here you can see uh our subscription and we need to choose the resource group which is our VNET pairing resource group that is we have created just now. The virtual network name. So here I'm just going to put uh dev demo",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "VNet peering Azure connect virtual networks tutorial",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://www.geeksforgeeks.org/cloud-computing/what-is-azure-virtual-network-peering",
+   "url_canonical": "https://geeksforgeeks.org/cloud-computing/what-is-azure-virtual-network-peering",
+   "title": "What is Azure Virtual Network Peering ? - GeeksforGeeks",
+   "snippet": "Defining the Address Space of Virtual Network\n\n### Step 2: Peer the Virtual Networks\n\n- Navigate to your first Virtual network i.e. TestVnet1 and in the left menu, you can see the \"Peerings\". Navigate to that section.\n\n<!--THE END-->\n\nNavigating to Peerings of Virtual Networks\n\n- Click on \"Add \" to add a virtual network for peering.\n\n<!--THE END-->\n\nAdding Virtual Network For Peering [...] - Enter Remote Virtual Network details:\n  \n  - Enter the peering link name. Name it in a conventional manner(suggested).\n  - Select a deployment model for your virtual network.\n  - Enter your resource ID(optional).\n  - Enter your subscription type. You may also connect the Virtual networks which are created in different subscriptions. Here you can choose your subscription in which the Remote virtual network is created.\n  - Also, You can choose the additional add-ons for managing the traffic. [...] <!--THE END-->\n\nDefining the Remote VN peering Link\n\n- Click on \"Add\" to add the virtual network peering between the current virtual network and Remote virtual network.\n\n<!--THE END-->\n\nAdding Virtual Networking between Peering Networks\n\n- You can see the Peering status as \"connected\".\n- Similarly, navigate to the remote virtual network which you used in peering to check the peering status as well.\n\n<!--THE END-->\n\n33",
+   "domain": "geeksforgeeks.org",
+   "source": "web_search",
+   "query": "VNet peering Azure connect virtual networks tutorial",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2025-07-23T00:00:00+00:00",
+   "word_count": 704,
+   "rerank_score": 0.44391435,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Connect virtual networks with VNet peering"
+    ],
+    "reason": "Covers VNet peering basics and portal steps, but contains a notable error (states peering is transitive while the example shows it is non-transitive), oddly says subnet resources get static IPs, and the walkthrough is vague about peering settings like gateway transit and forwarded traffic."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.468; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "What is Azure Virtual Network Peering?",
+    "VNet Peering Supported Configuration",
+    "Benefits of Virtual Network Peering",
+    "Virtual Network Peering: A Step-By-Step Guide",
+    "Step 1: Creating Virtual Networks and Subnets",
+    "Step 2: Peer the Virtual Networks"
+   ],
+   "excerpt": "Imagine we have a virtual network named vnet1 which has address space assigned dynamically and subnets under that. so, the resources can be connected to subnets and they will be assigned with static Ip address. The resources which are connected to subnets can communicate with each other unless we restrict them. This is a default behavior. Similarly, we have another virtual network named vnet2. If we want the virtual networks to communicate with each other, it cannot happen dynamically. So we need Virtual network peering. In this article, let us understand Azure Virtual Network Peering. What is Azure Virtual Network Peering? - Azure Virtual network peering is a service in Azure which helps us to connect different virtual networks regardless if they are in same or different regions. we don't need to go over expensive solutions such as VPN gateways to connect Virtual networks. - Azure V-net is transitive in nature: For example, we have three v-nets i.e. Prod v-net, Dev v-net and QC v-net. If we peer Prod to Dev and Dev to QC. It doesn't mean that Prod and QC are peered. - We can also use different topologies to connect two or more virtual networks including Mesh Network, Hub and Spoke(NVA). VNet Peering Supported Configuration - VNet Peering connects Virtual networks in the same region. - Global VNet peering connect virtual network across azure regions. - Works across Azure Subscriptions, Azure AD Tenants and regions. - Peering traffic is private. Benefits of Virtual Network Peering - Improved"
+  },
+  {
+   "index": 3,
+   "url": "https://docs.azure.cn/en-us/virtual-network/create-peering-different-subscriptions",
+   "url_canonical": "https://docs.azure.cn/en-us/virtual-network/create-peering-different-subscriptions",
+   "title": "Create Virtual Network Peering Between Different Subscriptions - Azure Virtual Network | Azure Docs",
+   "snippet": "Virtual network peering enables you to connect Azure virtual networks across different subscriptions and Microsoft Entra tenants. In this tutorial, you learn to create virtual network peering between virtual networks created through Resource Manager that exist in different subscriptions. Peering two virtual networks enables resources in different virtual networks to communicate with each other with the same bandwidth and latency as though the resources were in the same virtual network. Learn [...] `az network vnet peering create \\ --name vnet-1-to-vnet-2 \\ --resource-group test-rg \\ --vnet-name vnet-1 \\ --remote-vnet /subscriptions//resourceGroups/test-rg-2/providers/Microsoft.Network/VirtualNetworks/vnet-2 \\ --allow-vnet-access`\n\nUse az network vnet peering list to obtain the status of the peering connections from vnet-1 to vnet-2.\n\n`az network vnet peering list \\ --resource-group test-rg \\ --vnet-name vnet-1 \\ --output table` [...] `az network vnet peering create \\ --name vnet-2-to-vnet-1 \\ --resource-group test-rg-2 \\ --vnet-name vnet-2 \\ --remote-vnet /subscriptions//resourceGroups/test-rg/providers/Microsoft.Network/VirtualNetworks/vnet-1 \\ --allow-vnet-access`\n\nUse az network vnet peering list to obtain the status of the peering connections from vnet-2 to vnet-1.\n\n`az network vnet peering list \\ --resource-group test-rg-2 \\ --vnet-name vnet-2 \\ --output table`",
+   "domain": "docs.azure.cn",
+   "source": "web_search",
+   "query": "VNet peering Azure connect virtual networks tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28891551,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 49, score 0.289"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/security/network/classic/vnet-peering",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/databricks/security/network/classic/vnet-peering",
+   "title": "Peer virtual networks - Azure Databricks | Microsoft Learn",
+   "snippet": "1. In the Azure portal, go to the remote virtual network that you specified in the previous step.\n2. In the Settings section of the sidebar, click Peerings.\n3. Click + Add.\n4. Configure the peering connection back to the Azure Databricks-managed VNet. In the Remote virtual network section, select or enter the resource ID of the Azure Databricks-managed VNet.\n5. Configure the remaining fields. See Create a peering for information about the configuration fields.\n6. Click Add. [...] VNet peering requires connections in both directions. You must create a peering connection from the Databricks VNet to the remote VNet and a reciprocal connection from the remote VNet back to the Databricks VNet. Peering is not active until both connections show a Connected status.\n\nTraffic between virtual machines in the peered virtual networks is always over the Azure network backbone and not the public internet.\n\n## Peer an Azure Databricks virtual network to another Azure virtual network [...] 1. In the Azure portal, find the Azure Databricks workspace service.\n2. In the Settings section of the sidebar, click Virtual Network Peering.\n3. Click + Add peering.\n4. Enter a name.\n5. Depending on the information you have about the remote virtual network, do one of the following:\n    If you know the resource ID of the remote virtual network:\n     1. Select the I know my Resource ID checkbox.\n     2. In the Resource ID text box, paste in the remote virtual network resource ID.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "VNet peering Azure connect virtual networks tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34026647,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 49, score 0.340"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://tutorialsdojo.com/azure-virtual-network-vnet",
+   "url_canonical": "https://tutorialsdojo.com/azure-virtual-network-vnet",
+   "title": "Azure Virtual Network Cheat Sheet",
+   "snippet": "## VNet Peering\n\n Allows you to connect two virtual networks seamlessly. You can: \n  + Connect virtual networks in the same Azure region known as virtual network peering.\n  + Connect virtual networks across different Azure regions known as global virtual network peering.\n Ensure that your VNet address ranges do not overlap with one another. Plan accordingly before initiating the peer.\n\n## Azure Virtual Network Manager (AVNM) [...] \u2013 Virtual network peering: Connect virtual networks within the same Azure region.\n\n\u2013 Global virtual network peering: Connecting virtual networks across Azure regions.\n\nTake note, the virtual networks you peer with must have non-overlapping IP address spaces.\n\nHence, the correct answer is: `TDVnet3` and `TDVnet4` only. [...] Virtual network peering enables you to seamlessly connect two or more Virtual Networks in Azure. The virtual networks appear as one for connectivity purposes. The traffic between virtual machines in peered virtual networks uses the Microsoft backbone infrastructure. Like traffic between virtual machines in the same network, traffic is routed through Microsoft\u2019s private network only.\n\nAzure supports the following types of peering:",
+   "domain": "tutorialsdojo.com",
+   "source": "web_search",
+   "query": "VNet peering Azure connect virtual networks tutorial",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2025-12-30T00:00:00+00:00",
+   "word_count": 1202,
+   "rerank_score": 0.5968332,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Connect virtual networks with VNet peering",
+     "Filter traffic with network security groups and application security groups",
+     "Route traffic with user-defined routes and private endpoints"
+    ],
+    "reason": "Cheat sheet covering NSGs/ASGs, route tables with UDR priority, private endpoints and VNet peering, plus two self-written practice questions. It is terse, and it contains AWS-flavoured inaccuracies: the claim that subnets are created per Availability Zone, and its public/private subnet framing.\n"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Azure Virtual Network Cheat Sheet",
+    "Key Concepts",
+    "VNet Use Case",
+    "Subnets",
+    "Security",
+    "VNet Components",
+    "VNet Peering",
+    "Azure Virtual Network Manager (AVNM)",
+    "Azure Virtual Network Pricing",
+    "Validate Your Knowledge",
+    "Question 1",
+    "Question 2",
+    "Azure Virtual Network Cheat Sheet References:"
+   ],
+   "excerpt": "Last updated on December 30, 2025 Azure Virtual Network Cheat Sheet - You can create a virtual network in the cloud dedicated to your Azure account. It is the fundamental building block where you can launch Azure resources. - Azure VNet is the networking layer of Azure VMs. - A VNet spans all the Availability Zones in the region. After creating a VNet, you can add one or more subnets in each Availability Zone. Retirement of Default Outbound Access (Extended to March 31, 2026): Azure will retire the default method by which VMs without a public IP access the Internet. After this date, explicit outbound connectivity (NAT Gateway, Load Balancer with outbound rules, etc.) will be mandatory. Key Concepts - A virtual network (VNet) allows you to specify an IP address range for the VNet, add subnets, associate network security groups, and configure route tables. - A subnet is a range of IP addresses in your VNet. You can launch Azure resources into a specified subnet. Use a public subnet for resources that need to connect to the Internet and a private subnet for resources that won\u2019t be connected to the Internet. - To protect the Azure resources in each subnet, use network security groups. VNet Use Case - VNet with a single public subnet. - VNet with public and private subnets (NAT). Subnets - When you create a VNet, you must specify a range of IPv4 addresses for the VNet in the form of a CIDR block (example: 10.0.0.0/16)."
+  },
+  {
+   "index": 6,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network",
+   "title": "Azure Virtual Network Documentation - Tutorials, quickstarts, API references | Microsoft Learn",
+   "snippet": "### Concept\n\n Architecture best practices for Azure Virtual Network\n Virtual network peering\n Route network traffic\n Hub-spoke network topology\n\n## Plan and design\n\n### Concept\n\n Plan virtual networks\n Connect to an on-premises network\n IPv6\n IP address types and allocation\n\n## Deployment\n\n### Quickstart\n\n Create a virtual network\n\n### Tutorial\n\n Create a virtual network peer\n Route network traffic\n\n### Deploy\n\n Provision a new application in an existing network\n\n## Manage and monitor [...] ### How-To Guide\n\n Troubleshoot peering issues\n Can't delete virtual network\n IP address 168.63.129.16\n Outbound SMTP connectivity\n\n## How-to guidance\n\n### Quickstart\n\n Configure MTU for virtual machines\n Create a subnet with multiple prefixes\n Update address space for a virtual network peer\n Configure subnet peering\n\n## Related network foundations services\n\n### Get started\n\n What is network foundations?\n Learn more about network foundations\n\n### Overview [...] Learn how to use Azure Virtual Network. Quickstarts, tutorials, samples, and more, show you how to deploy a virtual network, control traffic filtering and routing, and connect a virtual network to other virtual networks.\n\n## Learn about Azure Virtual Network\n\n### Overview\n\n What is Azure Virtual Network?\n Networking Architecture\n\n### Training\n\n Introduction to Azure Virtual Networks\n Architect network infrastructure in Azure\n\n## Concepts and Architecture\n\n### Concept",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "VNet peering Azure connect virtual networks tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 37,
+   "rerank_score": 0.43568602,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "37 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Virtual Network documentation"
+   ],
+   "excerpt": "Virtual Network documentation Learn how to use Azure Virtual Network. Quickstarts, tutorials, samples, and more, show you how to deploy a virtual network, control traffic filtering and routing, and connect a virtual network to other virtual networks."
+  },
+  {
+   "index": 7,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
+   "title": "Azure Virtual Network Peering | Microsoft Learn",
+   "snippet": "To confirm that virtual networks are peered, check effective routes. Check routes for a network interface in any subnet in a virtual network. By default, if a virtual network peering exists, all subnets within the virtual network have routes with next hop type Virtual network peering, for each address space in each peered virtual network. If disable peering route propagation is enabled on the subnet's route table, those peering routes are suppressed for supported workloads. Check that the [...] When you peer virtual networks that share a single ExpressRoute connection, the traffic between them goes through the peering relationship. That traffic uses the Azure backbone network. You can still use local gateways in each virtual network to connect to the on-premises circuit. Otherwise, you can use a shared gateway and configure transit for on-premises connectivity.\n\n### Advertised gateway prefixes [...] - How virtual network peering works and its key benefits\n- Different types of peering (local and global)\n- How to implement connectivity and service chaining\n- How to disable peering route propagation to steer traffic through a network virtual appliance\n- Troubleshooting common peering issues\n\nWhether you're designing a hub-and-spoke topology or connecting networks across regions, this guide helps you understand the capabilities and limitations of virtual network peering.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "VNet peering Azure connect virtual networks tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3983836,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 49, score 0.398"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://microsoftlearning.github.io/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/Instructions/Demos/DEMO_01_virtual_networks.html",
+   "url_canonical": "https://microsoftlearning.github.io/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/Instructions/Demos/DEMO_01_virtual_networks.html",
+   "title": "Demonstration \u2013 Create and Configure Virtual Networks and peering",
+   "snippet": "In the Azure portal, select the first virtual network. Review the value of peering. \u00b7 Under Settings, select Peerings and + Add a new peering. \u00b7 Configure the",
+   "domain": "microsoftlearning.github.io",
+   "source": "web_search",
+   "query": "VNet peering Azure connect virtual networks tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.41663104,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 49, score 0.417"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-vnet-vnet-resource-manager-portal",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-vnet-vnet-resource-manager-portal",
+   "title": "Configure a VNet-to-VNet VPN gateway connection: Azure portal - Azure VPN Gateway | Microsoft Learn",
+   "snippet": "This article helps you connect your virtual networks using the VNet-to-VNet connection type in the Azure portal. When you use the portal to connect virtual networks using VNet-to-VNet, the virtual networks can be in different regions, but must be in the same subscription. If your virtual networks are in different subscriptions, use the PowerShell instructions instead. This article doesn't apply to virtual network peering. For virtual network peering, see the Virtual Network peering article. [...] Connection type: Select VNet-to-VNet from the drop-down.\n    Establish bidirectional connectivity: Select this value if you want to establish traffic flow in both directions. If you don't select this setting and you later want to add a connection in the opposite direction, you'll need to create a new connection originating from the other virtual network gateway.\n    First connection name: VNet1-to-VNet4\n    Second connection name: VNet4-to-VNet1\n    Region: East US (the region for VNet1GW) [...] ## Verify your connections\n\n1. Locate the virtual network gateway in the Azure portal. For example, VNet1GW.\n2. On the Virtual network gateway page, select Connections to view the Connections page for the virtual network gateway. After the connection is established, you'll see the Status values change to Connected.\n3. Under the Name column, select one of the connections to view more information. When data begins flowing, you'll see values for Data in and Data out.\n\n## Add more connections",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "VNet peering Azure connect virtual networks tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.37751824,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 49, score 0.378"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://docs.azure.cn/en-us/virtual-network/tutorial-filter-network-traffic",
+   "url_canonical": "https://docs.azure.cn/en-us/virtual-network/tutorial-filter-network-traffic",
+   "title": "Tutorial: Filter network traffic with a network security group (NSG) | Azure Docs",
+   "snippet": "Create an application security group with az network asg create. An application security group enables you to group servers with similar port filtering requirements. The following example creates two application security groups.\n\n```\naz network asg create \\ --resource-group test-rg \\ --name asg-web \\ --location chinanorth2 az network asg create \\ --resource-group test-rg \\ --name asg-mgmt \\ --location chinanorth2 \n```\n\n## Create a network security group [...] | Setting | Value |\n    --- |\n   | Source | Leave the default of Any. |\n   | Source port ranges | Leave the default of (\\). |\n   | Destination | Select Application security group. |\n   | Destination application security groups | Select asg-web. |\n   | Service | Leave the default of Custom. |\n   | Destination port ranges | Enter 80. |\n   | Protocol | Select TCP. |\n   | Action | Leave the default of Allow. |\n   | Priority | Leave the default of 100. |\n   | Name | Enter allow-http-web. | [...] | Setting | Value |\n    --- |\n   | Source | Leave the default of Any. |\n   | Source port ranges | Leave the default of (\\). |\n   | Destination | Select Application security group. |\n   | Destination application security group | Select asg-mgmt. |\n   | Service | Leave the default of Custom. |\n   | Destination port ranges | Enter 8080. |\n   | Protocol | Select TCP. |\n   | Action | Leave the default of Allow. |\n   | Priority | Leave the default of 110. |\n   | Name | Enter allow-8080-mgmt. |",
+   "domain": "docs.azure.cn",
+   "source": "web_search",
+   "query": "network security groups application security groups filtering tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38539833,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 49, score 0.385"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://www.youtube.com/watch?v=_qW4eJy7QOU",
+   "url_canonical": "https://youtube.com/watch?v=_qW4eJy7QOU",
+   "title": "Azure NSG Explained: How to Configure Network Security Groups Step-by-Step",
+   "snippet": "Network Security Groups (NSGs) in Microsoft Azure are essential tools that act as virtual firewalls, allowing you to control inbound and outbound traffic to and from Azure resources based on rules you define. They help secure your cloud infrastructure by filtering traffic using parameters like IP addresses, ports, and protocols. To configure an NSG, you create rules that specify whether to allow or deny traffic, associate the NSG with subnets or network interfaces, and monitor traffic flow [...] [3:24] game. So we create NSG create a rule that lets uh that led us to connect to our virtual machine through internet\n[3:33] with uh RDP. So let's go back to\n[3:40] our virtual machines. Yeah, quali is created as you can see. Let's go there and then let's see networking setting.\n[3:50] As you can see this is the inbound rules. Yeah. So there is no RDP or internet connection.\n[3:56] So everything is internal. So let's see if we can first connect to this machine. [...] [5:09] we can service tag or wait maybe we connect any and then here we can RDP.\n[5:16] Yeah. So that one. Yeah. So here we want to let RDP connections and for the RDP this is\n[5:23] the port number the action is LO and priority we are going to give it 100 and so the lower number the higher\n[5:32] priority right so and then yeah let's uh create this one. We are going to create\n[5:40] this rule and as you can see it is here right. So this is the rule that we just",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "network security groups application security groups filtering tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+   "title": "Azure network security groups overview | Microsoft Learn",
+   "snippet": "Application security groups enable you to configure network security as a natural extension of an application's structure, allowing you to group virtual machines and define network security policies based on those groups. You can reuse your security policy at scale without manual maintenance of explicit IP addresses. To learn more, see Application security groups.\n\n### Security admin rules [...] to public IP addresses.  Enter a range, service tag, or application security group to reduce the number of security rules needed. Augmented security rules allow specifying multiple individual IP addresses and ranges in a single rule. However, you can't specify multiple service tags or application groups in a single rule. Augmented security rules are only available in network security groups created through the Resource Manager deployment model. In the classic deployment model, multiple IP [...] Learn which Azure resources you can deploy into a virtual network. See Virtual network integration for Azure services to understand how network security groups can be associated with them.\n To learn how network security groups evaluate traffic, see How network security groups work.\n Create a network security group by following this quick tutorial.\n If you're familiar with network security groups and need to manage them, see Manage a network security group.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "network security groups application security groups filtering tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2956268,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 49, score 0.296"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://www.azadvertizer.net/azpolicyadvertizer/f6de0be7-9a8a-4b8a-b349-43cf02d22f7c.html",
+   "url_canonical": "https://azadvertizer.net/azpolicyadvertizer/f6de0be7-9a8a-4b8a-b349-43cf02d22f7c.html",
+   "title": "Internet-facing virtual machines should be protected with network security groups - f6de0be7-9a8a-4b8a-b349-43cf02d22f7c Azure Policy",
+   "snippet": "on explicit IP addresses in network security groups, ASGs enable you to configure network security as a natural extension of an application's structure, allowing you to group virtual machines and define network security policies based on those groups. \\\\Implementation and additional context:\\\\ Azure Virtual Network concepts and best practices:  Add, change, or delete a virtual network subnet:  How to create a network security group with security rules:  Understand and use application security [...] so resources such as VMs can be deployed into the VNet within a network boundary. To further segment the network, you can create subnets inside VNet for smaller sub-networks. Use network security groups (NSG) as a network layer control to restrict or monitor traffic by port, protocol, source IP address, or destination IP address. You can also use application security groups (ASGs) to simplify complex configuration. Instead of defining policy based on explicit IP addresses in network security [...] approach in your Azure network, so resources such as VMs can be deployed into the VNet within a network boundary. To further segment the network, you can create subnets inside VNet for smaller sub-networks. Use network security groups (NSG) as a network layer control to restrict or monitor traffic by port, protocol, source IP address, or destination IP address. You can also use application security groups (ASGs) to simplify complex configuration. Instead of defining policy based on explicit IP",
+   "domain": "azadvertizer.net",
+   "source": "web_search",
+   "query": "network security groups application security groups filtering tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.41392776,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 49, score 0.414"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://github.com/MicrosoftDocs/azure-docs/blob/main/articles/networking/design-guide/network-application-security-groups.md",
+   "url_canonical": "https://github.com/MicrosoftDocs/azure-docs/blob/main/articles/networking/design-guide/network-application-security-groups.md",
+   "title": "network-application-security-groups.md - azure-docs",
+   "snippet": "This article explains how to control network traffic in Azure virtual networks by using network security groups (NSGs) for traffic filtering.",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "network security groups application security groups filtering tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": "2016-11-02T00:00:00+00:00",
+   "word_count": 2793,
+   "rerank_score": 0.43352634,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2016-11-02 (from the page), max age 1460 days (medium)"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": "| title | Network security groups and application security groups | |---|---| | description | Control traffic in Azure virtual networks with network security groups and application security groups. Learn about rules, service tags, and best practices. | | author | duongau | | ms.author | duau | | ms.reviewer | mbender | | ms.date | 06/22/2026 | | ms.topic | concept-article | | ms.service | azure-virtual-network | | zone_pivot_groups | networking-scenario | This article explains how to control network traffic in Azure virtual networks by using network security groups (NSGs) for traffic filtering. It also covers application security groups (ASGs) for logical grouping of network interfaces. Network security groups let you filter inbound and outbound traffic for resources in an Azure virtual network. Application security groups let you group network interfaces by role. Write NSG rules that reference logical groups instead of individual IP addresses. Read this article if you: - Deploy any resource that connects to an Azure virtual network. - Need to control the traffic that flows between subnets, virtual machines, or Azure services. - Want to simplify rule management for environments where VMs scale frequently or IP addresses change. - Are building a security baseline for a new Azure workload. ::: zone pivot=\"lift-shift\" Lift-and-shift focus: Recreate your on-premises firewall and segmentation rules as NSGs between subnets, mirroring the tier-to-tier flows your applications already use. ::: zone-end ::: zone pivot=\"modernize\" Modernize focus: Use application security groups to express rules by workload role instead of IP address, and"
+  },
+  {
+   "index": 15,
+   "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+   "url_canonical": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+   "title": "Control traffic to your AWS resources using security groups - Amazon Virtual Private Cloud",
+   "snippet": "`sg-`\n\nSecurity groups are stateful. For example, if you send a request from an\ninstance, the response traffic for that request is allowed to reach the\ninstance regardless of the inbound security group rules. Responses to\nallowed inbound traffic are allowed to leave the instance, regardless of\nthe outbound rules.\n\nSecurity groups do not filter traffic destined to and from the\nfollowing:\n\nAmazon Domain Name Services (DNS)\n\nAmazon Dynamic Host Configuration Protocol (DHCP) [...] VPC with 2 subnets, 2 security groups, servers in subnets associated with different security groups.\n\n###### Contents\n\nSecurity group basics\n\nSecurity group example\n\nSecurity group rules\n\nDefault security groups\n\nCreate a security group\n\nConfigure security group rules\n\nDelete a security group\n\nAssociate security groups with multiple VPCs\n\nShare security groups with AWS Organizations\n\n###### Pricing\n\nThere is no additional charge for using security groups.\n\n## Security group basics [...] The following diagram shows a VPC with a subnet, an internet gateway, and a security group.\nThe subnet contains an EC2 instance. The security group is assigned to the instance.\nThe security group acts as a virtual firewall. The only traffic that reaches the instance\nis the traffic allowed by the security group rules. For example, if the security group\ncontains a rule that allows ICMP traffic to the instance from your network, then you",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "network security groups application security groups filtering tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.054484885,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 49, score 0.054"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://quizlet.com/study-guides/network-security-groups-configuration-rules-and-best-practice-84347172-188f-4991-90bd-676a8fee3ac6",
+   "url_canonical": "https://quizlet.com/study-guides/network-security-groups-configuration-rules-and-best-practice-84347172-188f-4991-90bd-676a8fee3ac6",
+   "title": "Network Security Groups: Configuration, Rules, and Best Practice",
+   "snippet": "Network Security Groups (NSGs) are essential for filtering inbound and outbound network traffic in Microsoft Azure. \u00b7 NSGs can be assigned to a network interface",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "network security groups application security groups filtering tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38283396,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 49, score 0.383"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://www.reddit.com/r/AZURE/comments/1n5guxw/azure_nsg_explained_network_security_groups",
+   "url_canonical": "https://reddit.com/r/AZURE/comments/1n5guxw/azure_nsg_explained_network_security_groups",
+   "title": "Azure NSG Explained | Network Security Groups Tutorial for Beginners",
+   "snippet": "beginner-friendly tutorial on Azure Network Security Groups (NSGs) helps anyone studying or working with Azure. https://youtu.be/Z-ghUWOw6Jk.",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "network security groups application security groups filtering tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28150976,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 49, score 0.282"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://www.certifythecloud.com/resources/nsg-vs-asg-vs-azure-firewall-az-104",
+   "url_canonical": "https://certifythecloud.com/resources/nsg-vs-asg-vs-azure-firewall-az-104",
+   "title": "Azure NSG vs ASG vs Azure Firewall: AZ-104 Guide - CertifyTheCloud",
+   "snippet": "Master Azure NSG vs ASG vs Azure Firewall for AZ-104. Compare Layer 3/4 filtering, application security groups, and centralized Layer 7 firewall rules.",
+   "domain": "certifythecloud.com",
+   "source": "web_search",
+   "query": "network security groups application security groups filtering tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.37703645,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 49, score 0.377"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://notes.kodekloud.com/docs/Microsoft-Azure-Security-Technologies-AZ-500/Network-Security/Explore-Network-Security-Groups-NSG/page",
+   "url_canonical": "https://notes.kodekloud.com/docs/Microsoft-Azure-Security-Technologies-AZ-500/Network-Security/Explore-Network-Security-Groups-NSG/page",
+   "title": "Explore Network Security Groups NSG",
+   "snippet": "This guide explains how Network Security Groups operate in Azure to enhance security alongside Azure Firewall for a secure network environment.",
+   "domain": "notes.kodekloud.com",
+   "source": "web_search",
+   "query": "network security groups application security groups filtering tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2796322,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 49, score 0.280"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://network-cheatsheet.azure.cloud63.fr",
+   "url_canonical": "https://network-cheatsheet.azure.cloud63.fr",
+   "title": "Azure Network Cheatsheet \u2014 cloud63.fr",
+   "snippet": "Azure normally uses the longest matching prefix; at equal prefix length, UDR wins over BGP, then system routes. Service endpoint routes have special precedence and cannot be overridden. Private Endpoint inspection requires enabling route-table network policies and a sufficiently specific UDR. Check effective routes rather than assuming a default route captures the flow.\n\nRoute TableApplied toRoutesGW Route PropagationPurpose [...] `defaultRouteTable` static route targeting a VNet connection; configuration fails until they are removed. It changes policy routes irreversibly, and removing Routing Intent does not restore the previous configuration, so save it first. Add non-RFC1918 ranges as private prefixes on every participating hub. For on-premises traffic to Private Endpoints, enable route-table network policies on PE subnets to avoid the default bypass and asymmetric routing. [...] | Routes per Route Table | 1,000 | 1,000 | Per table | \ud83d\udcc4 |\n| Route Tables per subscription | 600 | 600 | Per region | \ud83d\udcc4 |\n| Routes advertised to Route Server | 4,000 | 4,000 | Per BGP peer | \ud83d\udcc4 |\n| Private Endpoints per subscription | 64,000 | 64,000 | Per subscription | \ud83d\udcc4 |\n| Private DNS Zones per sub | 1,000 | 1,000 | Per subscription | \ud83d\udcc4 |\n| VNet Links per Private DNS Zone | 1,000 | 1,000 | Per zone | \ud83d\udcc4 |",
+   "domain": "network-cheatsheet.azure.cloud63.fr",
+   "source": "web_search",
+   "query": "Azure user-defined routes private endpoints cheatsheet tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.22512728,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 49, score 0.225"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://learn.secbyte.org/blog/az-700-cheatsheet-azure-networking-concepts",
+   "url_canonical": "https://learn.secbyte.org/blog/az-700-cheatsheet-azure-networking-concepts",
+   "title": "AZ-700 Cheatsheet: Azure Networking Concepts",
+   "snippet": "A route table containing user-defined routes can direct. User-defined routes are useful for forced tunneling, centralized inspection, and hub-",
+   "domain": "learn.secbyte.org",
+   "source": "web_search",
+   "query": "Azure user-defined routes private endpoints cheatsheet tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.19351324,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 49, score 0.194"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://www.savemycert.com/cheat-sheet/azure-administrator-associate",
+   "url_canonical": "https://savemycert.com/cheat-sheet/azure-administrator-associate",
+   "title": "Free AZ-104 cheat sheet & exam topics",
+   "snippet": "A private endpoint serves one sub-resource (blob, file, queue, table, dfs, web) with its own privatelink DNS zone, which must be linked to every",
+   "domain": "savemycert.com",
+   "source": "web_search",
+   "query": "Azure user-defined routes private endpoints cheatsheet tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-11-30T00:00:00+00:00",
+   "word_count": 6610,
+   "rerank_score": 0.56517935,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Connect virtual networks with VNet peering",
+     "Filter traffic with network security groups and application security groups",
+     "Route traffic with user-defined routes and private endpoints"
+    ],
+    "reason": "A condensed AZ-104 cheat sheet spanning all domains. The networking domain has dedicated sections on peering/UDRs and NSGs/private endpoints, but they are short fact lists within a much broader page. The excerpted facts are accurate and dense, with exam-pattern notes rather than exercises or real exam questions."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AZ-104 cheat sheet \u2014 every exam topic on one page",
+    "Manage Azure identities and governance",
+    "Manage Microsoft Entra Users and Groups (AZ-104)",
+    "How the exam tests this",
+    "Manage Access to Azure Resources: Azure RBAC (AZ-104)",
+    "How the exam tests this",
+    "Azure Subscriptions, Policy, Locks and Governance (AZ-104)",
+    "How the exam tests this",
+    "Implement and manage storage",
+    "Configure Access to Azure Storage: SAS, Keys & Firewalls (AZ-104)",
+    "How the exam tests this",
+    "Configure & Manage Azure Storage Accounts and Redundancy (AZ-104)",
+    "How the exam tests this",
+    "Configure Azure Files and Azure Blob Storage (AZ-104)",
+    "How the exam tests this",
+    "Deploy and manage Azure compute resources",
+    "ARM Templates and Bicep: AZ-104 Deployment Guide",
+    "How the exam tests this",
+    "Azure Virtual Machines: Sizes, Disks, and Zones (AZ-104)",
+    "How the exam tests this",
+    "Provision and Manage Containers in Azure (AZ-104)",
+    "How the exam tests this",
+    "Create and Configure Azure App Service (AZ-104)",
+    "How the exam tests this",
+    "Implement and manage virtual networking",
+    "Azure Virtual Networks, Subnets, Peering & User-Defined Routes",
+    "How the exam tests this",
+    "Azure NSGs, Bastion, Service Endpoints & Private Endpoints",
+    "How the exam tests this",
+    "Azure DNS and Load Balancer: AZ-104 Networking Guide"
+   ],
+   "excerpt": "AZ-104 cheat sheet \u2014 every exam topic on one page 148 key facts across 5 exam domains \u2014 every topic on the AZ-104 blueprint, with the exam pattern behind each. A condensed cheat sheet, distilled from the full AZ-104 revision notes. Skim it the week of your exam. Updated Manage Azure identities and governance 24% of the exam Manage Microsoft Entra Users and Groups (AZ-104) - Microsoft Entra ID (formerly Azure Active Directory) is Azure's cloud identity directory; it has no OUs or Group Policy, unlike on-premises AD. - Members are internal accounts; guests are B2B users who sign in with their own identity (work account, Microsoft account or email one-time passcode). UserType can be switched between Member and Guest. - Bulk create, invite and delete users from CSV templates; import, remove or download a group's members from a CSV in the group's bulk operations. - Synced users are edited in on-premises AD; blocking sign-in keeps the account intact; a deleted user can be restored with the same object ID for 30 days. - Security groups grant access and can hold devices and nested groups; Microsoft 365 groups provide a group mailbox, calendar and SharePoint site, hold users only and can be Teams-enabled. - Dynamic membership (P1 per unique member) is rule-only: no manual adds or removes, -and binds before -or, and Validate Rules tests a rule before you save it. - License in the Microsoft 365 admin center; group licensing skips nested groups, falls back to the tenant location,"
+  },
+  {
+   "index": 23,
+   "url": "https://tutorialsdojo.com/azure-virtual-network-vnet",
+   "url_canonical": "https://tutorialsdojo.com/azure-virtual-network-vnet",
+   "title": "Azure Virtual Network Cheat Sheet",
+   "snippet": "A central management tool for large-scale, consistent network configuration across subscriptions.\n  + Connectivity Configuration: Create a full mesh network or hub-and-spoke topology across your entire VNet estate from a single pane of glass.\n  + User-Defined Route (UDR) Management: Centrally create and enforce route tables across managed virtual networks. [...] You can connect VNets to each other using VNet peering.\n If you need to connect privately to a service, you can use Azure Private Endpoint powered by Azure Private Link. (Note: High Scale Private Endpoints are now GA, significantly increasing limits per VNet/Subnet.) [...] NAT Gateway \n  + Allows your virtual network resources to have an outbound-only connection.\n  + A NAT gateway resource can use up to 16 static IP addresses.\n  + You can use multiple subnets in a NAT gateway.\n Route tables are used to determine where network traffic is directed.\n  + A subnet can only be associated with one route table.\n  + If multiple routes contain the same address prefix, the selection will be based on the following priority: User-defined route, BGP route, and System route.",
+   "domain": "tutorialsdojo.com",
+   "source": "web_search",
+   "query": "Azure user-defined routes private endpoints cheatsheet tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://tutorialsdojo.com/azure-virtual-network-vnet (query 'VNet peering Azure connect virtual networks tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://medium.com/@codebob75/application-network-security-in-azure-subnets-endpoints-dns-nsgs-with-terraform-code-0bcabdb3a65b",
+   "url_canonical": "https://medium.com/@codebob75/application-network-security-in-azure-subnets-endpoints-dns-nsgs-with-terraform-code-0bcabdb3a65b",
+   "title": "Medium",
+   "snippet": "The `private_service_connection` block inside the `azurerm_private_endpoint` resource is what enables Azure Private Link.\n\nNow our Private Endpoints are linked to our Apps! Great :)\n\nLet\u2019s have a look at our Private Endpoint\n\nWe can see that:\n\n- it\u2019s part of subnet3\n- it\u2019s attached to an IP (a network interface)\n- it\u2019s linked to our application (dns-app1)\n\nSo it\u2019s all set :)\n\nOk, but then is my app supposed to ping this endpoint using the IP address? [...] If we were to test the communication between our two apps via private endpoints, they still wouldn\u2019t forward the request!\n\nSo how do we connect our private endpoints to our apps?\n\nFor this we would need a private link\n\n## What is Azure Private Link?\n\nIn our context, a Private Link is the connection between the Private Endpoint and the App.\n\nIn the background, the private endpoint forwards the request using the Azure backbone network to the given Azure Service (here our function apps) [...] So our Private Endpoints will allow Azure services (like Azure Functions, App Services, or Azure Database) to be accessed over a private IP address within your virtual network.\n\nSo what if we try to attach our Private Endpoints directly in the Subnet of each app?\n\nWe will get this error:",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Azure user-defined routes private endpoints cheatsheet tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.13675845,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 49, score 0.137"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://sailor.sh/blog/az-900-networking-virtual-networks-subnets-peering-vpn-gateway-expressroute-endpoints",
+   "url_canonical": "https://sailor.sh/blog/az-900-networking-virtual-networks-subnets-peering-vpn-gateway-expressroute-endpoints",
+   "title": "Azure Networking for the AZ-900 Exam: Virtual Networks, Subnets, Peering, Azure DNS, VPN Gateway, ExpressRoute & Private Endpoints - Sailor.sh Blog",
+   "snippet": "| Public endpoint | Private endpoint |  |\n---\n| Address | Public IP, internet-reachable | Private IP inside your VNet |\n| Path | Over the public internet | Over the Microsoft backbone / your VNet (via Private Link) |\n| Best when | Simplicity; the service is meant to be public | You want the PaaS service reachable only from your private network | [...] What is the difference between a public and a private endpoint? A public endpoint exposes a service over the internet using a public IP. A private endpoint gives a PaaS service a private IP address inside your VNet (via Azure Private Link), so you can reach it privately without the traffic going over the public internet. [...] ## Scenario Cue Cheat Sheet",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "Azure user-defined routes private endpoints cheatsheet tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32082182,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 49, score 0.321"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview",
+   "title": "Azure virtual network service endpoints | Microsoft Learn",
+   "snippet": "Note\n\nMicrosoft recommends use of Azure Private Link and private endpoints for secure and private access to services hosted on the Azure platform. Azure Private Link deploys a network interface into a virtual network of your choosing for Azure services such as Azure Storage or Azure SQL. For more information, see Azure Private Link and What is a private endpoint?\n\nTip [...] Note\n\nService endpoint routes override any BGP or user-defined routes (UDRs) for the address prefix match of an Azure service. For more information, see troubleshooting with effective routes.\n\n## Provisioning [...] Endpoints always take service traffic directly from your virtual network to the service on the Microsoft Azure backbone network. Keeping traffic on the Azure backbone network allows you to continue auditing and monitoring outbound Internet traffic from your virtual networks, through forced-tunneling, without impacting service traffic. For more information about user-defined routes and forced-tunneling, see Azure virtual network traffic routing.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure user-defined routes private endpoints cheatsheet tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4075462,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 49, score 0.408"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
+   "title": "Hub-Spoke Network Topology in Azure - Azure Architecture Center | Microsoft Learn",
+   "snippet": "In this scenario, consider using user-defined routes (UDRs) to force spoke traffic to be sent to Azure Firewall or another NVA that acts as a router at the hub. This change allows the spokes to connect to each other. To support this configuration, implement Azure Firewall with forced tunnel configuration turned on. For more information, see Azure Firewall forced tunneling. [...] For workloads that send high-bandwidth traffic from on-premises to virtual machines or private endpoints in Azure, use ExpressRoute FastPath to bypass the gateway in that direction. FastPath is the standard way to use circuit bandwidth that exceeds the gateway ceiling, and it also relieves per-flow throughput and concurrent-flow limits.\n\nIn hub-spoke networks, FastPath support comes with important design constraints: [...] ExpressRoute Direct is required for FastPath over virtual network peering, user-defined routes, and Private Link. With ExpressRoute provider circuits, traffic from on-premises to peered spoke virtual networks is routed through the virtual network gateway, so FastPath applies only to the gateway's own virtual network.\n No global peering. For FastPath over virtual network peering, all virtual networks must be in the same region.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure user-defined routes private endpoints cheatsheet tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.35925227,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 49, score 0.359"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://azure.msdevbuild.com/az-104/networking/service-endpoints-and-private-endpoints",
+   "url_canonical": "https://azure.msdevbuild.com/az-104/networking/service-endpoints-and-private-endpoints",
+   "title": "Service Endpoints vs Private Endpoints for PaaS",
+   "snippet": "Configure service endpoints and private endpoints for Azure Storage and other PaaS, set the private DNS zone, and pick the right one for AZ-104 exam",
+   "domain": "azure.msdevbuild.com",
+   "source": "web_search",
+   "query": "Azure user-defined routes private endpoints cheatsheet tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4048609,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 49, score 0.405"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://learn.microsoft.com/en-us/azure/azure-local/concepts/private-path-network-overview?view=azloc-2611",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/azure-local/concepts/private-path-network-overview?view=azloc-2611",
+   "title": "Overview of private path network architecture for Azure Local",
+   "snippet": "This article provides an overview of Azure Local private path network architecture that uses Azure Arc gateway and Azure Firewall explicit",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure user-defined routes private endpoints cheatsheet tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.091357954,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 49, score 0.091"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://oneuptime.com/blog/post/2026-02-16-how-to-fix-vnet-peering-connectivity-issues-between-azure-virtual-networks/view",
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-16-how-to-fix-vnet-peering-connectivity-issues-between-azure-virtual-networks/view",
+   "title": "How to Fix VNet Peering Connectivity Issues Between Azure Virtual Networks",
+   "snippet": "A common mistake: the NSG uses \"VirtualNetwork\" as the source/destination address prefix. In Azure, the \"VirtualNetwork\" service tag includes the local VNet address space AND the address spaces of all peered VNets. So if you have an NSG rule that allows traffic from \"VirtualNetwork\", it should allow traffic from peered VNets too.\n\nBut if you have explicit deny rules or rules that restrict traffic to specific IP ranges within the local VNet, peered traffic might be blocked. [...] ## Summary\n\nVNet peering issues usually fall into one of these categories: peering state not connected, peering settings misconfigured, NSG rules blocking traffic, UDRs overriding peering routes, or misunderstanding the non-transitive nature of peering. Start by checking the peering state on both sides, then work through the settings, NSGs, and routes. Use Network Watcher's IP Flow Verify and effective routes to pinpoint exactly where traffic is being blocked.\n\nShare this article [...] Fix: Update the peering settings:\n\n```\n# Enable virtual network access (allow VMs to communicate) az network vnet peering update \\ --resource-group rgA \\ --vnet-name vnetA \\ --name peeringToVnetB \\ --set allowVirtualNetworkAccess=true # Enable forwarded traffic for hub-spoke topology az network vnet peering update \\ --resource-group rgA \\ --vnet-name vnetA \\ --name peeringToVnetB \\ --set allowForwardedTraffic=true\n```\n\n## Step 4: Check NSG Rules",
+   "domain": "oneuptime.com",
+   "source": "web_search",
+   "query": "common mistakes VNet peering NSG configuration tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2026-02-16T00:00:00+00:00",
+   "word_count": 1543,
+   "rerank_score": 0.45696765,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Connect virtual networks with VNet peering",
+     "Filter traffic with network security groups and application security groups",
+     "Route traffic with user-defined routes and private endpoints"
+    ],
+    "reason": "A troubleshooting guide for VNet peering with Azure CLI commands. It covers peering state, overlapping address spaces, gateway transit and forwarded-traffic settings, non-transitivity and global peering. It also shows how NSG rules (the VirtualNetwork service tag, IP flow verify) and UDRs affect peered traffic. NSG and UDR coverage is limited to the peering context, and ASGs and private endpoints are barely covered."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Step 1: Check the Peering Status",
+    "Step 2: Check for Address Space Overlaps",
+    "Step 3: Verify the Peering Settings",
+    "Step 4: Check NSG Rules",
+    "Step 5: Check Route Tables (UDRs)",
+    "Step 6: Transitive Peering Does Not Work",
+    "Step 7: DNS Resolution Across Peered VNets",
+    "Step 8: Global VNet Peering Considerations",
+    "Troubleshooting Flowchart",
+    "Summary",
+    "Nawaz Dhandala",
+    "Help improve this post"
+   ],
+   "excerpt": "VNet peering in Azure connects two virtual networks so resources in each can communicate using private IP addresses, as if they were on the same network. It sounds simple, and when it works, it is seamless. But when it does not work, the debugging can be tricky because there are several layers where things can go wrong - the peering state, address space conflicts, routing tables, NSGs, and DNS. Let me walk through the most common VNet peering connectivity issues and how to fix each one. Step 1: Check the Peering Status The very first thing to verify is whether the peering connection is actually established. A VNet peering requires links in both directions - VNet A must peer to VNet B, and VNet B must peer to VNet A. If only one side is configured, the peering state will be \"Initiated\" and traffic will not flow. # Check peering status from VNet A's perspective az network vnet peering show \\ --resource-group rgA \\ --vnet-name vnetA \\ --name peeringToVnetB \\ --query \"{name: name, peeringState: peeringState, provisioningState: provisioningState}\" \\ --output json # Check peering status from VNet B's perspective az network vnet peering show \\ --resource-group rgB \\ --vnet-name vnetB \\ --name peeringToVnetA \\ --query \"{name: name, peeringState: peeringState, provisioningState: provisioningState}\" \\ --output json The peeringState should be \"Connected\" on both sides. If it shows: - Initiated: The other side has not configured their peering yet. Create the peering link from the other VNet. - Disconnected: The peering was established but"
+  },
+  {
+   "index": 31,
+   "url": "https://jhooq.com/azure-vnet-peering-step-by-step",
+   "url_canonical": "https://jhooq.com/azure-vnet-peering-step-by-step",
+   "title": "Azure VNet Peering Step by Step - Connect Two Virtual Networks with Different CIDR Ranges, Route Tables, the Four Peering Settings Explained, Test with Two Private VMs over Bastion, Delete and Watch It Break, Pricing, Limits, CLI and Terraform (Azure Networking Part-4) | Jhooq",
+   "snippet": "140 packets, 0 % loss, 1.6 ms average between two VMs that have no public IP, in two different VNets, with nothing configured except the peering. Note that ICMP got through because the NSG default rule `AllowVNetInBound` allows the `VirtualNetwork` service tag - and once Allow access is ticked on the peering, that tag includes the peered VNet. If you tightened the NSG in Part-1 style, add an inbound ICMP rule from the remote range.\n\n## 9. Step 7 - Delete the peering and watch it break [...] | Setting (as shown for vnet-1) | Default | What it does | When you need it |\n------|\n| Allow 'vnet-1' to access the peered virtual network | on | the basic traffic permission. Also makes the NSG `VirtualNetwork` service tag include the peered VNet | always, unless you want a peering that exists but blocks traffic (a handy kill switch) | [...] In Part-1 we built one virtual network with subnets, a network security group and a route table. Real environments never stop at one - you end up with a dev VNet, a test VNet, a hub with the firewall, a spoke per team - and the first question is always the same: how does a VM in VNet A talk to a VM in VNet B privately, without a VPN and without public IPs? The answer on Azure is VNet peering, and in this Part-4 we are going to build it end to end, test it with two private VMs, and then delete",
+   "domain": "jhooq.com",
+   "source": "web_search",
+   "query": "common mistakes VNet peering NSG configuration tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2026-10-19T00:00:00+00:00",
+   "word_count": 4552,
+   "rerank_score": 0.49699774,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Connect virtual networks with VNet peering",
+     "Route traffic with user-defined routes and private endpoints"
+    ],
+    "reason": "A detailed, accurate step-by-step guided lab on VNet peering. It covers the four peering settings, non-transitivity, gateway transit, VNetPeering system routes and effective routes, and pricing and limits, plus CLI and Terraform versions. Route tables are covered only partially and private endpoints not at all, and NSGs come up only through the VirtualNetwork service tag."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Azure VNet Peering Step by Step - Connect Two Virtual Networks with Different CIDR Ranges, Route Tables, the Four Peering Settings Explained, Test with Two Private VMs over Bastion, Delete and Watch It Break, Pricing, Limits, CLI and Terraform (Azure Networking Part-4)",
+    "TL;DR",
+    "Table of Content",
+    "1. What VNet peering is and when to use it",
+    "2. What we are going to build",
+    "3. Step 1 - Resource group and the two VNets",
+    "4. Step 2 - Subnets and route tables",
+    "5. Step 3 - The four peering settings explained",
+    "6. Step 4 - Create the peering",
+    "7. Step 5 - Two private VMs and Bastion",
+    "8. Step 6 - Verify - the ping test from the recording",
+    "9. Step 7 - Delete the peering and watch it break",
+    "10. What broke when I ran this and what I would do differently",
+    "11. Pricing and limits",
+    "12. The same build with the Azure CLI",
+    "13. The same build in Terraform",
+    "14. Peering vs VPN vs Virtual WAN - and the AWS and GCP equivalents",
+    "15. Clean up",
+    "16. Conclusion"
+   ],
+   "excerpt": "Azure VNet Peering Step by Step - Connect Two Virtual Networks with Different CIDR Ranges, Route Tables, the Four Peering Settings Explained, Test with Two Private VMs over Bastion, Delete and Watch It Break, Pricing, Limits, CLI and Terraform (Azure Networking Part-4) In Part-1 we built one virtual network with subnets, a network security group and a route table. Real environments never stop at one - you end up with a dev VNet, a test VNet, a hub with the firewall, a spoke per team - and the first question is always the same: how does a VM in VNet A talk to a VM in VNet B privately, without a VPN and without public IPs? The answer on Azure is VNet peering, and in this Part-4 we are going to build it end to end, test it with two private VMs, and then delete it on purpose to see exactly what breaks. Everything below is the lab from the video, rebuilt against the current Microsoft Learn documentation - a couple of numbers (the peering limit, the pricing) have moved since I recorded it in January 2025, and I say so where it matters. TL;DR - VNet peering connects two virtual networks over the Microsoft backbone - private IPs on both sides, no gateway, no public internet, no encryption to manage, and the same latency as inside one VNet. - A peering is two one-way links. One side alone shows Initiated; both sides show Connected (and Fully Synchronized in the"
+  },
+  {
+   "index": 32,
+   "url": "https://cloudtechbyvictor.com/blog/azure-vnet-peering-non-transitive-hub-spoke-routing",
+   "url_canonical": "https://cloudtechbyvictor.com/blog/azure-vnet-peering-non-transitive-hub-spoke-routing",
+   "title": "Azure VNet Peering Is Not Transitive | Cloud Tech by Victor",
+   "snippet": "If you test only with `ping`, remember that ICMP can be blocked independently by an NSG, an appliance, or the guest operating system firewall. A failed ping is evidence of a connectivity problem, but not proof that VNet peering non-transitivity is the only cause. I test the actual application port and inspect the effective route.\n\n## Check the effective route\n\nI do not stop at the route table resource. I check the effective routes on a workload VM's NIC:\n\nbash [...] The Microsoft peering troubleshooting guide recommends checking effective routes when traffic does not behave as expected. Also verify Network Watcher connection troubleshoot results, NSG flow decisions, and firewall logs for the specific source, destination, port, and protocol.\n\nNetwork Watcher can test the application path and port after routing is configured. This capture contains only the command and table header, so it must not be interpreted as a successful connectivity result. [...] For a VM-based NVA, enable forwarding on the Azure NIC and inside the OS or appliance.\n Confirm NSGs, the guest firewall, DNS, and the destination service allow the test.",
+   "domain": "cloudtechbyvictor.com",
+   "source": "web_search",
+   "query": "common mistakes VNet peering NSG configuration tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.19096565,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 49, score 0.191"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-network/virtual-network-troubleshoot-peering-issues",
+   "url_canonical": "https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-network/virtual-network-troubleshoot-peering-issues",
+   "title": "Troubleshoot virtual network peering issues - Azure | Microsoft Learn",
+   "snippet": "1. Check the network traffic flows:\n   \n   Use\n   \n   Connection Troubleshoot and IP flow verify from the source VM to the destination VM to determine whether there's an NSG or UDR that is causing interference in traffic flows.\n   \n   If you're using a firewall or NVA:\n   \n   1. Document the UDR parameters so that you can restore them after this step is complete. [...] When you modify the address space of a peered virtual network, you must sync the peering for each remote peered virtual network to pick up the changes. If you don't perform the sync, traffic might not route correctly between the peered virtual networks.\n\n### Verify peering state on both sides [...] 1. Follow the steps in Configure VPN gateway transit for virtual network peering.\n2. After you establish or change the virtual network peering, download and reinstall the point-to-site package so that the point-to-site clients get the updated routes to the spoke virtual network.\n\n## Configure virtual network peering with hub-spoke topology virtual network\n\nScreenshot of Azure virtual network peering topology with a virtual network spoke.\n\n### The virtual networks are in the same region",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "common mistakes VNet peering NSG configuration tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27449766,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 49, score 0.274"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://docs.azure.cn/en-us/virtual-network/virtual-networks-faq",
+   "url_canonical": "https://docs.azure.cn/en-us/virtual-network/virtual-networks-faq",
+   "title": "Azure Virtual Network FAQ | Azure Docs",
+   "snippet": "If your peering connection is in an Initiated state, you created only one link. You must create a bidirectional link to establish a successful connection.\n\nFor example, to peer VNetA to VNetB, you must create a link from VNetA to VNetB and from VNetB to VNetA. Creating both links changes the state to Connected.\n\n### My virtual network peering connection is in a Disconnected state. Why can't I create a peering connection? [...] Virtual network peering connections go into a Disconnected state when one virtual network peering link is deleted. You must delete both links to re-establish a successful peering connection.\n\n### If I peer VNetA to VNetB and I peer VNetB to VNetC, does that mean VNetA and VNetC are peered?\n\nNo. Transitive peering is not supported. You must manually peer VNetA to VNetC.\n\n### Are there any bandwidth limitations for peering connections? [...] For inbound traffic, network security group (NSG) inbound rules are processed. For outbound traffic, NSG outbound rules are processed, followed by user-defined route (UDR) rules.\n\n### What's the behavior when I apply an NSG at a NIC and a subnet for a VM?\n\nWhen you apply NSGs at both a network adapter (NIC) and a subnet for a VM:",
+   "domain": "docs.azure.cn",
+   "source": "web_search",
+   "query": "common mistakes VNet peering NSG configuration tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": "2026-07-20T00:00:00+00:00",
+   "word_count": 6711,
+   "rerank_score": 0.5404151,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Connect virtual networks with VNet peering",
+     "Filter traffic with network security groups and application security groups",
+     "Route traffic with user-defined routes and private endpoints"
+    ],
+    "reason": "Official Azure (China) Virtual Network FAQ covering subnet reservations, address ranges, NSG/UDR processing order and NSG NIC/subnet evaluation; the outline indicates further sections (59 more) likely including VNet peering and service endpoints. Accurate reference material in Q&A form, though fragmented rather than tutorial-style and with no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Basics",
+    "What is a virtual network?",
+    "How do I get started?",
+    "Can I use virtual networks without cross-premises connectivity?",
+    "Can I perform WAN optimization between virtual networks or between a virtual network and my on-premises datacenter?",
+    "Configuration",
+    "What tools do I use to create a virtual network?",
+    "What address ranges can I use in my virtual networks?",
+    "Can I have public IP addresses in my virtual networks?",
+    "Is there a limit to the number of subnets in my virtual network?",
+    "Are there any restrictions on using IP addresses within these subnets?",
+    "How small and how large can virtual networks and subnets be?",
+    "Can I bring my VLANs to Azure by using virtual networks?",
+    "Can I specify custom routing policies on my virtual networks and subnets?",
+    "What's the behavior when I apply both an NSG and a UDR at the subnet?",
+    "What's the behavior when I apply an NSG at a NIC and a subnet for a VM?",
+    "Do virtual networks support multicast or broadcast?",
+    "What protocols can I use in virtual networks?",
+    "Can I deploy a DHCP server in a virtual network?",
+    "Can I ping a default gateway in a virtual network?",
+    "Can I use tracert to diagnose connectivity?",
+    "Can I add subnets after the virtual network is created?",
+    "Can I modify the size of my subnet after I create it?",
+    "Can I modify a virtual network after I create it?",
+    "If I'm running my services in a virtual network, can I connect to the internet?",
+    "Do virtual networks support IPv6?",
+    "Can a virtual network span regions?",
+    "Can I connect a virtual network to another virtual network in Azure?",
+    "Name resolution (DNS)",
+    "What are my DNS options for virtual networks?"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Basics What is a virtual network? A virtual network is a representation of your own network in the cloud, as provided by the Azure Virtual Network service. A virtual network is a logical isolation of the Azure cloud that's dedicated to your subscription. You can use virtual networks to provision and manage virtual private networks (VPNs) in Azure. Optionally, you can link virtual networks with other virtual networks in Azure, or with your on-premises IT infrastructure, to create hybrid or cross-premises solutions. Each virtual network that you create has its own Classless Inter-Domain Routing (CIDR) block. You can link a virtual network to other virtual networks and on-premises networks as long as the CIDR blocks don't overlap. You also have control of DNS server settings for virtual networks, along with segmentation of the virtual network into subnets. Use virtual networks to: - Create a dedicated, private, cloud-only virtual network. Sometimes you don't require a cross-premises configuration for your solution. When you create a virtual network, your services and virtual machines (VMs) within your virtual network can communicate directly and securely with each other in the cloud. You can still configure endpoint connections for the VMs and services that require internet communication, as part of your solution. - Securely extend your datacenter. With virtual networks, you can build traditional site-to-site (S2S) VPNs to securely scale"
+  },
+  {
+   "index": 35,
+   "url": "https://www.reddit.com/r/AZURE/comments/14d7g9h/nsg_between_peered_vnets",
+   "url_canonical": "https://reddit.com/r/AZURE/comments/14d7g9h/nsg_between_peered_vnets",
+   "title": "NSG between peered VNet's : r/AZURE",
+   "snippet": "Hi, New to azure networking and can't figure out how to restrict access between subnets in two different virtual networks. Peering is up",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "common mistakes VNet peering NSG configuration tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5376489,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://www.youtube.com/watch?v=NFi4XIFSJqc",
+   "url_canonical": "https://youtube.com/watch?v=NFi4XIFSJqc",
+   "title": "Day 15/28 Azure VNET Peering - The Real time Project To Build A Secure Cloud Network Using Terraform",
+   "snippet": "this pier2 VM and it's created in the same vnet oh how could I make this mistake it's such a silly mistake but I mean anyone can do the mistake so let's see what did we do over here so aure virtual Network vet 2 that's okay subnet two is this which is perer to subnet that is part of this so ideally this should be 10. 1.0 oh God I don't think we can change it now so it has to Destro and create it again so let's do that and so it should be 10.0.0 24 for vnet 1 and 10.0.0 24 and it should be vet 2 [...] name and Azure RM virtual Network should be vet one. name and virtual Network remote virtual Network which will be your vet 2 and for that we have to provide the ID instead of the name so vet 2. ID okay and same way if we go to the second one Resource Group name should be rgame virtual Network should be sure I virtual Network vnet 2 do name and now for this uh the remote virtual network will be your virtual Network 1 vet 1. ID okay so now we have created two pering as well okay so till here one [...] In this comprehensive walkthrough, I'll show you how to:\n\u2728 Build a multi-VNET architecture from scratch using Terraform\n\u2728 Configure VNET peering for seamless cross-network communication\n\u2728 Deploy VMs across different subnets to test real-world connectivity\n\u2728 Follow infrastructure-as-code best practices\n\n\ud83c\udfaf Perfect for:\nCloud Engineers looking to automate Azure networking\nDevOps professionals scaling their infrastructure\nAzure architects designing secure network topologies",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "common mistakes VNet peering NSG configuration tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://www.microsoftpressstore.com/articles/article.aspx?p=3203550",
+   "url_canonical": "https://microsoftpressstore.com/articles/article.aspx?p=3203550",
+   "title": "Secure Azure Networks | Microsoft Press Store",
+   "snippet": "1. At the left hand side of the NSG Inbound Security Rules page, in the navigation pane of the Network security group, under Settings, click Subnets.\n2. Click the Associate button, and in the Virtual Network dropdown, select the VNet where the subnet resides.\n3. After this selection, you will see that the Subnet dropdown appears; select the subnet and click the OK button. [...] When inbound traffic comes through the VNet, Azure processes the NSG rules associated with the subnet first\u2014if there are any\u2014and then processes the NSG rules associated with the network interface. When the traffic is leaving the VNet (outbound traffic), Azure processes the NSG rules associated with the network interface first, followed by the NSG rules associated with the subnet. [...] 7. In the Virtual Network field, click the dropdown and select the VNet you want to peer.\n8. The same options are available but for the virtual network.\n9. Click Add to finish the configuration.",
+   "domain": "microsoftpressstore.com",
+   "source": "web_search",
+   "query": "common mistakes VNet peering NSG configuration tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2024-12-27T00:00:00+00:00",
+   "word_count": 7756,
+   "rerank_score": 0.6320719,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Connect virtual networks with VNet peering",
+     "Filter traffic with network security groups and application security groups",
+     "Route traffic with user-defined routes and private endpoints"
+    ],
+    "reason": "This AZ-500 book chapter excerpt explains NSGs well: rule processing order, default rules, and portal and PowerShell steps. The outline also has sections on ASGs, UDRs and VNet peering, though its security framing (VPN, ExpressRoute encryption, PaaS firewalls) goes beyond AZ-104. It has a minor inaccuracy (comparing an NSG to a VLAN) and the walkthroughs are worked steps, not exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Secure Azure Networks",
+    "Skill 2.1: Virtual Network Security",
+    "Plan and implement Network Security Groups (NSGs) and Application Security Groups (ASG)",
+    "Application security group",
+    "Plan and implement user-defined routes (UDRs)",
+    "Plan and implement virtual vetwork peering or VPN gateway",
+    "VPN authentication",
+    "Plan and implement Virtual WAN, including secured virtual hub",
+    "Secure VPN connectivity, including point-to-site and site-to-site",
+    "TABLE 2-1 Advantages and limitations",
+    "Site-to-site",
+    "Implement encryption over ExpressRoute",
+    "Configure firewall settings on PaaS resources",
+    "Azure storage firewall",
+    "Monitor network security by using Network Watcher, including NSG flow logging",
+    "TABLE 2-2 Network Watcher capabilities"
+   ],
+   "excerpt": "Secure Azure Networks - By Yuri Diogenes and Orin Thomas - 12/27/2024 One of the main aspects of cloud computing is the shared responsibility model, where the cloud solution provider (CSP) and the customer share different levels of responsibilities depending on the cloud service category. When it comes to platform security, Infrastructure as a Service (IaaS), customers will have a long list of responsibilities. However, in a Platform as a Service (PaaS) scenario, there are still some platform security responsibilities; they are not as extensive as when using IaaS workloads. Azure has native platform security capabilities and services that should be leveraged to provide the necessary level of security for your IaaS and PaaS workloads while maintaining a secure management layer. Skills covered in this chapter: - Skill 2.1: Virtual Network Security - Skill 2.2: Security for private access to Azure resources - Skill 2.3: Security for public access to Azure resources Skill 2.1: Virtual Network Security To implement an Azure network infrastructure, you need to understand the different connectivity options available in Azure. These options will enable you to implement a variety of scenarios with different requirements. This section of the chapter covers the skills necessary to implement advanced network security. Plan and implement Network Security Groups (NSGs) and Application Security Groups (ASG) Network security groups (NSG) in Azure allow you to filter network traffic by creating rules that allow or deny inbound network traffic to or outbound network traffic from different types of resources. You can think of"
+  },
+  {
+   "index": 38,
+   "url": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/support/azure/virtual-network/virtual-network-troubleshoot-peering-sync-route-issues.md",
+   "url_canonical": "https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/support/azure/virtual-network/virtual-network-troubleshoot-peering-sync-route-issues.md",
+   "title": "virtual-network-troubleshoot-peering-sync-route-issues.md",
+   "snippet": "Solution: Sync the peering and verify the updated routes \u00b7 Check whether the remote address space in the peering matches the actual address space of the peered",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "common mistakes VNet peering NSG configuration tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.10071066,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 49, score 0.101"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://cloudlearn.io/blogs/azure-virtual-networks-complete-guide-vnets-subnets-security",
+   "url_canonical": "https://cloudlearn.io/blogs/azure-virtual-networks-complete-guide-vnets-subnets-security",
+   "title": "Azure Virtual Networks: A Complete Guide to VNets, Subnets, and ...",
+   "snippet": "Everything you need to know about Azure VNets: address spaces, subnets, NSGs, peering, private endpoints, load balancing, and hybrid connectivity.",
+   "domain": "cloudlearn.io",
+   "source": "web_search",
+   "query": "common mistakes VNet peering NSG configuration tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2026-09-18T00:00:00+00:00",
+   "word_count": 1610,
+   "rerank_score": 0.46075046,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Connect virtual networks with VNet peering",
+     "Filter traffic with network security groups and application security groups",
+     "Route traffic with user-defined routes and private endpoints"
+    ],
+    "reason": "Blog guide that accurately covers NSG default rules and priority evaluation, non-transitive peering, private endpoints and DNS, all tied to AZ-104. ASGs and user-defined routes get only brief mentions. The labs it suggests are links to the vendor's own offerings rather than exercises on the page."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What a VNet is doing for you",
+    "Address space, the decision you cannot easily undo",
+    "Separate subnets by function",
+    "Network security groups",
+    "The mistake everybody makes once",
+    "Peering",
+    "Private endpoints",
+    "Load balancing, and picking the right one",
+    "Connecting to on premises",
+    "Before production",
+    "Networking on AZ-104",
+    "Ready to Master Cloud Engineering?",
+    "Azure Virtual Network Peering - Connect VNets for Secure Communication",
+    "Create and Configure Virtual Network and Subnets in Azure",
+    "Implement Network Security Groups (NSGs) and Application Security Groups (ASGs) in Azure"
+   ],
+   "excerpt": "Virtual networks are the foundation of every Azure deployment that needs isolation, security or private connectivity. They are also the thing most people skip, going straight to deploying a VM or an App Service and then losing an afternoon to working out why two resources cannot reach each other. This covers what you actually need: address planning, subnets, security groups, peering, private endpoints, load balancing and hybrid connectivity. What a VNet is doing for you Think of a VNet as your own section of the data centre. Resources inside it talk to each other freely. Nothing outside it, including the internet, gets in unless you allow it. Every VNet has three properties that matter: - An address space, the range of private addresses available. A /16 gives you 65,536. - One or more subnets, dividing that space into groups of related resources. - A region. VNets are regional. This is worth remembering if you have come from GCP, where they are not. Without a VNet your resources sit in shared infrastructure. With one they sit inside a boundary you control, in the same way servers sat behind a firewall in a physical data centre, minus the hardware. Networks are free, so there is no excuse for skipping the design Azure does not charge for VNets, subnets or NSGs. You pay for the resources inside them and for egress. Poor network architecture is never a cost saving, it is just deferred work. Address space, the decision you cannot easily undo Most"
+  },
+  {
+   "index": 40,
+   "url": "https://techcommunity.microsoft.com/blog/azurenetworkingblog/lab-manage-virtual-networks-at-scale-with-azure-virtual-network-manager-avnm/4389602",
+   "url_canonical": "https://techcommunity.microsoft.com/blog/azurenetworkingblog/lab-manage-virtual-networks-at-scale-with-azure-virtual-network-manager-avnm/4389602",
+   "title": "Lab: Manage Virtual Networks at Scale with Azure Virtual Network Manager (AVNM) | Microsoft Community Hub",
+   "snippet": "1. Search in the Azure Portal for \"Virtual networks\" and create a new one in your resource group and region.\n   2. On the IP addresses tab, check the box to Allocate using IP address pools and Select an IP address pool -- the one you just created!\n   3. Save and Review + create this virtual network. [...] 1. Inside your network manager, expand the Settings in the left-hand menu and navigate to the Configurations blade.\n2. Create a Connectivity configuration.\n   \n   1. On the Topology tab, create a Hub and spoke topology with the hubVNet as its hub.\n   2. For the Spoke network groups, add your trusted virtual networks group and your non-trusted virtual networks group.You may need to zoom out (Ctrl -) in order to add network groups on this tab. [...] 1. Inside your network manager, expand the IP address management in the left-hand menu and navigate to the IP address pools blade.\n2. Create an IP address pool.\n   \n   1. On the IP addresses tab, specify the address space \"10.0.0.0/16\" that will cover the address space of 5 spoke virtual networks and hub virtual network.\n   2. Review + create this IP address pool and select Create.\n3. On the",
+   "domain": "techcommunity.microsoft.com",
+   "source": "web_search",
+   "query": "Azure virtual networking lab setup walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3284653,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 49, score 0.328"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network/quickstart-create-virtual-network",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network/quickstart-create-virtual-network",
+   "title": "Quickstart: Create an Azure Virtual Network | Microsoft Learn",
+   "snippet": "| Setting | Value |\n    --- |\n   | Network interface |\n   | Virtual network | Select . |\n   | Subnet | Select  (10.0.0.0/24). |\n   | Public IP | Select None. |\n   | NIC network security group | Select Advanced. |\n   | Configure network security group | Select Create new.  Enter  for the name.  Leave the rest at the defaults and select OK. |\n5. Leave the rest of the settings at the defaults and select Review + create.\n6. Review the settings and select Create. [...] | Setting | Value |\n    --- |\n   | Virtual machine name | Enter . |\n   | SSH public key source | Select Generate new key pair. |\n   | Key pair name | Enter -key. |\n   | Virtual network | Select . |\n   | Subnet | Select  (10.0.0.0/24). |\n   | Public IP | Select None. |\n   | NIC network security group | Select Advanced. |\n   | Configure network security group | Select . |\n\nNote [...] | Setting | Value |\n    --- |\n   | Authentication Type | Select SSH Private Key from Local File. |\n   | Username | Enter azureuser. |\n   | Local File | Select the private key file you downloaded or created. |\n5. Select Connect.\n\n## Start communication between virtual machines\n\n1. At the bash prompt for vm-1, enter `ping -c 4 vm-2`.\n\n   You get a reply similar to the following message:",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure virtual networking lab setup walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.20774499,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 49, score 0.208"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://medium.com/@lumenyx/the-speed-runners-beginner-lab-to-the-azure-cloud-lab-04-implement-virtual-networking-d18e9d55c060",
+   "url_canonical": "https://medium.com/@lumenyx/the-speed-runners-beginner-lab-to-the-azure-cloud-lab-04-implement-virtual-networking-d18e9d55c060",
+   "title": "The Speed Runner's Beginner Lab to the Azure Cloud: Lab 04",
+   "snippet": "This is how to set up virtual networks, subnets, NSGs, ASGs and both public and private Azure DNS zones.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Azure virtual networking lab setup walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3436946,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 49, score 0.344"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network",
+   "title": "Azure Virtual Network Documentation - Tutorials, quickstarts, API references | Microsoft Learn",
+   "snippet": "### Concept\n\n Architecture best practices for Azure Virtual Network\n Virtual network peering\n Route network traffic\n Hub-spoke network topology\n\n## Plan and design\n\n### Concept\n\n Plan virtual networks\n Connect to an on-premises network\n IPv6\n IP address types and allocation\n\n## Deployment\n\n### Quickstart\n\n Create a virtual network\n\n### Tutorial\n\n Create a virtual network peer\n Route network traffic\n\n### Deploy\n\n Provision a new application in an existing network\n\n## Manage and monitor [...] ### How-To Guide\n\n Troubleshoot peering issues\n Can't delete virtual network\n IP address 168.63.129.16\n Outbound SMTP connectivity\n\n## How-to guidance\n\n### Quickstart\n\n Configure MTU for virtual machines\n Create a subnet with multiple prefixes\n Update address space for a virtual network peer\n Configure subnet peering\n\n## Related network foundations services\n\n### Get started\n\n What is network foundations?\n Learn more about network foundations\n\n### Overview [...] Learn how to use Azure Virtual Network. Quickstarts, tutorials, samples, and more, show you how to deploy a virtual network, control traffic filtering and routing, and connect a virtual network to other virtual networks.\n\n## Learn about Azure Virtual Network\n\n### Overview\n\n What is Azure Virtual Network?\n Networking Architecture\n\n### Training\n\n Introduction to Azure Virtual Networks\n Architect network infrastructure in Azure\n\n## Concepts and Architecture\n\n### Concept",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure virtual networking lab setup walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/virtual-network (query 'VNet peering Azure connect virtual networks tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://charbelnemnom.com/az-700-exam-study-guide",
+   "url_canonical": "https://charbelnemnom.com/az-700-exam-study-guide",
+   "title": "Master The AZ-700 Exam: Ultimate Study Guide For Success - CHARBEL NEMNOM - MVP | MCT | CCSP | CISM - Cloud & CyberSecurity",
+   "snippet": "1) Exercise 1 \u2013 Design and implement a Virtual Network in Azure  \n2) Exercise 2 \u2013 Configure DNS configuration in Azure  \n3) Exercise 3 \u2013 Connect two Azure Virtual Networks using global virtual network peering  \n4) Exercise 4 \u2013 Create and configure a virtual network gateway  \n5) Exercise 5 \u2013 Create a Virtual WAN by using Azure Portal [...] - Create and work on hybrid connections.\n- Configure and manage Azure network services.\n- Design high-availability network solutions.\n- Monitor and troubleshoot network resources.\n- Connect local networks to virtual networks.\n\nThis e-book also includes a link to an example code bundle on GitHub to help you learn. I highly recommend this hands-on guidance book to prepare for this exam. [...] 11) Exercise 11 \u2013 Create a Front Door for a highly available web application using the Azure Portal  \n12) Exercise 12 \u2013 Configure DDoS Protection on a virtual network using the Azure Portal  \n13) Exercise 13 \u2013 Deploy and configure Azure Firewall using the Azure Portal  \n14) Exercise 14 \u2013 Secure your virtual hub using Azure Firewall Manager  \n15) Exercise 15 \u2013 Create an Azure private endpoint using Azure PowerShell",
+   "domain": "charbelnemnom.com",
+   "source": "web_search",
+   "query": "Azure virtual networking lab setup walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36990723,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 49, score 0.370"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://www.youtube.com/watch?v=4L_c7GbF-8A",
+   "url_canonical": "https://youtube.com/watch?v=4L_c7GbF-8A",
+   "title": "Azure Hybrid Networking Hands-on Lab Tutorial",
+   "snippet": "Azure hybrid network that extends an on-premises network to Azure. Azure Hybrid Networking Hands-on Lab Tutorial. Azure how to setup vnet,",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure virtual networking lab setup walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://www.youtube.com/watch?v=DFdOi0QVso4",
+   "url_canonical": "https://youtube.com/watch?v=DFdOi0QVso4",
+   "title": "Azure Networking for Beginners | Complete Hands-on Labs ...",
+   "snippet": "This series is designed for beginners to fully understand and configure Azure networking step by step. Lab: create a virtual network and",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure virtual networking lab setup walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://learnomate.org/master-azure-networking-lab-guide",
+   "url_canonical": "https://learnomate.org/master-azure-networking-lab-guide",
+   "title": "Master Azure Networking: A Hands-On Lab Guide for Cloud Professionals",
+   "snippet": "Master Azure networking with this hands-on lab guide covering VNets, NSGs, firewalls, load balancers, and hybrid connectivity.",
+   "domain": "learnomate.org",
+   "source": "web_search",
+   "query": "Azure virtual networking lab setup walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": "text",
+   "published_at": "2025-10-15T00:00:00+00:00",
+   "word_count": 538,
+   "rerank_score": 0.444493,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A short promotional blog post that only lists the topics of a lab guide (NSGs, Private Link, VPN, load balancing) without teaching any of them. It ends by advertising Learnomate's paid training and contains no actual labs, steps or explanations of peering, NSGs/ASGs or UDRs."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A short promotional blog post that only lists the topics of a lab guide (NSGs, Private Link, VPN, load balancing) without teaching any of them. It ends by advertising Learnomate's paid training and contains no actual labs, steps or explanations of peering, NSGs/ASGs or UDRs."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Master Azure Networking: A Hands-On Lab Guide",
+    "Why Focus on Azure Networking?",
+    "What\u2019s Inside the Hands-On Lab Guide?",
+    "1. Getting Started with Azure Networking",
+    "2. Securing Your Network",
+    "3. Hybrid Connectivity",
+    "4. Load Balancing and Traffic Management",
+    "5. Monitoring and Troubleshooting",
+    "Lab Format and Tools",
+    "Who Should Use This Guide?",
+    "Final Thoughts"
+   ],
+   "excerpt": "Master Azure Networking: A Hands-On Lab Guide In today\u2019s cloud-first world, mastering networking in Microsoft Azure is not just a technical skill\u2014it\u2019s a strategic advantage. Whether you\u2019re a cloud engineer, architect, or IT administrator, understanding how Azure networking works is essential for building secure, scalable, and high-performing cloud environments. This blog post introduces a hands-on lab guide designed to help you master Azure networking through practical exercises, real-world scenarios, and step-by-step instructions. Why Focus on Azure Networking? Azure networking is the backbone of every cloud deployment. It connects services, secures data, and ensures availability. Key components include: - Virtual Networks (VNets) - Network Security Groups (NSGs) - Azure Firewall & Azure Front Door - VPN Gateways & ExpressRoute - Private Link & Service Endpoints - Load Balancers (Standard & Application Gateway) Understanding these elements helps you design resilient architectures and troubleshoot complex issues with confidence. What\u2019s Inside the Hands-On Lab Guide? The lab guide is structured to take you from foundational concepts to advanced configurations. Here\u2019s a sneak peek: 1. Getting Started with Azure Networking - Create your first Virtual Network and Subnets - Deploy VMs and connect them within a VNet - Explore IP addressing and DNS resolution 2. Securing Your Network - Configure NSGs to control traffic - Set up Azure Firewall for centralized protection - Implement Private Link for secure service access 3. Hybrid Connectivity - Establish VPN Gateway connections - Explore ExpressRoute for dedicated private links - Integrate on-premises networks with Azure 4. Load Balancing and"
+  },
+  {
+   "index": 48,
+   "url": "https://microsoftlearning.github.io/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/Instructions/Demos/DEMO_01_virtual_networks.html",
+   "url_canonical": "https://microsoftlearning.github.io/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/Instructions/Demos/DEMO_01_virtual_networks.html",
+   "title": "Create and Configure Virtual Networks and peering",
+   "snippet": "Demonstration \u2013 Create and Configure Virtual Networks and peering. In this demonstration, you will create virtual networks.",
+   "domain": "microsoftlearning.github.io",
+   "source": "web_search",
+   "query": "Azure virtual networking lab setup walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://microsoftlearning.github.io/Configure-secure-access-to-workloads-with-Azure-virtual-networking-services/Instructions/Demos/DEMO_01_virtual_networks.html (query 'VNet peering Azure connect virtual networks tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator/blob/master/Instructions/Labs/LAB_04-Implement_Virtual_Networking.md",
+   "url_canonical": "https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator/blob/master/Instructions/Labs/LAB_04-Implement_Virtual_Networking.md",
+   "title": "Lab 04 - Implement Virtual Networking",
+   "snippet": "In this lab, you learn the basics of virtual networking and subnetting. You learn how to protect your network with network security groups and application",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "Azure virtual networking lab setup walkthrough tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": "2020-01-29T00:00:00+00:00",
+   "word_count": 2482,
+   "rerank_score": 0.6216563,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2020-01-29 (from the page), max age 1460 days (medium)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Task 3: Create and configure communication between an Application Security Group and a Network Security Group"
+   ],
+   "excerpt": "| lab | | |---|---| | title | module | description | duration | level | islab | primarytopics | |---|---|---|---|---|---|---| | Lab 04: Implement Virtual Networking | Implement Virtual Networking | Configure virtual networks, network security groups, and DNS zones. | 50 minutes | 400 | true | | | Azure | Virtual networks | Network security groups | Azure DNS | This lab is the first of three labs that focuses on virtual networking. In this lab, you learn the basics of virtual networking and subnetting. You learn how to protect your network with network security groups and application security groups. You also learn about DNS zones and records. This lab requires an Azure subscription. Your subscription type may affect the availability of features in this lab. You may change the region, but the steps are written using East US. Your global organization plans to implement virtual networks. The immediate goal is to accommodate all the existing resources. However, the organization is in a growth phase and wants to ensure there is additional capacity for the growth. The CoreServicesVnet virtual network has the largest number of resources. A large amount of growth is anticipated, so a large address space is necessary for this virtual network. The ManufacturingVnet virtual network contains systems for the operations of the manufacturing facilities. The organization is anticipating a large number of internal connected devices for their systems to retrieve data from. These virtual networks and subnets are structured in a way that accommodates"
+  },
+  {
+   "index": 50,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network",
+   "title": "Azure Virtual Network Documentation - Tutorials, quickstarts, API references | Microsoft Learn",
+   "snippet": "### How-To Guide\n\n Manage virtual networks\n Manage subnets\n Monitor virtual networks\n Manage network interfaces\n\n## Reliability and availability\n\n### How-To Guide\n\n Highly available hybrid architecture\n DHCP server on an Azure Virtual Machine\n Azure VM TCP/IP performance tuning\n\n## Security and compliance\n\n### Concept\n\n Virtual network encryption\n Network security groups\n Application security groups\n\n### Training\n\n Secure and isolate access to Azure resources\n\n## Troubleshoot\n\n### How-To Guide [...] ### Concept\n\n Architecture best practices for Azure Virtual Network\n Virtual network peering\n Route network traffic\n Hub-spoke network topology\n\n## Plan and design\n\n### Concept\n\n Plan virtual networks\n Connect to an on-premises network\n IPv6\n IP address types and allocation\n\n## Deployment\n\n### Quickstart\n\n Create a virtual network\n\n### Tutorial\n\n Create a virtual network peer\n Route network traffic\n\n### Deploy\n\n Provision a new application in an existing network\n\n## Manage and monitor [...] Learn how to use Azure Virtual Network. Quickstarts, tutorials, samples, and more, show you how to deploy a virtual network, control traffic filtering and routing, and connect a virtual network to other virtual networks.\n\n## Learn about Azure Virtual Network\n\n### Overview\n\n What is Azure Virtual Network?\n Networking Architecture\n\n### Training\n\n Introduction to Azure Virtual Networks\n Architect network infrastructure in Azure\n\n## Concepts and Architecture\n\n### Concept",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure virtual networking implementation management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/virtual-network (query 'VNet peering Azure connect virtual networks tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 51,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview",
+   "title": "What is Azure Virtual Network Manager? | Microsoft Learn",
+   "snippet": "## How does Azure Virtual Network Manager work?\n\nDiagram of management group, subscription, and virtual network hierarchy in Virtual Network Manager.\n\nYou can deploy and manage Azure Virtual Network Manager through the Azure portal, Azure CLI, Azure PowerShell, Bicep, or Terraform. Whichever tool you use, the workflow has four stages.\n\n### Define the network manager scope [...] By using Virtual Network Manager, you can define network groups to identify and logically segment your virtual networks. Then you can determine the connectivity, security, and routing configurations you want and apply them across all the selected virtual networks in network groups at once, ensuring consistent network policies across your entire infrastructure. You can also use Virtual Network Manager's capabilities to manage your organization's IP address space and democratize simple network [...] - Centralized management: Manage connectivity and security policies globally across regions and subscriptions from a single portal, reducing administrative overhead and ensuring consistency.\n- Simplified hub-and-spoke connectivity: Enable direct connectivity between spoke virtual networks in a hub-and-spoke configuration without the complexity of managing a mesh network or manually configuring extra peerings.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure virtual networking implementation management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34277,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 49, score 0.343"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://learn.microsoft.com/en-us/azure/networking/networking-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/networking/networking-overview",
+   "title": "Azure Networking Services and Categories | Microsoft Learn",
+   "snippet": "Azure Virtual Network Manager is a management service that you use to group, configure, deploy, and manage virtual networks globally across subscriptions. By using Virtual Network Manager, you can define network groups to identify and logically segment your virtual networks. Then you can determine the connectivity and security configurations you want and apply them across all the selected virtual networks in network groups at once.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure virtual networking implementation management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42706275,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 49, score 0.427"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/virtual-network-peering",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/virtual-network-peering",
+   "title": "Virtual Network Connectivity Options and Spoke-To-Spoke Communication - Azure Architecture Center | Microsoft Learn",
+   "snippet": "Virtual Network Manager provides automated management for virtual network connectivity at scale. You can use Virtual Network Manager to build three types of topologies across subscriptions. These topologies work with both existing and new virtual networks.\n\n Hub and spoke with spokes that don't connect to each other\n Hub and spoke with spokes that directly connect to each other, without a hop in the middle\n A meshed group of virtual networks that connect to each other [...] Manual virtual network peerings or subnet peerings: This approach works well when you have a few spoke virtual networks. But it adds management overhead at scale.\n Virtual Network Manager: Virtual Network Manager automates peering configurations between hub and spoke virtual networks at scale. Spoke virtual networks in network groups can use the hub VPN or ExpressRoute gateways for connectivity. Stay within the Virtual Network Manager limits.\n\n#### Single region deployment [...] The following sections provide implementation details for each pattern.\n\n### Pattern 1: Spokes directly connect to each other\n\nDirect connections between spokes typically provide better throughput, latency, and scalability than connections that go through an NVA across a hub. Sending traffic through NVAs can add latency if the NVAs reside in different availability zones and traffic must cross at least two virtual network peerings.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure virtual networking implementation management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.25990826,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 49, score 0.260"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks",
+   "title": "Introduction to Azure Virtual Networks - Training | Microsoft Learn",
+   "snippet": "Implement virtual networks.\n Configure public IP services.\n Design and implement name resolution.\n Design and implement cross-VNET connectivity.\n Implement virtual network routing.\n Design and implement an Azure Virtual Network NAT.\n\n## Prerequisites [...] Introduction min\n Explore Azure Virtual Networks min\n Configure public IP services min\n Exercise: Design and implement a virtual network in Azure min\n Design name resolution for your virtual network min\n Exercise: Configure domain name servers settings in Azure min\n Enable cross-virtual network connectivity with peering min\n Exercise: Connect two Azure virtual networks using global virtual network peering min\n Implement virtual network traffic routing min [...] In this module, you learn how to design and implement Azure networking services. You learn about virtual networks, public and private IPs, DNS, virtual network peering, routing, and Azure Virtual NAT.\n\n## Learning objectives\n\nAt the end of this module, you're able to:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure virtual networking implementation management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 127,
+   "rerank_score": 0.58919704,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "127 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Introduction to Azure Virtual Networks",
+    "Learning objectives",
+    "Prerequisites"
+   ],
+   "excerpt": "Introduction to Azure Virtual Networks In this module, you learn how to design and implement Azure networking services. You learn about virtual networks, public and private IPs, DNS, virtual network peering, routing, and Azure Virtual NAT. Learning objectives At the end of this module, you're able to: - Implement virtual networks. - Configure public IP services. - Design and implement name resolution. - Design and implement cross-VNET connectivity. - Implement virtual network routing. - Design and implement an Azure Virtual Network NAT. Prerequisites - You should have experience with networking concepts, such as IP addressing, Domain Name System (DNS), and routing. - You should have experience with network connectivity methods, such as VPN or WAN. - You should have experience with the Azure portal and Azure PowerShell."
+  },
+  {
+   "index": 55,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
+   "title": "Azure virtual network traffic routing | Microsoft Learn",
+   "snippet": "### Implementation\n\nThe following diagram shows an implementation through the Resource Manager deployment model that meets the previous requirements.\n\nDiagram that shows a network implementation.\n\nArrows show the flow of traffic.\n\n### Route tables\n\nHere are the route tables for the preceding routing example.\n\n#### Subnet1\n\nThe route table for Subnet1 in the preceding diagram contains the following routes: [...] If your virtual network is connected to an Azure VPN gateway, don't associate a route table to the gateway subnet that includes a route with a destination of 0.0.0.0/0. Doing so can prevent the gateway from functioning properly. For more information, see Why are certain ports opened on my VPN gateway?\n\nFor implementation details when you use virtual network gateways between the internet and Azure, see DMZ between Azure and your on-premises datacenter.\n\n## Routing example [...] 1. Implement two virtual networks in the same Azure region and enable resources to communicate between the virtual networks.\n2. Enable an on-premises network to communicate securely with both virtual networks through a VPN tunnel over the internet.\n   \n   Alternatively, you can use an ExpressRoute connection, but this example uses a VPN connection.\n3. For one subnet in one virtual network:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure virtual networking implementation management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3793789,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 49, score 0.379"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-connectivity-configuration",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-connectivity-configuration",
+   "title": "Connectivity Configurations in Azure Virtual Network Manager | Microsoft Learn",
+   "snippet": "Azure Virtual Network Manager simplifies the management of connectivity, security, routing, and more across your Azure network environment. Connectivity configurations, including mesh and hub-and-spoke topologies, help you optimize network performance and connectivity at your organization's scale. This article covers features like high-scale connected groups and global mesh connectivity, along with use cases and settings for each topology.\n\n## Connectivity configuration [...] 2. Verify every virtual network in your entire mesh (connected group) is configured with high-scale private endpoints. The Azure portal validates the settings across the entire group. If you add a virtual network without the high-scale configuration later, it can't communicate with private endpoints in other virtual networks.\n3. After verifying all virtual networks are properly configured, deploy the connectivity configuration. This step finalizes the setup of your high-scale connected group. [...] If you select a hub virtual network, Azure Virtual Network Manager creates virtual network peerings between the hub and each spoke virtual network.\n If you select a Virtual WAN hub, Azure Virtual Network Manager creates or updates Virtual WAN virtual network connections between the hub and each spoke virtual network.\n\nThis topology is useful for isolating a virtual network while maintaining connectivity to common resources in a central hub.\n\n### Use a Virtual WAN hub as the hub\n\nImportant",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure virtual networking implementation management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29750612,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 49, score 0.298"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview",
+   "title": "Azure virtual network service endpoints | Microsoft Learn",
+   "snippet": "Azure virtual network service endpoints provide secure and direct connectivity to Azure services over an optimized route through the Azure backbone network. These endpoints allow you to secure critical Azure service resources exclusively to your virtual networks, enabling private IP addresses to reach Azure services without requiring public IP addresses. This guide covers how to configure service endpoints, their benefits, and best practices for implementation.\n\nNote [...] - Simple to set up with less management overhead: You no longer need reserved, public IP addresses in your virtual networks to secure Azure resources through IP firewall. There isn't Network Address Translation (NAT) or gateway devices required to set up the service endpoints. You can configure service endpoints through a single selection on a subnet. There's no extra overhead to maintaining the endpoints. [...] ## Virtual network service endpoint policies\n\nVirtual network service endpoint policies allow you to filter virtual network traffic to Azure services. This filter allows only specific Azure service resources over service endpoints. Service endpoint policies provide granular access control for virtual network traffic to Azure services. For more information, see Virtual Network Service Endpoint Policies.\n\n## FAQs\n\nFor FAQs, see Virtual Network Service Endpoint FAQs.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure virtual networking implementation management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview (query 'Azure user-defined routes private endpoints cheatsheet tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network/quickstart-create-virtual-network",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network/quickstart-create-virtual-network",
+   "title": "Quickstart: Create an Azure Virtual Network | Microsoft Learn",
+   "snippet": "The Overview tab shows the defined address space of 10.0.0.0/16.\n The Subnets tab shows the deployed subnets of Subnet1 and Subnet2 with the appropriate values from the template.\n\nTo learn about the JSON syntax and properties for a virtual network in a template, see Microsoft.Network/virtualNetworks.\n\n## Create the virtual network and virtual machines [...] | Setting | Value |\n    --- |\n   | Project details |\n   | Subscription | Select your subscription. |\n   | Resource group | Select . |\n   | Instance details |\n   | Name | Enter . |\n   | Region | Select . |\n   | Tier | Select Developer. |\n   | Configure virtual networks |\n   | Virtual network | Select . |\n4. Select Review + create.\n5. Select Create.\n\n## Create virtual machines\n\nThe following procedure creates two VMs named  and  in the virtual network: [...] This quickstart uses the Two VMs in virtual network Bicep template from Azure Resource Manager Quickstart Templates to create the virtual network, resource subnet, and virtual machines. The Bicep template defines the following Azure resources:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure virtual networking implementation management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/virtual-network/quickstart-create-virtual-network (query 'Azure virtual networking lab setup walkthrough tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network/network-overview",
+   "title": "Virtual networks and virtual machines in Azure | Microsoft Learn",
+   "snippet": "| Azure PowerShell | You use New-AzVirtualNetworkSubnetConfig and New-AzVirtualNetwork to create a subnet and a virtual network. You can also use Add-AzVirtualNetworkSubnetConfig to add a subnet to an existing virtual network. |\n| Azure CLI | The subnet and the virtual network are created at the same time. Provide a `--subnet-name` parameter to az network vnet create with the subnet name. | [...] When you set up a virtual network, you specify the topology, including the available address spaces and subnets. Select address ranges that don't overlap if the virtual network is connected to other virtual networks or on-premises networks. The IP addresses are private and can't be accessed from the Internet. Azure treats any address range as part of the private virtual network IP address space. The address range is only reachable within the virtual network, within interconnected virtual [...] There aren't security boundaries by default between subnets. Virtual machines in each of these subnets can communicate. If your deployment requires security boundaries, use Network Security Groups (NSGs), which control the traffic flow to and from subnets and to and from VMs.\n\nThis table lists the methods that you can use to create a virtual network and subnets.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure virtual networking implementation management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.41563448,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 49, score 0.416"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-connect-virtual-networks",
+   "url": "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-connect-virtual-networks",
+   "rank": 1,
+   "final_score": 0.7654,
+   "score_parts": {
+    "rerank": 0.1904,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://jhooq.com/azure-vnet-peering-step-by-step",
+   "url": "https://jhooq.com/azure-vnet-peering-step-by-step",
+   "rank": 2,
+   "final_score": 0.7091,
+   "score_parts": {
+    "rerank": 0.1491,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://cloudlearn.io/blogs/azure-virtual-networks-complete-guide-vnets-subnets-security",
+   "url": "https://cloudlearn.io/blogs/azure-virtual-networks-complete-guide-vnets-subnets-security",
+   "rank": 3,
+   "final_score": 0.6482,
+   "score_parts": {
+    "rerank": 0.1382,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-16-how-to-fix-vnet-peering-connectivity-issues-between-azure-virtual-networks/view",
+   "url": "https://oneuptime.com/blog/post/2026-02-16-how-to-fix-vnet-peering-connectivity-issues-between-azure-virtual-networks/view",
+   "rank": 4,
+   "final_score": 0.6471,
+   "score_parts": {
+    "rerank": 0.1371,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://tutorialsdojo.com/azure-virtual-network-vnet",
+   "url": "https://tutorialsdojo.com/azure-virtual-network-vnet",
+   "rank": 5,
+   "final_score": 0.644,
+   "score_parts": {
+    "rerank": 0.179,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.14,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://microsoftpressstore.com/articles/article.aspx?p=3203550",
+   "url": "https://www.microsoftpressstore.com/articles/article.aspx?p=3203550",
+   "rank": 6,
+   "final_score": 0.6246,
+   "score_parts": {
+    "rerank": 0.1896,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.azure.cn/en-us/virtual-network/virtual-networks-faq",
+   "url": "https://docs.azure.cn/en-us/virtual-network/virtual-networks-faq",
+   "rank": 7,
+   "final_score": 0.5971,
+   "score_parts": {
+    "rerank": 0.1621,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://savemycert.com/cheat-sheet/azure-administrator-associate",
+   "url": "https://www.savemycert.com/cheat-sheet/azure-administrator-associate",
+   "rank": 8,
+   "final_score": 0.5296,
+   "score_parts": {
+    "rerank": 0.1696,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [],
+ "retrieval_errors": []
+}

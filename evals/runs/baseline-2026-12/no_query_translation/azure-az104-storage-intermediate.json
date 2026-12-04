@@ -1,0 +1,899 @@
+{
+ "case": "azure-az104-storage-intermediate",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "1ea2ae31-5815-4329-b4f4-5ec0d7fd21aa",
+  "input": {
+   "certification_id": 4,
+   "certification_slug": "azure-az-104",
+   "certification_name": "Microsoft Azure Administrator Associate (AZ-104)",
+   "exam_domain_id": 33,
+   "exam_domain_name": "Configure and manage storage accounts",
+   "learning_objectives": [
+    "Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)",
+    "Manage access tiers and lifecycle management policies",
+    "Secure storage with SAS tokens, access keys and network rules"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:17:24.955338Z",
+  "finished_at": "2026-12-03T05:17:36.823824Z",
+  "queries": [
+   {
+    "text": "Microsoft Azure Administrator Associate (AZ-104) Configure and manage storage accounts tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "Configure and manage storage accounts",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 18,
+   "after_rerank": 15,
+   "after_fetch": 14,
+   "after_extract": 8,
+   "after_near_dup": 8,
+   "after_judge": 3,
+   "selected": 3
+  },
+  "rejections": {
+   "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Official AZ-104 study guide that lists the skills measured, including storage redundancy, SAS, access keys and lifecycle management, but only as bullet points. It doesn't teach any of them. It's useful for scoping study, not as teaching content for the storage domain."
+   },
+   "https://www.cloud13.ch/2023/10/31/az-104-study-guide-microsoft-azure-administrator": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A personal study plan that lists the AZ-104 skills outline (including storage redundancy, tiers, lifecycle and SAS topics) as bullet points, apparently with links to MS docs, but it teaches none of them. It is useful only as a checklist, not as learning content."
+   },
+   "https://panitechacademy.com/courses/microsoft-azure-administrator-az-104-certification/in/suitland": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for a paid AZ-104 course, with pricing, enrollment and career support details. It only mentions storage accounts in passing and teaches nothing about redundancy, access tiers, lifecycle policies, SAS tokens or network rules."
+   },
+   "https://charbelnemnom.com/az-104-exam-study-guide": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://eddiejackson.net/lab/exam-az-104-microsoft-azure-administrator": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: The page is a personal study-notes index that lists the AZ-104 exam objectives and links to Microsoft Learn paths. It names storage topics such as SAS, access keys, replication and tiers only as bullet items without explaining any of them, and the objective list is dated (Azure AD era, old domain weights)."
+   },
+   "https://www.youtube.com/watch?v=6mht_qUHfFk": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/training/paths/az-104-administrator-prerequisites": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "126 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/training/paths/az-104-manage-identities-governance": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "251 words, need 300"
+   },
+   "https://www.youtube.com/playlist?list=PLahhVEj9XNTcj4dwEwRHozO3xcxI_UHYG": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/training/modules/configure-storage-accounts": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "79 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/common/policy-reference": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Microsoft's reference index of built-in Azure Policy definitions for Storage. It is a table of policy names and effects, with only passing mentions of ZRS, private endpoints and similar settings, and does not teach redundancy, access tiers or SAS/keys/network rules."
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/2149254/configuring-the-azure-storage-account-access-keys": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 18, score 0.267"
+   },
+   "https://learn.microsoft.com/en-us/training/paths/az-104-manage-storage": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "140 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/training/modules/implement-manage-storage-azure-virtual-desktop": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "125 words, need 300"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/2087556/how-to-identify-and-securely-manage-access-to-an-a": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "222 words, need 300"
+   },
+   "https://learn.microsoft.com/en-ie/answers/questions/2223436/setting-a-storage-accounts-allow-storage-account-k": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 18, score 0.144"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/118931/azure-migrate-storage-account-configuration": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 18, score 0.233"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create",
+   "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview",
+   "https://cloudfluently.com/blog/microsoft-azure-administrator-az-104-exam-guide-2026"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 2 more resources (minimum 5)",
+   "objectives not covered: Manage access tiers and lifecycle management policies; Secure storage with SAS tokens, access keys and network rules"
+  ],
+  "llm_input_tokens": 36659,
+  "llm_output_tokens": 1317,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.1283808,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+   "url_canonical": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+   "title": "Study guide for Exam AZ-104: Microsoft Azure Administrator | Microsoft Learn",
+   "snippet": "#### Configure access to storage\n\n Configure Azure Storage firewalls and virtual networks\n Create and use shared access signature (SAS) tokens\n Configure stored access policies\n Manage access keys\n Configure identity-based access for Azure Files\n\n#### Configure and manage storage accounts\n\n Create and configure storage accounts\n Configure Azure Storage redundancy\n Configure object replication\n Configure storage account encryption\n Manage data by using Azure Storage Explorer and AzCopy [...] Configure Azure Storage firewalls and virtual networks\n Create and use shared access signature (SAS) tokens\n Configure stored access policies\n Manage access keys\n Configure identity-based access for Azure Files\n\n#### Configure and manage storage accounts\n\n Create and configure storage accounts\n Configure Azure Storage redundancy\n Configure object replication\n Configure storage account encryption\n Manage data by using Azure Storage Explorer and AzCopy [...] | Implement and manage storage | Implement and manage storage | No change |\n| Configure access to storage | Configure access to storage | No change |\n| Configure and manage storage accounts | Configure and manage storage accounts | No change |\n| Configure Azure Files and Azure Blob Storage | Configure Azure Files and Azure Blob Storage | No change |\n| Deploy and manage Azure compute resources | Deploy and manage Azure compute resources | No change |",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Configure and manage storage accounts tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-23T00:00:00+00:00",
+   "word_count": 1746,
+   "rerank_score": 0.74563974,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Official AZ-104 study guide that lists the skills measured, including storage redundancy, SAS, access keys and lifecycle management, but only as bullet points. It doesn't teach any of them. It's useful for scoping study, not as teaching content for the storage domain."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Official AZ-104 study guide that lists the skills measured, including storage redundancy, SAS, access keys and lifecycle management, but only as bullet points. It doesn't teach any of them. It's useful for scoping study, not as teaching content for the storage domain."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Purpose of this document",
+    "Updates to the exam",
+    "Note",
+    "Note",
+    "Skills measured as of April 17, 2026",
+    "Audience profile",
+    "Skills at a glance",
+    "Manage Azure identities and governance (20\u201325%)",
+    "Manage Microsoft Entra users and groups",
+    "Manage access to Azure resources",
+    "Manage Azure subscriptions and governance",
+    "Implement and manage storage (15\u201320%)",
+    "Configure access to storage",
+    "Configure and manage storage accounts",
+    "Configure Azure Files and Azure Blob Storage",
+    "Deploy and manage Azure compute resources (20\u201325%)",
+    "Automate deployment of resources by using Azure Resource Manager (ARM) templates or Bicep files",
+    "Create and configure virtual machines",
+    "Provision and manage containers in the Azure portal",
+    "Create and configure Azure App Service",
+    "Implement and manage virtual networking (15\u201320%)",
+    "Configure and manage virtual networks in Azure",
+    "Configure secure access to virtual networks",
+    "Configure name resolution and load balancing",
+    "Monitor and maintain Azure resources (10\u201315%)",
+    "Monitor resources in Azure",
+    "Implement backup and recovery",
+    "Study resources",
+    "Change log"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Tip A new Practice Assessment experience is available on AI Skills Navigator that more closely aligns with the exam experience. - To try it, SIGN IN to AI Skills Navigator at Microsoft Certified: Azure Administrator Associate. - Launch the Practice Assessment. You can also take the legacy Practice Assessment on Microsoft Learn at https://aka.ms/AZ104-LearnPA. Please note that legacy Practice Assessments on Learn are no longer being updated. We strongly recommend using the new experience. Purpose of this document This study guide should help you understand what to expect on the exam and includes a summary of the topics the exam might cover and links to additional resources. The information and materials in this document should help you focus your studies as you prepare for the exam. | Useful links | Description | |---|---| | Certification renewal | Microsoft associate, expert, and specialty certifications expire annually. You can renew by passing a free online assessment on Microsoft Learn. | | Your Microsoft Learn profile | Connecting your certification profile to Microsoft Learn allows you to schedule and renew exams and share and print certificates. | | Exam scoring and score reports | A score of 700 or greater is required to pass. | | Exam sandbox | You can explore the exam environment by visiting our exam sandbox. | | Request accommodations | If you"
+  },
+  {
+   "index": 1,
+   "url": "https://www.cloud13.ch/2023/10/31/az-104-study-guide-microsoft-azure-administrator",
+   "url_canonical": "https://cloud13.ch/2023/10/31/az-104-study-guide-microsoft-azure-administrator",
+   "title": "AZ-104 Study Guide - Microsoft Azure Administrator - cloud13.ch",
+   "snippet": "- Create and configure storage accounts\n- Configure Azure Storage redundancy\n- Configure object replication\n- Configure storage account encryption\n- Manage data by using\n  \n  Azure Storage Explorer and AzCopy\n\n<!--THE END-->\n\n- Create and configure a file share in Azure Storage\n- Create and configure a container in Blob Storage\n- Configure storage tiers\n- Configure snapshots and soft delete for Azure Files\n- Configure blob lifecycle management\n- Configure blob versioning [...] - Implement and manage Azure Policy\n- Configure resource locks\n- Apply and manage tags on resources\n- Manage resource groups\n- Manage subscriptions\n- Manage costs by using\n  \n  alerts, budgets, and Azure Advisor recommendations\n- Configure management groups\n\n### Implement and manage storage (15\u201320%)\n\n#### Configure and manage storage accounts [...] - Manage Azure identities and governance (20\u201325%)\n- Implement and manage storage (15\u201320%)\n- Deploy and manage Azure compute resources (20\u201325%)\n- Implement and manage virtual networking (15\u201320%)\n- Monitor and maintain Azure resources (10\u201315%)\n\nNote: Obviously, the exam requires you to have hands-on experience with Microsoft Azure\n\nCosts: $165 (in Switzerland CHF 216)\n\nPassing score: Technical exam scores are reported on a scale between 1 and 1\u2019000. You need a passing score of 700 or greater.",
+   "domain": "cloud13.ch",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Configure and manage storage accounts tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2023-10-31T00:00:00+00:00",
+   "word_count": 984,
+   "rerank_score": 0.78631157,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A personal study plan that lists the AZ-104 skills outline (including storage redundancy, tiers, lifecycle and SAS topics) as bullet points, apparently with links to MS docs, but it teaches none of them. It is useful only as a checklist, not as learning content."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A personal study plan that lists the AZ-104 skills outline (including storage redundancy, tiers, lifecycle and SAS topics) as bullet points, apparently with links to MS docs, but it teaches none of them. It is useful only as a checklist, not as learning content."
+   },
+   "reached": "vetted",
+   "outline": [
+    "My Goal",
+    "Exam Overview",
+    "AZ-104 Study Guide",
+    "Manage Azure identities and governance (20\u201325%)",
+    "Manage Microsoft Entra users and groups",
+    "Manage Azure subscriptions and governance",
+    "Implement and manage storage (15\u201320%)",
+    "Configure and manage storage accounts",
+    "Deploy and manage Azure compute resources (20\u201325%)",
+    "Provision and manage containers in the Azure portal",
+    "Implement and manage virtual networking (15\u201320%)",
+    "Configure secure access to virtual networks",
+    "Configure name resolution and load balancing",
+    "Monitor and maintain Azure resources (10\u201315%)"
+   ],
+   "excerpt": "I just passed the Azure AI Fundamentals exam a few weeks ago and made the decision to pursue the Microsoft Azure Administrator certification and register for the AZ-104 exam. I always have a plan and use a study guide when I prepare myself for an exam. That is why I am creating and sharing an AZ-104 study guide because it seems to be one of the hardest \u201cassociate\u201d or entry-level certifications right now. My goal is to take the exam in about 6 weeks, latest at the end of December 2023. Note: This approach also helped me to pass the AWS Certified Solutions Architect Associate Exam. Update: My articles, notes and summaries as part of my preparation can be found here: https://www.cloud13.ch/az-104-study-guide/ My Goal Without having any prior Azure hands-on experience, my goal is to pass the AZ-104 exam first before taking AZ-305 to become a Microsoft certified Azure Solutions Architect Expert. Exam Overview As an Azure administrator, you often serve as part of a larger team dedicated to implementing an organization\u2019s cloud infrastructure. You also coordinate with other roles to deliver Azure networking, security, database, application development, and DevOps solutions. The skills measured are: - Manage Azure identities and governance (20\u201325%) - Implement and manage storage (15\u201320%) - Deploy and manage Azure compute resources (20\u201325%) - Implement and manage virtual networking (15\u201320%) - Monitor and maintain Azure resources (10\u201315%) Note: Obviously, the exam requires you to have hands-on experience with Microsoft Azure Costs: $165 (in Switzerland CHF 216) Passing"
+  },
+  {
+   "index": 2,
+   "url": "https://panitechacademy.com/courses/microsoft-azure-administrator-az-104-certification/in/suitland",
+   "url_canonical": "https://panitechacademy.com/courses/microsoft-azure-administrator-az-104-certification/in/suitland",
+   "title": "AZ-104 Azure Admin Certification & Training Course in Suitland",
+   "snippet": "Create and manage Azure storage accounts. Configure Azure Blob Storage and Azure Files. Manage storage security, access, and data protection. Deploy and",
+   "domain": "panitechacademy.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Configure and manage storage accounts tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-07-07T00:00:00+00:00",
+   "word_count": 611,
+   "rerank_score": 0.77751994,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing page for a paid AZ-104 course, with pricing, enrollment and career support details. It only mentions storage accounts in passing and teaches nothing about redundancy, access tiers, lifecycle policies, SAS tokens or network rules."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for a paid AZ-104 course, with pricing, enrollment and career support details. It only mentions storage accounts in passing and teaches nothing about redundancy, access tiers, lifecycle policies, SAS tokens or network rules."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Loading... Prepare for the Microsoft Azure Administrator (AZ-104) certification while developing practical skills in Azure identity, governance, storage, compute, networking, security, monitoring, and administration. Build the knowledge needed to manage real-world Azure environments. Access top-rated Cloud courses with PaniTech Academy. See our published refund terms before you enroll Built by practitioners, tested by students, refined over thousands of hours of feedback. Cover the key skills and knowledge areas required for the Microsoft Azure Administrator certification exam. Work directly with Azure services to configure, manage, monitor, and troubleshoot cloud environments through practical labs. Learn to manage Microsoft Entra ID, users, groups, roles, permissions, and secure access to Azure resources. Build practical skills across Azure virtual machines, storage accounts, virtual networks, and other core infrastructure services. Learn how to monitor Azure resources, analyze performance, identify issues, and maintain reliable cloud environments. Prepare for the AZ-104 certification while developing practical administration skills applicable to real-world Azure environments. Skills you can apply on day one of your new cloud role. Detailed overview, course description and associated tags AZ-104 Microsoft Azure Administrator Certification is a comprehensive training course designed to prepare learners for the Microsoft Azure Administrator (AZ-104) certification while building practical skills for administering Microsoft Azure environments. The course covers the core responsibilities of an Azure administrator, including identity and access management, governance, storage, compute resources, virtual networking, security, monitoring, and Azure resource management. Learners will explore how to configure and manage Azure subscriptions, resource groups, users, groups, role-based access control (RBAC), Azure Policy,"
+  },
+  {
+   "index": 3,
+   "url": "https://charbelnemnom.com/az-104-exam-study-guide",
+   "url_canonical": "https://charbelnemnom.com/az-104-exam-study-guide",
+   "title": "Passed AZ-104 Exam: Microsoft Certified Azure Administrator Associate - CHARBEL NEMNOM - MVP | MCT | CCSP | CISM - Cloud & CyberSecurity",
+   "snippet": "### Implement and manage storage (15-20%)\n\nManage storage accounts\n\nManage data in Azure Storage\n\n- Export from Azure job\n- Import into Azure job\n- Install and use Azure Storage Explorer\n- Copy data by using AZCopy\n\nConfigure Azure files and Azure blob storage\n\n### Deploy and manage Azure compute resources (20-25%)\n\nConfigure VMs for high availability and scalability\n\nAutomate deployment and configuration of VMs\n\nCreate and configure VMs\n\nCreate and configure containers [...] Last but certainly not least, Microsoft released the AZ-104T00-A course. This course teaches IT Professionals how to manage their Azure subscriptions, secure identities, administer the infrastructure, configure virtual networking, connect Azure and on-premises sites, manage network traffic, implement storage solutions, create and scale virtual machines, implement web apps and containers, back up and share data, and monitor your solution. [...] This course teaches IT Professionals how to manage their Azure subscriptions, secure identities, administer the infrastructure, configure virtual networking, connect Azure and on-premises sites, manage network traffic, implement storage solutions, create and scale virtual machines, implement web apps and containers, back up and share data, and monitor your solution.\n\nAll video-recorded modules for \u201cAZ-104 Azure Administrator\u201d are available below:",
+   "domain": "charbelnemnom.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Configure and manage storage accounts tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7065353,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://cloudfluently.com/blog/microsoft-azure-administrator-az-104-exam-guide-2026",
+   "url_canonical": "https://cloudfluently.com/blog/microsoft-azure-administrator-az-104-exam-guide-2026",
+   "title": "Microsoft Azure Administrator [AZ-104] Exam Guide (2026) | CloudFluently Blog",
+   "snippet": "Week 3. Storage and networking, the two middle-band areas, together. They share their hardest question. Build a storage account, set a firewall that denies public access, then reach it once through a service endpoint and once through a private endpoint, and watch what each does to DNS. Create a SAS token backed by a stored access policy and revoke it through the policy. Turn on soft delete, versioning, and a lifecycle rule. On the network side, peer two virtual networks, write a user-defined [...] has to live in the same region and subscription as the virtual network, though the target resource can sit elsewhere. Only an endpoint in an Approved state passes traffic. On Azure Storage each subresource needs its own endpoint, so blob and file are two endpoints rather than one, and the storage account has to be general purpose v2. [...] | Skill area | Weight | What gets tested |\n---\n| Manage Azure identities and governance | 20 to 25% | Entra users and groups, built-in roles at the right scope, Policy, locks, tags, resource groups, subscriptions, cost alerts and budgets, management groups |\n| Implement and manage storage | 15 to 20% | Storage firewalls, SAS tokens and stored access policies, access keys, redundancy, object replication, encryption, Files and Blob, tiers, soft delete, versioning, lifecycle management |",
+   "domain": "cloudfluently.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Configure and manage storage accounts tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-09-21T00:00:00+00:00",
+   "word_count": 4724,
+   "rerank_score": 0.7368747,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)"
+    ],
+    "reason": "A general AZ-104 exam guide covering exam format, scoring, and the 2026 change log; it has one dedicated section on picking storage redundancy, while access tiers, lifecycle policies and SAS/network rules appear only in the weighting table. It is well written and accurate but only partially addresses the storage domain."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Microsoft Azure Administrator [AZ-104] Exam Guide (2026)",
+    "Who this exam is for",
+    "Exam shape and how the score works",
+    "What changed on 17 April 2026",
+    "How a permission actually lands on a resource",
+    "How storage redundancy gets picked",
+    "How a private path to a PaaS service gets picked",
+    "How to study without wasting a month",
+    "Traps that look like easy elimination",
+    "How this maps to CloudFluently",
+    "Frequently Asked Questions"
+   ],
+   "excerpt": "Back to Blog Microsoft Azure Administrator [AZ-104] Exam Guide (2026) If you can say which scope a role assignment has to sit at before a helpdesk user can reset a password, why a delete lock on a storage account still lets someone wipe a container, and which redundancy option survives the loss of one datacenter without surviving the loss of a region, you are in the right exam. AZ-104 is the exam behind Microsoft Certified: Azure Administrator Associate. The credential page marks it intermediate, Azure, administrator role, with a 12 month renewal frequency and a last updated date of 17 April 2026. The study guide publishes the matching skills outline under the heading Skills measured as of April 17, 2026. That outline is the whole scope of the sitting. This guide is for people who will sit AZ-104 on that April 2026 blueprint. It covers who Microsoft expects to walk in, how the 100 minute sitting and the 700 pass mark actually work, exactly what the change log moved, and the three discriminators that decide most questions. Who this exam is for Take it if the daily job is already running someone else's Azure environment rather than designing a new one. The audience profile asks for subject matter expertise implementing, managing, and monitoring an organization's Azure environment across virtual networks, storage, compute, identity, security, and governance. Microsoft is explicit that the Azure administrator usually sits inside a larger team and coordinates with networking, security, database, application development, and DevOps roles."
+  },
+  {
+   "index": 5,
+   "url": "https://eddiejackson.net/lab/exam-az-104-microsoft-azure-administrator",
+   "url_canonical": "https://eddiejackson.net/lab/exam-az-104-microsoft-azure-administrator",
+   "title": "Exam AZ-104: Microsoft Azure Administrator \u2013 Lab Core",
+   "snippet": "Manage storage account access keys. Implement Azure storage replication. Azure Storage redundancy. Configure Azure AD Authentication for a storage account.",
+   "domain": "eddiejackson.net",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Configure and manage storage accounts tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 826,
+   "rerank_score": 0.76992935,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "The page is a personal study-notes index that lists the AZ-104 exam objectives and links to Microsoft Learn paths. It names storage topics such as SAS, access keys, replication and tiers only as bullet items without explaining any of them, and the objective list is dated (Azure AD era, old domain weights)."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: The page is a personal study-notes index that lists the AZ-104 exam objectives and links to Microsoft Learn paths. It names storage topics such as SAS, access keys, replication and tiers only as bullet items without explaining any of them, and the objective list is dated (Azure AD era, old domain weights)."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Recommended Book",
+    "About",
+    "Cost",
+    "Resources",
+    "More from Microsoft Learn",
+    "Exam Objectives",
+    "Manage Azure identities and governance (15-20%)",
+    "Implement and manage storage (10-15%)",
+    "Deploy and manage Azure compute resources (25-30%)",
+    "Configure and manage virtual networking (30-35%)",
+    "Monitor and back up Azure resources (10-15%)"
+   ],
+   "excerpt": "see AZ-900 Recommended Book About Exam AZ-104 focuses on what the Azure Administrator implements, manages, and monitors identity, governance, storage, compute, and virtual networks in a cloud environment. Administrators will provision, size, monitor, and adjust resources as appropriate. Candidates should have a minimum of six months of hands-on experience administering Azure. Candidates should have a strong understanding of core Azure services, Azure workloads, security, and governance. Candidates for this exam should have experience in using PowerShell, the Command Line Interface, Azure Portal, and ARM templates. * I completed the official AZ-104T00-A training from Microsoft. Cost $165.00 * It\u2019s free at any Ignite event (register early) Resources Administer infrastructure resources in Azure AZ-104 Microsoft Azure Administrator Labs (review these) Architect storage infrastructure in Azure Architect network infrastructure in Azure Architect infrastructure operations in Azure Architect compute infrastructure in Azure Architect migration, business continuity, and disaster recovery in Azure Manage identity and access in Azure Active Directory Manage security operations in Azure Implement resource management security in Azure Administer containers in Azure More from Microsoft Learn Prerequisites for Azure administrators (do these) Manage identities and governance in Azure Implement and manage storage in Azure Deploy and manage Azure compute resources Configure and manage virtual networks for Azure administrators Monitor and back up Azure resources Exam Objectives Manage Azure identities and governance (15-20%) Manage Azure AD objects What is Azure Active Directory? - Create users and groups - Manage user and group properties - Manage device settings - Perform bulk user updates -"
+  },
+  {
+   "index": 6,
+   "url": "https://www.youtube.com/watch?v=6mht_qUHfFk",
+   "url_canonical": "https://youtube.com/watch?v=6mht_qUHfFk",
+   "title": "AZ-104: Administer Azure Storage | Microsoft Azure Administrator ...",
+   "snippet": "In this lecture from the AZ-104 Microsoft Azure Administrator course, you'll explore how to manage and secure various Azure Storage solutions",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Configure and manage storage accounts tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://learn.microsoft.com/en-us/training/paths/az-104-administrator-prerequisites",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/paths/az-104-administrator-prerequisites",
+   "title": "AZ-104: Prerequisites for Azure administrators - Training | Microsoft Learn",
+   "snippet": "Azure Azure CLIs Azure Container Instances Azure Container Registry Azure Virtual Machines Azure Virtual Network Microsoft Entra ID\n Role\n\n  Administrator\n Subject\n\n  Cloud computing\n\nLearn the basic Azure concepts you need to know as an Azure administrator. Here are the learning paths in the AZ-104 Azure Administrator series:\n\nAZ-104: Prerequisites for Azure administrators\n\nAZ-104: Manage identities and governance in Azure\n\nAZ-104: Implement and manage storage in Azure [...] AZ-104: Deploy and manage Azure compute resources\n\nAZ-104: Configure and manage virtual networks for Azure administrators\n\nAZ-104: Monitor and backup Azure resources\n\n## Prerequisites\n\n Microsoft Azure Fundamentals: Describe cloud concepts\n Azure Fundamentals: Describe Azure architecture and services\n Azure Fundamentals: Describe Azure management and governance\n\n## Get started with Azure\n\nChoose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up. [...] Achievement Code\n\nWould you like to request an achievement code?\n\n## Modules in this learning path\n\n\n\nIntroduction to Azure Cloud Shell\n\nDescribe Microsoft Azure Cloud Shell, learn how it works, and explore basic steps for its usage.\n\n\n\nDeploy Azure infrastructure by using JSON ARM templates\n\nWrite JSON Azure Resource Manager templates (ARM templates) by using Visual Studio Code to deploy your infrastructure to Azure consistently and reliably.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Configure and manage storage accounts tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 126,
+   "rerank_score": 0.58976424,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "126 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "AZ-104: Prerequisites for Azure administrators",
+    "At a glance",
+    "Prerequisites",
+    "Get started with Azure",
+    "Modules in this learning path"
+   ],
+   "excerpt": "AZ-104: Prerequisites for Azure administrators At a glance - Level - Skill - Role - Subject Learn the basic Azure concepts you need to know as an Azure administrator. Here are the learning paths in the AZ-104 Azure Administrator series: AZ-104: Prerequisites for Azure administrators Prerequisites Get started with Azure Choose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up. Achievement Code Would you like to request an achievement code? Modules in this learning path Describe Microsoft Azure Cloud Shell, learn how it works, and explore basic steps for its usage. Write JSON Azure Resource Manager templates (ARM templates) by using Visual Studio Code to deploy your infrastructure to Azure consistently and reliably."
+  },
+  {
+   "index": 8,
+   "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-identities-governance",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-identities-governance",
+   "title": "AZ-104: Manage identities and governance in Azure - Training | Microsoft Learn",
+   "snippet": "# AZ-104: Manage identities and governance in Azure\n\n## At a glance\n\n- Level\n- Skill\n- Role\n- Subject\n\nLearn how to manage Azure Active Directory objects, role-based access control (RBAC), subscriptions, and governance in Azure. Here are the learning paths in the AZ-104 Azure Administrator series:\n\nAZ-104: Manage identities and governance in Azure\n\n## Prerequisites\n\n## Get started with Azure [...] In this module, you learn how Azure Policy initiatives can be used to enforce organizational standards, assess compliance at scale, and manage Azure resources effectively.\n\nLearn how to use Azure RBAC to manage access to resources in Azure.\n\nEvaluate self-service password reset to allow users in your organization to reset their passwords or unlock their accounts. Set up, configure, and test self-service password reset. [...] Access to cloud-based workloads needs to be controlled centrally by providing a definitive identity for each user and resource. You can ensure employees and vendors have just-enough access to do their job.\n\nThis module explains the basic infrastructure components of Microsoft Azure. You'll learn about the physical infrastructure and how resources are managed.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Configure and manage storage accounts tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 251,
+   "rerank_score": 0.47986987,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "251 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "AZ-104: Manage identities and governance in Azure",
+    "At a glance",
+    "Prerequisites",
+    "Get started with Azure",
+    "Modules in this learning path"
+   ],
+   "excerpt": "AZ-104: Manage identities and governance in Azure At a glance - Level - Skill - Role - Subject Learn how to manage Azure Active Directory objects, role-based access control (RBAC), subscriptions, and governance in Azure. Here are the learning paths in the AZ-104 Azure Administrator series: AZ-104: Manage identities and governance in Azure Prerequisites Get started with Azure Choose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up. Achievement Code Would you like to request an achievement code? Modules in this learning path This module explains Microsoft Entra ID. You'll compare Microsoft Entra ID to Active Directory DS, learn about Microsoft Entra ID P1 and P2, and explore Microsoft Entra Domain Services for managing domain-joined devices and apps in the cloud. Access to cloud-based workloads needs to be controlled centrally by providing a definitive identity for each user and resource. You can ensure employees and vendors have just-enough access to do their job. This module explains the basic infrastructure components of Microsoft Azure. You'll learn about the physical infrastructure and how resources are managed. In this module, you learn how Azure Policy initiatives can be used to enforce organizational standards, assess compliance at scale, and manage Azure resources effectively. Learn how to use Azure RBAC to manage access to resources in Azure. Evaluate self-service password reset to allow users in your organization to reset their passwords or unlock their accounts. Set up, configure, and test self-service password"
+  },
+  {
+   "index": 9,
+   "url": "https://www.youtube.com/playlist?list=PLahhVEj9XNTcj4dwEwRHozO3xcxI_UHYG",
+   "url_canonical": "https://youtube.com/playlist?list=PLahhVEj9XNTcj4dwEwRHozO3xcxI_UHYG",
+   "title": "AZ-104: Azure Administrator - YouTube",
+   "snippet": "About Press Copyright Contact us Creators Advertise Developers Terms Privacy Policy & Safety How YouTube works Test new features \u00a9 2026 Google LLC AZ-104: Azure Administrator - YouTube",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Microsoft Azure Administrator Associate (AZ-104) Configure and manage storage accounts tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create",
+   "title": "Create an Azure Storage Account - Azure Storage | Microsoft Learn",
+   "snippet": "### Advanced tab\n\nOn the Advanced tab, you can configure additional options and modify default settings for your new storage account. Some of these options you can configure after creating the storage account, while others require configuration at the time of creation.\n\nThe following table describes the fields on the Advanced tab. [...] Portal\n PowerShell\n Azure CLI\n Bicep\n Template\n Azure Developer CLI\n Terraform\n\nTo create an Azure storage account by using the Azure portal, follow these steps:\n\n1. In the search box at the top of the Azure portal, search for and select Storage accounts.\n2. On the Storage accounts page, select Create.\n\n   Screenshot of the Create button on the Storage accounts page in the Azure portal. [...] Next, create a standard general-purpose v2 storage account with read-access geo-redundant storage by using the az storage account create command. Remember that the name of your storage account must be unique across Azure, so replace the placeholder value in brackets with your own unique value:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Configure and manage storage accounts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-05-08T00:00:00+00:00",
+   "word_count": 3577,
+   "rerank_score": 0.39173222,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)"
+    ],
+    "reason": "Official Microsoft how-to for creating a storage account, with a table mapping account kinds to supported redundancy SKUs and tab-by-tab settings for access tier, networking and security. Redundancy is the best-covered objective. Access tiers and network rules are only touched briefly as creation-time fields, and lifecycle policies and SAS tokens are not taught in depth."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Prerequisites",
+    "Create a storage account",
+    "Storage account type parameters",
+    "Basics tab",
+    "Advanced tab",
+    "Networking tab",
+    "Data protection tab",
+    "Security tab",
+    "Encryption tab",
+    "Tags tab",
+    "Review + create tab",
+    "Delete a storage account"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. An Azure storage account contains all of your Azure Storage data objects: blobs, files, queues, and tables. The storage account provides a unique namespace for your Azure Storage data that is accessible from anywhere in the world over HTTP or HTTPS. For more information about Azure storage accounts, see Storage account overview. To create a storage account specifically for use with Azure Files, see Create an SMB file share. In this article, you learn how to create a storage account by using the Azure portal, Azure PowerShell, Azure CLI, or an Azure Resource Manager template. Prerequisites If you don't have an Azure subscription, create a free account before you begin. Next, sign in to Azure. Sign in to the Azure portal. Create a storage account A storage account is an Azure Resource Manager resource. Resource Manager is the deployment and management service for Azure. For more information, see Azure Resource Manager overview. Every Resource Manager resource, including an Azure storage account, must belong to an Azure resource group. A resource group is a logical container for grouping your Azure services. When you create a storage account, you can either create a new resource group or use an existing resource group. This article shows how to create a new resource group. Storage account type parameters When you create a storage account by using PowerShell, the"
+  },
+  {
+   "index": 11,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview",
+   "title": "Storage Account Overview - Azure Storage | Microsoft Learn",
+   "snippet": "Within a single subscription, you can create accounts with either standard or Azure DNS zone endpoints, for a maximum of 5,250 accounts per region per subscription. With a quota increase, you can create up to 5,500 storage accounts per region per subscription.\n\nYou can configure your storage account to use a custom domain for the Blob Storage endpoint. For more information, see Map a custom domain to an Azure Blob Storage endpoint.\n\nImportant [...] Legacy storage accounts are also supported. For more information, see Legacy storage account types.\n\nThe service-level agreement (SLA) for Azure storage accounts is available on the SLA page for online services.\n\nNote\n\nYou can't change a storage account to a different type after it's created. To move your data to a storage account of a different type, you must create a new account and copy the data to the new account.\n\n## Storage account name [...] Important\n\nYou can create up to 5,000 accounts with Azure DNS zone endpoints per region per subscription. However, you might need to update your application code to query for the account endpoint at runtime. You can call the `get properties` operation to query for the storage account endpoints.\n\n`get properties`\n\nAzure DNS zone endpoints are supported for accounts created with only the Azure Resource Manager deployment model. For more information, see Azure Resource Manager overview.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Configure and manage storage accounts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-07-16T00:00:00+00:00",
+   "word_count": 3943,
+   "rerank_score": 0.31003645,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)"
+    ],
+    "reason": "Official Microsoft docs overview of storage account types, showing which redundancy options each type supports and recommended redundancy and access tier per workload. It doesn't teach SAS tokens, network rules or lifecycle policies in depth, and the workload sections are somewhat generic."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Types of storage accounts",
+    "Storage account name",
+    "Storage account workloads",
+    "Cloud native",
+    "Analytics",
+    "High-performance computing",
+    "Backup and archive",
+    "Machine learning and AI",
+    "Recommended workload configurations",
+    "Storage account endpoints",
+    "Standard endpoints",
+    "Azure DNS zone endpoints (preview)",
+    "About the preview",
+    "CNAME records, subdomains, and IP addresses",
+    "Migrating a storage account",
+    "Transferring data into a storage account",
+    "Storage account encryption",
+    "Storage account billing",
+    "Retired storage account types",
+    "Scalability targets for standard storage accounts"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. A storage account contains all of your Azure Storage data objects: blobs, files, queues, and tables. The storage account provides a unique namespace for your Azure Storage data that's accessible from anywhere in the world over HTTP or HTTPS. Data in your storage account is durable, highly available, secure, and massively scalable. Learn how to create a storage account. Types of storage accounts Azure Storage offers several types of storage accounts. Each type supports different features and has its own pricing model. The following table describes the types of storage accounts that we recommend for most scenarios. All of these types use the Azure Resource Manager deployment model. | Type of storage account | Supported storage services | Redundancy options | Usage | |---|---|---|---| | Standard general-purpose v2 | Azure Blob Storage (including Azure Data Lake Storage1), Azure Queue Storage, Azure Table Storage, and Azure Files | Locally redundant storage (LRS) / geo-redundant storage (GRS) / read-access geo-redundant storage (RA-GRS) Zone-redundant storage (ZRS) / geo zone-redundant storage (GZRS) / read-access geo zone-redundant storage (RA-GZRS)2 | Standard storage account type for blobs, file shares, queues, and tables. Recommended for most scenarios that use Azure Storage. If you want support for network file system (NFS) in Azure Files, use the premium file shares account type. | | Premium block blobs3 | Blob Storage (including Data Lake"
+  },
+  {
+   "index": 12,
+   "url": "https://learn.microsoft.com/en-us/training/modules/configure-storage-accounts",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/modules/configure-storage-accounts",
+   "title": "Configure Storage Accounts - Training | Microsoft Learn",
+   "snippet": "# Configure storage accounts\n\nIntermediate\n\nAdministrator\n\nAzure Storage Accounts\n\nLearn how to configure storage accounts, including replication and endpoints.\n\n## Learning objectives\n\nIn this module, you learn how to:\n\n- Identify features and usage cases for Azure storage accounts.\n- Select between different types of Azure Storage and create storage accounts.\n- Select a storage replication strategy.\n- Configure secure network access to storage endpoints.\n\n## Prerequisites [...] ## Prerequisites\n\n- Experience with the Azure portal.\n- Familiarity with managing different types of data storage.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Configure and manage storage accounts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 79,
+   "rerank_score": 0.7507177,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "79 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Configure storage accounts",
+    "Learning objectives",
+    "Prerequisites"
+   ],
+   "excerpt": "Configure storage accounts Intermediate Administrator Azure Storage Accounts Learn how to configure storage accounts, including replication and endpoints. Learning objectives In this module, you learn how to: - Identify features and usage cases for Azure storage accounts. - Select between different types of Azure Storage and create storage accounts. - Select a storage replication strategy. - Configure secure network access to storage endpoints. Prerequisites - Experience with the Azure portal. - Familiarity with managing different types of data storage."
+  },
+  {
+   "index": 13,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/policy-reference",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/policy-reference",
+   "title": "Built-in policy definitions for Azure Storage | Microsoft Learn",
+   "snippet": "| Configure storage accounts to disable public network access | To improve the security of Storage Accounts, ensure that they aren't exposed to the public internet and can only be accessed from a private endpoint. Disable the public network access property as described in  This option disables access from any public address space outside the Azure IP range, and denies all logins that match IP or virtual network-based firewall rules. This reduces data leakage risks. | Modify, Disabled | 1.0.1 | [...] | Configure Storage Accounts to restrict network access through network ACL bypass configuration only. | To improve the security of Storage Accounts, enable access only through network ACL bypass. This policy should be used in combination with a private endpoint for storage account access. | Modify, Disabled | 1.0.0 | [...] | Storage accounts should restrict network access (excluding storage accounts managed by Azure Red Hat OpenShift) | Network access to storage accounts should be restricted. Configure network rules so only applications from allowed networks can access the storage account. To allow connections from specific internet or on-premises clients, access can be granted to traffic from specific Azure virtual networks or to public internet IP address ranges. Storage accounts in resource groups managed by",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Configure and manage storage accounts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-06-16T00:00:00+00:00",
+   "word_count": 6111,
+   "rerank_score": 0.507544,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Microsoft's reference index of built-in Azure Policy definitions for Storage. It is a table of policy names and effects, with only passing mentions of ZRS, private endpoints and similar settings, and does not teach redundancy, access tiers or SAS/keys/network rules."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Microsoft's reference index of built-in Azure Policy definitions for Storage. It is a table of policy names and effects, with only passing mentions of ZRS, private endpoints and similar settings, and does not teach redundancy, access tiers or SAS/keys/network rules."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Microsoft.Storage",
+    "Microsoft.StorageCache",
+    "Microsoft.StorageSync",
+    "Microsoft.ClassicStorage",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. This page is an index of Azure Policy built-in policy definitions for Azure Storage. For additional Azure Policy built-ins for other services, see Azure Policy built-in definitions. The name of each built-in policy definition links to the policy definition in the Azure portal. Use the link in the Version column to view the source on the Azure Policy GitHub repo. Microsoft.Storage | Name (Azure portal) | Description | Effect(s) | Version (GitHub) | |---|---|---|---| | [Preview]: Azure Backup should be enabled for Blobs in Storage Accounts | Ensure protection of your Storage Accounts by enabling Azure Backup. Azure Backup is a secure and cost effective data protection solution for Azure. | AuditIfNotExists, Disabled | 1.0.0-preview | | [Preview]: Azure Backup should be enabled on Azure file shares | Ensure protection of your Azure file shares by enabling Azure Backup. Azure Backup is a secure and cost effective data protection solution for Azure. | AuditIfNotExists, Disabled | 1.0.0-preview | | [Preview]: Azure Managed Lustre file systems should use customer-managed keys for encryption | Use customer-managed keys to manage encryption at rest for Azure Managed Lustre file systems. Customer-managed keys enable data to be encrypted with Azure Key Vault keys that you own and manage. | Audit, Deny, Disabled | 1.0.0-preview | | [Preview]: Configure backup for Azure Files Shares with a given tag to a"
+  },
+  {
+   "index": 14,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/2149254/configuring-the-azure-storage-account-access-keys",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/2149254/configuring-the-azure-storage-account-access-keys",
+   "title": "Configuring the Azure Storage Account Access keys automated regular rotation? - Microsoft Q&A",
+   "snippet": "An Azure tool that is used to manage cloud storage resources on Windows, macOS, and Linux.\n\nHello EnterpriseArchitect,\n\nThanks for your question\n\nFor me you can use Key Vault with a Function. Add your storage account access keys as secrets in Azure Key Vault and configure access, to the azure function.\n\nYou can rework this solution here: \n\nAlso see:\n\nYou can mark it 'Accept Answer' and 'Upvote' if this helped you\n\nRegards,\n\nAbiola",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Configure and manage storage accounts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26688522,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 18, score 0.267"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-storage",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/paths/az-104-manage-storage",
+   "title": "AZ-104: Implement and manage storage in Azure - Training | Microsoft Learn",
+   "snippet": "Choose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up.\n\nAchievement Code\n\nWould you like to request an achievement code?\n\n## Modules in this learning path\n\nLearn how to configure storage accounts, including replication and endpoints.\n\nLearn how to configure Azure Blob Storage, including tiers and object replication.\n\nLearn how to configure common Azure Storage security features like storage access signatures. [...] # AZ-104: Implement and manage storage in Azure\n\n## At a glance\n\n- Level\n- Skill\n  \n  &nbsp;\n- Role\n- Subject\n\nLearn how to manage storage accounts, data in Azure Storage, and Azure File and Blob storage.\n\nHere are the learning paths in the AZ-104 Azure Administrator series:\n\nAZ-104: Implement and manage storage in Azure\n\nAZ-104: Configure and manage virtual networks for Azure administrators\n\n## Prerequisites\n\n## Get started with Azure [...] Learn how to configure Azure Files and Azure File Sync.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Configure and manage storage accounts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 140,
+   "rerank_score": 0.7018975,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "140 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "AZ-104: Implement and manage storage in Azure",
+    "At a glance",
+    "Prerequisites",
+    "Get started with Azure",
+    "Modules in this learning path"
+   ],
+   "excerpt": "AZ-104: Implement and manage storage in Azure At a glance - Level - Skill - Role - Subject Learn how to manage storage accounts, data in Azure Storage, and Azure File and Blob storage. Here are the learning paths in the AZ-104 Azure Administrator series: AZ-104: Implement and manage storage in Azure Prerequisites Get started with Azure Choose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up. Achievement Code Would you like to request an achievement code? Modules in this learning path Learn how to configure storage accounts, including replication and endpoints. Learn how to configure Azure Blob Storage, including tiers and object replication. Learn how to configure common Azure Storage security features like storage access signatures. Learn how to configure Azure Files and Azure File Sync."
+  },
+  {
+   "index": 16,
+   "url": "https://learn.microsoft.com/en-us/training/modules/implement-manage-storage-azure-virtual-desktop",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/modules/implement-manage-storage-azure-virtual-desktop",
+   "title": "Implement and manage storage for Azure Virtual Desktop - Training | Microsoft Learn",
+   "snippet": "- Choose appropriate storage for FSLogix components.\n- Configure storage for FSLogix components.\n- Configure storage accounts for Azure Files.\n- Configure a new managed data disk to a Windows virtual machine for Azure Virtual Desktop.\n- Create file shares for a storages account for Azure Virtual Desktop.\n\n## Prerequisites\n\nNone\n\n## Get started with Azure\n\nChoose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up. [...] # Implement and manage storage for Azure Virtual Desktop\n\nFSLogix roams profiles in remote computing environments, such as Azure Virtual Desktop. You set up a FSLogix profile container share for a host pool using a virtual machine-based file share.\n\n## Learning objectives\n\nAfter completing this module, you'll be able to:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Configure and manage storage accounts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 125,
+   "rerank_score": 0.3017019,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "125 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Implement and manage storage for Azure Virtual Desktop",
+    "Learning objectives",
+    "Prerequisites",
+    "Get started with Azure"
+   ],
+   "excerpt": "Implement and manage storage for Azure Virtual Desktop FSLogix roams profiles in remote computing environments, such as Azure Virtual Desktop. You set up a FSLogix profile container share for a host pool using a virtual machine-based file share. Learning objectives After completing this module, you'll be able to: - Choose appropriate storage for FSLogix components. - Configure storage for FSLogix components. - Configure storage accounts for Azure Files. - Configure a new managed data disk to a Windows virtual machine for Azure Virtual Desktop. - Create file shares for a storages account for Azure Virtual Desktop. Prerequisites None Get started with Azure Choose the Azure account that's right for you. Pay as you go or try Azure free for up to 30 days. Sign up."
+  },
+  {
+   "index": 17,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/2087556/how-to-identify-and-securely-manage-access-to-an-a",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/2087556/how-to-identify-and-securely-manage-access-to-an-a",
+   "title": "How to Identify and Securely Manage Access to an Azure Storage Account - Microsoft Q&A",
+   "snippet": "For enhanced security, especially since your storage account holds sensitive data, it is recommended to enable private endpoints. Private endpoints provide secure and private access to the storage account over a virtual network.\n\nFor more information on setting retention periods and configuring private endpoints, you can refer to these resources: - Data retention and archive in Azure Monitor Logs - Use private endpoints - Azure Storage [...] Sumarigo-MSFT   \u2022 \n  47,151 Reputation points \u2022 Microsoft Employee \u2022 Moderator\n\n2024-11-06T13:32:28.55+00:00\n\nTo see who has access to your Azure storage account, you can analyze the storage account settings. In your case, the storage account named \"vattenfallnlstorageprd\" had public network access enabled, which means it was accessible over the public internet. Additionally, diagnostic settings were configured to send logs to a storage analytics workspace. [...] However, you faced an issue where data was not archived beyond one year. This was due to the retention period for interactive queries and the total retention period being set to one year. To ensure data is archived for longer periods, you need to adjust these retention settings.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Configure and manage storage accounts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 222,
+   "rerank_score": 0.2945603,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "222 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": "An Azure service that stores unstructured data in the cloud as blobs. To see who has access to your Azure storage account, you can analyze the storage account settings. In your case, the storage account named \"vattenfallnlstorageprd\" had public network access enabled, which means it was accessible over the public internet. Additionally, diagnostic settings were configured to send logs to a storage analytics workspace. However, you faced an issue where data was not archived beyond one year. This was due to the retention period for interactive queries and the total retention period being set to one year. To ensure data is archived for longer periods, you need to adjust these retention settings. For enhanced security, especially since your storage account holds sensitive data, it is recommended to enable private endpoints. Private endpoints provide secure and private access to the storage account over a virtual network. For more information on setting retention periods and configuring private endpoints, you can refer to these resources: - Data retention and archive in Azure Monitor Logs - Use private endpoints - Azure Storage Hope this helps. If you have any follow-up questions, please let me know. I would be happy to help. Please do not forget to \"Accept the answer\" and \"up-vote\" wherever the information provided helps you, as this can be beneficial to other community members."
+  },
+  {
+   "index": 18,
+   "url": "https://learn.microsoft.com/en-ie/answers/questions/2223436/setting-a-storage-accounts-allow-storage-account-k",
+   "url_canonical": "https://learn.microsoft.com/en-ie/answers/questions/2223436/setting-a-storage-accounts-allow-storage-account-k",
+   "title": "Setting a storage account's \"Allow storage account key access\" to disabled breaks function deployments. - Microsoft Q&A",
+   "snippet": "Because of #2, you need to configure an exception in MDFC (Microsoft Defender for Cloud) that all storage accounts related to Azure Functions that uses Azure Files, need to allow access to storage account keys. That's a requirement for Azure Files to work. [...] #1 use case: HNS-enabled Azure Blob Storage supports authentication based on managed identity.\n\n#2 use case: Azure Files doesn't support using managed identity when accessing the file share. It needs to use storage account connection string, which is based on storage account keys. [...] When the account is set to enable storage account key access it works.\n\nWhen I switch to Disabled, it breaks:\n\nIt has the following error:\n\nThis URL leads to\n\nbecause disable also disconnects the storage account and function\n\nIt's hard for me to believe that this combination simply doesn't work in Azure. Any help getting this setup would be greatly appreciated.\n\nThanks!\n\nHi @Demougin, Matthew W , based on your statement, I understand that your Azure Functions:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Configure and manage storage accounts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.14375201,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 18, score 0.144"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/118931/azure-migrate-storage-account-configuration",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/118931/azure-migrate-storage-account-configuration",
+   "title": "Azure migrate storage account configuration - Microsoft Q&A",
+   "snippet": "When migrating VM's to Azure, can you set them to be managed disks? Is the \"Replication Storage Account\" in the wizard the final storage account or only a replication point? Should that be a standard or premium account as all examples I've seen show it as standard?\n\nHi @Simon Holman - I've split up your questions a little bit:\n\n1. When migrating VM's to Azure, can you set them to be managed disks? [...] On Migration, a new Storage Account is created with the same data, and the Classic Storage is removed from your Subscription.  \nStorage Accounts should be Migrated separately, after the Virtual Machine has been Validated and successfully Migrated.\n\n3. Should that be a standard or premium account as all examples I've seen show it as standard? [...] Currently not during Migration, you'll need to finish the Migration process for the Virtual Machine/Network, then you Storage Account.  \nAfter this is finished, you can start the process of Migrating the VM's Disk to Managed.\n\n2. Is the \"Replication Storage Account\" in the wizard the final storage account or only a replication point?",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Configure and manage storage accounts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23327857,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 18, score 0.233"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create",
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create",
+   "rank": 1,
+   "final_score": 0.6925,
+   "score_parts": {
+    "rerank": 0.1175,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview",
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview",
+   "rank": 2,
+   "final_score": 0.668,
+   "score_parts": {
+    "rerank": 0.093,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://cloudfluently.com/blog/microsoft-azure-administrator-az-104-exam-guide-2026",
+   "url": "https://cloudfluently.com/blog/microsoft-azure-administrator-az-104-exam-guide-2026",
+   "rank": 3,
+   "final_score": 0.5811,
+   "score_parts": {
+    "rerank": 0.2211,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 2 more resources (minimum 5)",
+  "objectives not covered: Manage access tiers and lifecycle management policies; Secure storage with SAS tokens, access keys and network rules"
+ ],
+ "retrieval_errors": []
+}

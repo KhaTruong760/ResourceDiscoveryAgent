@@ -1,0 +1,4001 @@
+{
+ "name": "baseline-2026-12",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "results": {
+  "variants": {
+   "baseline": {
+    "summary": {
+     "cases": 28,
+     "p@5": 0.9728395061728395,
+     "p@5_n": 27,
+     "ndcg@5": 0.8208675639804882,
+     "p@8": 0.9776785714285714,
+     "ndcg@8": 0.8269440187437592,
+     "labeled@8": 0.8089285714285714,
+     "shortlist_p@15": 0.7863095238095238,
+     "shortlist_ndcg@15": 0.6423063611540615,
+     "shortlist_labeled@15": 0.7428571428571429,
+     "must_find_recall": 0.16071428571428573,
+     "must_find_retrieved": 0.6964285714285714,
+     "objective_coverage": 0.9761904761904762,
+     "constraints_met": 0.8214285714285714,
+     "diversity_met": 0.8214285714285714,
+     "dead_link_rate": 0.16466306017498164,
+     "dup_rate": 0.09146825396825396,
+     "stale_rate": 0.009749278499278499,
+     "selected": 7.464285714285714,
+     "cost_usd": 0.2183863,
+     "latency_s": 80.13172939285714,
+     "search_calls": 6.714285714285714,
+     "rerank_calls": 1.3928571428571428,
+     "total_cost_usd": 6.1148164,
+     "failed": 0
+    },
+    "cases": {
+     "aws-ccp-ec2-pricing-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.8666666666666667,
+      "shortlist_ndcg@15": 0.7755695656986257,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/ec2/pricing",
+        "vetted"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.12903225806451613,
+      "dup_rate": 0.1,
+      "stale_rate": 0.00909090909090909,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.2877143999999999,
+      "latency_s": 35.850002,
+      "search_calls": 11,
+      "rerank_calls": 3,
+      "gap_fill_rounds": 2
+     },
+     "aws-ccp-global-infra-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.8048099750039491,
+      "labeled@5": 0.6,
+      "p@8": 1.0,
+      "ndcg@8": 0.927961169374314,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.6444638628256741,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.16666666666666666,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.18167,
+      "latency_s": 17.765608,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "aws-ccp-sg-nacl-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.5296347172140421,
+      "labeled@5": 0.6,
+      "p@8": 1.0,
+      "ndcg@8": 0.4725458388387121,
+      "labeled@8": 0.375,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.45125970125297293,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2608695652173913,
+      "dup_rate": 0.08888888888888889,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.2553402,
+      "latency_s": 1039.526159,
+      "search_calls": 9,
+      "rerank_calls": 2,
+      "gap_fill_rounds": 1
+     },
+     "aws-ccp-shared-responsibility-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.8,
+      "shortlist_ndcg@15": 0.8271138965363396,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/compliance/shared-responsibility-model",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.16666666666666666,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.202933,
+      "latency_s": 20.971142,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-cost-storage-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.7445616764072697,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/s3/storage-classes",
+        "selected"
+       ],
+       [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.22580645161290322,
+      "dup_rate": 0.041666666666666664,
+      "stale_rate": 0.008333333333333333,
+      "objective_coverage": 0.6666666666666666,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.268211,
+      "latency_s": 37.320671,
+      "search_calls": 12,
+      "rerank_calls": 3,
+      "gap_fill_rounds": 2
+     },
+     "aws-saa-data-security-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6,
+      "shortlist_ndcg@15": 0.6448097731588938,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.26666666666666666,
+      "dup_rate": 0.016666666666666666,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.14751820000000002,
+      "latency_s": 15.824937,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-ha-ft-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.6461128314877511,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.016666666666666666,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.172376,
+      "latency_s": 19.547636,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-network-perf-advanced": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.9468036409583679,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.8,
+      "shortlist_ndcg@15": 0.8099473403226336,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+        "missed"
+       ],
+       [
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.1,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.2591608,
+      "latency_s": 20.752631,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-secure-access-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.9333333333333333,
+      "shortlist_ndcg@15": 0.9538948797241023,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.11666666666666667,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.21873080000000003,
+      "latency_s": 13.155788,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-storage-perf-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.7333333333333333,
+      "shortlist_ndcg@15": 0.7675831089629743,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.05,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.204117,
+      "latency_s": 22.915355,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-ai102-agents-advanced": {
+      "status": "completed",
+      "p@5": 0.8,
+      "ndcg@5": 0.8539316501572936,
+      "labeled@5": 1.0,
+      "p@8": 0.8333333333333334,
+      "ndcg@8": 0.7269547345639102,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6,
+      "shortlist_ndcg@15": 0.5560848982073672,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.16129032258064516,
+      "dup_rate": 0.13333333333333333,
+      "stale_rate": 0.008333333333333333,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 6,
+      "cost_usd": 0.273037,
+      "latency_s": 44.1736,
+      "search_calls": 12,
+      "rerank_calls": 3,
+      "gap_fill_rounds": 2
+     },
+     "azure-ai102-ai-search-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.7181020730146267,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search",
+        "missed"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/search/cognitive-search-working-with-skillsets",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.16129032258064516,
+      "dup_rate": 0.041666666666666664,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.26980279999999995,
+      "latency_s": 40.618775,
+      "search_calls": 12,
+      "rerank_calls": 3,
+      "gap_fill_rounds": 2
+     },
+     "azure-ai102-content-safety-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.6366824387328316,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.9058653015743078,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.6663312458715582,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.0,
+      "dup_rate": 0.11666666666666667,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 0.6666666666666666,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.1850096,
+      "latency_s": 21.798381,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-ai102-manage-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.7457912185292984,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.7333333333333333,
+      "shortlist_ndcg@15": 0.7871922063711878,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-services/authentication",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.22580645161290322,
+      "dup_rate": 0.08333333333333333,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 5,
+      "cost_usd": 0.269316,
+      "latency_s": 36.734477,
+      "search_calls": 12,
+      "rerank_calls": 3,
+      "gap_fill_rounds": 2
+     },
+     "azure-ai102-rag-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.5147714448836774,
+      "labeled@5": 0.6,
+      "p@8": 1.0,
+      "ndcg@8": 0.5670738205908159,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.6267707412208503,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/use-your-data",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.13333333333333333,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.20022800000000004,
+      "latency_s": 28.473676,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-governance-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.47036528278595796,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.698169717852716,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.6904118169110939,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.16666666666666666,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.15847560000000002,
+      "latency_s": 18.249091,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-rbac-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.7333333333333333,
+      "shortlist_ndcg@15": 0.8126109272777468,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+        "cheap_vet"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.15,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.23842639999999998,
+      "latency_s": 20.834083,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-storage-intermediate": {
+      "status": "completed",
+      "p@5": 0.6666666666666666,
+      "ndcg@5": 0.6713860725233042,
+      "labeled@5": 0.6,
+      "p@8": 0.6666666666666666,
+      "ndcg@8": 0.6713860725233042,
+      "labeled@8": 0.42857142857142855,
+      "shortlist_p@15": 0.4,
+      "shortlist_ndcg@15": 0.24057552069841262,
+      "shortlist_labeled@15": 0.3333333333333333,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
+        "selected"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.5,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.26666666666666666,
+      "dup_rate": 0.08333333333333333,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 7,
+      "cost_usd": 0.18438559999999998,
+      "latency_s": 18.328314,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-vnet-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6,
+      "shortlist_ndcg@15": 0.6624472964362718,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
+        "cheap_vet"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.0,
+      "dup_rate": 0.1,
+      "stale_rate": 0.03333333333333333,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.18463919999999995,
+      "latency_s": 17.641446,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "gcp-pca-operations-advanced": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.6746691310557392,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://sre.google/sre-book/service-level-objectives",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.1935483870967742,
+      "dup_rate": 0.03333333333333333,
+      "stale_rate": 0.025,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.2709266,
+      "latency_s": 22.119612,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 2
+     },
+     "gcp-pca-provisioning-intermediate": {
+      "status": "completed",
+      "p@5": null,
+      "ndcg@5": 0.0,
+      "labeled@5": 0.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.30411705878024947,
+      "labeled@8": 0.375,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.35345106406277915,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://docs.cloud.google.com/compute/docs/instance-groups",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.06666666666666667,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.16319940000000002,
+      "latency_s": 20.351988,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "gcp-pca-resources-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.7860137352654726,
+      "labeled@5": 0.8,
+      "p@8": 1.0,
+      "ndcg@8": 0.5862021414044021,
+      "labeled@8": 0.5714285714285714,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.3125905589709799,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://docs.cloud.google.com/vpc/docs/shared-vpc",
+        "missed"
+       ],
+       [
+        "https://docs.cloud.google.com/storage/docs/storage-classes",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.3333333333333333,
+      "dup_rate": 0.03333333333333333,
+      "stale_rate": 0.03333333333333333,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 7,
+      "cost_usd": 0.1639686,
+      "latency_s": 22.174393,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "gcp-pca-security-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.706633649302105,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.cloud.google.com/iam/docs/overview",
+        "missed"
+       ],
+       [
+        "https://docs.cloud.google.com/vpc-service-controls/docs/overview",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.08695652173913043,
+      "dup_rate": 0.05555555555555555,
+      "stale_rate": 0.011111111111111112,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.257586,
+      "latency_s": 35.770613,
+      "search_calls": 9,
+      "rerank_calls": 2,
+      "gap_fill_rounds": 1
+     },
+     "tf-core-workflow-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.7457912185292984,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.6714571272817016,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/intro/core-workflow",
+        "missed"
+       ],
+       [
+        "https://developer.hashicorp.com/terraform/cli/commands/plan",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.17391304347826086,
+      "dup_rate": 0.1111111111111111,
+      "stale_rate": 0.011111111111111112,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 5,
+      "cost_usd": 0.1334854,
+      "latency_s": 559.635824,
+      "search_calls": 9,
+      "rerank_calls": 2,
+      "gap_fill_rounds": 1
+     },
+     "tf-hcp-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.5585075862632192,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.5585075862632192,
+      "labeled@8": 0.4,
+      "shortlist_p@15": 0.75,
+      "shortlist_ndcg@15": 0.4727122545653893,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/cloud-docs",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.03333333333333333,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 5,
+      "cost_usd": 0.2170594,
+      "latency_s": 17.353454,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "tf-iac-concepts-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.4852285551163227,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.7052750892414584,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.6319642219452295,
+      "shortlist_labeled@15": 0.3333333333333333,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/intro",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.05,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.1954972,
+      "latency_s": 16.984087,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "tf-modules-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.8358912271816661,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.8,
+      "shortlist_ndcg@15": 0.5853698023803688,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/language/modules",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.06451612903225806,
+      "dup_rate": 0.18333333333333332,
+      "stale_rate": 0.05,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 6,
+      "cost_usd": 0.26822619999999997,
+      "latency_s": 29.479968,
+      "search_calls": 3,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 2
+     },
+     "tf-remote-state-advanced": {
+      "status": "completed",
+      "p@5": 0.8,
+      "ndcg@5": 0.6729603335076004,
+      "labeled@5": 1.0,
+      "p@8": 0.875,
+      "ndcg@8": 0.756096688619218,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.5498869403630763,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/language/backend",
+        "cheap_vet"
+       ],
+       [
+        "https://developer.hashicorp.com/terraform/language/state/locking",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.2608695652173913,
+      "dup_rate": 0.12222222222222222,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.28377600000000003,
+      "latency_s": 29.336712,
+      "search_calls": 9,
+      "rerank_calls": 2,
+      "gap_fill_rounds": 1
+     }
+    }
+   },
+   "no_judge": {
+    "summary": {
+     "cases": 28,
+     "p@5": 1.0,
+     "p@5_n": 27,
+     "ndcg@5": 0.7696259293319722,
+     "p@8": 0.9821428571428571,
+     "ndcg@8": 0.8017776107933494,
+     "labeled@8": 0.7955357142857142,
+     "shortlist_p@15": 0.7863095238095238,
+     "shortlist_ndcg@15": 0.6423063611540615,
+     "shortlist_labeled@15": 0.7428571428571429,
+     "must_find_recall": 0.14285714285714285,
+     "must_find_retrieved": 0.6607142857142857,
+     "objective_coverage": 0.0,
+     "constraints_met": 0.0,
+     "diversity_met": 0.0,
+     "dead_link_rate": 0.1761904761904762,
+     "dup_rate": 0.09333333333333334,
+     "stale_rate": 0.007738095238095238,
+     "selected": 7.571428571428571,
+     "cost_usd": 0.0,
+     "latency_s": 3.4175280714285714,
+     "search_calls": 0,
+     "rerank_calls": 0,
+     "total_cost_usd": 0.0,
+     "failed": 0
+    },
+    "cases": {
+     "aws-ccp-ec2-pricing-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.8666666666666667,
+      "shortlist_ndcg@15": 0.7755695656986257,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/ec2/pricing",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.08,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 3.019245,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-ccp-global-infra-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.5413996682199069,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.8105825310613831,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.6444638628256741,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.16666666666666666,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 2.896948,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-ccp-sg-nacl-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.4852285551163227,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.5283866124986515,
+      "labeled@8": 0.375,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.45125970125297293,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.13333333333333333,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 2.200528,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-ccp-shared-responsibility-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.8,
+      "shortlist_ndcg@15": 0.8271138965363396,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/compliance/shared-responsibility-model",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.16666666666666666,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 2.436831,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-cost-storage-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.7445616764072697,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/s3/storage-classes",
+        "selected"
+       ],
+       [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.26666666666666666,
+      "dup_rate": 0.06666666666666667,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 2.222204,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-data-security-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6,
+      "shortlist_ndcg@15": 0.6448097731588938,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.26666666666666666,
+      "dup_rate": 0.016666666666666666,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 1.002627,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-ha-ft-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.6461128314877511,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.016666666666666666,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 1.181185,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-network-perf-advanced": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.8,
+      "shortlist_ndcg@15": 0.8099473403226336,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+        "missed"
+       ],
+       [
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.1,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 1.716267,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-secure-access-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.9333333333333333,
+      "shortlist_ndcg@15": 0.9538948797241023,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.11666666666666667,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 2.635946,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-storage-perf-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.7333333333333333,
+      "shortlist_ndcg@15": 0.7675831089629743,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.05,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 4.913306,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-ai102-agents-advanced": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6,
+      "shortlist_ndcg@15": 0.5560848982073672,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.3333333333333333,
+      "dup_rate": 0.2,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 3.558235,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-ai102-ai-search-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.7181020730146267,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search",
+        "missed"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/search/cognitive-search-working-with-skillsets",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.016666666666666666,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 2.750513,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-ai102-content-safety-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.6366824387328316,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.7598336331031965,
+      "labeled@8": 0.375,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.6663312458715582,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.0,
+      "dup_rate": 0.11666666666666667,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 2.800784,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-ai102-manage-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.9202054614375518,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.7333333333333333,
+      "shortlist_ndcg@15": 0.7871922063711878,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-services/authentication",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.11666666666666667,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 7,
+      "cost_usd": 0.0,
+      "latency_s": 1.025171,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-ai102-rag-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.31564845247951456,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.49028159835055957,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.6267707412208503,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/use-your-data",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.13333333333333333,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 1.735212,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-governance-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.639945385422766,
+      "labeled@5": 0.6,
+      "p@8": 1.0,
+      "ndcg@8": 0.7529987871806381,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.6904118169110939,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.16666666666666666,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 4.179491,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-rbac-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.7333333333333333,
+      "shortlist_ndcg@15": 0.8126109272777468,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+        "cheap_vet"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.15,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 1.802082,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-storage-intermediate": {
+      "status": "under_resourced",
+      "p@5": null,
+      "ndcg@5": 0.0,
+      "labeled@5": 0.0,
+      "p@8": 0.5,
+      "ndcg@8": 0.14804095548293264,
+      "labeled@8": 0.25,
+      "shortlist_p@15": 0.4,
+      "shortlist_ndcg@15": 0.24057552069841262,
+      "shortlist_labeled@15": 0.3333333333333333,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
+        "judge"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.08333333333333333,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 2.903629,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-vnet-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6,
+      "shortlist_ndcg@15": 0.6624472964362718,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
+        "cheap_vet"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.0,
+      "dup_rate": 0.1,
+      "stale_rate": 0.03333333333333333,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 2.000787,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "gcp-pca-operations-advanced": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.6746691310557392,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://sre.google/sre-book/service-level-objectives",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.3333333333333333,
+      "dup_rate": 0.016666666666666666,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 11.149085,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "gcp-pca-provisioning-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.1312050775123418,
+      "labeled@5": 0.2,
+      "p@8": 1.0,
+      "ndcg@8": 0.31339049739370206,
+      "labeled@8": 0.375,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.35345106406277915,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://docs.cloud.google.com/compute/docs/instance-groups",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.06666666666666667,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 4.46341,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "gcp-pca-resources-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.3007851801491499,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.3987371889272424,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.3125905589709799,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://docs.cloud.google.com/vpc/docs/shared-vpc",
+        "missed"
+       ],
+       [
+        "https://docs.cloud.google.com/storage/docs/storage-classes",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.4666666666666667,
+      "dup_rate": 0.03333333333333333,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 12.244461,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "gcp-pca-security-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.8358912271816661,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.706633649302105,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.cloud.google.com/iam/docs/overview",
+        "missed"
+       ],
+       [
+        "https://docs.cloud.google.com/vpc-service-controls/docs/overview",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.06666666666666667,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 6,
+      "cost_usd": 0.0,
+      "latency_s": 11.206303,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "tf-core-workflow-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.9202054614375518,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.6714571272817016,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/intro/core-workflow",
+        "missed"
+       ],
+       [
+        "https://developer.hashicorp.com/terraform/cli/commands/plan",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.26666666666666666,
+      "dup_rate": 0.08333333333333333,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 7,
+      "cost_usd": 0.0,
+      "latency_s": 1.321546,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "tf-hcp-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.5585075862632192,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.5585075862632192,
+      "labeled@8": 0.4,
+      "shortlist_p@15": 0.75,
+      "shortlist_ndcg@15": 0.4727122545653893,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/cloud-docs",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.03333333333333333,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 5,
+      "cost_usd": 0.0,
+      "latency_s": 1.555146,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "tf-iac-concepts-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.3600546145772341,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.5801011487023698,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.6319642219452295,
+      "shortlist_labeled@15": 0.3333333333333333,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/intro",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.05,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 2.263568,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "tf-modules-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.7227265726449518,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.5390031312763821,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.8,
+      "shortlist_ndcg@15": 0.5853698023803688,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/language/modules",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.0,
+      "dup_rate": 0.11666666666666667,
+      "stale_rate": 0.06666666666666667,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 3,
+      "cost_usd": 0.0,
+      "latency_s": 2.161076,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "tf-remote-state-advanced": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.8573424901769817,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.8936072819167358,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.5498869403630763,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/language/backend",
+        "cheap_vet"
+       ],
+       [
+        "https://developer.hashicorp.com/terraform/language/state/locking",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.15,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 2.3452,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     }
+    }
+   },
+   "no_query_translation": {
+    "summary": {
+     "cases": 28,
+     "p@5": 1.0,
+     "p@5_n": 24,
+     "ndcg@5": 0.45722045974920267,
+     "p@8": 1.0,
+     "p@8_n": 24,
+     "ndcg@8": 0.3664568162247409,
+     "labeled@8": 0.7623456790123457,
+     "labeled@8_n": 27,
+     "shortlist_p@15": 0.5547619047619048,
+     "shortlist_p@15_n": 26,
+     "shortlist_ndcg@15": 0.2628024361494272,
+     "shortlist_labeled@15": 0.6697802197802197,
+     "must_find_recall": 0.2261904761904762,
+     "must_find_retrieved": 0.3869047619047619,
+     "objective_coverage": 0.7023809523809523,
+     "constraints_met": 0.03571428571428571,
+     "diversity_met": 0.03571428571428571,
+     "dead_link_rate": 0.14778911564625852,
+     "dup_rate": 0.03571428571428571,
+     "stale_rate": 0.019642857142857142,
+     "selected": 2.7142857142857144,
+     "cost_usd": 0.13837586428571427,
+     "latency_s": 14.289955035714286,
+     "search_calls": 1.9285714285714286,
+     "rerank_calls": 0.9642857142857143,
+     "total_cost_usd": 3.8745241999999998,
+     "failed": 0
+    },
+    "cases": {
+     "aws-ccp-ec2-pricing-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.8573424901769817,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.6393985004460342,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6,
+      "shortlist_ndcg@15": 0.5689644626807108,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/ec2/pricing",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.0,
+      "dup_rate": 0.0,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 5,
+      "cost_usd": 0.19918119999999995,
+      "latency_s": 14.173801,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "aws-ccp-global-infra-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.3903800499921017,
+      "labeled@5": 0.25,
+      "p@8": 1.0,
+      "ndcg@8": 0.3903800499921017,
+      "labeled@8": 0.25,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.3903800499921017,
+      "shortlist_labeled@15": 0.06666666666666667,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.0,
+      "dup_rate": 0.0,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 4,
+      "cost_usd": 0.173537,
+      "latency_s": 15.071817,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "aws-ccp-sg-nacl-beginner": {
+      "status": "under_resourced",
+      "p@5": null,
+      "ndcg@5": 0.0,
+      "labeled@5": 0.0,
+      "p@8": null,
+      "ndcg@8": 0.0,
+      "labeled@8": 0.0,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.5413753343496285,
+      "shortlist_labeled@15": 0.2,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "judge"
+       ],
+       [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.05,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.15582879999999996,
+      "latency_s": 13.426149,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "aws-ccp-shared-responsibility-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.8358912271816661,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6,
+      "shortlist_ndcg@15": 0.6069447525950896,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/compliance/shared-responsibility-model",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.05,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 6,
+      "cost_usd": 0.106653,
+      "latency_s": 10.247959,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-cost-storage-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.3391602052736162,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.2529427027676572,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.26666666666666666,
+      "shortlist_ndcg@15": 0.1755072358438494,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/s3/storage-classes",
+        "missed"
+       ],
+       [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.3333333333333333,
+      "dup_rate": 0.1,
+      "stale_rate": 0.05,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 1,
+      "cost_usd": 0.0700376,
+      "latency_s": 10.219702,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-data-security-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.11305340175787205,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.08431423425588572,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.13333333333333333,
+      "shortlist_ndcg@15": 0.04110956892087291,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "missed"
+       ],
+       [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.05,
+      "stale_rate": 0.05,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 1,
+      "cost_usd": 0.13955679999999998,
+      "latency_s": 12.562118,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-ha-ft-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.7227265726449518,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.5390031312763821,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.35714285714285715,
+      "shortlist_ndcg@15": 0.3336511665756146,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "missed"
+       ],
+       [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.07142857142857142,
+      "dup_rate": 0.0,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 3,
+      "cost_usd": 0.14851700000000004,
+      "latency_s": 14.343017,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-network-perf-advanced": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.3391602052736162,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.2529427027676572,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.26666666666666666,
+      "shortlist_ndcg@15": 0.1272253948771718,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+        "missed"
+       ],
+       [
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.6,
+      "dup_rate": 0.1,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.3333333333333333,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 1,
+      "cost_usd": 0.0514426,
+      "latency_s": 10.13656,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-secure-access-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.7261374126646399,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.5415469058108738,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.8666666666666667,
+      "shortlist_ndcg@15": 0.7672386686166424,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "selected"
+       ],
+       [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "missed"
+       ],
+       [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.3333333333333333,
+      "must_find_retrieved": 0.3333333333333333,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.0,
+      "stale_rate": 0.05,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 4,
+      "cost_usd": 0.17160040000000001,
+      "latency_s": 11.272012,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-storage-perf-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.7261374126646399,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.5415469058108738,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.4666666666666667,
+      "shortlist_ndcg@15": 0.2228766633239594,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.0,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.3333333333333333,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 4,
+      "cost_usd": 0.1354944,
+      "latency_s": 12.470077,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-ai102-agents-advanced": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.5531464700081438,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.4125317798925535,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.2,
+      "shortlist_ndcg@15": 0.17640045868628682,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.05,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.6666666666666666,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 2,
+      "cost_usd": 0.2109922,
+      "latency_s": 14.588133,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-ai102-ai-search-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.5531464700081438,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.4125317798925535,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.4,
+      "shortlist_ndcg@15": 0.22467882393026195,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search",
+        "missed"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/search/cognitive-search-working-with-skillsets",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.05,
+      "stale_rate": 0.1,
+      "objective_coverage": 0.3333333333333333,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 2,
+      "cost_usd": 0.1229112,
+      "latency_s": 14.414832,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-ai102-content-safety-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.3903800499921017,
+      "labeled@5": 0.5,
+      "p@8": 1.0,
+      "ndcg@8": 0.3903800499921017,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.13905617951077562,
+      "shortlist_labeled@15": 0.06666666666666667,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.0,
+      "dup_rate": 0.0,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 2,
+      "cost_usd": 0.176126,
+      "latency_s": 11.596114,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-ai102-manage-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.5531464700081438,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.4125317798925535,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.26666666666666666,
+      "shortlist_ndcg@15": 0.1625670125300918,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-services/authentication",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.26666666666666666,
+      "dup_rate": 0.05,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 2,
+      "cost_usd": 0.132492,
+      "latency_s": 14.647047,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-ai102-rag-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.3391602052736162,
+      "labeled@5": 0.3333333333333333,
+      "p@8": 1.0,
+      "ndcg@8": 0.3026024134988135,
+      "labeled@8": 0.3333333333333333,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.07565060337470338,
+      "shortlist_labeled@15": 0.06666666666666667,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/use-your-data",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.0,
+      "stale_rate": 0.05,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 3,
+      "cost_usd": 0.146536,
+      "latency_s": 13.265277,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-governance-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.3391602052736162,
+      "labeled@5": 0.5,
+      "p@8": 1.0,
+      "ndcg@8": 0.3391602052736162,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.3391602052736162,
+      "shortlist_labeled@15": 0.06666666666666667,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.0,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 2,
+      "cost_usd": 0.18196320000000002,
+      "latency_s": 14.268838,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-rbac-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.5531464700081438,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.4125317798925535,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.2,
+      "shortlist_ndcg@15": 0.321914482449076,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+        "judge"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 0.5,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.0,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 2,
+      "cost_usd": 0.1610648,
+      "latency_s": 12.672712,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-storage-intermediate": {
+      "status": "under_resourced",
+      "p@5": null,
+      "ndcg@5": 0.0,
+      "labeled@5": 0.0,
+      "p@8": null,
+      "ndcg@8": 0.0,
+      "labeled@8": 0.0,
+      "shortlist_p@15": null,
+      "shortlist_ndcg@15": 0.0,
+      "shortlist_labeled@15": 0.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
+        "missed"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.0,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.3333333333333333,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 3,
+      "cost_usd": 0.1283808,
+      "latency_s": 11.868486,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-vnet-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.5531464700081438,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.4125317798925535,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.26666666666666666,
+      "shortlist_ndcg@15": 0.17566264715887242,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
+        "missed"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.05,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 2,
+      "cost_usd": 0.07382399999999999,
+      "latency_s": 8.391862,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "gcp-pca-operations-advanced": {
+      "status": "under_resourced",
+      "p@5": null,
+      "ndcg@5": 0.0,
+      "labeled@5": null,
+      "p@8": null,
+      "ndcg@8": 0.0,
+      "labeled@8": null,
+      "shortlist_p@15": 0.0,
+      "shortlist_ndcg@15": 0.0,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://sre.google/sre-book/service-level-objectives",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.1,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 0,
+      "cost_usd": 0.14921020000000002,
+      "latency_s": 31.857791,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "gcp-pca-provisioning-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.3391602052736162,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.3026024134988135,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.15130120674940675,
+      "shortlist_labeled@15": 0.06666666666666667,
+      "must_find_reached": [
+       [
+        "https://docs.cloud.google.com/compute/docs/instance-groups",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.0,
+      "stale_rate": 0.05,
+      "objective_coverage": 0.3333333333333333,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 1,
+      "cost_usd": 0.1361368,
+      "latency_s": 35.217649,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "gcp-pca-resources-intermediate": {
+      "status": "under_resourced",
+      "p@5": null,
+      "ndcg@5": 0.0,
+      "labeled@5": 0.0,
+      "p@8": null,
+      "ndcg@8": 0.0,
+      "labeled@8": 0.0,
+      "shortlist_p@15": null,
+      "shortlist_ndcg@15": 0.0,
+      "shortlist_labeled@15": 0.0,
+      "must_find_reached": [
+       [
+        "https://docs.cloud.google.com/vpc/docs/shared-vpc",
+        "missed"
+       ],
+       [
+        "https://docs.cloud.google.com/storage/docs/storage-classes",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.4666666666666667,
+      "dup_rate": 0.0,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.3333333333333333,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 1,
+      "cost_usd": 0.0666224,
+      "latency_s": 20.719516,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "gcp-pca-security-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.8358912271816661,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.5333333333333333,
+      "shortlist_ndcg@15": 0.4515173915984265,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.cloud.google.com/iam/docs/overview",
+        "missed"
+       ],
+       [
+        "https://docs.cloud.google.com/vpc-service-controls/docs/overview",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.05,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 6,
+      "cost_usd": 0.13955299999999998,
+      "latency_s": 15.691549,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "tf-core-workflow-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.7227265726449518,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.5390031312763821,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.26666666666666666,
+      "shortlist_ndcg@15": 0.18578010893959515,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/intro/core-workflow",
+        "judge"
+       ],
+       [
+        "https://developer.hashicorp.com/terraform/cli/commands/plan",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.05,
+      "stale_rate": 0.15,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 3,
+      "cost_usd": 0.1064996,
+      "latency_s": 9.443031,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "tf-hcp-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.24630238874072996,
+      "labeled@5": 0.5,
+      "p@8": 1.0,
+      "ndcg@8": 0.24630238874072996,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.13012668333070057,
+      "shortlist_labeled@15": 0.06666666666666667,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/cloud-docs",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.15,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 2,
+      "cost_usd": 0.15443120000000002,
+      "latency_s": 11.92377,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "tf-iac-concepts-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.3391602052736162,
+      "labeled@5": 0.5,
+      "p@8": 1.0,
+      "ndcg@8": 0.3391602052736162,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.38356636737133565,
+      "shortlist_labeled@15": 0.15384615384615385,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/intro",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.0,
+      "dup_rate": 0.0,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 2,
+      "cost_usd": 0.17386000000000001,
+      "latency_s": 14.387835,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "tf-modules-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.5531464700081438,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.4125317798925535,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.3333333333333333,
+      "shortlist_ndcg@15": 0.27983893412149513,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/language/modules",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.1,
+      "stale_rate": 0.05,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 2,
+      "cost_usd": 0.0979208,
+      "latency_s": 9.360724,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     },
+     "tf-remote-state-advanced": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.5531464700081438,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.4125317798925535,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.4,
+      "shortlist_ndcg@15": 0.3859738093836769,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/language/backend",
+        "selected"
+       ],
+       [
+        "https://developer.hashicorp.com/terraform/language/state/locking",
+        "rerank"
+       ]
+      ],
+      "must_find_recall": 0.5,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.0,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 2,
+      "cost_usd": 0.1641512,
+      "latency_s": 11.880363,
+      "search_calls": 2,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     }
+    }
+   },
+   "no_rerank": {
+    "summary": {
+     "cases": 28,
+     "p@5": 0.9928571428571429,
+     "ndcg@5": 0.77975046264325,
+     "p@8": 0.9940476190476191,
+     "ndcg@8": 0.7739889637572398,
+     "labeled@8": 0.7867772108843537,
+     "shortlist_p@15": 0.7029761904761904,
+     "shortlist_ndcg@15": 0.602182592053696,
+     "shortlist_labeled@15": 0.7333333333333333,
+     "must_find_recall": 0.27380952380952384,
+     "must_find_retrieved": 0.6964285714285714,
+     "objective_coverage": 0.9642857142857143,
+     "constraints_met": 0.7857142857142857,
+     "diversity_met": 0.8214285714285714,
+     "dead_link_rate": 0.19428638215454486,
+     "dup_rate": 0.08638888888888889,
+     "stale_rate": 0.01369047619047619,
+     "selected": 7.285714285714286,
+     "cost_usd": 0.2204567857142857,
+     "latency_s": 20.254219142857142,
+     "search_calls": 2.0714285714285716,
+     "rerank_calls": 0,
+     "total_cost_usd": 6.17279,
+     "failed": 0
+    },
+    "cases": {
+     "aws-ccp-ec2-pricing-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.7333333333333333,
+      "shortlist_ndcg@15": 0.7548966725035244,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/ec2/pricing",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.08,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.18794999999999998,
+      "latency_s": 13.486592,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-ccp-global-infra-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.4144299250118475,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.5534861045226231,
+      "labeled@8": 0.375,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.9709286432396581,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/about-aws/global-infrastructure/regions_az",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.16666666666666666,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.18071999999999996,
+      "latency_s": 11.543805,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-ccp-sg-nacl-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.6164336326286645,
+      "labeled@5": 0.6,
+      "p@8": 1.0,
+      "ndcg@8": 0.6577779270716587,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.7618870795651185,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "judge"
+       ],
+       [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 0.5,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.17391304347826086,
+      "dup_rate": 0.08888888888888889,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.221012,
+      "latency_s": 17.287933,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 1
+     },
+     "aws-ccp-shared-responsibility-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.717497739896619,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/compliance/shared-responsibility-model",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.16666666666666666,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.16470800000000002,
+      "latency_s": 11.76337,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-cost-storage-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.6022289194394492,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://aws.amazon.com/s3/storage-classes",
+        "selected"
+       ],
+       [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.5,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.21739130434782608,
+      "dup_rate": 0.05555555555555555,
+      "stale_rate": 0.011111111111111112,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.24763380000000002,
+      "latency_s": 20.721896,
+      "search_calls": 2,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 1
+     },
+     "aws-saa-data-security-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.7457912185292984,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.4,
+      "shortlist_ndcg@15": 0.46346332103467675,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "rerank"
+       ],
+       [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.26666666666666666,
+      "dup_rate": 0.016666666666666666,
+      "stale_rate": 0.03333333333333333,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 5,
+      "cost_usd": 0.111182,
+      "latency_s": 7.397422,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-ha-ft-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.5333333333333333,
+      "shortlist_ndcg@15": 0.6168875845924254,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "selected"
+       ],
+       [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.5,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.26666666666666666,
+      "dup_rate": 0.016666666666666666,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.185179,
+      "latency_s": 9.345465,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "aws-saa-network-perf-advanced": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.7333333333333333,
+      "shortlist_ndcg@15": 0.7861673321377667,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+        "missed"
+       ],
+       [
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.08695652173913043,
+      "dup_rate": 0.06666666666666667,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.28093219999999997,
+      "latency_s": 22.473969,
+      "search_calls": 3,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 1
+     },
+     "aws-saa-secure-access-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.7228457310723334,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "selected"
+       ],
+       [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "selected"
+       ],
+       [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.6666666666666666,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2903225806451613,
+      "dup_rate": 0.075,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.271651,
+      "latency_s": 32.691127,
+      "search_calls": 6,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 2
+     },
+     "aws-saa-storage-perf-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6,
+      "shortlist_ndcg@15": 0.6874044037738287,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.30434782608695654,
+      "dup_rate": 0.05555555555555555,
+      "stale_rate": 0.011111111111111112,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.26964439999999995,
+      "latency_s": 20.777725,
+      "search_calls": 3,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 1
+     },
+     "azure-ai102-agents-advanced": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.9202054614375518,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6,
+      "shortlist_ndcg@15": 0.6522653298818699,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.1935483870967742,
+      "dup_rate": 0.175,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.6666666666666666,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 7,
+      "cost_usd": 0.266804,
+      "latency_s": 18.587525,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 2
+     },
+     "azure-ai102-ai-search-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.6765142965891183,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.7587472030763913,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6,
+      "shortlist_ndcg@15": 0.3693418217796602,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search",
+        "missed"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/search/cognitive-search-working-with-skillsets",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.05,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.199654,
+      "latency_s": 10.447428,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-ai102-content-safety-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.3903800499921017,
+      "labeled@5": 0.2,
+      "p@8": 1.0,
+      "ndcg@8": 0.6595629128335778,
+      "labeled@8": 0.375,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.8773497378596237,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.12903225806451613,
+      "dup_rate": 0.1,
+      "stale_rate": 0.008333333333333333,
+      "objective_coverage": 0.6666666666666666,
+      "constraints_met": 0.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.2687026,
+      "latency_s": 35.636202,
+      "search_calls": 6,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 2
+     },
+     "azure-ai102-manage-beginner": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 0.9026211001048624,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.6731668901174611,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.4666666666666667,
+      "shortlist_ndcg@15": 0.4631478428440234,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-services/authentication",
+        "vetted"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.16129032258064516,
+      "dup_rate": 0.06666666666666667,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.6666666666666666,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 5,
+      "cost_usd": 0.283595,
+      "latency_s": 35.363944,
+      "search_calls": 6,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 2
+     },
+     "azure-ai102-rag-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.5296347172140421,
+      "labeled@5": 0.6,
+      "p@8": 1.0,
+      "ndcg@8": 0.580334993363223,
+      "labeled@8": 0.5714285714285714,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.47599758146415794,
+      "shortlist_labeled@15": 0.3333333333333333,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/use-your-data",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.13333333333333333,
+      "stale_rate": 0.05,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 7,
+      "cost_usd": 0.18748399999999998,
+      "latency_s": 12.683502,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-governance-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.38356636737133565,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.6113708024380936,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.5873661954191163,
+      "shortlist_labeled@15": 0.3333333333333333,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.15,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.1972712,
+      "latency_s": 13.073331,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-rbac-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.9202054614375518,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6,
+      "shortlist_ndcg@15": 0.6333334883214322,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
+        "cheap_vet"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.13333333333333333,
+      "dup_rate": 0.15,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 7,
+      "cost_usd": 0.19408999999999998,
+      "latency_s": 10.919646,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "azure-az104-storage-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.4981892574664129,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.4981892574664129,
+      "labeled@8": 0.3333333333333333,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.7653606369886218,
+      "shortlist_labeled@15": 0.2,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
+        "judge"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 0.5,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.21739130434782608,
+      "dup_rate": 0.05555555555555555,
+      "stale_rate": 0.03333333333333333,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 6,
+      "cost_usd": 0.23294520000000002,
+      "latency_s": 18.449271,
+      "search_calls": 3,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 1
+     },
+     "azure-az104-vnet-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.9202054614375518,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6,
+      "shortlist_ndcg@15": 0.6542747293082735,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
+        "selected"
+       ],
+       [
+        "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 1.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.1,
+      "stale_rate": 0.03333333333333333,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 7,
+      "cost_usd": 0.16664,
+      "latency_s": 9.496717,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "gcp-pca-operations-advanced": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.4,
+      "shortlist_ndcg@15": 0.3954361114048973,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://sre.google/sre-book/service-level-objectives",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.1935483870967742,
+      "dup_rate": 0.05,
+      "stale_rate": 0.008333333333333333,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.2688766,
+      "latency_s": 33.182824,
+      "search_calls": 6,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 2
+     },
+     "gcp-pca-provisioning-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.14606834984270647,
+      "labeled@5": 0.2,
+      "p@8": 1.0,
+      "ndcg@8": 0.22578419899983798,
+      "labeled@8": 0.25,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.37356305509437787,
+      "shortlist_labeled@15": 0.2,
+      "must_find_reached": [
+       [
+        "https://docs.cloud.google.com/compute/docs/instance-groups",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.13043478260869565,
+      "dup_rate": 0.03333333333333333,
+      "stale_rate": 0.011111111111111112,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.291933,
+      "latency_s": 25.877107,
+      "search_calls": 3,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 1
+     },
+     "gcp-pca-resources-intermediate": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.47036528278595796,
+      "labeled@5": 0.4,
+      "p@8": 1.0,
+      "ndcg@8": 0.4408943060551853,
+      "labeled@8": 0.375,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.3966161238025356,
+      "shortlist_labeled@15": 0.2,
+      "must_find_reached": [
+       [
+        "https://docs.cloud.google.com/vpc/docs/shared-vpc",
+        "missed"
+       ],
+       [
+        "https://docs.cloud.google.com/storage/docs/storage-classes",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.391304347826087,
+      "dup_rate": 0.03333333333333333,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.2206538,
+      "latency_s": 30.252217,
+      "search_calls": 3,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 1
+     },
+     "gcp-pca-security-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 1.0,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.5333333333333333,
+      "shortlist_ndcg@15": 0.5405624828648852,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://docs.cloud.google.com/iam/docs/overview",
+        "missed"
+       ],
+       [
+        "https://docs.cloud.google.com/vpc-service-controls/docs/overview",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 0.5,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.26666666666666666,
+      "dup_rate": 0.05,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.15775399999999998,
+      "latency_s": 19.099043,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "tf-core-workflow-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.7457912185292984,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.4666666666666667,
+      "shortlist_ndcg@15": 0.4771373167544827,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/intro/core-workflow",
+        "missed"
+       ],
+       [
+        "https://developer.hashicorp.com/terraform/cli/commands/plan",
+        "selected"
+       ]
+      ],
+      "must_find_recall": 0.5,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.3333333333333333,
+      "dup_rate": 0.08333333333333333,
+      "stale_rate": 0.03333333333333333,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 5,
+      "cost_usd": 0.11754319999999997,
+      "latency_s": 8.498658,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "tf-hcp-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.8048099750039491,
+      "labeled@5": 0.6,
+      "p@8": 1.0,
+      "ndcg@8": 0.8048099750039491,
+      "labeled@8": 0.5,
+      "shortlist_p@15": 0.75,
+      "shortlist_ndcg@15": 0.8048099750039491,
+      "shortlist_labeled@15": 0.26666666666666666,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/cloud-docs",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.0,
+      "dead_link_rate": 0.2,
+      "dup_rate": 0.03333333333333333,
+      "stale_rate": 0.03333333333333333,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 6,
+      "cost_usd": 0.17880959999999999,
+      "latency_s": 8.94902,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     },
+     "tf-iac-concepts-beginner": {
+      "status": "completed",
+      "p@5": 1.0,
+      "ndcg@5": 0.3391602052736162,
+      "labeled@5": 0.2,
+      "p@8": 1.0,
+      "ndcg@8": 0.4522136070314882,
+      "labeled@8": 0.25,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.28772743051383115,
+      "shortlist_labeled@15": 0.2,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/intro",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.1935483870967742,
+      "dup_rate": 0.10833333333333334,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.2707282,
+      "latency_s": 40.316308,
+      "search_calls": 6,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 2
+     },
+     "tf-modules-intermediate": {
+      "status": "under_resourced",
+      "p@5": 1.0,
+      "ndcg@5": 1.0,
+      "labeled@5": 1.0,
+      "p@8": 1.0,
+      "ndcg@8": 0.9202054614375518,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.6666666666666666,
+      "shortlist_ndcg@15": 0.7204094093213738,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/language/modules",
+        "cheap_vet"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.03225806451612903,
+      "dup_rate": 0.10833333333333334,
+      "stale_rate": 0.03333333333333333,
+      "objective_coverage": 1.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 7,
+      "cost_usd": 0.2670762,
+      "latency_s": 27.76491,
+      "search_calls": 5,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 2
+     },
+     "tf-remote-state-advanced": {
+      "status": "completed",
+      "p@5": 0.8,
+      "ndcg@5": 0.660839794726384,
+      "labeled@5": 1.0,
+      "p@8": 0.8333333333333334,
+      "ndcg@8": 0.582948524414009,
+      "labeled@8": 1.0,
+      "shortlist_p@15": 0.3333333333333333,
+      "shortlist_ndcg@15": 0.30220588162097584,
+      "shortlist_labeled@15": 1.0,
+      "must_find_reached": [
+       [
+        "https://developer.hashicorp.com/terraform/language/backend",
+        "cheap_vet"
+       ],
+       [
+        "https://developer.hashicorp.com/terraform/language/state/locking",
+        "missed"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 0.5,
+      "dead_link_rate": 0.25806451612903225,
+      "dup_rate": 0.15,
+      "stale_rate": 0.016666666666666666,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 6,
+      "cost_usd": 0.281617,
+      "latency_s": 41.031179,
+      "search_calls": 6,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 2
+     }
+    }
+   }
+  },
+  "calibration": {
+   "n": 566,
+   "spearman": 0.6057474198427355,
+   "kappa_quadratic": 0.6112713210359771,
+   "kappa_gate": 0.5881252227634578,
+   "gate_accuracy": 0.8268551236749117,
+   "judge_false_pass": 45,
+   "judge_false_reject": 53,
+   "confusion": {
+    "0,0": 121,
+    "0,1": 16,
+    "0,2": 29,
+    "1,0": 26,
+    "1,1": 11,
+    "1,2": 12,
+    "2,0": 27,
+    "2,1": 74,
+    "2,2": 250
+   }
+  }
+ }
+}

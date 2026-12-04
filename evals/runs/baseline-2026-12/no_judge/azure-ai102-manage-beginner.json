@@ -1,0 +1,2054 @@
+{
+ "case": "azure-ai102-manage-beginner",
+ "variant": "no_judge",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "ffaf1ef3-636e-4128-a73a-54559b29af4f",
+  "input": {
+   "certification_id": 3,
+   "certification_slug": "azure-ai-102",
+   "certification_name": "Microsoft Azure AI Engineer Associate (AI-102)",
+   "exam_domain_id": 20,
+   "exam_domain_name": "Manage, monitor and secure an Azure AI service",
+   "learning_objectives": [
+    "Provision an Azure AI services resource and manage its keys",
+    "Authenticate with Microsoft Entra ID and managed identities",
+    "Monitor an AI service with diagnostic logs and Azure Monitor"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:30:21.617935Z",
+  "finished_at": "2026-12-03T05:30:22.643106Z",
+  "queries": [
+   {
+    "text": "provision Azure AI services resource manage keys for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "Azure managed identity authentication Entra ID for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Azure Monitor diagnostic logs AI services for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "Azure AI service monitoring best practices checklist for beginners",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "common mistakes Azure AI authentication managed identities for beginners",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "Azure AI services authentication managed identity Entra ID documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 48,
+   "after_rerank": 15,
+   "after_fetch": 12,
+   "after_extract": 12,
+   "after_near_dup": 11,
+   "after_judge": 11,
+   "selected": 7
+  },
+  "rejections": {
+   "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/create-resource": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 48, score 0.116"
+   },
+   "https://learn.microsoft.com/en-us/azure/ai-services/multi-service-resource": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 48, score 0.216"
+   },
+   "https://blog.stackademic.com/azure-ai-foundry-ed8a9ca65d45": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://rcdsdocs.it.northwestern.edu/tutorials/cloud/azure/azure-openai.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 48, score 0.249"
+   },
+   "https://www.youtube.com/watch?v=GD7MnIwAxYM": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=UB3q4OY3pPM": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/foundry/concepts/authentication-authorization-foundry": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 48, score 0.300"
+   },
+   "https://azure.microsoft.com/en-us/products/ai-foundry/tools": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 48, score 0.214"
+   },
+   "https://www.youtube.com/watch?v=0qZzcK1mHwA": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://medium.com/@compileandconquer/azure-managed-identity-with-microsoft-entra-id-how-it-actually-works-f633164eb785": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 48, score 0.321"
+   },
+   "https://laurakokkarinen.com/authenticate-to-entra-id-protected-apis-with-managed-identity-no-key-vault-required": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://blog.sonnes.cloud/entra-id-managed-identity-permission-manager-a-community-driven-recap": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 48, score 0.317"
+   },
+   "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.577; already 2 from learn.microsoft.com"
+   },
+   "https://www.apps4rent.com/blog/azure-managed-identity-vs-service-principal": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 48, score 0.263"
+   },
+   "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 48, score 0.281"
+   },
+   "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 48, score 0.277"
+   },
+   "https://www.youtube.com/watch?v=X-TJ26KfNNY": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=QJloekntNls": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://medium.com/@amareswer/real-time-ai-log-monitoring-on-azure-fcd64cf6deb9": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 48, score 0.169"
+   },
+   "https://learn.microsoft.com/en-us/azure/ai-services/diagnostic-logging": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 48, score 0.155"
+   },
+   "https://logz.io/blog/azure-monitoring-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 48, score 0.245"
+   },
+   "https://azure.microsoft.com/en-us/blog/azure-analysis-services-integration-with-azure-diagnostic-logs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 48, score 0.142"
+   },
+   "https://www.reddit.com/r/AZURE/comments/1d85xh1/app_insights_vs_diagnostic_settings": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 48, score 0.137"
+   },
+   "https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/diagnostic-settings": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 48, score 0.169"
+   },
+   "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azurediagnostics": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 48, score 0.210"
+   },
+   "https://learn.microsoft.com/en-us/azure/security/fundamentals/ai-security-best-practices": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.590; already 2 from learn.microsoft.com"
+   },
+   "https://github.com/microsoft/AIAgentsforITOps/blob/main/workshop/path1/05-monitoring.md": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 48, score 0.167"
+   },
+   "https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/best-practices-visualize": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 48, score 0.138"
+   },
+   "https://www.logicmonitor.com/blog/best-practices-azure-environments-lm-envision": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 48, score 0.096"
+   },
+   "https://www.sentinelone.com/cybersecurity-101/cloud-security/azure-security-best-practices": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 48, score 0.104"
+   },
+   "https://cloudaware.com/blog/azure-cloud-security-best-practices": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 48, score 0.105"
+   },
+   "https://www.binadox.com/blog/binadox-article-enable-defender-for-foundry-ai": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 48, score 0.322"
+   },
+   "https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/azure": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 48, score 0.066"
+   },
+   "https://www.c-sharpcorner.com/article/azure-managed-identity-explained-with-real-world-examples": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 48, score 0.240"
+   },
+   "https://learn.microsoft.com/en-us/azure/api-management/authentication-managed-identity-policy": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 48, score 0.192"
+   },
+   "https://arinco.com.au/blog/secrets-out-moving-azure-apps-from-client-credentials-to-managed-identity": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 48, score 0.076"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/5848295/managed-identity-authentication-fails-between-azur": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 48, score 0.223"
+   },
+   "https://www.reddit.com/r/AZURE/comments/1vot7gh/azure_managed_identity_do_your_applications": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 48, score 0.122"
+   },
+   "https://www.youtube.com/watch?v=auDYXaGSiE0": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://hrizns.com/managed-identity-azure-ai-agents": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://github.com/Azure/ai-foundry-workshop/blob/main/1-introduction/1-authentication.ipynb": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 48, score 0.054"
+   },
+   "https://learn.microsoft.com/en-gb/answers/questions/5926404/entra-id-authentication-for-azure-ai-language-tran": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.586; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/5926404/entra-id-authentication-for-azure-ai-language-tran": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://learn.microsoft.com/en-gb/answers/questions/5926404/entra-id-authentication-for-azure-ai-language-tran"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/5537083/clarification-needed-on-end-users-requirement-for": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 48, score 0.289"
+   },
+   "https://learn.microsoft.com/en-us/questions/5997267/support-for-entra-user-identity-passthrough-to-rem": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 48, score 0.233"
+   },
+   "https://learn.microsoft.com/en-us/python/api/azure-identity/azure.identity?view=azure-python": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 48, score 0.288"
+   },
+   "https://learn.microsoft.com/en-us/azure/ai-services/translator/document-translation/how-to-guides/create-use-managed-identities": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.593; already 2 from learn.microsoft.com"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-ca/answers/questions/5924563/how-to-make-use-of-azure-ai-services-with-microsof",
+   "https://learn.microsoft.com/en-us/entra/architecture/service-accounts-managed-identities",
+   "https://www.azadvertizer.net/azpolicyadvertizer/1b4d1c4e-934c-4703-944c-27c82c06bebb.html",
+   "https://docs.azure.cn/en-us/ai-services/multi-service-resource",
+   "https://azure.github.io/AI-in-Production-Guide/chapters/chapter_15_continuing_voyage_monitoring_maintenance",
+   "https://cloudlearn.io/blogs/azure-ai-services-beginners-guide",
+   "https://www.azadvertizer.net/azpolicyadvertizer/67121cc7-ff39-4ab8-b7e3-95b84dab487d.html"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "objectives not covered: Provision an Azure AI services resource and manage its keys; Authenticate with Microsoft Entra ID and managed identities; Monitor an AI service with diagnostic logs and Azure Monitor"
+  ],
+  "llm_input_tokens": 0,
+  "llm_output_tokens": 0,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.0,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.azadvertizer.net/azpolicyadvertizer/67121cc7-ff39-4ab8-b7e3-95b84dab487d.html",
+   "url_canonical": "https://azadvertizer.net/azpolicyadvertizer/67121cc7-ff39-4ab8-b7e3-95b84dab487d.html",
+   "title": "Azure AI Services resources should encrypt data at rest with a customer-managed key (CMK) - 67121cc7-ff39-4ab8-b7e3-95b84dab487d Azure Policy",
+   "snippet": "Azure manages your encryption keys by default, but Azure provides options to manage your own keys (customer managed keys) for certain Azure services. Understand encryption at rest in Azure:  How to configure customer managed encryption keys:  Encryption model and key management table:  Data at rest double encryption in Azure:  | n/a | link | | Azure\\_Security\\_Benchmark\\_v3.0 | DP-5 | Azure\\_Security\\_Benchmark\\_v3.0\\_DP-5 | Microsoft cloud security benchmark DP-5 | Data Protection | DP-5 Use [...] process to enable customer-managed keys for Microsoft Foundry varies by resource type, please follow instructions detailed in the following link to identify the right process for your relevant resource:   Note: When using a customer-managed key, the costs for your subscription will be higher. To estimate the cost, use the Azure pricing calculator | | Categories | Data | | Severity | Low | | [...] keys) for certain services. However, using customer-managed key option requires additional operational efforts to manage the key lifecycle. This may include encryption key generation, rotation, revoke and access control, etc. \\\\Implementation and additional context:\\\\ Encryption model and key management table:  Services that support encryption using customer-managed key:  How to configure customer managed encryption keys in Azure Storage:  | n/a | link | | CMMC\\_2.0 | SC.L2-3.13.10 |",
+   "domain": "azadvertizer.net",
+   "source": "web_search",
+   "query": "provision Azure AI services resource manage keys for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2024-08-05T00:00:00+00:00",
+   "word_count": 3626,
+   "rerank_score": 0.40938663,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "| Microsoft reference | Azure Portal Learn | | Display name | Azure AI Services resources should encrypt data at rest with a customer-managed key (CMK) | | Id | 67121cc7-ff39-4ab8-b7e3-95b84dab487d | | Version | 2.2.0 Details on versioning | | Versioning | Versions supported for Versioning: 2 2.2.0 2.1.0 Built-in Versioning [Preview] | | Category | Cognitive Services Learn | | Description | Using customer-managed keys to encrypt data at rest provides more control over the key lifecycle, including rotation and management. This is particularly relevant for organizations with related compliance requirements. This is not assessed by default and should only be applied when required by compliance or restrictive policy requirements. If not enabled, the data will be encrypted using platform-managed keys. To implement this, update the 'Effect' parameter in the Security Policy for the applicable scope. | | Cloud environments | AzureCloud = true AzureUSGovernment = true AzureChinaCloud = unknown | | Available in AzUSGov | The Policy is available in AzureUSGovernment cloud. Version: '2.*.*' | | Assessment(s) | Assessments count: 1 | | Mode | Indexed | | Type | BuiltIn | | Preview | False | | Deprecated | False | | Compare | Compare this Policy with another\u2026 | | Effect | Default Audit Allowed Audit, Deny, Disabled | | Mermaid flowchart | | | RBAC role(s) | none | | Rule aliases | IF (1) | | Rule resource types | IF (1) | | Compliance | The following 27 compliance controls are associated"
+  },
+  {
+   "index": 1,
+   "url": "https://docs.azure.cn/en-us/ai-services/multi-service-resource",
+   "url_canonical": "https://docs.azure.cn/en-us/ai-services/multi-service-resource",
+   "title": "Create an Azure AI services resource - Azure AI services | Azure Docs",
+   "snippet": "Azure AI services are Azure resources that you create under your Azure subscription. After you create a resource, you can use the keys and endpoint generated to authenticate your applications.\n\n## Supported services with a multi-service resource\n\nThe multi-service resource enables access to the following Azure AI services with a single set of credentials. Some services are available via the multi-service resource and single-service resource.\n\nTip [...] Note\n\nAccess to this page requires authorization. You can try signing in or changing directories.\n\nAccess to this page requires authorization. You can try changing directories.\n\nLearn how to create and manage an Azure AI services resource. An Azure AI services resource allows you to access multiple Azure AI services with a single set of credentials.\n\nYou can access Azure AI services through two different resource kinds: [...] Use this quickstart to create an Azure AI services resource using Azure Command-Line Interface (CLI) commands.\n\n## Prerequisites\n\n- A valid Azure subscription - Create one for trial.\n- The Azure CLI version 2.0 or later.\n- Azure RBAC role to create resources. You need one of the following roles assigned on your Azure subscription or resource group:\n  \n  - Contributor\n  - Owner\n  - Custom role with `Microsoft.CognitiveServices/accounts/write` permission\n\n## Install the Azure CLI and sign in",
+   "domain": "docs.azure.cn",
+   "source": "web_search",
+   "query": "provision Azure AI services resource manage keys for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-10-09T00:00:00+00:00",
+   "word_count": 2003,
+   "rerank_score": 0.5683445,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Supported services with a multi-service resource",
+    "Prerequisites",
+    "Create a new Azure AI services resource",
+    "Clean up resources",
+    "Prerequisites",
+    "Install the Azure CLI and sign in",
+    "Create a new resource group",
+    "Create an Azure AI services multi-service resource",
+    "Get current quota usage for your resource",
+    "Clean up resources",
+    "Prerequisites",
+    "Install Azure PowerShell and sign in",
+    "Create a new Azure AI services resource group",
+    "Create an Azure AI services multi-service resource",
+    "Get current quota usage for your resource",
+    "Clean up resources",
+    "Pricing",
+    "Related content"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Learn how to create and manage an Azure AI services resource. An Azure AI services resource allows you to access multiple Azure AI services with a single set of credentials. You can access Azure AI services through two different resource kinds: - Azure AI services multi-service resource: - Access multiple Azure AI services with a single set of credentials. - Consolidates billing from the services you use. - Single-service resource such as Vision: - Access a single Azure AI service with a unique set of credentials for each service created. - Most Azure AI services offer a free tier to try it out. Azure AI services are Azure resources that you create under your Azure subscription. After you create a resource, you can use the keys and endpoint generated to authenticate your applications. Supported services with a multi-service resource The multi-service resource enables access to the following Azure AI services with a single set of credentials. Some services are available via the multi-service resource and single-service resource. Tip We recommend whenever possible to use the Azure AI services resource to access multiple Azure AI services with a single set of credentials. For services not available via the multi-service resource (such as Custom Vision), you can create a single-service resource. | Service | Description | Kind (via API) | |---|---|---| | Document Intelligence | Turn"
+  },
+  {
+   "index": 2,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/create-resource",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/create-resource",
+   "title": "How-to: Create and deploy an Azure OpenAI in Microsoft Foundry Models resource (classic) - Microsoft Foundry (classic) portal | Microsoft Learn",
+   "snippet": "To retrieve the access keys for the resource, use the az cognitiveservices account keys list command. In this example, we direct the command output through the jq JSON processor to locate the `.key1` value.\n\nWhen you try the example, update the code to use your values for the resource group and resource.\n\n`az cognitiveservices account keys list \\ --name \\ --resource-group \\ | jq -r .key1`\n\n## Deploy a model [...] To retrieve the access keys for the resource, use the Get-AzCognitiveServicesAccountKey command. In this example, we direct the command output through the Select-Object cmdlet to locate the `Key1` value.\n\nWhen you try the example, update the code to use your values for the resource group and resource.\n\n`Get-AzCognitiveServicesAccountKey -Name MyOpenAIResource -ResourceGroupName OAIResourceGroup | Select-Object -Property Key1`\n\n## Deploy a model [...] `New-AzCognitiveServicesAccount -ResourceGroupName OAIResourceGroup -Name MyOpenAIResource -Type OpenAI -SkuName S0 -Location eastus`\n\n## Retrieve information about the resource\n\nAfter you create the resource, you can use different commands to find useful information about your Azure OpenAI in Microsoft Foundry Models instance. The following examples demonstrate how to retrieve the REST API endpoint base URL and the access keys for the new resource.\n\n### Get the endpoint URL",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "provision Azure AI services resource manage keys for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.116151296,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 48, score 0.116"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/multi-service-resource",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/multi-service-resource",
+   "title": "Create a Foundry resource - Foundry Tools | Microsoft Learn",
+   "snippet": "Azure portal\n Azure CLI\n Azure PowerShell\n\n1. Sign in to the Azure portal and go to your Foundry resource.\n2. On the Overview page, confirm that Status is Available (or that the provisioning state shows as succeeded).\n3. On the Overview page, note the Endpoint value. You use this endpoint to call the resource.\n4. Under Resource Management > Keys and Endpoint, confirm that keys and the endpoint are listed. This confirmation means the resource is provisioned and ready to use. [...] Azure portal \u2014 browse to your resource in the Azure portal to view its status, endpoint, keys, and configuration.\n Azure CLI \u2014 use the az cognitiveservices account commands to query and update the resource in scripts and automation.\n Azure PowerShell \u2014 use the Az.CognitiveServices cmdlets to query and update the resource in scripts and automation.\n\n### Verify your setup\n\nVerify that your resource is set up correctly by using the Azure portal, the Azure CLI, or Azure PowerShell. [...] ```\nGet-AzCognitiveServicesAccount -Name foundry-multi-service-resource -ResourceGroupName ai-services-resource-group | Select-Object AccountName, Kind, @{Name=\"ProvisioningState\"; Expression={$_.Properties.ProvisioningState}}, Endpoint \n```\n\nIf your setup is correct, the command returns the resource details. Confirm that `Kind` is `AIServices` and that `ProvisioningState` is `Succeeded`.\n\n## Grant or obtain developer permissions",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "provision Azure AI services resource manage keys for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21603674,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 48, score 0.216"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://blog.stackademic.com/azure-ai-foundry-ed8a9ca65d45",
+   "url_canonical": "https://blog.stackademic.com/azure-ai-foundry-ed8a9ca65d45",
+   "title": "Azure AI Foundry",
+   "snippet": "### Key Features of Azure AI Hub\n\nCentralized Resource Sharing:\n\n   Hubs provision and manage shared resources like compute instances, storage accounts, and AI service endpoints, which are inherited by all associated projects.\n   Examples include Azure Storage for data uploads and Azure Key Vault for secure key management.\n\nCollaboration and Governance: [...] Once you\u2019re in a project, the Overview page provides quick access to key resources like API endpoints and security keys, making development efficient.\n\nPress enter or click to view image in full size\n\nImage 14\n\nBuild Multi-modal Gen AI apps.\n\n## Management Center\n\nThe Management Center is a governance hub within Azure AI Foundry, designed for administrators or team leads. It\u2019s where you manage the bigger picture: [...] When a hub is created, it automatically provisions dependent Azure resources if not provided, such as:\n   Azure Storage Account: For storing data and artifacts.\n   Azure AI Services Resource: For accessing base models and endpoints.\n   Azure Key Vault (optional): For encryption key management.\n   Application Insights (optional): For monitoring and diagnostics.\n\nCompute and Quota Allocation:",
+   "domain": "blog.stackademic.com",
+   "source": "web_search",
+   "query": "provision Azure AI services resource manage keys for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.44521654,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://rcdsdocs.it.northwestern.edu/tutorials/cloud/azure/azure-openai.html",
+   "url_canonical": "https://rcdsdocs.it.northwestern.edu/tutorials/cloud/azure/azure-openai.html",
+   "title": "Using Azure AI and OpenAI Resources \u2014 Northwestern IT Research Computing and Data Services Northwestern University",
+   "snippet": "Currently, to work with AI models in Azure, it is best to have a \u201cMicrosoft Foundry\u201d resource as a high-level containing resource. The Foundry resource will have project resources within it, and it may have additional resources including an \u201cAzure AI hub\u201d and supporting resources such as storage and a key vault, which securely stores and manages sensitive information, such as API keys and access credentials. [...] It will take a few moments for the resources to be created.\n\nIf you look at the newly created resource group through the Azure portal, you will see several resources, likely including a Foundry resource, Azure AI hub, Azure AI project, key vault, and storage account.\n\n### Deploy a Model# [...] #### API Key#\n\nThe API key is a series of characters that authorizes your script to access the API. The API key is like the secret word to get into a private club \u2013 you can share it with others who should be allowed into the club but posting it publicly will cause problems. It is OK to share the API key with others you want to have access \u2013 there\u2019s a single set of keys per deployment, not one per person.",
+   "domain": "rcdsdocs.it.northwestern.edu",
+   "source": "web_search",
+   "query": "provision Azure AI services resource manage keys for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.24873531,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 48, score 0.249"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://www.youtube.com/watch?v=GD7MnIwAxYM",
+   "url_canonical": "https://youtube.com/watch?v=GD7MnIwAxYM",
+   "title": "Introducing Azure AI Foundry - Everything you need for AI development",
+   "snippet": "utilization. Integration with Azure Monitor and Application Insights helps you quickly observe trends and get alerts for key generative AI metrics. And the Centralized Management Center helps simplify ongoing resource management and governance tasks, like managing quota, accessing permissions, and connected resources. Additionally, built-in integration across Microsoft's security and governance stack enables you to enforce organizational standards and compliance with Azure policy, manage [...] services like model fine-tuning lets you adapt model output with specific training data sets that you define, helping you improve model accuracy and effectiveness in real-world applications. Additionally, integrations with Semantic Kernel and AutoGen as well as LangChain let you orchestrate execution flows for multi-agent processes, making it easier to embed AI into new or existing workflows. Then, as your apps move into production, we give you tools to monitor and manage resource utilization. [...] policy, manage identity base access data and services with Microsoft Entra, leverage your data security and compliance from Microsoft Purview, and protect your AI apps at scale with ongoing threat detection and security posture management using Microsoft Defender. So, with our tour complete, next, let me show you how you can create a multi-agent application using Azure AI Foundry along with Semantic Kernel for orchestration. I'll start by explaining the agentic app scenario, which should sound",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "provision Azure AI services resource manage keys for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://www.youtube.com/watch?v=UB3q4OY3pPM",
+   "url_canonical": "https://youtube.com/watch?v=UB3q4OY3pPM",
+   "title": "Azure AI Foundry Guide: OpenAI Setup + API Call Tutorial",
+   "snippet": "fast forward the video. That's it. Our deployment is complete. From here, we will choose to go to the resource and we go to the Azure AI Foundry portal. We can either do that here or up here. I just click here. Now it gets exciting. First, we can choose between a lot of models. We can choose to let me show you the model catalog. Here we have a lot of different models to choose between. We also have this overview over here where we have the base endpoint and an API key. We can choose to work [...] API key that is to authenticate that this is us connecting to this model. What you do here is to go to key authentication. Scroll down and here you find the API key and control V it. Then we also need to [...] Teams that want OpenAI models under Microsoft's data security, with all data in Azure, end up with their own GPT-4o deployment that third-party applications can call. Bring an Azure subscription and a free Postman account. The resource deployment usually takes 1 to 2 minutes. The endpoint URL sits under \"View code\" in the chat playground, and the API key under key authentication. The Global Standard deployment type processes data globally, outside your region such as West Europe, while data",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "provision Azure AI services resource manage keys for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/authentication-authorization-foundry",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry/concepts/authentication-authorization-foundry",
+   "title": "Authentication and authorization in Microsoft Foundry - Microsoft Foundry",
+   "snippet": "| Plane | Scope in Foundry | Typical operations | Example tools | Authorization surface |\n ---  --- \n| Control plane | Setting up and configuring resource, projects, networking, encryption, and connections | Create or delete resources, assign roles, rotate keys, set up Private Link | Azure portal, Azure CLI, ARM templates, Bicep, Terraform | Azure RBAC actions | [...] Important\n\nUse Microsoft Entra ID for production workloads to enable conditional access, managed identities, and least privilege RBAC. API keys are convenient for quick evaluation but provide coarse-grained access.\n\n The Azure CLI or Azure SDK for Python installed for programmatic authentication.\n   (Optional) Python packages for code samples: `pip install azure-identity requests` [...] # Example: List deployments\nresponse = requests.get(f\"{endpoint}/openai/deployments?api-version=2024-10-21\", headers=headers)\nprint(response.json())\n```\n\nWarning\n\nAPI keys provide full access to the resource and can't be scoped to specific users or actions. Rotate keys regularly and avoid committing them to source control.\n\nExpected output: A JSON response listing your model deployments, or a 401 error if the API key is invalid.\n\nReference: Rotate API access keys",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "provision Azure AI services resource manage keys for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.30019185,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 48, score 0.300"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://azure.microsoft.com/en-us/products/ai-foundry/tools",
+   "url_canonical": "https://azure.microsoft.com/en-us/products/ai-foundry/tools",
+   "title": "Foundry Tools | Microsoft Azure",
+   "snippet": "- Foundry Tools is the new name for the product collection previously known as Azure AI Services or Azure Cognitive Services.\n  \n  Foundry Tools are part of the broader Foundry platform, which unifies models, agents, and tools under one developer-friendly experience.\n- Each service has pricing that is customizable to the application or use case. [...] Pricing\n\nExplore flexible, consumption-based pricing for Foundry Tools\u2014a unified platform of models, agents, and tools. Each component offers tailored pricing options to meet your development and deployment needs.\n\nRELATED PRODUCTS\n\nBuild comprehensive solutions using Foundry Tools and other Azure AI products.\n\nDiscover Foundry Tools\u2014a portfolio of AI tools designed to build agents quickly.\n\nCUSTOMER STORIES\n\nResources\n\nFAQ\n\nFrequently asked questions [...] - Foundry Tools are Microsoft\u2019s suite of prebuilt AI capabilities\u2014Vision, Speech, Language, Translator, Content Understanding, and Document Intelligence\u2014designed to help organizations quickly add advanced AI features to their apps and agents. These tools are fully managed, scalable, and part of the unified Microsoft Foundry platform, making it easier to innovate and transform business processes.",
+   "domain": "azure.microsoft.com",
+   "source": "web_search",
+   "query": "provision Azure AI services resource manage keys for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21383686,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 48, score 0.214"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://www.youtube.com/watch?v=0qZzcK1mHwA",
+   "url_canonical": "https://youtube.com/watch?v=0qZzcK1mHwA",
+   "title": "Microsoft Entra ID Beginner's Tutorial (Azure Active Directory)",
+   "snippet": "Microsoft Entra ID governs users, groups, devices, and managed identities from a single provider, with passwordless sign-in, real-time risk assessment, and role-based admin control.\n\n\ud83d\udc65 Who it's for:\nIT admins and identity teams, security and compliance leads, and Microsoft 365 administrators moving from Azure Active Directory to Microsoft Entra ID or standing up identity and access management for the first time. [...] Microsoft Entra ID is a unified identity provider that lets people sign into all of their work services \u2014 including non-Microsoft clouds like Google, AWS, Salesforce, and ServiceNow \u2014 using just their work email address and without remembering multiple passwords. Its core job is authentication (proving you are who you say you are) and authorization (granting access to the services you're permitted to use). Consolidating identity into a single provider cuts password-reuse risk, blocks [...] [4:41] That's because password-only authentication is not safe or recommended and Microsoft Entra ID makes it simple to standardize on more secure passwordless multifactor sign-ins.\n[4:51] And Microsoft Entra supports multiple authentication methods, including biometric sign-in options with Windows Hello for Business,\n[4:59] FIDO2 security keys, as well as mobile phones with the Authenticator app, along with other options that go beyond basic authentication using just passwords.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure managed identity authentication Entra ID for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://medium.com/@compileandconquer/azure-managed-identity-with-microsoft-entra-id-how-it-actually-works-f633164eb785",
+   "url_canonical": "https://medium.com/@compileandconquer/azure-managed-identity-with-microsoft-entra-id-how-it-actually-works-f633164eb785",
+   "title": "Medium",
+   "snippet": "### What Managed Identity actually is\n\nHere is the part that surprises many people: Managed Identity is not a new authentication system. There is no separate identity platform. When you enable it, Azure creates a normal service principal in your Entra ID tenant, You can see it under Enterprise Applications by filtering for \u201cManaged Identities.\u201d\n\nThe difference is who owns the credential. [...] So the accurate one-line description is:\n\n> Managed Identity = a normal Entra ID service principal, with its credential lifecycle fully owned by the Azure platform instead of by you.\n\nEntra ID still does what it always did \u2014 it remains the identity authority, the token issuer, and the thing every Azure service trusts. You are not bypassing Entra ID. You are simply no longer doing Entra ID\u2019s housekeeping by hand.\n\nHow a secretless app proves who it is [...] No password. No certificate. Nothing else.\n\nAnd that is okay, because Azure runs the hypervisor, the App Service worker, or the container host. The platform already knows exactly which resource made the request and which managed identity belongs to it. IMDS then authenticates to Entra ID using the platform-held certificate, and Entra ID issues a short-lived JWT access token for the target service. Your app sends that token as a bearer token and calls Key Vault.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Azure managed identity authentication Entra ID for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32130077,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 48, score 0.321"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://laurakokkarinen.com/authenticate-to-entra-id-protected-apis-with-managed-identity-no-key-vault-required",
+   "url_canonical": "https://laurakokkarinen.com/authenticate-to-entra-id-protected-apis-with-managed-identity-no-key-vault-required",
+   "title": "Authenticate to Entra ID Protected APIs with Managed Identity\u2014No Key Vault Required",
+   "snippet": "A managed identity allows an Azure-hosted app to access other Entra ID protected services without having to specify explicit credentials for authentication. When you enable the managed identity for your app, a service principal gets created for your application in Entra ID. You can then grant that principal varying levels of permissions to the Azure resources and APIs used by your application. When we do not need to use and store separate credentials, it automatically improves the security of [...] Calling an API in Azure Logic Apps with the HTTP action by using a managed identity is super easy. You first add either a system-assigned or a user-assigned managed identity for your app \u2014 just like you would for any other Azure resource. Then, while configuring the HTTP action, you select Managed Identity as the authentication type and select the identity from the dropdown. The only thing that requires a bit of typing regarding authentication is the Audience which is the URL of the API you [...] Here I have a couple of examples for you on how to use a managed identity for authentication in your solution. First, we have a .NET solution, and then I\u2019ll show you how we can easily call an API in an Azure Logic App, and authenticate to the API with the logic app\u2019s managed identity.\n\n### .NET\n\nAs the first thing, install the Azure.Identity NuGet package to your project, and specify a matching using statement in your code file: `using Azure.Identity;`",
+   "domain": "laurakokkarinen.com",
+   "source": "web_search",
+   "query": "Azure managed identity authentication Entra ID for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.35307175,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://learn.microsoft.com/en-us/entra/architecture/service-accounts-managed-identities",
+   "url_canonical": "https://learn.microsoft.com/en-us/entra/architecture/service-accounts-managed-identities",
+   "title": "Securing managed identities in Microsoft Entra ID - Microsoft Entra | Microsoft Learn",
+   "snippet": "With managed identities, the source system obtains a token from Microsoft Entra ID without owner credential management. Azure manages the credentials. Tokens obtained by the source system are presented to the target system for authentication.\n\nThe target system authenticates and authorizes the source system to allow access. If the target service supports Microsoft Entra authentication, it accepts an access token issued by Microsoft Entra ID. [...] With managed identities, credentials are fully managed, rotated, and protected by Azure. Identities are provided and deleted with Azure resources. Managed identities enable Azure resources to communicate with services that support Microsoft Entra authentication.\n No one, including those assigned privileged roles, have access to the credentials, which can't be accidentally leaked by being included in code.\n\n## Using managed identities [...] # Securing managed identities in Microsoft Entra ID\n\nIn this article, learn about managing secrets and credentials to secure communication between services. Managed identities provide an automatically managed identity in Microsoft Entra ID. Applications use managed identities to connect to resources that support Microsoft Entra authentication, and to obtain Microsoft Entra tokens, without credentials management.\n\n## Benefits of managed identities\n\nBenefits of using managed identities:",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure managed identity authentication Entra ID for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2024-05-07T00:00:00+00:00",
+   "word_count": 792,
+   "rerank_score": 0.52173984,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Benefits of managed identities",
+    "Using managed identities",
+    "Authentication and authorization",
+    "System-assigned and user-assigned managed identities",
+    "Find managed identity service principals in Microsoft Entra ID",
+    "The Azure portal",
+    "Microsoft Graph",
+    "Assess managed identity security",
+    "Move to managed identities",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. In this article, learn about managing secrets and credentials to secure communication between services. Managed identities provide an automatically managed identity in Microsoft Entra ID. Applications use managed identities to connect to resources that support Microsoft Entra authentication, and to obtain Microsoft Entra tokens, without credentials management. Benefits of managed identities Benefits of using managed identities: - With managed identities, credentials are fully managed, rotated, and protected by Azure. Identities are provided and deleted with Azure resources. Managed identities enable Azure resources to communicate with services that support Microsoft Entra authentication. - No one, including those assigned privileged roles, have access to the credentials, which can't be accidentally leaked by being included in code. Using managed identities Managed identities are best for communications among services that support Microsoft Entra authentication. A source system requests access to a target service. Any Azure resource can be a source system. For example, an Azure virtual machine (VM), Azure Function instance, and Azure App Services instances support managed identities. Learn more in the video, What can a managed identity be used for? Authentication and authorization With managed identities, the source system obtains a token from Microsoft Entra ID without owner credential management. Azure manages the credentials. Tokens obtained by the source system are presented to the target system for authentication. The target system authenticates and authorizes the source"
+  },
+  {
+   "index": 14,
+   "url": "https://blog.sonnes.cloud/entra-id-managed-identity-permission-manager-a-community-driven-recap",
+   "url_canonical": "https://blog.sonnes.cloud/entra-id-managed-identity-permission-manager-a-community-driven-recap",
+   "title": "Entra ID \u2013 Managed Identity Permission Manager: A Community-Driven Recap \u00b7 Michael Morten Sonne | Microsoft MVP",
+   "snippet": "- Tied to a single Azure resource (e.g., Virtual Machine, Function App or Logic App).\n- Automatically deleted when the resource is removed.\n- Used to authenticate securely with services like\n  \n  Key Vault, Storage, or Microsoft Graph.\n\n\ud83d\udc64 User-Assigned Managed Identity\n\n- A standalone identity that can be assigned to\n  \n  multiple Azure resources.\n- Managed\n  \n  separately from resources, making it reusable.\n- Ideal for\n  \n  scenarios requiring shared identity across multiple resources. [...] ## Key Benefits of Managed Identities #\n\n- No credential management \u2013 Azure automatically handles identity lifecycle \ud83d\udd12\n- Secure authentication \u2013 Uses OAuth 2.0 tokens instead of passwords \ud83d\udd10\n- RBAC-based access control \u2013 Assign roles for controlled permissions \ud83d\udeaa\n\n## Common Use Cases # [...] A Managed Identity in Entra ID (formerly Azure Active Directory) is a system-managed identity that allows secure authentication and access to Azure services - without requiring administrators to handle credentials like certificates or secrets \ud83d\ude09\ud83d\udcaa\n\n## Types of Managed Identities #\n\n\ud83d\udda5\ufe0f System-Assigned Managed Identity",
+   "domain": "blog.sonnes.cloud",
+   "source": "web_search",
+   "query": "Azure managed identity authentication Entra ID for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.31694034,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 48, score 0.317"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
+   "title": "Managed identities for Azure resources - Managed identities for Azure resources | Microsoft Learn",
+   "snippet": "The following video shows how you can use managed identities:\n\nHere are some of the benefits of using managed identities:\n\n- You don't need to manage credentials. Credentials aren\u2019t even accessible to you.\n- You can use managed identities to authenticate to any resource that supports Microsoft Entra authentication, including your own applications.\n- Managed identities can be used at no extra cost.\n\n## Managed identity types\n\nThere are two types of managed identities: [...] A workload acting in the capacity of Entra ID application can be hosted on any Azure compute which has a managed identity. The workload uses the managed identity to acquire a token to be exchanged for an Entra ID Application token, via workload identity federation. This feature is also referred to as managed identity as FIC (Federated Identity Credentials). For more information, see configure an application to trust a managed identity.\n\n## Azure services that support managed identities [...] Service code running on your Azure compute resource uses either the Microsoft Authentication Library (MSAL) or Azure.Identity SDK to retrieve a managed identity token from Entra ID backed by the managed identity. This token acquisition doesn't require any secrets and is automatically authenticated based on the environment where the code runs. As long as the managed identity is authorized, the service code can access downstream dependencies that support Entra ID authentication.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure managed identity authentication Entra ID for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2025-08-19T00:00:00+00:00",
+   "word_count": 1351,
+   "rerank_score": 0.4233394,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.577; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "What are managed identities?",
+    "Managed identity types",
+    "Differences between system-assigned and user-assigned managed identities",
+    "Use managed identities for Azure resources",
+    "Use managed identity directly",
+    "Use managed identity as a Federated Identity Credential (FIC) on an Entra ID app",
+    "Azure services that support managed identities"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. A common challenge for developers is the management of secrets, credentials, certificates, and keys used to secure communication between services. Manual handling of secrets and certificates are a known source of security issues and outages. Managed identities eliminate the need for developers to manage these credentials. Applications can use managed identities to obtain Microsoft Entra tokens without having to manage any credentials. What are managed identities? At a high level, there are two types of identities: human and machine/non-human identities. Machine / non-human identities consist of device and workload identities. In Microsoft Entra, workload identities are applications, service principals, and managed identities. A managed identity is an identity that can be assigned to an Azure compute resource (Azure Virtual Machine, Azure Virtual Machine Scale Set, Service Fabric Cluster, Azure Kubernetes cluster) or any App hosting platform supported by Azure. Once a managed identity is assigned on the compute resource, it can be authorized, directly or indirectly, to access downstream dependency resources, such as a storage account, SQL database, Cosmos DB, and so on. Managed identity replaces secrets such as access keys or passwords. In addition, managed identities can replace certificates or other forms of authentication for service-to-service dependencies. The following video shows how you can use managed identities: Here are some of the benefits of using managed identities: - You don't need to manage"
+  },
+  {
+   "index": 16,
+   "url": "https://www.apps4rent.com/blog/azure-managed-identity-vs-service-principal",
+   "url_canonical": "https://apps4rent.com/blog/azure-managed-identity-vs-service-principal",
+   "title": "Azure Managed Identity vs Service Principal | Apps4Rent",
+   "snippet": "Here is the detail that reframes everything else in this article: a managed identity is not an alternative to a service principal. It is a service principal, specifically, a special type that Azure creates and manages automatically in Microsoft Entra ID on your behalf. When you enable a managed identity on an Azure resource, Azure creates a service principal of a special type behind the scenes. You never see the credential, never rotate it, and never store it, but structurally, what\u2019s [...] A service principal is the identity in Microsoft Entra ID that represents a non-human entity, an application, workload, tool, or automation, so it can authenticate and access Azure resources. It\u2019s created in each tenant where the application is used and references a globally unique application object. Unlike a managed identity, its lifecycle is not tied to any specific Azure resource: you create it, assign it permissions, and configure the application to authenticate with it. [...] 1. ### Is a managed identity a type of service principal?\n   \n   Yes. A managed identity is a special type of service principal that Azure creates and manages automatically in Microsoft Entra ID. Enabling a managed identity on a resource creates this special service principal behind the scenes, so the underlying identity model is the same; what differs is that Azure handles the credential lifecycle for you instead of your team managing it manually.",
+   "domain": "apps4rent.com",
+   "source": "web_search",
+   "query": "Azure managed identity authentication Entra ID for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26300195,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 48, score 0.263"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id",
+   "url_canonical": "https://microsoft.com/en-us/security/business/identity-access/microsoft-entra-id",
+   "title": "Microsoft Entra ID (Formerly Azure AD) | Microsoft Security",
+   "snippet": "manage workforce access to apps, data, and resources. Microsoft Entra ID P1 includes core IAM capabilities such as single sign-on, multi-factor authentication, and Conditional Access. Microsoft Entra ID P2 includes everything in P1, plus advanced capabilities such as Microsoft Entra ID Protection, Microsoft Entra Privileged Identity Management (PIM), and identity governance features like access reviews. [...] - Microsoft Entra ID gives each person one secure identity to sign in to all their apps\u2014cloud and on-premises\u2014with single sign-on (SSO). Admins manage access from one place: connect thousands of SaaS apps, automate joiner-mover-leaver access with Microsoft Entra ID Governance, and enforce Conditional Access policies so every sign-in meets your security requirements. Access reviews keep permissions current as roles change. [...] Microsoft Entra Suite is a unified identity and network access solution for securing access for your workforce. Microsoft Entra ID P1 or P2 is a prerequisite for Microsoft Entra Suite. Microsoft Entra ID P1 includes core identity and access management capabilities such as single sign-on, multi-factor authentication, and Conditional Access. Microsoft Entra ID P2 includes everything in P1, plus advanced identity protection and risk detection, risk-based access controls, privileged identity",
+   "domain": "microsoft.com",
+   "source": "web_search",
+   "query": "Azure managed identity authentication Entra ID for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28139126,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 48, score 0.281"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra",
+   "url_canonical": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra",
+   "title": "What is Microsoft Entra? - Microsoft Entra | Microsoft Learn",
+   "snippet": "If you're a Microsoft 365, Azure, or Dynamics CRM Online subscriber, you're already using Microsoft Entra ID \u2014 every tenant is automatically a Microsoft Entra tenant. You can start managing access to your integrated cloud apps right away.\n\n#### Microsoft Entra Domain Services\n\nMicrosoft Entra Domain Services provides managed domain services like group policy, LDAP, and Kerberos/NTLM authentication. It's designed for legacy applications in the cloud that can't use modern authentication methods. [...] Microsoft Entra ID is the foundational product of Microsoft Entra. It's a cloud-based identity and access management service that provides authentication, policy enforcement, and protection for users, devices, apps, and resources. Every new Microsoft Entra directory includes an initial domain name, like `contoso.onmicrosoft.com`. You can also add your organization's custom domain names. [...] ## Next steps\n\n- Microsoft Entra licensing \u2014 Detailed licensing information for all Microsoft Entra products.\n- Identity and access fundamentals \u2014 Understand core identity concepts.\n- Sign up for a free 30-day Microsoft Entra ID P1 or P2 trial.\n- Compare Active Directory and Microsoft Entra ID.\n- Get started with Microsoft Entra ID for developers.\n- Find definitions in the Microsoft identity platform glossary.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure managed identity authentication Entra ID for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2773731,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 48, score 0.277"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://www.youtube.com/watch?v=X-TJ26KfNNY",
+   "url_canonical": "https://youtube.com/watch?v=X-TJ26KfNNY",
+   "title": "Secure Your Apps with Entra ID Managed Identity \u2013 No More Secrets!",
+   "snippet": "Learn the basics of deploying and running a secretless app on Azure. We will create a secretless app with Azure SDK with Entra ID Managed",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure managed identity authentication Entra ID for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://azure.github.io/AI-in-Production-Guide/chapters/chapter_15_continuing_voyage_monitoring_maintenance",
+   "url_canonical": "https://azure.github.io/AI-in-Production-Guide/chapters/chapter_15_continuing_voyage_monitoring_maintenance",
+   "title": "Chapter 15 - Monitoring and Maintenance | AI in Production Guide",
+   "snippet": "- Configure diagnostic settings: You can configure Azure Monitor to generate data in activity logs, resource logs, virtual machine logs, and platform metrics. Platform metrics and the Azure Monitor activity log are collected and stored automatically. This data can be routed to other locations by using a diagnostic setting. Azure Monitor resource logs aren\u2019t collected and stored until you create a diagnostic setting and then route the logs to one or more locations. When you create a diagnostic [...] The Monitor Azure AI Services course will teach you the significance of monitoring Azure AI Services. This is crucial for tracking utilization, identifying trends, and detecting and troubleshooting issues. Upon completion of this module, you will have the ability to monitor Azure AI Services costs, create alerts, view metrics, and manage diagnostic logging. Metrics for the resource type Microsoft.CognitiveServices/accounts are comprehensively listed and can be accessed via the following link: [...] Additionally, the Azure OpenAI Insights article provides a downloadable Azure Monitor workbook. This workbook, combined with Azure OpenAI\u2019s comprehensive metrics and diagnostic logs, can be a powerful tool for scaling and monitoring your AI initiatives.",
+   "domain": "azure.github.io",
+   "source": "web_search",
+   "query": "Azure Monitor diagnostic logs AI services for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 2309,
+   "rerank_score": 0.45536873,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Chapter 15: Continuing the Voyage: Monitoring and Maintenance",
+    "Monitor Azure AI and Machine Learning services",
+    "Azure OpenAI",
+    "Azure AI search",
+    "Azure Machine Learning",
+    "Azure Machine Learning Studio",
+    "Key Takeaways and Actionable Strategies for AI Monitoring in Azure"
+   ],
+   "excerpt": "Chapter 15: Continuing the Voyage: Monitoring and Maintenance The effective use of AI Services services is not only just about implementation, it\u2019s also about continuous monitoring and maintenance. The importance of monitoring and maintenance in Azure AI services cannot be overstated. It ensures the smooth operation of AI applications, helps in identifying and rectifying issues promptly, and aids in optimizing performance over time. Moreover, it provides valuable insights into the system\u2019s behavior, which can be used to make informed decisions and strategic improvements. Here are some key elements of AI monitoring: - Model Performance Monitoring: This involves tracking the performance of AI models to ensure they continuously deliver reliable and accurate results. Metrics such as precision and accuracy are commonly used to assess model performance. Continuous monitoring of these metrics allows engineers to detect shifts in model behavior, identify potential performance degradation or drift, and take necessary corrective measures to maintain model accuracy. We covered performance in chapter 7. - Resource Consumption Monitoring: AI applications can be resource-intensive, requiring substantial CPU and GPU usage, memory, and storage. Monitoring these resources ensures that AI systems have sufficient capacity to efficiently manage workloads without performance bottlenecks or system outages. Depending on the deployment platform, various tools can be used. - API Usage Monitoring: AI models are usually accessed via APIs (Application Programming Interfaces). Monitoring API usage involves tracking metrics such as request rates, response times, and throughput. This allows engineers to detect unusual patterns, like sudden surges in API calls, which could"
+  },
+  {
+   "index": 21,
+   "url": "https://www.azadvertizer.net/azpolicyadvertizer/1b4d1c4e-934c-4703-944c-27c82c06bebb.html",
+   "url_canonical": "https://azadvertizer.net/azpolicyadvertizer/1b4d1c4e-934c-4703-944c-27c82c06bebb.html",
+   "title": "Diagnostic logs in Azure AI services resources should be enabled - 1b4d1c4e-934c-4703-944c-27c82c06bebb Azure Policy",
+   "snippet": "Learn\n\nDescriptionEnable logs for Azure AI services resources. This enables you to recreate activity trails for investigation purposes, when a security incident occurs or your network is compromised\n\nCloud environmentsAzureCloud = true\n\nAzureUSGovernment = true\n\nAzureChinaCloud = unknown\n\nAvailable in AzUSGovThe Policy is available in AzureUSGovernment cloud. Version: '1.\\.\\'\n\nAssessment(s) Assessments count: 1 \n\nModeIndexed\n\nTypeBuiltIn\n\nPreviewFalse\n\nDeprecatedFalse [...] to a database. The content of resource logs varies by the Azure service and resource type. - Azure activity log: Logging of operations on each Azure resource at the subscription layer, from the outside (the management plane). You can use the Activity Log to determine the what, who, and when for any write operations (PUT, POST, DELETE) taken on the resources in your subscription. There is a single Activity log for each Azure subscription. - Microsoft Entra logs: Logs of the history of sign-in [...] as logs for Azure resources, operating systems and applications inside in your VMs and other log types. Be mindful about different type of logs for security, audit, and other operation logs at the management/control plane and data plane tiers. There are three types of the logs available at the Azure platform: - Azure resource log: Logging of operations that are performed within an Azure resource (the data plane). For example, getting a secret from a key vault or making a request to a database.",
+   "domain": "azadvertizer.net",
+   "source": "web_search",
+   "query": "Azure Monitor diagnostic logs AI services for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2024-03-11T00:00:00+00:00",
+   "word_count": 1830,
+   "rerank_score": 0.6188962,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "| Microsoft reference | Azure Portal Learn | | Display name | Diagnostic logs in Azure AI services resources should be enabled | | Id | 1b4d1c4e-934c-4703-944c-27c82c06bebb | | Version | 1.0.0 Details on versioning | | Versioning | Versions supported for Versioning: 1 1.0.0 Built-in Versioning [Preview] | | Category | Azure Ai Services Learn | | Description | Enable logs for Azure AI services resources. This enables you to recreate activity trails for investigation purposes, when a security incident occurs or your network is compromised | | Cloud environments | AzureCloud = true AzureUSGovernment = true AzureChinaCloud = unknown | | Available in AzUSGov | The Policy is available in AzureUSGovernment cloud. Version: '1.*.*' | | Assessment(s) | Assessments count: 1 | | Mode | Indexed | | Type | BuiltIn | | Preview | False | | Deprecated | False | | Compare | Compare this Policy with another\u2026 | | Effect | Default AuditIfNotExists Allowed AuditIfNotExists, Disabled | | Mermaid flowchart | | | RBAC role(s) | none | | Rule aliases | THEN-ExistenceCondition (1) | | Rule resource types | IF (2) THEN-Details (1) | | Compliance | The following 14 compliance controls are associated with this Policy definition 'Diagnostic logs in Azure AI services resources should be enabled' (1b4d1c4e-934c-4703-944c-27c82c06bebb) | | Initiatives usage | | | History | | | JSON compare | n/a | | JSON | | | Assessment Id | dea5192e-1bb3-101b-b70c-4646546f5e1e | | DisplayName | Diagnostic logs in Microsoft Foundry resources"
+  },
+  {
+   "index": 22,
+   "url": "https://www.youtube.com/watch?v=QJloekntNls",
+   "url_canonical": "https://youtube.com/watch?v=QJloekntNls",
+   "title": "Smarter Troubleshooting in Azure Monitor with AI-powered Investigations",
+   "snippet": "# Smarter Troubleshooting in Azure Monitor with AI-powered Investigations\n\nExplore how Azure Monitor is making troubleshooting smarter with AI-powered investigation. Learn how it identifies root causes and guides you through relevant metrics and logs. This feature is perfect for cloud operators, SREs, and product owners looking to troubleshoot faster and smarter. Learn more: \n\n#Microsoft #MicrosoftAzure #Monitoring [...] data from various sources and streamlines the investigation process. The investigation produced several findings, and Joe decides to look into them. Within each finding, Joe can view a comprehensive AI generated summary of what went wrong, why it happened, and how to fix it. Joe reviews the information and the actionable insights provided. She follows the suggested steps to click the Performance diagnostic link. Then she identifies the process causing the high CPU, terminates the process, [...] diagnostic data based on abnormal telemetry from Azure Support Best Practices. Azure Monitor investigation offers smart scoping for application insights resources. It automatically drills down from the application layer to the infrastructure. In this case, we automatically identify possible suspected resources by examining failed dependencies and application insights and run analysis on them as well.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure Monitor diagnostic logs AI services for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://medium.com/@amareswer/real-time-ai-log-monitoring-on-azure-fcd64cf6deb9",
+   "url_canonical": "https://medium.com/@amareswer/real-time-ai-log-monitoring-on-azure-fcd64cf6deb9",
+   "title": "Medium",
+   "snippet": "# Real-Time AI Log Monitoring on Azure\n\nIn today\u2019s cloud-native world, logs generate terabytes of data daily \u2014 but most teams are drowning in noise, not insights. What if you could deploy an autonomous AI agent that watches your Azure logs 24/7, detects real issues, explains what\u2019s happening in plain English, and even suggests fixes?\n\nGood news: You can \u2014 and without managing a single server. [...] }],\n\"potentialAction\": [{\n\"@type\": \"OpenUri\",\n\"name\": \"View Logs in Azure Portal\",\n\"targets\": [{\"os\": \"default\", \"uri\": \"\n}]\n} requests.post(webhook_url, json=card, timeout=10)\ndef log_ai_decision(insight: dict):\n# Optional: Send structured log to Application Insights or Log Analytics\n# For simplicity, we log to Function's built-in logging (appears in Monitor tab)\nlogging.info(f\"AI_DECISION: {json.dumps(insight)}\")\n``` [...] ## \ud83d\udd27 Step 1: Enable Log Streaming to Event Hubs\n\nFirst, configure your Azure resources to send logs to Log Analytics, then forward only ERROR/WARN logs to Event Hubs.\n\n> \ud83d\udca1 Best Practice: Never send all logs to AI \u2014 filter early to save cost and latency.\n\n## Azure CLI (Example for App Service):",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Azure Monitor diagnostic logs AI services for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.16906294,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 48, score 0.169"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/diagnostic-logging",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/diagnostic-logging",
+   "title": "Enable diagnostic logging - Foundry Tools | Microsoft Learn",
+   "snippet": "Note\n\n Other configuration options are available. To learn more, see Collect and consume log data from your Azure resources.\n \"Trace\" in diagnostic logging is only available for Custom question answering.\n\n## Enable diagnostic log collection\n\nStart by enabling diagnostic logging using the Azure portal.\n\nNote\n\nTo enable this feature using PowerShell or the Azure CLI, use the instructions provided in Collect and consume log data from your Azure resources. [...] ## Next steps\n\n To understand how to enable logging and the metrics and log categories that are supported by the various Azure services, read the Overview of metrics in Microsoft Azure and the Overview of Azure Diagnostic Logs.\n Read these articles to learn about event hubs:\n  + What is Azure Event Hubs?\n  + Get started with Event Hubs\n Read Understand log searches in Azure Monitor logs.\n\n## Feedback\n\nWas this page helpful?\n\nNo \n\nNeed help with this topic? [...] ### Sample queries\n\nHere are a few basic Kusto queries you can use to explore your log data.\n\nRun this query for all diagnostic logs from Foundry Tools for a specified time period:\n\n```\nAzureDiagnostics | where ResourceProvider == \"MICROSOFT.COGNITIVESERVICES\" \n```\n\nRun this query to see the 10 most recent logs:\n\n```\nAzureDiagnostics | where ResourceProvider == \"MICROSOFT.COGNITIVESERVICES\" | take 10 \n```\n\nRun this query to group operations by Resource:",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Monitor diagnostic logs AI services for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15537329,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 48, score 0.155"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://logz.io/blog/azure-monitoring-guide",
+   "url_canonical": "https://logz.io/blog/azure-monitoring-guide",
+   "title": "The Complete Guide to Azure Monitoring | Logz.io",
+   "snippet": "These logs allow users to monitor who did what and when for any write operations (PUT, POST, DELETE) executed for Azure resources in a specific Azure subscription and to understand the status of the operation and other relevant properties.\n\n#### Azure Diagnostic Logs/Metrics\n\nAzure diagnostic logs provide users with insight into the operation of a specific Azure resource and can contain both logs and metrics. Diagnostic logs will differ in format and content from one another. [...] Simply put, Azure Monitor is an Azure-native, all-in-one, logging and monitoring solution for Azure environments.\n\nAs an Azure service, Azure Monitor offers scalability, high availability, and security. From a functionality perspective, Azure Monitor provides built-in support for Azure resources, alerts, APIs for 3rd party integrations and advanced analytics capabilities powered by machine learning. [...] Starting with tenant-related data such as Azure Active Directory audit logs, through Azure Subscription data such as Activity Logs, diagnostic logs from various Azure resources, and application and operating system level data \u2014 all of this data provides Azure users with a comprehensive view of their environment, allowing them to monitor production performance and troubleshoot issues should they occur.\n\ntroubleshoot\n\nDiagram 2: Azure multi-tiered monitoring\n\n### Azure monitoring data",
+   "domain": "logz.io",
+   "source": "web_search",
+   "query": "Azure Monitor diagnostic logs AI services for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2447062,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 48, score 0.245"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://azure.microsoft.com/en-us/blog/azure-analysis-services-integration-with-azure-diagnostic-logs",
+   "url_canonical": "https://azure.microsoft.com/en-us/blog/azure-analysis-services-integration-with-azure-diagnostic-logs",
+   "title": "Azure Analysis Services integration with Azure Diagnostic Logs | Microsoft Azure Blog",
+   "snippet": "## Set up diagnostic logging\n\nTo set it up, select the \u201cDiagnostic logs\u201d blade for an Azure Analysis Services server in the Azure portal. Then click the add diagnostic setting link.\n\nThe diagnostic settings blade is displayed.\n\nHere you can define up to 3 targets for diagnostic logs. [...] We are pleased to announce that Azure Analysis Services is integrated with Azure Monitor Resource Diagnostic Logs. Diagnostic logging is a key feature for IT owned BI implementations. We have taken steps to ensure you can confidently run diagnostic logging on production Azure Analysis Services servers without a performance penalty.\n\nVarious scenarios are supported, including the following: [...] Metrics and server events are integrated with xEvents in Log Analytics for side-by-side analysis. Log Analytics can also be configured to receive events from a range of other Azure services providing a holistic view of diagnostic logging data across customer architectures. Adding the diagnostic setting can be done from PowerShell using the Set-AzureRmDiagnosticSetting cmdlet.\n\n## Consume diagnostic logs in Log Analytics",
+   "domain": "azure.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Monitor diagnostic logs AI services for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.14202973,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 48, score 0.142"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://www.reddit.com/r/AZURE/comments/1d85xh1/app_insights_vs_diagnostic_settings",
+   "url_canonical": "https://reddit.com/r/AZURE/comments/1d85xh1/app_insights_vs_diagnostic_settings",
+   "title": "App insights vs Diagnostic settings : r/AZURE - Reddit",
+   "snippet": "You can configure diag settings to send data to the same log analytics workspace as AI uses. But usually it does not use this data out of the",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "Azure Monitor diagnostic logs AI services for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.13717403,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 48, score 0.137"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/diagnostic-settings",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/diagnostic-settings",
+   "title": "Diagnostic Settings in Azure Monitor - Azure Monitor | Microsoft Learn",
+   "snippet": "You can use diagnostic settings in Azure Monitor to collect resource logs and to send platform metrics and the activity log to various destinations. Create a separate diagnostic setting for each resource that you want to collect data from. Each setting defines the data from the resource to collect and the destinations to send that data to. This article describes the details of diagnostic settings, including how to create them and the destinations available for sending data. [...] - Collect only the log categories that you need for each service.\n- Skip collecting platform metrics unless you need metric data in the workspace for complex analysis by using log queries. Azure Monitor collects platform metrics automatically and makes them available in metrics explorer without a diagnostic setting.\n- Use transformations to filter data for supported tables in a Log Analytics workspace. Diagnostic settings don't allow granular filtering within a selected category. [...] | Data source | Description |\n---|\n| Platform metrics | Automatically collected without configuration. Use a diagnostic setting to send platform metrics to other destinations. |\n| Activity log | Automatically collected without configuration. Use a diagnostic setting to send activity log entries to other destinations. |\n| Resource logs | Aren't collected by default. Create a diagnostic setting to collect resource logs. |",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Monitor diagnostic logs AI services for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.16939245,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 48, score 0.169"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azurediagnostics",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azurediagnostics",
+   "title": "Azure Monitor Logs reference - AzureDiagnostics - Azure Monitor | Microsoft Learn",
+   "snippet": "## Resources using Azure Diagnostics mode\n\nThe following services use Azure diagnostics mode for their resource logs and send data to the Azure Diagnostics table. See Azure resource logs for details on this configuration.\n\nNote\n\nAll other resources send data to resource-specific tables. [...] ### Azure Diagnostics mode or resource-specific mode\n\nThe following services use either Azure diagnostics mode or resource-specific mode for their resource logs depending on the diagnostics settings configuration. When using resource-specific mode, these resources don't send data to the AzureDiagnostics table. See Azure resource logs for details on this configuration. [...] Note\n\nAccess to this page requires authorization. You can try signing in or changing directories.\n\nAccess to this page requires authorization. You can try changing directories.\n\nStores resource logs for Azure services that use Azure Diagnostics mode. Resource logs describe the internal operation of Azure resources.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Monitor diagnostic logs AI services for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21026355,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 48, score 0.210"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/ai-security-best-practices",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/security/fundamentals/ai-security-best-practices",
+   "title": "Azure AI security best practices | Microsoft Learn",
+   "snippet": "Monitor usage with diagnostic logs. Enable diagnostic logging to track API requests, token usage, content filtering results, and errors. Send logs to Azure Monitor for analysis and alerting. For more information, see Monitor Azure OpenAI. [...] Implement responsible AI controls. Follow Microsoft's responsible AI principles for fairness, transparency, privacy, and accountability. For more information, see Microsoft Responsible AI Standard.\n Maintain audit trails. Enable auditing for AI services: Microsoft Purview Audit captures Copilot interactions, Azure Monitor tracks Azure AI service usage, and Defender for Cloud Apps monitors SaaS AI activity. For more information, see Audit log activities.\n\n## Next steps [...] Monitor for risky AI usage patterns. Use Microsoft Purview Insider Risk Management with the Risky AI usage policy template to detect and investigate risk activities related to AI. For more information, see Insider risk management policy templates.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure AI service monitoring best practices checklist for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": "2026-08-24T00:00:00+00:00",
+   "word_count": 1293,
+   "rerank_score": 0.46832922,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.590; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Enable visibility into AI workloads and usage",
+    "Secure Azure OpenAI Service deployments",
+    "Secure Azure AI Foundry and Azure Machine Learning",
+    "Implement AI-specific threat protection",
+    "Protect sensitive data in AI interactions",
+    "Govern AI for compliance",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. This article provides best practices for securing artificial intelligence (AI) workloads specifically in Azure. As organizations adopt AI capabilities at an unprecedented rate, security teams must proactively gain visibility into AI usage and implement appropriate controls to mitigate risks. This article focuses on Azure-specific AI security considerations. For comprehensive, platform-agnostic AI security guidance, including organizational strategy, governance frameworks, and the full AI security lifecycle, see Security for AI in the Microsoft Security documentation. This article is a companion to the AI shared responsibility model and the AI agent shared responsibility model, which explain the division of security responsibilities between you and Microsoft for AI workloads and autonomous agents. For prescriptive security controls with Azure Policy enforcement, see Microsoft Cloud Security Benchmark v2 - Artificial Intelligence Security. Enable visibility into AI workloads and usage Before you can secure AI workloads, you need visibility into what AI applications are being used and built in your organization. - Use Microsoft Defender for Cloud to discover AI workloads in your Azure environment. The Defender Cloud Security Posture Management (CSPM) plan provides AI security posture management capabilities, including discovering the generative AI Bill of Materials (AI BOM), built-in security recommendations, and attack path analysis. For more information, see AI security posture management with Defender for Cloud. - Use Microsoft Defender for Cloud Apps to discover SaaS AI applications. The"
+  },
+  {
+   "index": 31,
+   "url": "https://github.com/microsoft/AIAgentsforITOps/blob/main/workshop/path1/05-monitoring.md",
+   "url_canonical": "https://github.com/microsoft/AIAgentsforITOps/blob/main/workshop/path1/05-monitoring.md",
+   "title": "AIAgentsforITOps/workshop/path1/05-monitoring.md at main \u00b7 microsoft/AIAgentsforITOps \u00b7 GitHub",
+   "snippet": "What we're collecting:\n\n- AllLogs category group: All available logs including OperationLogs (search queries, indexing operations, API calls)\n- AllMetrics: Query latency, throttling, storage usage\n\nNow let's view AI service metrics in the Azure Portal.\n\n1. Open Azure Portal \u2192 Navigate to your Resource Group\n2. Find your Microsoft Foundry account (for example, `agntwrk-foundry-dev`)\n3. Click \"Metrics\" in the left menu (under Monitoring section)\n\nCreate a metric chart: [...] <!--THE END-->\n\n- Store sensitive data in logs without proper controls\n- Ignore error spikes (they often indicate configuration or quota issues)\n- Forget about cost implications of logging (RequestResponse logs can be verbose)\n- Overlook dependency failures (Foundry/Search downtime affects your agent) [...] Configure monitoring for Microsoft Foundry and Azure AI Search, then observe real-time telemetry from the custom AKS agent using Application Insights Live Metrics.\n\nTime: 20-25 minutes  \nDifficulty: Intermediate\n\n- Configure diagnostic settings for Microsoft Foundry and Azure AI Search\n- Query AI service metrics using Azure Monitor\n- Observe real-time agent telemetry with Application Insights Live Metrics\n- Understand what metrics are important for AI agent management",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "Azure AI service monitoring best practices checklist for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.1670151,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 48, score 0.167"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/best-practices-visualize",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/best-practices-visualize",
+   "title": "Azure Monitor best practices - Analysis and visualizations - Azure Monitor | Microsoft Learn",
+   "snippet": "use open-source or other external data sources\n audit usage logs\n use private networking\n use managed identity authentication or service principal methods\n\nAzure Managed Grafana is the correct choice.\n\nFor an overview of each choice, see Visualize with Grafana. [...] Azure workbooks provide a flexible canvas for data analysis and the creation of rich visual reports. You can use workbooks to tap into the most complete set of data sources from across Azure and combine them into unified interactive experiences. They're especially useful to prepare end-to-end monitoring views across multiple Azure resources. Insights, such as Container insights and VM insights, use prebuilt workbooks to present you with critical health and performance information for a [...] Dashboards with Grafana (Preview) is available in the Azure portal for no additional cost. This option supports Azure Monitor and Azure Managed Prometheus. It uses the current user authentication. Grafana OSS features are included. If you are only using data sources provided by Azure, this is your best and easiest option.\n\nTo understand the workflow for Dashboards with Grafana, see Use Azure Monitor Dashboards with Grafana (Preview).\n\nHowever, if you want to:",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure AI service monitoring best practices checklist for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.13828741,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 48, score 0.138"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://www.logicmonitor.com/blog/best-practices-azure-environments-lm-envision",
+   "url_canonical": "https://logicmonitor.com/blog/best-practices-azure-environments-lm-envision",
+   "title": "12 Best Practices for Monitoring Azure Environments in LogicMonitor Envision - LogicMonitor",
+   "snippet": "- Enable automated discovery: Configure LM Envision to find all Azure resources using the Microsoft Azure API endpoint automatically. This way, new services get monitored as soon as they\u2019re provisioned. This ensures that the new services follow Azure monitoring best practices from day one.\n- Use resource groups: Match LM Envision\u2019s monitoring with your existing Azure resource groups. [...] ## Elevate Your Azure Monitoring Strategy\n\nSmart Azure monitoring is about keeping services healthy, users happy, and costs predictable.\n\nBy following our twelve Azure monitoring best practices with LM Envision, you\u2019ll:\n\n- Stay ahead of downtime\n- Cut noise\n- Reduce manual work\n- Strengthen security\n- Keep your cloud spend under control\n- Map everything back to real business services, not just raw infrastructure [...] | Phase 1: Foundation | Phase 2: Customization | Phase 3: Advanced Monitoring |\n---\n| Connect Azure to LM Envision using service principal authentication | Fine-tune performance metric collection for better performance monitoring | Set up Azure AD security monitoring |\n| Set up automated resource discovery | Create role-based dashboards | Implement dynamic thresholds |\n| Implement initial tagging strategy | Implement a multi-tier alerting strategy | Create composite metrics |",
+   "domain": "logicmonitor.com",
+   "source": "web_search",
+   "query": "Azure AI service monitoring best practices checklist for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.09603416,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 48, score 0.096"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://cloudlearn.io/blogs/azure-ai-services-beginners-guide",
+   "url_canonical": "https://cloudlearn.io/blogs/azure-ai-services-beginners-guide",
+   "title": "Azure AI Services Explained: A Beginner's Map to Vision, Speech, Language, and OpenAI | CloudLearn Blog",
+   "snippet": "Azure AI services are consumption-priced. You pay per transaction (per API call), and the rate varies by service and tier.\n\nMonitor Your Usage\n\nAI costs climb fast in production. Set Azure Budget alerts and check the pricing calculator before you deploy. A single Vision call costs fractions of a cent, but millions of images a month add up. Start on the free tiers to estimate real production cost.\n\nMost services have a free tier that is generous enough for learning and prototyping: [...] Hands-on LabIntermediate1 hourSecuring Azure AI Services: Best Practices ConfigurationSecure Azure AI Services with Private Endpoint Configuration and Network Isolation to prevent unauthorized public access and data leakage.cloudlearn.ioPractice hands-on\n\n## What to Learn Next\n\nOnce you have the individual services down, these are the natural next steps: [...] For the full picture, work through the Azure security best practices checklist alongside this section.\n\n## Hands-On Labs \u2014 Build With Azure AI Today\n\nThe fastest way to understand these services is to use them. Hands-on practice is what actually moves you from reading about cloud to doing it, so here are labs ordered by complexity.\n\nStart with Vision, the most visual and immediately rewarding service:",
+   "domain": "cloudlearn.io",
+   "source": "web_search",
+   "query": "Azure AI service monitoring best practices checklist for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-06-17T00:00:00+00:00",
+   "word_count": 1924,
+   "rerank_score": 0.41933936,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "The Five Pillars of Azure AI",
+    "Azure AI Vision",
+    "Azure AI Speech",
+    "Azure AI Language",
+    "Azure AI Decision (Content Safety)",
+    "Azure OpenAI Service",
+    "Service Comparison Table",
+    "Your Learning Path \u2014 Where to Start",
+    "Azure AI Foundry \u2014 Your Central Hub",
+    "Real-World Use Cases",
+    "Intelligent Document Processing",
+    "Customer Service Chatbot",
+    "Accessibility Tools",
+    "Content Moderation Pipeline",
+    "Meeting Intelligence",
+    "Pricing and Cost Management",
+    "Security Best Practices",
+    "Hands-On Labs \u2014 Build With Azure AI Today",
+    "What to Learn Next",
+    "Ready to Master Cloud Engineering?",
+    "Use Speech Synthesis Markup Language (SSML) to Improve Azure AI Speech Generation",
+    "Convert Text to Speech and Speech to Text with Azure AI Speech SDK in Python",
+    "Explore Azure AI Speech Capabilities in Azure AI Foundry"
+   ],
+   "excerpt": "Imagine walking into a massive hardware store for the first time. There are aisles for plumbing, electrical, gardening, and paint. You know you need to build something, but you are not sure which aisle to start in. That is exactly how most people feel when they first open the Azure AI Services catalog. There are dozens of services across several categories, and it is not obvious where to begin. This guide organizes the landscape, explains what each category does in plain language, and gives you a clear starting path with hands-on labs so you can start building with AI today. The Five Pillars of Azure AI Azure AI Services are organized into five main categories. Think of them as the five aisles in that hardware store. Each one solves a different type of AI problem. Azure AI Vision Vision services let your applications understand images and video. That covers recognizing objects, reading text from images (OCR), analyzing faces, and generating descriptions of what is in a picture. When to use it: you need to pull information out of images, build a document scanner, create an accessibility tool that describes photos, or analyze a video stream for monitoring. Real-world example: a logistics company reads package labels automatically with Vision, replacing manual data entry and cutting errors sharply. If you want to see it work, the image analysis lab is a good first touch. Azure AI Speech Speech services convert between spoken language and text. That includes speech-to-text transcription, text-to-speech synthesis, speech"
+  },
+  {
+   "index": 35,
+   "url": "https://logz.io/blog/azure-monitoring-guide",
+   "url_canonical": "https://logz.io/blog/azure-monitoring-guide",
+   "title": "The Complete Guide to Azure Monitoring | Logz.io",
+   "snippet": "In this guide, I\u2019d like to provide readers with some information they can use when considering what path to take on their Azure monitoring journey. I will outline everything from what there is to monitor to start with, to the challenges involved and the two main solutions available to overcome them \u2014 Azure Monitor and the ELK Stack.\n\n## Anatomy of an Azure Environment [...] Starting with tenant-related data such as Azure Active Directory audit logs, through Azure Subscription data such as Activity Logs, diagnostic logs from various Azure resources, and application and operating system level data \u2014 all of this data provides Azure users with a comprehensive view of their environment, allowing them to monitor production performance and troubleshoot issues should they occur.\n\ntroubleshoot\n\nDiagram 2: Azure multi-tiered monitoring\n\n### Azure monitoring data [...] Because it is an Azure-native solution, the different types of logs and metrics that can be used for monitoring are collected almost automatically. Activity Logs, for example, show up in the Azure Monitor without the need to build a dedicated data pipeline.\n\nThere are a few challenges that are worth mentioning as well.",
+   "domain": "logz.io",
+   "source": "web_search",
+   "query": "Azure AI service monitoring best practices checklist for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://logz.io/blog/azure-monitoring-guide (query 'Azure Monitor diagnostic logs AI services for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://www.sentinelone.com/cybersecurity-101/cloud-security/azure-security-best-practices",
+   "url_canonical": "https://sentinelone.com/cybersecurity-101/cloud-security/azure-security-best-practices",
+   "title": "Top Azure Security Best Practices & Checklists 2026",
+   "snippet": "You must verify that sensitive data is encrypted at rest and in transit using Azure\u2019s built-in encryption services and Azure Key Vault.\n You must establish and maintain secure data backup processes.\n You must conduct regular audits of data access logs to monitor for unauthorized or suspicious activities. You can use Azure Monitor and Azure Sentinel to automate the detection of anomalies.\n\n### #5 Monitoring and Threat Detection [...] Continuous monitoring and alerting: Set up alerts in Azure Security Center and Azure Sentinel to receive notifications about potential threats or suspicious activities. This facilitates quick, real-time responses to mitigate risks effectively. [...] You must configure Azure Security Center and Azure Sentinel for continuous monitoring and threat detection.\n You must develop an incident response plan and update it regularly to customize to your Azure environment\n You must conduct regular threat detection exercises to test your environment\u2019s resilience and better your company\u2019s security posture.\n\n### #6 Application Security",
+   "domain": "sentinelone.com",
+   "source": "web_search",
+   "query": "Azure AI service monitoring best practices checklist for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.10421286,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 48, score 0.104"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://cloudaware.com/blog/azure-cloud-security-best-practices",
+   "url_canonical": "https://cloudaware.com/blog/azure-cloud-security-best-practices",
+   "title": "10 Azure Cloud Security Best Practices for 2026",
+   "snippet": "Define the investigation or detection first, then collect the Azure data required to support it. Azure Activity Log and platform metrics provide platform-level telemetry, while many resource logs require configured Azure Monitor diagnostic settings.\n\nFor every in-scope resource type that supports a required detection or investigation: [...] Defender for Cloud, Azure Monitor, Sentinel, and Azure Policy can surface security state, but the control only becomes operational when the signal reaches the right owner and the fix is verified against the affected resource.\n\n### 8. Collect the logs detection and response depend on [...] Permanent access may remain necessary for specific service principals or emergency accounts, but it needs a documented reason and accountable owner.\n\nPass when: human privileged access is time-bound by default and permanent assignments are limited to documented requirements.\n\nRead also: Cloud Security Best Practices. Strategy, Checklist, Monitoring, and Automation\n\n## Azure governance and policy enforcement best practices",
+   "domain": "cloudaware.com",
+   "source": "web_search",
+   "query": "Azure AI service monitoring best practices checklist for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.105256714,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 48, score 0.105"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://www.binadox.com/blog/binadox-article-enable-defender-for-foundry-ai",
+   "url_canonical": "https://binadox.com/blog/binadox-article-enable-defender-for-foundry-ai",
+   "title": "Azure AI Security Best Practices: Enabling Microsoft Defender",
+   "snippet": "Start by implementing a clear policy that mandates the activation of AI workload protection on all Azure subscriptions where AI services are",
+   "domain": "binadox.com",
+   "source": "web_search",
+   "query": "Azure AI service monitoring best practices checklist for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3218121,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 48, score 0.322"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/azure",
+   "url_canonical": "https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/azure",
+   "title": "404",
+   "snippet": "Learn more  \n\n       Office Locations \n           Office Locations \nGlobal offices and presence across regions and markets\n\nLearn more  \n\n   Portfolio \n       TrendAI\u2122open on a new tab \n            TrendAI\u2122 \nThe global AI security leader empowering organizations with full visibility and consolidated protection that inspires confidence, drives innovation, and eliminates risk\n\nLearn more open on a new tab [...] Try searching for what you're looking for or head back to our homepage.\n\n   Explore security for business\n   Explore home protection open on a new tab\n\nGet started with Trend today\n\n   Let's talk\n\n#### TrendAI Vision One\u2122one-platform - AI Fearlessly.\n\n### Resources\n\n   Blog\n   Newsroom news article\n   Threat Reports\n   Find a Partner open on a new tab\n   \n    225 East John Carpenter Freeway  \n Suite 1500  \n Irving, Texas 75062 \n    Phone: +1 (817) 569-8900 [...] TrendLife\u2122open on a new tab \n           TrendLife\u2122 \nEnabling peace of mind across your family in the AI era\n\nLearn more open on a new tab  \n\n       Magna\u2122open on a new tab \n           Magna\u2122 \nProvides advisory, build, integration, and operations for secure AI infrastructure, applications, and services\n\nLearn more open on a new tab  \n\n       VicOne open on a new tab \n           VicOne \nSecurity for the connected car ecosystem and modern mobility systems\n\nLearn more open on a new tab",
+   "domain": "trendmicro.com",
+   "source": "web_search",
+   "query": "Azure AI service monitoring best practices checklist for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.0662122,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 48, score 0.066"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://www.apps4rent.com/blog/azure-managed-identity-vs-service-principal",
+   "url_canonical": "https://apps4rent.com/blog/azure-managed-identity-vs-service-principal",
+   "title": "Azure Managed Identity vs Service Principal | Apps4Rent",
+   "snippet": "Most Azure authentication mistakes trace back to one habit: an application with a client secret sitting in a configuration file, a key vault, or worse, a repository. Someone will eventually have to rotate that secret, and someone will eventually forget to. Azure gives you two Microsoft Entra ID identity types built to solve exactly this problem: managed identity and service principal. Nearly every piece of content comparing them treats the two as separate, competing options. That framing is the [...] This guide explains what each identity type actually is, how they\u2019re related under the hood (not just how they differ), when to use which one, how to create both through the CLI and as code, how to migrate an application off a service principal secret, and the mistakes that turn a good identity strategy into a support ticket.\n\n## The Fact Most Comparisons Skip: A Managed Identity Is a Service Principal [...] Switch the application to request tokens using the managed identity (via a library such as Azure Identity SDK\u2019s\n  \n  `DefaultAzureCredential` or `ManagedIdentityCredential`) instead of the service principal\u2019s client ID and secret.\n- ### 4. Test thoroughly, then remove the old credential",
+   "domain": "apps4rent.com",
+   "source": "web_search",
+   "query": "common mistakes Azure AI authentication managed identities for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.apps4rent.com/blog/azure-managed-identity-vs-service-principal (query 'Azure managed identity authentication Entra ID for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://www.c-sharpcorner.com/article/azure-managed-identity-explained-with-real-world-examples",
+   "url_canonical": "https://c-sharpcorner.com/article/azure-managed-identity-explained-with-real-world-examples",
+   "title": "Azure Managed Identity Explained with Real-World Examples",
+   "snippet": "The application needs access to:\n\n- Azure SQL Database\n- Azure Storage Account\n- Azure Key Vault\n\nTraditional configuration:\n\n`{ \"ConnectionString\": \"Server=myserver;User Id=admin;Password=secret123\" }`\n\nProblems:\n\n- Passwords may expire.\n- Secrets can leak.\n- Rotating credentials becomes difficult.\n- Security compliance becomes harder.\n\nManaged Identity removes these concerns entirely.\n\nThe application authenticates without storing any credentials.\n\n## How Managed Identity Works [...] While this approach works, it introduces security risks. Secrets can accidentally be exposed in source code repositories, deployment pipelines, configuration files, or logs.\n\nTo solve this problem, Microsoft Azure introduced Managed Identity, a feature that allows Azure resources to authenticate with other Azure services without storing credentials in application code. [...] The authentication process is simple.\n\n`ASP.NET Core App \u2193 Managed Identity \u2193 Microsoft Entra ID \u2193 Azure Resource \u2193 Access Granted`\n\nThe application requests a token.\n\nAzure verifies the identity.\n\nA secure access token is returned.\n\nThe application uses the token to access Azure resources.\n\nNo passwords are required.\n\n## Types of Managed Identity\n\nAzure supports two types of Managed Identities.\n\n### System-Assigned Managed Identity",
+   "domain": "c-sharpcorner.com",
+   "source": "web_search",
+   "query": "common mistakes Azure AI authentication managed identities for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.24002603,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 48, score 0.240"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://learn.microsoft.com/en-us/azure/api-management/authentication-managed-identity-policy",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/api-management/authentication-managed-identity-policy",
+   "title": "Azure API Management policy reference - authentication-managed-identity | Microsoft Learn",
+   "snippet": "On a self-hosted gateway, use Microsoft Entra Workload ID by setting `authentication-provider=\"WorkloadIdentity\"`. The policy uses the identity configured for the gateway's workload, not the managed identity assigned to the API Management instance. Don't specify `client-id` with this provider. See Self-hosted gateway with workload identity.\n\nNote [...] Security consideration: Users with permissions to edit API Management policies can use this policy to authenticate as the service's managed identity. However, they can't gain direct access to resources without first assigning a managed identity to the API Management instance. Once a managed identity is assigned, users who can modify policies may be able to exfiltrate the authentication token, propagate it to a backend, or log it for later use. For detailed security guidance and mitigation [...] If this policy is defined at the global scope, the token obtained will be available in the policy execution context for all APIs, including those in workspaces. If the token should only be available to specific APIs, consider applying the policy at a narrower scope (for example, product or API level) rather than the global policy.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "common mistakes Azure AI authentication managed identities for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.19237275,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 48, score 0.192"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://arinco.com.au/blog/secrets-out-moving-azure-apps-from-client-credentials-to-managed-identity",
+   "url_canonical": "https://arinco.com.au/blog/secrets-out-moving-azure-apps-from-client-credentials-to-managed-identity",
+   "title": "Secret's out: How to replace client secrets with Azure managed identity - Arinco",
+   "snippet": "One concern teams often have when adopting managed identities is how to manage app role assignments consistently across environments. Manually assigning roles through the Azure portal may work for a proof of concept, but it quickly becomes difficult to govern as environments scale. Development, test and production workloads all require consistent permissions, and manual configuration introduces the risk of configuration drift. [...] api:///.default \n\nManaged Identity changes who can obtain the token, not which API the token is for. The Function App is still requesting a token for the target API, and the token will only contain the required role claims if the Managed Identity has been assigned the appropriate app role.\n\n## Automating app role assignments through CI/CD [...] What changes is the credential boundary.\n\nInstead of managing client secrets, rotating credentials and maintaining environment-specific configurations, Azure manages the identity on behalf of the function app. The result is a cleaner authentication model that reduces operational effort, removes a common source of production failures and aligns more closely with Azure\u2019s identity-first security approach.",
+   "domain": "arinco.com.au",
+   "source": "web_search",
+   "query": "common mistakes Azure AI authentication managed identities for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.07570102,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 48, score 0.076"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5848295/managed-identity-authentication-fails-between-azur",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5848295/managed-identity-authentication-fails-between-azur",
+   "title": "Managed Identity Authentication Fails Between Azure OpenAI and ...",
+   "snippet": "We're trying to connect Azure OpenAI to Azure AI Search using Managed Identity (no API keys), and we're running into a consistent authentication",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "common mistakes Azure AI authentication managed identities for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.22331817,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 48, score 0.223"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://www.reddit.com/r/AZURE/comments/1vot7gh/azure_managed_identity_do_your_applications",
+   "url_canonical": "https://reddit.com/r/AZURE/comments/1vot7gh/azure_managed_identity_do_your_applications",
+   "title": "Azure Managed Identity: Do Your Applications Really Need Stored ...",
+   "snippet": "Common Azure deployment mistakes to avoid Open App Quick. I put together a practical guide covering: What Managed Identity is System-assigned",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "common mistakes Azure AI authentication managed identities for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12167554,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 48, score 0.122"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://www.youtube.com/watch?v=auDYXaGSiE0",
+   "url_canonical": "https://youtube.com/watch?v=auDYXaGSiE0",
+   "title": "Azure OpenAI & Managed Identity: A Complete Setup Tutorial",
+   "snippet": "hello and welcome to my channel in this video we're going to take a quick look at how to enable managed identity in Azure open Ai and Azure AI search we'll also take a look at how to enable inbound managed identity authentication in aure AI search none of these settings are enabled by default so let's jump in and take a look at how to configure these settings inside the Azure portal now in this demo I've already logged into my Azure portal and I've navigated to Azure AI services and the [...] # Azure OpenAI & Managed Identity: A Complete Setup Tutorial\n\nWant to enable managed identity in Azure OpenAI or Azure AI Search? This video has you covered!\n\nI\u2019ll walk you through the entire process, showing you how to set it up in both services, as neither comes with managed identity enabled by default. For Azure AI Search, you\u2019ll also learn to enable managed identity for inbound service calls and for the service itself. [...] service will be available for selection for system assigned SL managed identity as well now there is one additional piece you need to take a look at here if you go under keys this is where you can allow inbound access via this API to this AI search instance via either API key only ro-based access control or managed Identity or both so if you want to use managed identity on the inbound of calls into this service I need to select one of these bottom two options which is not the default here I'm",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "common mistakes Azure AI authentication managed identities for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://hrizns.com/managed-identity-azure-ai-agents",
+   "url_canonical": "https://hrizns.com/managed-identity-azure-ai-agents",
+   "title": "Managed Identity in Azure for AI Agents: IT Guide | Horizons",
+   "snippet": "Learn how managed identity in Azure works for AI agents, how it differs from workload identity, and what IT teams must decide before production.",
+   "domain": "hrizns.com",
+   "source": "web_search",
+   "query": "common mistakes Azure AI authentication managed identities for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.328433,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/authentication-authorization-foundry",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry/concepts/authentication-authorization-foundry",
+   "title": "Authentication and authorization in Microsoft Foundry - Microsoft Foundry",
+   "snippet": "Important\n\nUse Microsoft Entra ID for production workloads to enable conditional access, managed identities, and least privilege RBAC. API keys are convenient for quick evaluation but provide coarse-grained access.\n\n The Azure CLI or Azure SDK for Python installed for programmatic authentication.\n   (Optional) Python packages for code samples: `pip install azure-identity requests` [...] | Application identity that uses a client secret or certificate |\n| Managed identity (system-assigned) | Azure resource-bound identity automatically managed by the platform. |\n| Managed identity (user-assigned) | Standalone identity that attaches to multiple resources. |\n\n | Add Azure Monitor Reader on Application Insights. |\n\nImportant [...] 1.   (Optional) For a service principal, create an app registration, add a client secret or certificate, and note the tenant ID, client ID, and secret or certificate.\n2.   (Optional) For a managed identity, enable the system-assigned identity on the calling service or attach a user-assigned identity, then assign a role to it on the Foundry resource.\n3.   Remove key-based authentication after all callers use token authentication. Optionally disable local authentication in deployment templates.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "common mistakes Azure AI authentication managed identities for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/foundry/concepts/authentication-authorization-foundry (query 'provision Azure AI services resource manage keys for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://github.com/Azure/ai-foundry-workshop/blob/main/1-introduction/1-authentication.ipynb",
+   "url_canonical": "https://github.com/Azure/ai-foundry-workshop/blob/main/1-introduction/1-authentication.ipynb",
+   "title": "ai-foundry-workshop/1-introduction/1-authentication.ipynb at main \u00b7 Azure/ai-foundry-workshop \u00b7 GitHub",
+   "snippet": "Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert {{ message }} This repository was archived by the owner on Sep 14, 2026. It is now read-only. Azure ai-foundry-workshop Repository navigation Code Issues 5 (5) Pull requests 1 (1) Actions Projects Security and [...] Security and quality Insights More items Files Expand file tree main Breadcrumbs ai-foundry-workshop / 1-introduction / 1-authentication.ipynb Copy path Blame More file actions Blame More file actions Latest commit History History History 590 lines (590 loc) \u00b7 22.7 KB main Breadcrumbs ai-foundry-workshop / 1-introduction / 1-authentication.ipynb Copy path Top File metadata and controls Preview Code Blame 590 lines (590 loc) \u00b7 22.7 KB Raw Copy raw file Download raw file Edit and raw actions [...] Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "common mistakes Azure AI authentication managed identities for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.054484885,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 48, score 0.054"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://learn.microsoft.com/en-gb/answers/questions/5926404/entra-id-authentication-for-azure-ai-language-tran",
+   "url_canonical": "https://learn.microsoft.com/en-gb/answers/questions/5926404/entra-id-authentication-for-azure-ai-language-tran",
+   "title": "Entra ID Authentication for Azure AI Language, Translator, and Speech Services - Microsoft Q&A",
+   "snippet": "AI answer\n\nTo use Microsoft Entra ID (no keys) with Azure AI Language Detection, Text Translation, and Speech services in an Azure AI Foundry scenario, configure Entra-based auth for each resource and then call them with access tokens instead of API keys.\n\nBelow is what is supported in the provided context and how to apply it.\n\nFor Azure AI services (Translator, Speech, etc.), the pattern is:\n\nThe context provides full detail for Translator and general guidance for Speech. [...] These steps prepare the environment to integrate Speech and Speech Translation into the Foundry project. Then, instead of using `SPEECH_KEY`, configure the SDK to use Entra ID / managed identity (per Speech SDK docs) in line with the recommendation in the context.\n\nWithin an Azure AI Foundry project:\n\n`Authorization: Bearer`.\n\nThis keeps all four services aligned with Entra-only authentication and avoids key-based auth, consistent with the environment configuration.\n\nReferences: [...] The quickstarts describe using environment variables such as `SPEECH_KEY`, `SPEECH_REGION`, and `ENDPOINT` for key-based auth. For Entra ID, replace key-based auth in code with token-based auth using Entra ID and/or managed identities. The context does not provide the exact token acquisition code for Speech, but it establishes that Entra ID is the recommended method.\n\nFor JavaScript and TypeScript quickstarts:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI services authentication managed identity Entra ID documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-06-22T00:00:00+00:00",
+   "word_count": 880,
+   "rerank_score": 0.45420644,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.586; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "1. General pattern: Entra ID auth for Azure AI services",
+    "2. Configure Microsoft Entra ID for Azure Translator (Language Detection & Text Translation)",
+    "2.1. Add API permissions for Cognitive Services",
+    "2.2. Assign RBAC role on the Translator resource",
+    "2.3. Call Translator with an Entra access token",
+    "3. Configure Microsoft Entra ID for Speech & Speech Translation",
+    "3.1. Security guidance",
+    "3.2. Environment setup for Speech SDK (JavaScript/TypeScript/Java)",
+    "4. Summary for Azure AI Foundry integration"
+   ],
+   "excerpt": "An Azure service that integrates speech processing into apps and services. To use Microsoft Entra ID (no keys) with Azure AI Language Detection, Text Translation, and Speech services in an Azure AI Foundry scenario, configure Entra-based auth for each resource and then call them with access tokens instead of API keys. Below is what is supported in the provided context and how to apply it. 1. General pattern: Entra ID auth for Azure AI services For Azure AI services (Translator, Speech, etc.), the pattern is: - Register an application in Microsoft Entra ID. - Add API permissions for Microsoft Cognitive Services. - Assign an RBAC role on the specific AI resource (for example, Translator) to that app. - Acquire an Entra access token in code using that app registration. - Call the service REST endpoint or SDK using the Bearer token instead of a key. The context provides full detail for Translator and general guidance for Speech. 2. Configure Microsoft Entra ID for Azure Translator (Language Detection & Text Translation) Language detection and text translation are part of Azure Translator. To enable Entra ID auth: 2.1. Add API permissions for Cognitive Services In the Entra app registration: - Go to API permissions \u2192 Add a permission. - Select APIs my organization uses. - Search for Microsoft Cognitive Services and select it. - Under Permissions, choose Delegated permissions. - Check Access Cognitive Services API as organization users. - Select Add permissions. This allows the app to access Cognitive Services (including Translator)"
+  },
+  {
+   "index": 51,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5926404/entra-id-authentication-for-azure-ai-language-tran",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5926404/entra-id-authentication-for-azure-ai-language-tran",
+   "title": "Entra ID Authentication for Azure AI Language, Translator, and Speech Services - Microsoft Q&A",
+   "snippet": "AI answer\n\nTo use Microsoft Entra ID (no keys) with Azure AI Language Detection, Text Translation, and Speech services in an Azure AI Foundry scenario, configure Entra-based auth for each resource and then call them with access tokens instead of API keys.\n\nBelow is what is supported in the provided context and how to apply it.\n\nFor Azure AI services (Translator, Speech, etc.), the pattern is:\n\nThe context provides full detail for Translator and general guidance for Speech. [...] These steps prepare the environment to integrate Speech and Speech Translation into the Foundry project. Then, instead of using `SPEECH_KEY`, configure the SDK to use Entra ID / managed identity (per Speech SDK docs) in line with the recommendation in the context.\n\nWithin an Azure AI Foundry project:\n\n`Authorization: Bearer`.\n\nThis keeps all four services aligned with Entra-only authentication and avoids key-based auth, consistent with the environment configuration.\n\nReferences: [...] The quickstarts describe using environment variables such as `SPEECH_KEY`, `SPEECH_REGION`, and `ENDPOINT` for key-based auth. For Entra ID, replace key-based auth in code with token-based auth using Entra ID and/or managed identities. The context does not provide the exact token acquisition code for Speech, but it establishes that Entra ID is the recommended method.\n\nFor JavaScript and TypeScript quickstarts:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI services authentication managed identity Entra ID documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-06-22T00:00:00+00:00",
+   "word_count": 880,
+   "rerank_score": 0.45420644,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://learn.microsoft.com/en-gb/answers/questions/5926404/entra-id-authentication-for-azure-ai-language-tran"
+   },
+   "reached": "rerank",
+   "outline": [
+    "1. General pattern: Entra ID auth for Azure AI services",
+    "2. Configure Microsoft Entra ID for Azure Translator (Language Detection & Text Translation)",
+    "2.1. Add API permissions for Cognitive Services",
+    "2.2. Assign RBAC role on the Translator resource",
+    "2.3. Call Translator with an Entra access token",
+    "3. Configure Microsoft Entra ID for Speech & Speech Translation",
+    "3.1. Security guidance",
+    "3.2. Environment setup for Speech SDK (JavaScript/TypeScript/Java)",
+    "4. Summary for Azure AI Foundry integration"
+   ],
+   "excerpt": "An Azure service that integrates speech processing into apps and services. To use Microsoft Entra ID (no keys) with Azure AI Language Detection, Text Translation, and Speech services in an Azure AI Foundry scenario, configure Entra-based auth for each resource and then call them with access tokens instead of API keys. Below is what is supported in the provided context and how to apply it. 1. General pattern: Entra ID auth for Azure AI services For Azure AI services (Translator, Speech, etc.), the pattern is: - Register an application in Microsoft Entra ID. - Add API permissions for Microsoft Cognitive Services. - Assign an RBAC role on the specific AI resource (for example, Translator) to that app. - Acquire an Entra access token in code using that app registration. - Call the service REST endpoint or SDK using the Bearer token instead of a key. The context provides full detail for Translator and general guidance for Speech. 2. Configure Microsoft Entra ID for Azure Translator (Language Detection & Text Translation) Language detection and text translation are part of Azure Translator. To enable Entra ID auth: 2.1. Add API permissions for Cognitive Services In the Entra app registration: - Go to API permissions \u2192 Add a permission. - Select APIs my organization uses. - Search for Microsoft Cognitive Services and select it. - Under Permissions, choose Delegated permissions. - Check Access Cognitive Services API as organization users. - Select Add permissions. This allows the app to access Cognitive Services (including Translator)"
+  },
+  {
+   "index": 52,
+   "url": "https://learn.microsoft.com/en-ca/answers/questions/5924563/how-to-make-use-of-azure-ai-services-with-microsof",
+   "url_canonical": "https://learn.microsoft.com/en-ca/answers/questions/5924563/how-to-make-use-of-azure-ai-services-with-microsof",
+   "title": "How to make use of Azure AI Services with Microsoft Entra ID and Also how to activate it if we need to use it as a SDK - Microsoft Q&A",
+   "snippet": "First provision a unified Azure AI services multi-service resource in the Azure Portal, which bundles Language, Translator, and Speech into a single instance. Next, in the Azure AI Foundry Portal, use the Operate management dashboard to add a connection to your multi-service resource, and explicitly select Microsoft Entra ID or Managed Identity as your authentication type to bond these tools to your project workspace. [...] The recommended implementation approach is to:\n\nThis provides a fully keyless and centrally managed authentication model.\n\nAzure AI Foundry does not require separate activation of Language, Translator, or Speech capabilities. The required Azure AI resources must first be created and then connected to the Azure AI Foundry project.\n\nRequired resources:\n\nConfiguration steps:\n\nMicrosoft Entra ID Authentication Flow\n\nWhen API key authentication is disabled, authentication follows this flow: [...] The multilingual implementation scenario using Azure AI Language (Language Detection), Azure Translator (Text Translation), Azure AI Speech (Speech-to-Text), and Speech Translation is supported with Microsoft Entra ID authentication. Subscription keys do not need to be enabled for this implementation. When local authentication is disabled, access can be securely managed through Microsoft Entra ID, Azure RBAC permissions and token-based authentication using Azure Identity libraries.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI services authentication managed identity Entra ID documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-06-19T00:00:00+00:00",
+   "word_count": 1202,
+   "rerank_score": 0.61695945,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "An Azure service that integrates speech processing into apps and services. Hello @Yogesh Dhavale (LTIMindtree Limited) , Thank you for your patience while we were working on this. Azure AI Foundry provides a unified environment for building AI applications, managing models, creating agents, integrating AI services, securing workloads and monitoring deployments from a single workspace. It is designed to simplify AI development by bringing models, agents, tools, governance, and observability together in one platform. The capabilities being seen under the AI Services tab is a part of this. Understanding the Difference: AI Foundry is the central platform that helps build, manage, secure and monitor AI applications .It acts as a unified platform where models, agents, tools, and AI services can be managed together Key capabilities include: - AI project management - Agent development - Access to model catalog - AI service integrations - Security and governance controls - Monitoring, tracing, and observability - SDK and API support - Enterprise-ready deployment capabilities While Azure AI Language, Speech and Translator resources are dedicated Azure AI services that provide specific capabilities. - Azure AI Language Used for: - Language Detection - Sentiment Analysis - PII Detection - Text Classification - Conversational Language Understanding - Azure AI Speech Used for: - Speech-to-Text - Text-to-Speech - Speech Translation - Voice capabilities - Azure AI Translator Used for: - Text Translation - Document Translation - Custom Translation These services can operate independently or be connected to Azure AI Foundry projects when additional capabilities are required. AI"
+  },
+  {
+   "index": 53,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5537083/clarification-needed-on-end-users-requirement-for",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5537083/clarification-needed-on-end-users-requirement-for",
+   "title": "Clarification needed on \"end users\" requirement for Azure AI Foundry Agent with Fabric data agent integration - Microsoft Q&A",
+   "snippet": "Cognitive Services User role on the AI Foundry resource - \n       Azure AI User role on the project - \n       Requires custom subdomain for Microsoft Entra ID authentication - \n       System/User-Assigned Managed Identity also must be assigned:\n       Azure AI User role on the AI Foundry project - \n       Reader role on the Fabric workspace and data sources - \n       But, role assignment must use the Object ID of the identity, not the App ID as stated in this doc - [...] The actual humans interacting with the application UI?\n The application/service making API calls to Azure AI Foundry?\n Both?\n\nQuestion 2: Service Principal and Managed Identity support\n\nCan I use the following authentication methods instead of user accounts:\n\n Service Principal with appropriate RBAC roles assigned?\n System-assigned Managed Identity (for an Azure Container App)?\n User-assigned Managed Identity?\n\nIf yes, what specific roles/permissions need to be assigned to these identities? [...] Yes, you can use Service Principals and Managed Identities (both system-assigned and user-assigned) for authentication instead of user accounts. However, the following conditions must be met:\n\n    Assign the Azure AI User role to the identity.\n    Grant READ access to the Fabric data agent and connected data sources.\n    Ensure the identity has access to the OneLake workspace if grounding AI agents on enterprise data.\n\n   3. Azure Container App Scenario with Logged-In Users",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI services authentication managed identity Entra ID documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28945753,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 48, score 0.289"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
+   "title": "Managed identities for Azure resources - Managed identities for Azure resources | Microsoft Learn",
+   "snippet": "A workload acting in the capacity of Entra ID application can be hosted on any Azure compute which has a managed identity. The workload uses the managed identity to acquire a token to be exchanged for an Entra ID Application token, via workload identity federation. This feature is also referred to as managed identity as FIC (Federated Identity Credentials). For more information, see configure an application to trust a managed identity.\n\n## Azure services that support managed identities [...] Service code running on your Azure compute resource uses either the Microsoft Authentication Library (MSAL) or Azure.Identity SDK to retrieve a managed identity token from Entra ID backed by the managed identity. This token acquisition doesn't require any secrets and is automatically authenticated based on the environment where the code runs. As long as the managed identity is authorized, the service code can access downstream dependencies that support Entra ID authentication. [...] The following video shows how you can use managed identities:\n\nHere are some of the benefits of using managed identities:\n\n- You don't need to manage credentials. Credentials aren\u2019t even accessible to you.\n- You can use managed identities to authenticate to any resource that supports Microsoft Entra authentication, including your own applications.\n- Managed identities can be used at no extra cost.\n\n## Managed identity types\n\nThere are two types of managed identities:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI services authentication managed identity Entra ID documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview (query 'Azure managed identity authentication Entra ID for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://learn.microsoft.com/en-us/azure/api-management/authentication-managed-identity-policy",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/api-management/authentication-managed-identity-policy",
+   "title": "Azure API Management policy reference - authentication-managed-identity | Microsoft Learn",
+   "snippet": "Use the `authentication-managed-identity` policy to authenticate with a backend service using the managed identity. This policy essentially uses the managed identity to obtain an access token from Microsoft Entra ID for accessing the specified resource. After successfully obtaining the token, the policy will set the value of the token in the `Authorization` header using the `Bearer` scheme. API Management caches the token until it expires. [...] On managed gateways, both system-assigned identity and any of the multiple user-assigned identities can be used to request a token. If `client-id` isn't provided, system-assigned identity is assumed. If the `client-id` attribute is provided, a token is requested for that user-assigned identity from Microsoft Entra ID. [...] | client-id | String. The client ID of the user-assigned identity in Microsoft Entra ID. Only supported with built-in authentication provider. Policy expressions aren't allowed. | No | N/A. With `BuiltIn`, system-assigned identity is used if the attribute isn't present. |\n| output-token-variable-name | String. Name of the context variable that will receive token value as an object of type `string`. Policy expressions aren't allowed. | No | N/A |",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI services authentication managed identity Entra ID documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/api-management/authentication-managed-identity-policy (query 'common mistakes Azure AI authentication managed identities for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://learn.microsoft.com/en-us/questions/5997267/support-for-entra-user-identity-passthrough-to-rem",
+   "url_canonical": "https://learn.microsoft.com/en-us/questions/5997267/support-for-entra-user-identity-passthrough-to-rem",
+   "title": "Support for Entra User Identity Passthrough to Remote MCP (SQL MCP Server) in Azure AI Foundry (Prompt Agent vs. Hosted Agent) - Microsoft Q&A",
+   "snippet": "For additional background on authentication, authorization, managed identities, least privilege, and RBAC for Azure AI workloads, Microsoft Learn has a relevant learning path here:\n\nIf you can share which authentication type currently appears on the Remote MCP project connection and the audience configured for your Entra application, that should narrow down whether the failure is at the Foundry OAuth configuration, MCP token validation, or the downstream Data API Builder/SQL identity boundary. [...] Project managed identity is appropriate when all agents/users should access the downstream service under the same workload identity. Likewise, agent identity identifies the agent, not the human user.\n\nNeither is equivalent to delegated per-user authorization. [...] \u2192 Custom Backend\n\n\u2192 Delegated User Token\n\n\u2192 RLS-filtered Result\n\n\u2192 AI Agent\n\nReference:\n\nConfigure Authentication for SQL MCP Server\n\nThank you for any guidance or product clarification.\n\nYes. For the requirement you described, the relevant Microsoft Foundry authentication mode is OAuth identity passthrough, rather than project managed identity or agent identity.\n\nThe important distinction is the identity boundary.\n\nYour desired flow is:\n\nEnd user\n\n\u2192 Foundry Agent\n\n\u2192 Remote MCP server",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI services authentication managed identity Entra ID documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23280731,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 48, score 0.233"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://learn.microsoft.com/en-us/python/api/azure-identity/azure.identity?view=azure-python",
+   "url_canonical": "https://learn.microsoft.com/en-us/python/api/azure-identity/azure.identity?view=azure-python",
+   "title": "azure.identity package | Microsoft Learn",
+   "snippet": "This credential defaults to using a system-assigned identity. To configure a user-assigned identity, use one of the keyword arguments. See Microsoft Entra ID documentation for more information about configuring managed identity for applications.\n\nOnBehalfOfCredential\n\nAuthenticates a service principal via the on-behalf-of flow. [...] get\\_token opens a browser to a login URL provided by Microsoft Entra ID and authenticates a user there with the authorization code flow, using PKCE (Proof Key for Code Exchange) internally to protect the code.\n\nKnownAuthorities\n\nAlias of AzureAuthorityHosts\n\nManagedIdentityCredential\n\nAuthenticates with an Azure managed identity in any hosting environment which supports managed identities. [...] See Microsoft Entra ID documentation for more information about the authentication flow.\n\nAzureAuthorityHosts\n\nConstants for Microsoft Entra ID authority hosts. These are used to construct authority URLs for various Azure environments.\n\nAzureCliCredential\n\nAuthenticates by requesting a token from the Azure CLI.\n\nThis requires previously logging in to Azure via \"az login\", and will use the CLI's currently logged in identity.\n\nAzureDeveloperCliCredential",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI services authentication managed identity Entra ID documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28837413,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 48, score 0.288"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/translator/document-translation/how-to-guides/create-use-managed-identities",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/translator/document-translation/how-to-guides/create-use-managed-identities",
+   "title": "Create and use managed identities - Foundry Tools | Microsoft Learn",
+   "snippet": "- When using managed identities, don't include a SAS token URL with your HTTP requests. Using managed identities replaces the requirement for you to include shared access signature tokens (SAS) with your\n  \n  source and target URLs.\n- To use managed identities for Azure AI Document translation operations, you must [...] - You can use managed identities to grant access to any resource that supports Microsoft Entra authentication, including your own applications.\n- To grant access to an Azure resource, assign an Azure role to a managed identity using\n  \n  Azure role-based access control (`Azure RBAC`).\n- There's no added cost to use managed identities in Azure.\n\nImportant [...] Managed identities for Azure resources are service principals that create a Microsoft Entra identity and specific permissions for Azure managed resources. Managed identities are a safer way to grant access to storage data and replace the requirement for you to include shared access signature tokens (SAS) with your source and target URLs.\n\nScreenshot of managed identity flow (RBAC).",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI services authentication managed identity Entra ID documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-06-02T00:00:00+00:00",
+   "word_count": 1480,
+   "rerank_score": 0.47606868,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.593; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Prerequisites",
+    "Managed identity assignments",
+    "Enable a system-assigned managed identity",
+    "Grant storage account access for your Translator resource",
+    "HTTP requests",
+    "Headers",
+    "POST request body",
+    "Translate all documents in a container",
+    "Translate a specific document in a container",
+    "Translate all documents in a container using a custom glossary"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Managed identities for Azure resources are service principals that create a Microsoft Entra identity and specific permissions for Azure managed resources. Managed identities are a safer way to grant access to storage data and replace the requirement for you to include shared access signature tokens (SAS) with your source and target URLs. - You can use managed identities to grant access to any resource that supports Microsoft Entra authentication, including your own applications. - To grant access to an Azure resource, assign an Azure role to a managed identity using Azure role-based access control (Azure RBAC). - There's no added cost to use managed identities in Azure. Important - When using managed identities, don't include a SAS token URL with your HTTP requests. Using managed identities replaces the requirement for you to include shared access signature tokens (SAS) with your source and target URLs. - To use managed identities for Azure AI Document translation operations, you must create your Translator resource in a specific geographic Azure region such as East US. If your Translator resource region is set to Global, then you can't use managed identity for Azure AI Document translation. You can still use Shared Access Signature (SAS) tokens for Azure AI Document translation. - Azure AI Document translation is supported in the S1 Standard Service Plan and C2, C3, C4, and D3"
+  },
+  {
+   "index": 59,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/authentication-authorization-foundry",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry/concepts/authentication-authorization-foundry",
+   "title": "Authentication and authorization in Microsoft Foundry - Microsoft Foundry",
+   "snippet": "Important\n\nUse Microsoft Entra ID for production workloads to enable conditional access, managed identities, and least privilege RBAC. API keys are convenient for quick evaluation but provide coarse-grained access.\n\n The Azure CLI or Azure SDK for Python installed for programmatic authentication.\n   (Optional) Python packages for code samples: `pip install azure-identity requests` [...] Limitations: Higher initial setup complexity. Requires understanding of role-based access control (RBAC). For more on RBAC in Foundry, see Role-based access control for Microsoft Foundry.\n\n\n\nThe following example shows how to authenticate with Microsoft Entra ID by using the `azure-identity` library and make a request to a Foundry endpoint:\n\nPython\n\nCopy\n\n```python\nfrom azure.identity import DefaultAzureCredential\nimport requests",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI services authentication managed identity Entra ID documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/foundry/concepts/authentication-authorization-foundry (query 'provision Azure AI services resource manage keys for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-ca/answers/questions/5924563/how-to-make-use-of-azure-ai-services-with-microsof",
+   "url": "https://learn.microsoft.com/en-ca/answers/questions/5924563/how-to-make-use-of-azure-ai-services-with-microsof",
+   "rank": 1,
+   "final_score": 0.6351,
+   "score_parts": {
+    "rerank": 0.1851,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/entra/architecture/service-accounts-managed-identities",
+   "url": "https://learn.microsoft.com/en-us/entra/architecture/service-accounts-managed-identities",
+   "rank": 2,
+   "final_score": 0.6065,
+   "score_parts": {
+    "rerank": 0.1565,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://azadvertizer.net/azpolicyadvertizer/1b4d1c4e-934c-4703-944c-27c82c06bebb.html",
+   "url": "https://www.azadvertizer.net/azpolicyadvertizer/1b4d1c4e-934c-4703-944c-27c82c06bebb.html",
+   "rank": 3,
+   "final_score": 0.4957,
+   "score_parts": {
+    "rerank": 0.1857,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.azure.cn/en-us/ai-services/multi-service-resource",
+   "url": "https://docs.azure.cn/en-us/ai-services/multi-service-resource",
+   "rank": 4,
+   "final_score": 0.4805,
+   "score_parts": {
+    "rerank": 0.1705,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://azure.github.io/AI-in-Production-Guide/chapters/chapter_15_continuing_voyage_monitoring_maintenance",
+   "url": "https://azure.github.io/AI-in-Production-Guide/chapters/chapter_15_continuing_voyage_monitoring_maintenance",
+   "rank": 5,
+   "final_score": 0.4466,
+   "score_parts": {
+    "rerank": 0.1366,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://cloudlearn.io/blogs/azure-ai-services-beginners-guide",
+   "url": "https://cloudlearn.io/blogs/azure-ai-services-beginners-guide",
+   "rank": 6,
+   "final_score": 0.4358,
+   "score_parts": {
+    "rerank": 0.1258,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://azadvertizer.net/azpolicyadvertizer/67121cc7-ff39-4ab8-b7e3-95b84dab487d.html",
+   "url": "https://www.azadvertizer.net/azpolicyadvertizer/67121cc7-ff39-4ab8-b7e3-95b84dab487d.html",
+   "rank": 7,
+   "final_score": 0.4328,
+   "score_parts": {
+    "rerank": 0.1228,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "objectives not covered: Provision an Azure AI services resource and manage its keys; Authenticate with Microsoft Entra ID and managed identities; Monitor an AI service with diagnostic logs and Azure Monitor"
+ ],
+ "retrieval_errors": []
+}

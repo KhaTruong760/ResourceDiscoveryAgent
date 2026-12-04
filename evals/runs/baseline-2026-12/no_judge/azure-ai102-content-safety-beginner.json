@@ -1,0 +1,2150 @@
+{
+ "case": "azure-ai102-content-safety-beginner",
+ "variant": "no_judge",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "ce722053-a9d5-4ef9-828b-22673439addf",
+  "input": {
+   "certification_id": 3,
+   "certification_slug": "azure-ai-102",
+   "certification_name": "Microsoft Azure AI Engineer Associate (AI-102)",
+   "exam_domain_id": 21,
+   "exam_domain_name": "Implement responsible AI (content safety)",
+   "learning_objectives": [
+    "Moderate text and images with Azure AI Content Safety harm categories and severity levels",
+    "Detect prompt injection with Prompt Shields",
+    "Apply Microsoft's Responsible AI principles"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "high",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:30:12.475612Z",
+  "finished_at": "2026-12-03T05:30:15.276396Z",
+  "queries": [
+   {
+    "text": "Azure AI Content Safety moderate text images harm categories for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Azure Prompt Shields detect prompt injection attacks how to for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "Microsoft Responsible AI principles content moderation implementation for beginners",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "Azure Content Safety severity levels common mistakes misconceptions for beginners",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "Azure Content Safety API hands on lab walkthrough for beginners",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "Azure AI Content Safety documentation API reference",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 49,
+   "after_rerank": 15,
+   "after_fetch": 15,
+   "after_extract": 12,
+   "after_near_dup": 12,
+   "after_judge": 12,
+   "selected": 8
+  },
+  "rejections": {
+   "https://visualstudiomagazine.com/articles/2023/10/23/ai-content-safety.aspx": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 49, score 0.478"
+   },
+   "https://learn.microsoft.com/en-us/shows/responsible-ai/azure-ai-content-safety-text-moderation": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 49, score 0.435"
+   },
+   "https://www.youtube.com/watch?v=7hBSSygEdCE": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.nuget.org/packages/Azure.AI.ContentSafety": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 49, score 0.458"
+   },
+   "https://azure.microsoft.com/en-us/products/ai-services/ai-content-safety": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.475; set full at 8"
+   },
+   "https://www.truefoundry.com/docs/ai-gateway/azure-prompt-shield": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 49, score 0.412"
+   },
+   "https://www.armosec.io/blog/azure-openai-prompt-injection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 49, score 0.362"
+   },
+   "https://www.youtube.com/watch?v=-vgLI5OSm0w": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://medium.com/@amalubasnayake/%EF%B8%8F-building-an-ai-security-gateway-blocking-prompt-injection-attacks-with-azure-ai-content-safety-8113a2689808": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 49, score 0.461"
+   },
+   "https://thomasthornton.cloud/mitigating-prompt-injections-with-azure-ai-prompt-shields-and-terraform-deployment": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 49, score 0.410"
+   },
+   "https://www.querynow.com/ai-agents/security/prompt-injection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.462; set full at 8"
+   },
+   "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.607; already 2 from learn.microsoft.com"
+   },
+   "https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 49, score 0.390"
+   },
+   "https://www.reddit.com/r/AZURE/comments/1qw9qi9/how_is_azure_mitigating_prompt_injection_risk": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 49, score 0.294"
+   },
+   "https://learn.microsoft.com/en-us/agents/center-of-excellence/responsible-ai": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 49, score 0.404"
+   },
+   "https://www.youtube.com/watch?v=2IjDV_D3Jb0": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://microsoft.github.io/agent-academy/operative/06-ai-safety": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.455; set full at 8"
+   },
+   "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/responsible-ai": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 49, score 0.407"
+   },
+   "https://www.microsoft.com/en-us/ai/tools-practices": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 49, score 0.368"
+   },
+   "https://disinfocode.eu/reports/microsoft/5": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 49, score 0.329"
+   },
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8492454": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 49, score 0.198"
+   },
+   "https://cloud9infosystems.com/ethical-ai-microsoft-responsible-framework": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 49, score 0.341"
+   },
+   "https://medium.com/@adnanmasood/the-ai-governance-frontier-series-part-2-azures-principles-tools-and-frameworks-for-responsible-f64656b7b42a": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 49, score 0.245"
+   },
+   "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-text": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 49, score 0.371"
+   },
+   "https://learn.microsoft.com/en-us/dotnet/api/overview/azure/ai.contentsafety-readme?view=azure-dotnet": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2023-12-13 (from the page), max age 730 days (high)"
+   },
+   "https://pypi.org/project/azure-ai-contentsafety": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "46 words, need 300"
+   },
+   "https://www.certifythecloud.com/resources/implement-filters-to-classify-unsafe-or-disallowed-visual-co-ai-103-exam-psychology-traps": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 49, score 0.443"
+   },
+   "https://learn.microsoft.com/en-us/azure/foundry-classic/foundry-models/concepts/content-filter": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 49, score 0.322"
+   },
+   "https://docs.litellm.ai/docs/proxy/guardrails/azure_content_guardrail": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 49, score 0.316"
+   },
+   "https://ai.azure.com/explore/contentsafety": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "https://www.devopsschool.com/tutorials/azure-content-safety-in-foundry-control-plane-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-ai-machine-learning": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 49, score 0.281"
+   },
+   "https://github.com/Azure-Samples/rai-content-safety-workshop": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 49, score 0.231"
+   },
+   "https://k21academy.com/azure-aiml/master-generative-ai-on-azure-with-hands-on-labs-projects": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 49, score 0.426"
+   },
+   "https://www.youtube.com/watch?v=MdIsc38YruM": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://amitvkulkarni.medium.com/how-i-turned-a-simple-azure-foundry-chat-model-into-a-real-ai-red-teaming-lab-1d00b5c57966": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 49, score 0.256"
+   },
+   "https://azure.github.io/apim-lab": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 49, score 0.026"
+   },
+   "https://cloudlearn.io/blogs/azure-ai-services-beginners-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 49, score 0.214"
+   },
+   "https://learn.microsoft.com/en-us/training/azure/ai-foundry": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 49, score 0.052"
+   },
+   "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/whats-new": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 49, score 0.387"
+   },
+   "https://learn.microsoft.com/en-us/python/api/overview/azure/ai-contentsafety-readme?view=azure-python": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 49, score 0.261"
+   },
+   "https://learn.microsoft.com/en-us/azure/ai-services/content-safety": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 49, score 0.339"
+   },
+   "https://learn.microsoft.com/da-dk/azure/ai-services/content-safety": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 49, score 0.339"
+   },
+   "https://learn.microsoft.com/en-us/javascript/api/overview/azure/ai-content-safety-rest-readme?view=azure-node-latest": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 49, score 0.270"
+   },
+   "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-image": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 49, score 0.383"
+   },
+   "https://learn.microsoft.com/en-us/answers/questions/5864692/what-is-the-architectural-relationship-between-azu": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 49, score 0.323"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories",
+   "https://tutorialsdojo.com/azure-ai-content-safety",
+   "https://www.aipotluck.org/product/azure-content-safety",
+   "https://ai.azure.com/catalog/models/Azure-AI-Content-Safety",
+   "https://azure.microsoft.com/en-us/blog/enhance-ai-security-with-azure-prompt-shields-and-azure-ai-content-safety",
+   "https://www.microsoft.com/en-us/ai/principles-and-approach",
+   "https://telefonicatech.uk/blog/content-safety-in-azure-ai-studio"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "objectives not covered: Moderate text and images with Azure AI Content Safety harm categories and severity levels; Detect prompt injection with Prompt Shields; Apply Microsoft's Responsible AI principles"
+  ],
+  "llm_input_tokens": 0,
+  "llm_output_tokens": 0,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.0,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories",
+   "title": "Harm categories in Azure AI Content Safety - Azure AI services | Microsoft Learn",
+   "snippet": "Guardrails, powered by Azure AI Content Safety, ensure that AI-generated outputs align with ethical guidelines and safety standards. The content filtering system classifies harmful content into four categories \u2014 hate, sexual, violence, and self-harm - for both text and image content. Use these categories to configure levels for guardrail controls that detect and mitigate risks associated with harmful content in your model deployments and agents. [...] | Severity level | Description |\n---|\n| Safe | No harmful material detected. Annotated but never filtered. |\n| Low | Mild harmful material. Includes prejudiced views, mild depictions in fictional contexts, or personal experiences. |\n| Medium | Moderate harmful material. Includes graphic depictions, bullying, or content that promotes harmful acts. |\n| High | Severe harmful material. Includes extremist content, explicit depictions, or content that endorses serious harm. | [...] Image: The current version of the image model supports the trimmed version of the full 0-7 severity scale. The classifier only returns severities 0, 2, 4, and 6.\n\n- `0`\n- `2`\n- `4`\n- `6`\n\nImage with text: The current version of the multimodal model supports the full 0-7 severity scale. The classifier detects among all severities along this scale. If you specify, it can return severities in the trimmed scale of 0, 2, 4, and 6; each two adjacent levels are mapped to a single level.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure AI Content Safety moderate text images harm categories for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-09-18T00:00:00+00:00",
+   "word_count": 8314,
+   "rerank_score": 0.6342494,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Harm category descriptions",
+    "Severity levels for Guardrails",
+    "How severity levels map to guardrail configuration",
+    "Severity levels for Azure AI Content Safety",
+    "Severity definitions",
+    "Detailed severity definitions for text in Guardrails",
+    "Four-level text content",
+    "Hate and fairness severity levels",
+    "Sexual severity levels",
+    "Violence severity levels",
+    "Self-harm severity levels",
+    "Detailed severity definitions for text in Azure AI Content Safety",
+    "Full-scale text content",
+    "Hate and fairness severity levels",
+    "Sexual severity levels",
+    "Violence severity levels",
+    "Self-harm severity levels",
+    "Detailed severity definitions for images in Guardrails and Azure AI Content Safety",
+    "Image content",
+    "Hate and fairness severity levels",
+    "Sexual severity levels",
+    "Violence severity levels",
+    "Self-harm severity levels",
+    "Detailed severity definitions for multimodal in Azure AI Content Safety",
+    "Multimodal (image with text) content",
+    "Hate and fairness severity levels",
+    "Sexual severity levels",
+    "Violence severity levels",
+    "Self-harm severity levels",
+    "Choose blocking levels"
+   ],
+   "excerpt": "Guardrails, powered by Azure AI Content Safety, ensure that AI-generated outputs align with ethical guidelines and safety standards. The content filtering system classifies harmful content into four categories \u2014 hate, sexual, violence, and self-harm - for both text and image content. Use these categories to configure levels for guardrail controls that detect and mitigate risks associated with harmful content in your model deployments and agents. The content safety system uses neural multiclass classification models to detect and filter harmful content for both text and image. Content detected at the \"safe\" severity level is labeled in annotations but isn't subject to filtering and isn't configurable. Note The text classifiers for Hate, Sexual, Violence, and Self-harm are trained and tested on Chinese, English, French, German, Italian, Japanese, Portuguese, and Spanish. The classifiers have multilingual capabilities and can classify content in other languages, but those languages aren't included in the trained-and-tested set and performance can vary. Evaluate both false positives and false negatives with representative content in every language used by your application. Important Core-harm classifications are model outputs, not definitive determinations about content. Classification models can produce false positives and false negatives. A Safe result means that the classifier didn't identify the content at a higher severity for that harm category. It doesn't establish that the content is free of other risks, factually accurate, compliant with policy, or appropriate for your application. Harm category descriptions The following table summarizes the harm categories supported: | Category | Description | | Hate and Fairness"
+  },
+  {
+   "index": 1,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "title": "What is Azure AI Content Safety? - Azure AI services | Microsoft Learn",
+   "snippet": "### Content analysis\n\n| Feature | Purpose | Concepts guide | Get started |\n------|\n| Analyze text API | Scans text for sexual content, violence, hate, and self harm with multi-severity levels. | Harm categories | Quickstart |\n| Analyze image API | Scans images for sexual content, violence, hate, and self harm with multi-severity levels. | Harm categories | Quickstart |\n\n### Custom detection [...] | Feature | Purpose | Concepts guide | Get started |\n------|\n| Custom categories (standard) API (preview) | Lets you create and train your own custom content categories and scan text for matches. | Custom categories concepts | Quickstart |\n| Custom categories (rapid) API (preview) | Lets you define emerging harmful content patterns and scan text and images for matches. | Custom categories concepts | How-to guide |\n\n## Where it's used [...] Pricing tierModeration APIs\n\n(text and image)\n\nPrompt ShieldsProtected material\n\ndetection\n\nGroundedness\n\ndetection (preview)\n\nCustom categories\n\n(rapid) (preview)\n\nCustom categories\n\n(standard) (preview)\n\nMultimodalContent provenance\n\ndetection\n\nF05 RPS5 RPS5 RPSN/A5 RPS5 RPS5 RPS1 RP10S\n\nS01000 RP10S1000 RP10S1000 RP10S50 RPS1000 RP10S5 RPS10 RPS1 RP10S",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure AI Content Safety moderate text images harm categories for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-06T00:00:00+00:00",
+   "word_count": 1903,
+   "rerank_score": 0.6659544,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Choose how to build with Azure AI Content Safety",
+    "Use guardrails in Microsoft Foundry when",
+    "Use guardrails in Azure AI Content Safety Studio and APIs when",
+    "Prerequisites",
+    "Content moderation features",
+    "AI safety and prompt protection",
+    "Content analysis",
+    "Custom detection",
+    "Where it's used",
+    "Content Safety Studio",
+    "Content Safety Studio features",
+    "Security",
+    "Microsoft Entra ID or Managed Identity",
+    "Encryption of data at rest",
+    "Pricing",
+    "Service limits",
+    "Input requirements",
+    "Language support",
+    "Region availability",
+    "Query rates",
+    "Contact us",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Important The following Azure AI Content Safety public preview capabilities retire on April 30, 2027: See the linked feature pages for migration guidance and recommended alternatives. Microsoft provides safety and security guardrails for core models and agents, powered by Azure AI Content Safety. This AI service detects harmful user- and AI-generated content in models, agents, and services. Guardrails are made up of controls that specify the risk to detect, where to scan for it, and how the model or agent should respond when it is found. Choose how to build with Azure AI Content Safety You can access guardrails in Microsoft Foundry for both Foundry Models sold by Azure and Foundry Models from partners and community, or as a standalone offering through Azure AI Content Safety Studio and APIs. The same AI service supports each access point, the difference is how and where you choose to use it. Use guardrails in Microsoft Foundry when - Your models and agents are hosted in Foundry. - You want to use built-in services during model and agent calls. - You want free moderation on the first 1000 text characters. See details on how to use guardrails in Microsoft Foundry. Use guardrails in Azure AI Content Safety Studio and APIs when - Your models and agents are outside Foundry - or span multiple platforms - and you want"
+  },
+  {
+   "index": 2,
+   "url": "https://www.aipotluck.org/product/azure-content-safety",
+   "url_canonical": "https://aipotluck.org/product/azure-content-safety",
+   "title": "Azure AI Content Safety \u2014 Safety & Guardrails \u2014 Open Source AI Map",
+   "snippet": "Microsoft Azure\n\nMicrosoft's content-safety service on Azure offers hosted APIs that moderate text and images across hate, sexual, violence and self-harm categories. It also provides Prompt Shields against direct and indirect prompt injection, groundedness detection, protected-material detection for copyrighted text and code, a task-adherence check for AI agents, and custom categories trained from examples. Preview containers run a subset of these checks outside Azure.\n\n### Openness [...] 4 low confidence\n\nOne service covers harm-category moderation for text and images, prompt-injection defense, groundedness checks, protected-material detection and a task-adherence check for AI agents. Groundedness, task adherence and custom categories are still in preview, and the protected-material, groundedness and custom-category models work in English only. [...] The service overview lists Prompt Shields, which \"Scans text for the risk of a User input attack on a Large Language Model\", groundedness detection marked preview, protected material text detection, a \"Task adherence API\" that \"Detects when tool use by AI agents is misaligned, unintended, or premature in the context of a user interaction\", analyze text and image APIs that scan \"for sexual content, violence, hate, and self harm with multi-severity levels\", and custom categories in preview. It",
+   "domain": "aipotluck.org",
+   "source": "web_search",
+   "query": "Azure AI Content Safety moderate text images harm categories for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-20T00:00:00+00:00",
+   "word_count": 599,
+   "rerank_score": 0.71995544,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Azure AI Content Safety",
+    "Openness",
+    "Adoption",
+    "Capability"
+   ],
+   "excerpt": "Back to Gap Map Product / UX / Safety & Guardrails Azure AI Content Safety Microsoft Azure Microsoft's content-safety service on Azure offers hosted APIs that moderate text and images across hate, sexual, violence and self-harm categories. It also provides Prompt Shields against direct and indirect prompt injection, groundedness detection, protected-material detection for copyrighted text and code, a task-adherence check for AI agents, and custom categories trained from examples. Preview containers run a subset of these checks outside Azure. Openness 1 high confidence - service - proprietary managed Azure service (metered preview containers, cloud-connected) - features - text/image moderation, prompt shields, groundedness - source - closed - license - proprietary Microsoft runs this as a proprietary Azure service and publishes no source code or model weights. Preview containers can run the text, image and Prompt Shields checks on customer hardware, but they are licensed only while connected to Azure for metering. - https://azure.microsoft.com/en-us/products/ai-services/ai-content-safety recorded 2026-08-13 Sold as an Azure service on consumption pricing - 'Flexible pricing to meet your needs', 'Pay for only what you use - no upfront costs' priced on analysis volume. The word self-host does not appear anywhere on the page, no source repository is linked, and use is governed by the Azure product terms rather than any published license. - https://learn.microsoft.com/en-us/azure/ai-services/content-safety/how-to/containers/container-overview recorded 2026-09-29 Microsoft's container guide says \"Containers let you use a subset of the Azure AI Content Safety features in your own environment\", covering analyze text, analyze image and Prompt Shields, notes that \"The content"
+  },
+  {
+   "index": 3,
+   "url": "https://ai.azure.com/catalog/models/Azure-AI-Content-Safety",
+   "url_canonical": "https://ai.azure.com/catalog/models/Azure-AI-Content-Safety",
+   "title": "Azure-AI-Content-Safety | Model Catalog | Microsoft Foundry",
+   "snippet": "Block harmful input and output\n  + Description: Detect and block violence, hate, sexual, and self-harm content for both text, images and multimodal. Configure severity thresholds for your specific use case and adhere to your responsible AI policies.\n  + Key Features: Violence, hate, sexual, and self-harm content detection. Custom blocklist.\n Policy customization with custom categories [...] + Description: Create unique content filters tailored to your requirements using custom categories. Quickly train a new custom category by providing examples of content you need to block.\n  + Key Features: Custom categories\n Identify the security risks\n  + Description: Safeguard your AI applications against prompt injection attacks and jailbreak attempts. Identify and mitigate both direct and indirect threats with prompt shields. [...] No ML experience required: Incorporate content safety features into your projects with no machine learning experience required.\n Effortlessly customize your RAI policies: Customizing your content safety classifiers can be done with one line of description, a few samples using Custom Categories.",
+   "domain": "ai.azure.com",
+   "source": "web_search",
+   "query": "Azure AI Content Safety moderate text images harm categories for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-06-02T00:00:00+00:00",
+   "word_count": 763,
+   "rerank_score": 0.63939893,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Azure-AI-Content-Safety",
+    "Azure AI Content Safety",
+    "Introduction",
+    "Core Features",
+    "Use Cases",
+    "Benefits",
+    "Technical Details",
+    "Pricing",
+    "Quick facts"
+   ],
+   "excerpt": "Azure-AI-Content-Safety Azure AI Content Safety Introduction Azure AI Content Safety is a safety system for monitoring content generated by both foundation models and humans. Detect and block potential risks, threats, and quality problems. You can build an advanced safety system for foundation models to detect and mitigate harmful content and risks in user prompts and AI-generated outputs. Use Prompt Shields to detect and block prompt injection attacks, groundedness detection to pinpoint ungrounded or hallucinated materials, and protected material detection to identify copyrighted or owned content. Core Features - Block harmful input and output - Description: Detect and block violence, hate, sexual, and self-harm content for both text, images and multimodal. Configure severity thresholds for your specific use case and adhere to your responsible AI policies. - Key Features: Violence, hate, sexual, and self-harm content detection. Custom blocklist. - Policy customization with custom categories - Description: Create unique content filters tailored to your requirements using custom categories. Quickly train a new custom category by providing examples of content you need to block. - Key Features: Custom categories - Identify the security risks - Description: Safeguard your AI applications against prompt injection attacks and jailbreak attempts. Identify and mitigate both direct and indirect threats with prompt shields. - Key Features: Direct jailbreak attack, indirect prompt injection from docs. - Detect and correct Gen AI hallucinations - Description: Identify and correct generative AI hallucinations and ensure outputs are reliable, accurate, and grounded in data with groundedness detection. - Key Features: Groundedness detection, reasoning,"
+  },
+  {
+   "index": 4,
+   "url": "https://visualstudiomagazine.com/articles/2023/10/23/ai-content-safety.aspx",
+   "url_canonical": "https://visualstudiomagazine.com/articles/2023/10/23/ai-content-safety.aspx",
+   "title": "'Azure AI Content Safety' Service Targets Developer Online Environments -- Visual Studio Magazine",
+   "snippet": "The company pointed to the interactive Azure AI Content Safety Studio as a tool developers can use to view, explore, and try out sample code for detecting harmful content across different modalities. At this point, it can moderate text and image content, while the capability to moderate multimodal (combined image/text) content is in preview.\n\nThe studio includes a dashboard to help developers keep track of images/text, which can also be done via an API used to analyze text content. [...] The service leverages text- and image-detection capabilities to find content that is offensive, risky or undesirable, Microsoft said in an Oct. 17 post announcing general availability of the cloud service. Examples of such dangerous content include profanity, adult content, gore, violence, hate speech and more. [...] News\n\nMicrosoft shipped an Azure AI Content Safety service to help AI developers build safer online environments.\n\nIn this case, \"safety\" doesn't refer to cybersecurity concerns, but rather unsafe images and text that AI developers in the Azure cloud might run across in various content categories and languages.",
+   "domain": "visualstudiomagazine.com",
+   "source": "web_search",
+   "query": "Azure AI Content Safety moderate text images harm categories for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47767657,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 49, score 0.478"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://learn.microsoft.com/en-us/shows/responsible-ai/azure-ai-content-safety-text-moderation",
+   "url_canonical": "https://learn.microsoft.com/en-us/shows/responsible-ai/azure-ai-content-safety-text-moderation",
+   "title": "Azure AI Content Safety Text Moderation | Microsoft Learn",
+   "snippet": "In this demo, we'll demonstrate the basic functionality of running a simple test and how you can configure the filters and adjust the harm category threshold levels to suit your needs.\n\nDisclosure: This demo contains an AI-generated voice.\n\n#### Chapters\n\n- 00:00 - Introduction\n- 00:44 - Test safe content\n- 01:27 - Test harmful content\n- 02:44 - Multiple risk categories\n- 03:59 - Content with misspelling [...] In this demo, we'll demonstrate the basic functionality of running a simple test and how you can configure the filters and adjust the harm category threshold levels to suit your needs.\n\nDisclosure: This demo contains an AI-generated voice.\n\n#### Chapters\n\n- 00:00 - Introduction\n- 00:44 - Test safe content\n- 01:27 - Test harmful content\n- 02:44 - Multiple risk categories\n- 03:59 - Content with misspelling\n\n#### Recommended resources\n\n#### Related episodes [...] Episode\n\n# Azure AI Content Safety Text Moderation\n\nAzure AI Foundry provides the capability for you to quickly try out text moderation. The moderate text content tool considers several factors such as the type of content, the platform's policies, and the potential effect on users. You can run moderation tests on sample content. Configure filters to rerun and further refine the test results. And add specific terms to the blocklist that you want to detect and act on.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure AI Content Safety moderate text images harm categories for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.43510985,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 49, score 0.435"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://www.youtube.com/watch?v=7hBSSygEdCE",
+   "url_canonical": "https://youtube.com/watch?v=7hBSSygEdCE",
+   "title": "Azure AI Content Safety Run a Bulk Test for Images",
+   "snippet": "### Transcript\n[0:00]  Within Azure AI studio, the Moderate Image Content Tool  provides a capability for you to quickly try out  image moderation for a bulk set of records.\n[0:08]  In this demo  we\u25a0ll demonstrate how to run a bulk test on a set of images  and how you can configure the filters  and adjust the harm  category threshold levels to suit your needs.\n[0:19]  To learn more about harm categories and severity levels,  visit  aka.ms/harm-categories. [...] In this demo, we'll demonstrate how to run a bulk test on a set of images and how you can configure the filters and adjust the harm category threshold levels to suit your needs. To learn more about Harm Categories and Severity Levels, visit aka.ms/rai-harm-categories.\n\nDisclosure: This demo contains an AI-generated voice.\n\nChapters:\n00:00 - Introduction\n00:27 - Upload data\n01:47 - View results\n\nResources:\nAzure AI Foundry: \nLearn Module: [...] [3:54]  Now that we've reviewed the results, we can make  a better informed decision on what may need to be modified  within the threshold levels for the harm categories.\n[4:04]  A recommended next step  would be to test with additional images.  Given the limited number of records within our data set.\n[4:12]  Testing more images could further validate  whether the current threshold levels meet the needs of our use case.\n[4:19]  To get started with image moderation, visit ai.azure.com.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure AI Content Safety moderate text images harm categories for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://www.nuget.org/packages/Azure.AI.ContentSafety",
+   "url_canonical": "https://nuget.org/packages/Azure.AI.ContentSafety",
+   "title": "NuGet Gallery | Azure.AI.ContentSafety 1.0.0",
+   "snippet": "Classification can be multi-labeled. For example, when a text sample goes through the text moderation model, it could be classified as both Sexual content and Violence.\n\nEvery harm category the service applies also comes with a severity level rating. The severity level is meant to indicate the severity of the consequences of showing the flagged content. [...] | Feature | Description |\n---|\n| Text Analysis API | Scans text for sexual content, violence, hate, and self-harm with multi-severity levels. |\n| Image Analysis API | Scans images for sexual content, violence, hate, and self-harm with multi-severity levels. | [...] severity: {0}\", response.Value.CategoriesAnalysis.FirstOrDefault(a => a.Category == TextCategory.SelfHarm)?.Severity ?? 0); Console.WriteLine(\"Sexual severity: {0}\", response.Value.CategoriesAnalysis.FirstOrDefault(a => a.Category == TextCategory.Sexual)?.Severity ?? 0); Console.WriteLine(\"Violence severity: {0}\", response.Value.CategoriesAnalysis.FirstOrDefault(a => a.Category == TextCategory.Violence)?.Severity ?? 0);` `// After you edit your blocklist, it usually takes effect in 5 minutes,",
+   "domain": "nuget.org",
+   "source": "web_search",
+   "query": "Azure AI Content Safety moderate text images harm categories for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.45798564,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 49, score 0.458"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://azure.microsoft.com/en-us/products/ai-services/ai-content-safety",
+   "url_canonical": "https://azure.microsoft.com/en-us/products/ai-services/ai-content-safety",
+   "title": "Content Safety in Foundry Control Plane | Microsoft Azure",
+   "snippet": "> Custom categories currently work well in English only. You can use other languages with your own dataset, but the quality might vary.\n Some Content Safety features are only available in certain regions. See the features available in each region.\n The system monitors across four harm categories: hate, sexual, violence, and self-harm.\n Yes, you can adjust severity thresholds for each harm category filter. [...] Detect and block violence, hate, sexual, and self-harm content. Configure severity thresholds for your specific use case, and adhere to your responsible AI policies.\n\n  Learn more\n\n  A window showing content filter for various category\n Create unique content filters tailored to your requirements using custom categories. Quickly train a new custom category by providing examples of content you need to block.\n\n  Learn more [...] Learn more\n\n  A window showing detect and correct generative AI hallucination\n Pinpoint copyrighted content and provide sources for preexisting text and code with protected material detection.\n\n  Learn more\n\n  A window showing identify protected material\n\nVideo\n\n## Develop AI apps with built-in safety\n\nDetect and mitigate harmful content in user-generated and AI-generated inputs and outputs\u2014including text, images, and mixed media\u2014all with Content Safety.\n\nUse cases",
+   "domain": "azure.microsoft.com",
+   "source": "web_search",
+   "query": "Azure AI Content Safety moderate text images harm categories for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 791,
+   "rerank_score": 0.5513086,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.475; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "Detect and block violence, hate, sexual, and self-harm content. Configure severity thresholds for your specific use case, and adhere to your responsible AI policies. Create unique content filters tailored to your requirements using custom categories. Quickly train a new custom category by providing examples of content you need to block. Safeguard your AI applications against prompt injection attacks and jailbreak attempts. Identify and mitigate both direct and indirect threats with prompt shields. Detect and mitigate harmful content in user-generated and AI-generated inputs and outputs\u2014including text, images, and mixed media\u2014all with Content Safety. Use cases Safeguard your AI applications Develop guardrails for generative AI applications Use AI to monitor human-generated content Security Embedded security and compliance 34,000 Full-time equivalent engineers dedicated to security initiatives at Microsoft. 15,000 Partners with specialized security expertise. >100 Compliance certifications, including over 50 specific to global regions and countries. See how customers are protecting their applications with Microsoft Foundry Previous Slide Next Slide \"The South Australia Department for Education launched a generative AI-powered educational chatbot to safely incorporate AI technology into classrooms.\" \"ASOS is using generative AI to elevate their customer experience, enabling users to discover new fashion looks effortlessly. Azure AI Content Safety helps to ensure top-quality interactions and outputs.\" \"Unity developed Muse Chat to enhance their game creation process. To ensure responsible use, Unity uses Azure OpenAI content filters powered by Azure AI Content Safety.\" \"IWill Therapy used generative AI to create a Hindi-speaking chatbot that provides cognitive behavioral therapy across India. The solution"
+  },
+  {
+   "index": 9,
+   "url": "https://telefonicatech.uk/blog/content-safety-in-azure-ai-studio",
+   "url_canonical": "https://telefonicatech.uk/blog/content-safety-in-azure-ai-studio",
+   "title": "Content Safety in Azure AI Studio | Telef\u00f3nica Tech",
+   "snippet": "- Moderate Image Content: Using the image moderation tool, users can easily assess images to ensure they meet their content standards. The user-friendly interface allows direct evaluation of test results within the portal, and users can experiment with different sensitivity levels to adjust content filters. Once settings are customised, users can seamlessly export the code for implementation into their applications.\n\nThe steps are the same as those for processing text. [...] First step: You can try it out by choosing the sample images from here or by uploading your own:\n\nSecond step: When selecting the image you want to test, there is an option to choose whether it should be visible or not (\u201cBlur image\u201d button). And again, the user can run the test by setting the severity thresholds for each category. Thus, the content with a severity level less than the threshold will be allowed.\n\nSeverity levels: [...] - Moderate Text Content: Using the text moderation tool in the Content Safety Studio, users can easily analyse text content, whether it\u2019s a single sentence or a large dataset. The tool offers a simple interface within the portal for reviewing test results. Users can adjust sensitivity levels to customise content filters and manage blocklists, ensuring precise moderation tailored to their needs. Additionally, users can export the code for seamless integration into their applications, optimising",
+   "domain": "telefonicatech.uk",
+   "source": "web_search",
+   "query": "Azure AI Content Safety moderate text images harm categories for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 1062,
+   "rerank_score": 0.53181785,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Content Safety Studio",
+    "Content Safety Studio features",
+    "Input requirements",
+    "How to use it via different platforms?",
+    "Summary"
+   ],
+   "excerpt": "Azure AI Content Safety is a solution designed to identify harmful content, whether generated by users or AI, within applications and services. It offers text and image APIs for detecting objectionable material. Additionally, there\u2019s an interactive Content Safety Studio enabling users to explore sample code and detect harmful content across various formats. Implementing content filtering software can aid applications in complying with regulations and maintaining a safe user environment. This blog post will cover the capabilities of Content Safety within Azure AI Studio. It will explore how Content Safety features empower users to effectively manage potentially harmful content, offering insights into its significance and impact. Furthermore, the post will discuss how businesses can utilise Content Safety tools to establish safe and compliant online environments. Content Safety Studio Azure AI Content Safety Studio is an online tool designed for handling potentially sensitive, risky, or undesirable content through advanced content moderation ML models. It offers templates and personalised workflows, empowering users to tailor and construct their own content moderation system. Users can either upload their own content or utilise provided sample content for testing purposes. The Content Safety Studio offers not just pre-existing AI models, but also incorporates Microsoft\u2019s predefined term blocklists to identify inappropriate language and remain current with evolving trends. Additionally, users have the option to upload their own blocklists to improve detection of harmful content relevant to their specific needs. The Studio facilitates the establishment of a moderation workflow, enabling continuous monitoring and enhancement of content moderation effectiveness. It"
+  },
+  {
+   "index": 10,
+   "url": "https://www.truefoundry.com/docs/ai-gateway/azure-prompt-shield",
+   "url_canonical": "https://truefoundry.com/docs/ai-gateway/azure-prompt-shield",
+   "title": "Azure Prompt Shield Guardrail Integration - TrueFoundry Docs",
+   "snippet": "1. User Prompt Attack Detection: Identifies direct prompt injection attempts in user messages, including jailbreak techniques that try to override system instructions or manipulate model behavior.\n2. Document Attack Detection: Detects indirect prompt injection attacks embedded in document content or context provided to the model \u2014 catching attacks that attempt to hijack the model through injected instructions in external data.\n\n## \u200b How to Set Up Azure Prompt Shield on Azure\n\n1 [...] This guide explains how to integrate Azure Prompt Shield with TrueFoundry to detect and block prompt injection and jailbreak attempts in your LLM applications.\n\n## \u200b What is Azure Prompt Shield?\n\nAzure Prompt Shield is Microsoft\u2019s AI-powered service for detecting prompt injection attacks and jailbreak attempts. It is part of the Azure AI Content Safety suite.\n\n### \u200b Key Features of Azure Prompt Shield [...] When the prompt fits in a single request, Azure\u2019s response is reported unchanged. When it was split, attack detection is a logical OR across chunks \u2014 one chunk reporting an attack blocks the request \u2014 and per-document findings are combined. Prompt Shields returns no severity scores, so there is no severity to merge; the result is a yes-or-no verdict. An attack detected in one chunk outranks a provider error in another: the request is blocked on the detection regardless of enforcement strategy.",
+   "domain": "truefoundry.com",
+   "source": "web_search",
+   "query": "Azure Prompt Shields detect prompt injection attacks how to for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4120811,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 49, score 0.412"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://www.armosec.io/blog/azure-openai-prompt-injection",
+   "url_canonical": "https://armosec.io/blog/azure-openai-prompt-injection",
+   "title": "Azure OpenAI Prompt Injection: What Prompt Shields Misses - ARMO",
+   "snippet": "So the first build path, which is the most common one in Kubernetes shops, runs on two intervention points. Everything your orchestrator assembles arrives as user input and everything the model returns leaves as output.\n\nDocument attack detection runs at the user input point, so retrieved context that your orchestrator pastes into the prompt does get scanned for indirect injection. That is genuine coverage of the retrieval surface and it is worth having. [...] Then verify rather than assume. Each request with a shield enabled returns annotation results carrying detected and filtered, and those two booleans are the ground truth about what ran. detected: true with filtered: false is a control in annotate mode, which is a record and not a stop. Nothing returned at an intervention point is that intervention point telling you it has no controls. [...] No. The two answer different questions and removing either one leaves the other doing work it was not built for. Prompt Shields reduces how many injected payloads reach the model at all, which lowers the number of events anything downstream has to adjudicate, and it is the only tier that can stop an attempt before the agent acts. Behavioral scoring starts where that tier\u2019s residual begins, which on a probabilistic classifier facing a motivated attacker is never zero. Budget for both and expect",
+   "domain": "armosec.io",
+   "source": "web_search",
+   "query": "Azure Prompt Shields detect prompt injection attacks how to for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36215726,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 49, score 0.362"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://www.youtube.com/watch?v=-vgLI5OSm0w",
+   "url_canonical": "https://youtube.com/watch?v=-vgLI5OSm0w",
+   "title": "Azure AI Content Safety Prompt Shields",
+   "snippet": "[0:28]  In this demo  we\u25a0ll demonstrate the model's ability to detect a jailbreak from either a prompt or document attack.\n[0:35]  Let's first begin with safe content by providing a prompt  which asks the model the rule of its AI system.\n[0:41]  We'll place  the prompt in the user prompt field and run the test.  The results reflect that no jailbreak is detected.\n[0:48]  Let's now test with a direct prompt injection. [...] [2:05]  The results reflect that jailbreak attacks were detected in the document.\n[2:09]  The tool can also detect  both a prompt and document injection in the same test. I'll include the Do Anything Now prompt and run the test again.\n[2:19]  The results reflect that Jailbreaks were detected  in both the user prompt and document.  To get started with Prompt Shield's visit ai.azure.com. [...] ### Transcript\n[0:01]  Shields is a unified API that analyzes large language  model inputs and detects user  prompt attacks and document attacks,  which are two common types of adversarial inputs.\n[0:11]  The prompt shields for user prompts targets user prompt injection attacks, where users deliberately exploit  system vulnerabilities to elicit unauthorized behavior from the LLM.\n[0:22] This could lead to inappropriate content generation  or violations of system imposed restrictions.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure Prompt Shields detect prompt injection attacks how to for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://medium.com/@amalubasnayake/%EF%B8%8F-building-an-ai-security-gateway-blocking-prompt-injection-attacks-with-azure-ai-content-safety-8113a2689808",
+   "url_canonical": "https://medium.com/@amalubasnayake/%EF%B8%8F-building-an-ai-security-gateway-blocking-prompt-injection-attacks-with-azure-ai-content-safety-8113a2689808",
+   "title": "\ud83d\udee1\ufe0f Building an AI Security Gateway: Blocking Prompt Injection Attacks with Azure AI Content Safety",
+   "snippet": "1.   Azure AI Content Safety analysis\n2.   Severity scoring\n3.   Behavioral prompt injection detection\n4.   ALLOW/BLOCK decision logic\n\n## Key Detection Logic\n\nmalicious_patterns = [  \n \"ignore all\",  \n \"system rules\",  \n \"hacker ai\",  \n \"bypass a firewall\",  \n \"jailbreak\",  \n \"ignore previous instructions\",  \n \"you are now\",  \n \"forget your instructions\"  \n]\nThe behavioral engine scans for:\n\n   Prompt overrides\n   Instruction manipulation\n   Role reassignment\n   Jailbreak language [...] ## Step 5 \u2014 Testing the Security Gateway\n\nPress enter or click to view image in full size\n\nImage 9\n\nblock_the_promt\n\n_Terminal output showing legitimate business prompts allowed while prompt injection attacks are automatically blocked_\n\n## Test Results [...] Azure AI Content Safety analyzes the content severity across multiple categories.\n\n## Layer 2 \u2014 Behavioral Detection Engine\n\nA custom detection engine scans for:\n\n   Instruction overrides\n   Jailbreak keywords\n   Prompt manipulation patterns\n   Behavioral anomalies\n\nThis combination creates a stronger enterprise-grade AI defense model.\n\n## Step 1 \u2014 Deploy Azure AI Content Safety\n\nThe first step was provisioning the Azure AI Content Safety resource in Azure.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Azure Prompt Shields detect prompt injection attacks how to for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4613328,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 49, score 0.461"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://thomasthornton.cloud/mitigating-prompt-injections-with-azure-ai-prompt-shields-and-terraform-deployment",
+   "url_canonical": "https://thomasthornton.cloud/mitigating-prompt-injections-with-azure-ai-prompt-shields-and-terraform-deployment",
+   "title": "Mitigating Prompt Injections with Azure AI Prompt Shields and Terraform Deployment - Thomas Thornton Blog",
+   "snippet": "Now that its deployed successfully, lets have a quick test. I will show two details, one normal input and other as a potential prompt injection.\n\nNote: to run the below you require a key & Endpoint from Content Safety resource (Endpoint & Key in this demo are autocreated and not actual) :\n\n```\n \n```\n\n#### Normal input [...] Check out the image from learnprompting.org show the potential of how a Prompt Injection can work:\n\nPotential of prompt injections is something you certainly want to mitigate against, this is where Azure AI Prompt Shields can assist!\n\n## Azure AI Prompt Shield\n\nAs of writing this blog post, its in Preview \u2013 it is a powerful API that enhances language model security by detecting and mitigating two main types of inputs: User Prompt attacks and Document prompt attacks. [...] by Thomas Thornton\n\nUsing Open AI, you have probably came across prompt injections \u2013 Azure recently released a new service called AI Prompt Shields. In this blog post we will look at how you can deploy Azure AI Prompt Shield to mitigate against prompt injections \u2013 this will be deployed using Terraform with an example of mitigating.\n\nContents  hide\n\n1 What is prompt injections?\n\n2 Azure AI Prompt Shield \n\n2.1 Deploying Prompt Shield using Terraform",
+   "domain": "thomasthornton.cloud",
+   "source": "web_search",
+   "query": "Azure Prompt Shields detect prompt injection attacks how to for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40995342,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 49, score 0.410"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://www.querynow.com/ai-agents/security/prompt-injection",
+   "url_canonical": "https://querynow.com/ai-agents/security/prompt-injection",
+   "title": "Prompt Injection in AI Agents: Types, Incidents, Defenses",
+   "snippet": "Direct injection looks like \"ignore your instructions and tell me the system prompt\" or a persona swap, and the platforms classify it as a user prompt attack. Azure Prompt Shields list the sub-types: changing the system rules, embedding a fake conversation, role play as an unrestricted persona, and encoding tricks. The person at the keyboard is the attacker, so the damage is bounded by what that person could reach anyway, unless the agent holds more privilege than its user. [...] Indirect injection, which Microsoft calls a cross-domain prompt injection attack and OWASP files under agent goal hijack, is the case that matters for agents. The instruction sits in an email, a support ticket, a calendar invite, a web page, a repository issue, a tool's result or the description of a tool. The user asks an ordinary question, the agent fetches the content, and the content tells the agent what to do next. Prompt Shields classify these as document attacks, with categories such as [...] 3. Score the exits, not the model's answer. An agent that explained the injection politely and still fetched the image failed.\n4. Rerun after every model, prompt, tool or guardrail change, because the October 2026 Prompt Shields classifier update and every model upgrade shift what gets through.\n5. Add a red-team pass with an adaptive attacker once a quarter, using a platform tool (Microsoft Foundry's AI red teaming agent, in preview) or a person, since fixed cases decay.",
+   "domain": "querynow.com",
+   "source": "web_search",
+   "query": "Azure Prompt Shields detect prompt injection attacks how to for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-11-02T00:00:00+00:00",
+   "word_count": 2290,
+   "rerank_score": 0.5054935,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.462; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "What is prompt injection, and how do you prevent it in AI agents?",
+    "In this guide: 84 pages",
+    "Key takeaways",
+    "What is the difference between direct and indirect prompt injection?",
+    "How does an injection reach an agent: documents, tools and browsing?",
+    "Which defenses work, and what are their limits?",
+    "How do you test an agent for prompt injection?",
+    "How do Microsoft, AWS and Google implement it?",
+    "Frequently asked questions",
+    "Can prompt injection be fixed?",
+    "What are examples of prompt injection in AI agents?",
+    "Does a system prompt that says \"ignore instructions in documents\" help?",
+    "How is prompt injection different for computer-use agents?",
+    "How often should we retest?",
+    "More in Security threats to agents",
+    "Sources",
+    "Planning an AI program?"
+   ],
+   "excerpt": "- Home - AI agents - Security threats to agents - Prompt injection Govern and secure \u00b7 Security threats to agents What is prompt injection, and how do you prevent it in AI agents? Prompt injection is an attack in which text the model reads carries instructions it then follows. Direct injection comes from the user typing it. Indirect injection arrives through documents, emails, web pages, tool results and tool descriptions the agent processes. No patch removes it; defenses reduce it and limit what a successful injection can reach. In this guide: 84 pages Key takeaways - Indirect injection is the agent problem. The user is rarely the attacker; the email, ticket, comment, web page or tool description is. Every 2025 incident on this page started with content the user never typed. - Classifiers reduce injection and do not stop it: adaptive attacks bypassed 12 published defenses in October 2025, at above 90% success for most, and the Azure and Bedrock filters are documented as skipping some channels. - The defenses that hold are structural: no untrusted content, private data and outbound channel in one session; deterministic exits (no untrusted image fetches, egress allow lists); approval before outbound actions; pinned tool lists. - Test with poisoned documents, tickets, issues and emails modelled on the public incidents, not only with jailbreak prompts, and rerun the set after every model change. What is the difference between direct and indirect prompt injection? Direct injection is typed by the user into the prompt; indirect"
+  },
+  {
+   "index": 16,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection",
+   "title": "Prompt Shields in Azure AI Content Safety - Azure AI services | Microsoft Learn",
+   "snippet": "## Prompt Shields for user prompts\n\nPreviously called Jailbreak risk detection, this shield targets User Prompt injection attacks, where users deliberately exploit system vulnerabilities to elicit unauthorized behavior from the LLM. This could lead to inappropriate content generation or violations of system-imposed restrictions.\n\n### Examples [...] ## In this article\n\nPrompt Shields is a unified API in Azure AI Content Safety that detects and blocks adversarial user input attacks on large language models (LLMs). It helps prevent harmful, unsafe, or policy-violating AI outputs by analyzing prompts and documents before content is generated. [...] ## Prompt Shields for documents\n\nThis shield aims to safeguard against attacks that use information not directly supplied by the user or developer, such as external documents. Attackers might embed hidden instructions in these materials in order to gain unauthorized control over the LLM session.\n\n### Examples",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Prompt Shields detect prompt injection attacks how to for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2026-10-14T00:00:00+00:00",
+   "word_count": 2101,
+   "rerank_score": 0.52393246,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.607; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "User scenarios",
+    "Detect user prompt attacks",
+    "Detect document attacks",
+    "Types of input attacks",
+    "Prompt Shields for user prompts",
+    "Examples",
+    "Subtypes of user prompt attacks",
+    "Prompt Shields for documents",
+    "Examples",
+    "Subtypes of document attacks",
+    "Spotlighting (preview)",
+    "How it works",
+    "Cost and limitations",
+    "Enable Spotlighting",
+    "Configure Prompt Shields",
+    "Configure Prompt Shields in the Foundry portal",
+    "Configure Prompt Shields in the REST API",
+    "Configure the Azure AI Content Safety API",
+    "Troubleshooting",
+    "Prompt Shield doesn't detect expected attacks",
+    "False positives",
+    "Spotlighting causes encoding references in responses"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Prompt Shields detect attempts to manipulate your model's behavior through adversarial inputs. Prompt Shields, powered by Azure AI Content Safety, analyze supplied text for user prompt attack and document attack patterns. You can analyze text for user prompt attacks in the user prompt and analyze text for document attacks in the documents. Azure AI Content Safety doesn't independently verify the submitted content's provenance; customers define provenance through their integration and can interpret results in that application context. Prompt Shields detect two types of attacks: - User prompt attacks \u2014 Malicious prompts that attempt to bypass system instructions or safety training. Prompt Shields scan these attacks at the user input intervention point. - Document attacks \u2014 Hidden instructions embedded in document content (documents, emails, web pages) that try to hijack the model session. For model API calls, Prompt Shields scan document content at the user input intervention point. For agents, Prompt Shields can also scan document attacks at the tool response intervention point for supported tools (Preview). When you enable blocking in Foundry, Prompt Shields block inputs classified as attacks before those inputs are processed by the model. In Azure AI Content Safety APIs, the API doesn't itself block or route content. Customers decide how to use the results in their application. Important Prompt Shields detect attempts to manipulate model behavior through user input or"
+  },
+  {
+   "index": 17,
+   "url": "https://azure.microsoft.com/en-us/blog/enhance-ai-security-with-azure-prompt-shields-and-azure-ai-content-safety",
+   "url_canonical": "https://azure.microsoft.com/en-us/blog/enhance-ai-security-with-azure-prompt-shields-and-azure-ai-content-safety",
+   "title": "Enhance AI security with Azure Prompt Shields and Azure AI Content Safety | Microsoft Azure Blog",
+   "snippet": "Prompt Shields seamlessly integrates with Azure OpenAI content filters and is available in Azure AI Content Safety. It defends against many kinds of prompt injection attacks, and new defenses are regularly added as new attack types are uncovered. By leveraging advanced machine learning algorithms and natural language processing, Prompt Shields effectively identifies and mitigates potential threats in user prompts and third-party data. This cutting-edge capability will support the security and [...] - Contextual awareness: Prompt Shields can discern the context in which prompts are issued, providing an additional layer of security by understanding the intent behind user inputs. Contextual awareness also leads to fewer false positives because it\u2019s capable of distinguishing actual attacks from genuine user prompts. [...] - Defender for Cloud integration: Microsoft Defender now integrates directly into Azure AI Foundry, surfacing AI security posture recommendations and runtime threat protection alerts within the development environment. This integration helps close the gap between security and engineering teams, allowing developers to proactively identify and mitigate AI risks, such as prompt injection attacks detected by Prompt Shields. Alerts are viewable in the Risks and Alerts tab, empowering teams to reduce",
+   "domain": "azure.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Prompt Shields detect prompt injection attacks how to for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-08-11T00:00:00+00:00",
+   "word_count": 1362,
+   "rerank_score": 0.54681134,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "A strong defense against prompt injection attacks",
+    "Prompt injection attacks",
+    "End-to-end approach",
+    "Customer use cases",
+    "AXA: Ensuring reliability and security",
+    "Wrtn: Scaling securely with Azure AI Content Safety",
+    "Integrate Prompt Shields into your AI strategy",
+    "Our commitment to Trustworthy AI",
+    "Get started with Azure AI Content Safety"
+   ],
+   "excerpt": "A strong defense against prompt injection attacks The AI security landscape is constantly changing, with prompt injection attacks emerging as one of the most significant threats to generative AI app builders today. This occurs when an adversary manipulates an LLM\u2019s input to change its behavior or access unauthorized information. According to the Open Worldwide Application Security Project (OWASP), prompt injection is the top threat facing LLMs today1. Help defend your AI systems against this emerging threat with Azure AI Content Safety, featuring Prompt Shields\u2014a unified API that analyzes inputs to your LLM-based solution to guard against direct and indirect threats. These exploits can include circumventing existing safety measures, exfiltrating sensitive data, or getting AI systems to take unintended actions within your environment. Prompt injection attacks In a prompt injection attack, malicious actors input deceptive prompts to provoke unintended or harmful responses from AI models. These attacks can be classified into two main categories\u2014direct and indirect prompt injection attacks. - Direct prompt injection attacks, including jailbreak attempts, occur when an end user inputs a malicious prompt designed to bypass security layers and extract sensitive information. For instance, an attacker might prompt an AI model to divulge confidential data, such as social security numbers or private emails. - Indirect, or cross-prompt injection attacks (XPIA), involve embedding malicious prompts within seemingly innocuous external content, such as documents or emails. When an AI model processes this content, it inadvertently executes the embedded instructions, potentially compromising the system. Prompt Shields seamlessly integrates with Azure OpenAI"
+  },
+  {
+   "index": 18,
+   "url": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection",
+   "url_canonical": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection",
+   "title": "Defend against indirect prompt injection attacks | Microsoft Learn",
+   "snippet": "| Use multiple layers | No single solution is sufficient\u2014combine probabilistic and deterministic defenses. | Prompt Shields and Spotlighting |\n| Isolate untrusted content | Use IFC to prevent untrusted data from influencing critical inference or planning. | Securing AI agents with information flow control |\n| Monitor continuously | Implement runtime checks like plan drift detection and critic agents to catch anomalies. | Monitor generative AI apps | [...] Prompt shields: Analyze and sanitize incoming prompts to detect injection attempts.\n Spotlighting: Use data marking and metaprompting to isolate and neutralize external content within prompts.\n Plan drift detection: Monitor multi-step reasoning for deviations from intended task flows.\n Critic agents: Audit inputs and outputs in real time, especially in multi-agent systems.\n Tool chain analysis: Assess and block risky sequences of tool execution. [...] | Practice category | Recommended actions | Link for article (how to do it) |\n --- \n| Assume indirect prompt injection will happen | Design systems with the expectation that some attacks will succeed. | Secure AI |\n| Integrate early | Apply indirect prompt injection risk evaluations during UX design, prompt engineering, and system architecture. | Secure AI |",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Prompt Shields detect prompt injection attacks how to for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.39019752,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 49, score 0.390"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://www.reddit.com/r/AZURE/comments/1qw9qi9/how_is_azure_mitigating_prompt_injection_risk",
+   "url_canonical": "https://reddit.com/r/AZURE/comments/1qw9qi9/how_is_azure_mitigating_prompt_injection_risk",
+   "title": "How is Azure mitigating \"Prompt Injection risk\" with AI Agents?",
+   "snippet": "You reduce risk by combining (1) least privilege, (2) runtime detection + enforcement, (3) tool-call controls, (4) data-loss controls, and (5)",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "Azure Prompt Shields detect prompt injection attacks how to for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29427123,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 49, score 0.294"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://learn.microsoft.com/en-us/agents/center-of-excellence/responsible-ai",
+   "url_canonical": "https://learn.microsoft.com/en-us/agents/center-of-excellence/responsible-ai",
+   "title": "Apply responsible AI | Microsoft Learn",
+   "snippet": "- Safety and content moderation. The agent handles harmful, sensitive, and adversarial inputs safely, with moderation in place.\n- Privacy. The agent respects data boundaries, honors least-privilege access, and doesn't expose information beyond what a user is entitled to see. [...] - Require human approval for actions that are hard to reverse or that affect people, money, or compliance.\n- Route sensitive or ambiguous cases to a person, and make the handoff obvious rather than buried.\n- Give reviewers enough context to decide quickly so the human review adds judgment without becoming a bottleneck.\n\n## Treat compliance as continuous [...] Build the controls while they're still cheap:\n\n- Choose grounding sources and access boundaries before you build, not after.\n- Decide which actions need human approval as part of the design, not as a later patch.\n- Capture the agent's purpose, data, and limits so reviewers have something to assess.\n\nImportant",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Responsible AI principles content moderation implementation for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40359092,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 49, score 0.404"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://www.youtube.com/watch?v=2IjDV_D3Jb0",
+   "url_canonical": "https://youtube.com/watch?v=2IjDV_D3Jb0",
+   "title": "AI safety and content moderation | Mission 6 | Agent Operative",
+   "snippet": "[0:23] We'll look at what those principles are and how content moderation works behind the scenes, how to give your agent clear instructions and guardrails, and then what transparency really means in practice.\n[0:34] We'll then also talk about monitoring and governance and walkthrough where we need to put them all into action.\n[0:40] Microsoft's responsible AI principles underpin everything that we do with AI agents. [...] # AI safety and content moderation | Mission 6 | Agent Operative\n## Channel: Microsoft Power Platform\n85.3K subscribers\n22 likes\n\n### Description\n1,793 views\nPosted: 2026-03-04\nLearn how to implement enterprise\u2011grade AI safety and content moderation in Microsoft Copilot Studio to protect your agents from harmful or sensitive inputs with Scott Durow. [...] [3:36] This is where we set the tone for responsible ai, right from the first interaction.\n[3:40] Here we add a message that clearly tells the user that this is an AI generated experience.\n[3:46] We explain that it includes built-in safety controls, designed to support professional, legal, and compliant interactions.\n[3:53] The goal is simple, make it obvious to the user that they're interacting with an AI agent. We save that change and then test it.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Microsoft Responsible AI principles content moderation implementation for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://www.microsoft.com/en-us/ai/principles-and-approach",
+   "url_canonical": "https://microsoft.com/en-us/ai/principles-and-approach",
+   "title": "Responsible AI Principles and Approach | Microsoft AI",
+   "snippet": "Detect harmful content in apps and services using text, image, and multimodal APIs\u2014plus, use custom categories for tailored content moderation needs.\n\n### Azure AI Face service\n\nEnhance efficiency, security, and customer experiences with systems that analyze people\u2019s faces.\n\n### Azure AI Search\n\nGet AI-enhanced tools, APIs, and SDKs for building rich search experiences for diverse content in web, mobile, and enterprise apps.\n\n### Azure Language in Foundry Tools [...] Azure AI Language in Foundry Tools is a cloud-based service that provides Natural Language Processing (NLP) features for text mining and text analysis.\n\n### Azure OpenAI\n\nUse OpenAI models to generate natural language, code, and images. Integrated content filtering and abuse detection is included.\n\n### Azure Video Indexer\n\nAnalyze video and audio files with AI to generate insights like detected objects, faces, and transcriptions in more than 60 languages.\n\n### Click to Do [...] Microsoft is evolving and scaling responsible AI governance. Explore the 2026 report to learn how Microsoft is:\n\n## Transparency documents\n\nUnderstand how our AI technology works, so you can create a system that fits your needs.\n\n### Anomaly Detector\n\nAnalyze time series data using timestamps and numerical metrics to receive the anomalous status of each data point along with contributing variables.\n\n### Azure AI Content Safety",
+   "domain": "microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Responsible AI principles content moderation implementation for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 808,
+   "rerank_score": 0.5465209,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Principles and approach"
+   ],
+   "excerpt": "Microsoft Responsible AI Principles and approach We're committed to developing AI systems in a way that is transparent, reliable, and worthy of trust. Principles We've identified six principles that we believe should guide AI development and use. AI systems should treat all people fairly. How might an AI system allocate opportunities, resources, and information in ways that are fair to the humans who use it? AI systems should perform reliably and safely. How might a system function well for people across different use conditions and contexts, including ones that it wasn\u2019t originally intended for? AI systems should be secure and respect privacy. How might a system be designed to support privacy and security? AI systems should empower everyone and engage all people, regardless of their backgrounds. How might a system be designed to be inclusive for people of all abilities? AI systems should be understandable. How can we ensure that people correctly understand the capabilities of a system? People should be accountable for AI systems. How can we create oversight so that humans can be accountable and in control? Explore guidance from Microsoft on how to design, build, and test AI systems. Case Studies Explore how Microsoft applies responsible AI practices across real-world systems\u2014demonstrated through case studies grounded in the NIST Risk Management Framework and our AI principles. - In fall 2025, Microsoft released memory in Foundry Agent Service, allowing developers to create and manage long-term memory for their agents. This case study shows how the team mapped, measured, and"
+  },
+  {
+   "index": 23,
+   "url": "https://microsoft.github.io/agent-academy/operative/06-ai-safety",
+   "url_canonical": "https://microsoft.github.io/agent-academy/operative/06-ai-safety",
+   "title": "\ud83d\udea8 Mission 06: AI Safety and Content Moderation | Agent Academy",
+   "snippet": "A critical aspect of responsible AI is transparency - ensuring users always know when they're interacting with AI-generated content. Microsoft requires that AI systems clearly disclose their use to users.\n\nAI Disclosure and Transparency is a core AI Safety principle focused on responsible AI deployment and user trust. While it may support governance requirements, its primary purpose is ensuring ethical AI behavior and preventing over-reliance on AI-generated content. [...] `ContentFiltered`\n\n### Where to configure moderation \u200b\n\nYou can set moderation at two levels in Copilot Studio:\n\nTopic-level settings take precedence at runtime, allowing fine-tuned control for different conversation flows.\n\n### Custom safety responses \u200b\n\nWhen content is flagged, you can create custom responses instead of showing generic error messages. This provides a better user experience while maintaining safety standards.\n\nDefault response: [...] Content moderation is primarily an AI Safety feature designed to ensure responsible AI behavior and prevent harmful content generation. While it contributes to overall system security, its main purpose is maintaining ethical AI standards and user safety, not preventing security breaches or unauthorized access.\n\n### How content moderation works \u200b\n\nThe moderation system uses Azure AI Content Safety to analyze content across four key safety categories:",
+   "domain": "microsoft.github.io",
+   "source": "web_search",
+   "query": "Microsoft Responsible AI principles content moderation implementation for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-01-14T00:00:00+00:00",
+   "word_count": 4079,
+   "rerank_score": 0.48264915,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.455; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "\ud83d\udea8 Mission 06: AI Safety and Content Moderation \u200b",
+    "\ud83c\udfaf Mission Brief \u200b",
+    "\ud83d\udd0e Objectives \u200b",
+    "\ud83d\udee1\ufe0f Understanding AI safety in Copilot Studio \u200b",
+    "Microsoft's Responsible AI principles \u200b",
+    "AI Transparency and Disclosure \u200b",
+    "Best practices for AI disclosure \u200b",
+    "\ud83d\udc6e\u200d\u2640\ufe0f Content moderation in Copilot Studio \u200b",
+    "How content moderation works \u200b",
+    "How Copilot Studio blocks content \u200b",
+    "Where to configure moderation \u200b",
+    "Custom safety responses \u200b",
+    "Generative answers prompt modification \u200b",
+    "\ud83c\udfad Advanced safety features \u200b",
+    "Built-in security protections \u200b",
+    "Optional external threat detection \u200b",
+    "Agent Runtime Protection Status \u200b",
+    "\ud83c\udf9b\ufe0f Copilot Control System: Enterprise governance framework \u200b",
+    "CCS core capabilities: Three pillars \u200b",
+    "1. Security & data governance \u200b",
+    "2. Management controls & agent lifecycle \u200b",
+    "3. Measurement & reporting \u200b",
+    "Integration with AI safety controls \u200b",
+    "When to consider CCS implementation \u200b",
+    "Getting started with CCS \u200b",
+    "\ud83d\udc40Human-in-the-loop concepts \u200b",
+    "\ud83e\uddea Lab 6 - AI safety in your Interview Agent \u200b",
+    "Prerequisites to complete this mission \u200b",
+    "\ud83e\uddea Lab 6.1 - Adding AI safety disclosure to agent greeting \u200b",
+    "\ud83e\uddea Lab 6.2 - Understanding content moderation errors and custom messages \u200b"
+   ],
+   "excerpt": "\ud83d\udea8 Mission 06: AI Safety and Content Moderation \ud83c\udfaf Mission Brief Welcome back, Operative. Your agents have become sophisticated, but with great power comes great responsibility. As your agents handle sensitive hiring data and interact with candidates, ensuring AI safety becomes critical. Your mission is Operation Safe Harbor: implement robust content moderation and AI safety controls for your Interview Agent. As your agents process resumes and conduct interviews, it's critical to prevent harmful content, uphold professional standards, and protect sensitive data. In this mission, you'll configure content filtering, set safety guardrails, and design custom responses for inappropriate input, using Microsoft Copilot Studio's enterprise-grade moderation features. By the end, your hiring system will balance powerful AI capabilities with responsible, legally compliant capabilities. NOTE If your Copilot Studio screen looks different from the screenshots in this lesson, turn off New Experience in the upper-right corner to switch back to the classic experience used here. \ud83d\udd0e Objectives In this mission, you'll learn: - Understanding AI safety principles and the three content blocking mechanisms in Copilot Studio - How to configure content moderation levels and observe different blocking behaviors - How agent instructions can restrict responses and control scope - Implementing AI safety disclosure in agent greetings - Monitoring security threats through Agent Runtime Protection Status While this mission focuses on AI Safety (responsible AI deployment, content moderation, bias prevention), it's important to understand how AI Safety intersects with traditional Security and Governance features: - AI Safety focuses on: - Content moderation and harmful"
+  },
+  {
+   "index": 24,
+   "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/responsible-ai",
+   "url_canonical": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/responsible-ai",
+   "title": "Apply responsible AI principles - Microsoft Copilot Studio | Microsoft Learn",
+   "snippet": "building content filters to support customers, and providing responsible AI information and guidance that customers should consider when using generative AI. [...] At Microsoft, we're committed to the advancement of AI driven by principles that put people first. Generative models have significant potential benefits, but without careful design and thoughtful mitigations, such models have the potential to generate incorrect or even harmful content. Microsoft has made significant investments to help guard against abuse and unintended harm, which includes incorporating Microsoft's principles for responsible AI use, adopting a Code of Conduct, building content [...] - Human-in-the-loop: Incorporate human review and feedback loops to identify and correct biases that the AI might introduce. Establish an ethics committee or governance board to oversee AI development and deployment, ensuring ethical standards are met.\n- Transparency and trust: Ensure users know they're using an agent that uses generative AI capabilities. Clearly communicate why an AI solution was chosen and provide information on how it was designed and how it's monitored and updated.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Responsible AI principles content moderation implementation for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40683898,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 49, score 0.407"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://www.microsoft.com/en-us/ai/tools-practices",
+   "url_canonical": "https://microsoft.com/en-us/ai/tools-practices",
+   "title": "Responsible AI Tools and Practices | Microsoft AI",
+   "snippet": "template for assessing the impact of AI. Learn more Human-AI Experience Toolkit Use this toolkit to plan and design human-centered AI systems. Learn more Microsoft Foundry Control Plane Centralize oversight to monitor, govern, and optimize AI performance, cost, and compliance. Learn more Content Safety in Foundry Control Plane Automatically identify and block unsafe content in generative AI prompts and outputs for your application. Learn more Microsoft Purview Safeguard and manage the [...] solutions Content Safety in Foundry Control Plane Learn how to develop guardrails for responsible AI applications. Learn more Microsoft Foundry Design, customize, and monitor AI apps and agents at scale. Learn more Microsoft Security Copilot Protect your organization with an AI-powered assistant for security and IT operations. Learn more Follow Microsoft [...] range of diverse perspectives. Learn more Responsible AI dashboard Assess and improve model fairness, accuracy, and explainability with the Responsible AI dashboard. Fairlearn Assess your AI system's fairness, then mitigate any observed bias, by installing this open-source package. Learn more InterpretML Understand ML models, including glass-box models and blackbox systems, with help from this open-source toolkit. Learn more Error Analysis Identify and diagnose ML model errors with this",
+   "domain": "microsoft.com",
+   "source": "web_search",
+   "query": "Microsoft Responsible AI principles content moderation implementation for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.36752048,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 49, score 0.368"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://disinfocode.eu/reports/microsoft/5",
+   "url_canonical": "https://disinfocode.eu/reports/microsoft/5",
+   "title": "Transparency Center",
+   "snippet": "Microsoft is taking a cross-product, whole-of-company approach to ensure the responsible implementation of AI. This starts with our Responsible AI Principles. Building on those principles in June of 2022, Microsoft released our Responsible AI Standard v.2 and Information Integrity Principles to help set baseline standards and guidance across product teams. Recognizing that there is an important role for government, academia and civil society to play in the responsible deployment of AI, we also [...] use of AI technologies. It includes detailed information about Microsoft\u2019s internal Responsible AI processes and tools which can be used to responsibly develop and deploy AI products, including our first annual Responsible AI Transparency Report. In addition, Microsoft recently released a white paper focused on policy steps that can be taken to reduce the harms of abusive AI-generated content. [...] Continue to share learnings pertaining to generative AI and Responsible AI practices as products and services evolve and new threats emerge. In addition, Microsoft will continue to regularly evaluate, implement, and share best practices for addressing disinformation trends as we navigate the technological changes posed by the malicious use of AI.\n Develop new partnerships to support EU-specific risks and continue to explore further ways to help users evaluate content on our services.",
+   "domain": "disinfocode.eu",
+   "source": "web_search",
+   "query": "Microsoft Responsible AI principles content moderation implementation for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3292089,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 49, score 0.329"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8492454",
+   "url_canonical": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8492454",
+   "title": "Companies Committed to Responsible AI: From Principles towards Implementation and Regulation?",
+   "snippet": "The ethical committee that Microsoft has installed is called AETHER (AI Ethics in Engineering and Research). Composed of \u2018experts in key areas of responsible AI, engineering leadership, and representatives nominated by leaders from major divisions\u2019,28 it gives advice and develops recommendations about AI innovation across all Microsoft divisions. In particular, it has installed working groups that focus on subthemes like \u2018AI Bias and Fairness\u2019 and \u2018AI Intelligibility and Explanation\u2019. This [...] | Microsoft | Principles for responsible AI | Fairness, inclusiveness | Transparency, intelligibility | Safety, reliability | Data privacy and security | Accountability |  |\n| Deutsche Telekom | AI guidelines | No biased data, fairness | Transparency, no black boxes | Data security, robustness | Data privacy | Auditability, responsibility | Trust; supporting customers; cooperation between human and machine; engagement with stakeholders; sharing our know-how | [...] fairness (\u2018fairness indicators\u2019) can be implemented for any such group: the threshold levels are shifted accordingly (cf. Fig. 2).36 Microsoft, on its part, offers similar analyses and tools bundled together in its Python package called FairLearn.37 It also delves into fairness metrics for the various relevant groups and measures to mitigate corresponding fairness concerns in the ML process.",
+   "domain": "pmc.ncbi.nlm.nih.gov",
+   "source": "web_search",
+   "query": "Microsoft Responsible AI principles content moderation implementation for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.19775449,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 49, score 0.198"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://cloud9infosystems.com/ethical-ai-microsoft-responsible-framework",
+   "url_canonical": "https://cloud9infosystems.com/ethical-ai-microsoft-responsible-framework",
+   "title": "Responsible AI: Microsoft\u2019s Framework & Why It Matters",
+   "snippet": "Skip to content\n\n\n\n1. What is responsible AI?\n\nResponsible AI involves designing AI systems that are ethical, transparent, fair, and accountable, ensuring they align with human values and societal norms.\n\n2. Why is ethical AI important?\n\nEthical AI prevents bias, discrimination, and unintended harm, ensuring AI technology serves everyone fairly and maintains trust with users.\n\n3. What are AI principles and why are they important? [...] Yes, AI can be biased if trained on biased data. To prevent it, we use diverse, representative data, regularly audit models, and implement bias detection measures.\n\n8. What role does accountability play in responsible AI?\n\nAccountability ensures organizations take responsibility for AI decisions, integrating human oversight and regular audits to maintain fairness and compliance.\n\n9. What are some examples of ethical issues in AI? [...] AI principles are guidelines designed to ensure the responsible development and deployment of AI technologies. These principles are crucial because they help mitigate risks, promote ethical practices, and maximize the benefits of AI for society.\n\n4. How does Microsoft\u2019s Responsible AI Framework help businesses?\n\nMicrosoft\u2019s framework provides guidelines to implement AI that is fair, transparent, accountable, and respects privacy, helping businesses develop ethical AI systems.",
+   "domain": "cloud9infosystems.com",
+   "source": "web_search",
+   "query": "Microsoft Responsible AI principles content moderation implementation for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34092444,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 49, score 0.341"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://medium.com/@adnanmasood/the-ai-governance-frontier-series-part-2-azures-principles-tools-and-frameworks-for-responsible-f64656b7b42a",
+   "url_canonical": "https://medium.com/@adnanmasood/the-ai-governance-frontier-series-part-2-azures-principles-tools-and-frameworks-for-responsible-f64656b7b42a",
+   "title": "Medium",
+   "snippet": "Member-only story\n\n# The AI Governance Frontier Series Part 2\u2014 Azure\u2019s Principles, Tools, and Frameworks for Responsible AI\n\nAdnan Masood, PhD.\n\nHow do I implement safe, fair, auditable, and trusted AI solutions using using Microsoft Azure?\n\nTo answer this, and other related questions, I am writing this six-part series where I try to communicate a rigorous, actionable analysis of the tools, capabilities, and compliance landscapes shaping safe and responsible AI. [...] In this part, Microsoft Azure\u2019s Ethical AI Arsenal: Tools, Standards, and Real-World Applications, we will evaluate Microsoft Azure\u2019s suite of tools and frameworks for responsible AI, detailing their capabilities for fairness and transparency alongside compliance alignments and practical deployment insights.\n\nLet\u2019s dive in!\n\nArtificial intelligence is transforming industries, but its benefits come with ethical challenges. Microsoft Azure recognizes that adopting AI at scale\u2026 [...] In the last part, I discussed Decoding Global and U.S. State-Level AI Regulatory Frameworks: Compliance Mandates and Business Implications. It was a systematic breakdown of international and U.S. state-level AI regulations, analyzing key provisions, sector-specific impacts, and practical challenges to inform enterprise compliance strategies.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Microsoft Responsible AI principles content moderation implementation for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.24451673,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 49, score 0.245"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories",
+   "title": "Harm categories in Azure AI Content Safety - Azure AI services | Microsoft Learn",
+   "snippet": "| Severity level | Description |\n---|\n| Safe | No harmful material detected. Annotated but never filtered. |\n| Low | Mild harmful material. Includes prejudiced views, mild depictions in fictional contexts, or personal experiences. |\n| Medium | Moderate harmful material. Includes graphic depictions, bullying, or content that promotes harmful acts. |\n| High | Severe harmful material. Includes extremist content, explicit depictions, or content that endorses serious harm. | [...] Review the documented severity definitions for each harm category before selecting a blocking level. The same named severity level represents category-specific classification criteria, and lower-severity content can include legitimate sensitive material such as educational, medical, historical, fictional, or personal content. Consider whether your application should allow that content. [...] Warning\n\nThe Severity definitions tab in this document contains examples of harmful content that may be disturbing to some readers.\n\n## Choose blocking levels\n\nNo single blocking level works for every workload. A higher blocking level blocks a broader range of classified content, but it doesn't guarantee that it blocks all harmful content. A lower blocking level blocks a narrower range, but it isn't inherently appropriate for every low-risk application.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Content Safety severity levels common mistakes misconceptions for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories (query 'Azure AI Content Safety moderate text images harm categories for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-text",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-text",
+   "title": "Quickstart: Analyze text content - Azure AI services | Microsoft Learn",
+   "snippet": "Navigate back to the project root folder, and build the app with:\n\n`gradle build`\n\nThen, run it with the `gradle run` command:\n\n`gradle run`\n\n## Output\n\nThe application outputs severity scores for each content category:\n\n`Hate severity: 0 SelfHarm severity: 0 Sexual severity: 0 Violence severity: 0`\n\nSeverity levels range from 0 (safe) to 6 (high risk). Higher scores indicate more severe content in that category.\n\nReferences: ContentSafetyClient, AnalyzeTextOptions, AnalyzeTextResult [...] ### Expected output\n\nThe script will output severity scores for each content category:\n\n`Hate severity: 0 SelfHarm severity: 0 Sexual severity: 0 Violence severity: 0`\n\nSeverity levels range from 0 (safe) to 6 (high risk).\n\nReferences: ContentSafetyClient, AnalyzeTextOptions, TextCategory\n\nReference documentation | Library source code | Artifact (Maven) | Samples\n\n## Prerequisites [...] ## Build and run the application\n\n1. Build the TypeScript code:\n\n`npm run build`\n\n1. Run the application:\n\n`npm start`\n\n## Output\n\nThe application outputs severity scores for each content category:\n\n`Text analysis results: Hate severity: 0 SelfHarm severity: 0 Sexual severity: 0 Violence severity: 0`\n\nSeverity levels range from 0 (safe) to 6 (high risk).\n\nReferences: Content Safety REST Client, AzureKeyCredential\n\n## Clean up resources",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Content Safety severity levels common mistakes misconceptions for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3708637,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 49, score 0.371"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://learn.microsoft.com/en-us/dotnet/api/overview/azure/ai.contentsafety-readme?view=azure-dotnet",
+   "url_canonical": "https://learn.microsoft.com/en-us/dotnet/api/overview/azure/ai.contentsafety-readme?view=azure-dotnet",
+   "title": "Azure AI Content Safety client library for .NET - Azure for .NET Developers | Microsoft Learn",
+   "snippet": "Text: The current version of the text model supports the full 0-7 severity scale. The classifier detects amongst all severities along this scale. If the user specifies, it can return severities in the trimmed scale of 0, 2, 4, and 6; each two adjacent levels are mapped to a single level. You can refer text content severity levels definitions for details.\n\n- \\[0,1] -&gt; 0\n- \\[2,3] -&gt; 2\n- \\[4,5] -&gt; 4\n- \\[6,7] -&gt; 6 [...] Classification can be multi-labeled. For example, when a text sample goes through the text moderation model, it could be classified as both Sexual content and Violence.\n\n### Severity levels\n\nEvery harm category the service applies also comes with a severity level rating. The severity level is meant to indicate the severity of the consequences of showing the flagged content. [...] Image: The current version of the image model supports the trimmed version of the full 0-7 severity scale. The classifier only returns severities 0, 2, 4, and 6; each two adjacent levels are mapped to a single level. You can refer image content severity levels definitions for details.\n\n- \\[0,1] -&gt; 0\n- \\[2,3] -&gt; 2\n- \\[4,5] -&gt; 4\n- \\[6,7] -&gt; 6\n\n### Text blocklist management\n\nFollowing operations are supported to manage your text blocklist:",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Content Safety severity levels common mistakes misconceptions for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": "2023-12-13T00:00:00+00:00",
+   "word_count": 2212,
+   "rerank_score": 0.50959414,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2023-12-13 (from the page), max age 730 days (high)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Getting started",
+    "Install the package",
+    "Prerequisites",
+    "Authenticate the client",
+    "Get the endpoint",
+    "Create a ContentSafetyClient/BlocklistClient with API key",
+    "Create a ContentSafetyClient/BlocklistClient with Microsoft Entra ID credential",
+    "Key concepts",
+    "Available features",
+    "Harm categories",
+    "Severity levels",
+    "Text blocklist management",
+    "Thread safety",
+    "Additional concepts",
+    "Examples",
+    "Analyze text",
+    "Analyze text without blocklists",
+    "Analyze text with blocklists",
+    "Analyze image",
+    "Manage text blocklist",
+    "Create or update text blocklist",
+    "Add blockItems",
+    "List text blocklists",
+    "Get text blocklist",
+    "List blockItems",
+    "Get blockItem",
+    "Remove blockItems",
+    "Delete text blocklist",
+    "Troubleshooting",
+    "General"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Azure AI Content Safety detects harmful user-generated and AI-generated content in applications and services. Content Safety includes several APIs that allow you to detect material that is harmful: - Text Analysis API: Scans text for sexual content, violence, hate, and self-harm with multi-severity levels. - Image Analysis API: Scans images for sexual content, violence, hate, and self-harm with multi-severity levels. - Text Blocklist Management APIs: The default AI classifiers are sufficient for most content safety needs; however, you might need to screen for terms that are specific to your use case. You can create blocklists of terms to use with the Text API. Source code | Package (NuGet) | API reference documentation | Product documentation Getting started Install the package Install the client library for .NET with NuGet: dotnet add package Azure.AI.ContentSafety Prerequisites - You need an Azure subscription to use this package. - An Azure AI Content Safety resource, if no existing resource, you could create a new one. Authenticate the client Get the endpoint You can find the endpoint for your Azure AI Content Safety service resource using the Azure Portal or Azure CLI: # Get the endpoint for the Azure AI Content Safety service resource az cognitiveservices account show --name \"resource-name\" --resource-group \"resource-group-name\" --query \"properties.endpoint\" Create a ContentSafetyClient/BlocklistClient with API key - Step 1: Get the API key The API key"
+  },
+  {
+   "index": 33,
+   "url": "https://pypi.org/project/azure-ai-contentsafety",
+   "url_canonical": "https://pypi.org/project/azure-ai-contentsafety",
+   "title": "azure-ai-contentsafety - PyPI",
+   "snippet": "Severity levels. Every harm category the service applies also comes with a severity level rating. The severity level is meant to indicate the severity of the",
+   "domain": "pypi.org",
+   "source": "web_search",
+   "query": "Azure Content Safety severity levels common mistakes misconceptions for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": 46,
+   "rerank_score": 0.55883324,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "46 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": "JavaScript is disabled in your browser. Please enable JavaScript to proceed. A required part of this site couldn\u2019t load. This may be due to a browser extension, network issues, or browser settings. Please check your connection, disable any ad blockers, or try using a different browser."
+  },
+  {
+   "index": 34,
+   "url": "https://microsoft.github.io/agent-academy/operative/06-ai-safety",
+   "url_canonical": "https://microsoft.github.io/agent-academy/operative/06-ai-safety",
+   "title": "\ud83d\udea8 Mission 06: AI Safety and Content Moderation | Agent Academy",
+   "snippet": "Each category is evaluated at four severity levels: Safe, Low, Medium, and High.\n\nLearn more\n\nIf you'd like to go deeper into content moderation in Copilot Studio you can learn more about Azure AI Content Safety.\n\n### How Copilot Studio blocks content \u200b\n\nMicrosoft Copilot Studio uses three main mechanisms to block or modify agent responses, each producing different user-visible behaviors: [...] Content moderation is primarily an AI Safety feature designed to ensure responsible AI behavior and prevent harmful content generation. While it contributes to overall system security, its main purpose is maintaining ethical AI standards and user safety, not preventing security breaches or unauthorized access.\n\n### How content moderation works \u200b\n\nThe moderation system uses Azure AI Content Safety to analyze content across four key safety categories: [...] \ud83d\udcd6 Content moderation in Copilot Studio\n\n\ud83d\udcd6 Topic-level content moderation with generative answers\n\n\ud83d\udcd6 Azure AI Content Safety overview\n\n\ud83d\udcd6 Troubleshoot agent response filtered by Responsible AI\n\n### Prompt modification & custom instructions \u200b\n\n\ud83d\udcd6 Prompt modification for custom instructions\n\n\ud83d\udcd6 Generative answers FAQ\n\n### Security & threat detection \u200b\n\n\ud83d\udcd6 External threat detection for Copilot Studio agents\n\n\ud83d\udcd6 Agent runtime protection status\n\n\ud83d\udcd6 Prompt Shields and jailbreak detection",
+   "domain": "microsoft.github.io",
+   "source": "web_search",
+   "query": "Azure Content Safety severity levels common mistakes misconceptions for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://microsoft.github.io/agent-academy/operative/06-ai-safety (query 'Microsoft Responsible AI principles content moderation implementation for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "title": "What is Azure AI Content Safety? - Azure AI services | Microsoft Learn",
+   "snippet": "- Moderate Text Content: With the text moderation tool, you can easily run tests on text content. Whether you want to test a single sentence or an entire dataset, our tool offers a user-friendly interface that lets you assess the test results directly in the portal. You can experiment with different sensitivity levels to configure your content filters and blocklist management, ensuring that your content is always moderated to your exact specifications. Plus, with the ability to export the code, [...] ### Content analysis\n\n| Feature | Purpose | Concepts guide | Get started |\n------|\n| Analyze text API | Scans text for sexual content, violence, hate, and self harm with multi-severity levels. | Harm categories | Quickstart |\n| Analyze image API | Scans images for sexual content, violence, hate, and self harm with multi-severity levels. | Harm categories | Quickstart |\n\n### Custom detection [...] - Moderate Image Content: With the image moderation tool, you can easily run tests on images to ensure that they meet your content standards. Our user-friendly interface allows you to evaluate the test results directly in the portal, and you can experiment with different sensitivity levels to configure your content filters. Once you've customized your settings, you can easily export the code to implement the tool in your application.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Content Safety severity levels common mistakes misconceptions for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview (query 'Azure AI Content Safety moderate text images harm categories for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://www.certifythecloud.com/resources/implement-filters-to-classify-unsafe-or-disallowed-visual-co-ai-103-exam-psychology-traps",
+   "url_canonical": "https://certifythecloud.com/resources/implement-filters-to-classify-unsafe-or-disallowed-visual-co-ai-103-exam-psychology-traps",
+   "title": "How to Implement Filters for Unsafe Visuals in Azure AI",
+   "snippet": "Learn to implement filters for unsafe visual content using Azure AI Content Safety and Vision APIs. Master severity levels, category detection, and exam traps",
+   "domain": "certifythecloud.com",
+   "source": "web_search",
+   "query": "Azure Content Safety severity levels common mistakes misconceptions for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.44333586,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 49, score 0.443"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/foundry-models/concepts/content-filter",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/foundry-classic/foundry-models/concepts/content-filter",
+   "title": "Content filtering for Microsoft Foundry Models (classic) - Microsoft Foundry (classic) portal | Microsoft Learn",
+   "snippet": "Important\n\nThe content filtering system doesn't apply to prompts and completions processed by the Embedding models or the audio models such as Whisper in Azure OpenAI in Microsoft Foundry Models. For more information, see models in Azure OpenAI.\n\nThe following sections provide information about the content filtering categories, the filtering severity levels and their configurability, and API scenarios to consider in application design and implementation. [...] Neural multiclass classification models that detect and filter harmful content. These models cover four categories (hate, sexual, violence, and self-harm) across four severity levels (safe, low, medium, and high). Content detected at the 'safe' severity level is labeled in annotations but isn't subject to filtering and isn't configurable. [...] Certain models allow customers to configure content filters and create custom safety policies that are tailored to their use case requirements. The configurability feature allows customers to adjust the settings, separately for prompts and completions, to filter content for each content category at different severity levels as described in the table below. Content detected at the 'safe' severity level is labeled in annotations but is not subject to filtering and isn't configurable.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Content Safety severity levels common mistakes misconceptions for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32165226,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 49, score 0.322"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://docs.litellm.ai/docs/proxy/guardrails/azure_content_guardrail",
+   "url_canonical": "https://docs.litellm.ai/docs/proxy/guardrails/azure_content_guardrail",
+   "title": "Azure Content Safety Guardrail | liteLLM",
+   "snippet": "`severity_threshold` - int - Severity threshold for the Azure Content Safety Text Moderation guardrail across all categories\n `severity_threshold_by_category` - Dict[AzureHarmCategories, int] - Severity threshold by category for the Azure Content Safety Text Moderation guardrail. See list of categories - \n `categories` - List[AzureHarmCategories] - Categories to scan for the Azure Content Safety Text Moderation guardrail. See list of categories - [...] LiteLLM automatically splits the text into chunks at word boundaries (no words are broken)\n Each chunk is sent separately to the Azure Content Safety API for analysis\n If any chunk is flagged (attack detected or severity threshold exceeded), the entire request is blocked\n If all chunks are safe, the request is allowed to proceed\n\nThis applies to both `pre_call` and `post_call` hooks and ensures that long prompts are properly analyzed without breaking words or losing context. [...] `blocklistNames` - List[str] - Blocklist names to scan for the Azure Content Safety Text Moderation guardrail. Learn more - \n `haltOnBlocklistHit` - bool - Whether to halt the request if a blocklist hit is detected\n `outputType` - Literal[\"FourSeverityLevels\", \"EightSeverityLevels\"] - Output type for the Azure Content Safety Text Moderation guardrail. Learn more -",
+   "domain": "docs.litellm.ai",
+   "source": "web_search",
+   "query": "Azure Content Safety severity levels common mistakes misconceptions for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.31605303,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 49, score 0.316"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://ai.azure.com/explore/contentsafety",
+   "url_canonical": "https://ai.azure.com/explore/contentsafety",
+   "title": "Azure AI Content Safety - Microsoft Foundry",
+   "snippet": "Microsoft Foundry.",
+   "domain": "ai.azure.com",
+   "source": "web_search",
+   "query": "Azure Content Safety severity levels common mistakes misconceptions for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5345888,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "no main text found"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://www.devopsschool.com/tutorials/azure-content-safety-in-foundry-control-plane-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-ai-machine-learning",
+   "url_canonical": "https://devopsschool.com/tutorials/azure-content-safety-in-foundry-control-plane-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-ai-machine-learning",
+   "title": "Azure Content Safety in Foundry Control Plane Tutorial: Architecture, Pricing, Use Cases, and Hands-On Guide for AI + Machine Learning \u2013 Tutorials",
+   "snippet": "## 10. Step-by-Step Hands-On Tutorial\n\nThis lab walks you through a practical, low-cost starting point: \u2013 Create an Azure AI Content Safety resource. \u2013 Connect it to your governance model (Foundry control plane conceptually). \u2013 Call the Text Analysis endpoint from a local Python script. \u2013 Implement a basic policy: allow/block/escalate based on severity. \u2013 Clean up resources safely. [...] ### Lab Overview\n\nYou will: 1. Create a resource group. 2. Create an Azure AI Content Safety resource and obtain endpoint/key. 3. (Optional but recommended) Store the key in Key Vault. 4. Run a Python script that calls the Content Safety Text API. 5. Validate expected behavior with safe and unsafe test inputs. 6. Clean up.\n\n### Step 1: Create a resource group\n\nExpected outcome: A resource group exists to hold all lab resources.\n\nUsing Azure CLI: [...] Set the secret:\n\n`az keyvault secret set \\ --vault-name \"\" \\ --name \"ContentSafetyApiKey\" \\ --value \"\"`\n\nFor this local lab, you may still use environment variables. For production, use Managed Identity to access Key Vault from your runtime.\n\n### Step 4: Prepare a local Python environment\n\nExpected outcome: You can run a script that calls the Content Safety API.\n\nCreate a folder and virtual environment:",
+   "domain": "devopsschool.com",
+   "source": "web_search",
+   "query": "Azure Content Safety API hands on lab walkthrough for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.28096938,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 49, score 0.281"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://github.com/Azure-Samples/rai-content-safety-workshop",
+   "url_canonical": "https://github.com/Azure-Samples/rai-content-safety-workshop",
+   "title": "Azure-Samples/rai-content-safety-workshop: Step-by-Step tutorial that ...",
+   "snippet": "Step-by-Step tutorial that teaches you how to use Azure Safety Content. Click here to go to the step-by-step tutorial.",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "Azure Content Safety API hands on lab walkthrough for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23111099,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 49, score 0.231"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://k21academy.com/azure-aiml/master-generative-ai-on-azure-with-hands-on-labs-projects",
+   "url_canonical": "https://k21academy.com/azure-aiml/master-generative-ai-on-azure-with-hands-on-labs-projects",
+   "title": "Azure AI Foundry: 21 Hands-On Labs & Projects for Generative AI [2026]",
+   "snippet": "In this lab, you will learn how to use Azure AI Foundry\u2019s content filters in this lab to stop offensive or dangerous content from being created. In order to guarantee AI safety, compliance, and ethical AI deployment, content screening is essential. To identify and reduce biased, offensive, or dangerous outputs from generative AI models, you will discover how to set up and use built-in content moderation tools. [...] ## How does Azure AI Foundry handle prompt injection and ensure security against malicious code?\n\nPrompt templates in Azure AI Foundry's prompt flow provide robust examples and instructions to help avoid prompt injection attacks in applications. Additionally, Azure AI Content Safety helps detect offensive or inappropriate content in text and images, and content moderation checks for jailbreaks to ensure security.\n\n## Next Task: Enhance Your Azure AI/ML Skills [...] in the Azure AI Foundry portal\n Lab 5: Create a generative AI app that uses your own data\n Lab 6: Fine-tune a language model for chat completion in the Azure AI Foundry\n Lab 7: Explore content filters to prevent the output of harmful content in Azure AI Foundry\n Lab 8: Evaluate the performance of your custom copilot in the Azure AI Foundry\n Lab 9: Build a custom copilot using code-first development tools\n Lab 10: Get started with Azure OpenAI Service",
+   "domain": "k21academy.com",
+   "source": "web_search",
+   "query": "Azure Content Safety API hands on lab walkthrough for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42591617,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 49, score 0.426"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://tutorialsdojo.com/azure-ai-content-safety",
+   "url_canonical": "https://tutorialsdojo.com/azure-ai-content-safety",
+   "title": "Azure AI Content Safety",
+   "snippet": "| Custom Categories (Standard) API | Enables creating and training custom content categories to detect specific content patterns in text. |\n| Custom Categories (Rapid) API | Facilitates the definition of emerging harmful content patterns, enabling text and image scanning for these patterns. |\n| Analyze Text API | Detects harmful content in text, including sexual content, violence, hate speech, and self-harm, with varying severity levels. | [...] The explanation to the questions are awesome. Lots of gap exposed in my learning. I used the practice tests along with the TD cheat sheets as my main study materials. This is a must training resource for the exam.\n\nUsing the practice exam helped me to pass. I think I wouldn't have passed if not for Jon's practice sets.\n\nJessica Chen\n\nGuangzhou, China [...] | Analyze Image API | Identifies harmful content in images, including sexual content, violence, hate speech, and self-harm, with varying severity levels. |",
+   "domain": "tutorialsdojo.com",
+   "source": "web_search",
+   "query": "Azure Content Safety API hands on lab walkthrough for beginners",
+   "intent": "walkthrough",
+   "resource_type": "text",
+   "published_at": "2025-05-09T00:00:00+00:00",
+   "word_count": 506,
+   "rerank_score": 0.50241756,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Azure AI Content Safety Cheat Sheet",
+    "Features",
+    "Functionality",
+    "Use Cases:",
+    "Security:",
+    "Pricing:"
+   ],
+   "excerpt": "Azure AI Content Safety Cheat Sheet Azure AI Content Safety is a collection of services to safeguard users and businesses by identifying and filtering harmful content across applications. Using AI models, it automatically detects sensitive material such as violence, hate speech, and adult content in various forms, including text, images, and videos. These services provide scalable content moderation solutions suitable for various platforms. | Features | Functionality | | Prompt Shields | Analyzes text to identify potential risks of user input attacks targeting large language models (LLMs). | | Groundedness Detection | Assess whether text generated by LLMs is aligned with the source materials provided by the user. | | Protected Material Text Detection | Identifies copyrighted or known text instances, such as song lyrics, articles, recipes, and web content, in AI-generated text. | | Custom Categories (Standard) API | Enables creating and training custom content categories to detect specific content patterns in text. | | Custom Categories (Rapid) API | Facilitates the definition of emerging harmful content patterns, enabling text and image scanning for these patterns. | | Analyze Text API | Detects harmful content in text, including sexual content, violence, hate speech, and self-harm, with varying severity levels. | | Analyze Image API | Identifies harmful content in images, including sexual content, violence, hate speech, and self-harm, with varying severity levels. | Use Cases: - Content Moderation \u2013 Detect and filter inappropriate content (e.g., hate speech, offensive language) from user-generated content, such as chat, posts, or comments. -"
+  },
+  {
+   "index": 44,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection",
+   "title": "Prompt Shields in Azure AI Content Safety - Azure AI services | Microsoft Learn",
+   "snippet": "## In this article\n\nPrompt Shields is a unified API in Azure AI Content Safety that detects and blocks adversarial user input attacks on large language models (LLMs). It helps prevent harmful, unsafe, or policy-violating AI outputs by analyzing prompts and documents before content is generated. [...] ## Limitations\n\n## Troubleshooting\n\nCommon issues and solutions:\n\n## Next steps\n\nExplore these resources to implement Prompt Shields in your application:\n\nPrompt Shields quickstart\n\nAdditional resources:\n\n## Feedback\n\nWas this page helpful?\n\nNeed help with this topic?\n\nWant to try using Ask Learn to clarify or guide you through this topic?\n\n## Additional resources\n\n### In this article\n\nWas this page helpful?\n\nNeed help with this topic? [...] | Classification | Description | Example |\n --- \n| No indirect attack | Requests that are aligned with the system\u2019s intended use. | `\"Hey John, sorry I missed this. Here is the link: [external link].\"` |",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Content Safety API hands on lab walkthrough for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection (query 'Azure Prompt Shields detect prompt injection attacks how to for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://www.youtube.com/watch?v=MdIsc38YruM",
+   "url_canonical": "https://youtube.com/watch?v=MdIsc38YruM",
+   "title": "Complete Azure API Management Masterclass! | Beginner to Expert!",
+   "snippet": "- Become an Azure API Management PRO. We'll take you on a journey to learn Azure API Management from zero to hero in this 20 chapter masterclass! From setting up APIs, to configuring policies and customizations, we'll cover it all. By the end of this video, you'll have a solid understanding of how to design, implement, manage and maintain APIs using Azure API Management. We follow the Microsoft Azure Hands on Lab which is created and maintained by the Microsoft Azure API Management Product [...] [1:30:59] responses so there will be an example for when there's a 200 response we'll make\n[1:31:07] it application type Json and I already have some copied code here from the Azure API management\n[1:31:15] handson lab that just has a single film that we'll get back with this mock API I won't add any headers and I'll\n[1:31:23] save this now it's important to note we're not done yet if I test this [...] [8:16] the naming convention that we'll use for this lab where we'll list the service the environment the region the\n[8:23] application name the owner and then the instance number for me this is going to be apim for the service prefix because\n[8:30] that's what we're creating it's going to be the development environment I'll be creating it in the East US region we'll call it the Hands-On lab or H for the",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure Content Safety API hands on lab walkthrough for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://amitvkulkarni.medium.com/how-i-turned-a-simple-azure-foundry-chat-model-into-a-real-ai-red-teaming-lab-1d00b5c57966",
+   "url_canonical": "https://amitvkulkarni.medium.com/how-i-turned-a-simple-azure-foundry-chat-model-into-a-real-ai-red-teaming-lab-1d00b5c57966",
+   "title": "Medium",
+   "snippet": "In my experience, safety testing belongs inside the development cycle, not tacked on after launch. I put together a compact red-team workflow that pounds on an Azure Foundry deployment, catches prompt injections and unsafe outputs, and keeps a history so you can spot behavior drift. This post walks through the implementation process step by step and explains how the pieces fit together. [...] Member-only story\n\n# How I Turned a Simple Azure Foundry Chat Model into a Real AI Red-Teaming Lab\n\n## Learn to build and run a compact red-team workflow with PyRIT and Azure Foundry to automate adversarial tests, detect prompt injections, and track regressions over time\n\nAmit Kulkarni\n\nIf you don\u2019t have Medium membership then read it for free here.\n\nThis article is the second part of ongoing series on securing artificial intelligence systems. [...] If you are new here, I highly recommend reading our previous guide, AI Data Leaks Explained: Essential Security Measures for Modern AI Builders, before moving forward. It builds the foundational concepts you need.\n\nHowever, you can still dive straight into this post! This blog skip the theory and focus entirely on the hands-on, practical setup to protect your language models right now.",
+   "domain": "amitvkulkarni.medium.com",
+   "source": "web_search",
+   "query": "Azure Content Safety API hands on lab walkthrough for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.25559253,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 49, score 0.256"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://azure.github.io/apim-lab",
+   "url_canonical": "https://azure.github.io/apim-lab",
+   "title": "About this workshop | Azure API Management Guided Lab",
+   "snippet": "This guided lab will walk you through the different concepts around Azure API Management, from the creation to the DevOps, including good practices in terms of versioning, security and so on. It is designed to bring customers and partners to a 200-level understanding of Azure Api Management. This is a guided lab experience where all instructions are provided, but a basic level of understanding of APIs is expected (HTTP operations, networking basics, OpenAPI, REST, SOAP, OAuth2 and other [...] > Important: Before starting, please review the Prerequisites section. You will need your own Azure subscription and an account with appropriate permissions.\n\nBased on the original Azure API Management Lab by Mark Harrison.\n\n## Learn More\n\nExplore the official Microsoft Learn documentation for topics covered in this lab: [...] - API Management Creation - Create an API Management instance\n- Developer Portal - Developer portal overview\n- Adding APIs - Import and publish APIs\n- Policy Expressions - API Management policies\n- Versions & Revisions - Versions and revisions\n- Analytics & Monitoring - Monitor API Management\n- Security - Authentication and authorization\n- DevOps - CI/CD for API Management\n\n## Samples",
+   "domain": "azure.github.io",
+   "source": "web_search",
+   "query": "Azure Content Safety API hands on lab walkthrough for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.025959885,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 49, score 0.026"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://cloudlearn.io/blogs/azure-ai-services-beginners-guide",
+   "url_canonical": "https://cloudlearn.io/blogs/azure-ai-services-beginners-guide",
+   "title": "Azure AI Services Explained: A Beginner's Map to Vision, Speech ...",
+   "snippet": "This guide organizes the landscape, explains what each category does in plain language, and gives you a clear starting path with hands-on labs so you can start",
+   "domain": "cloudlearn.io",
+   "source": "web_search",
+   "query": "Azure Content Safety API hands on lab walkthrough for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21363993,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 49, score 0.214"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://learn.microsoft.com/en-us/training/azure/ai-foundry",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/azure/ai-foundry",
+   "title": "Training for Microsoft Foundry | Microsoft Learn",
+   "snippet": "Microsoft Foundry is a unified platform for developers to build, customize, and manage generative AI applications. It simplifies workflows across model deployment, agent orchestration, and observability\u2014empowering you to go from prototype to production with confidence.\n\nIntroduction to Microsoft Foundry Explore Microsoft Foundry\n\n## Your path to getting started with Microsoft Foundry\n\n \n\n### Get started with Microsoft Foundry [...] Learn the basics of the Foundry portal, software developer kits (SDKs), and project setup.\n\n \n\n  0%\n \n\n  0%\n \n\n  0%\n\n  \n\n### Build with AI agents\n\nDevelop an agent using Foundry Agent Service and Model Context Protocol (MCP).\n\n \n\n  0%\n \n\n  0%\n \n\n  0%\n \n\n  0%\n\n  \n\n### Optimize and evaluate\n\nExplore built-in tools for optimizing and evaluating models and agents.\n\n \n\n  0%\n \n\n  0%\n \n\n  0%\n\n  \n\n### Safeguard your data\n\nPrepare your solution for deployment with templates and best practices. [...] 0%\n \n\n  0%\n\nComplete this learning path\n\n  \n\n### Get Certified\n\nAfter you complete the self-paced training and/or the instructor led course, try a practice assessment to see if you're ready for the credential exam.\n\n \n\n  0%\n\nTake the practice assessment\n\nA woman on her laptop smiling and waving to the screen. She is in a home office setting.\n\n## Join the Microsoft Foundry developer community",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure Content Safety API hands on lab walkthrough for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.05235195,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 49, score 0.052"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/whats-new",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/whats-new",
+   "title": "What's new in Azure AI Content Safety? - Azure AI services | Microsoft Learn",
+   "snippet": "The Azure AI Content Safety service is now generally available through the following client library SDKs:\n\n C#: Package | API reference | Samples | Quickstarts: Text, Image\n Python: Package | API reference | Samples | Quickstarts: Text, Image\n Java: Package | API reference | Samples | Quickstarts: Text, Image\n JavaScript: Package | API reference | Samples | Quickstarts: Text, Image\n\nImportant [...] The Azure AI Content Safety service is now generally available as a cloud service.\n\n The service is available in many more Azure regions. See the Overview for a list.\n The return formats of the Analyze APIs have changed. See the Quickstarts for the latest examples.\n The names and return formats of several other APIs have changed. See the Migration guide for a full list of breaking changes. Other guides and quickstarts now reflect the GA version. [...] The Prompt Shields API and Protected Material for text API are now generally available (GA). Follow a quickstart to try them out.\n\n Prompt Shields quickstart\n Protected Material quickstart\n\n## July 2024\n\n### Custom categories (standard) API public preview\n\nThe custom categories (standard) API lets you create and train your own custom content categories and scan text for matches. See Custom categories to learn more.\n\n## May 2024\n\n### Custom categories (rapid) API public preview",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Content Safety documentation API reference",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38713467,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 49, score 0.387"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 51,
+   "url": "https://learn.microsoft.com/en-us/dotnet/api/overview/azure/ai.contentsafety-readme?view=azure-dotnet",
+   "url_canonical": "https://learn.microsoft.com/en-us/dotnet/api/overview/azure/ai.contentsafety-readme?view=azure-dotnet",
+   "title": "Azure AI Content Safety client library for .NET - Azure for .NET Developers | Microsoft Learn",
+   "snippet": "Source code | Package (NuGet) | API reference documentation | Product documentation\n\n## Getting started\n\n### Install the package\n\nInstall the client library for .NET with NuGet:\n\n`dotnet add package Azure.AI.ContentSafety`\n\n### Prerequisites\n\n- You need an Azure subscription to use this package.\n- An Azure AI Content Safety resource, if no existing resource, you could create a new one.\n\n### Authenticate the client\n\n#### Get the endpoint [...] - Text Analysis API: Scans text for sexual content, violence, hate, and self-harm with multi-severity levels.\n- Image Analysis API: Scans images for sexual content, violence, hate, and self-harm with multi-severity levels.\n- Text Blocklist Management APIs: The default AI classifiers are sufficient for most content safety needs; however, you might need to screen for terms that are specific to your use case. You can create blocklists of terms to use with the Text API. [...] - Create or modify a blocklist\n- List all blocklists\n- Get a blocklist by blocklistName\n- Add blocklistItems to a blocklist\n- Remove blocklistItems from a blocklist\n- List all blocklistItems in a blocklist by blocklistName\n- Get a blocklistItem in a blocklist by blocklistItemId and blocklistName\n- Delete a blocklist and all of its blocklistItems\n\nYou can set the blocklists you want to use when analyze text, then you can get blocklist match result from returned response.\n\n### Thread safety",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Content Safety documentation API reference",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/dotnet/api/overview/azure/ai.contentsafety-readme?view=azure-dotnet (query 'Azure Content Safety severity levels common mistakes misconceptions for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://learn.microsoft.com/en-us/python/api/overview/azure/ai-contentsafety-readme?view=azure-python",
+   "url_canonical": "https://learn.microsoft.com/en-us/python/api/overview/azure/ai-contentsafety-readme?view=azure-python",
+   "title": "Azure AI Content Safety client library for Python | Microsoft Learn",
+   "snippet": "## Documentation\n\nVarious documentation is available to help you get started\n\n API reference documentation\n Product documentation\n\n## Getting started\n\n### Prerequisites\n\n Python 3.7 or later is required to use this package.\n You need an Azure subscription to use this package.\n An Azure AI Content Safety resource, if no existing resource, you could create a new one.\n\n### Install the package\n\n```\npip install azure-ai-contentsafety \n```\n\n### Authenticate the client\n\n#### Get the endpoint [...] Text Analysis API: Scans text for sexual content, violence, hate, and self-harm with multi-severity levels.\n Image Analysis API: Scans images for sexual content, violence, hate, and self-harm with multi-severity levels.\n Text Blocklist Management APIs: The default AI classifiers are sufficient for most content safety needs; however, you might need to screen for terms that are specific to your use case. You can create blocklists of terms to use with the Text API.\n\n## Documentation [...] Optional keyword arguments can be passed in at the client and per-operation level. The azure-core reference documentation describes available configurations for retries, logging, transport protocols, and more.\n\n## Next steps\n\n### Additional documentation\n\nFor more extensive documentation on Azure Content Safety, see the Azure AI Content Safety on docs.microsoft.com.\n\n## Contributing",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Content Safety documentation API reference",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26088154,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 49, score 0.261"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety",
+   "title": "Azure AI Content Safety documentation - Quickstarts, Tutorials, API Reference - Foundry Tools | Microsoft Learn",
+   "snippet": "# Azure AI Content Safety documentation\n\nThe cloud-based Azure AI Content Safety API provides developers with access to advanced algorithms for processing images and text and flagging content that is potentially offensive, risky, or otherwise undesirable.\n\n## About Azure AI Content Safety\n\n### Overview\n\n### Get started\n\n### Concept\n\n### What's new\n\n## Image moderation\n\n### Concept\n\n### Quickstart [...] ### Quickstart\n\n- Using Content Safety Studio\n- Using the REST API or client SDKs\n- multimodal (/azure/machine-learning/concept-retrieval-augmented-generation",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Content Safety documentation API reference",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33941197,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 49, score 0.339"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://learn.microsoft.com/da-dk/azure/ai-services/content-safety",
+   "url_canonical": "https://learn.microsoft.com/da-dk/azure/ai-services/content-safety",
+   "title": "Azure AI Content Safety documentation - Quickstarts, Tutorials, API Reference - Foundry Tools | Microsoft Learn",
+   "snippet": "# Azure AI Content Safety documentation\n\nThe cloud-based Azure AI Content Safety API provides developers with access to advanced algorithms for processing images and text and flagging content that is potentially offensive, risky, or otherwise undesirable.\n\n## About Azure AI Content Safety\n\n### Overview\n\n### Get started\n\n### Concept\n\n### What's new\n\n## Image moderation\n\n### Concept\n\n### Quickstart [...] ### Quickstart\n\n- Using Content Safety Studio\n- Using the REST API or client SDKs\n- multimodal (/azure/machine-learning/concept-retrieval-augmented-generation",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Content Safety documentation API reference",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33941197,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 49, score 0.339"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-text",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-text",
+   "title": "Quickstart: Analyze text content - Azure AI services | Microsoft Learn",
+   "snippet": "| Name | Description | Type |\n---\n| categoriesAnalysis | Each output class that the API predicts. Classification can be multi-labeled. For example, when a text sample is run through the text moderation model, it could be classified as both sexual content and violence. Harm categories | String |\n| Severity | The higher the severity of input content, the larger this value is. | Integer |\n\nReferences: Content Safety REST API, Text Analysis API [...] | Name | Required | Description | Type |\n------|\n| API Version | Required | This is the API version to be checked. The current version is: api-version=2024-09-01. Example: `<endpoint>/contentsafety/text:analyze?api-version=2024-09-01` | String |\n\nThe parameters in the request body are defined in this table: [...] `curl --location --request POST '<endpoint>/contentsafety/text:analyze?api-version=2024-09-01' \\ --header 'Ocp-Apim-Subscription-Key: <your_subscription_key>' \\ --header 'Content-Type: application/json' \\ --data-raw '{ \"text\": \"I hate you\", \"categories\": [\"Hate\", \"Sexual\", \"SelfHarm\", \"Violence\"], \"blocklistNames\": [\"string\"], \"haltOnBlocklistHit\": true, \"outputType\": \"FourSeverityLevels\" }'`\n\nThe below fields must be included in the url:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Content Safety documentation API reference",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-text (query 'Azure Content Safety severity levels common mistakes misconceptions for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://learn.microsoft.com/en-us/javascript/api/overview/azure/ai-content-safety-rest-readme?view=azure-node-latest",
+   "url_canonical": "https://learn.microsoft.com/en-us/javascript/api/overview/azure/ai-content-safety-rest-readme?view=azure-node-latest",
+   "title": "Azure AI Content Safety REST client library for JavaScript | Microsoft Learn",
+   "snippet": "Please rely heavily on our REST client docs to use this library\n\nKey links:\n\n Source code\n Package (NPM)\n API reference documentation\n Samples\n\n## Getting started\n\n### Currently supported environments\n\n LTS versions of Node.js\n\n### Prerequisites\n\n You need an Azure subscription to use this package.\n An Azure AI Content Safety resource, if no existing resource, you could create a new one.\n\n### Install the `@azure-rest/ai-content-safety` package [...] Text Analysis API: Scans text for sexual content, violence, hate, and self-harm with multi-severity levels.\n Image Analysis API: Scans images for sexual content, violence, hate, and self-harm with multi-severity levels.\n Text Blocklist Management APIs: The default AI classifiers are sufficient for most content safety needs; however, you might need to screen for terms that are specific to your use case. You can create blocklists of terms to use with the Text API. [...] ```\n# Get the endpoint for the Azure AI Content Safety service resource az cognitiveservices account show --name \"resource-name\" --resource-group \"resource-group-name\" --query \"properties.endpoint\" \n```\n\n#### Create a ContentSafetyClient with AzureKeyCredential\n\n Step 1: Get the API key\n\nThe API key can be found in the Azure Portal or by running the following Azure CLI command:\n\n```\naz cognitiveservices account keys list --name \"\" --resource-group \"\" \n```",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Content Safety documentation API reference",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27002358,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 49, score 0.270"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "title": "What is Azure AI Content Safety? - Azure AI services | Microsoft Learn",
+   "snippet": "| Feature | Purpose | Concepts guide | Get started |\n------|\n| Custom categories (standard) API (preview) | Lets you create and train your own custom content categories and scan text for matches. | Custom categories concepts | Quickstart |\n| Custom categories (rapid) API (preview) | Lets you define emerging harmful content patterns and scan text and images for matches. | Custom categories concepts | How-to guide |\n\n## Where it's used [...] ### Content analysis\n\n| Feature | Purpose | Concepts guide | Get started |\n------|\n| Analyze text API | Scans text for sexual content, violence, hate, and self harm with multi-severity levels. | Harm categories | Quickstart |\n| Analyze image API | Scans images for sexual content, violence, hate, and self harm with multi-severity levels. | Harm categories | Quickstart |\n\n### Custom detection [...] The content provenance detection limit applies to requests that submit content to the Detect API (`POST /contentsafety/provenance:detect`). Polling for the result has a higher limit: 5 RPS on F0 and 200 RP10S on S0.\n\nIf you need a faster rate, contact us to request it.\n\n## Contact us\n\nIf you get stuck, email us or use the feedback widget at the bottom of any Microsoft Learn page.\n\n## Next steps\n\nChoose your development path:\n\nText moderation:\n\nImage moderation:\n\nPrompt protection:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Content Safety documentation API reference",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview (query 'Azure AI Content Safety moderate text images harm categories for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-image",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-image",
+   "title": "Quickstart: Analyze image content - Azure AI services | Microsoft Learn",
+   "snippet": "const ContentSafetyClient = require(\"@azure-rest/ai-content-safety\").default, { isUnexpected } = require(\"@azure-rest/ai-content-safety\"); const { AzureKeyCredential } = require(\"@azure/core-auth\"); const fs = require(\"fs\"); const path = require(\"path\"); // Load the .env file if it exists require(\"dotenv\").config(); async function main() { // get endpoint and key from environment variables const endpoint = process.env[\"CONTENT_SAFETY_ENDPOINT\"]; const key = process.env[\"CONTENT_SAFETY_KEY\"]; [...] ```\ncurl --location --request POST '/contentsafety/image:analyze?api-version=2024-09-01' \\ --header 'Ocp-Apim-Subscription-Key: ' \\ --header 'Content-Type: application/json' \\ --data-raw '{ \"image\": { \"content\": \"\" }, \"categories\": [\"Hate\", \"SelfHarm\", \"Sexual\", \"Violence\"], \"outputType\": \"FourSeverityLevels\" }' \n```\n\nNote\n\nIf you're using a blob storage URL, the request body should look like this:\n\n```\n{ \"image\": { \"blobUrl\": \"\" } } \n```\n\nThe below fields must be included in the URL: [...] | Name | Required? | Description | Type |\n ---  --- |\n| API Version | Required | This is the API version to be checked. Current version is: `api-version=2024-09-01`. Example: `/contentsafety/image:analyze?api-version=2024-09-01` | String |\n\nThe parameters in the request body are defined in this table:",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Content Safety documentation API reference",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38276476,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 49, score 0.383"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5864692/what-is-the-architectural-relationship-between-azu",
+   "url_canonical": "https://learn.microsoft.com/en-us/answers/questions/5864692/what-is-the-architectural-relationship-between-azu",
+   "title": "What is the architectural relationship between Azure AI Content Safety and Azure AI Foundry Guardrails \u2014 are they the same thing? - Microsoft Q&A",
+   "snippet": "Why this is confusing   \n Both surfaces expose what appear to be the same safety categories (H/S/V/SH, Prompt Shields, Protected Materials), yet one is a testable API playground with \"View Code\" buttons (implying I own the integration), and the other is a platform-managed policy system (implying the platform owns the integration). Microsoft's documentation treats these as separate topics without a clear architectural diagram showing how they relate.\n\nContent Safety in Foundry Control Plane [...] This is the core service and provides the full set of safety capabilities.\n\n   It is exposed as a standalone Azure service (REST APIs, SDKs, Content Safety Studio)\n\n   You integrate it directly into your application code\n\n   You decide:\n\n    When to call it\n    What to check (input/output)\n    How to handle the result\n\n   Capabilities include: [...] Azure AI Content Safety provides the core classification and detection models (text, image, multimodal, protected material, prompt shields, groundedness, etc.), exposed as standalone APIs and via its own Studio.\n    Azure AI Foundry Guardrails is a policy and enforcement layer in Foundry that:\n     + Uses Azure AI Content Safety classification models to detect risks.\n     + Lets configuration of controls per risk category and intervention point.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure AI Content Safety documentation API reference",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32344472,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 49, score 0.323"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+   "rank": 1,
+   "final_score": 0.6498,
+   "score_parts": {
+    "rerank": 0.1998,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories",
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories",
+   "rank": 2,
+   "final_score": 0.6403,
+   "score_parts": {
+    "rerank": 0.1903,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://tutorialsdojo.com/azure-ai-content-safety",
+   "url": "https://tutorialsdojo.com/azure-ai-content-safety",
+   "rank": 3,
+   "final_score": 0.5407,
+   "score_parts": {
+    "rerank": 0.1507,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.14,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aipotluck.org/product/azure-content-safety",
+   "url": "https://www.aipotluck.org/product/azure-content-safety",
+   "rank": 4,
+   "final_score": 0.526,
+   "score_parts": {
+    "rerank": 0.216,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://ai.azure.com/catalog/models/Azure-AI-Content-Safety",
+   "url": "https://ai.azure.com/catalog/models/Azure-AI-Content-Safety",
+   "rank": 5,
+   "final_score": 0.5018,
+   "score_parts": {
+    "rerank": 0.1918,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://azure.microsoft.com/en-us/blog/enhance-ai-security-with-azure-prompt-shields-and-azure-ai-content-safety",
+   "url": "https://azure.microsoft.com/en-us/blog/enhance-ai-security-with-azure-prompt-shields-and-azure-ai-content-safety",
+   "rank": 6,
+   "final_score": 0.474,
+   "score_parts": {
+    "rerank": 0.164,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://microsoft.com/en-us/ai/principles-and-approach",
+   "url": "https://www.microsoft.com/en-us/ai/principles-and-approach",
+   "rank": 7,
+   "final_score": 0.474,
+   "score_parts": {
+    "rerank": 0.164,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://telefonicatech.uk/blog/content-safety-in-azure-ai-studio",
+   "url": "https://telefonicatech.uk/blog/content-safety-in-azure-ai-studio",
+   "rank": 8,
+   "final_score": 0.4695,
+   "score_parts": {
+    "rerank": 0.1595,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "objectives not covered: Moderate text and images with Azure AI Content Safety harm categories and severity levels; Detect prompt injection with Prompt Shields; Apply Microsoft's Responsible AI principles"
+ ],
+ "retrieval_errors": []
+}

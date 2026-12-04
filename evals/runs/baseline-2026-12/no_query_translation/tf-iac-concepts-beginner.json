@@ -1,0 +1,714 @@
+{
+ "case": "tf-iac-concepts-beginner",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "8296d3cb-35b2-44a3-9dc7-b18024915e44",
+  "input": {
+   "certification_id": 5,
+   "certification_slug": "terraform-associate-003",
+   "certification_name": "HashiCorp Certified: Terraform Associate (003)",
+   "exam_domain_id": 37,
+   "exam_domain_name": "Understand Infrastructure as Code (IaC) concepts",
+   "learning_objectives": [
+    "Explain what infrastructure as code is and its benefits",
+    "Compare declarative and imperative approaches",
+    "Explain how Terraform manages multi-cloud infrastructure with providers"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "low",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:17:59.570302Z",
+  "finished_at": "2026-12-03T05:18:13.958137Z",
+  "queries": [
+   {
+    "text": "HashiCorp Certified: Terraform Associate (003) Understand Infrastructure as Code (IaC) concepts for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Understand Infrastructure as Code (IaC) concepts",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 13,
+   "after_cheap_vetting": 13,
+   "after_rerank": 13,
+   "after_fetch": 13,
+   "after_extract": 11,
+   "after_near_dup": 11,
+   "after_judge": 4,
+   "selected": 2
+  },
+  "rejections": {
+   "https://www.fita.in/devops-training-in-chennai": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A marketing page for a Chennai DevOps training institute that covers salaries and job roles. It mentions Infrastructure as Code only in passing and teaches none of the IaC concepts or Terraform objectives."
+   },
+   "https://docs.digicert.com/en/whats-new/release-notes/trust-lifecycle-manager-release-notes.html": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is DigiCert Trust Lifecycle Manager release notes about certificate management features, unrelated to Terraform or infrastructure as code concepts."
+   },
+   "https://www.taise.guru/index.html": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "57 words, need 300"
+   },
+   "https://developer.hashicorp.com/validated-patterns/terraform/automate-deployments-with-hcp-terraform-and-servicenow-catalog": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A HashiCorp validated-pattern guide to integrating HCP Terraform with the ServiceNow Service Catalog, aimed at platform and ServiceNow admins. It mentions IaC and the 4,000+ providers only in passing, so it doesn't teach the IaC concepts this beginner needs."
+   },
+   "https://developer.hashicorp.com/terraform/intro": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.849; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/docs": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "192 words, need 300"
+   },
+   "https://developer.hashicorp.com/validated-designs/terraform/administration-guide/people-and-process": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: HashiCorp validated design page about organizational structure (platform, security teams, producers/consumers, golden workflows) for Terraform Enterprise adoption; it mentions IaC only in passing and doesn't explain IaC benefits, declarative vs imperative, or providers. Enterprise-focused and beyond a beginner's needs."
+   },
+   "https://developer.hashicorp.com/terraform": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is the Terraform landing/hub page on HashiCorp Developer. It gives a one-sentence definition of Terraform as an IaC tool and then lists links to tutorials, the sandbox, docs and certification prep. It doesn't teach IaC benefits, declarative vs imperative approaches, or how providers work."
+   },
+   "https://developer.hashicorp.com/validated-patterns/terraform/migrate-from-cloudformation": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: HashiCorp's validated pattern for migrating CloudFormation to HCP Terraform, aimed at cloud architects. It briefly contrasts the two IaC tools, noting that Terraform providers support multi-cloud and that Terraform is declarative, but most of the page is migration phases, resource mapping examples and import workflow, which is beyond a beginner learning IaC concepts."
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is HashiCorp's official study guide for the Associate 004 exam: a list of links for each objective. Its IaC section is one sentence plus links, so it does not itself explain IaC benefits, declarative vs imperative approaches, or multi-cloud providers."
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-create": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.715; already 2 from developer.hashicorp.com"
+   }
+  },
+  "selected_urls": [
+   "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code",
+   "https://developer.hashicorp.com/well-architected-framework/define-and-automate-processes/define/as-code/infrastructure"
+  ],
+  "unmet_constraints": [
+   "need 3 more resources (minimum 5)"
+  ],
+  "llm_input_tokens": 49678,
+  "llm_output_tokens": 1969,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.17386000000000001,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.fita.in/devops-training-in-chennai",
+   "url_canonical": "https://fita.in/devops-training-in-chennai",
+   "title": "DevOps Training in Chennai",
+   "snippet": "Learn Infrastructure as Code (IaC) using Terraform to provision and manage cloud and infrastructure resources efficiently. Master Kubernetes for container",
+   "domain": "fita.in",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Understand Infrastructure as Code (IaC) concepts for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-10-09T00:00:00+00:00",
+   "word_count": 919,
+   "rerank_score": 0.35810664,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A marketing page for a Chennai DevOps training institute that covers salaries and job roles. It mentions Infrastructure as Code only in passing and teaches none of the IaC concepts or Terraform objectives."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A marketing page for a Chennai DevOps training institute that covers salaries and job roles. It mentions Infrastructure as Code only in passing and teaches none of the IaC concepts or Terraform objectives."
+   },
+   "reached": "vetted",
+   "outline": [
+    "DevOps Engineer",
+    "DevOps Architect",
+    "DevOps Lead",
+    "Integration Specialist",
+    "Build & Release Engineer / CI/CD Specialist",
+    "Cloud Engineer"
+   ],
+   "excerpt": "DevOps has become one of the most sought-after career domains in the IT industry as organizations increasingly adopt cloud computing, automation, containerization, and CI/CD practices. Businesses across sectors rely on DevOps professionals to improve software delivery, infrastructure management, and application reliability. Organizations can deliver software more quickly and maintain reliable infrastructure by implementing DevOps practices. For this reason, companies began implementing DevOps technologies to improve their output. Understanding this change in the IT sector, FITA Academy aims to provide the best DevOps training in Chennai. Additionally, we provide Corporate Training in Chennai, which may help you understand workplace requirements through practical, industry-oriented training. \u201cUpon completing this course, students will receive 100% placement assistance till they get their dream job.\u201d In the IT industry, professionals with DevOps skills continue to see strong demand across software and cloud-based companies. Many leading organizations, such as Infosys, HCL, Cognizant, TCS, Accenture, IBM, Amazon, and companies working on cloud platforms like Microsoft Azure, hire DevOps professionals for automation, deployment, and infrastructure-related roles. Some of the common job roles in this field include DevOps Engineer, Cloud Engineer, Application Developer, Integration Specialist, Security Engineer, Release Manager, DevOps Architect, and DevOps Lead. As cloud computing and automation practices are being widely adopted, DevOps continues to provide strong career opportunities in the IT industry. DevOps Engineer Salary for Freshers in India generally starts around \u20b93.5 LPA to \u20b95 LPA, depending on skills, certifications, and company requirements. Professionals with 3 to 5 years of experience often earn between \u20b97 LPA"
+  },
+  {
+   "index": 1,
+   "url": "https://docs.digicert.com/en/whats-new/release-notes/trust-lifecycle-manager-release-notes.html",
+   "url_canonical": "https://docs.digicert.com/en/whats-new/release-notes/trust-lifecycle-manager-release-notes.html",
+   "title": "Trust Lifecycle Manager",
+   "snippet": "Announcing the release of the DigiCert Terraform Provider, enabling DevOps and platform engineering teams to seamlessly automate and manage the full lifecycle of DigiCert digital certificates using Infrastructure as Code (IaC) practices with Terraform.\n\nKey features [...] - Certificate request automation\n  \n  Automate the issuance of SSL/TLS and other digital certificates from DigiCert across environments directly through Terraform.\n- Lifecycle management\n  \n  Manage the entire certificate lifecycle, including requesting, renewing, and revoking certificates through declarative Terraform configurations.\n- API integration [...] Integrate with DigiCert\u200b\u200b\u00ae\u200b\u200b Trust Lifecycle Manager APIs to provide secure and policy-compliant automation aligned with enterprise requirements.\n- Stateful tracking\n  \n  Use Terraform state to track issued certificates and changes across deployments.",
+   "domain": "docs.digicert.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Understand Infrastructure as Code (IaC) concepts for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-04T00:00:00+00:00",
+   "word_count": 41064,
+   "rerank_score": 0.15262519,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is DigiCert Trust Lifecycle Manager release notes about certificate management features, unrelated to Terraform or infrastructure as code concepts."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is DigiCert Trust Lifecycle Manager release notes about certificate management features, unrelated to Terraform or infrastructure as code concepts."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Trust Lifecycle Manager",
+    "Release notes RSS",
+    "Recent releases",
+    "November 19, 2026",
+    "New",
+    "DigiCert Trust Assistant version 1.3.7",
+    "Enhancements",
+    "CyberArk and Delinea secrets managers support for the GCP unified connector",
+    "Support for GlobalSign OrganizationSSL issuance when a domain is EV vetted",
+    "Continue Azure Key Vault delivery when certificate name is not found",
+    "Agent release 3.2.0",
+    "Sensor release 3.9.31",
+    "November 13, 2026",
+    "New",
+    "Alerts service support for Microsoft Teams",
+    "Note",
+    "Enhancements",
+    "Support for the private key usage period extension",
+    "Note",
+    "Search and filter certificates in inventory by multiple EKUs",
+    "Reuse existing certificate names in Azure Key Vault",
+    "Fixes",
+    "Streamline duplicate certificate issuance for Admin web request flows",
+    "Authenticated self-service portal profile pagination",
+    "November 6, 2026",
+    "New",
+    "DigiCert Trust Assistant version 1.3.6",
+    "November 4, 2026",
+    "Notice",
+    "Warning"
+   ],
+   "excerpt": "- DigiCert product docs - What's new - Release notes - Trust Lifecycle Manager Trust Lifecycle Manager Release notes RSS Recent releases November 19, 2026 DigiCert\u00ae ONE version: 1.13407.14 | Trust Lifecycle Manager: 1.6547.0 Included in this release: New DigiCert Trust Assistant version 1.3.7 The DigiCert\u00ae Trust Assistant version 1.3.7 release includes support for macOS 27 Golden Gate. Enhancements CyberArk and Delinea secrets managers support for the GCP unified connector DigiCert\u00ae Trust Lifecycle Manager supports privileged access management (PAM)-backed credentials for the GCP unified (Google Cloud Platform) connector. Administrators can now configure the connector to retrieve API credentials at runtime from CyberArk or Delinea secrets managers. This eliminates the need to store API credentials directly in Trust Lifecycle Manager. Support for GlobalSign OrganizationSSL issuance when a domain is EV vetted When configuring a GlobalSign (GCC) connector, Trust Lifecycle Manager supports issuing organization validated certificates (OrganizationSSL) when the domain has already been vetted for extended validation. Continue Azure Key Vault delivery when certificate name is not found When the Azure Key Vault certificate delivery (Admin web request) flow can\u2019t find a certificate matching the name provided for versioning, users can now choose to continue the flow instead of having it fail. Agent release 3.2.0 This agent release includes the following: - Vulnerability fixes. - Agent installer changes to align name validation with the Trust Lifecycle Manager UI. Sensor release 3.9.31 This sensor release includes vulnerability fixes. November 13, 2026 DigiCert\u00ae ONE version: 1.13407.8 | Trust Lifecycle Manager: 1.6522.0 Included in this"
+  },
+  {
+   "index": 2,
+   "url": "https://www.taise.guru/index.html",
+   "url_canonical": "https://taise.guru/index.html",
+   "title": "TAISE Knowledge Hub | AI Safety & Security Education",
+   "snippet": "AI Safety & Security Education\n\nFree educational resources aligned with the TAISE certification from Cloud Security Alliance & Northeastern University\n\nNo domains found.\n\nComing Soon\n\nA curated collection of tools for scanning, defense, monitoring, and testing AI systems.\n\nAI Security Incidents Database - A curated catalog of real-world AI security incidents, vulnerabilities, and proof-of-concept demonstrations mapped to TAISE modules, CSA AICM domains, NIST AI RMF, and MITRE ATLAS frameworks. [...] Coming Soon\n\nA catalog of notable AI security incidents with lessons learned and domain mappings.\n\nResearch & Proof of Concept - Academic research, PoC demonstrations, and reference guidance documenting AI security vulnerabilities and attack techniques in controlled environments.\n\nComing Soon",
+   "domain": "taise.guru",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Understand Infrastructure as Code (IaC) concepts for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": 57,
+   "rerank_score": 0.014752755,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "57 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": "AI Security Incidents Database - A curated catalog of real-world AI security incidents, vulnerabilities, and proof-of-concept demonstrations mapped to TAISE modules, CSA AICM domains, NIST AI RMF, and MITRE ATLAS frameworks. Filter: Loading incidents... Research & Proof of Concept - Academic research, PoC demonstrations, and reference guidance documenting AI security vulnerabilities and attack techniques in controlled environments."
+  },
+  {
+   "index": 3,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code",
+   "title": "What is Infrastructure as Code with Terraform? | Terraform | HashiCorp Developer",
+   "snippet": "Infrastructure as Code (IaC) tools allow you to manage infrastructure with configuration files rather than through a graphical user interface. IaC allows you to build, change, and manage your infrastructure in a safe, consistent, and repeatable way by defining resource configurations that you can version, reuse, and share. [...] ## Standardize your deployment workflow\n\nProviders define individual units of infrastructure, for example compute instances or private networks, as resources. You can compose resources from different providers into reusable Terraform configurations called modules, and manage them with a consistent language and workflow. [...] Terraform's configuration language is declarative, meaning that it describes the desired end-state for your infrastructure, in contrast to procedural programming languages that require step-by-step instructions to perform tasks. Terraform providers automatically calculate dependencies between resources to create or destroy them in the correct order.\n\nTo deploy infrastructure with Terraform:",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand Infrastructure as Code (IaC) concepts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-07-01T00:00:00+00:00",
+   "word_count": 585,
+   "rerank_score": 0.7230167,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Explain what infrastructure as code is and its benefits",
+     "Compare declarative and imperative approaches",
+     "Explain how Terraform manages multi-cloud infrastructure with providers"
+    ],
+    "reason": "HashiCorp's official intro tutorial defines IaC and its benefits, contrasts declarative with procedural languages, and explains how providers let Terraform manage multiple clouds. It is short, accurate and beginner-friendly, and it includes a hosted interactive lab (Quick Start). The declarative-vs-imperative comparison is only a single sentence."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What is Infrastructure as Code with Terraform?",
+    "Manage any infrastructure",
+    "Standardize your deployment workflow",
+    "Track your infrastructure",
+    "Collaborate",
+    "Quick Start",
+    "Next steps"
+   ],
+   "excerpt": "What is Infrastructure as Code with Terraform? Infrastructure as Code (IaC) tools allow you to manage infrastructure with configuration files rather than through a graphical user interface. IaC allows you to build, change, and manage your infrastructure in a safe, consistent, and repeatable way by defining resource configurations that you can version, reuse, and share. Terraform is HashiCorp's infrastructure as code tool. It lets you define resources and infrastructure in human-readable, declarative configuration files, and manages your infrastructure's lifecycle. Using Terraform has several advantages over manually managing your infrastructure: - Terraform can manage infrastructure on multiple cloud platforms. - The human-readable configuration language helps you write infrastructure code quickly. - Terraform's state allows you to track resource changes throughout your deployments. - You can commit your configurations to version control to safely collaborate on infrastructure. Manage any infrastructure Terraform plugins called providers let Terraform interact with cloud platforms and other services via their application programming interfaces (APIs). HashiCorp and the Terraform community have written over 1,000 providers to manage resources on Amazon Web Services (AWS), Azure, Google Cloud Platform (GCP), Kubernetes, Helm, GitHub, Splunk, and DataDog, just to name a few. Find providers for many of the platforms and services you already use in the Terraform Registry. If you don't find the provider you're looking for, you can write your own. Standardize your deployment workflow Providers define individual units of infrastructure, for example compute instances or private networks, as resources. You can compose resources from different providers into reusable Terraform"
+  },
+  {
+   "index": 4,
+   "url": "https://developer.hashicorp.com/well-architected-framework/define-and-automate-processes/define/as-code/infrastructure",
+   "url_canonical": "https://developer.hashicorp.com/well-architected-framework/define-and-automate-processes/define/as-code/infrastructure",
+   "title": "Use infrastructure as code | Well-Architected Framework | HashiCorp Developer",
+   "snippet": "Before you can automate your infrastructure processes, you need to clearly define what infrastructure systems and tools you need. Infrastructure as code (IaC) provides a declarative approach to defining your infrastructure that creates version-controlled specifications you can review, test, and automate. This document explains what infrastructure as code is, why you should use it, and how to implement it with Terraform.\n\n## What is infrastructure as code [...] Infrastructure as code lets you define your infrastructure using declarative configuration files instead of manual processes. Rather than clicking through cloud provider consoles or running manual commands, you write code that describes your desired infrastructure state, and infrastructure as code tools then create, modify, and manage your infrastructure to match that state. This approach makes your infrastructure configurations readable, shareable, and versionable\u2014you can understand your [...] Provide auditability and compliance: Manual changes through cloud consoles leave incomplete audit trails that fail compliance requirements. Infrastructure as code captures every infrastructure modification in version control with commit messages explaining who made changes, when, and why, creating comprehensive audit trails for security and compliance teams.\n\nInfrastructure as code provides the following benefits:",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand Infrastructure as Code (IaC) concepts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-02-04T00:00:00+00:00",
+   "word_count": 1196,
+   "rerank_score": 0.7722049,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain what infrastructure as code is and its benefits",
+     "Explain how Terraform manages multi-cloud infrastructure with providers"
+    ],
+    "reason": "HashiCorp's own page clearly explains what IaC is and lists its benefits, with an annotated AWS Terraform example showing providers and dependency ordering. It mentions the declarative approach but does not compare it with imperative, and it covers providers and multi-cloud only briefly."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Use infrastructure as code",
+    "What is infrastructure as code",
+    "Why use infrastructure as code",
+    "How to implement infrastructure as code",
+    "Define basic infrastructure",
+    "Terraform maturity progression",
+    "HashiCorp resources",
+    "Next steps"
+   ],
+   "excerpt": "Use infrastructure as code Before you can automate your infrastructure processes, you need to clearly define what infrastructure systems and tools you need. Infrastructure as code (IaC) provides a declarative approach to defining your infrastructure that creates version-controlled specifications you can review, test, and automate. This document explains what infrastructure as code is, why you should use it, and how to implement it with Terraform. What is infrastructure as code Infrastructure as code lets you define your infrastructure using declarative configuration files instead of manual processes. Rather than clicking through cloud provider consoles or running manual commands, you write code that describes your desired infrastructure state, and infrastructure as code tools then create, modify, and manage your infrastructure to match that state. This approach makes your infrastructure configurations readable, shareable, and versionable\u2014you can understand your complete infrastructure topology by reading configuration files and apply the same engineering practices to infrastructure that you use for application development, including code review, automated testing, CI/CD deployment, and phased rollouts. Why use infrastructure as code Infrastructure as code addresses the following operational challenges: Eliminate manual configuration errors: Manual infrastructure provisioning through cloud consoles leads to inconsistent configurations, missed steps, and deployment failures. Infrastructure as code defines infrastructure declaratively, reducing human error from the provisioning process. Enable team collaboration: Traditional infrastructure management creates knowledge silos where only specific team members understand production systems. Infrastructure as code stores configurations in version control, enabling code review, collaboration, and knowledge sharing across your entire team through pull requests"
+  },
+  {
+   "index": 5,
+   "url": "https://developer.hashicorp.com/validated-patterns/terraform/automate-deployments-with-hcp-terraform-and-servicenow-catalog",
+   "url_canonical": "https://developer.hashicorp.com/validated-patterns/terraform/automate-deployments-with-hcp-terraform-and-servicenow-catalog",
+   "title": "Automate deployments with HCP Terraform and ServiceNow Catalog | HashiCorp Developer",
+   "snippet": "Infrastructure as code (IaC) tools let you codify your resource definitions, making understanding your resource configurations and infrastructure topology easier. When you define your infrastructure as code, you can use the same engineering practices for your infrastructure for application development, such as code review, automated deployment, and phased rollout that allows you to test your configuration across environments. When you use IaC, you gain operational excellence benefits. [...] The validated architecture provides a high-level overview of how users leverage the ServiceNow Service Catalog to plan and apply IaC to their providers, such as AWS, Azure, GCP, MongoDB, and more in our ecosystem of over 4,000 providers.\n\nThe following are descriptions of each component of the diagram: [...] Note\n\nWhen this guide refers to HCP Terraform, the information also applies to Terraform Enterprise unless specifically stated otherwise.\n\n### Target Audience\n\n ServiceNow team: Responsible for administrating ServiceNow and service catalog management.\n Platform team: Responsible for HCP Terraform, infrastructure as code templates for the ServiceNow team, and manages automated deployment pipelines and tools.\n Security team: Manages tokens, and access controls for ServiceNow accounts.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand Infrastructure as Code (IaC) concepts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-02-12T00:00:00+00:00",
+   "word_count": 2901,
+   "rerank_score": 0.5565207,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_hard",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A HashiCorp validated-pattern guide to integrating HCP Terraform with the ServiceNow Service Catalog, aimed at platform and ServiceNow admins. It mentions IaC and the 4,000+ providers only in passing, so it doesn't teach the IaC concepts this beginner needs."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A HashiCorp validated-pattern guide to integrating HCP Terraform with the ServiceNow Service Catalog, aimed at platform and ServiceNow admins. It mentions IaC and the 4,000+ providers only in passing, so it doesn't teach the IaC concepts this beginner needs."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Automate deployments with HCP Terraform and ServiceNow Catalog",
+    "Target Audience",
+    "Prerequisites",
+    "Background and best practices",
+    "People & Process",
+    "Validated Architecture",
+    "Configure ServiceNow access",
+    "Integrate Terraform Runs with ServiceNow requests",
+    "Testing and Validation",
+    "Day 2 Operations",
+    "Conclusion"
+   ],
+   "excerpt": "Automate deployments with HCP Terraform and ServiceNow Catalog Authors: Nada Elkelani and Polina Jastrzebska This guide details how to configure and integrate HCP Terraform with ServiceNow Service Catalog. This integration enables application teams to provision infrastructure resources through a familiar service portal interface while maintaining governance and security controls. When you integrate Terraform with ServiceNow, you gain the following benefits: - Standardization: Application teams can quickly provision infrastructure through the ServiceNow interface. - Visibility: Service delivery teams have visibility into infrastructure provisioning. - Governance: Well-organized request workflows for infrastructure provisioning. - Security: Clear separation of roles and permissions to adhere to security and compliance standards. - Flexibility: Customization options in the Terraform Catalog to accommodate unique business use cases. - Auditability: Explicit trail of deployment logs posted in the ServiceNow ticket comments for reporting and compliance. Target Audience - ServiceNow team: Responsible for administrating ServiceNow and service catalog management. - Platform team: Responsible for HCP Terraform, infrastructure as code templates for the ServiceNow team, and manages automated deployment pipelines and tools. - Security team: Manages tokens, and access controls for ServiceNow accounts. Prerequisites To follow this guide, the following roles will need the following permissions: ServiceNow team: - ServiceNow administrator access Platform and security teams: - HCP Terraform Administrator access. - Ability to create a team and a team token. - Admin access to VCS repository. - Knowledge of Terraform workflows. Please review the following resources: Terraform: - Self-service enablement with HCP Terraform and ServiceNow tutorial ServiceNow: - ServiceNow Application"
+  },
+  {
+   "index": 6,
+   "url": "https://developer.hashicorp.com/terraform/intro",
+   "url_canonical": "https://developer.hashicorp.com/terraform/intro",
+   "title": "What is Terraform | Terraform | HashiCorp Developer",
+   "snippet": "HashiCorp Terraform is an infrastructure as code tool that lets you define both cloud and on-prem resources in human-readable configuration files that you can version, reuse, and share. You can then use a consistent workflow to provision and manage all of your infrastructure throughout its lifecycle. Terraform can manage low-level components like compute, storage, and networking resources, as well as high-level components like DNS entries and SaaS features. [...] ## Intro to Terraform\n\n### Documentation\n\n### Resources\n\n# What is Terraform?\n\nTerraform is an infrastructure as code tool that lets you build, change, and version cloud and on-prem resources safely and efficiently. [...] Terraform configuration files are declarative, meaning that they describe the end state of your infrastructure. You do not need to write step-by-step instructions to create resources because Terraform handles the underlying logic. Terraform builds a resource graph to determine resource dependencies and creates or modifies non-dependent resources in parallel. This allows Terraform to provision resources efficiently.\n\n### Standardize configurations",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand Infrastructure as Code (IaC) concepts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-11-19T00:00:00+00:00",
+   "word_count": 663,
+   "rerank_score": 0.66203266,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain what infrastructure as code is and its benefits",
+     "Explain how Terraform manages multi-cloud infrastructure with providers",
+     "Compare declarative and imperative approaches"
+    ],
+    "reason": "HashiCorp's official intro explains Terraform as an IaC tool, its benefits (versioning, reuse, consistency, state tracking), and how providers let it manage many clouds through their APIs. It notes that configuration is declarative and needs no step-by-step instructions, but does not compare that with the imperative approach in depth. Concise and accurate, but has no exercises."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.849; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "What is Terraform?",
+    "How does Terraform work?",
+    "Why Terraform?",
+    "Manage any infrastructure",
+    "Track your infrastructure",
+    "Automate changes",
+    "Standardize configurations",
+    "Collaborate",
+    "Community"
+   ],
+   "excerpt": "What is Terraform? Terraform is an infrastructure as code tool that lets you build, change, and version cloud and on-prem resources safely and efficiently. HashiCorp Terraform is an infrastructure as code tool that lets you define both cloud and on-prem resources in human-readable configuration files that you can version, reuse, and share. You can then use a consistent workflow to provision and manage all of your infrastructure throughout its lifecycle. Terraform can manage low-level components like compute, storage, and networking resources, as well as high-level components like DNS entries and SaaS features. Hands On: Try the Get Started tutorials to start managing infrastructure on popular cloud providers: Amazon Web Services, Azure, Google Cloud Platform, Oracle Cloud Infrastructure, and Docker. HashiCorp co-founder Armon Dadgar explains how Terraform solves infrastructure challenges. How does Terraform work? Terraform creates and manages resources on cloud platforms and other services through their application programming interfaces (APIs). Providers enable Terraform to work with virtually any platform or service with an accessible API. HashiCorp and the Terraform community have already written thousands of providers to manage many different types of resources and services. You can find all publicly available providers on the Terraform Registry, including Amazon Web Services (AWS), Azure, Google Cloud Platform (GCP), Kubernetes, Helm, GitHub, Splunk, DataDog, and many more. The core Terraform workflow consists of three stages: - Write: You define resources, which may be across multiple cloud providers and services. For example, you might create a configuration to deploy an application on virtual machines"
+  },
+  {
+   "index": 7,
+   "url": "https://developer.hashicorp.com/terraform/docs",
+   "url_canonical": "https://developer.hashicorp.com/terraform/docs",
+   "title": "Terraform overview | Terraform | HashiCorp Developer",
+   "snippet": "# Terraform Documentation\n\nTerraform is an infrastructure as code tool that lets you build, change, and version infrastructure safely and efficiently. This includes low-level components like compute instances, storage, and networking, as well as high-level components like DNS entries and SaaS features.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand Infrastructure as Code (IaC) concepts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 192,
+   "rerank_score": 0.6429039,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "192 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": "Terraform is an infrastructure as code tool that lets you build, change, and version infrastructure safely and efficiently. This includes low-level components like compute instances, storage, and networking, as well as high-level components like DNS entries and SaaS features. Introduction What is Terraform? How Terraform solves infrastructure challenges. Use Cases Popular use cases and related documentation you can use to create Terraform configurations and workflows. Terraform vs. Alternatives Learn how Terraform compares to other tools and services. Phases of Terraform adoption Design your Terraform workflows for scale. Manage Infrastructure Configuration Language Describe infrastructure on various providers with Terraform's configuration language. Terraform CLI Use the Terraform CLI to manage configuration, plugins, infrastructure, and state. Collaborate HCP Terraform HCP Terraform helps teams use Terraform together, with version control, state sharing, governance, and more. Terraform Enterprise Terraform Enterprise is a self-hosted instance of HCP Terraform, which is ideal for organizations that have strict security and compliance requirements. Develop and Share Plugin Development Create a provider to allow Terraform to interact with a service. Modules Create reusable configurations with modules. Registry Publishing Publish a provider or module to the Terraform Registry to make it publicly available."
+  },
+  {
+   "index": 8,
+   "url": "https://developer.hashicorp.com/validated-designs/terraform/administration-guide/people-and-process",
+   "url_canonical": "https://developer.hashicorp.com/validated-designs/terraform/administration-guide/people-and-process",
+   "title": "People and process | Validated Designs | HashiCorp Developer",
+   "snippet": "Using pre-approved Terraform configurations and curated modules, the platform team shifts these golden workflows left, empowering teams to independently provision infrastructure resources while maintaining centralized management and control using best practices. The following diagram illustrates the golden workflow.\n\nInfrastructure as Code golden workflow\n\nWithin these golden workflows, there are typically two aspects.\n\n1. Producer workflows\n\n<!--THE END--> [...] - IaC/PaC: The platform team sets the intent for infrastructure-as-code and policy-as-code, collaborating with security to ensure adherence to standards and best practices. This promotes standardization, scalability, and compliance across projects. [...] # People and process\n\nThe API model for consuming infrastructure, championed by the release of AWS S3 in 2006, required a new way to orchestrate the management of infrastructure components, and IaC emerged as the most efficient approach. Terraform Enterprise stands out as a best-of-breed tool in this area, but it is not just a standalone tool: its effective use requires thoughtful allocation of staff resources and processes to achieve a notable return on investment.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand Infrastructure as Code (IaC) concepts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-07-06T00:00:00+00:00",
+   "word_count": 1076,
+   "rerank_score": 0.4362623,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_hard",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "HashiCorp validated design page about organizational structure (platform, security teams, producers/consumers, golden workflows) for Terraform Enterprise adoption; it mentions IaC only in passing and doesn't explain IaC benefits, declarative vs imperative, or providers. Enterprise-focused and beyond a beginner's needs."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: HashiCorp validated design page about organizational structure (platform, security teams, producers/consumers, golden workflows) for Terraform Enterprise adoption; it mentions IaC only in passing and doesn't explain IaC benefits, declarative vs imperative, or providers. Enterprise-focused and beyond a beginner's needs."
+   },
+   "reached": "vetted",
+   "outline": [
+    "People and process",
+    "Organizing for industrialized cloud adoption",
+    "Platform team",
+    "Security team",
+    "Producers/consumers",
+    "Organizational big picture",
+    "Golden IaC workflows"
+   ],
+   "excerpt": "People and process The API model for consuming infrastructure, championed by the release of AWS S3 in 2006, required a new way to orchestrate the management of infrastructure components, and IaC emerged as the most efficient approach. Terraform Enterprise stands out as a best-of-breed tool in this area, but it is not just a standalone tool: its effective use requires thoughtful allocation of staff resources and processes to achieve a notable return on investment. Implementing changes to people and processes can be difficult due to cultural and political dynamics. Understanding the underlying concepts and reasons is crucial. Being practical is vital since modifying an organizational structure is gradual, and specific requirements infer adjustments over time. This section discusses key organizational ideas that our customers have found valuable for deploying Terraform Enterprise effectively and embracing the Cloud Operating Model discussed earlier. Organizing for industrialized cloud adoption We see many of our customers adopting an industrialized IT operations framework composed of a number of functions fulfilled by one or more teams. The following diagram illustrates the key functions and how they relate to each other based on our current context of infrastructure provisioning. Platform team The platform team serves as the central hub within the organization, orchestrating various functions and ensuring streamlined operations across teams. One or more teams with separate areas of responsibility may compose the platform team, whose functions encompass several key roles. These teams collaborate to ensure that application team developers have access to these shared services. Areas of"
+  },
+  {
+   "index": 9,
+   "url": "https://developer.hashicorp.com/terraform",
+   "url_canonical": "https://developer.hashicorp.com/terraform",
+   "title": "Terraform | HashiCorp Developer",
+   "snippet": "Terraform is an infrastructure as code tool that lets you build, change, and version infrastructure safely and efficiently. This includes low-level components like compute instances, storage, and networking; and high-level components like DNS entries and SaaS features.\n\nLearn more\n\n## Get Started\n\nFollow a code-complete, hands-on tutorial to learn the Terraform basics with your favorite infrastructure provider. [...] HashiConf 2025 Don't miss the live stream of HashiConf Day 2 happening now View live stream\n\n Sign up\n\n Infrastructure Lifecycle Management\n  + TerraformManage infrastructure as code\n  + PackerBuild machine images\n  + NomadOrchestrate workloads\n  + WaypointStandardize application patterns\n  + VagrantBuild developer environments\n Security Lifecycle Management\n  + VaultCentrally manage secrets\n  + Vault Radar",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand Infrastructure as Code (IaC) concepts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2024-04-29T00:00:00+00:00",
+   "word_count": 342,
+   "rerank_score": 0.5889134,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is the Terraform landing/hub page on HashiCorp Developer. It gives a one-sentence definition of Terraform as an IaC tool and then lists links to tutorials, the sandbox, docs and certification prep. It doesn't teach IaC benefits, declarative vs imperative approaches, or how providers work."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is the Terraform landing/hub page on HashiCorp Developer. It gives a one-sentence definition of Terraform as an IaC tool and then lists links to tutorials, the sandbox, docs and certification prep. It doesn't teach IaC benefits, declarative vs imperative approaches, or how providers work."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Terraform is an infrastructure as code tool that lets you build, change, and version infrastructure safely and efficiently. This includes low-level components like compute instances, storage, and networking; and high-level components like DNS entries and SaaS features. Follow a code-complete, hands-on tutorial to learn the Terraform basics with your favorite infrastructure provider. Amazon Web Services Azure HCP Terraform Google Cloud Platform Oracle Cloud Docker HCP Terraform Automate your infrastructure provisioning at any scale Try HCP Terraform for free Sandbox Terraform sandbox The Terraform sandbox contains preinstalled tools and services for you to experiment with Terraform. Best Practices Terraform style guide Learn recommended style conventions for Terraform configuration and workflows. Phases of Terraform adoption Design your Terraform workflows for scale. Featured Documentation Configuration Language Describe infrastructure in Terraform configuration language. Terraform CLI Learn Terraform's CLI-based workflows. HCP Terraform Collaborate with your team to provision infrastructure. Popular Use Cases 25min Deploy federated multi-cloud Kubernetes clusters Use Terraform to provision Kubernetes clusters in the Azure and AWS clouds, deploy Consul Helm charts enabling Consul federation, and deploy an example application on both clusters. 25min Create preview environments with Terraform, GitHub Actions, and Vercel Configure HCP Terraform and GitHub Actions to create frontend and backend preview environments for your application. Dynamically create and destroy preview environments by opening, merging and closing pull requests. 43min Build a golden image pipeline with HCP Packer Create a golden image pipeline with HCP Packer. Build an application image on the base with Packer and provision it on AWS"
+  },
+  {
+   "index": 10,
+   "url": "https://developer.hashicorp.com/validated-patterns/terraform/migrate-from-cloudformation",
+   "url_canonical": "https://developer.hashicorp.com/validated-patterns/terraform/migrate-from-cloudformation",
+   "title": "Migrate CloudFormation templates to Terraform configurations | HashiCorp Developer",
+   "snippet": "Migrating from AWS CloudFormation to HCP Terraform involves a systematic approach to convert existing infrastructure as code (IaC) setups. The goal is to maintain or improve the current infrastructure state while leveraging the capabilities of Terraform for enhanced flexibility, provider support, and ecosystem integration.\n\nThis approach can be divided into three primary use cases. [...] - Language: CloudFormation uses JSON or YAML to define infrastructure as code, while Terraform utilizes HCL (HashiCorp Configuration Language). [...] It is important for enterprises migrating from AWS CloudFormation to HCP Terraform to understand the differences between these two infrastructure as code offerings.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand Infrastructure as Code (IaC) concepts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-02-12T00:00:00+00:00",
+   "word_count": 1843,
+   "rerank_score": 0.5272928,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_hard",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Explain how Terraform manages multi-cloud infrastructure with providers"
+    ],
+    "reason": "HashiCorp's validated pattern for migrating CloudFormation to HCP Terraform, aimed at cloud architects. It briefly contrasts the two IaC tools, noting that Terraform providers support multi-cloud and that Terraform is declarative, but most of the page is migration phases, resource mapping examples and import workflow, which is beyond a beginner learning IaC concepts."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: HashiCorp's validated pattern for migrating CloudFormation to HCP Terraform, aimed at cloud architects. It briefly contrasts the two IaC tools, noting that Terraform providers support multi-cloud and that Terraform is declarative, but most of the page is migration phases, resource mapping examples and import workflow, which is beyond a beginner learning IaC concepts."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Migrate CloudFormation templates to Terraform configurations",
+    "Understand the differences",
+    "Target audience",
+    "Prerequisites",
+    "Background and best practices",
+    "Migration strategy",
+    "Simple EC2 instance migration",
+    "Complex VPC migration",
+    "IAM role migration",
+    "DynamoDB migration",
+    "Use Terraform to execute existing CloudFormation templates",
+    "Execute CloudFormation templates stored in S3",
+    "Execute CloudFormation templates stored in GitHub",
+    "Migrate CloudFormation resources using Terraform import workflow",
+    "Conclusion"
+   ],
+   "excerpt": "Migrate CloudFormation templates to Terraform configurations Author: Vijay Sharma The purpose of this document is to outline patterns for migrating CloudFormation templates and AWS resources to Terraform. Mapping CloudFormation resources to Terraform requires manual effort due to the differences in design and usage between the two tools. CloudFormation is an AWS-specific UI tool, while Terraform is a CLI-based tool focused on automation. Understand the differences It is important for enterprises migrating from AWS CloudFormation to HCP Terraform to understand the differences between these two infrastructure as code offerings. - Language: CloudFormation uses JSON or YAML to define infrastructure as code, while Terraform utilizes HCL (HashiCorp Configuration Language). - State Management: Terraform maintains a state file to track infrastructure resources, enabling better management and collaboration. HCP Terraform simplifies this process by automatically handling state management, offering a secure and scalable solution for teams. AWS CloudFormation manages the state of your AWS infrastructure using a concept called stacks. - Providers: Terraform supports a wide range of providers, not just AWS. This includes Google Cloud, Azure, and many others. This extensive provider support makes Terraform a versatile tool for multi-cloud and hybrid-cloud deployments. AWS CloudFormation is designed only to support AWS cloud infrastructure deployment. - Modules: Terraform modules provide a way to create reusable and composable infrastructure components, promoting consistency and reducing duplication in your infrastructure code. Please find more details on adopting Terraform in the HashiCorp Validated Design reference mentioned in the Related Resources section. Target audience The primary audience for this"
+  },
+  {
+   "index": 11,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004",
+   "title": "Learning Path - Terraform Associate 004 | Terraform | HashiCorp Developer",
+   "snippet": "Terraform is a tool that lets you define infrastructure in human and machine-readable code. Review the following resources to learn about the advantages of Infrastructure as Code (IaC), and the advantages of Terraform specifically, which covers Objective #1 in the exam. [...] - Infrastructure as Code introduction video\n- How Terraform helps you manage Infrastructure as Code\n- Introduction to Infrastructure as Code with Terraform\n- Infrastructure as Code in a private or public cloud blog post\n- Terraform use cases documentation\n\n### Review Terraform fundamentals [...] This guide lists resources you should study if you are preparing for the Terraform Associate certification exam. The resources are ordered by level of complexity. We recommend studying them in the order that they appear. For resources related to a particular test objective, refer to the exam content list instead.\n\nVisit the HashiCorp Cloud Engineer Certification page for information on the exam and to sign up.\n\n### Learn about Infrastructure as Code (IaC)",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand Infrastructure as Code (IaC) concepts",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-01-08T00:00:00+00:00",
+   "word_count": 1561,
+   "rerank_score": 0.6543875,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is HashiCorp's official study guide for the Associate 004 exam: a list of links for each objective. Its IaC section is one sentence plus links, so it does not itself explain IaC benefits, declarative vs imperative approaches, or multi-cloud providers."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is HashiCorp's official study guide for the Associate 004 exam: a list of links for each objective. Its IaC section is one sentence plus links, so it does not itself explain IaC benefits, declarative vs imperative approaches, or multi-cloud providers."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Learning Path - Terraform Associate 004",
+    "Assessment details",
+    "Prerequisites",
+    "Study for the exam",
+    "Learn about Infrastructure as Code (IaC)",
+    "Review Terraform fundamentals",
+    "Use the core Terraform workflow",
+    "Read and write configuration",
+    "Use and create modules",
+    "Learn about Terraform state management",
+    "Maintain infrastructure with Terraform",
+    "Use HCP Terraform",
+    "Continue studying"
+   ],
+   "excerpt": "Learning Path - Terraform Associate 004 The Terraform Associate certification is for cloud engineers who know fundamental Terraform Community Edition and HCP Terraform concepts and skills. You will be best prepared for this exam if you have professional experience using Terraform in production, but performing the exam objectives in a personal demo environment may be sufficient. Assessment details This exam tests on Terraform 1.12. Prerequisites - Basic terminal skills - Basic understanding of on-premises and cloud architecture To learn more about the exam, visit the HashiCorp Product Certifications page. - Tests on Terraform version 1.12 - Includes HCP Terraform content Study for the exam This guide lists resources you should study if you are preparing for the Terraform Associate certification exam. The resources are ordered by level of complexity. We recommend studying them in the order that they appear. For resources related to a particular test objective, refer to the exam content list instead. Visit the HashiCorp Cloud Engineer Certification page for information on the exam and to sign up. Learn about Infrastructure as Code (IaC) Terraform is a tool that lets you define infrastructure in human and machine-readable code. Review the following resources to learn about the advantages of Infrastructure as Code (IaC), and the advantages of Terraform specifically, which covers Objective #1 in the exam. - Infrastructure as Code introduction video - How Terraform helps you manage Infrastructure as Code - Introduction to Infrastructure as Code with Terraform - Infrastructure as Code in a private or public cloud"
+  },
+  {
+   "index": 12,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-create",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-create",
+   "title": "Create infrastructure | Terraform | HashiCorp Developer",
+   "snippet": "You can use Terraform to create and manage your infrastructure as code. In this tutorial, you will use Terraform to provision an EC2 instance on Amazon Web Services (AWS). EC2 instances are virtual machines running on AWS and a common component of many infrastructure projects. To provision your infrastructure, you will write configuration to define your provider and instance, set environment variables for your AWS credentials, initialize a new local workspace, and then apply your configuration [...] Scan for embedded secrets\n  + BoundarySecure remote access\n  + ConsulSecure network services\n\nHashiCorp Cloud Platform\n\nGet started in minutes with our cloud products\n\nLearn more\n\n CertificationsGet HashiCorp certified\n TutorialsLearn HashiCorp products\n Validated DesignsCustomer-validated designs for HashiCorp products\n Well-Architected FrameworkAdopt HashiCorp best practices\n\nAWS\n\n## AWS\n\n Infrastructure as Code\n Install\n Create\n Manage\n Destroy\n HCP Terraform [...] HashiConf 2025 Don't miss the live stream of HashiConf Day 2 happening now View live stream\n\n Sign up\n\n Infrastructure Lifecycle Management\n  + TerraformManage infrastructure as code\n  + PackerBuild machine images\n  + NomadOrchestrate workloads\n  + WaypointStandardize application patterns\n  + VagrantBuild developer environments\n Security Lifecycle Management\n  + VaultCentrally manage secrets\n  + Vault Radar",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand Infrastructure as Code (IaC) concepts",
+   "intent": "official_docs",
+   "resource_type": "interactive",
+   "published_at": "2025-07-01T00:00:00+00:00",
+   "word_count": 2631,
+   "rerank_score": 0.5488434,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "interactive",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Explain how Terraform manages multi-cloud infrastructure with providers"
+    ],
+    "reason": "Official HashiCorp hands-on tutorial that walks through provisioning an EC2 instance; it explains providers as separately versioned plugins that let Terraform support any vendor with an API, but it is mainly about Terraform workflow rather than IaC concepts and does not cover IaC benefits or declarative vs imperative. The learner performs the guided steps with an interactive terminal, so it counts as a guided lab."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.715; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Create infrastructure",
+    "Prerequisites",
+    "Write configuration",
+    "The terraform block",
+    "Configuration blocks",
+    "Providers",
+    "Data sources",
+    "Resources",
+    "Format configuration",
+    "Initialize your workspace",
+    "Validate configuration",
+    "Create infrastructure",
+    "Inspect state",
+    "Interactive terminal"
+   ],
+   "excerpt": "Create infrastructure You can use Terraform to create and manage your infrastructure as code. In this tutorial, you will use Terraform to provision an EC2 instance on Amazon Web Services (AWS). EC2 instances are virtual machines running on AWS and a common component of many infrastructure projects. To provision your infrastructure, you will write configuration to define your provider and instance, set environment variables for your AWS credentials, initialize a new local workspace, and then apply your configuration to create your instance. Prerequisites To follow this tutorial you will need: - The Terraform CLI (1.2.0+) installed. - The AWS CLI installed. - An AWS account and associated credentials that allow you to create resources in the us-west-2 region, including an EC2 instance, VPC, and security groups. The tutorials in this collection use resources that qualify under the AWS free tier. We are not responsible for any charges that you may incur. Remember to complete the Destroy infrastructure tutorial later in this collection to remove the infrastructure you create while following these tutorials. Write configuration Create a new directory for the Terraform configuration you will use in this tutorial. $ mkdir learn-terraform-get-started-aws Change into the directory. $ cd learn-terraform-get-started-aws Terraform configuration files are plain text files in HashiCorp's configuration language, HCL, with file names ending with .tf. When you perform operations with the Terraform CLI, Terraform loads all of the configuration files in the current working directory and automatically resolves dependencies within your configuration. This allows you to organize your configuration"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code",
+   "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code",
+   "rank": 1,
+   "final_score": 0.8669,
+   "score_parts": {
+    "rerank": 0.2169,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://developer.hashicorp.com/well-architected-framework/define-and-automate-processes/define/as-code/infrastructure",
+   "url": "https://developer.hashicorp.com/well-architected-framework/define-and-automate-processes/define/as-code/infrastructure",
+   "rank": 2,
+   "final_score": 0.8067,
+   "score_parts": {
+    "rerank": 0.2317,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 3 more resources (minimum 5)"
+ ],
+ "retrieval_errors": []
+}

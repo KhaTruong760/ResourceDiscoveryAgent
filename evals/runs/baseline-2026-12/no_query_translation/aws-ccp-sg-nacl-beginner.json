@@ -1,0 +1,956 @@
+{
+ "case": "aws-ccp-sg-nacl-beginner",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "3863fc41-89e3-49d3-86e2-709b4d5eff5f",
+  "input": {
+   "certification_id": 101,
+   "certification_slug": "aws-certified-cloud-practitioner",
+   "certification_name": "AWS Certified Cloud Practitioner",
+   "exam_domain_id": 107,
+   "exam_domain_name": "Security Groups vs Network ACLs",
+   "learning_objectives": [
+    "Compare stateful security groups with stateless network ACLs",
+    "Write allow and deny rules at the instance and subnet level"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "low",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:19:36.311442Z",
+  "finished_at": "2026-12-03T05:19:49.737591Z",
+  "queries": [
+   {
+    "text": "AWS Certified Cloud Practitioner Security Groups vs Network ACLs for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Security Groups vs Network ACLs",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 18,
+   "after_rerank": 15,
+   "after_fetch": 13,
+   "after_extract": 12,
+   "after_near_dup": 12,
+   "after_judge": 11,
+   "selected": 8
+  },
+  "rejections": {
+   "https://www.youtube.com/watch?v=rQ6iwDhk_yM": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://medium.com/@repobaby/how-id-go-about-starting-in-aws-cloud-security-as-an-ex-network-engineer-7f4802ff68e9": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.769; already 2 from docs.aws.amazon.com"
+   },
+   "https://www.classcentral.com/report/best-aws-security-courses": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 18, score 0.254"
+   },
+   "https://www.skillsoft.com/course/aws-solutions-architect-associate-network-security-services-c53b6cbf-07a8-4562-88d5-b5079693b337": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.reddit.com/r/aws/comments/ou3ccl/noob_network_acls_security_groups_hostbased": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 18, score 0.366"
+   },
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/security-groups-and-network-acls-bp5.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.766; already 2 from docs.aws.amazon.com"
+   },
+   "https://aws.amazon.com/blogs/database/best-practices-for-creating-a-vpc-for-amazon-rds-for-db2": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is an RDS for Db2 VPC deployment blog. It has one short section noting that security groups are stateful and work at the instance level, while network ACLs are stateless and work at the subnet level. It does not teach how to write allow or deny rules, and most of the page covers VPC design and Db2 deployment automation."
+   },
+   "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.796; already 2 from docs.aws.amazon.com"
+   },
+   "https://aws.amazon.com/blogs/security/category/security-identity-compliance/aws-firewall-manager": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 18, score 0.275"
+   },
+   "https://docs.aws.amazon.com/managedservices/latest/userguide/restrict-nacl.html": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "237 words, need 300"
+   }
+  },
+  "selected_urls": [
+   "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-examples.html",
+   "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+   "https://itcertpath.com/topics/aws/saa-c03/security-groups-vs-network-acls",
+   "https://aws.amazon.com/vpc/faqs",
+   "https://www.mindmeshacademy.com/certifications/aws/aws-certified-cloud-practitioner/study-guide/3-2-1-network-security-security-groups-network-acls",
+   "https://builder.aws.com/content/3MBOZYXWSZ3oXzRoSg4JedCYeZt/aws-network-security-101-security-groups-vs-network-acls-explained",
+   "https://dev.to/aws-builders/identify-aws-network-services-3pba",
+   "https://aws.amazon.com/blogs/security/centrally-manage-vpc-network-acl-rules-to-block-unwanted-traffic-using-aws-firewall-manager"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive"
+  ],
+  "llm_input_tokens": 44018,
+  "llm_output_tokens": 2464,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.15582879999999996,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.youtube.com/watch?v=rQ6iwDhk_yM",
+   "url_canonical": "https://youtube.com/watch?v=rQ6iwDhk_yM",
+   "title": "AWS Security Groups vs Network ACLs: Key Differences and Best Practices",
+   "snippet": "rules for both directions consider the association security groups are tightly bound to instances providing an intimate connection network ACLS on the other hand are associated with subnets offering a broader control Spectrum these nuances influence their applications in various scenarios let's ground these Concepts in real world scenarios security groups Excel when you need instance level control making them ideal for web servers and database instances on the flip side Network ACLS with their [...] management process ensuring a robust shield for your instances now let's shift our gaze to network ACLS picture them as Gatekeepers at the subnet level providing an additional layer of Defense unlike security groups they operate in a stateless manner demanding a bit more Precision in rule setting here you must meticulously craft rules for both inbound and outbound traffic it's a bit like orchestrating a symphony where each instrument rule plays a specific role Network ACLS offer a more granular [...] a set of resources within a subnet from limiting access to sensitive data to creating secure enclaves Network ACLS have their unique applications let's untangle the web of differences between security groups and network ACLS security groups operate on a stateful Model simplifying the management process process if you allow inbound traffic the corresponding outbound traffic is automatically allowed on the flip side Network acl's operate in a stateless manner demanding explicit rules for both",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Security Groups vs Network ACLs for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://medium.com/@repobaby/how-id-go-about-starting-in-aws-cloud-security-as-an-ex-network-engineer-7f4802ff68e9",
+   "url_canonical": "https://medium.com/@repobaby/how-id-go-about-starting-in-aws-cloud-security-as-an-ex-network-engineer-7f4802ff68e9",
+   "title": "Medium",
+   "snippet": "> Watch out: A common mistake is relying solely on Security Groups. A misconfigured NACL can block traffic before it ever reaches your instance, making your Security Group rules completely ineffective. Always check both layers when troubleshooting.\n\nTo clarify their distinct roles and help with understanding AWS security groups and network ACLs, this table breaks down their key differences. [...] NACLs, in contrast, are stateless and operate at the subnet level, reminding me more of the perimeter firewalls I would configure for an entire network segment. For NACLs, you must explicitly define rules for both inbound and outbound traffic. For example, when I needed to allow inbound HTTPS access to my web servers, I simply created a Security Group rule for TCP port 443 and attached it to my EC2 instances. The logic was identical to my old job, just abstracted and far more scalable. [...] Back in my on-premises days, I spent endless hours wrestling with physical firewall rules. Now, in AWS, I have found that understanding AWS Security Groups and Network ACLs (NACLs) is the key to translating that logic to the cloud. Learning how to map traditional firewall rules to AWS Security Groups is a crucial first step. I quickly learned that they serve different purposes and operate at different layers, a distinction that determines your network security posture\u2019s effectiveness.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Security Groups vs Network ACLs for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7777226,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://builder.aws.com/content/3MBOZYXWSZ3oXzRoSg4JedCYeZt/aws-network-security-101-security-groups-vs-network-acls-explained",
+   "url_canonical": "https://builder.aws.com/content/3MBOZYXWSZ3oXzRoSg4JedCYeZt/aws-network-security-101-security-groups-vs-network-acls-explained",
+   "title": "AWS Network Security 101: Security Groups vs. Network ACLs Explained \ud83e\uddf1",
+   "snippet": "Both Security Groups and Network ACLs act as virtual firewalls in an Amazon VPC, yet they operate very differently.",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Security Groups vs Network ACLs for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-16T00:00:00+00:00",
+   "word_count": 414,
+   "rerank_score": 0.657561,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare stateful security groups with stateless network ACLs",
+     "Write allow and deny rules at the instance and subnet level"
+    ],
+    "reason": "A short, accurate beginner blog post contrasting instance-level, allow-only security groups with subnet-level NACLs that take allow and deny rules, are stateless, need ephemeral port rules and are evaluated in rule-number order. It is thin: the security group section never actually explains stateful behaviour, there are no rule-table examples, and the closing question is not a practice exercise."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "AWS Network Security 101: Security Groups vs. Network ACLs Explained \ud83e\uddf1 AWS Network Security 101: Security Groups vs. Network ACLs Explained \ud83e\uddf1 Both Security Groups and Network ACLs act as virtual firewalls in an Amazon VPC, yet they operate very differently. Here is a practical breakdown of how stateful and stateless filtering protect your cloud workloads. Studying bsc computer science with cybersecurity at sri ramakrishna college of arts and science Published Nov 16, 2026 Last modified Nov 16, 2026 1214 Hey Builders! \u2601\ufe0fWelcome to Week 4 of my cloud security learning series! So far, we have covered IAM & Least Privilege (controlling who can access your environment) and the Shared Responsibility Model (knowing what you must secure). Today, let\u2019s tackle the network perimeter inside an Amazon Virtual Private Cloud (VPC)\u2014a topic that frequently appears on the AWS Certified Cloud Practitioner (CLF-C02) exam: Security Groups vs. Network ACLs (NACLs). Both act as virtual firewalls controlling inbound and outbound traffic, but they work at different layers and follow completely different rule logic. 1. Security Groups (Instance-Level Firewalls)-A Security Group wraps directly around an individual resource, such as an Amazon EC2 instance or an RDS database.-Operates at: The instance / ENI (Elastic Network Interface) level. Rule Type: Allow rules only. You cannot create an explicit \"Deny\" rule in a Security Group. Everything is denied by default until you explicitly allow it (e.g., allowing HTTPS on port 443). 2. Network ACLs (Subnet-Level Firewalls)-A Network Access Control List (NACL) sits at the boundary of a"
+  },
+  {
+   "index": 3,
+   "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+   "url_canonical": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+   "title": "Control traffic to your AWS resources using security groups - Amazon Virtual Private Cloud",
+   "snippet": "Consider creating network ACLs with rules similar to your security groups, to add\nan additional layer of security to your VPC. For more information about the differences\nbetween security groups and network ACLs, see Compare security groups and network ACLs.\n\n## Security group example [...] The following diagram shows a VPC with a subnet, an internet gateway, and a security group.\nThe subnet contains an EC2 instance. The security group is assigned to the instance.\nThe security group acts as a virtual firewall. The only traffic that reaches the instance\nis the traffic allowed by the security group rules. For example, if the security group\ncontains a rule that allows ICMP traffic to the instance from your network, then you [...] `sg-`\n\nSecurity groups are stateful. For example, if you send a request from an\ninstance, the response traffic for that request is allowed to reach the\ninstance regardless of the inbound security group rules. Responses to\nallowed inbound traffic are allowed to leave the instance, regardless of\nthe outbound rules.\n\nSecurity groups do not filter traffic destined to and from the\nfollowing:\n\nAmazon Domain Name Services (DNS)\n\nAmazon Dynamic Host Configuration Protocol (DHCP)",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Security Groups vs Network ACLs for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 889,
+   "rerank_score": 0.64639384,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare stateful security groups with stateless network ACLs",
+     "Write allow and deny rules at the instance and subnet level"
+    ],
+    "reason": "Official AWS VPC docs explaining security groups as stateful instance-level virtual firewalls, with best practices and an example of inbound rules. It only links to the network ACL comparison rather than covering NACLs or deny rules itself, so coverage of both objectives is partial."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.769; already 2 from docs.aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Control traffic to your AWS resources using security groups",
+    "Contents",
+    "Pricing",
+    "Security group basics",
+    "Best practices",
+    "Security group example"
+   ],
+   "excerpt": "Control traffic to your AWS resources using security groups A security group controls the traffic that is allowed to reach and leave the resources that it is associated with. For example, after you associate a security group with an EC2 instance, it controls the inbound and outbound traffic for the instance. When you create a VPC, it comes with a default security group. You can create additional security groups for a VPC, each with their own inbound and outbound rules. You can specify the source, port range, and protocol for each inbound rule. You can specify the destination, port range, and protocol for each outbound rule. The following diagram shows a VPC with a subnet, an internet gateway, and a security group. The subnet contains an EC2 instance. The security group is assigned to the instance. The security group acts as a virtual firewall. The only traffic that reaches the instance is the traffic allowed by the security group rules. For example, if the security group contains a rule that allows ICMP traffic to the instance from your network, then you could ping the instance from your computer. If the security group does not contain a rule that allows SSH traffic, then you could not connect to your instance using SSH. Contents Pricing There is no additional charge for using security groups. Security group basics - You can assign a security group to resources created in the same VPC as the security group or to resources in other VPCs if"
+  },
+  {
+   "index": 4,
+   "url": "https://dev.to/aws-builders/identify-aws-network-services-3pba",
+   "url_canonical": "https://dev.to/aws-builders/identify-aws-network-services-3pba",
+   "title": "Identify AWS Network Services - DEV Community",
+   "snippet": "\u201cprivate subnet needs outbound internet access but should not be publicly reachable\u201d \u2192 NAT Gateway.\n\n## 2) \ud83d\udd10 VPC Security\n\n### Security Groups\n\n- Firewall at the resource or instance level (commonly for EC2).\n- Controls inbound and outbound rules.\n- Generally stateful which means return traffic is automatically allowed.\n\nUse Security Groups When: you need to control traffic to/from a specific instance or resource.\n\n### Network ACLs (NACLs) [...] - VPC contains subnets, route tables, and gateways.\n- Internet Gateway enables internet access for public subnets\n- NAT Gateway enables outbound internet for private subnets.\n- Security groups (resource or instance-level, stateful) vs NACLs (subnet-level, stateless).\n- PrivateLink/interface endpoints can provide private access to AWS services (example: Amazon Inspector) without public IPs or internet-based connectivity.\n- Route 53: DNS and traffic routing to endpoints. [...] - Firewall at the subnet level.\n- Controls inbound and outbound traffic for a subnet.\n- Generally stateless which means return traffic must be explicitly allowed.\n\nUse NACLs When: you need subnet-wide rules, including explicit deny rules.\n\n### Private access to Amazon Inspector using AWS PrivateLink (Interface Endpoints)",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Security Groups vs Network ACLs for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-01-05T00:00:00+00:00",
+   "word_count": 827,
+   "rerank_score": 0.7213709,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare stateful security groups with stateless network ACLs"
+    ],
+    "reason": "A broad overview of CLF-C02 Task 3.5 networking services. It has a short section contrasting stateful, instance-level security groups with stateless, subnet-level NACLs, but it covers allow/deny rule writing only in passing and gives no rule examples, port details or rule-evaluation order."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "\ud83c\udfaf What Is This Task Testing?",
+    "1) \ud83e\uddf1 Amazon VPC",
+    "The Foundation of AWS Networking",
+    "Key VPC components to recognize",
+    "2) \ud83d\udd10 VPC Security",
+    "Security Groups",
+    "Network ACLs (NACLs)",
+    "Private access to Amazon Inspector using AWS PrivateLink (Interface Endpoints)",
+    "3) \ud83e\udded Amazon Route53",
+    "Domain Name System",
+    "4) \u26a1Edge Services",
+    "Amazon CloudFront",
+    "AWS Global Accelerator",
+    "5) \ud83d\udd0c Network Connectivity Options to AWS",
+    "AWS Site-to-Site VPN",
+    "AWS Direct Connect",
+    "\u2705 Quick Exam-Style Summary"
+   ],
+   "excerpt": "\ud83c\udf10Exam Guide: Cloud Practitioner Domain 3: Cloud Technology & Services \ud83d\udcd8Task Statement 3.5 \ud83c\udfaf What Is This Task Testing? - Amazon VPC components (Subnets, Gateways, Routing) - VPC security controls (Security Groups and Network ACLs) - The purpose of Amazon Route 53 - Edge networking services (Amazon CloudFront, AWS Global Accelerator) - Connectivity options to AWS (AWS Site-to-Site VPN, AWS Direct Connect) 1) \ud83e\uddf1 Amazon VPC The Foundation of AWS Networking An Amazon Virtual Private Cloud (VPC) is a logically isolated network in AWS where you launch resources. Key VPC components to recognize - Subnets - A subnet is a range of IP addresses within a VPC. - Subnets Are Often Described As: - Public Subnet: has a route to the internet (typically through an internet gateway) - Private Subnet: no direct route to the internet - Route Tables: Determine where network traffic is directed (e.g., to the internet, to a VPN, to another subnet). - Gateways - Internet Gateway (IGW): enables internet connectivity for resources in public subnets. - NAT Gateway: allows resources in private subnets to access the internet outbound for updates and downloads while preventing inbound internet-initiated connections. \u201cprivate subnet needs outbound internet access but should not be publicly reachable\u201d \u2192 NAT Gateway. 2) \ud83d\udd10 VPC Security Security Groups - Firewall at the resource or instance level (commonly for EC2). - Controls inbound and outbound rules. - Generally stateful which means return traffic is automatically allowed. Use Security Groups When: you need to control traffic to/from a"
+  },
+  {
+   "index": 5,
+   "url": "https://itcertpath.com/topics/aws/saa-c03/security-groups-vs-network-acls",
+   "url_canonical": "https://itcertpath.com/topics/aws/saa-c03/security-groups-vs-network-acls",
+   "title": "AWS Security Groups vs Network ACLs: SAA-C03 Guide | ITCertPath",
+   "snippet": "Compare AWS security groups and network ACLs for SAA-C03 using packet-flow examples, rule evaluation, ephemeral ports and troubleshooting scenarios.",
+   "domain": "itcertpath.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Security Groups vs Network ACLs for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-08-18T00:00:00+00:00",
+   "word_count": 825,
+   "rerank_score": 0.62824833,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare stateful security groups with stateless network ACLs",
+     "Write allow and deny rules at the instance and subnet level"
+    ],
+    "reason": "Accurate, well-structured comparison of stateful security groups and stateless NACLs, with ephemeral ports, rule ordering and a three-tier example of allow rules, plus NACL deny usage. It is aimed at SAA-C03 and goes slightly deeper than Cloud Practitioner, but stays accessible to beginners. It has worked examples and FAQs but no practice exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Start with scope, state and rule behavior",
+    "Security group vs network ACL comparison",
+    "Why statefulness changes the answer",
+    "Three-tier architecture example",
+    "ALB security group",
+    "Application security group",
+    "Database security group",
+    "Where a network ACL can help",
+    "Production-style failure: HTTPS request times out",
+    "Symptoms",
+    "Reasoning path",
+    "SAA-C03 exam clues",
+    "Common mistakes",
+    "Questions answered",
+    "Are AWS security groups stateful?",
+    "Can a security group explicitly deny traffic?",
+    "Why do network ACLs require ephemeral-port rules?",
+    "Which control should be the primary VPC access mechanism?"
+   ],
+   "excerpt": "Start with scope, state and rule behavior A security group is associated with supported resources through their network interfaces. It is normally the precise, workload-level control: allow HTTPS to a load balancer, allow application traffic only from the load-balancer security group, and allow database traffic only from the application security group. A network ACL is associated with a subnet. Every resource using that subnet crosses the same ACL boundary. It is a coarser control that can allow or deny CIDR-based traffic and can act as a subnet guardrail. Workload-specific access or security-group references: security group. Ordered subnet-wide allow or deny rule: network ACL. Defense in depth: use both, with security groups as the primary control. Security group vs network ACL comparison Why statefulness changes the answer Assume a client opens an HTTPS connection to a server on TCP port 443. The server sends the response back to the client\u2019s temporary, or ephemeral, source port. A security group tracks the approved connection, so response traffic is automatically allowed. A network ACL evaluates the response as a separate packet; the return direction therefore needs an applicable allow rule. Client 198.51.100.10:53124 \u2192 Server 10.0.2.20:443 Server 10.0.2.20:443 \u2192 Client 198.51.100.10:53124 The specific ephemeral range depends on the client operating system or service. In an architecture question, identify which side initiated the connection and which subnet ACL sees the return packet before selecting a port range. Three-tier architecture example Consider an internet-facing Application Load Balancer, private application instances and a private PostgreSQL database. Use security-group"
+  },
+  {
+   "index": 6,
+   "url": "https://www.classcentral.com/report/best-aws-security-courses",
+   "url_canonical": "https://classcentral.com/report/best-aws-security-courses",
+   "title": "5 Best AWS Security Courses for 2026: IAM to SCS-C03 \u2014 Class Central",
+   "snippet": "The network section takes a similar approach with security groups, NACLs, WAF, and Shield. These controls are easy to mix up when you are new to AWS security, so seeing where each one operates is helpful.\n\nYou\u2019ll learn: [...] - Protect AWS networks using VPCs, security groups, network ACLs, AWS WAF, Shield, network firewalls, VPNs, and Direct Connect.\n- Secure sensitive information using KMS, CloudHSM, Secrets Manager, encryption policies, and access controls.\n- Understand how security can be managed across multiple AWS accounts through centralized monitoring, governance, auditing, and incident-response processes. [...] - Build a strong foundation in AWS security, including the shared responsibility model, account hardening, and security design principles.\n- Develop deeper IAM knowledge covering policies, roles, permission boundaries, resource policies, federation, identity integration, and cross-account access.\n- Understand infrastructure protection through VPC design, private connectivity, security groups, NACLs, endpoint controls, and edge protection.",
+   "domain": "classcentral.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Security Groups vs Network ACLs for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.25375047,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 18, score 0.254"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://www.skillsoft.com/course/aws-solutions-architect-associate-network-security-services-c53b6cbf-07a8-4562-88d5-b5079693b337",
+   "url_canonical": "https://skillsoft.com/course/aws-solutions-architect-associate-network-security-services-c53b6cbf-07a8-4562-88d5-b5079693b337",
+   "title": "AWS Solutions Architect Associate: Network Security Services",
+   "snippet": "Network access control lists (ACLs) serve as packet filtering firewalls to control network traffic at the subnet level while security groups control network",
+   "domain": "skillsoft.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Security Groups vs Network ACLs for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46016815,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://www.mindmeshacademy.com/certifications/aws/aws-certified-cloud-practitioner/study-guide/3-2-1-network-security-security-groups-network-acls",
+   "url_canonical": "https://mindmeshacademy.com/certifications/aws/aws-certified-cloud-practitioner/study-guide/3-2-1-network-security-security-groups-network-acls",
+   "title": "3.2.1.Network Security (Security Groups, Network ACLs)",
+   "snippet": "First Principle: Network security components (Security Groups, Network ACLs) provide virtual firewall capabilities to control traffic flow and isolate",
+   "domain": "mindmeshacademy.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Security Groups vs Network ACLs for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-25T00:00:00+00:00",
+   "word_count": 421,
+   "rerank_score": 0.4434805,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare stateful security groups with stateless network ACLs"
+    ],
+    "reason": "A concise, accurate study-guide page that contrasts SGs (instance-level, stateful, allow-only) with NACLs (subnet-level, stateless, allow/deny, ordered rules) and ends with a clear comparison table that includes default behaviours. The scenario and traffic-flow example are not worked out and no actual rules are written, so the rule-writing objective is not really taught; the reflection question is not a real exercise."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "3.2.1. Network Security (Security Groups, Network ACLs)",
+    "Key Network Security Components:"
+   ],
+   "excerpt": "3.2.1. Network Security (Security Groups, Network ACLs) \ud83d\udca1 First Principle: Network security components (Security Groups, Network ACLs) provide virtual firewall capabilities to control traffic flow and isolate resources within your VPC, ensuring basic network protection. Network security in AWS involves controlling who can access your network resources and how traffic flows within your Virtual Private Cloud (VPC). Key Network Security Components: - Security Groups (SGs): - What they are: Act as virtual firewalls at the instance level. They control inbound and outbound traffic for individual EC2 instances or other resources. - Stateful: If you allow inbound traffic (e.g., HTTP on port 80), return outbound traffic is automatically allowed. - Allow-only rules: You define only allow rules. Implicitly denies everything else. - Best Practice: Follow the Principle of Least Privilege by opening only the ports and protocols absolutely necessary. - Network Access Control Lists (NACLs): - What they are: Act as stateless packet filters at the subnet level. They control traffic to and from a subnet. - Stateless: Inbound and outbound rules are evaluated separately; you must explicitly allow return traffic. - Allow and Deny rules: You can explicitly allow or deny traffic. Rules are processed in order (lowest numbered rule first). - Use Cases: Can be used as a secondary layer of defense in addition to Security Groups. Traffic Flow Example: A request from the internet to your EC2 instance follows this path: Scenario: You need to protect your web application running on EC2 instances. Only HTTPS traffic from the"
+  },
+  {
+   "index": 9,
+   "url": "https://www.reddit.com/r/aws/comments/ou3ccl/noob_network_acls_security_groups_hostbased",
+   "url_canonical": "https://reddit.com/r/aws/comments/ou3ccl/noob_network_acls_security_groups_hostbased",
+   "title": "noob; network ACLs; security groups; host-based firewall too? : r/aws",
+   "snippet": "Hi! Have worked in IT for a long time, but in a big organisation where tasks are atomised so much that I literally cannot do anything by myself;",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Security Groups vs Network ACLs for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3659556,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 18, score 0.366"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+   "url_canonical": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+   "title": "Infrastructure security in Amazon VPC - Amazon Virtual Private Cloud",
+   "snippet": "security groups as the primary mechanism for controlling network access to your VPCs. When necessary, use network ACLs to provide stateless, coarse-grain network control. Security groups are more versatile than network ACLs, due to their ability to perform stateful packet filtering and create rules that reference other security groups. Network ACLs can be effective as a secondary control (for example, to deny a specific subset of traffic) or as high-level subnet guard rails. Also, because [...] Traffic is controlled using security groups and network ACLs.\n\nYou can secure your instances using only security groups. However, you can add network ACLs as an additional layer of defense. For more information, see Example: Control access to instances in a subnet. [...] | Characteristic | Security group | Network ACL |\n---\n| Level of operation | Instance level | Subnet level |\n| Scope | Applies to all instances associated with the security group | Applies to all instances in the associated subnets |\n| Rule type | Allow rules only | Allow and deny rules |\n| Rule evaluation | Evaluates all rules before deciding whether to allow traffic | Evaluates rules in ascending order until a match for the traffic is found |",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Security Groups vs Network ACLs",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 806,
+   "rerank_score": 0.71948266,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare stateful security groups with stateless network ACLs"
+    ],
+    "reason": "Official AWS VPC docs page with a clear comparison table of security groups vs network ACLs (instance vs subnet level, allow-only vs allow/deny, stateful vs stateless, rule evaluation order) plus guidance on using them together. It does not walk through writing actual rules, and it includes some unrelated material such as the TLS requirements."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Infrastructure security in Amazon VPC",
+    "Network isolation",
+    "Control network traffic",
+    "Compare security groups and network ACLs"
+   ],
+   "excerpt": "Infrastructure security in Amazon VPC As a managed service, Amazon Virtual Private Cloud is protected by AWS global network security. For information about AWS security services and how AWS protects infrastructure, see AWS Cloud Security. To design your AWS environment using the best practices for infrastructure security, see Infrastructure Protection in Security Pillar AWS Well\u2010Architected Framework. You use AWS published API calls to access Amazon VPC through the network. Clients must support the following: - Transport Layer Security (TLS). We require TLS 1.2 and recommend TLS 1.3. - Cipher suites with perfect forward secrecy (PFS) such as DHE (Ephemeral Diffie-Hellman) or ECDHE (Elliptic Curve Ephemeral Diffie-Hellman). Most modern systems such as Java 7 and later support these modes. Network isolation A virtual private cloud (VPC) is a virtual network in your own logically isolated area in the AWS Cloud. Use separate VPCs to isolate infrastructure by workload or organizational entity. A subnet is a range of IP addresses in a VPC. When you launch an instance, you launch it into a subnet in your VPC. Use subnets to isolate the tiers of your application (for example, web, application, and database) within a single VPC. Use private subnets for your instances if they should not be accessed directly from the internet. You can use AWS PrivateLink to enable resources in your VPC to connect to AWS services using private IP addresses, as if those services were hosted directly in your VPC. Therefore, you do not need to use an internet gateway"
+  },
+  {
+   "index": 11,
+   "url": "https://aws.amazon.com/vpc/faqs",
+   "url_canonical": "https://aws.amazon.com/vpc/faqs",
+   "title": "Amazon VPC FAQs",
+   "snippet": "- Security groups in a VPC specify which traffic is allowed to or from an Amazon EC2 instance. Network ACLs operate at the subnet level and evaluate traffic entering and exiting a subnet. Network ACLs can be used to set both Allow and Deny rules. Network ACLs do not filter traffic between instances in the same subnet. In addition, network ACLs perform stateless filtering while security groups perform stateful filtering. [...] Open all\n\nAmazon EC2 security groups can be used to help secure instances within an Amazon VPC. Security groups in a VPC enable you to specify both inbound and outbound network traffic that is allowed to or from each Amazon EC2 instance. Traffic which is not explicitly allowed to or from an instance is automatically denied.\n\nIn addition to security groups, network traffic entering and exiting each subnet can be allowed or denied via network Access Control Lists (ACLs). [...] You can easily customize the network configuration for your Amazon VPC. For example, you can create a public-facing subnet for your web servers that have access to the Internet, and place your backend systems such as databases or application servers in a private-facing subnet with no Internet access. You can leverage multiple layers of security, including security groups and network access control lists, to help control access to Amazon EC2 instances in each subnet.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Security Groups vs Network ACLs",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-29T00:00:00+00:00",
+   "word_count": 9989,
+   "rerank_score": 0.69199765,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare stateful security groups with stateless network ACLs"
+    ],
+    "reason": "Official AWS VPC FAQ covering many VPC topics. A 'Security and Filtering' section likely addresses security groups vs network ACLs, but the domain is a small part of a long, broad FAQ. There is no rule-writing walkthrough and no practice."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Amazon VPC FAQs",
+    "General Questions",
+    "Billing",
+    "Connectivity",
+    "IP Addressing",
+    "Bring Your Own IP",
+    "IP Address Manager",
+    "Topology",
+    "Security and Filtering",
+    "VPC Traffic Mirroring",
+    "Amazon VPC and EC2",
+    "Default VPCs",
+    "EC2 Classic",
+    "Elastic Network Interfaces",
+    "Peering Connections",
+    "ClassicLink",
+    "AWS PrivateLink",
+    "Additional Questions",
+    "VPC Encryption Controls",
+    "VPC Multipath Resilience",
+    "VPC SSE connect"
+   ],
+   "excerpt": "Amazon VPC FAQs General Questions Open all Amazon VPC lets you provision a logically isolated section of the Amazon Web Services (AWS) cloud where you can launch AWS resources in a virtual network that you define. You have complete control over your virtual networking environment, including selection of your own IP address ranges, creation of subnets, and configuration of route tables and network gateways. You can also create a hardware Virtual Private Network (VPN) connection between your corporate datacenter and your VPC and leverage the AWS cloud as an extension of your corporate datacenter. You can easily customize the network configuration for your Amazon VPC. For example, you can create a public-facing subnet for your web servers that have access to the Internet, and place your backend systems such as databases or application servers in a private-facing subnet with no Internet access. You can leverage multiple layers of security, including security groups and network access control lists, to help control access to Amazon EC2 instances in each subnet. - A Virtual Private Cloud: A logically isolated virtual network in the AWS cloud. You define a VPC\u2019s IP address space from ranges you select. - Subnet: A segment of a VPC\u2019s IP address range where you can place groups of isolated resources. - Internet Gateway: The Amazon VPC side of a connection to the public Internet. - NAT Gateway: A highly available, managed Network Address Translation (NAT) service for your resources in a private subnet to access the Internet. - Virtual"
+  },
+  {
+   "index": 12,
+   "url": "https://aws.amazon.com/blogs/security/centrally-manage-vpc-network-acl-rules-to-block-unwanted-traffic-using-aws-firewall-manager",
+   "url_canonical": "https://aws.amazon.com/blogs/security/centrally-manage-vpc-network-acl-rules-to-block-unwanted-traffic-using-aws-firewall-manager",
+   "title": "Centrally manage VPC network ACL rules to block unwanted traffic using AWS Firewall Manager | AWS Security Blog",
+   "snippet": "Amazon Virtual Private Cloud (Amazon VPC) provides two options for controlling network traffic: network access control lists (ACLs) and security groups. A network ACL defines inbound and outbound rules that allow or deny traffic based on protocol, IP address range, and port range. Security groups determine which inbound and outbound traffic is allowed on a network interface, but they cannot explicitly deny traffic like a network ACL can. Every VPC subnet is associated with a network ACL that [...] a network ACL that ultimately determines which traffic can enter or leave the subnet, even if a security group allows it. Network ACLs provide a layer of network controls that augment your security groups. [...] There are situations when you might want to deny specific sources or destinations within the range of network traffic allowed by security groups. For example, you want to deny inbound traffic from malicious sources on the internet, or you want to deny outbound traffic to ports or protocols used by exploits or malware. Security group rules can only control what traffic is allowed. If you want to deny specific traffic within the range of allowed traffic from security groups, you need to use",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Security Groups vs Network ACLs",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2024-07-08T00:00:00+00:00",
+   "word_count": 1629,
+   "rerank_score": 0.52100873,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "too_hard",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Write allow and deny rules at the instance and subnet level"
+    ],
+    "reason": "AWS blog post focused on centrally managing network ACL deny rules via Firewall Manager across accounts; its intro briefly contrasts security groups (allow-only) with NACLs (allow/deny) but never discusses stateful vs stateless. The multi-account Firewall Manager, AWS Config and SCP content goes beyond a beginner Cloud Practitioner's needs."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Security Blog",
+    "Centrally manage VPC network ACL rules to block unwanted traffic using AWS Firewall Manager",
+    "Deny inbound traffic using a network ACL security policy",
+    "Deny outbound traffic using a network ACL security policy",
+    "Working with network ACLs managed by Firewall Manager",
+    "Summary"
+   ],
+   "excerpt": "AWS Security Blog Centrally manage VPC network ACL rules to block unwanted traffic using AWS Firewall Manager Amazon Virtual Private Cloud (Amazon VPC) provides two options for controlling network traffic: network access control lists (ACLs) and security groups. A network ACL defines inbound and outbound rules that allow or deny traffic based on protocol, IP address range, and port range. Security groups determine which inbound and outbound traffic is allowed on a network interface, but they cannot explicitly deny traffic like a network ACL can. Every VPC subnet is associated with a network ACL that ultimately determines which traffic can enter or leave the subnet, even if a security group allows it. Network ACLs provide a layer of network controls that augment your security groups. There are situations when you might want to deny specific sources or destinations within the range of network traffic allowed by security groups. For example, you want to deny inbound traffic from malicious sources on the internet, or you want to deny outbound traffic to ports or protocols used by exploits or malware. Security group rules can only control what traffic is allowed. If you want to deny specific traffic within the range of allowed traffic from security groups, you need to use network ACL rules. If you want to deny specific types of traffic in many VPCs, you need to update each network ACL associated with subnets in each of those VPCs. We heard from customers that implementing a baseline of common network ACL"
+  },
+  {
+   "index": 13,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/security-groups-and-network-acls-bp5.html",
+   "url_canonical": "https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/security-groups-and-network-acls-bp5.html",
+   "title": "Security groups and network ACLs (BP5) - AWS Best Practices for DDoS Resiliency",
+   "snippet": "Security groups and network ACLs are similar in that they allow you to control access to AWS resources within your VPC. But security groups allow you to control inbound and outbound traffic at the instance level, while network ACLs offer similar capabilities at the VPC subnet level. There is no additional charge for using security groups or network ACLs. [...] You can choose whether to specify security groups when you launch an instance or associate the instance with a security group later. When you first create a security group, it has no inbound rules. Therefore, no inbound traffic is allowed until you add inbound rules to the security group. [...] When you create network ACLs, you can specify both allow and deny rules. This is useful if you want to explicitly deny certain types of traffic to your application. For example, you can define IP addresses (as CIDR ranges), protocols, and destination ports that are denied access to the entire subnet. If your application is used only for TCP traffic, you can create a rule to deny all UDP traffic, or vice versa. This option is useful when responding to DDoS attacks because it lets you create your",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Security Groups vs Network ACLs",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 441,
+   "rerank_score": 0.8025714,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Write allow and deny rules at the instance and subnet level"
+    ],
+    "reason": "An AWS whitepaper section that explains instance-level security groups versus subnet-level NACLs, and NACL allow/deny rules, framed around DDoS resilience. It never explains the stateful vs stateless distinction and is brief, with a Shield Advanced tangent."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.766; already 2 from docs.aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Security groups and network ACLs (BP5)"
+   ],
+   "excerpt": "Security groups and network ACLs (BP5) Amazon Virtual Private Cloud (Amazon VPC) allows you to provision a logically isolated section of the AWS Cloud where you can launch AWS resources in a virtual network that you define. Security groups and network ACLs are similar in that they allow you to control access to AWS resources within your VPC. But security groups allow you to control inbound and outbound traffic at the instance level, while network ACLs offer similar capabilities at the VPC subnet level. There is no additional charge for using security groups or network ACLs. You can choose whether to specify security groups when you launch an instance or associate the instance with a security group later. When you first create a security group, it has no inbound rules. Therefore, no inbound traffic is allowed until you add inbound rules to the security group. For example, when EC2 instances sit behind an Elastic Load Balancer, the instances themselves shouldn't be directly reachable from the internet and should be configured with private IP addresses only, in subnets that have no route to an internet gateway. Private addressing is what prevents direct internet reachability. When you create network ACLs, you can specify both allow and deny rules. This is useful if you want to explicitly deny certain types of traffic to your application. For example, you can define IP addresses (as CIDR ranges), protocols, and destination ports that are denied access to the entire subnet. If your application is used only"
+  },
+  {
+   "index": 14,
+   "url": "https://aws.amazon.com/blogs/database/best-practices-for-creating-a-vpc-for-amazon-rds-for-db2",
+   "url_canonical": "https://aws.amazon.com/blogs/database/best-practices-for-creating-a-vpc-for-amazon-rds-for-db2",
+   "title": "Best practices for creating a VPC for Amazon RDS for Db2 | AWS Database Blog",
+   "snippet": "Network ACLs provide additional security at the subnet level. Whereas security groups are stateful (they automatically allow return traffic), network ACLs are stateless and allow you to define more granular rules for controlling traffic between subnets.\n\nUsing a combination of security groups and network ACLs, you can create tight security controls that limit traffic to only what\u2019s necessary for your application.\n\n### Amazon VPC peering for isolation across projects [...] This multi-tier architecture makes sure that different components are isolated from each other, reducing the attack surface and limiting the potential impact of a security breach.\n\n### Security groups and network ACLs\n\nSecurity groups act as virtual firewalls at the instance level, controlling both inbound and outbound traffic. You can specify which IP addresses, ports, and protocols are allowed to communicate with your resources. [...] Complete network isolation \u2013 You can launch your resources like Amazon RDS for Db2, Amazon EC2, and more inside your VPC and fully control the incoming and outgoing traffic by configuring security groups and network access control lists (ACLs).\n Security \u2013 Security is a fundamental aspect of VPC. AWS provides security groups and network ACLs that allow you to control traffic at the instance and subnet level, respectively.\n\nA VPC includes the following components:",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Security Groups vs Network ACLs",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2024-12-16T00:00:00+00:00",
+   "word_count": 3454,
+   "rerank_score": 0.72768575,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare stateful security groups with stateless network ACLs"
+    ],
+    "reason": "This is an RDS for Db2 VPC deployment blog. It has one short section noting that security groups are stateful and work at the instance level, while network ACLs are stateless and work at the subnet level. It does not teach how to write allow or deny rules, and most of the page covers VPC design and Db2 deployment automation."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is an RDS for Db2 VPC deployment blog. It has one short section noting that security groups are stateful and work at the instance level, while network ACLs are stateless and work at the subnet level. It does not teach how to write allow or deny rules, and most of the page covers VPC design and Db2 deployment automation."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AWS Database Blog",
+    "Best practices for creating a VPC for Amazon RDS for Db2",
+    "What is Amazon RDS for Db2?",
+    "What is an Amazon VPC?",
+    "Importance of Amazon VPC in Amazon RDS for Db2",
+    "How to use Amazon VPCs to isolate Amazon RDS for Db2",
+    "Public and private subnets",
+    "Isolating Amazon RDS for Db2",
+    "Security groups and network ACLs",
+    "Amazon VPC peering for isolation across projects",
+    "Amazon VPC endpoints",
+    "Best practices for Amazon VPC design",
+    "Best practices for creating an Amazon VPC for use by Amazon RDS for Db2",
+    "Prerequisites",
+    "Deploy an Amazon VPC",
+    "Use a Lambda function to create a VPC",
+    "Create a VPC",
+    "Delete a VPC",
+    "Deploy an RDS for Db2 instance",
+    "Important networking aspects for Amazon RDS for Db2",
+    "Create an RDS for Db2 instance",
+    "Troubleshooting",
+    "Clean up",
+    "Conclusion",
+    "About the authors"
+   ],
+   "excerpt": "AWS Database Blog Best practices for creating a VPC for Amazon RDS for Db2 You can create an Amazon Relational Database Service (Amazon RDS) for Db2 instance by using the AWS Management Console, AWS Command Line Interface (AWS CLI), AWS CloudFormation, Terraform by Hashicorp, AWS Lambda functions, or other methods. One of the prerequisites for creating an RDS for Db2 instance is to configure the virtual private cloud (VPC) appropriately. This post shows how to create a VPC with best practices for any Amazon RDS database in general and Amazon RDS for Db2 in particular through a one-click automated deployment. This post shows the VPC best practices for Amazon RDS for Db2. The same VPC can be used for other engines such as RDS for Oracle, RDS for SQL Server, RDS for MySQL, RDS for PostgreSQL, and RDS for MariaDB. What is Amazon RDS for Db2? Amazon RDS for Db2 is the latest addition to the Amazon RDS family of database engines. This service offers a fully managed solution on scalable hardware, designed to deliver optimal performance within minutes. It features an optional Multi-AZ deployment, which synchronously replicates data to a cold standby DB instance in a different Availability Zone in the same AWS Region, providing high availability and reliability. AWS takes care of provisioning, patching, backups, and monitoring of the RDS for Db2 instances, significantly reducing operational overhead. This allows database administrators to focus on enhancing application performance instead of handling routine maintenance tasks. What is an Amazon VPC?"
+  },
+  {
+   "index": 15,
+   "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+   "url_canonical": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+   "title": "Control subnet traffic with network access control lists - Amazon Virtual Private Cloud",
+   "snippet": "NACLs are stateless, which means that information\nabout previously sent or received traffic is not saved. If, for example, you create a NACL\nrule to allow specific inbound traffic to a subnet, responses to that traffic are not\nautomatically allowed. This is in contrast to how security groups work. Security groups\nare stateful, which means that information about\npreviously sent or received traffic is saved. If, for example, a security group allows [...] View a markdown version of this page\n\n# Control subnet traffic with network access control lists\n\nA network access control list (ACL) allows or denies specific inbound\nor outbound traffic at the subnet level. You can use the default network ACL for your VPC, or\nyou can create a custom network ACL for your VPC with rules similar to your security group\nrules. Custom network ACLs add an additional layer of security to your VPC.\n\nThere is no additional charge for using network ACLs. [...] A VPC with two subnets and a network ACL for each subnet.\n\nFor information about the differences between security groups and network ACLs, see\nCompare security groups and network ACLs.\n\n###### Contents\n\nNetwork ACL basics\n\nNetwork ACL rules\n\nDefault network ACL for a VPC\n\nCustom network ACLs for your VPC\n\nPath MTU Discovery and network ACLs\n\nCreate a network ACL for your VPC\n\nManage network ACL associations for your VPC\n\nDelete a network ACL for your VPC",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Security Groups vs Network ACLs",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 667,
+   "rerank_score": 0.73596483,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare stateful security groups with stateless network ACLs",
+     "Write allow and deny rules at the instance and subnet level"
+    ],
+    "reason": "Official AWS VPC docs explaining NACLs at the subnet level: associations, numbered allow/deny rule evaluation, and an explicit stateless-vs-stateful contrast with security groups. It is short and NACL-focused, defers the full comparison to another page, and gives no worked rule examples or practice."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.796; already 2 from docs.aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Control subnet traffic with network access control lists",
+    "Contents",
+    "Network ACL basics",
+    "Network ACL associations",
+    "Network ACL rules",
+    "Limitations"
+   ],
+   "excerpt": "Control subnet traffic with network access control lists A network access control list (ACL) allows or denies specific inbound or outbound traffic at the subnet level. You can use the default network ACL for your VPC, or you can create a custom network ACL for your VPC with rules similar to your security group rules. Custom network ACLs add an additional layer of security to your VPC. There is no additional charge for using network ACLs. The following diagram shows a VPC with two subnets. Each subnet has a network ACL. When traffic enters the VPC (for example, from a peered VPC, VPN connection, or the internet), the router sends the traffic to its destination. Network ACL A determines which traffic destined for subnet 1 is allowed to enter subnet 1, and which traffic destined for a location outside subnet 1 is allowed to leave subnet 1. Similarly, network ACL B determines which traffic is allowed to enter and leave subnet 2. For information about the differences between security groups and network ACLs, see Compare security groups and network ACLs. Contents Network ACL basics The following are the basic things to know about network ACLs before you begin. Network ACL associations - Each subnet in your VPC must be associated with a network ACL. If you don't explicitly associate a subnet with a network ACL, the subnet is automatically associated with the default network ACL. - You can create a custom network ACL and associate it with a subnet to"
+  },
+  {
+   "index": 16,
+   "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-examples.html",
+   "url_canonical": "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-examples.html",
+   "title": "Example: Control access to instances in a subnet - Amazon Virtual Private Cloud",
+   "snippet": "Using a network ACL gives you the flexibility to change the security groups or security group rules for your instances while relying on the network ACL as a backup layer of defense.\n\nFor example, if you accidentally update the security group to allow inbound SSH access from anywhere, the network ACL still restricts access to only the IP address range of the remote computer. The network ACL denies inbound SSH traffic from any other IP addresses.\n\n## Network ACL rules [...] | Characteristic | Network ACL | Security group |\n---\n| Level of operation | Subnet level | Instance level |\n| Scope | Applies to all instances in the associated subnets | Applies to all instances associated with the security group |\n| Rule type | Allow and deny rules | Allow rules only |\n| Rule evaluation | Evaluates rules in ascending order until a match for the traffic is found | Evaluates all rules before deciding whether to allow traffic | [...] The following are example outbound bound rules for the security group associated with the instances. Security groups are stateful. Therefore, you don't need a rule that allows responses to inbound traffic.\n\n| Protocol Type | Protocol | Port range | Destination | Comments |\n------\n| All traffic | All | All | `sg-1234567890abcdef0` | Allow communication between the instances associated with this security group. |\n\n## Differences between network ACLs and security groups",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Security Groups vs Network ACLs",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 638,
+   "rerank_score": 0.694241,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare stateful security groups with stateless network ACLs",
+     "Write allow and deny rules at the instance and subnet level"
+    ],
+    "reason": "Official AWS VPC docs that give concrete network ACL and security group rule tables for one scenario. They explain why stateless NACLs need outbound ephemeral-port rules while stateful security groups don't, and end with a clear comparison table. It has worked examples only, no exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Example: Control access to instances in a subnet",
+    "Network ACL rules",
+    "Security group rules",
+    "Differences between network ACLs and security groups"
+   ],
+   "excerpt": "Example: Control access to instances in a subnet In this example, instances in the subnet can communicate with each other, and are accessible from a trusted remote computer to perform administrative tasks. The remote computer might be a computer in your local network, as shown in the diagram, or it might be an instance in a different subnet or VPC. The network ACL rules for the subnet, and the security group rules for the instances, allow access from the IP address of your remote computer. All other traffic from the internet or other networks is denied. Using a network ACL gives you the flexibility to change the security groups or security group rules for your instances while relying on the network ACL as a backup layer of defense. For example, if you accidentally update the security group to allow inbound SSH access from anywhere, the network ACL still restricts access to only the IP address range of the remote computer. The network ACL denies inbound SSH traffic from any other IP addresses. Network ACL rules The following are example inbound rules for the network ACL associated with the subnet. These rules apply to all instances in the subnet. | Rule # | Type | Protocol | Port range | Source | Allow/Deny | Comments | |---|---|---|---|---|---|---| | 100 | SSH | TCP | 22 | 172.31.1.2/32 | ALLOW | Allow inbound traffic from the remote computer. | | * | All traffic | All | All | 0.0.0.0/0 | DENY"
+  },
+  {
+   "index": 17,
+   "url": "https://aws.amazon.com/blogs/security/category/security-identity-compliance/aws-firewall-manager",
+   "url_canonical": "https://aws.amazon.com/blogs/security/category/security-identity-compliance/aws-firewall-manager",
+   "title": "AWS Firewall Manager | AWS Security Blog",
+   "snippet": "Amazon Virtual Private Cloud (Amazon VPC) provides two options for controlling network traffic: network access control lists (ACLs) and security groups. A network ACL defines inbound and outbound rules that allow or deny traffic based on protocol, IP address range, and port range. Security groups determine which inbound and outbound traffic is allowed on a [\u2026]\n\nAWS Firewall Manager logo [...] As you look to manage network security on Amazon Web Services (AWS), there are multiple tools you can use to protect your resources and keep your data safe. Amazon Virtual Private Cloud (Amazon VPC), security groups (SGs), network access control lists (network ACLs), AWS WAF, and the recently launched AWS Network Firewall all offer points [\u2026]\n\n\n\n## Set up centralized monitoring for DDoS events and auto-remediate noncompliant resources",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Security Groups vs Network ACLs",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27533716,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 18, score 0.275"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://docs.aws.amazon.com/managedservices/latest/userguide/restrict-nacl.html",
+   "url_canonical": "https://docs.aws.amazon.com/managedservices/latest/userguide/restrict-nacl.html",
+   "title": "Restrict with network ACL - AMS Advanced User Guide",
+   "snippet": "A network access control list (NACL) is an optional layer of security for your VPC that acts as a firewall for controlling traffic in and out of one or more subnets. You might set up network ACLs with rules similar to your security groups in order to add an additional layer of security to your VPC. For more information about the differences between security groups and network ACLs, see  Comparison of security groups and network ACLs. [...] NACLs are not supported in the Multi-Account Landing Zone Core accounts, i.e. Management account, Networking, Shared-Services, Logging and Security.\n NACLs are supported in Multi-Account Landing Zone Application accounts as long as they are only used as a \"Deny\" list and have \"Allow All\" to allow AMS monitoring and management operations.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Security Groups vs Network ACLs",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 237,
+   "rerank_score": 0.41663104,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "237 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Restrict with network ACL"
+   ],
+   "excerpt": "End of support notice: On June 30, 2027, AWS will end support for AMS Advanced. After June 30, 2027, you will no longer be able to access the AMS Advanced console or AMS Advanced resources. For more information, see AMS Advanced end of support. Restrict with network ACL A network access control list (NACL) is an optional layer of security for your VPC that acts as a firewall for controlling traffic in and out of one or more subnets. You might set up network ACLs with rules similar to your security groups in order to add an additional layer of security to your VPC. For more information about the differences between security groups and network ACLs, see Comparison of security groups and network ACLs. However, in AMS Managed Multi-Account Landing Zone, in order for AMS to effectively manage and monitor infrastructure, the use of NACLs is limited to following scope: - NACLs are not supported in the Multi-Account Landing Zone Core accounts, i.e. Management account, Networking, Shared-Services, Logging and Security. - NACLs are supported in Multi-Account Landing Zone Application accounts as long as they are only used as a \"Deny\" list and have \"Allow All\" to allow AMS monitoring and management operations. In large scale multi-account environments, you can also leverage features like centralized egress firewalls to control outbound traffic and/or AWS Transit Gateway routing tables in AMS Multi-Account Landing Zone to segregate network traffic among VPCs."
+  },
+  {
+   "index": 19,
+   "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+   "url_canonical": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+   "title": "Control traffic to your AWS resources using security groups - Amazon Virtual Private Cloud",
+   "snippet": "Consider creating network ACLs with rules similar to your security groups, to add\nan additional layer of security to your VPC. For more information about the differences\nbetween security groups and network ACLs, see Compare security groups and network ACLs.\n\n## Security group example [...] The following diagram shows a VPC with a subnet, an internet gateway, and a security group.\nThe subnet contains an EC2 instance. The security group is assigned to the instance.\nThe security group acts as a virtual firewall. The only traffic that reaches the instance\nis the traffic allowed by the security group rules. For example, if the security group\ncontains a rule that allows ICMP traffic to the instance from your network, then you [...] `sg-`\n\nSecurity groups are stateful. For example, if you send a request from an\ninstance, the response traffic for that request is allowed to reach the\ninstance regardless of the inbound security group rules. Responses to\nallowed inbound traffic are allowed to leave the instance, regardless of\nthe outbound rules.\n\nSecurity groups do not filter traffic destined to and from the\nfollowing:\n\nAmazon Domain Name Services (DNS)\n\nAmazon Dynamic Host Configuration Protocol (DHCP)",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Security Groups vs Network ACLs",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html (query 'AWS Certified Cloud Practitioner Security Groups vs Network ACLs for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-examples.html",
+   "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-examples.html",
+   "rank": 1,
+   "final_score": 0.9083,
+   "score_parts": {
+    "rerank": 0.2083,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+   "url": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+   "rank": 2,
+   "final_score": 0.7908,
+   "score_parts": {
+    "rerank": 0.2158,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://itcertpath.com/topics/aws/saa-c03/security-groups-vs-network-acls",
+   "url": "https://itcertpath.com/topics/aws/saa-c03/security-groups-vs-network-acls",
+   "rank": 3,
+   "final_score": 0.7485,
+   "score_parts": {
+    "rerank": 0.1885,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/vpc/faqs",
+   "url": "https://aws.amazon.com/vpc/faqs",
+   "rank": 4,
+   "final_score": 0.6576,
+   "score_parts": {
+    "rerank": 0.2076,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://mindmeshacademy.com/certifications/aws/aws-certified-cloud-practitioner/study-guide/3-2-1-network-security-security-groups-network-acls",
+   "url": "https://www.mindmeshacademy.com/certifications/aws/aws-certified-cloud-practitioner/study-guide/3-2-1-network-security-security-groups-network-acls",
+   "rank": 5,
+   "final_score": 0.643,
+   "score_parts": {
+    "rerank": 0.133,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://builder.aws.com/content/3MBOZYXWSZ3oXzRoSg4JedCYeZt/aws-network-security-101-security-groups-vs-network-acls-explained",
+   "url": "https://builder.aws.com/content/3MBOZYXWSZ3oXzRoSg4JedCYeZt/aws-network-security-101-security-groups-vs-network-acls-explained",
+   "rank": 6,
+   "final_score": 0.5823,
+   "score_parts": {
+    "rerank": 0.1973,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://dev.to/aws-builders/identify-aws-network-services-3pba",
+   "url": "https://dev.to/aws-builders/identify-aws-network-services-3pba",
+   "rank": 7,
+   "final_score": 0.5264,
+   "score_parts": {
+    "rerank": 0.2164,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/blogs/security/centrally-manage-vpc-network-acl-rules-to-block-unwanted-traffic-using-aws-firewall-manager",
+   "url": "https://aws.amazon.com/blogs/security/centrally-manage-vpc-network-acl-rules-to-block-unwanted-traffic-using-aws-firewall-manager",
+   "rank": 8,
+   "final_score": 0.5063,
+   "score_parts": {
+    "rerank": 0.1563,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": -0.15
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive"
+ ],
+ "retrieval_errors": []
+}

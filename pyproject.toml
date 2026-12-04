@@ -1,0 +1,53 @@
+[project]
+name = "discovery"
+version = "0.1.0"
+description = "Resource Discovery agent: finds, vets and ranks learning resources for tutor subtopics"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=1.0",
+    "datasketch>=2.0",
+    "httpx>=0.27",
+    "py3langid>=0.3",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "supabase>=2.10",
+    "tavily-python>=0.5",
+    "trafilatura>=2.0",
+]
+
+[project.optional-dependencies]
+cohere = ["cohere>=5.0"]
+# Local reranker fallback (bge-reranker-v2-m3); pulls in torch, so it is opt-in.
+local = ["sentence-transformers>=3.0"]
+# Ingest (Phase 6) embeds through the tutor's own code in ~/rag-test, which needs these.
+ingest = ["google-genai>=2.0", "pydantic-settings>=2.0"]
+# Phase 7 eval harness (evals/): golden.yaml.
+eval = ["pyyaml>=6.0"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["discovery*", "evals*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+    # Raised inside supabase-py when it builds its PostgREST client; nothing to fix on our side.
+    "ignore:The '(timeout|verify)' parameter is deprecated:DeprecationWarning:supabase",
+]

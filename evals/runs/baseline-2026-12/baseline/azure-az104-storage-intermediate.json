@@ -1,0 +1,2130 @@
+{
+ "case": "azure-az104-storage-intermediate",
+ "variant": "baseline",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "9c049c4c-93f5-4aea-8691-ac5496cc2198",
+  "input": {
+   "certification_id": 4,
+   "certification_slug": "azure-az-104",
+   "certification_name": "Microsoft Azure Administrator Associate (AZ-104)",
+   "exam_domain_id": 33,
+   "exam_domain_name": "Configure and manage storage accounts",
+   "learning_objectives": [
+    "Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)",
+    "Manage access tiers and lifecycle management policies",
+    "Secure storage with SAS tokens, access keys and network rules"
+   ],
+   "level": "intermediate",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "completed",
+  "started_at": "2026-12-03T04:42:38.455973Z",
+  "finished_at": "2026-12-03T04:42:56.784287Z",
+  "queries": [
+   {
+    "text": "Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial",
+    "intent": "explained"
+   },
+   {
+    "text": "Azure storage account lifecycle management policies access tiers tutorial",
+    "intent": "how_to"
+   },
+   {
+    "text": "Azure SAS tokens access keys network rules storage security tutorial",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "Azure storage account configuration hands-on lab tutorial tutorial",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "Azure storage redundancy access tiers security quick reference tutorial",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "Azure Storage account configuration and management documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 46,
+   "after_rerank": 15,
+   "after_fetch": 10,
+   "after_extract": 10,
+   "after_near_dup": 10,
+   "after_judge": 10,
+   "selected": 7
+  },
+  "rejections": {
+   "https://www.youtube.com/watch?v=qr4hT-PURBg": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/files/files-redundancy": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.799; already 2 from learn.microsoft.com"
+   },
+   "https://www.youtube.com/watch?v=IRlw8oAFkxM": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://numlytics.com/blog/azure-redundancy-services-guide": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 429"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/common/redundancy-migration": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.834; already 2 from learn.microsoft.com"
+   },
+   "https://medium.com/@lumenyx/understanding-azure-storage-redundancy-lrs-vs-zrs-vs-grs-vs-gzrs-167cf9f911d5": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://azure.msdevbuild.com/az-900/azure-architecture-and-services/storage-redundancy": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 46, score 0.442"
+   },
+   "https://quizlet.com/study-guides/overview-of-azure-storage-accounts-and-services-2685c13e-7809-4b12-ab44-a70a6e8a7e6a": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://n2ws.com/blog/azure-storage-lifecycle-management-pro-tips": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 46, score 0.442"
+   },
+   "https://oneuptime.com/blog/post/2026-02-16-how-to-set-up-azure-blob-storage-lifecycle-management-policies/view": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 46, score 0.305"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-configure": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 46, score 0.496"
+   },
+   "https://www.youtube.com/watch?v=_rHRh0IhlS4": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-access-tiers": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 46, score 0.210"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 46, score 0.384"
+   },
+   "https://www.youtube.com/watch?v=dVzR4tVwHtY": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 46, score 0.418"
+   },
+   "https://quizlet.com/study-guides/azure-blob-storage-lifecycle-management-rules-and-best-pract-0936970a-c770-4f41-b83c-dc158c8c443a": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 46, score 0.521"
+   },
+   "https://ballmuellersolutions.com/en/akademie/az104/0203-blob-storage": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 46, score 0.330"
+   },
+   "https://nhimg.org/articles/azure-storage-account-security-access-keys-sas-tokens-and-rbac": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 46, score 0.462"
+   },
+   "https://azuretechinsider.com/secure-data-advanced-azure-storage-security": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 46, score 0.465"
+   },
+   "https://ballmuellersolutions.com/en/akademie/az104/0202-access-to-storage": {
+    "stage": "fetch",
+    "reason": "paywall",
+    "detail": "isAccessibleForFree: false"
+   },
+   "https://nhimg.org/azure-storage-security-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 46, score 0.439"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 46, score 0.293"
+   },
+   "https://www.token.security/glossary/sas-token": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 46, score 0.445"
+   },
+   "https://www.youtube.com/watch?v=0PX1eW1sCGg": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://medium.com/@handerupali/azure-storage-security-simplified-when-to-use-keys-sas-tokens-or-azure-ad-rbac-13ec17963ded": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 46, score 0.219"
+   },
+   "https://www.youtube.com/watch?v=pfVCcucQb8o": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://learn.microsoft.com/en-us/azure/private-link/tutorial-private-endpoint-storage-portal": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 46, score 0.415"
+   },
+   "https://digitalcloud.training/azure-hands-on-labs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 46, score 0.315"
+   },
+   "https://www.devopsschool.com/tutorials/azure-storage-services-lab-using-an-existing-ubuntu-24-04-vm": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 46, score 0.179"
+   },
+   "https://learn.microsoft.com/en-us/training/modules/guided-project-azure-files-azure-blobs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 46, score 0.465"
+   },
+   "https://www.youtube.com/watch?v=_fs4TvhVOP8": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=Ac5RS5X_uUg": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://dev.to/peter_samuel_052b9056e236/setting-up-a-cost-effective-azure-storage-account-for-prototyping-and-training-269b": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 46, score 0.268"
+   },
+   "https://medium.com/@enehkosi64/setting-up-azure-storage-encryption-with-customer-managed-keys-bfd4a1db7fa0": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 46, score 0.498"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.764; already 2 from learn.microsoft.com"
+   },
+   "https://www.youtube.com/watch?v=ah1XqItWkuc": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.hivenet.com/post/azure-storage-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 46, score 0.389"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-get-info": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 46, score 0.404"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 46, score 0.477"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/storage-explorer/vs-azure-tools-storage-manage-with-storage-explorer": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 46, score 0.397"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/common/storage-configure-connection-string": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 46, score 0.395"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/common/policy-reference": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 46, score 0.294"
+   },
+   "https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-blob-storage": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 46, score 0.413"
+   },
+   "https://learn.microsoft.com/en-us/azure/databricks/connect/storage/azure-storage": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 46, score 0.324"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/common/authorize-data-access": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 46, score 0.387"
+   },
+   "https://learn.microsoft.com/en-us/azure/storage/blobs/security-recommendations": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 46, score 0.313"
+   }
+  },
+  "selected_urls": [
+   "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
+   "https://cloudmasterit.com/en/blog/azure-az-104-storage-access-security",
+   "https://tutorialsdojo.com/azure-storage-overview",
+   "https://www.lucidity.cloud/feeds/blog/azure-blob-storage-redundancy",
+   "https://www.pluralsight.com/labs/azure/configuration-and-security-of-azure-storage-accounts",
+   "https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction",
+   "https://sailor.sh/blog/az-900-azure-storage-accounts-blob-tiers-redundancy"
+  ],
+  "unmet_constraints": [],
+  "llm_input_tokens": 49712,
+  "llm_output_tokens": 2396,
+  "search_calls": 6,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.18438559999999998,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.lucidity.cloud/feeds/blog/azure-blob-storage-redundancy",
+   "url_canonical": "https://lucidity.cloud/feeds/blog/azure-blob-storage-redundancy",
+   "title": "Understanding Azure Storage Redundancy Options",
+   "snippet": "### Decision Path\n\n| Scenario | Recommended Option |\n---|\n| Dev/test or reconstructable data | LRS |\n| Production workload, single region | ZRS |\n| Geo-redundancy needed, no secondary reads | GRS |\n| Geo-redundancy + readable secondary | RA-GRS |\n| Zone + regional protection, no secondary reads | GZRS |\n| Zone + regional protection + readable secondary | RA-GZRS |\n\n### Understanding Failover Types [...] - Azure always stores at least 3 copies of your data; the redundancy option controls where those copies live\n- LRS and ZRS protect within the primary region; GRS, GZRS, and their read-access variants extend to a paired secondary region\n- Durability ranges from 11 nines (LRS) to 16 nines (GRS/GZRS), but higher protection means higher cost\n- RA-GRS and RA-GZRS enable reads from the secondary region without triggering failover \u2014 useful for high-availability app designs [...] Both replicate to a secondary region asynchronously and deliver 16 nines durability. GRS uses LRS in the primary region; GZRS uses ZRS across availability zones. GZRS adds zone-level resilience within the primary region on top of the regional disaster protection.\n\n### Can I change my Azure storage redundancy after creation?\n\nYes, but with constraints:",
+   "domain": "lucidity.cloud",
+   "source": "web_search",
+   "query": "Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-06-08T00:00:00+00:00",
+   "word_count": 1807,
+   "rerank_score": 0.5585443,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)"
+    ],
+    "reason": "A clear, well-structured guide to LRS, ZRS, GRS, GZRS and the RA variants, with durability figures, a decision table, failover types, conversion constraints and the point that redundancy is not backup. It covers only the redundancy objective, includes a short product plug, and some conversion details (e.g. LRS to ZRS needing a support request) may be dated."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Introduction",
+    "Key Takeaways",
+    "What Azure Storage Redundancy Actually Means",
+    "What Redundancy Does NOT Cover",
+    "Primary Region Redundancy: LRS and ZRS",
+    "Locally Redundant Storage (LRS)",
+    "Zone-Redundant Storage (ZRS)",
+    "Secondary Region Redundancy: GRS, GZRS, and Read-Access Variants",
+    "Geo-Redundant Storage (GRS)",
+    "Geo-Zone-Redundant Storage (GZRS)",
+    "Read-Access Variants: RA-GRS and RA-GZRS",
+    "How to Choose the Right Redundancy Option",
+    "Decision Path",
+    "Understanding Failover Types",
+    "The Over-Provisioning Problem",
+    "Cost Implications and Common Misconceptions",
+    "Current Pricing Reference",
+    "Migration Constraints Teams Frequently Miss",
+    "Top Misconceptions",
+    "Frequently Asked Questions",
+    "What is redundancy in Azure storage?",
+    "How much does Azure storage redundancy cost?",
+    "What is the difference between LRS and ZRS in Azure?",
+    "What is the difference between GRS and GZRS?",
+    "Can I change my Azure storage redundancy after creation?",
+    "Does Azure storage redundancy protect against accidental data deletion?"
+   ],
+   "excerpt": "Introduction Picking an Azure storage redundancy option feels deceptively simple: it's just a dropdown in the setup wizard. But that single choice determines your SLA eligibility, your recovery behavior during outages, and a meaningful chunk of your monthly cloud bill. With six options available \u2014 LRS, ZRS, GRS, RA-GRS, GZRS, and RA-GZRS \u2014 each carrying different durability guarantees, geographic scope, and cost structures, the wrong selection can leave critical data exposed to a datacenter failure or inflate storage costs with geo-replication you don't actually need. This article breaks down every option, compares durability guarantees and cost implications side by side, and gives you a concrete decision framework to match each redundancy tier to your actual workload requirements. Key Takeaways - Azure always stores at least 3 copies of your data; the redundancy option controls where those copies live - LRS and ZRS protect within the primary region; GRS, GZRS, and their read-access variants extend to a paired secondary region - Durability ranges from 11 nines (LRS) to 16 nines (GRS/GZRS), but higher protection means higher cost - RA-GRS and RA-GZRS enable reads from the secondary region without triggering failover \u2014 useful for high-availability app designs - The right choice depends on your RPO/RTO requirements, data governance constraints, and budget What Azure Storage Redundancy Actually Means Azure Storage redundancy is the automatic replication of your data to multiple physical locations to protect against hardware failures, network or power outages, and natural disasters. It's configured at the storage account level, which means"
+  },
+  {
+   "index": 1,
+   "url": "https://www.youtube.com/watch?v=qr4hT-PURBg",
+   "url_canonical": "https://youtube.com/watch?v=qr4hT-PURBg",
+   "title": "Azure Storage Redundancy Explained | LRS, ZRS, GRS & RA-GRS | AZ-900 #26",
+   "snippet": "\ud83d\udcda What You'll Learn:\n\u2705 What is Azure Storage Redundancy\n\u2705 Data durability and availability concepts\n\u2705 LRS - 3 copies in single datacenter\n\u2705 ZRS - 3 copies across availability zones\n\u2705 GRS - 6 copies across two regions\n\u2705 RA-GRS - GRS with read access to secondary\n\u2705 GZRS - Zone + Geo redundancy combined\n\u2705 RA-GZRS - GZRS with read access\n\u2705 When to use each redundancy option\n\u2705 Cost vs protection trade-offs\n\n\ud83d\udd04 Redundancy Options Explained: [...] GZRS (Geo-Zone-Redundant Storage)\nZRS in primary + LRS in secondary\nHighest availability\nProtects: Zone + region failures\nCost: Highest\nUse case: Mission-critical workloads\n\nRA-GZRS (Read-Access Geo-Zone-Redundant)\nGZRS + read access to secondary\nMaximum protection\nCost: Highest\nUse case: Critical global apps\n\n\ud83d\udcca Quick Comparison: [...] | Option | Copies | Regions | Zones | Durability | Read Access |\n----------------------------|\n| LRS | 3 | 1 | No | 11 nines | Primary only |\n| ZRS | 3 | 1 | Yes | 12 nines | Primary only |\n| GRS | 6 | 2 | No | 16 nines | Primary only |\n| RA-GRS | 6 | 2 | No | 16 nines | Primary + Secondary |\n| GZRS | 6 | 2 | Yes | 16 nines | Primary only |\n| RA-GZRS | 6 | 2 | Yes | 16 nines | Primary + Secondary |",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
+   "title": "Data redundancy - Azure Storage | Microsoft Learn",
+   "snippet": "| Outage scenario | LRS | ZRS | GRS/RA-GRS | GZRS/RA-GZRS |\n ---  --- \n| A node within a data center becomes unavailable | Yes | Yes | Yes | Yes |\n| An entire data center (zonal or nonzonal) becomes unavailable | No | Yes | Yes1 | Yes |\n| A region-wide outage occurs in the primary region | No | No | Yes1 | Yes1 |\n| Read access to the secondary region is available if the primary region becomes unavailable | No | No | Yes (with RA-GRS) | Yes (with RA-GZRS) | [...] Note\n\nThe primary difference between GRS and GZRS is how data is replicated in the primary region. Within the secondary region, data is always replicated synchronously by using LRS. LRS in the secondary region protects your data against hardware failures. [...] | Parameter | LRS | ZRS | GRS/RA-GRS | GZRS/RA-GZRS |\n ---  --- \n| Percent durability of objects over a given year | at least 99.999999999% (11 9s) | at least 99.9999999999% (12 9s) | at least 99.99999999999999% (16 9s) | at least 99.99999999999999% (16 9s) |",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-08-11T00:00:00+00:00",
+   "word_count": 3130,
+   "rerank_score": 0.54695654,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)"
+    ],
+    "reason": "Official Microsoft docs explaining LRS, ZRS, GRS, GZRS and read-access variants, with durability figures, use-case guidance and a summary table. Squarely covers the redundancy objective but not access tiers or security."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Redundancy in the primary region",
+    "Locally redundant storage",
+    "Zone-redundant storage",
+    "Redundancy in a secondary region",
+    "Geo-redundant storage",
+    "Geo-zone-redundant storage",
+    "Read access to data in the secondary region",
+    "Design your applications for read access to the secondary",
+    "Plan for data loss",
+    "Summary of redundancy options",
+    "Durability and availability parameters",
+    "Durability and availability by outage scenario",
+    "Supported Azure Storage services",
+    "Supported storage account types",
+    "Data integrity",
+    "See also"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Azure Storage always stores multiple copies of your data to protect it from planned and unplanned events. Examples of these events include transient hardware failures, network or power outages, and massive natural disasters. Redundancy ensures that your storage account meets its availability and durability targets even during failures. When deciding which redundancy option is best for your scenario, consider the tradeoffs between lower costs and higher availability. The factors that help determine which redundancy option you should choose include: - How your data is replicated within the primary region. - Whether your data is replicated from a primary region to a second, geographically distant region, to protect against regional disasters (geo-replication). - Whether your application requires read access to the replicated data in the secondary region during an outage in the primary region (geo-replication with read access). Note The features and regional availability described in this article are also available to accounts that have a hierarchical namespace (Azure Blob Storage). The services that comprise Azure Storage are managed through a common Azure resource called a storage account. The storage account represents a shared pool of storage that you can use to deploy storage resources such as blob containers (Blob Storage), file shares (Azure Files), tables (Table Storage), or queues (Queue Storage). For more information about Azure Storage accounts, see Storage account overview. The redundancy"
+  },
+  {
+   "index": 3,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/files/files-redundancy",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/files/files-redundancy",
+   "title": "Data Redundancy in Azure Files | Microsoft Learn",
+   "snippet": "| Outage scenario | LRS | ZRS | GRS | GZRS |\n ---  --- \n| A node within a data center becomes unavailable | Yes | Yes | Yes | Yes |\n| An entire data center (zonal or non-zonal) becomes unavailable | No | Yes | Yes1 | Yes |\n| A region-wide outage occurs in the primary region | No | No | Yes1 | Yes1 |\n\n1 Account failover is required to restore write availability if the primary region becomes unavailable.\n\nFor pricing information for each redundancy option, see Azure Files pricing. [...] | Parameter | LRS | ZRS | GRS | GZRS |\n ---  --- \n| Percent durability of over a given year | at least 99.999999999% (11 9's) | at least 99.9999999999% (12 9's) | at least 99.99999999999999% (16 9's) | at least 99.99999999999999% (16 9's) |\n| Availability for read requests | At least 99.9% (99% for Cool tier) | At least 99.9% (99% for Cool tier) | At least 99.9% (99% for Cool tier) | At least 99.9% (99% for Cool tier) | [...] Geo-redundant storage (GRS) replicates your data by using LRS in the primary region, then asynchronously copies it to a secondary region. See Geo-redundant storage.\n Geo-zone-redundant storage (GZRS) replicates your data by using ZRS in the primary region, then asynchronously copies it to a secondary region. See Geo-zone-redundant storage.\n\n### Geo-redundant storage\n\nGRS offers durability of at least 99.99999999999999% (16 9's) over a given year.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-18T00:00:00+00:00",
+   "word_count": 2760,
+   "rerank_score": 0.5803764,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)"
+    ],
+    "reason": "Official Microsoft docs explaining LRS, ZRS, GRS and GZRS, covering durability figures, scenarios and failover considerations, though specific to Azure Files (e.g., no RA-GRS support). It covers the redundancy objective thoroughly but not access tiers or security, and has no exercises."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.799; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Redundancy in the primary region",
+    "Locally redundant storage",
+    "Zone-redundant storage",
+    "ZRS support by region",
+    "Redundancy in a secondary region",
+    "Geo-redundant storage",
+    "Geo-zone-redundant storage",
+    "Geo-redundant snapshot and sync frequency",
+    "Failover considerations for geo-redundant storage",
+    "Geo-redundancy for SSD file shares",
+    "Summary of redundancy options",
+    "Azure Files durability and availability parameters",
+    "Azure Files durability and availability by outage scenario",
+    "Region supportability based on different billing models"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Azure Files always stores multiple copies of your data so that it's protected from planned and unplanned events, including transient hardware failures, network or power outages, and natural disasters. Redundancy ensures that your storage account meets its availability and durability targets even in the face of failures. When deciding which redundancy option is best for your scenario, consider the tradeoffs between lower costs and higher availability. The factors that help determine which redundancy option you should choose include: - How your data is replicated in the primary region. - Whether your data is replicated to a second region that's geographically distant to the primary region, to protect against regional disasters (geo-redundancy). Azure classic file shares created with the Microsoft.Storage resource provider are managed through a common Azure resource called a storage account. The storage account represents a shared pool of storage that can be used to deploy file shares. For more information about storage accounts, see Storage account overview. When you create a storage account, you choose a redundancy setting for the storage account that's shared for all storage services exposed by that account. Therefore, all file shares deployed in the same storage account have the same redundancy setting. You might want to isolate file shares in separate storage accounts if they have different redundancy requirements. Important NFS HDD file shares in preview support"
+  },
+  {
+   "index": 4,
+   "url": "https://www.youtube.com/watch?v=IRlw8oAFkxM",
+   "url_canonical": "https://youtube.com/watch?v=IRlw8oAFkxM",
+   "title": "Azure Storage Redundancy Explained | LRS vs ZRS vs GRS vs RA-GZRS",
+   "snippet": "In this video, we break down all Azure Storage redundancy models step by step:\n\u2705 LRS \u2013 Cost-effective local redundancy\n\u2705 ZRS \u2013 Zone-level high availability\n\u2705 GRS & GZRS \u2013 Geo-redundant disaster recovery\n\u2705 RA-GRS & RA-GZRS \u2013 Continuous read access across regions\n\u2705 Versioning \u2013 Roll back data to any point in time\n\u2705 Immutability Policies (WORM) \u2013 Protection for compliance & ransomware defense [...] [2:58] environments, or applications where downtime is acceptable. In simple terms, LRS is affordable, safe against server\n[3:07] issues, but not the right choice if you need protection from large scale disasters. Next, let's talk about zone\n[3:14] redundant storage or ZRS. ZRS takes protection a step further compared to LRS. Instead of keeping all your copies\n[3:23] in one building, ZRS spreads your data across three different availability zones within the same as your region. [...] [4:56] disaster. GZ RS goes even further by combining ZRS in the primary region with a synchronous replication to another\n[5:04] region. This gives you both zone level protection and geolo protection at the same time. The durability is extremely\n[5:13] high about 99.99% annually which means your data is practically never lost. Because of this\n[5:21] GRS and GZ RS are the best choices for mission critical applications where downtime is unacceptable and where you",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://numlytics.com/blog/azure-redundancy-services-guide",
+   "url_canonical": "https://numlytics.com/blog/azure-redundancy-services-guide",
+   "title": "Azure Redundancy Services: LRS, ZRS, GRS & GZRS Guide",
+   "snippet": "GZRS combines the synchronous multi-zone replication of ZRS with the cross-region geo-replication of GRS into a single tier. Within the primary region, data is replicated synchronously across three availability zones using the same model as ZRS. From the primary region, data is then replicated asynchronously to a secondary region using the same model as GRS. The result is a tier that protects against both single-zone failures in the primary region without any write acknowledgement delay beyond [...] - Azure redundancy services provide six tiers, LRS, ZRS, GRS, RA-GRS, GZRS, and RA-GZRS - each designed for a progressively broader set of failure scenarios at increasing cost.\n- LRS protects against hardware failures within a single datacenter. ZRS extends that to availability zone failures. GRS and its variants extend protection to complete regional failures through asynchronous geo-replication. [...] Azure Storage redundancy options form a hierarchy of increasing protection and cost. Each tier adds either a broader geographic scope for replication, synchronous guarantees across multiple fault domains, or read access to secondary replicas. The six tiers are Locally Redundant Storage, Zone-Redundant Storage, Geo-Redundant Storage, Read-Access Geo-Redundant Storage, Geo-Zone-Redundant Storage, and Read-Access Geo-Zone-Redundant Storage. The reference card below presents each tier at a glance",
+   "domain": "numlytics.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.63288915,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 429"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/redundancy-migration",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/redundancy-migration",
+   "title": "Change how a storage account is replicated - Azure Storage | Microsoft Learn",
+   "snippet": "| Switching | \u2026to LRS | \u2026to GRS/RA-GRS 6 | \u2026to ZRS | \u2026to GZRS/RA-GZRS 2,6 |\n------\n| \u2026from LRS | N/A | Use Azure portal, PowerShell, or CLI 1,2 | Perform a conversion2,3,4,5 | First, use the Portal, PowerShell, or CLI to switch to GRS/RA-GRS 1, then perform a conversion to GZRS/RA-GZRS 3,4,5 |\n| \u2026from GRS/RA-GRS | Use Azure portal, PowerShell, or CLI | N/A | First, use the Portal, PowerShell, or CLI to switch to LRS, then perform a conversion to ZRS 3,5 | Perform a conversion3,5 | [...] Make sure the desired redundancy option supports the access tiers currently used in the storage account. For example, ZRS, GZRS and RA-GZRS storage accounts don't support the archive tier. For more information, see Hot, Cool, and Archive access tiers for blob data. To convert an LRS, GRS or RA-GRS account to one that supports zone-redundancy, first move the archived blobs to a storage account that supports blobs in the archive tier. Then convert the source account to ZRS, GZRS, and RA-GZRS. [...] Note\n\nSSD (premium) file shares in `FileStorage` accounts, including accounts that use the `PremiumV2_LRS` SKU, support only LRS and ZRS. They don't support GRS, RA-GRS, GZRS, or RA-GZRS. For more information, see Supported storage account types.\n\nThe following table provides an overview of redundancy options available for storage account types and whether conversion and manual migration are supported:\n\nStorage account typeSupports LRSSupports ZRSSupports conversion\n\n(from the Azure portal)",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2025-10-10T00:00:00+00:00",
+   "word_count": 3714,
+   "rerank_score": 0.6964752,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)"
+    ],
+    "reason": "Microsoft's official docs on changing storage account replication, covering LRS/ZRS/GRS/GZRS tradeoffs, a conversion matrix, customer- vs support-initiated conversions and limitations such as access tier and downtime. It is accurate and detailed but addresses only the redundancy objective, with no practice exercises."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.834; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Options for changing the replication type",
+    "Changing redundancy configuration",
+    "Change the replication setting",
+    "Change the redundancy configuration using Azure portal, PowerShell, or Azure CLI",
+    "Perform a conversion",
+    "Customer-initiated conversion",
+    "Monitoring customer-initiated conversion progress",
+    "Support-initiated conversion",
+    "Manual migration",
+    "Limitations for changing replication types",
+    "Region",
+    "Feature conflicts",
+    "Storage account type",
+    "Converting ZRS Classic accounts",
+    "Access tier",
+    "Protocol support",
+    "Failover and failback",
+    "Downtime requirements",
+    "Timing and frequency",
+    "Costs associated with changing how data is replicated"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. Azure Storage always stores multiple copies of your data to protect it in the face of both planned and unplanned events. These events include transient hardware failures, network or power outages, and massive natural disasters. Data redundancy ensures that your storage account meets the Service-Level Agreement (SLA) for Azure Storage, even in the face of failures. This article describes the process of changing replication settings for an existing storage account. Options for changing the replication type When deciding which redundancy configuration is best for your scenario, consider the tradeoffs between lower costs and higher availability. The factors that help determine which redundancy configuration you should choose include: - How your data is replicated within the primary region. Data in the primary region can be replicated locally using locally redundant storage (LRS), or across Azure availability zones using zone-redundant storage (ZRS). - Whether your data is geo-replicated. Geo-replication provides protection against regional disasters by replicating your data to a second region that is geographically distant to the primary region. Geo-replicated configurations include geo-redundant storage (GRS) and geo-zone-redundant storage (GZRS). - Whether your application requires read access to the replicated data in the secondary region. You can configure your storage account to allow read access to data replicated to the secondary region if the primary region becomes unavailable for any reason. Configurations that provide read access"
+  },
+  {
+   "index": 7,
+   "url": "https://medium.com/@lumenyx/understanding-azure-storage-redundancy-lrs-vs-zrs-vs-grs-vs-gzrs-167cf9f911d5",
+   "url_canonical": "https://medium.com/@lumenyx/understanding-azure-storage-redundancy-lrs-vs-zrs-vs-grs-vs-gzrs-167cf9f911d5",
+   "title": "Medium",
+   "snippet": "# Understanding Azure Storage Redundancy (LRS vs ZRS vs GRS vs GZRS)\n\nLumenyx\n\nAzure offers four storage redundancy options: LRS, ZRS, GRS, and GZRS, each protecting against a different scope of failure, from a single failed hard drive to a full regional outage.\n\nThis brief guide covers what each option does, its trade-offs, and when it\u2019s actually used.\n\n## LRS: LOCALLY REDUNDANT STORAGE\n\nThe cheapest option. [...] There is also a thing called Read Access Geo-Redundant Storage (RA-GRS) that lets you read data from the secondary region (by using a read-only endpoint). This is used when applications need to stay readable during a primary region outage, without waiting for the failover to complete first.\n\nRA-GRS costs even more than GRS due to the read-only endpoint.\n\n## GZRS: GEO-ZONE REDUNDANT STORAGE\n\nGZRS utilises ZRS in the primary region, and LRS in the secondary region. [...] An example of when GRS is used is for business continuity, ensuring data survives a natural disaster that takes out an entire region, or to meet regulatory requirements that mandate protection against a full regional disaster.\n\nThe trade off is that it\u2019s more expensive than LRS and ZRS.\n\n> \u201cGRS offers durability for storage resources of at least 99.99999999999999% (16 9s) over a given year.\u201d \u2014 Microsoft Official Documentation",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6021791,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://azure.msdevbuild.com/az-900/azure-architecture-and-services/storage-redundancy",
+   "url_canonical": "https://azure.msdevbuild.com/az-900/azure-architecture-and-services/storage-redundancy",
+   "title": "Storage Redundancy: LRS, ZRS, GRS, GZRS - AZ-900",
+   "snippet": "Azure Storage redundancy explained with an animation: LRS, ZRS, GRS, GZRS and read-access options, durability and when to use each.",
+   "domain": "azure.msdevbuild.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.44217938,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 46, score 0.442"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://quizlet.com/study-guides/overview-of-azure-storage-accounts-and-services-2685c13e-7809-4b12-ab44-a70a6e8a7e6a",
+   "url_canonical": "https://quizlet.com/study-guides/overview-of-azure-storage-accounts-and-services-2685c13e-7809-4b12-ab44-a70a6e8a7e6a",
+   "title": "Quizlet",
+   "snippet": "Azure's redundancy options, such as LRS, ZRS, GRS, and GZRS, significantly enhance data durability and availability by replicating data",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.62495816,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://n2ws.com/blog/azure-storage-lifecycle-management-pro-tips",
+   "url_canonical": "https://n2ws.com/blog/azure-storage-lifecycle-management-pro-tips",
+   "title": "Azure Storage Lifecycle Management: Quick Tutorial and Pro Tips - N2W Software",
+   "snippet": "A: A policy engine for Azure Blob Storage that automatically moves data between access tiers (Hot, Cool, Cold, Archive) or deletes it based on rules you set, so infrequently accessed data lands in cheaper tiers without manual work.\n\nQ: What are the Azure Blob storage access tiers?\n\nA: Hot (frequent access, highest storage cost, lowest access cost), Cool (infrequent, 30-day minimum), Cold (rare, 90-day minimum), and Archive (lowest storage cost, offline, with retrieval latency). [...] Azure Blob Storage Lifecycle Management is a feature that automates the transition of data between different access tiers in Azure Blob Storage based on predefined rules. It helps optimize Azure storage costs by moving data to less expensive tiers as it becomes infrequently accessed. Lifecycle management policies control the retention and deletion of data, ensuring that only necessary information is stored over time. [...] Azure Storage provides three access tiers\u2014Hot, Cool, and Archive\u2014each suited to different use cases. Blob Storage Lifecycle Management is mainly focused on transitioning data between these tiers:",
+   "domain": "n2ws.com",
+   "source": "web_search",
+   "query": "Azure storage account lifecycle management policies access tiers tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4420348,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 46, score 0.442"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://oneuptime.com/blog/post/2026-02-16-how-to-set-up-azure-blob-storage-lifecycle-management-policies/view",
+   "url_canonical": "https://oneuptime.com/blog/post/2026-02-16-how-to-set-up-azure-blob-storage-lifecycle-management-policies/view",
+   "title": "How to Set Up Azure Blob Storage Lifecycle Mgmt Policies to Auto Tier and",
+   "snippet": "In this guide, I will walk through how to set up these policies from scratch, covering the Azure Portal, the CLI, and ARM templates.\n\n## Why Lifecycle Management Matters\n\nAzure Blob Storage offers multiple access tiers - Hot, Cool, Cold, and Archive. Each tier has different storage costs and access costs. Hot storage is the most expensive per gigabyte but cheapest to read from. Archive is the cheapest to store but most expensive (and slowest) to read. [...] ## Prerequisites\n\nBefore setting up lifecycle management, make sure you have:\n\n- An Azure subscription with a general-purpose v2 or Blob storage account\n- The storage account must have blob access tier support enabled (GPv2 accounts have this by default)\n- Azure CLI installed if you plan to use command-line configuration\n- Appropriate permissions (Storage Account Contributor or Owner)\n\n## Setting Up a Policy in the Azure Portal [...] For example, a common rule would be: move blobs to Cool tier after 30 days, move to Archive after 90 days, and delete after 365 days.\n\n## Setting Up a Policy Using Azure CLI\n\nThe CLI approach is better for automation and version control. You define your policy in a JSON file and apply it to the storage account.\n\nHere is a policy JSON file that moves blobs through tiers and eventually deletes them:",
+   "domain": "oneuptime.com",
+   "source": "web_search",
+   "query": "Azure storage account lifecycle management policies access tiers tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.30523166,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 46, score 0.305"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-configure",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-configure",
+   "title": "Configure a lifecycle management policy - Azure Blob Storage | Microsoft Learn",
+   "snippet": "# Configure a lifecycle management policy\n\nThis article shows you how to create or manage an Azure Blob Storage lifecycle management policy.\n\nUse lifecycle management policies to transition blobs to cost-efficient access tiers based on their use patterns or delete them at the end of their lifecycle. To learn more, see Azure Blob Storage lifecycle management overview.\n\nNote\n\nYou must read or write a lifecycle management policy in full. The service doesn't support partial updates.\n\nTip [...] # Initialize the following variables with your values. $rgName = \"\" $accountName = \"\" # Create a new action object. $action = Add-AzStorageAccountManagementPolicyAction -BaseBlobAction Delete ` -daysAfterModificationGreaterThan 180 Add-AzStorageAccountManagementPolicyAction -InputObject $action ` -BaseBlobAction TierToArchive ` -daysAfterModificationGreaterThan 90 Add-AzStorageAccountManagementPolicyAction -InputObject $action ` -BaseBlobAction TierToCool ` -daysAfterModificationGreaterThan 30 [...] Screenshot of the lifecycle management add a rule details page in the Azure portal.\n5. Select Base blobs to set the conditions for your rule. In the following example, blobs are moved to the cool tier if they aren't modified for 30 days.\n\n   Screenshot of the lifecycle management base blobs page in the Azure portal.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure storage account lifecycle management policies access tiers tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49553296,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 46, score 0.496"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://www.youtube.com/watch?v=_rHRh0IhlS4",
+   "url_canonical": "https://youtube.com/watch?v=_rHRh0IhlS4",
+   "title": "80. How to Configure a Lifecycle Management Policy in Azure | A step by step Guide",
+   "snippet": "[1:04] Hazard Blab storage offers multiple access tiers like hot, cool, cold, and archive. Each tier has different storage\n[1:14] and access cost. The hot tier is the most expensive for storage per gigabyte, but the cheapest to read from. The\n[1:22] archive tier is the cheapest for storage, but the most expensive and slowest to retrieve data from. Most data\n[1:30] follows a predictable pattern. It is written access frequently for a few days or weeks then access less often and [...] [1:38] eventually not needed at all. Life cycle management policies automate the movement of blobs between these tiers\n[1:47] based on rules you define. You can configure a life cycle management policy in Azour storage using the Azure portal,\n[1:55] PowerShell, Azure CLI or Azure resource manager templates. In this video, we'll use the Azour portal. Open your\n[2:04] preferred web browser. Navigate to portal.asure.com and sign in with your Azour account. In [...] \ud83d\udd39 What you\u2019ll learn:\n\u25c9 What Lifecycle Management Policies are in Azure\n\u25c9 Benefits of automating data lifecycle in Azure Storage\n\u25c9 Key concepts: hot, cool, and archive tiers\n\u25c9 How to create and configure lifecycle rules\n\u25c9 Real-world examples of lifecycle policies\n\u25c9 Best practices for cost optimization and data retention\n\nBy the end of this video, you\u2019ll be able to create and apply lifecycle management policies to efficiently manage your storage data.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure storage account lifecycle management policies access tiers tutorial",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-access-tiers",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-access-tiers",
+   "title": "Lifecycle management policies that transition blobs between tiers - Azure Blob Storage | Microsoft Learn",
+   "snippet": "If a blob is moved to the cool tier, and then is automatically moved back before 30 days has elapsed, an early deletion fee is charged. Before you set the `enableAutoTierToHotFromCool` property, make sure to analyze the access patterns of your data so you can reduce unexpected charges. Automatic tiering from cool to hot upon blob access is limited to once in 30 days. This safeguard is in place to help you avoid multiple early deletion penalties from the cool tier. If the object tiers back to [...] Note\n\nAccess to this page requires authorization. You can try signing in or changing directories.\n\nAccess to this page requires authorization. You can try changing directories.\n\nYou can use Lifecycle management policies to transition blobs to cost-efficient access tiers based on their use patterns. This article contains examples of policy definitions that transition blobs between tiers. [...] Enabling a rule with `enableAutoTierToHotFromCool` applies only to objects that are tiered down with this rule. The `enableAutoTierToHotFromCool` property can't be enabled for blobs that are already in the cool tier. Therefore, the access tier of those blobs won't automatically change to hot when they are accessed.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure storage account lifecycle management policies access tiers tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21026355,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 46, score 0.210"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview",
+   "title": "Access tiers for blob data - Azure Storage | Microsoft Learn",
+   "snippet": "Blob storage lifecycle management offers a rule-based policy that you can use to transition your data to the desired access tier when your specified conditions are met. You can also use lifecycle management to expire data at the end of its life. See Optimize costs by automating Azure Blob Storage access tiers to learn more. [...] You can't rehydrate an archived blob to an online tier by using lifecycle management policies. Data stored in a premium block blob storage account cannot be tiered to hot, cool, cold or archive by using Set Blob Tier or using Azure Blob Storage lifecycle management. To move data, you must synchronously copy blobs from the block blob storage account to the hot tier in a different account using the Put Block From URL API or a version of AzCopy that supports this API. The Put Block From URL API [...] By calling the Set Blob Tier operation, either directly or via a lifecycle management policy. Calling Set Blob Tier is typically the best option when you're changing a blob's tier from a warmer tier to a cooler one.\n\n  Note",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure storage account lifecycle management policies access tiers tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38428864,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 46, score 0.384"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://www.youtube.com/watch?v=dVzR4tVwHtY",
+   "url_canonical": "https://youtube.com/watch?v=dVzR4tVwHtY",
+   "title": "Manage the Azure Blob storage lifecycle | AZ-204 | Episode 9",
+   "snippet": "After completing this module, you\u2019ll be able to:\n\u2022 Describe how Azure Blob Storage access tiers are optimized\n\u2022 Create and implement a lifecycle management policy\n\u2022 Rehydrate blob data stored in the archive tier\n\nLearn more about this course and take the certification exam to test your new skills: \n\n- Author: Microsoft Learn\n- Channel: \n- Published: 2026-01-05\n- View count: 3,356 views\n\n## Transcript [...] some of this in the next recording. So taking a look at the module review, this brings the module to an end. We've taken a look at lifecycle management as an automated way for you to be able to create a set of rules to manage the life cycle through the different storage tiers of Hot, Cool, Cold and Archive to manage from a cost perspective as well as a performance perspective on your application and the access to the data that it might use. Looking at the review question, what access tier is [...] what access tier is considered to be offline and can't be read or modified? If you want to go ahead and pause the recording. So again, that storage tier that is considered offline is that Archive storage that you could rehydrate it if you needed to work with it, getting it back into some form of Hot, Cool or Cold. Taking a look at Review Question 2, what storage account type supports life cycle policies? Go ahead and stop the recording. So lifecycle management applies to the storage V2",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure storage account lifecycle management policies access tiers tutorial",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview",
+   "title": "Azure Blob Storage lifecycle management overview - Azure Blob Storage | Microsoft Learn",
+   "snippet": "Tiering isn't yet supported in a premium block blob storage account. For all other accounts, tiering is allowed only on block blobs and not for append and page blobs.\n\nLifecycle management policies can't be used to rehydrate blobs to an online tier.\n\nA lifecycle management policy must be read or written in full. Partial updates aren't supported.\n\nEach rule can have up to 10 case-sensitive prefixes and up to 10 blob index tag conditions. [...] A lifecycle management policy can't be used to change the tier of a blob that uses an encryption scope to the archive tier.\n\nThe delete action of a lifecycle management policy won't work with any blob in an immutable container. With an immutable policy, objects can be created and read, but not modified or deleted. For more information, see Store business-critical blob data with immutable storage. [...] ## Billing\n\nLifecycle management policies are free of charge. Customers are billed for standard operation costs for the Set Blob Tier API calls. Delete operations are free. However, other Azure services and utilities such as Microsoft Defender for Storage might charge for operations that are managed through a lifecycle policy.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure storage account lifecycle management policies access tiers tutorial",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.418341,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 46, score 0.418"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://quizlet.com/study-guides/azure-blob-storage-lifecycle-management-rules-and-best-pract-0936970a-c770-4f41-b83c-dc158c8c443a",
+   "url_canonical": "https://quizlet.com/study-guides/azure-blob-storage-lifecycle-management-rules-and-best-pract-0936970a-c770-4f41-b83c-dc158c8c443a",
+   "title": "Azure Blob Storage Lifecycle Management: Rules and Best ...",
+   "snippet": "Lifecycle management helps optimize storage costs by transitioning data to appropriate access tiers based on usage. It allows for automated",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "Azure storage account lifecycle management policies access tiers tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.52115494,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 46, score 0.521"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://ballmuellersolutions.com/en/akademie/az104/0203-blob-storage",
+   "url_canonical": "https://ballmuellersolutions.com/en/akademie/az104/0203-blob-storage",
+   "title": "Blob Storage: containers, access tiers, lifecycle, versions",
+   "snippet": "This lesson covers in the study guide: create and configure containers, configure storage tiers, configure lifecycle management, configure blob versioning,",
+   "domain": "ballmuellersolutions.com",
+   "source": "web_search",
+   "query": "Azure storage account lifecycle management policies access tiers tutorial",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3301153,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 46, score 0.330"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://nhimg.org/articles/azure-storage-account-security-access-keys-sas-tokens-and-rbac",
+   "url_canonical": "https://nhimg.org/articles/azure-storage-account-security-access-keys-sas-tokens-and-rbac",
+   "title": "Azure storage account security: access keys, SAS tokens, and RBAC",
+   "snippet": "Title: Azure storage account security: access keys, SAS tokens, and RBAC\nTL;DR: Azure storage accounts rely on access keys, SAS tokens, and RBAC, but weak rotation, excessive permissions, and poor visibility can turn convenient access into persistent exposure, according to **Oasis Security**. The core issue is that storage security still depends on secrets governance, not just role assignment. **What this is:** NHI Mgmt Group's analysis, drawing on Oasis Security's blog post: Azure storage accounts use access keys, SAS tokens, and RBAC, and unmanaged NHI controls can create persistent exposure. **Why it matters:** It matters because IAM and NHI teams need to govern credentials, scope, and monitoring together, or storage access becomes harder to contain than the data it protects. Azure storage accounts are a common data access layer in cloud environments, but the governance problem is not storage capacity, it is how access is granted and revoked. In practice, access keys and SAS tokens behave like NHI credentials, so the security question becomes whether they are issued with least privilege and a usable lifecycle. RBAC can reduce broad exposure, but storage accounts still depend on secrets management, token scope, expiration, and visibility to stop access from becoming persistent once credentials leak or permissions drift. **Q: What fails when Azure storage accounts rely on long-lived access keys?**. **A:** Long-lived access keys create standing access to the entire storage account, so a single leak can expose data until the key is rotated. **Q: Why do SAS tokens still need governance if they are more scoped than access keys?**. **A:** SAS tokens reduce blast radius only when their permissions, scope, and expiry are tightly controlled. If they are overpermissive or long-lived, they become distributed delegated access paths that are harder to track than one shared key. **Q: Should teams use RBAC or shared credentials for Azure storage governance?**. But SAS tokens are still derived from an underlying access key, so their security inherits the strength of that key and the monitoring around it. **Long-lived storage credentials create identity blast radius, not just exposure.** When one access key can unlock an entire storage account, the compromise boundary is the account itself rather than a single action or object.",
+   "domain": "nhimg.org",
+   "source": "web_search",
+   "query": "Azure SAS tokens access keys network rules storage security tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4622066,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 46, score 0.462"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://azuretechinsider.com/secure-data-advanced-azure-storage-security",
+   "url_canonical": "https://azuretechinsider.com/secure-data-advanced-azure-storage-security",
+   "title": "Secure Your Data: Advanced Techniques in Azure Storage Security - AzureTechInsider",
+   "snippet": "|  |  |\n --- |\n| Why enable this? | The access to your storage account should be granted to specific networks only. When network rules are configured, only applications from allowed networks or IPs can access your storage resources. When requesting access from an allowed network and/or IP address, a client/application should provide proper authorization, i.e. a valid access key or a Shared Access Signatures (SAS) token, to access the storage account. | [...] SAS tokens are an alternative to using account access keys (for fine-grained access) and are an option when you want to provide limited permissions of your storage, to users or applications. It provides secure delegated access to resources in your storage account. With SAS, you have granular control over how a client can access your data. It\u2019s best practice to provide SAS tokens with a set expiry time, to reduce the risk of exposure and unwanted access (recommended time is an hour). Refer to [...] Ensure that your SAS tokens are configured to allow access requests over the HTTPS protocol only. A Shared Access Signature (SAS) is a URI that grants restricted access rights to your Azure Storage resources. A SAS token is the query string that includes all the information required to authenticate the Shared Access Signature, as well as to specify the Azure Storage service and resource, the permissions required for access, and the timeframe for which the signature is valid.",
+   "domain": "azuretechinsider.com",
+   "source": "web_search",
+   "query": "Azure SAS tokens access keys network rules storage security tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5476824,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage",
+   "title": "Manage account access keys - Azure Storage | Microsoft Learn",
+   "snippet": "Storage account access keys provide full access to the storage account data and the ability to generate SAS tokens. Always be careful to protect your access keys. Use Azure Key Vault to manage and rotate your keys securely. Access to the shared key grants a user full access to a storage account\u2019s data. Access to shared keys should be carefully limited and monitored. Use user delegation SAS tokens with limited scope of access in scenarios where Microsoft Entra ID based authorization can't be [...] ## In this article\n\nIn this article, you learn how to view, manage, and rotate storage account access keys. When you create a storage account, Azure generates two 512-bit storage account access keys for the account. These keys can be used to authorize access to data in your storage account via Shared Key authorization, or via SAS tokens that are signed with the shared key. [...] Additionally, rotating or regenerating access keys revokes shared access signatures (SAS) that are generated based on that key. After access key rotation, you must regenerate account and service SAS tokens to avoid disruptions to applications. Note that user delegation SAS tokens are secured with Microsoft Entra credentials and aren't affected by key rotation.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure SAS tokens access keys network rules storage security tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46453777,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 46, score 0.465"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://ballmuellersolutions.com/en/akademie/az104/0202-access-to-storage",
+   "url_canonical": "https://ballmuellersolutions.com/en/akademie/az104/0202-access-to-storage",
+   "title": "Access to storage: keys, SAS, policies, firewall (AZ-104)",
+   "snippet": "This lesson covers in the study guide: manage access keys, create and use SAS tokens, configure stored access policies, configure Azure Storage firewalls and",
+   "domain": "ballmuellersolutions.com",
+   "source": "web_search",
+   "query": "Azure SAS tokens access keys network rules storage security tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7140107,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "paywall",
+    "detail": "isAccessibleForFree: false"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://nhimg.org/azure-storage-security-guide",
+   "url_canonical": "https://nhimg.org/azure-storage-security-guide",
+   "title": "Azure Storage Security: Shared Key, SAS and Immutability",
+   "snippet": "| Public network access | Disabled with private endpoints, or selected networks only | Policy plus network rules | Up to 400 IP rules and 400 virtual network rules per account; firewall blocks Azure services unless trusted services or resource instance rules are allowed |\n| SAS expiration policy | Upper limit set, action Block after a Log period | Storage accounts should have shared access signature (SAS) policies configured | User delegation SAS are capped at 7 days anyway | [...] Azure Storage accounts are where most Azure data exposures start, because a single account key or SAS URL can grant full access to every container without any user signing in. The service still accepts Shared Key authorisation and, on older or script-built accounts, anonymous blob reads and TLS 1.0 unless someone switches them off. This guide covers the storage-account settings that decide who can reach the data and how: Microsoft Entra ID versus Shared Key, the three SAS types, anonymous [...] | `regeneratekey/action` | Rotate keys, which breaks running applications and revokes key-signed SAS | Restrict to the platform team; include in the incident runbook as a revocation lever |\n| `Microsoft.Storage/storageAccounts/write` | Re-enable Shared Key, anonymous access or public network access; change TLS minimum; remove network rules | Azure Policy Deny assignments so the setting cannot be reverted; resource lock on production accounts |",
+   "domain": "nhimg.org",
+   "source": "web_search",
+   "query": "Azure SAS tokens access keys network rules storage security tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4387136,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 46, score 0.439"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview",
+   "title": "Grant limited access to data with shared access signatures (SAS) - Azure Storage | Microsoft Learn",
+   "snippet": "It's not possible to audit the generation of SAS tokens. Any user that has privileges to generate a SAS token, either by using the account key, or via an Azure role assignment, can do so without the knowledge of the owner of the storage account. Be careful to restrict permissions that allow users to generate SAS tokens. To prevent users from generating a SAS that is signed with the account key for blob and queue workloads, you can disallow Shared Key access to the storage account. For more [...] Both a service SAS and an account SAS are signed with the storage account key. To create a SAS that is signed with the account key, an application must have access to the account key.\n\nWhen a request includes a SAS token, that request is authorized based on how that SAS token is signed. The access key or credentials that you use to create a SAS token are also used by Azure Storage to grant access to a client that possesses the SAS. [...] The following table summarizes how each type of SAS token is authorized.\n\n| Type of SAS | Type of authorization |\n---|\n| User delegation SAS | Microsoft Entra ID |\n| Service SAS | Shared Key |\n| Account SAS | Shared Key |\n\nMicrosoft recommends using a user delegation SAS when possible for superior security.\n\n### SAS token",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure SAS tokens access keys network rules storage security tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29278278,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 46, score 0.293"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://www.token.security/glossary/sas-token",
+   "url_canonical": "https://token.security/glossary/sas-token",
+   "title": "SAS Token | Token Security",
+   "snippet": "Book a Demo\n\nBook a demo\n\nGlossary\n\n5\n\n| min\n\n# SAS Token\n\n## What Is a SAS Token?\n\nA Shared Access Signature (SAS) token is Azure\u2019s way of giving temporary, fine-grained access to your storage resources. Instead of handing over your master storage account keys, you generate a signed URL with a SAS token attached. This lets users or applications perform specific tasks without ever seeing your main credentials. [...] A SAS token defines exactly three things: what resource can be accessed, what actions are allowed, and when the permission expires. Depending on how you set it up, the token is signed using either your storage account key or a user delegation key tied to Microsoft Entra ID.\n\n## How a SAS Token Authenticates a Request [...] Service SAS: Signed using the storage account key and grants access to a resource within a single Azure Storage service. It can be associated with a stored access policy, allowing its constraints to be managed and its permissions to be revoked through that policy.\n Account SAS: Also signed using the storage account key, but can delegate access across one or more storage services and authorize certain service-level operations. It offers broader scope and does not support stored access policies.",
+   "domain": "token.security",
+   "source": "web_search",
+   "query": "Azure SAS tokens access keys network rules storage security tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.44521654,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 46, score 0.445"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://cloudmasterit.com/en/blog/azure-az-104-storage-access-security",
+   "url_canonical": "https://cloudmasterit.com/en/blog/azure-az-104-storage-access-security",
+   "title": "AZ-104 Storage Access and Security Explained: Firewalls, SAS, Keys, ...",
+   "snippet": "We cover the public network access setting and firewall rules, the four authorization methods, the three kinds of SAS and stored access policies",
+   "domain": "cloudmasterit.com",
+   "source": "web_search",
+   "query": "Azure SAS tokens access keys network rules storage security tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2026-10-16T00:00:00+00:00",
+   "word_count": 1702,
+   "rerank_score": 0.58919704,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Secure storage with SAS tokens, access keys and network rules"
+    ],
+    "reason": "Detailed, accurate AZ-104 guide to storage firewalls, SAS types, stored access policies and key rotation, with exam tips. It covers the security objective thoroughly but sends redundancy and access tiers to another article. No exercises."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [],
+   "excerpt": "In the AZ-104 storage domain (15\u201320%), the first group in the official skills outline is \"configure access to storage.\" Firewalls and virtual networks, SAS tokens, stored access policies, access keys, and identity-based access for Azure Files all sit there, and in our question bank, questions about firewalls and access rights make up close to half of all storage questions. The tricky part is that these features work at different layers. Open the firewall without the right permissions and you get a 403; have the permissions while the firewall blocks you and you still can't get in. This article separates the two gates every storage request must pass: network and authorization. We cover the public network access setting and firewall rules, the four authorization methods, the three kinds of SAS and stored access policies, rotating access keys and turning off Shared Key, identity-based access for Azure Files, and encryption at rest. The basics, such as redundancy, access tiers, and lifecycle management, are in Storage Management Complete Guide. --- Two Gates Every Storage Request Must Pass To get into an office building you first pass the security desk at the main entrance, then you badge in at the office door. Getting past the front desk doesn't mean you can walk into any office, and having a badge doesn't help if the main entrance is closed. Azure Storage checks every request twice in the same way. | Gate | What it checks | Where you configure it | |------|------|------| | 1. Network |"
+  },
+  {
+   "index": 28,
+   "url": "https://www.youtube.com/watch?v=0PX1eW1sCGg",
+   "url_canonical": "https://youtube.com/watch?v=0PX1eW1sCGg",
+   "title": "How to Generate Shared Access Signatures with Azure Storage Accounts",
+   "snippet": "with it a what used to be called a primary and a secondary key and is now rebranded as just key 1 and key2 you can choose either one of those keys to act as the signing key for this shared access signature so once that's been done go ahead and click on generate SAS and connection string and if you scroll down here you'll see that the SAS token here which is just this part of the URL is going to be our password that gives access to our storage account as you can see there's quite a few different [...] a few different options to generate a shared access signature that provides limited access to storage resources inside of an Azure storage account in this video we took a look at how to use the Microsoft Azure portal to create a SAS however in the next video we're going to take a look at how to use Powershell to do the same thing I hope this has been informative for you and I'd like to thank you for viewing thanks for watching if you are interested in a career in it or maybe you just like to [...] hi guys welcome back in the previous video we took a look at how to use ro-based Access Control to limit the access of a specific user to manage resources inside of Microsoft Azure with Microsoft Azure storage you have a resource that you provision called a storage account inside of a resource Group now once you've provisioned the storage account you actually have a different set of credentials or Keys as they call them to manage the actual content or the data that's being stored inside of that",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure SAS tokens access keys network rules storage security tutorial",
+   "intent": "common_mistakes",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://medium.com/@handerupali/azure-storage-security-simplified-when-to-use-keys-sas-tokens-or-azure-ad-rbac-13ec17963ded",
+   "url_canonical": "https://medium.com/@handerupali/azure-storage-security-simplified-when-to-use-keys-sas-tokens-or-azure-ad-rbac-13ec17963ded",
+   "title": "Medium",
+   "snippet": "Member-only story\n\n# Azure Storage Security Simplified: When to Use Keys, SAS Tokens, or Azure AD RBAC\n\nDevelopers were deploying a minor update \u2014 nothing unusual, nothing risky. But within minutes, dashboards began flashing red:\n\n- User uploads were failing\n- Audit logs became inaccessible\n- Backup jobs stopped running\n- The entire reporting pipeline froze\n\nAt first, the team assumed it was a code issue. By afternoon, the truth was far more alarming: [...] > A single leaked Storage Account Key had given an external party full read\u2013write\u2013delete permissions to every container in their storage account.\n\nThe attacker didn\u2019t need sophisticated hacking tools.  \nNo firewalls were broken.  \nNo identities were compromised.\n\nOne master key \u2014 accidentally committed in a Git repo \u2014 gave them:\n\n- access to every blob\n- ability to delete audit logs\n- ability to upload malicious files\n- and worst of all: the power to silently corrupt data [...] Millions of files were touched before anyone noticed.\n\nAfter two days of firefighting and rebuilding from backups, the company adopted a new\u2026",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Azure SAS tokens access keys network rules storage security tutorial",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2187532,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 46, score 0.219"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://www.youtube.com/watch?v=pfVCcucQb8o",
+   "url_canonical": "https://youtube.com/watch?v=pfVCcucQb8o",
+   "title": "Azure Blob Storage Tutorial | Hands-On Lab & Demo | AZ-900 #28",
+   "snippet": "\ud83d\udcda What You'll Learn:\n\u2705 Creating storage account for blob storage\n\u2705 Understanding blob storage hierarchy\n\u2705 Creating containers (folders)\n\u2705 Uploading files as blobs\n\u2705 Blob types: Block, Append, Page blobs\n\u2705 Setting access tiers (Hot, Cool, Archive)\n\u2705 Configuring blob access levels\n\u2705 Using Azure Storage Explorer\n\u2705 Managing blob lifecycle\n\u2705 Blob storage best practices\n\n\ud83d\uddc2\ufe0f Blob Types Covered: [...] this is something which is you know uh and let me check my access first here. Why it is showing like this? I do have the owner access. I should be able to do everything here. So let me do one thing. Let me create this storage account one another storage account basically which should be the public one. Okay. And later I will choose to make my container as private or public. Okay. So resource group is production. Let me choose cybranium. Cyberium. Okay. One. Right. This is Sybranium one. Select [...] Blob (anonymous read for blobs)\nFiles publicly accessible\nContainer not listable\nCommon for CDN content\n\nContainer (anonymous read for container and blobs)\nFull public access\nContainer and files listable\nUse with caution\n\n\ud83d\udca1 Lab Activities Covered:\n1. Create storage account\n2. Navigate to Blob service\n3. Create container with access level\n4. Upload single file\n5. Upload multiple files\n6. Set blob access tier\n7. Generate SAS token (if covered)\n8. Download blob\n9. Delete blob and container",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure storage account configuration hands-on lab tutorial tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://learn.microsoft.com/en-us/azure/private-link/tutorial-private-endpoint-storage-portal",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/private-link/tutorial-private-endpoint-storage-portal",
+   "title": "Tutorial: Connect to a storage account using an Azure Private Endpoint - Azure Private Link | Microsoft Learn",
+   "snippet": "| Setting | Value |\n    --- |\n   | Project Details |\n   | Subscription | Select your Azure subscription. |\n   | Resource Group | Select test-rg. |\n   | Instance details |\n   | Storage account name | Enter storage1. If the name is unavailable, enter a unique name. |\n   | Location | Select (US) East US 2. |\n   | Performance | Leave the default Standard. |\n   | Redundancy | Select Locally-redundant storage (LRS). |\n4. Select Review.\n5. Select Create. [...] | Setting | Value |\n    --- |\n   | Project details |\n   | Subscription | Select your subscription. |\n   | Resource group | Select test-rg. |\n   | Instance details |\n   | Name | Enter bastion. |\n   | Region | Select East US 2. |\n   | Tier | Select Developer. |\n   | Configure virtual networks |\n   | Virtual network | Select vnet-1. |\n4. Select Review + create.\n5. Select Create.\n\n## Create a storage account [...] Create an Azure Storage account for the steps in this article. If you already have a storage account, you can use it instead.\n\n1. In the search box at the top of the portal, enter Storage account. Select Storage accounts in the search results.\n2. Select + Create.\n3. On the Basics tab of Create a storage account, enter or select the following information:",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure storage account configuration hands-on lab tutorial tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.41534993,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 46, score 0.415"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://digitalcloud.training/azure-hands-on-labs",
+   "url_canonical": "https://digitalcloud.training/azure-hands-on-labs",
+   "title": "Microsoft Azure Hands-on Labs | Secure Sandbox Environment",
+   "snippet": "In this Azure hands-on lab, you will implement security for an Azure Cosmos DB account and a storage account. First, you will deploy an Azure Cosmos DB account, and then you will create a container in a new database. Next, you will create a storage account, and then you will create a container in the storage account. Finally, you will generate a shared access signature (SAS) key for secure access to the storage account, and then you will assign a role to a user for secure access to the Azure [...] Access a Public Storage Container from an ASP.NET Web App [Guided]\n\n  \n\nIn this cloud challenge, you will write code to access an Azure Storage account used by the web app. First, you will write code in Visual Studio to create a container that has public blob access, and then you will upload test files to the container. Next, you will write code to retrieve the URLs of the uploaded files. Finally, you will test the configuration by using a test page provided with the web app. [...] Can You Create, Manage, and Monitor Azure Virtual Machines and Storage? [Expert]\n\n  \n\nIn this Azure expert challenge, you will implement, manage, and monitor Azure storage and virtual machines. First, you will create and manage an Azure storage account, and then you will configure monitoring for an Azure storage account. Next, you will deploy an Azure virtual machine. Finally, you will configure monitoring for an Azure virtual machine.\n\nGet Access to Azure Challenge Labs here",
+   "domain": "digitalcloud.training",
+   "source": "web_search",
+   "query": "Azure storage account configuration hands-on lab tutorial tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.31466144,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 46, score 0.315"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://www.pluralsight.com/labs/azure/configuration-and-security-of-azure-storage-accounts",
+   "url_canonical": "https://pluralsight.com/labs/azure/configuration-and-security-of-azure-storage-accounts",
+   "title": "Configuration and Security of Azure Storage Accounts",
+   "snippet": "This hands-on lab provides some experience with configuring and securing an Azure storage account. We log in to the Azure portal and create",
+   "domain": "pluralsight.com",
+   "source": "web_search",
+   "query": "Azure storage account configuration hands-on lab tutorial tutorial",
+   "intent": "walkthrough",
+   "resource_type": "interactive",
+   "published_at": "2026-04-13T00:00:00+00:00",
+   "word_count": 579,
+   "rerank_score": 0.650934,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "interactive",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Secure storage with SAS tokens, access keys and network rules",
+     "Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)"
+    ],
+    "reason": "A Pluralsight hands-on lab (behind a subscription) with challenges for creating a storage account, reviewing its replication and tier options, and using access keys, key rotation, SAS and stored access policies. The page text is only a task outline, with little explanation of redundancy or tiers and no lifecycle management or network rules, so it teaches less than a tutorial would."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Configuration and Security of Azure Storage Accounts",
+    "Lab Info",
+    "Table of Contents",
+    "Create and Configure a Storage Account",
+    "Log In to the VM with RDP",
+    "Open Azure Storage Explorer, Connect to the Azure Account, and Upload Image Files",
+    "Upload Storage Account Files in Azure Storage Explorer Using Access Keys and Revoke Storage Account Access",
+    "About the author",
+    "Real skill practice before real-world application",
+    "Learn by doing",
+    "Follow your guide",
+    "Turn time into mastery"
+   ],
+   "excerpt": "- Lab - Libraries: If you want this lab, consider one of these libraries. - Cloud - Security Configuration and Security of Azure Storage Accounts This hands-on lab provides some experience with configuring and securing an Azure storage account. We log in to the Azure portal and create a storage account, and then get familiar with the configuration options for it, including replication options, access tiers, and secure transfers. We RDP into a Windows VM and use Microsoft Azure Storage Explorer to connect to the storage account. We use Blob storage and attempt to upload and retrieve data from the blob. Using the Azure portal, we use access policies and shared access signatures to both permit access to the storage account and deny access to blob data. Subsequent attempts to upload and retrieve data from Blob storage should fail. Completing the lab provides the experience required to configure and secure an Azure storage account. **Scenario** As you walk through the lab, consider the following scenario: You are an Azure Cloud Engineer. You\u2019ve been asked to spend some time getting familiar with the capabilities of Azure storage accounts, including: * The different replication options, access tiers, and configuration of secure transfers. * How to upload and download blobs: * Firstly using Storage account keys. * And then with the configuration of granular shared access signatures and storage access policies. Lab Info Table of Contents - Challenge Create and Configure a Storage Account - Challenge Log In to the VM with RDP"
+  },
+  {
+   "index": 34,
+   "url": "https://www.devopsschool.com/tutorials/azure-storage-services-lab-using-an-existing-ubuntu-24-04-vm",
+   "url_canonical": "https://devopsschool.com/tutorials/azure-storage-services-lab-using-an-existing-ubuntu-24-04-vm",
+   "title": "Azure Storage Services Lab Using an Existing Ubuntu 24.04 VM",
+   "snippet": "By completing this lab, the student will be able to: Create a general-purpose v2 Azure storage account. Step-by-Step Guide. Hands-On Labs and Command Guide",
+   "domain": "devopsschool.com",
+   "source": "web_search",
+   "query": "Azure storage account configuration hands-on lab tutorial tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.17865509,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 46, score 0.179"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://learn.microsoft.com/en-us/training/modules/guided-project-azure-files-azure-blobs",
+   "url_canonical": "https://learn.microsoft.com/en-us/training/modules/guided-project-azure-files-azure-blobs",
+   "title": "Guided Project - Azure Files and Azure Blobs - Training",
+   "snippet": "The lab combines both learning and hands-on practice. Learning objectives. In this module, you practice how to: Create and configure a storage account.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure storage account configuration hands-on lab tutorial tutorial",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46497503,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 46, score 0.465"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://www.youtube.com/watch?v=_fs4TvhVOP8",
+   "url_canonical": "https://youtube.com/watch?v=_fs4TvhVOP8",
+   "title": "89. How to Create an Azure Data Lake Storage Account | Azure Portal",
+   "snippet": "# 89. How to Create an Azure Data Lake Storage Account | Azure Portal\n\nIn this step-by-step tutorial, you\u2019ll learn how to create an Azure Data Lake Storage (ADLS Gen2) account in Microsoft Azure from scratch. Whether you're a beginner in cloud computing, data engineering, or preparing for Azure certifications, this guide walks you through the complete setup process in a simple and practical way. [...] unique name for the storage account. In the storage account name field, it must be between three and 24 characters long and contain only lowerase letters and numbers. In this example, I have given name MSFTSRG DL03. Select an Azure region in which to create the storage account. Consider the location of the users and services accessing the data to minimize latency. Next, we need to choose the preferred storage type for this storage account. Click on drop-down menu. Azure storage includes Azure [...] storage account. In the properties section, verify the data like storage section. For a standard storage account, there will be a blob service section instead. Let's create a new container in the storage account. The process remains the same. Expand data storage and click on containers. As you can notice, there's a different icon in front of containers. Click on add container. Enter a meaningful name for the container. Then click create to add it. The container has been created successfully.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure storage account configuration hands-on lab tutorial tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://www.youtube.com/watch?v=Ac5RS5X_uUg",
+   "url_canonical": "https://youtube.com/watch?v=Ac5RS5X_uUg",
+   "title": "Azure Storage Account Tutorial in Bangla | LRS, ZRS, GRS Explained",
+   "snippet": "In this video, we will understand Azure Storage concepts and then create and configure a Storage Account step by step using the Azure Portal",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure storage account configuration hands-on lab tutorial tutorial",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://dev.to/peter_samuel_052b9056e236/setting-up-a-cost-effective-azure-storage-account-for-prototyping-and-training-269b",
+   "url_canonical": "https://dev.to/peter_samuel_052b9056e236/setting-up-a-cost-effective-azure-storage-account-for-prototyping-and-training-269b",
+   "title": "Setting Up a Cost-Effective Azure Storage Account for Prototyping and ...",
+   "snippet": "This guide walks through how to create a basic Azure Storage Account configuration designed specifically for temporary, non-critical use cases",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "Azure storage account configuration hands-on lab tutorial tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26822278,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 46, score 0.268"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://medium.com/@enehkosi64/setting-up-azure-storage-encryption-with-customer-managed-keys-bfd4a1db7fa0",
+   "url_canonical": "https://medium.com/@enehkosi64/setting-up-azure-storage-encryption-with-customer-managed-keys-bfd4a1db7fa0",
+   "title": "Setting Up Azure Storage Encryption with Customer-Managed Keys",
+   "snippet": "Search for Storage accounts and click + Create. On the Basics tab, set the Resource Group to `rg-encryption-lab`, name it something like `stenclabkosi` (lowercase only, no hyphens, globally unique), set the Region to South Africa North, Performance to Standard, and Redundancy to LRS.\n\nPress enter or click to view image in full size\n\nImage 14\n\n_Storage account basics \u2014 region matching is non-negotiable._ [...] 5.   Part 3: Create the Storage Account\n    1.   Step 7: Create the Storage Account\n\n6.   Part 4: Upload a File and Verify Encryption\n    1.   Step 8: Create a Container and Upload a File\n    2.   Step 9: Confirm Encryption is Active\n    3.   Step 10: Generate a SAS Token\n    4.   Step 11: Enable Soft Delete and Versioning [...] In the Azure Portal, search for Key Vaults and click + Create. Create a new Resource Group called `rg-encryption-lab`, give the vault a globally unique name (I used `kv-enclab-kosi`), and set your region \u2014 I used South Africa North. Take note of your region because every resource in this lab must use the same one. Set the Pricing tier to Standard, and under Access configuration, set the Permission model to Azure role-based access control (RBAC). Click Review + Create, then Create.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Azure storage account configuration hands-on lab tutorial tutorial",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49831602,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 46, score 0.498"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://sailor.sh/blog/az-900-azure-storage-accounts-blob-tiers-redundancy",
+   "url_canonical": "https://sailor.sh/blog/az-900-azure-storage-accounts-blob-tiers-redundancy",
+   "title": "Azure Storage for the AZ-900 Exam: Account Types, Blob Access Tiers & Redundancy (LRS, ZRS, GRS, GZRS) Explained - Sailor.sh Blog",
+   "snippet": "Azure Storage looks intimidating because of the acronyms, but it collapses into a few clean decisions. Pick a storage account type (Standard general-purpose v2 unless you need Premium speed for one service), understand the four data services, match your data\u2019s access pattern to an access tier (Hot, Cool, Cold, or Archive, automated with lifecycle policies), and choose redundancy by the worst failure you must survive (LRS \u2192 ZRS \u2192 GRS/GZRS, with RA variants for a readable secondary). Anchor every [...] All four keep at least three copies of your data. LRS keeps three copies in a single datacenter; ZRS spreads three copies across availability zones in the region; GRS adds a second three-copy set in a paired region (six total) for region-level protection; GZRS combines zone redundancy locally with geo-replication to a paired region. Storage cost rises roughly in that order, as does the breadth of failure you survive.\n\n### What is the difference between Hot, Cool, Cold, and Archive tiers? [...] `azcopy copy \"./local-data/\" \\ \" \\ --recursive=true`\n\nAnd creating a Standard, zone-redundant GPv2 account with the Azure CLI:\n\n`az storage account create \\ --name mystorage \\ --resource-group my-rg \\ --location eastus \\ --sku Standard_ZRS \\ --kind StorageV2 \\ --access-tier Hot`\n\nNotice how the redundancy is expressed as the SKU (`Standard_ZRS`, `Standard_GRS`, `Standard_RAGZRS`, `Premium_LRS`, and so on) \u2014 a detail worth recognizing even at the fundamentals level.",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "Azure storage redundancy access tiers security quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-09-17T00:00:00+00:00",
+   "word_count": 2536,
+   "rerank_score": 0.5637388,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "too_easy",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)",
+     "Manage access tiers and lifecycle management policies",
+     "Secure storage with SAS tokens, access keys and network rules"
+    ],
+    "reason": "Clear, accurate AZ-900-oriented guide covering redundancy (LRS/ZRS/GRS/GZRS, RA variants), access tiers, a lifecycle policy JSON example, and a brief security section. It is pitched at fundamentals level, so it skims what an intermediate AZ-104 learner needs, with no hands-on configuration depth and no practice on the page."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What an Azure Storage Account Actually Is",
+    "The Four Core Data Services",
+    "Storage Account Types",
+    "Blob Access Tiers: Hot, Cool, Cold, and Archive",
+    "Automating tiers with lifecycle management",
+    "Redundancy: How Azure Keeps Your Data Safe",
+    "The classic exam question",
+    "Choosing redundancy by failure domain",
+    "Securing and Accessing Storage",
+    "Moving Data Into Azure Storage",
+    "A Decision Table You Can Take Into the Exam",
+    "Practice Until the Trade-offs Are Automatic",
+    "Frequently Asked Questions",
+    "What is the difference between LRS, ZRS, GRS, and GZRS?",
+    "What is the difference between Hot, Cool, Cold, and Archive tiers?",
+    "Can I read the secondary region copy with GRS?",
+    "Which storage account type should I choose for AZ-900 scenarios?",
+    "How do I automatically move old data to cheaper storage?",
+    "Is Azure Storage encrypted by default?",
+    "Conclusion"
+   ],
+   "excerpt": "Storage is one of the most heavily tested \u2014 and most frequently confused \u2014 areas of the AZ-900 exam. It sits inside the \u201cDescribe Azure architecture and services\u201d domain, which is 35\u201340% of your marks, and the questions are rarely about clicking through the portal. They ask you to reason: which redundancy option survives a full region outage, which access tier is cheapest for data you touch once a year, and which storage account type you\u2019d pick for a specific workload. Get the mental model right and this becomes a reliable source of points instead of a guessing game. This guide builds that model from the ground up. We\u2019ll cover the three decisions every Azure storage account forces you to make \u2014 the account type, the data services it holds, the access tier for your blobs, and the redundancy that keeps your data safe \u2014 and finish with a decision table and the exact exam cues that map a scenario to the right answer. Everything here is also genuinely useful on the job, well beyond the exam, because these are the same trade-offs a cloud engineer weighs every day. What an Azure Storage Account Actually Is An Azure Storage account is the top-level container that groups a set of Azure Storage data services under a single namespace, a single set of settings (redundancy, encryption, network rules), and a single billing boundary. Every blob, file share, queue, and table lives inside a storage account, and the account name becomes part of"
+  },
+  {
+   "index": 41,
+   "url": "https://tutorialsdojo.com/azure-storage-overview",
+   "url_canonical": "https://tutorialsdojo.com/azure-storage-overview",
+   "title": "Azure Storage Overview Cheat Sheet",
+   "snippet": "|  |  |  |  |  |\n------\n| Name | Kind | Performance | Replication | Access Tier |\n| tdaccount1 | General-purpose V2 | Standard | Locally-redundant storage (LRS) | Cool |\n| tdaccount2 | General-purpose V2 | Premium | Read-access geo-redundant storage (RA-GRS) | Hot |\n| tdaccount3 | General-purpose V1 | Premium | Geo-redundant storage (GRS) | None |\n| tdaccount4 | BlobStorage | Standard | Locally-redundant storage (LRS) | Hot | [...] - Access tiers are: Hot, Cool, Cold, and Archive\n  \n  - Hot\n    \n    - Highest storage costs, but lowest access costs\n    - Store data that is accessed frequently\n    - By default, new storage accounts are created in the hot tier\n  - Cool\n    \n    - Lower storage costs, but higher access costs\n    - Store data that is infrequently accessed (at least 30 days)\n    - You can use a cool access tier for short-term backup.\n  - Cold [...] - Azure Blob Storage Smart Tier (in public preview) automatically moves objects between Hot, Cool, and Cold tiers based on access patterns. This automated orchestration incurs no data egress charges between tiers. Note: Preview features are not for production use and are subject to change.\n- Storage redundancy includes: Locally redundant storage (LRS), Zone-redundant storage (ZRS), Geo-redundant storage (GRS), Geo-zone-redundant storage (GZRS)\n  \n  - Locally redundant storage (LRS)",
+   "domain": "tutorialsdojo.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy access tiers security quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2025-12-11T00:00:00+00:00",
+   "word_count": 1286,
+   "rerank_score": 0.5860734,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)",
+     "Manage access tiers and lifecycle management policies"
+    ],
+    "reason": "A bullet-point cheat sheet that covers the redundancy options (LRS/ZRS/GRS/GZRS, RA variants) and the access tiers, and mentions lifecycle policies briefly. The security section is thin, with only a passing mention of SAS and shared key and no network rules. There are some inaccuracies: it says BlockBlobStorage doesn't support access tiers, the GPv2 table row omits Cold, and the claim that GPv1 is needed for the classic model is dated. It ends with one practice question, which reads as vendor practice material rather than a reproduced real exam question."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Azure Storage Overview Cheat Sheet",
+    "Types of Storage Accounts",
+    "Security",
+    "Azure Storage Overview Pricing",
+    "Validate Your Knowledge",
+    "Question 1",
+    "Azure Storage Overview Cheat Sheet Resources:"
+   ],
+   "excerpt": "Last updated on December 11, 2025 Azure Storage Overview Cheat Sheet - An Azure storage account contains blobs, files, queues, tables, and disks. - Types of Storage Accounts: General-purpose (v2 and v1), BlockBlobStorage, FileStorage, and BlobStorage - All storage accounts are encrypted using Storage Service Encryption (SSE) for data at rest - Storage accounts endpoints: - Blob storage: https://tutorialsdojo.blob.core.windows.net - Table storage: https://tutorialsdojo.table.core.windows.net - Queue storage: https://tutorialsdojo.queue.core.windows.net - Azure Files: https://tutorialsdojo.file.core.windows.net - Azure Data Lake Storage Gen2: https://tutorialsdojo.dfs.core.windows.net - Access tiers are: Hot, Cool, Cold, and Archive - Hot - Highest storage costs, but lowest access costs - Store data that is accessed frequently - By default, new storage accounts are created in the hot tier - Cool - Lower storage costs, but higher access costs - Store data that is infrequently accessed (at least 30 days) - You can use a cool access tier for short-term backup. - Cold - Lower storage costs and higher access costs compared to the cool tier. - Store data that is rarely accessed (at least 90 days). - You can use a cold access tier for storing large data sets in a cost-effective manner. - Archive - Lowest storage costs, but the highest retrieval costs - Store data that is rarely accessed (at least 180 days) - Data needs to be stored for a long time. - Blob lifecycle management policies can automate tier transitions and expiration based on rules. Policy changes can take up to 24 hours to take effect, and standard"
+  },
+  {
+   "index": 42,
+   "url": "https://www.lucidity.cloud/feeds/blog/azure-blob-storage-redundancy",
+   "url_canonical": "https://lucidity.cloud/feeds/blog/azure-blob-storage-redundancy",
+   "title": "Understanding Azure Storage Redundancy Options",
+   "snippet": "- Azure always stores at least 3 copies of your data; the redundancy option controls where those copies live\n- LRS and ZRS protect within the primary region; GRS, GZRS, and their read-access variants extend to a paired secondary region\n- Durability ranges from 11 nines (LRS) to 16 nines (GRS/GZRS), but higher protection means higher cost\n- RA-GRS and RA-GZRS enable reads from the secondary region without triggering failover \u2014 useful for high-availability app designs [...] ### Read-Access Variants: RA-GRS and RA-GZRS\n\nRA-GRS and RA-GZRS extend GRS and GZRS by enabling continuous read access to the secondary endpoint, even when the primary region is fully operational. The secondary endpoint uses a `-secondary` suffix appended to the storage account name, and applications must be explicitly coded to read from it.\n\nA few operational details worth knowing before adopting RA-GRS or RA-GZRS: [...] ### Decision Path\n\n| Scenario | Recommended Option |\n---|\n| Dev/test or reconstructable data | LRS |\n| Production workload, single region | ZRS |\n| Geo-redundancy needed, no secondary reads | GRS |\n| Geo-redundancy + readable secondary | RA-GRS |\n| Zone + regional protection, no secondary reads | GZRS |\n| Zone + regional protection + readable secondary | RA-GZRS |\n\n### Understanding Failover Types",
+   "domain": "lucidity.cloud",
+   "source": "web_search",
+   "query": "Azure storage redundancy access tiers security quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.lucidity.cloud/feeds/blog/azure-blob-storage-redundancy (query 'Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview",
+   "title": "Storage Account Overview - Azure Storage | Microsoft Learn",
+   "snippet": "| Workload | Type of account | Performance | Redundancy | Hierarchical namespace enabled | Default access tier | Soft delete enabled |\n ---  ---  --- \n| Cloud native | General purpose v2 | Standard | ZRS, RA-GRS | No | Hot | Yes |\n| Analytics | General purpose v2 | Standard | ZRS1, RA-GRS | Yes2 | Hot | Yes |\n| HPC | General purpose v2 | Standard | ZRS, RA-GRS | Yes | Hot | Yes |\n| Backup and archive | General purpose v2 | Standard | ZRS, RA-GRS | No | Cool3 | Yes | [...] | Standard general-purpose v2 | Azure Blob Storage (including Azure Data Lake Storage1), Azure Queue Storage, Azure Table Storage, and Azure Files | Locally redundant storage (LRS) / geo-redundant storage (GRS) / read-access geo-redundant storage (RA-GRS)  Zone-redundant storage (ZRS) / geo zone-redundant storage (GZRS) / read-access geo zone-redundant storage (RA-GZRS)2 | Standard storage account type for blobs, file shares, queues, and tables. Recommended for most scenarios that use Azure [...] 1 ZRS is a good default for analytics workloads because it offers more redundancy compared to LRS. It protects against zonal failures while remaining fully compatible with analytics frameworks. Customers that require more redundancy for an analytics workload can also use geo-redundant storage (GRS or RA-GRS).",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy access tiers security quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": "2026-07-16T00:00:00+00:00",
+   "word_count": 3943,
+   "rerank_score": 0.62906903,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)"
+    ],
+    "reason": "Official Microsoft docs giving an overview of storage account types, the redundancy options each supports, naming rules and recommended workload configurations, including redundancy and default access tier. It is foundational and on-domain, but it only touches access tiers briefly and does not cover lifecycle policies or SAS/keys/network rules in depth."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.764; already 2 from learn.microsoft.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Types of storage accounts",
+    "Storage account name",
+    "Storage account workloads",
+    "Cloud native",
+    "Analytics",
+    "High-performance computing",
+    "Backup and archive",
+    "Machine learning and AI",
+    "Recommended workload configurations",
+    "Storage account endpoints",
+    "Standard endpoints",
+    "Azure DNS zone endpoints (preview)",
+    "About the preview",
+    "CNAME records, subdomains, and IP addresses",
+    "Migrating a storage account",
+    "Transferring data into a storage account",
+    "Storage account encryption",
+    "Storage account billing",
+    "Retired storage account types",
+    "Scalability targets for standard storage accounts"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. A storage account contains all of your Azure Storage data objects: blobs, files, queues, and tables. The storage account provides a unique namespace for your Azure Storage data that's accessible from anywhere in the world over HTTP or HTTPS. Data in your storage account is durable, highly available, secure, and massively scalable. Learn how to create a storage account. Types of storage accounts Azure Storage offers several types of storage accounts. Each type supports different features and has its own pricing model. The following table describes the types of storage accounts that we recommend for most scenarios. All of these types use the Azure Resource Manager deployment model. | Type of storage account | Supported storage services | Redundancy options | Usage | |---|---|---|---| | Standard general-purpose v2 | Azure Blob Storage (including Azure Data Lake Storage1), Azure Queue Storage, Azure Table Storage, and Azure Files | Locally redundant storage (LRS) / geo-redundant storage (GRS) / read-access geo-redundant storage (RA-GRS) Zone-redundant storage (ZRS) / geo zone-redundant storage (GZRS) / read-access geo zone-redundant storage (RA-GZRS)2 | Standard storage account type for blobs, file shares, queues, and tables. Recommended for most scenarios that use Azure Storage. If you want support for network file system (NFS) in Azure Files, use the premium file shares account type. | | Premium block blobs3 | Blob Storage (including Data Lake"
+  },
+  {
+   "index": 44,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview",
+   "title": "Access tiers for blob data - Azure Storage | Microsoft Learn",
+   "snippet": "Note\n\nIn an account that has soft delete enabled, a blob is considered deleted after it is deleted and retention period expires. Until that period expires, the blob is only soft-deleted and is not subject to the early deletion penalty.\n\nThe hot, cool, and cold tiers support all redundancy configurations. For more information about data redundancy options in Azure Storage, see Azure Storage redundancy.\n\n## Archive access tier [...] | Hot tier | Cool tier | Cold tier | Archive tier |\n ---  --- |\n| Availability | 99.9% | 99% | 99% | 99% |\n| Availability   (RA-GRS reads) | 99.99% | 99.9% | 99.9% | 99.9% |\n| Usage charges | Higher storage costs, but lower access and transaction costs | Lower storage costs, but higher access and transaction costs | Lower storage costs, but higher access and transaction costs | Lowest storage costs, but highest access, and transaction costs | [...] Copy Blob\n Delete Blob\n Undelete Blob\n Find Blobs by Tags\n Get Blob Metadata\n Get Blob Properties\n Get Blob Tags\n List Blobs\n Set Blob Tags\n Set Blob Tier\n\nOnly storage accounts that are configured for LRS, GRS, or RA-GRS support moving blobs to the archive tier. The archive tier isn't supported for ZRS, GZRS, or RA-GZRS accounts. For more information about redundancy configurations for Azure Storage, see Azure Storage redundancy.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy access tiers security quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview (query 'Azure storage account lifecycle management policies access tiers tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://www.youtube.com/watch?v=ah1XqItWkuc",
+   "url_canonical": "https://youtube.com/watch?v=ah1XqItWkuc",
+   "title": "A Beginners Guide to Azure Blob Storage",
+   "snippet": "[5:33] tier before the minimum days is subject to an early deletion penalty keep that in mind if using the cool or cold tier\n[5:41] and last we have the archive tier this is the offline tier for data that's rarely accessed it's only available with locally redundant storage Geo redundant\n[5:50] storage and read access Geo redundant storage Zone redundant storage is not supported with the archive tier data [...] [4:39] storage Zone redundant storage geozone redundant storage and read access geozone redundant storage options that\n[4:47] was quite a mouthful premium storage is backed by high performance SSD drives it offers locally redundant storage and\n[4:55] Zone redundant storage is available in regions that support Zone redundant storage next up is storage tiers storage tiers\n[5:02] are only available on standard general purpose storage accounts first is hot which is optimized for frequent access [...] Microsoft Azure offers many options for storing and processing data. Understanding the difference is essential if you work in the Azure cloud or want to improve and demonstrate your skills with certifications. In this video, we take a look at Azure blob storage. We start by reviewing resources used to store blobs, including storage accounts and containers. Then, we move on to storage tiers and options for redundancy. At the end is a demo that includes creating a storage account and container,",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy access tiers security quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/files/files-redundancy",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/files/files-redundancy",
+   "title": "Data Redundancy in Azure Files | Microsoft Learn",
+   "snippet": "Important\n\nAzure Files only supports geo-redundancy (GRS or GZRS) for HDD file shares. SSD file shares must use LRS or ZRS. Additionally, unlike other Azure storage services, Azure Files doesn't support read access to data in the secondary region without initiating a failover. RA-GRS and RA-GZRS aren't supported. If you configure a storage account to use RA-GRS or RA-GZRS, file shares in that account are automatically treated as GRS or GZRS. [...] When you create a storage account, you choose a redundancy setting for the storage account that's shared for all storage services exposed by that account. Therefore, all file shares deployed in the same storage account have the same redundancy setting. You might want to isolate file shares in separate storage accounts if they have different redundancy requirements.\n\n## Redundancy in the primary region [...] | Outage scenario | LRS | ZRS | GRS | GZRS |\n ---  --- \n| A node within a data center becomes unavailable | Yes | Yes | Yes | Yes |\n| An entire data center (zonal or non-zonal) becomes unavailable | No | Yes | Yes1 | Yes |\n| A region-wide outage occurs in the primary region | No | No | Yes1 | Yes1 |\n\n1 Account failover is required to restore write availability if the primary region becomes unavailable.\n\nFor pricing information for each redundancy option, see Azure Files pricing.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy access tiers security quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/storage/files/files-redundancy (query 'Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://www.hivenet.com/post/azure-storage-guide",
+   "url_canonical": "https://hivenet.com/post/azure-storage-guide",
+   "title": "Azure Storage explained: services, accounts, and costs - Hivenet",
+   "snippet": "Compare Azure Blob Storage, Files, disks, queues, and tables. Learn how to choose accounts, redundancy, access controls, tiers, and a realistic",
+   "domain": "hivenet.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy access tiers security quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38887385,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 46, score 0.389"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction",
+   "title": "Introduction to Azure Storage - Cloud storage on Azure | Microsoft Learn",
+   "snippet": "## Redundancy\n\nTo ensure that your data is durable, Azure Storage stores multiple copies of your data. When you set up your storage account, select a redundancy option. For more information, see Azure Storage redundancy and Azure Files data redundancy.\n\nAzure NetApp Files provides locally redundant storage with 99.99% availability.\n\n## Transfer data to and from Azure Storage [...] - Durable and highly available. Redundancy ensures that your data is safe in the event of transient hardware failures. You can also opt to replicate data across data centers or geographical regions for extra protection from local catastrophe or natural disaster. Data replicated in this way remains highly available in the event of an unexpected outage. [...] ## Types of storage accounts\n\nAzure Storage offers several types of storage accounts. Each type supports different features and has its own pricing model. For more information about storage account types, see Azure storage account overview.\n\n## Secure access to storage accounts\n\nEvery request to Azure Storage must be authorized. Azure Storage supports the following authorization methods:",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy access tiers security quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 3673,
+   "rerank_score": 0.5717911,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "too_easy",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Official Microsoft overview of Azure Storage services. It gives accurate general background, and its outline has brief sections on secure access, encryption and redundancy. The excerpt is broad and introductory, so it doesn't teach redundancy choices, access tiers or SAS/network rules in the depth an intermediate AZ-104 learner needs."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Benefits of Azure Storage",
+    "Azure Storage data services",
+    "Review options for storing data in Azure",
+    "Sample scenarios for Azure Storage services",
+    "Blob Storage",
+    "Azure Files",
+    "Azure Elastic SAN",
+    "Azure Elastic SAN Next Generation (Preview)",
+    "Azure Container Storage",
+    "Queue Storage",
+    "Table Storage",
+    "Disk Storage",
+    "Azure NetApp Files",
+    "Azure Managed Lustre",
+    "Types of storage accounts",
+    "Secure access to storage accounts",
+    "Encryption",
+    "Encryption at rest",
+    "Client-side encryption",
+    "Redundancy",
+    "Transfer data to and from Azure Storage",
+    "Pricing",
+    "Storage APIs, libraries, and tools",
+    "Azure Storage data API and library references",
+    "Azure Storage management API and library references",
+    "Azure Storage data movement API",
+    "Tools and utilities",
+    "Next steps"
+   ],
+   "excerpt": "Note Access to this page requires authorization. You can try signing in or changing directories. Access to this page requires authorization. You can try changing directories. The Azure Storage platform is Microsoft's cloud storage solution for modern data storage scenarios. Azure Storage offers highly available, massively scalable, durable, and secure storage for a variety of data objects in the cloud. You can access Azure Storage data objects from anywhere in the world over HTTP or HTTPS via a REST API. Azure Storage also offers client libraries for developers building applications or services with .NET, Java, Python, JavaScript, C++, and Go. Developers and IT professionals can use Azure PowerShell and Azure CLI to write scripts for data management or configuration tasks. The Azure portal and Azure Storage Explorer provide user-interface tools for interacting with Azure Storage. Benefits of Azure Storage Azure Storage services offer the following benefits for application developers and IT professionals: - Durable and highly available. Redundancy ensures that your data is safe in the event of transient hardware failures. You can also opt to replicate data across data centers or geographical regions for extra protection from local catastrophe or natural disaster. Data replicated in this way remains highly available in the event of an unexpected outage. - Secure. The service encrypts all data written to an Azure storage account. Azure Storage provides you with fine-grained control over who has access to your data. - Scalable. Azure Storage is designed to be massively scalable to meet the data storage"
+  },
+  {
+   "index": 49,
+   "url": "https://quizlet.com/study-guides/overview-of-azure-storage-accounts-and-services-2685c13e-7809-4b12-ab44-a70a6e8a7e6a",
+   "url_canonical": "https://quizlet.com/study-guides/overview-of-azure-storage-accounts-and-services-2685c13e-7809-4b12-ab44-a70a6e8a7e6a",
+   "title": "Overview of Azure Storage Accounts and Services - Quizlet",
+   "snippet": "Azure Blob Storage offers different access tiers to optimize costs based on data access patterns: Hot Tier: For frequently accessed data,",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "Azure storage redundancy access tiers security quick reference tutorial",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://quizlet.com/study-guides/overview-of-azure-storage-accounts-and-services-2685c13e-7809-4b12-ab44-a70a6e8a7e6a (query 'Azure storage redundancy options LRS ZRS GRS GZRS differences tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-get-info",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-get-info",
+   "title": "Get storage account configuration information - Azure Storage | Microsoft Learn",
+   "snippet": "1. Navigate to your storage account in the Azure portal.\n2. On the Overview page, in the Essentials section, select the JSON View link.\n3. The resource ID for the storage account is displayed at the top of the page.\n\n   Screenshot showing how to copy the resource ID for the storage account from the portal [...] The account type, location, and replication SKU are some of the properties available on a storage account. You can use the Azure portal, PowerShell, or Azure CLI to view these values.\n\n Azure portal\n PowerShell\n Azure CLI\n\nTo view the account type, location, or replication SKU for a storage account in the Azure portal, follow these steps:\n\n1. Navigate to your storage account in the Azure portal.\n2. Locate these properties on the Overview page, in the Essentials section [...] 1. Navigate to your storage account in the Azure portal.\n2. In the Settings section, locate the Endpoints setting.\n3. On the Endpoints page, you'll see the service endpoint for each Azure Storage service, as well as the resource ID.\n\n   Screenshot showing how to retrieve service endpoints for a storage account.\n\nIf the storage account is geo-replicated, the secondary endpoints will also appear on this page.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Storage account configuration and management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40359092,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 46, score 0.404"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 51,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create",
+   "title": "Create an Azure Storage Account - Azure Storage | Microsoft Learn",
+   "snippet": "When you create a storage account by using PowerShell, the Azure CLI, Bicep, Azure Templates, or the Azure Developer CLI, specify the storage account type by using the `kind` parameter (for example, `StorageV2`). Specify the performance tier and redundancy configuration together by using the `sku` or `SkuName` parameter (for example, `Standard_GRS`). The following table shows which values to use for the `kind` parameter and the `sku` or `SkuName` parameter to create a particular type of storage [...] ```\n$rgName = \"\" $accountName = \"\" $account = New-AzStorageAccount -ResourceGroupName $rgName ` -Name $accountName ` -SkuName Standard_RAGRS ` -Location  ` -Kind StorageV2 ` -AllowBlobPublicAccess $false ` -MinimumTlsVersion TLS1_2 ` -DnsEndpointType AzureDnsZone $account.PrimaryEndpoints $account.SecondaryEndpoints \n``` [...] ### Basics tab\n\nOn the Basics tab, enter the essential information for your storage account. After you complete the Basics tab, you can choose to further customize your new storage account by setting options on the other tabs, or you can select Review + create to accept the default options and proceed to validate and create the account.\n\nThe following table describes the fields on the Basics tab.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Storage account configuration and management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47709182,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 46, score 0.477"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/storage-explorer/vs-azure-tools-storage-manage-with-storage-explorer",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/storage-explorer/vs-azure-tools-storage-manage-with-storage-explorer",
+   "title": "Get started with Storage Explorer | Microsoft Learn",
+   "snippet": "1. In Storage Explorer, select View > Account Management or select the Manage Accounts button.\n\n   Manage Accounts\n2. ACCOUNT MANAGEMENT now displays all the Azure accounts you're signed in to. To connect to another account, select Add an account....\n3. The Connect to Azure Storage dialog opens. In the Select Resource panel, select Subscription. [...] 1. In the Select Resource panel of the Connect to Azure Storage dialog, select Storage account.\n2. Select Account name and key and select Next.\n3. Enter a display name for your connection, the name of the account, and one of the account keys. Select the appropriate Azure environment. Select Next.\n4. Review your connection information in the Summary panel. If the connection information is correct, select Connect.\n\n#### Shared access signature (SAS) connection string [...] #### Account name and key\n\nStorage Explorer can connect to a storage account using the storage account's name and key.\n\nYou can find your account keys in the Azure portal. Open your storage account page and select Settings > Access keys.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Storage account configuration and management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.39740095,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 46, score 0.397"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-configure-connection-string",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-configure-connection-string",
+   "title": "Configure a connection string - Azure Storage | Microsoft Learn",
+   "snippet": "To create a connection string for your Azure storage account, use the following format. Indicate whether you want to connect to the storage account through HTTPS (recommended) or HTTP, replace `myAccountName` with the name of your storage account, and replace `myAccountKey` with your account access key:\n\n`myAccountName`\n`myAccountKey`\n\n`DefaultEndpointsProtocol=[http|https];AccountName=myAccountName;AccountKey=myAccountKey` [...] Storage account access keys provide full access to the storage account data and the ability to generate SAS tokens. Always be careful to protect your access keys. Use Azure Key Vault to manage and rotate your keys securely. Access to the shared key grants a user full access to a storage account\u2019s data. Access to shared keys should be carefully limited and monitored. Use user delegation SAS tokens with limited scope of access in scenarios where Microsoft Entra ID based authorization can't be [...] ## In this article\n\nA connection string includes the authorization information required for your application to access data in an Azure Storage account at runtime using Shared Key authorization. You can configure connection strings to:\n\nTo learn how to view your account access keys and copy a connection string, see Manage storage account access keys.\n\nImportant",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Storage account configuration and management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.39459804,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 46, score 0.395"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview",
+   "title": "Storage Account Overview - Azure Storage | Microsoft Learn",
+   "snippet": "Legacy storage accounts are also supported. For more information, see Legacy storage account types.\n\nThe service-level agreement (SLA) for Azure storage accounts is available on the SLA page for online services.\n\nNote\n\nYou can't change a storage account to a different type after it's created. To move your data to a storage account of a different type, you must create a new account and copy the data to the new account.\n\n## Storage account name [...] The storage account endpoint is stable and doesn't change. However, the CNAME records in a chain can change and you aren't notified when a change occurs. If you host a private DNS service in Azure, these changes can affect your configuration.\n\nConsider the following guidelines: [...] ## Storage account endpoints\n\nA storage account provides a unique namespace in Azure for your data. Every object that you store in Azure Storage has a URL address that includes your unique account name. The combination of the account name and the service endpoint forms the endpoints for your storage account.\n\nThere are two types of service endpoints available for a storage account:\n\nImportant",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Storage account configuration and management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview (query 'Azure storage redundancy access tiers security quick reference tutorial')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/policy-reference",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/policy-reference",
+   "title": "Built-in policy definitions for Azure Storage | Microsoft Learn",
+   "snippet": "| Storage accounts should prevent shared key access | Audit requirement of Azure Active Directory (Azure AD) to authorize requests for your storage account. By default, requests can be authorized with either Azure Active Directory credentials, or by using the account access key for Shared Key authorization. Of these two types of authorization, Azure AD provides superior security and ease of use over Shared Key, and is recommended by Microsoft. | Audit, Deny, Disabled | 2.1.0 | [...] | Storage accounts should prevent shared key access (excluding storage accounts managed by Azure Red Hat OpenShift) | Audit requirement of Azure Active Directory (Azure AD) to authorize requests for your storage account. By default, requests can be authorized with either Azure Active Directory credentials, or by using the account access key for Shared Key authorization. Of these two types of authorization, Azure AD provides superior security and ease of use over Shared Key, and is recommended [...] | Storage accounts should prevent shared key access (excluding storage accounts created by Databricks) | Audit requirement of Azure Active Directory (Azure AD) to authorize requests for your storage account. By default, requests can be authorized with either Azure Active Directory credentials, or by using the account access key for Shared Key authorization. Of these two types of authorization, Azure AD provides superior security and ease of use over Shared Key, and is recommended by Microsoft.",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Storage account configuration and management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29352644,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 46, score 0.294"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-blob-storage",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-blob-storage",
+   "title": "Architecture Best Practices for Azure Blob Storage - Microsoft Azure Well-Architected Framework",
+   "snippet": "Choose an account type, a redundancy level, and a default access tier: You must select a value for each of these settings when you create a storage account. All the values affect transaction charges and capacity charges. All these settings except for the account type can be changed after the account is created. [...] to define the details of your storage accounts in Azure Resource Manager templates (ARM templates), Bicep, or Terraform. | You can use your existing DevOps processes to deploy new storage accounts, and use Azure Policy to enforce their configuration. | [...] are accepted.\n   A shared access signature expiration policy is enabled.\n   Cross-tenant object replication is disabled.\n   Shared key authorization is disabled.\n   Network firewall rules are applied to the account.\n\nFor comprehensive governance, review the Azure Policy built-in definitions for Storage and other policies that might affect the security of the compute layer.\n\n\n\nYour Privacy Choices\n\nTheme\n\n    Light \n    Dark \n    High contrast",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Storage account configuration and management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.41250706,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 46, score 0.413"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/connect/storage/azure-storage",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/databricks/connect/storage/azure-storage",
+   "title": "Connect to Azure Data Lake Storage and Blob Storage - Azure Databricks | Microsoft Learn",
+   "snippet": "Account keys: You can use storage account access keys to manage access to Azure Storage. Storage account access keys provide full access to the configuration of a storage account, as well as the data. Databricks recommends using a Microsoft Entra ID service principal or a SAS token to connect to Azure storage instead of account keys.\n\nTo view an account's access keys, you must have the Owner, Contributor, or Storage Account Key Operator Service role on the storage account. [...] To assign roles on a storage account you must have the Owner or User Access Administrator Azure RBAC role on the storage account.\n\n## Step 3: Configure Azure credentials in Azure Databricks\n\nConfigure your Azure Databricks cluster or notebook with the credentials for the Azure storage account you want to access.\n\n### Supported credential types and secret storage\n\nThe following credentials can be used to access Azure Data Lake Storage or Blob Storage: [...] #### Account key\n\n`spark.conf.set(\n\"fs.azure.account.key.<storage-account>.dfs.core.windows.net\",\ndbutils.secrets.get(scope=\"<scope>\", key=\"<storage-account-access-key>\"))`\n\nReplace\n\n`<storage-account>`\n`<scope>`\n`<storage-account-access-key>`\n\n## Step 4: Access Azure storage",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Storage account configuration and management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32427868,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 46, score 0.324"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/authorize-data-access",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/authorize-data-access",
+   "title": "Authorize operations for data access - Azure Storage | Microsoft Learn",
+   "snippet": "Storage account access keys provide full access to the storage account data and the ability to generate SAS tokens. Always be careful to protect your access keys. Use Azure Key Vault to manage and rotate your keys securely. Access to the shared key grants a user full access to a storage account\u2019s data. Access to shared keys should be carefully limited and monitored. Use user delegation SAS tokens with limited scope of access in scenarios where Microsoft Entra ID based authorization can't be [...] To protect an Azure Storage account with Microsoft Entra Conditional Access policies, you must disallow Shared Key authorization for the storage account.\n\nIf you have disabled shared key access and you are seeing Shared Key authorization reported in the diagnostic logs, this indicates that trusted access is being used to access storage. For more details, see Trusted access for resources registered in your Microsoft Entra tenant.\n\n## Next steps [...] To prevent users from accessing data in your storage account with Shared Key, you can disallow Shared Key authorization for the storage account. Granular access to data with least privileges necessary is recommended as a security best practice. Microsoft Entra ID based authorization using managed identities should be used for scenarios that support OAuth. Kerberos should be used for Azure Files over SMB. For Azure Files over REST, SAS tokens can be used. Shared key access should be disabled if",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Storage account configuration and management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38671768,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 46, score 0.387"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/security-recommendations",
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/blobs/security-recommendations",
+   "title": "Security Recommendations for Blob Storage - Azure Storage | Microsoft Learn",
+   "snippet": "| Configure network routing preference | You can configure network routing preference for your Azure storage account to specify how network traffic is routed to your account from clients over the Internet using the Microsoft global network or Internet routing. For more information, see Configure network routing preference for Azure Storage. | \\- | [...] | Use the Azure Resource Manager deployment model | Create new storage accounts by using the Azure Resource Manager deployment model for important security enhancements, including superior Azure role-based access control (Azure RBAC) and auditing, Resource Manager-based deployment and governance, access to managed identities, access to Azure Key Vault for secrets, and Microsoft Entra authentication and authorization for access to Azure Storage data and resources. For more information about [...] | Lock storage account to prevent accidental or malicious deletion or configuration changes | Apply an Azure Resource Manager lock to your storage account to protect the account from accidental or malicious deletion or configuration change. Locking a storage account doesn't prevent data within that account from being deleted. It only prevents the account itself from being deleted. For more information, see Apply an Azure Resource Manager lock to a storage account. |  |",
+   "domain": "learn.microsoft.com",
+   "source": "official_docs",
+   "query": "Azure Storage account configuration and management documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.31302112,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 46, score 0.313"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
+   "rank": 1,
+   "final_score": 0.8641,
+   "score_parts": {
+    "rerank": 0.1641,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://cloudmasterit.com/en/blog/azure-az-104-storage-access-security",
+   "url": "https://cloudmasterit.com/en/blog/azure-az-104-storage-access-security",
+   "rank": 2,
+   "final_score": 0.6618,
+   "score_parts": {
+    "rerank": 0.1768,
+    "relevance": 0.225,
+    "quality": 0.2,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://tutorialsdojo.com/azure-storage-overview",
+   "url": "https://tutorialsdojo.com/azure-storage-overview",
+   "rank": 3,
+   "final_score": 0.6408,
+   "score_parts": {
+    "rerank": 0.1758,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.14,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://lucidity.cloud/feeds/blog/azure-blob-storage-redundancy",
+   "url": "https://www.lucidity.cloud/feeds/blog/azure-blob-storage-redundancy",
+   "rank": 4,
+   "final_score": 0.6026,
+   "score_parts": {
+    "rerank": 0.1676,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://pluralsight.com/labs/azure/configuration-and-security-of-azure-storage-accounts",
+   "url": "https://www.pluralsight.com/labs/azure/configuration-and-security-of-azure-storage-accounts",
+   "rank": 5,
+   "final_score": 0.5803,
+   "score_parts": {
+    "rerank": 0.1953,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction",
+   "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction",
+   "rank": 6,
+   "final_score": 0.5215,
+   "score_parts": {
+    "rerank": 0.1715,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": -0.15
+   }
+  },
+  {
+   "url_canonical": "https://sailor.sh/blog/az-900-azure-storage-accounts-blob-tiers-redundancy",
+   "url": "https://sailor.sh/blog/az-900-azure-storage-accounts-blob-tiers-redundancy",
+   "rank": 7,
+   "final_score": 0.4541,
+   "score_parts": {
+    "rerank": 0.1691,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": -0.15
+   }
+  }
+ ],
+ "gaps": [],
+ "retrieval_errors": []
+}

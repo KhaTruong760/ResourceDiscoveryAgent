@@ -1,0 +1,917 @@
+{
+ "case": "aws-saa-secure-access-beginner",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "89585394-670d-4a3b-9d26-d4a7e28074f3",
+  "input": {
+   "certification_id": 1,
+   "certification_slug": "aws-saa-c03",
+   "certification_name": "AWS Certified Solutions Architect - Associate (SAA-C03)",
+   "exam_domain_id": 2,
+   "exam_domain_name": "Design secure access to AWS resources",
+   "learning_objectives": [
+    "Apply the principle of least privilege with IAM users, groups, roles and policies",
+    "Control access across multiple accounts with AWS Organizations and SCPs",
+    "Use federated access and AWS IAM Identity Center"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:13:08.885258Z",
+  "finished_at": "2026-12-03T05:13:20.157270Z",
+  "queries": [
+   {
+    "text": "AWS Certified Solutions Architect - Associate (SAA-C03) Design secure access to AWS resources for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Design secure access to AWS resources",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 20,
+   "after_rerank": 15,
+   "after_fetch": 12,
+   "after_extract": 10,
+   "after_near_dup": 10,
+   "after_judge": 6,
+   "selected": 4
+  },
+  "rejections": {
+   "https://sailor.sh/blog/aws-solutions-architect-exam-topics": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a bullet-list syllabus overview of all four SAA-C03 domains. It names IAM users, roles, policies and federation but never explains them, and it does not mention Organizations, SCPs or IAM Identity Center. The \"Practice with Real Exam Questions\" section appears to be a promotional link rather than exercises on the page."
+   },
+   "https://www.trustpilot.com/review/digitalcloud.training": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.trustpilot.com/robots.txt"
+   },
+   "https://www.justdial.com/Pune/Institutes-For-Cyber-Security-in-Mahalunge/nct-10268770": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://github.com/ChathurangaVKD/AWS-Certified-Solutions-Architect-Associate-SAA-C03/blob/main/exam-reviews/master-guides/COMPLETE-EXAM-REVIEW.md": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Personal practice-test score tracker and study plan; security/IAM is only mentioned in passing as a strength, and the page has no teaching on least privilege, Organizations/SCPs or Identity Center. It does not reproduce exam questions, but it is mostly terse bullet notes on compute, storage and monitoring topics."
+   },
+   "https://www.reddit.com/r/udemyfreebies": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "https://www.besanttechnologies.com/cloud-computing-training-in-bangalore": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for a paid cloud computing course in Bangalore, made of enrollment pitches, trainer bios and testimonials. It teaches nothing about IAM, least privilege, Organizations/SCPs or Identity Center."
+   },
+   "https://www.azureprep.com/blog/microsoft-azure-vs-aws-certification": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.083"
+   },
+   "https://dumpsgate.com/claude-certified-architect-certification": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.059"
+   },
+   "https://passitexams.com/articles/claude-certified-architect-foundations-vs-professional": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.054"
+   },
+   "https://www.examcert.app/blog/cissp-vs-cisa-which-harder": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.043"
+   },
+   "https://aws.amazon.com/blogs/security/secure-ai-agent-access-patterns-to-aws-resources-using-model-context-protocol": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.444; already 2 from aws.amazon.com"
+   },
+   "https://aws.amazon.com/blogs/security/remote-access-to-aws-a-guide-for-hybrid-workforces": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.127"
+   },
+   "https://aws.amazon.com/iam": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "226 words, need 300"
+   },
+   "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.541; already 2 from docs.aws.amazon.com"
+   },
+   "https://aws.amazon.com/blogs/security/getting-started-follow-security-best-practices-as-you-configure-your-aws-resources": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2020-03-10 (from the page), max age 1460 days (medium)"
+   },
+   "https://aws.amazon.com/blogs/security/ease-of-use-and-secure-defaults-in-the-new-aws-experience": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An AWS blog post announcing secure defaults in the new AWS onboarding experience (Builder ID, MFA, a managed Organization, data perimeter, IAM Role Manager). It touches on Organizations and IAM roles only in passing and does not teach least privilege, SCPs or IAM Identity Center at exam depth."
+   }
+  },
+  "selected_urls": [
+   "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+   "https://aws.amazon.com/blogs/mt/protect-your-aws-resources-from-unauthorized-access-using-aws-organizations-integrations",
+   "https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html",
+   "https://aws.amazon.com/blogs/networking-and-content-delivery/building-zero-trust-access-across-multi-account-aws-environments"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 1 more resources (minimum 5)"
+  ],
+  "llm_input_tokens": 48042,
+  "llm_output_tokens": 1865,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.17160040000000001,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://sailor.sh/blog/aws-solutions-architect-exam-topics",
+   "url_canonical": "https://sailor.sh/blog/aws-solutions-architect-exam-topics",
+   "title": "AWS Solutions Architect Exam Topics: Complete Deep Dive into SAA-C03 Domains - Sailor.sh Blog",
+   "snippet": "IAM Policies\n\n- Identity-based policies attached to users, groups, and roles\n- Resource-based policies for S3, SNS, SQS, and other services\n- Permission boundaries to limit maximum permissions\n- IAM policy evaluation logic and implicit denies\n- Condition operators for attribute-based access control\n\nAdvanced IAM Concepts [...] Q: Which domain is most heavily tested? A: Design Secure Architectures (30%) is the heaviest, followed by Design Resilient Architectures (26%).\n\nQ: Do I need to know every AWS service? A: No. Focus on the core services mentioned in this breakdown. You don\u2019t need deep knowledge of specialized services. [...] - TLS/SSL certificates and AWS Certificate Manager (ACM)\n- HTTPS enforcement for ALBs and API Gateway\n- VPN connections for site-to-site communication\n- TLS for database connections\n- Encryption for AWS service communications\n\nKey Management\n\n- AWS KMS key policies and grants\n- Customer-managed vs. AWS-managed keys\n- Key rotation strategies\n- Envelope encryption principles\n- Multi-region key replication\n\n### Compliance and Auditing",
+   "domain": "sailor.sh",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design secure access to AWS resources for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-03-12T00:00:00+00:00",
+   "word_count": 1735,
+   "rerank_score": 0.60077465,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a bullet-list syllabus overview of all four SAA-C03 domains. It names IAM users, roles, policies and federation but never explains them, and it does not mention Organizations, SCPs or IAM Identity Center. The \"Practice with Real Exam Questions\" section appears to be a promotional link rather than exercises on the page."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a bullet-list syllabus overview of all four SAA-C03 domains. It names IAM users, roles, policies and federation but never explains them, and it does not mention Organizations, SCPs or IAM Identity Center. The \"Practice with Real Exam Questions\" section appears to be a promotional link rather than exercises on the page."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Complete Breakdown of AWS SAA-C03 Exam Topics",
+    "Domain 1: Design Secure Architectures (30%)",
+    "Identity and Access Management (IAM)",
+    "Network Security",
+    "Data Protection",
+    "Compliance and Auditing",
+    "Application Security",
+    "Domain 2: Design Resilient Architectures (26%)",
+    "High Availability Architecture",
+    "Fault Tolerance and Recovery",
+    "Disaster Recovery",
+    "Domain 3: Design High-Performing Architectures (24%)",
+    "Performance Optimization",
+    "Compute Optimization",
+    "Storage and Database Selection",
+    "Domain 4: Design Cost-Optimized Architectures (20%)",
+    "Cost Analysis and Tools",
+    "Resource Optimization",
+    "Economic Considerations",
+    "Cross-Domain Architectural Patterns",
+    "Practice with Real Exam Questions",
+    "Frequently Asked Questions",
+    "Conclusion"
+   ],
+   "excerpt": "Complete Breakdown of AWS SAA-C03 Exam Topics The AWS Certified Solutions Architect \u2013 Associate (SAA-C03) exam tests your understanding across four major architectural domains. Understanding what topics fall within each domain helps you study efficiently and ensures you\u2019re prepared for every section of the exam. Domain 1: Design Secure Architectures (30%) This domain, accounting for 30% of your exam score, focuses on building AWS solutions that protect data, control access, and maintain compliance. Identity and Access Management (IAM) IAM is fundamental to secure architecture. You must understand: IAM Entities and Structure - Users, groups, and roles: When to use each type - Service principals and cross-account access - Temporary credentials from AWS STS - IAM federation and external identity providers - Root account protection and best practices IAM Policies - Identity-based policies attached to users, groups, and roles - Resource-based policies for S3, SNS, SQS, and other services - Permission boundaries to limit maximum permissions - IAM policy evaluation logic and implicit denies - Condition operators for attribute-based access control Advanced IAM Concepts - Roles for federation with identity providers - Cross-account roles and external IDs - Service-linked roles for AWS-managed services - IAM access analyzer for finding unintended access Network Security Network security controls govern how traffic flows through your architecture. VPC Architecture - VPC design and CIDR block planning - Public, private, and protected subnets - VPC peering and Transit Gateway for inter-VPC communication - VPC endpoints (Gateway and Interface) for private service access - VPC Flow Logs"
+  },
+  {
+   "index": 1,
+   "url": "https://www.trustpilot.com/review/digitalcloud.training",
+   "url_canonical": "https://trustpilot.com/review/digitalcloud.training",
+   "title": "Digital Cloud Training is rated \"Excellent\" with 4.8 / 5 on Trustpilot",
+   "snippet": "## AWS Solutions Architect Associate\nI used Digital Cloud Training to prepare for my SAA-C03 exam, and I passed with confidence. The course content is up to date, the practice tests are thorough, and the instruction is exceptional. Neal Davis has a talent for making complex architectural concepts easy to understand. If you're unsure about which course to choose, I highly recommend this one. It\u2019s the most comprehensive resource available.\n\nApril 12, 2026\n\nUnprompted review\n\nUseful\n\nShare [...] Dear Dagim,  \n  \nThanks so much for the detailed feedback! We're glad the AWS Certified Solutions Architect Associate (SAA-C03) Course helped you go beyond exam prep and build real-world architecture skills through the capstone projects.  \n  \nIt\u2019s great to hear the focus on best practices, security, and cost optimization made a difference\u2014those are essential for real cloud engineering, so we appreciate you recommending Digital Cloud Training to others.  \n  \nWarm regards, [...] Reply from Digital Cloud Training\n\nMar 3, 2026\n\nDear HEctor,  \n  \nThanks for leaving feedback, and glad our AWS Certified Solutions Architect Associate (SAA-C03) Course is working out for you. We appreciate your suggestions on adding more examples and comparisons to help students better grasp the concepts\u2014this is valuable for future improvements!  \n  \nWishing you the best for your cloud journey!  \n  \nWarm regards,  \nThe Digital Cloud Training Team\n\nPrevious1234Next page",
+   "domain": "trustpilot.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design secure access to AWS resources for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47270843,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.trustpilot.com/robots.txt"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://www.justdial.com/Pune/Institutes-For-Cyber-Security-in-Mahalunge/nct-10268770",
+   "url_canonical": "https://justdial.com/Pune/Institutes-For-Cyber-Security-in-Mahalunge/nct-10268770",
+   "title": "Top Institutes For Cyber Security in Mahalunge - Pune",
+   "snippet": "The training covers important AWS services and concepts required for the AWS Solutions Architect \u2013 Associate (SAA-C03) certification, along with real-world",
+   "domain": "justdial.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design secure access to AWS resources for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5843666,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://github.com/ChathurangaVKD/AWS-Certified-Solutions-Architect-Associate-SAA-C03/blob/main/exam-reviews/master-guides/COMPLETE-EXAM-REVIEW.md",
+   "url_canonical": "https://github.com/ChathurangaVKD/AWS-Certified-Solutions-Architect-Associate-SAA-C03/blob/main/exam-reviews/master-guides/COMPLETE-EXAM-REVIEW.md",
+   "title": "AWS-Certified-Solutions-Architect-Associate-SAA-C03/exam-reviews ...",
+   "snippet": "Study notes, architecture diagrams, hands-on labs, and exam-focused summaries for the AWS Certified Solutions Architect \u2013 Associate",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design secure access to AWS resources for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-01-02T00:00:00+00:00",
+   "word_count": 1505,
+   "rerank_score": 0.5749443,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Personal practice-test score tracker and study plan; security/IAM is only mentioned in passing as a strength, and the page has no teaching on least privilege, Organizations/SCPs or Identity Center. It does not reproduce exam questions, but it is mostly terse bullet notes on compute, storage and monitoring topics."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Personal practice-test score tracker and study plan; security/IAM is only mentioned in passing as a strength, and the page has no teaching on least privilege, Organizations/SCPs or Identity Center. It does not reproduce exam questions, but it is mostly terse bullet notes on compute, storage and monitoring topics."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Last Updated: March 2, 2026 | Status: \u26a0\ufe0f NOT EXAM READY \u26a0\ufe0f IMPORTANT DISCLAIMER: - These reviews are personal study notes from taking unofficial practice tests (not actual AWS exams) - They do NOT contain actual exam questions from the AWS certification exam - All content is for educational purposes and complies with AWS certification policies - These are learning materials created from legitimate, paid practice test providers Individual Test Reviews: - Practice Test 1 Review - 34/65 (52.31%) \u274c - Practice Test 2 Review - 49/65 (75.38%) \u26a0\ufe0f - Practice Test 3 Review - 52/65 (80.00%) \u2705 - Practice Test 4 Review - 49/65 (75.38%) \u26a0\ufe0f - Practice Test 5 Review - 42/65 (64.62%) \u274c | Metric | Value | Status | |---|---|---| | Tests Completed | 5/6 | 83% | | Average Score | 69.5% | | | Best Score | 80% (Test 3) | \u2705 Pass | | Worst Score | 52.31% (Test 1) | \u274c Fail | | Target Score | 85%+ | \ud83c\udfaf Goal | | Exam Ready? | NO | | - \ud83d\udcca Check Quick Stats - Understand your current performance level - \ud83d\udcc8 Review Score Trends - See your progress across all practice tests - \ud83d\udd25 Focus on Critical Weaknesses - Priority study areas with action plans - \ud83d\udcdd Use Quick Reference - Fast lookup for common mistakes - \ud83c\udfaf Follow 7-Day Plan - Systematic approach to reach 85%+ - \u2705 Track Checklist - Ensure exam readiness before scheduling Score Trend: 85% \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550"
+  },
+  {
+   "index": 4,
+   "url": "https://www.reddit.com/r/udemyfreebies",
+   "url_canonical": "https://reddit.com/r/udemyfreebies",
+   "title": "r/udemyfreebies",
+   "snippet": "AWS Solutions Architect Associate SAA-C03 Practice Exam 2026. REDEEM OFFER. Google Cloud Digital Leader Practice Exam 360 Questions 2026",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design secure access to AWS resources for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.48557588,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://www.besanttechnologies.com/cloud-computing-training-in-bangalore",
+   "url_canonical": "https://besanttechnologies.com/cloud-computing-training-in-bangalore",
+   "title": "Cloud Computing Course in Bangalore | Besant Technologies",
+   "snippet": "### Cloud Certification Training\n\n #### AWS Cloud Practitioner (CLF-C02)\n #### AWS Solutions Architect Associate (SAA-C03)\n #### AWS Developer Associate\n #### AWS SysOps Administrator\n #### AZ-900 (Azure Fundamentals)\n #### AZ-104 (Azure Administrator)\n #### AZ-305 (Azure Solutions Architect)\n #### Cloud Digital Leader\n #### Associate Cloud Engineer\n #### Professional Cloud Architect\n\nGet Free Live Videos  Free Demo Class\n\n+91-8767 260 270\n\n Available 24x7 for your queries\n\n ### 70+ Hours [...] #### Module 26: Certification Preparation\n\n AWS\n  + AWS Cloud Practitioner (CLF-C02)\n  + AWS Solutions Architect Associate (SAA-C03)\n  + AWS Developer Associate\n  + AWS SysOps Administrator\n Microsoft Azure\n  + AZ-900 (Azure Fundamentals)\n  + AZ-104 (Azure Administrator)\n  + AZ-305 (Azure Solutions Architect)\n Google Cloud\n  + Cloud Digital Leader\n  + Associate Cloud Engineer\n  + Professional Cloud Architect\n\n#### Module 27: Interview Preparation [...] The Cloud Computing Course in Bangalore by Besant Technologies is designed to help students and IT professionals build practical cloud skills through hands-on training and real-time projects. The course covers AWS, Microsoft Azure, Google Cloud Platform (GCP), Linux, virtualization, networking, Docker, Kubernetes, DevOps fundamentals, cloud security, storage, and databases, helping learners understand how to design, deploy, manage, and secure cloud environments. Available in both classroom and",
+   "domain": "besanttechnologies.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design secure access to AWS resources for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-07-14T00:00:00+00:00",
+   "word_count": 2365,
+   "rerank_score": 0.35756806,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing page for a paid cloud computing course in Bangalore, made of enrollment pitches, trainer bios and testimonials. It teaches nothing about IAM, least privilege, Organizations/SCPs or Identity Center."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for a paid cloud computing course in Bangalore, made of enrollment pitches, trainer bios and testimonials. It teaches nothing about IAM, least privilege, Organizations/SCPs or Identity Center."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Attend a FREE demo class with our real-time cloud experts to experience our practical training methodology before you enroll. Upon successful course completion, receive a Besant Technologies Course Completion Certificate, placement assistance, resume preparation, and mock interview support to help you launch your career as a Cloud Engineer, AWS Engineer, Azure Administrator, DevOps Engineer, or Cloud Support Engineer. Call our Bangalore team at : +91-8767 260 270 to book your FREE demo class and start your Cloud Computing career. Gain practical experience with Amazon Web Services (AWS) and prepare for cloud engineering roles through real-time projects and expert-led training. Learn More Build job-ready Microsoft Azure skills, including cloud infrastructure, networking, storage, security, and virtual machine management Learn More Learn Google Cloud Platform services and cloud deployment techniques to manage scalable, secure, and high-performance cloud environments. Learn More The Cloud Computing Course in Bangalore at Besant Technologies is designed for freshers, graduates, and working professionals who want to build a career in cloud computing. The course covers AWS, Microsoft Azure, Google Cloud Platform (GCP), Linux, networking, virtualization, Docker, Kubernetes, Terraform, DevOps, cloud security, storage, and databases through practical training and real-time projects. Students learn how to deploy, manage, and maintain cloud environments using industry-standard tools and best practices. Our experienced trainers provide classroom and online training with hands-on lab sessions, assignments, and project work to help students gain practical knowledge. After completing the course, students receive a Besant Technologies Course Completion Certificate, resume guidance, interview preparation, and placement support to start"
+  },
+  {
+   "index": 6,
+   "url": "https://www.azureprep.com/blog/microsoft-azure-vs-aws-certification",
+   "url_canonical": "https://azureprep.com/blog/microsoft-azure-vs-aws-certification",
+   "title": "Microsoft Azure vs AWS Certification: Complete Comparison Guide",
+   "snippet": "Microsoft Azure vs AWS certification compared: exam levels, costs, salaries, retake and renewal rules, and which platform suits your career.",
+   "domain": "azureprep.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design secure access to AWS resources for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.08261607,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.083"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://dumpsgate.com/claude-certified-architect-certification",
+   "url_canonical": "https://dumpsgate.com/claude-certified-architect-certification",
+   "title": "Claude Certified Architect (CCA-F): Everything You Need to Know",
+   "snippet": "Launched on March 12, 2026, it is a proctored, closed-book exam focused on real architectural decisions rather than general AI awareness. The",
+   "domain": "dumpsgate.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design secure access to AWS resources for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.058674112,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.059"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://passitexams.com/articles/claude-certified-architect-foundations-vs-professional",
+   "url_canonical": "https://passitexams.com/articles/claude-certified-architect-foundations-vs-professional",
+   "title": "Claude Architect Foundations Vs Professional: 2026 Decision Guide",
+   "snippet": "CCAR-F is Claude Certified Architect \u2013 Foundations; CCAR-P is the Professional tier. Foundations has 5 domains and 60 questions; Professional has 7 domains and 63 questions, adding governance, stakeholder communication, and developer enablement.\n\n### When did each certification launch?\n\nArchitect Foundations launched March 12, 2026. The program expanded to four certifications, including Architect Professional, by July 2026.\n\n### Is either exam proctored? [...] ## What Is Claude Certified Architect Foundations?\n\nClaude Certified Architect \u2013 Foundations (CCAR-F, also seen as CCA-F) is Anthropic\u2019s entry-level architecture credential, and the certification that started the whole program. It launched on March 12, 2026 as Anthropic\u2019s first proctored technical certification, backed by a $100 million investment in partner enablement. [...] None of the three certifications require another as a prerequisite, so there\u2019s no wrong order to take them in, only a better or worse match to what you actually do day to day. Many architects eventually hold both Developer Foundations (for implementation credibility) and an Architect tier (for design credibility), but if you can only invest in one right now, match it to where you spend most of your working hours.",
+   "domain": "passitexams.com",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design secure access to AWS resources for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.0541238,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.054"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://www.examcert.app/blog/cissp-vs-cisa-which-harder",
+   "url_canonical": "https://examcert.app/blog/cissp-vs-cisa-which-harder",
+   "title": "CISSP vs CISA: Which Is Actually Harder? Honest Comparison 2026 | ExamCert",
+   "snippet": "Here's an example: If a server is compromised, a technician wants to pull the plug and investigate. A CISSP-thinker wants to protect human life first, then contain, then notify management, then investigate. The \"right\" answer on the CISSP often feels wrong to hands-on security pros.\n\n### 4. The Study Material Is Massive [...] Eight domains is a lot of ground to cover. You need to understand cryptography, networking, software development, physical security, legal frameworks, risk management, and incident response \u2014 all at a management level. Most people are strong in 3-4 domains and weak in the rest. The exam finds your weak spots.\n\n### 2. Adaptive Testing Is Psychologically Brutal [...] #### \ud83d\udca1 The Mindset Difference\n\nCISSP tests: \"What should an organization do?\" \u2014 strategic, holistic security thinking.\n\nCISA tests: \"What should an auditor verify?\" \u2014 systematic, evidence-based audit thinking.\n\nBoth are hard, but they're hard in different ways. CISSP is broad and abstract. CISA is deep and procedural.\n\n## Where CISA Is Actually Tougher\n\nCISA isn't easier across the board. Here's where it bites back:\n\n### The Audit Mindset Problem",
+   "domain": "examcert.app",
+   "source": "web_search",
+   "query": "AWS Certified Solutions Architect - Associate (SAA-C03) Design secure access to AWS resources for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.043256637,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.043"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://aws.amazon.com/blogs/mt/protect-your-aws-resources-from-unauthorized-access-using-aws-organizations-integrations",
+   "url_canonical": "https://aws.amazon.com/blogs/mt/protect-your-aws-resources-from-unauthorized-access-using-aws-organizations-integrations",
+   "title": "Protect your AWS resources from unauthorized access using AWS Organizations integrations | AWS Cloud Operations Blog",
+   "snippet": "We recommend you to use global condition keys such as aws:PrincipalOrgID, aws:PrincipalOrgPaths, aws:ResourceOrgId, and aws:ResourceOrgPaths in IAM policies and SCPs to constrain access to resources based on the organization or organizational unit (OU) structure. These condition keys are particularly useful in large organizations with complex OU structures, where you need to enforce strict access controls based on organizational boundaries. Using these condition keys, you can implement [...] Moreover, IAM Identity Center provides short lived temporary credentials to allow federated user access to AWS accounts instead of using the long-lived credentials associated with an IAM user. This is a security best practice to curtail unauthorized access to your resources. Consider enabling Identity Center from the AWS console in your management account. The identities in your organization can then be linked to specific member accounts, along with Permission Sets to define the access they [...] ## Secure your AWS resources using IAM Roles\n\nIAM roles provide a secure and efficient way to grant permissions to resources within an AWS account. By using roles, you can grant access to services or applications without sharing long-term access keys. IAM roles promote security best practices, simplify access management, and enable granular control over resource access.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design secure access to AWS resources",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2025-08-04T00:00:00+00:00",
+   "word_count": 2273,
+   "rerank_score": 0.6356076,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply the principle of least privilege with IAM users, groups, roles and policies",
+     "Control access across multiple accounts with AWS Organizations and SCPs",
+     "Use federated access and AWS IAM Identity Center"
+    ],
+    "reason": "AWS blog post covering least privilege with IAM Access Analyzer and roles, SCPs and permission boundaries in Organizations, root user protection, and IAM Identity Center federation. It touches all three objectives but at a best-practices overview level rather than as a structured tutorial, and it assumes some familiarity with Organizations."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Cloud Operations Blog",
+    "Protect your AWS resources from unauthorized access using AWS Organizations integrations",
+    "Prerequisite",
+    "Walkthrough",
+    "Implement security controls in your AWS environment",
+    "Securely access your AWS accounts to protect your AWS resources",
+    "Protect your AWS account\u2019s root users",
+    "Enable IAM Identity Center for single sign-on for the workforce in your organization",
+    "Secure your AWS resources using IAM Roles",
+    "Securely share resources across your organization",
+    "Manage these services in your organization, and register delegated administrator",
+    "Conclusion"
+   ],
+   "excerpt": "AWS Cloud Operations Blog Protect your AWS resources from unauthorized access using AWS Organizations integrations In today\u2019s digital landscape, customers have complex and distributed workloads running on AWS, involving a large number of AWS resources across multiple services. Tackling security risks across numerous resources can seem daunting, but with the right approach following best practices, can be addressed in a timely manner. As shown in Image 1, effective incident response follows a systematic approach of identifying, detecting, investigating, prioritizing, and resolving security findings. AWS offers tools and services designed to help streamline and automate this process, enabling you to efficiently mitigate vulnerabilities and fortify your defenses, also ensuring the resilience and integrity of your critical systems and data. In this blog post, we will explore strategies and best practices for effectively protecting your AWS resources proactively against security risks across your multi-account environment. We will discuss the best practices for using AWS services such as AWS Identity and Access Management Access Analyzer, AWS IAM Identity Center, AWS Resource Access Manager (AWS RAM), and AWS Config integrated with AWS Organizations, that can help protect your AWS resources from security risks across your organization. AWS Control Tower is a landing zone service that helps customers set up and govern a secure, multi-account AWS environment based on best practices. If you wish to deploy a multi-account environment with some of these services automatically configured, we recommend using AWS Control Tower. Prerequisite - You are familiar with AWS Organizations service along with the multi-account"
+  },
+  {
+   "index": 11,
+   "url": "https://aws.amazon.com/blogs/security/secure-ai-agent-access-patterns-to-aws-resources-using-model-context-protocol",
+   "url_canonical": "https://aws.amazon.com/blogs/security/secure-ai-agent-access-patterns-to-aws-resources-using-model-context-protocol",
+   "title": "Secure AI agent access patterns to AWS resources using Model Context Protocol | AWS Security Blog",
+   "snippet": "- Apply least privilege rigorously: If an agent needs read access, grant read permissions. If it needs write access, grant write to specific resources, not all resources of that type.\n- Use resource-level restrictions: Employ IAM policy conditions to limit permissions to specific buckets, paths, tables, or other resources. Don\u2019t grant blanket permissions across all resources. [...] This security principle reframes how you approach IAM permissions for agents. Instead of asking what does the agent need to do?, ask what is the scope of impact if the agent acts outside its intended use case? Design permissions based on the acceptable scope of access, not only on intended functionality. If an agent needs to read S3 objects, grant `s3:GetObject`, not `s3:`. If it needs to write to specific paths, use resource-level conditions to restrict access to those paths. Consider what [...] - Principle 1 \u2013 Assume all granted permissions could be used: Design permissions based on the acceptable scope of impact, not intended functionality alone.\n- Principle 2 \u2013 Provide organizational guidance on role usage: Enforce permission design through role governance, session policies, permission boundaries, and organizational policies.\n- Principle 3 \u2013 Differentiate AI-driven from human-initiated actions: Apply different IAM rules based on whether the action comes from an agent or a human.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design secure access to AWS resources",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2026-04-14T00:00:00+00:00",
+   "word_count": 5529,
+   "rerank_score": 0.3144088,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "too_hard",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply the principle of least privilege with IAM users, groups, roles and policies",
+     "Control access across multiple accounts with AWS Organizations and SCPs"
+    ],
+    "reason": "AWS Security Blog post on IAM controls for AI agents using MCP. It covers least privilege, roles, session policies, session tags, permission boundaries and SCPs. It is accurate and detailed, but it is a niche, advanced application that assumes IAM/STS familiarity beyond a beginner and is peripheral to SAA-C03 core material."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.444; already 2 from aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "AWS Security Blog",
+    "Secure AI agent access patterns to AWS resources using Model Context Protocol",
+    "MCP deployment patterns",
+    "Where agents run",
+    "AI coding assistants and local agents",
+    "Agents on hosting environments",
+    "What type of MCP server",
+    "Level of client control",
+    "Deployment pattern summary",
+    "Three security principles for agent access",
+    "Security principle 1: Assume all granted permissions could be used",
+    "Security principle 2: Provide organizational guidance on role usage",
+    "When you control the agent code",
+    "When you\u2019re configuration bound",
+    "Organizational governance at scale",
+    "Security principle 3: Differentiate AI-driven from human-initiated actions",
+    "When agents bypass MCP servers",
+    "AWS-managed MCP servers: Automatic context keys",
+    "Self-managed MCP servers: Manual session tags",
+    "CloudTrail logging and audit trails",
+    "Things to consider",
+    "Conclusion"
+   ],
+   "excerpt": "AWS Security Blog Secure AI agent access patterns to AWS resources using Model Context Protocol AI agents and coding assistants interact with AWS resources through the Model Context Protocol (MCP). Unlike traditional applications with deterministic code paths, agents reason dynamically, choosing different tools or accessing different data depending on context. You must assume an agent can do anything within its granted entitlements, whether OAuth scopes, API keys, or AWS Identity and Access Management (IAM) permissions, and design your controls accordingly. Agents operate at machine speed, so the impact of misconfigured permissions scales quickly. This blog post focuses on IAM as the authorization layer for AWS resource access and presents three security principles for building deterministic IAM controls for these non-deterministic AI systems. The principles apply whether you\u2019re using AI coding assistants like Kiro and Claude Code, or deploying agents on hosting environments like Amazon Bedrock AgentCore. We cover deployment patterns, then explore each principle with concrete IAM policy examples and implementation guidance. This post specifically addresses securing the MCP access path, where agents interact with AWS resources through MCP servers. AI coding assistants and agents can also access AWS service APIs directly through general-purpose tools like bash or shell execution, bypassing MCP servers entirely. For this reason, we recommend architecting agents to use MCP servers rather than direct service access where possible. MCP servers provide a layer of abstraction that enables the differentiation controls in principle 3 and creates additional monitoring capabilities through AWS CloudTrail. When agents bypass MCP, the"
+  },
+  {
+   "index": 12,
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+   "title": "Security best practices in IAM - AWS Identity and Access Management",
+   "snippet": "As you scale your workloads, separate them by using multiple accounts that are managed with AWS Organizations. We recommend that you use AWS Organizations service control policies (SCPs) to establish permissions guardrails to control access for all principals (IAM roles and users) across your accounts. We recommend that you use AWS Organizations resource control policies (RCPs) to establish permissions guardrails to control access for AWS resources across your organization. SCPs and RCPs are [...] When you set permissions with IAM policies, grant only the permissions required to perform a task. You do this by defining the actions that can be taken on specific resources under specific conditions, also known as least-privilege permissions. You might start with broad permissions while you explore the permissions that are required for your workload or use case. As your use case matures, you can work to reduce the permissions that you grant to work toward least privilege. For more information [...] Require your human users to use temporary credentials when accessing AWS. You can use an identity provider for your human users to provide federated access to AWS accounts by assuming roles, which provide temporary credentials. For centralized access management, we recommend that you use AWS IAM Identity Center (IAM Identity Center) to manage access to your accounts and permissions within those accounts. You can manage your user identities with IAM Identity Center, or manage access permissions",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design secure access to AWS resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 2616,
+   "rerank_score": 0.72698855,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply the principle of least privilege with IAM users, groups, roles and policies",
+     "Control access across multiple accounts with AWS Organizations and SCPs",
+     "Use federated access and AWS IAM Identity Center"
+    ],
+    "reason": "Official AWS IAM best-practices documentation covering federation with IAM Identity Center, temporary credentials via roles, MFA, and least-privilege policies, with an outline section on multi-account guardrails (SCPs). It is accurate and well structured but has no exercises, and parts such as IAM Roles Anywhere and the STS APIs go a little beyond beginner level."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Security best practices in IAM",
+    "Topics",
+    "Require human users to use federation with an identity provider to access AWS using temporary credentials",
+    "Require workloads to use temporary credentials with IAM roles to access AWS",
+    "Require multi-factor authentication (MFA)",
+    "Update access keys when needed for use cases that require long-term credentials",
+    "Follow best practices to protect your root user credentials",
+    "Apply least-privilege permissions",
+    "Get started with AWS managed policies and move toward least-privilege permissions",
+    "Use IAM Access Analyzer to generate least-privilege policies based on access activity",
+    "Regularly review and remove unused users, roles, permissions, policies, and credentials",
+    "Use conditions in IAM policies to further restrict access",
+    "Verify public and cross-account access to resources with IAM Access Analyzer",
+    "Use IAM Access Analyzer to validate your IAM policies for secure and functional permissions",
+    "Establish permissions guardrails across multiple accounts",
+    "Use permissions boundaries to delegate permissions management within an account"
+   ],
+   "excerpt": "Security best practices in IAM To help secure your AWS resources, follow these best practices for AWS Identity and Access Management (IAM). After you implement these best practices, see Security in IAM and AWS STS for additional security topics including compliance validation, resilience, and infrastructure security. Topics - Require human users to use federation with an identity provider to access AWS using temporary credentials - Require workloads to use temporary credentials with IAM roles to access AWS - Require multi-factor authentication (MFA) - Update access keys when needed for use cases that require long-term credentials - Follow best practices to protect your root user credentials - Apply least-privilege permissions - Get started with AWS managed policies and move toward least-privilege permissions - Use IAM Access Analyzer to generate least-privilege policies based on access activity - Regularly review and remove unused users, roles, permissions, policies, and credentials - Use conditions in IAM policies to further restrict access - Verify public and cross-account access to resources with IAM Access Analyzer - Use IAM Access Analyzer to validate your IAM policies for secure and functional permissions - Establish permissions guardrails across multiple accounts - Use permissions boundaries to delegate permissions management within an account Require human users to use federation with an identity provider to access AWS using temporary credentials Human users, also known as human identities, are the people, administrators, developers, operators, and consumers of your applications. They must have an identity to access your AWS environments and applications. Human users that"
+  },
+  {
+   "index": 13,
+   "url": "https://aws.amazon.com/blogs/security/remote-access-to-aws-a-guide-for-hybrid-workforces",
+   "url_canonical": "https://aws.amazon.com/blogs/security/remote-access-to-aws-a-guide-for-hybrid-workforces",
+   "title": "Remote access to AWS: A guide for hybrid workforces | AWS Security Blog",
+   "snippet": "The zero trust model combines multiple factors including the user identity, device, location, and others, to evaluate and grant access requests. One way that you can implement this model to provide remote access to workloads deployed in a VPC is to use AWS Verified Access. With Verified Access, you can provide secure access to corporate applications without a client VPN and support TCP-based connections to a VPC, be it to web applications or EC2 or RDS instances. Authentication can be done [...] For access to EC2 instances, you can use features such as AWS Systems Manager Session Manager or EC2 Instance Connect Endpoint. Both of these features provide access to a host without exposing it to the internet, and because they use AWS Identity and Access Management (IAM), they authenticate, authorize, and log every session request made to AWS CloudTrail, and provide capabilities such as IAM Conditions (for example, `aws:SourceIp`) to apply conditional access, often minimizing the need for a [...] The trust boundary primarily depends on the criticality of the target resource, the risk tolerance of the organization, and the complexity of the implementation. Wider trust boundaries (such as in a network-based approach) increase the exposed surface area\u2014because the whole network is exposed to trusted users and access to the network grants access to all the resources inside it\u2014but are the simplest to implement. Tighter trust boundaries (such as a zero trust model) considerably reduce the",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design secure access to AWS resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12677461,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.127"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/building-zero-trust-access-across-multi-account-aws-environments",
+   "url_canonical": "https://aws.amazon.com/blogs/networking-and-content-delivery/building-zero-trust-access-across-multi-account-aws-environments",
+   "title": "Building Zero Trust Access Across Multi-Account AWS Environments | Networking & Content Delivery",
+   "snippet": "Verified Access secures application access by evaluating each request based on user identity and device health rather than network location. Unlike network-based solutions, Verified Access operates at the application layer so that you can define granular access policies using the Cedar policy language. When deployed in a shared services model, Verified Access significantly reduces your attack surface by eliminating broad network exposure and centralizing policy management across multiple AWS [...] This prevents connection even if attackers discover application IP addresses. Use Verified Access Group sharing to maintain consistent policies that automatically extend to new accounts in OUs. Monitor performance under expected load conditions and authenticated traffic bursts, keeping in mind the 60 second HTTP idle timeout, to provide an optimal user experience while maintaining zero-trust access control. [...] so that there is no direct internet exposure. Verified Access Groups determine which applications users can access, with each group containing their access policies and associated with Verified Access endpoints of the applications or resources. Verified Access supports both HTTPS and non-HTTPS applications, so that you can secure web applications, APIs, databases, and legacy systems through a unified access control plane.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design secure access to AWS resources",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2026-01-26T00:00:00+00:00",
+   "word_count": 2024,
+   "rerank_score": 0.37862045,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "too_hard",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Use federated access and AWS IAM Identity Center"
+    ],
+    "reason": "AWS blog walkthrough deploying AWS Verified Access across a multi-account Organization with IAM Identity Center as the trust provider and RAM sharing to OUs. It touches Identity Center and Organizations, but its focus is Verified Access, Cedar policies and CloudFormation deployment steps, which is too specialised for a beginner and does not cover SCPs or IAM least privilege."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Networking & Content Delivery",
+    "Building Zero Trust Access Across Multi-Account AWS Environments",
+    "Customer architecture",
+    "Key architecture benefits",
+    "Setting up your environment",
+    "Solution deployment",
+    "Deploying the AVA Web Application in the HR Account",
+    "Deploying the AVA Web Application in the Data Science Workload 1 Account",
+    "Deploying the AVA Database endpoint in the Data Science Workload 2 Account",
+    "Solution testing",
+    "Test connectivity to database (non-HTTP AVA endpoint)",
+    "Test HR Web Application (HTTP AVA Endpoint)",
+    "Considerations",
+    "Conclusion"
+   ],
+   "excerpt": "Networking & Content Delivery Building Zero Trust Access Across Multi-Account AWS Environments Security teams managing multi-account Amazon Web Services (AWS) environments face significant operational challenges when implementing consistent access controls. Traditional approaches necessitate duplicating VPN infrastructure, managing separate bastion hosts in each account, and maintaining fragmented security policies across multiple applications. This operational overhead increases infrastructure costs and attack surfaces. This post walks you through implementing AWS Verified Access (AVA) in a centralized architecture while enforcing zero trust principles across your entire AWS organization. Verified Access secures application access by evaluating each request based on user identity and device health rather than network location. Unlike network-based solutions, Verified Access operates at the application layer so that you can define granular access policies using the Cedar policy language. When deployed in a shared services model, Verified Access significantly reduces your attack surface by eliminating broad network exposure and centralizing policy management across multiple AWS accounts. You deploy Verified Access in a dedicated networking account, share access groups across Organizational Units (OUs) using AWS Resource Access Manager (AWS RAM), and integrate with AWS IAM Identity Center for centralized identity management. Customer architecture Figure 1 shows how workload accounts host private applications, a dedicated networking account manages the centralized Verified Access instance, and the management account provides organizational governance through AWS IAM Identity Center and AWS RAM. Figure 1: Multi-account Verified Access architecture The three workload accounts show different application patterns across OUs. The Data Science OU contains two accounts: Data Science Workload"
+  },
+  {
+   "index": 15,
+   "url": "https://aws.amazon.com/iam",
+   "url_canonical": "https://aws.amazon.com/iam",
+   "title": "Access Management - AWS Identity and Access Management (IAM) - AWS",
+   "snippet": "Generate least-privilege policies, verify external and unused access to resources, and continually analyze to rightsize permissions.\n\n## Use cases\n\nCreate granular permissions based on user attributes\u2014such as department, job role, and team name\u2014by using attribute-based access control.\n\nLearn about attribute-based access control\n\nManage per-account identities with IAM or use IAM Identity Center to provide multi-account access and application assignments across AWS. [...] ## Benefits of IAM\n\nSet and manage guardrails with broad permissions, and move toward least privilege by using fine-grained access controls for your workloads.\n\nManage identities across single AWS accounts or centrally connect identities to multiple AWS accounts.\n\nGrant temporary security credentials for workloads that access your AWS resources using IAM and grant your workforce access with AWS IAM Identity Center. [...] Learn about centralizing identity and access management\n\nUse service control policies to establish permissions guardrails for IAM users and roles, and implement a data perimeter around your accounts in AWS Organizations.\n\nLearn about data perimeter guardrails\n\nStreamline permissions management and use cross-account findings as you set, verify, and refine policies on the journey toward least privilege.\n\nLearn about the least-privilege journey\n\n## Next steps\n\nDocumentation",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design secure access to AWS resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 226,
+   "rerank_score": 0.64128816,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "226 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "AWS Identity and Access Management",
+    "Why use IAM?",
+    "Benefits of IAM",
+    "Use cases",
+    "Did you find what you were looking for today?"
+   ],
+   "excerpt": "AWS Identity and Access Management Securely manage identities and access to AWS services and resources Why use IAM? Benefits of IAM - Set and manage guardrails with broad permissions, and move toward least privilege by using fine-grained access controls for your workloads. - Manage identities across single AWS accounts or centrally connect identities to multiple AWS accounts. - Grant temporary security credentials for workloads that access your AWS resources using IAM and grant your workforce access with AWS IAM Identity Center. - Generate least-privilege policies, verify external and unused access to resources, and continually analyze to rightsize permissions. Use cases Bring the user or workload identity from your trusted source into AWS to control access make access decisions and trace activity. Create granular permissions based on user attributes\u2014such as department, job role, and team name\u2014by using attribute-based access control. Manage per-account identities with IAM or use IAM Identity Center to provide multi-account access and application assignments across AWS. Use service control policies to establish permissions guardrails for IAM users and roles, and implement a data perimeter around your accounts in AWS Organizations. Streamline permissions management and use cross-account findings as you set, verify, and refine policies on the journey toward least privilege. Did you find what you were looking for today? Let us know so we can improve the quality of the content on our pages"
+  },
+  {
+   "index": 16,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
+   "title": "Security - AWS Well-Architected Framework",
+   "snippet": "## Identity and access management\n\nTo use AWS services, you grant people and applications access to resources in your accounts. As you run more workloads, you need dependable identity management and permissions so that the right identities have access to the right resources under the right conditions. The best practices in this area fall under two capabilities: managing the identities of people and machines, and managing what those identities are permitted to do.\n\n## Data protection [...] This area covers the layers that stand between unauthorized access and your running workload: the network it sits in, the compute it runs on, and the application code itself. Applying defense in depth across these layers, through trust boundaries, hardened and patched systems, and secure software practices, keeps a weakness in one layer from putting the whole workload at risk. These capabilities protect the workload from the outside in. Network and compute protection defend the environment the [...] The security pillar describes how to use cloud technologies to protect data, systems, and assets, and to improve your security posture. It covers the practices that keep the right people and machines accessing the right resources under the right conditions, that give you visibility into what is happening, that protect workloads and data throughout their lifecycle, and that prepare you to respond when something goes wrong. This guidance applies across the design, delivery, and maintenance of a",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design secure access to AWS resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 636,
+   "rerank_score": 0.30368066,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is AWS's own overview of the Well-Architected security pillar. Its identity and access management section only says that identities and permissions must be managed, without teaching IAM policies, least privilege, Organizations/SCPs or Identity Center. It is accurate background but too thin for these objectives."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.541; already 2 from docs.aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Security",
+    "Security governance and operations",
+    "Identity and access management",
+    "Data protection",
+    "Infrastructure and application protection",
+    "A layered approach"
+   ],
+   "excerpt": "Security The security pillar describes how to use cloud technologies to protect data, systems, and assets, and to improve your security posture. It covers the practices that keep the right people and machines accessing the right resources under the right conditions, that give you visibility into what is happening, that protect workloads and data throughout their lifecycle, and that prepare you to respond when something goes wrong. This guidance applies across the design, delivery, and maintenance of a workload, so that security is built in rather than added at the end. This pillar groups practices into four areas, each containing one or more capabilities that are made up of several individual best practices. Security governance and operations Security is an ongoing discipline of setting direction, watching what happens, and acting when something does. This area covers the capabilities that run continuously and across every workload: the governance and control objectives that guide each workload, the detection that turns raw activity into a signal you can act on, and the incident response that contains and recovers from events. These capabilities operate continuously and answer how an organization decides what secure means, how it knows whether that is being achieved, and how it responds when it is not. Identity and access management To use AWS services, you grant people and applications access to resources in your accounts. As you run more workloads, you need dependable identity management and permissions so that the right identities have access to the right resources under the"
+  },
+  {
+   "index": 17,
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html",
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html",
+   "title": "Access management for AWS resources - AWS Identity and Access Management",
+   "snippet": "AWS Identity and Access Management (IAM) is a web service that helps you securely control access to AWS\nresources. When a principal makes a request in\nAWS, the AWS enforcement code checks whether the principal is authenticated (signed in) and\nauthorized (has permissions). You manage access in AWS by creating policies and attaching them\nto IAM identities or AWS resources. Policies are JSON documents in AWS that, when attached [...] AWS checks each policy that applies to the context of the request. If a single policy\ndenies the request, AWS denies the entire request and stops evaluating policies. This is\ncalled an explicit deny. Because requests are denied by\ndefault, IAM authorizes your request only if every part of your request is\nallowed by the applicable policies. The evaluation logic for a request within a single account follows these rules: [...] By default, all requests are implicitly denied. (Alternatively, by default, the\nAWS account root user has full access.)\n\nAn explicit allow in an identity-based or resource-based policy overrides this\ndefault.\n\nIf a permissions boundary, AWS Organizations SCP, or session policy is present, it might override the\nallow with an implicit deny.\n\nAn explicit deny in any policy overrides any allows.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design secure access to AWS resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 447,
+   "rerank_score": 0.6180666,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply the principle of least privilege with IAM users, groups, roles and policies"
+    ],
+    "reason": "Official IAM doc page briefly explaining policies and policy evaluation logic (implicit/explicit deny, SCPs, boundaries, cross-account), relevant to least privilege. It is short and mostly links to other resources, so it is thin for self-study."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Access management for AWS resources",
+    "Access management resources"
+   ],
+   "excerpt": "Access management for AWS resources AWS Identity and Access Management (IAM) is a web service that helps you securely control access to AWS resources. When a principal makes a request in AWS, the AWS enforcement code checks whether the principal is authenticated (signed in) and authorized (has permissions). You manage access in AWS by creating policies and attaching them to IAM identities or AWS resources. Policies are JSON documents in AWS that, when attached to an identity or resource, define their permissions. For more information about policy types and uses, see Policies and permissions in AWS Identity and Access Management. For details about the rest of the authentication and authorization process, see How IAM works. During authorization, the AWS enforcement code uses values from the request context to check for matching policies and determine whether to allow or deny the request. AWS checks each policy that applies to the context of the request. If a single policy denies the request, AWS denies the entire request and stops evaluating policies. This is called an explicit deny. Because requests are denied by default, IAM authorizes your request only if every part of your request is allowed by the applicable policies. The evaluation logic for a request within a single account follows these rules: - By default, all requests are implicitly denied. (Alternatively, by default, the AWS account root user has full access.) - An explicit allow in an identity-based or resource-based policy overrides this default. - If a permissions boundary, AWS Organizations"
+  },
+  {
+   "index": 18,
+   "url": "https://aws.amazon.com/blogs/security/getting-started-follow-security-best-practices-as-you-configure-your-aws-resources",
+   "url_canonical": "https://aws.amazon.com/blogs/security/getting-started-follow-security-best-practices-as-you-configure-your-aws-resources",
+   "title": "Getting Started: Follow Security Best Practices as You Configure Your AWS Resources | AWS Security Blog",
+   "snippet": "You can allow programmatic access to your AWS resources from the command line or for use with AWS APIs. However, AWS recommends that you do not create or use the access keys associated with your root account for programmatic access. In fact, if you still have access keys, delete them. Instead, create an IAM user and grant that user only the permissions needed for the APIs you are planning to call. You can then use that IAM user to issue access keys. To learn more, see Managing Access Keys for [...] ### Set up AWS IAM users, groups, and roles for daily account access\n\nTo manage and control access and permissions to your AWS resources, use AWS Identity and Access Management (IAM) to create users, groups, and roles. When you create an IAM user, group, or role, it can access only the AWS resources to which you explicitly grant permissions, which is also known as least privilege.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design secure access to AWS resources",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2020-03-10T00:00:00+00:00",
+   "word_count": 902,
+   "rerank_score": 0.5183761,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "stale",
+    "detail": "published 2020-03-10 (from the page), max age 1460 days (medium)"
+   },
+   "reached": "rerank",
+   "outline": [
+    "AWS Security Blog",
+    "Getting Started: Follow Security Best Practices as You Configure Your AWS Resources",
+    "Best practices to help secure your AWS resources",
+    "Create a strong password for your AWS resources",
+    "Use a group email alias with your AWS account",
+    "Enable multi-factor authentication",
+    "Set up AWS IAM users, groups, and roles for daily account access",
+    "Delete your account\u2019s access keys",
+    "Enable CloudTrail in all AWS regions",
+    "Next steps"
+   ],
+   "excerpt": "AWS Security Blog Getting Started: Follow Security Best Practices as You Configure Your AWS Resources After you create your first AWS account, you might be tempted to start immediately addressing the issue that brought you to AWS. For example, you might set up your first website, spin up a virtual server, or create your first storage solution. However, AWS recommends that first, you follow some security best practices to help protect your AWS resources. In this blog post, I explain why you should follow AWS security best practices, and I link to additional resources so that you can learn more about each best practice. Best practices to help secure your AWS resources When you created an AWS account, you specified an email address and password you use to sign in to the AWS Management Console. When you sign in using these credentials, you are accessing the console by using your root account. Following security best practices can help prevent your root account from being compromised, which is an important safeguard because your root account has access to all services and resources in your account. Create a strong password for your AWS resources To help ensure that you protect your AWS resources, first set a strong password with a combination of letters, numbers, and special characters. For more information about password policies and strong passwords, see Setting an Account Password Policy for IAM Users. This also might be a good opportunity to use a third-party password management tool, which you can"
+  },
+  {
+   "index": 19,
+   "url": "https://aws.amazon.com/blogs/security/ease-of-use-and-secure-defaults-in-the-new-aws-experience",
+   "url_canonical": "https://aws.amazon.com/blogs/security/ease-of-use-and-secure-defaults-in-the-new-aws-experience",
+   "title": "Ease of use and secure defaults in the new AWS experience | AWS Security Blog",
+   "snippet": "A data perimeter that grows with you. This is another default that I really want people to notice. You start with a foundational data perimeter already in place, restricting access to your resources from principals outside your organization. It\u2019s a secure starting point rather than the complete, multi-dimensional data perimeter a larger organization would eventually build out. But the direction is that your security boundary should grow with you as you succeed on AWS, and here a brand-new [...] start working with others, each person signs in with their own Builder ID rather than sharing one set of credentials, so access is tied to a person, not passed around. It\u2019s the straightforward path rather than the hard one. In addition to that, you can register multi-factor authentication (MFA, an authenticator app or security key) that applies to whichever sign-in method you choose. This used to require deliberate setup. Now it\u2019s there from the start.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Design secure access to AWS resources",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": "2026-11-11T00:00:00+00:00",
+   "word_count": 1471,
+   "rerank_score": 0.18884735,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "An AWS blog post announcing secure defaults in the new AWS onboarding experience (Builder ID, MFA, a managed Organization, data perimeter, IAM Role Manager). It touches on Organizations and IAM roles only in passing and does not teach least privilege, SCPs or IAM Identity Center at exam depth."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: An AWS blog post announcing secure defaults in the new AWS onboarding experience (Builder ID, MFA, a managed Organization, data perimeter, IAM Role Manager). It touches on Organizations and IAM roles only in passing and does not teach least privilege, SCPs or IAM Identity Center at exam depth."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AWS Security Blog",
+    "Ease of use and secure defaults in the new AWS experience",
+    "What developers told us",
+    "The secure defaults behind the new experience",
+    "Why the foundation matters",
+    "Building for security and ease of use"
+   ],
+   "excerpt": "AWS Security Blog Ease of use and secure defaults in the new AWS experience Starting on Amazon Web Services (AWS) is now more straightforward and more secure by default than it\u2019s ever been. Over the past several months, we rolled out a new AWS experience that changes how you start building. It brings together a set of sensible, secure defaults, and taken one at a time, it\u2019s easy to miss the bigger picture of what we\u2019re building and why. When we first built how you get started on AWS, cloud was a new concept. It was a world where RSS and APIs were the exciting new thing. Twenty years later, we\u2019ve come a long way and learned a lot about how people start, build, and grow on AWS. So, before I get into the recent launches, let me state the vision plainly: Make AWS straightforward to start on without giving up the depth, the pricing, or the security that make it the right place to grow. You shouldn\u2019t have to choose between getting started quickly and staying secure. The rest of this post builds out this idea and highlights the defaults that make it real. What developers told us For years, developers have told us a version of the same thing. They knew AWS was where they wanted to grow, but they wanted to start fast, not plan for scale on day one. The same depth that lets AWS grow with you also meant more to set up on day"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+   "rank": 1,
+   "final_score": 0.9181,
+   "score_parts": {
+    "rerank": 0.2181,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/blogs/mt/protect-your-aws-resources-from-unauthorized-access-using-aws-organizations-integrations",
+   "url": "https://aws.amazon.com/blogs/mt/protect-your-aws-resources-from-unauthorized-access-using-aws-organizations-integrations",
+   "rank": 2,
+   "final_score": 0.7657,
+   "score_parts": {
+    "rerank": 0.1907,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html",
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html",
+   "rank": 3,
+   "final_score": 0.7104,
+   "score_parts": {
+    "rerank": 0.1854,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/blogs/networking-and-content-delivery/building-zero-trust-access-across-multi-account-aws-environments",
+   "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/building-zero-trust-access-across-multi-account-aws-environments",
+   "rank": 4,
+   "final_score": 0.4636,
+   "score_parts": {
+    "rerank": 0.1136,
+    "relevance": 0.15,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": -0.15
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 1 more resources (minimum 5)"
+ ],
+ "retrieval_errors": []
+}

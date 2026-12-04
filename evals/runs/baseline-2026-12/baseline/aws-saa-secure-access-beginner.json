@@ -1,0 +1,2171 @@
+{
+ "case": "aws-saa-secure-access-beginner",
+ "variant": "baseline",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "bc7e6dde-acaa-44e2-91a3-6d025bf1c78a",
+  "input": {
+   "certification_id": 1,
+   "certification_slug": "aws-saa-c03",
+   "certification_name": "AWS Certified Solutions Architect - Associate (SAA-C03)",
+   "exam_domain_id": 2,
+   "exam_domain_name": "Design secure access to AWS resources",
+   "learning_objectives": [
+    "Apply the principle of least privilege with IAM users, groups, roles and policies",
+    "Control access across multiple accounts with AWS Organizations and SCPs",
+    "Use federated access and AWS IAM Identity Center"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "completed",
+  "started_at": "2026-12-03T04:35:35.165338Z",
+  "finished_at": "2026-12-03T04:35:48.321126Z",
+  "queries": [
+   {
+    "text": "IAM least privilege principle users groups roles policies for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "AWS Organizations SCPs cross account access control for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "IAM Identity Center federated access setup configuration for beginners",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "IAM policy examples common mistakes overly permissive for beginners",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "IAM permissions comparison table users roles policies for beginners",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "AWS IAM Identity Center federation documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 50,
+   "after_rerank": 15,
+   "after_fetch": 14,
+   "after_extract": 14,
+   "after_near_dup": 14,
+   "after_judge": 14,
+   "selected": 8
+  },
+  "rejections": {
+   "https://builder.aws.com/content/3LuYRfIxw5AyRR3DQVJFwtTeSax/aws-identity-and-access-management-iam-a-beginner-friendly-guide-to-managing-cloud-security": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.611; already 2 from builder.aws.com"
+   },
+   "https://www.picussecurity.com/resource/blog/aws-cloud-security-best-practices-identity-and-access-management": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.571; set full at 8"
+   },
+   "https://www.wiz.io/academy/cloud-security/aws-iam-roles": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.552; set full at 8"
+   },
+   "https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/IAM": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 50, score 0.500"
+   },
+   "https://www.paloaltonetworks.com/cyberpedia/what-is-least-privilege-access": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 50, score 0.338"
+   },
+   "https://collin-smith.medium.com/the-least-privilege-access-journey-with-aws-iam-access-analyzer-2d1816ff24ee": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 50, score 0.490"
+   },
+   "https://support.kion.io/articles/1436043926-principle-of-least-privilege": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 50, score 0.347"
+   },
+   "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 50, score 0.484"
+   },
+   "https://digitalcloud.training/aws-organizations": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 50, score 0.508"
+   },
+   "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/organizations-security.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 50, score 0.461"
+   },
+   "https://medium.com/@davebhargavi507/%EF%B8%8F-multi-account-security-strategy-using-aws-organizations-scps-107b4ccb5e3f": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 50, score 0.505"
+   },
+   "https://sonraisecurity.com/blog/aws-service-control-policy-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 50, score 0.447"
+   },
+   "https://www.youtube.com/watch?v=5Rqdt1iAyT8": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://notes.kodekloud.com/docs/AWS-Certified-DevOps-Engineer-Professional/Domain-6-Security-and-Compliance/Demo-Setting-Up-SCPs-and-OUs-With-AWS-Organizations/page": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 50, score 0.473"
+   },
+   "https://www.youtube.com/watch?v=iSCuTJNeN6c": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.javierinthecloud.com/run-aws-cli-commands-with-iam-identity-center-federated-user-credentials": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 50, score 0.429"
+   },
+   "https://repost.aws/questions/QUpdoXo1isS9a-4jMAbBHvBg/using-iam-access-centre-and-federation-in-one-account": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.483; set full at 8"
+   },
+   "https://docs.aws.amazon.com/prescriptive-guidance/latest/quick-suite-access-approach/iam-identity-center-federation.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 50, score 0.302"
+   },
+   "https://static.global.sso.amazonaws.com/app-b1262cec5a6d8194/instructions/index.htm": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 50, score 0.353"
+   },
+   "https://medium.com/@kariarce2377/federating-aws-access-with-microsoft-entra-id-a-hands-on-lab-using-saml-2-0-and-scim-b6a89656e1ff": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 50, score 0.255"
+   },
+   "https://www.cloudquery.io/blog/aws-identity-center-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 50, score 0.481"
+   },
+   "https://learn.microsoft.com/en-us/entra/identity/saas-apps/aws-single-sign-on-tutorial": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 50, score 0.260"
+   },
+   "https://nhimg.org/top-10-aws-iam-mistakes-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 50, score 0.167"
+   },
+   "https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/IAM/iam-role-policy-too-permissive.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 50, score 0.137"
+   },
+   "https://www.cloudsecuritypartners.com/blog/aws-top-10-risks-issue-5-eliminate-overly-permissive-iam-policies": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 50, score 0.214"
+   },
+   "https://aws.plainenglish.io/aws-iam-tips-tricks-and-best-practices-you-need-to-know-85079b885017": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 50, score 0.239"
+   },
+   "https://medium.com/@repobaby/security-risks-of-aws-iam-roles-that-most-former-sysadmins-miss-3422da89f194": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 50, score 0.130"
+   },
+   "https://www.token.security/blog/iam-role-trust-policies-misconfigurations-hiding-in-plain-sight": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 50, score 0.127"
+   },
+   "https://cloudsecurityalliance.org/blog/2021/03/18/locking-down-the-security-of-aws-iam": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 50, score 0.406"
+   },
+   "https://builder.aws.com/content/3KpFso204ay1btchyL0HoSdbQw4/iam-least-privilege-in-practice-how-to-tighten-an-over-permissive-policy-step-by-step": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 50, score 0.217"
+   },
+   "https://medium.com/@sarangbelsare0005/aws-iam-explained-iam-user-vs-role-vs-group-vs-policy-a-simple-guide-5193c934afb8": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 50, score 0.371"
+   },
+   "https://delinea.com/what-is/aws-iam-user-vs-role": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 50, score 0.326"
+   },
+   "https://www.youtube.com/watch?v=PjKvwxTTSUk": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://awsfundamentals.com/blog/aws-iam-policies-a-practical-approach": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 50, score 0.493"
+   },
+   "https://www.aws-cert-roadmap-lab.com/en/comparisons/iam-user-vs-role-vs-policy": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 50, score 0.334"
+   },
+   "https://www.pluralsight.com/resources/blog/cloud/aws-iam-security-best-practices": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 50, score 0.447"
+   },
+   "https://www.reddit.com/r/aws/comments/10ckrpg/help_with_iam_user_and_role_guidelines": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 50, score 0.304"
+   },
+   "https://docs.aws.amazon.com/singlesignon/latest/userguide/other-idps.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 50, score 0.386"
+   },
+   "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.732; already 2 from docs.aws.amazon.com"
+   },
+   "https://aws.amazon.com/blogs/publicsector/enabling-saml-2-0-federation-iam-identity-center-aws-govcloud-us": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 50, score 0.246"
+   },
+   "https://aws.amazon.com/blogs/architecture/field-notes-integrating-active-directory-federation-service-with-aws-iam-identity-center": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 50, score 0.363"
+   },
+   "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 50, score 0.276"
+   },
+   "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 50, score 0.426"
+   },
+   "https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.698; already 2 from docs.aws.amazon.com"
+   }
+  },
+  "selected_urls": [
+   "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+   "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+   "https://aws.amazon.com/identity/federation",
+   "https://builder.aws.com/content/3F0DzoOH7GDjdn1oEeCvaFKFQfS/identity-federation-on-aws-workforce-sso-with-iam-identity-center",
+   "https://grasp.study/modules/8ebb1e9e-e9e7-4c3f-ba1b-89755a937e8b/lessons/3e6360d8-cc59-4a43-a768-f93d15bfd399",
+   "https://www.datadoghq.com/blog/iam-least-privilege",
+   "https://builder.aws.com/content/3LDhis9He7NhNKYKrbAm1uTinQy/aws-iam-explained-users-roles-policies-and-permissions",
+   "https://goteleport.com/learn/aws-organizations-tutorial"
+  ],
+  "unmet_constraints": [],
+  "llm_input_tokens": 62563,
+  "llm_output_tokens": 2642,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.21873080000000003,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://builder.aws.com/content/3LuYRfIxw5AyRR3DQVJFwtTeSax/aws-identity-and-access-management-iam-a-beginner-friendly-guide-to-managing-cloud-security",
+   "url_canonical": "https://builder.aws.com/content/3LuYRfIxw5AyRR3DQVJFwtTeSax/aws-identity-and-access-management-iam-a-beginner-friendly-guide-to-managing-cloud-security",
+   "title": "AWS Identity and Access Management (IAM): A Beginner-Friendly Guide to Managing Cloud Security | AWS Builder Center",
+   "snippet": "1. Create individual IAM Users for employees who need separate identities.\n\n<!--THE END-->\n\n1. Create IAM Groups based on team responsibilities.\n\n<!--THE END-->\n\n1. Assign suitable IAM Policies to each group.\n\n<!--THE END-->\n\n1. Create IAM Roles for applications and AWS services that need access to other resources.\n\n<!--THE END-->\n\n1. Apply least-privilege permissions to reduce unnecessary access.\n\nThis approach makes access management easier, more organized, and more secure. [...] Imagine a college:\n\n| IAM Component | College Example |\n---|\n| User | An individual student |\n| Group | A group of students from one department |\n| Role | Temporary authority assigned to someone for a specific responsibility |\n| Policy | Rules defining what that person is allowed to do |\n\nRemember:\n\n- Users represent individual identities.\n\n<!--THE END-->\n\n- Groups organize users.\n\n<!--THE END-->\n\n- Roles provide temporary access.\n\n<!--THE END-->\n\n- Policies define permissions. [...] Instead of assigning the same permissions to every employee individually, an administrator can create a group and attach permissions to it.\n\nExample:\n\nImagine an organization has five developers.\n\nInstead of giving each developer EC2 permissions separately, the administrator creates a group called Developers and adds all five users to it.\n\nThe administrator attaches an appropriate EC2 policy to the group.\n\nNow, the users in that group receive the permissions granted through the group.",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "IAM least privilege principle users groups roles policies for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-10T00:00:00+00:00",
+   "word_count": 2210,
+   "rerank_score": 0.5863576,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply the principle of least privilege with IAM users, groups, roles and policies"
+    ],
+    "reason": "A clear, accurate beginner guide to IAM users, groups, roles, policies (with a JSON policy example), authentication vs authorization, and least privilege. It does not cover Organizations/SCPs or Identity Center federation. The hands-on section appears to be a walkthrough rather than exercises for the learner."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.611; already 2 from builder.aws.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "AWS Identity and Access Management (IAM): A Beginner-Friendly Guide to Managing Cloud Security",
+    "AWS Identity and Access Management (IAM): A Beginner-Friendly Guide to Managing Cloud Security",
+    "Introduction",
+    "1. What is AWS IAM?",
+    "2. Why is AWS IAM Important?",
+    "3. Understanding the Four Main Components of IAM",
+    "A. IAM Users",
+    "B. IAM Groups",
+    "C. IAM Roles",
+    "D. IAM Policies",
+    "4. Difference Between IAM Users, Groups, Roles, and Policies",
+    "5. Authentication vs Authorization",
+    "Authentication \u2013 Who are you?",
+    "Authorization \u2013 What can you do?",
+    "6. Principle of Least Privilege",
+    "7. How IAM Works in a Real Organization",
+    "8. Practical Hands-on Learning: Creating an IAM Group and Managing Permissions",
+    "9. AWS IAM Security Best Practices",
+    "10. Key Takeaways",
+    "Conclusion"
+   ],
+   "excerpt": "AWS Identity and Access Management (IAM): A Beginner-Friendly Guide to Managing Cloud Security Discover AWS Identity and Access Management (IAM) through simple explanations, real-world examples, and practical learning. Understand how IAM Users, Groups, Roles, and Policies work together to manage access securely. Explore authentication, authorization, the Principle of Least Privilege, and essential security best practices for protecting AWS cloud resources. AWS Identity and Access Management (IAM): A Beginner-Friendly Guide to Managing Cloud Security Introduction When an organization uses cloud computing, multiple employees, developers, administrators, and applications may need access to different cloud resources. But should everyone have permission to access everything? Definitely not! Imagine an organization where one employee manages databases, another works with application servers, and another handles file storage. Giving everyone complete access to all resources could create serious security risks. This is where AWS Identity and Access Management (IAM) becomes important. Amazon Web Services (AWS) provides IAM to help organizations securely manage identities and control access to their cloud resources. It allows us to decide who can access AWS resources, what actions they can perform, and which resources they can access. In this article, we will understand AWS IAM from the basics, explore its major components, learn through real-world examples, and look at practical IAM implementation. 1. What is AWS IAM? AWS Identity and Access Management (IAM) is a security service that helps manage access to AWS resources. In simple words, IAM works like an access-control system in an organization. Just as an office provides different access"
+  },
+  {
+   "index": 1,
+   "url": "https://www.picussecurity.com/resource/blog/aws-cloud-security-best-practices-identity-and-access-management",
+   "url_canonical": "https://picussecurity.com/resource/blog/aws-cloud-security-best-practices-identity-and-access-management",
+   "title": "AWS Cloud Security Best Practices: Identity and Access Management",
+   "snippet": "Implementing the principle of least privilege ensures that users are granted only the permissions needed to perform their duties, reducing the risk of unauthorized access.\n\nIAM roles are not associated with specific users or groups but are intended to be assumed by AWS services, resources, or external entities to grant permissions securely. [...] It is best practice to create and use IAM users with appropriately scoped permissions for day-to-day operations and administration tasks. IAM users can be assigned specific roles and policies tailored to their responsibilities, limiting their access to only what is necessary and adhering to the principle of least privilege. This approach enhances security and access control within an AWS account while reducing the risk associated with the use of the root user account. [...] To address this challenge, organizations should implement the least privilege principle. The least privilege principle is a security best practice that states that users should only be granted the permissions they need to perform their job duties. This principle helps to reduce the risk of unauthorized access to data and resources.\n\n### Using roles, Groups, and Fine-Grained Permissions",
+   "domain": "picussecurity.com",
+   "source": "web_search",
+   "query": "IAM least privilege principle users groups roles policies for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-11-30T00:00:00+00:00",
+   "word_count": 1314,
+   "rerank_score": 0.61972505,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply the principle of least privilege with IAM users, groups, roles and policies"
+    ],
+    "reason": "A vendor blog that introduces IAM users, groups, roles and policies, least privilege, avoiding the root user, and MFA at a beginner level, but stays thin with no policy examples. It has an inaccuracy (it says IAM rotates access keys automatically, which it does not) and ends with a Picus product pitch. It does not cover Organizations/SCPs or Identity Center."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.571; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Identity and Access Management Best Practices in AWS Cloud",
+    "Implement the principle of least privilege (PoLP)",
+    "Using roles, Groups, and Fine-Grained Permissions",
+    "Avoid using root user",
+    "Require complex passwords and multi-factor authentication (MFA)",
+    "Picus Cloud Security Validation",
+    "Conclusion"
+   ],
+   "excerpt": "Cloud services have become an integral part of many IT infrastructures, and securing access to cloud services is central to safeguarding sensitive data and critical systems. As a major cloud service provider, Amazon Web Services uses its Identity and Access Management (IAM) service to provide the tools and mechanisms necessary to control who can access AWS resources and what actions they can perform. In the ever-growing cloud infrastructure, adhering to IAM best practices is not just a recommendation; it's a necessity. From protecting sensitive data to ensuring the principle of least privilege, IAM policies and configurations play a pivotal role in fortifying organizations' AWS environment against potential security breaches and unauthorized access. In this blog post, we continue our blog series on AWS cloud security best practices and explain the best practices for AWS Identity and Access Management (IAM) service. Validate Your Cloud Security Posture with The Picus Platform Identity and Access Management Best Practices in AWS Cloud Identity and Access Management (IAM) is a cornerstone of AWS security. Unlike traditional IT environments, users are only limited by their access rights to deploy or remove resources. IAM defines users' access rights to manage services, applications, databases, and other AWS assets. Moreover, IAM authenticates and authorizes users to access AWS resources. Identity and Access Management consists of the following components: - Users: Users represent individuals or entities (such as applications or services) that need access to AWS resources. Each user has a unique identity within the AWS account and can have"
+  },
+  {
+   "index": 2,
+   "url": "https://www.wiz.io/academy/cloud-security/aws-iam-roles",
+   "url_canonical": "https://wiz.io/academy/cloud-security/aws-iam-roles",
+   "title": "AWS IAM roles: A Security Review | Wiz",
+   "snippet": "Enforce Least Privilege: Always grant only the minimum permissions required for a specific task. Avoid using broad permissions and instead define granular access.\n Use Conditions in Policies: Strengthen your policies by adding conditions that restrict access based on factors like source IP address, time of day, or whether multi-factor authentication (MFA) was used. [...] Best practices involve enforcing the principle of least privilege, regularly auditing role permissions, and using automated tools to monitor for risks. [...] IAM Policy: A document that defines permissions. It is not an identity itself but is attached to users, groups, or roles to grant them access to AWS resources. A role must have both a permissions policy and a trust policy to function.",
+   "domain": "wiz.io",
+   "source": "web_search",
+   "query": "IAM least privilege principle users groups roles policies for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-07-14T00:00:00+00:00",
+   "word_count": 1201,
+   "rerank_score": 0.5553635,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply the principle of least privilege with IAM users, groups, roles and policies"
+    ],
+    "reason": "Clearly explains IAM roles, trust vs permissions policies, STS temporary credentials, roles vs users and policies, and least-privilege practices, with brief mentions of Identity Center and federation. It is fairly thin, has no policy examples, and carries noticeable Wiz marketing and customer-story padding."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.552; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "AWS IAM roles are secure identities with specific permissions, designed to be assumed by trusted entities like applications or services. Unlike IAM users, roles use temporary credentials that expire, significantly reducing the risk associated with long-term access keys. Common security risks include overly permissive roles, misconfigured trust policies allowing unauthorized access, and privilege escalation paths. Best practices involve enforcing the principle of least privilege, regularly auditing role permissions, and using automated tools to monitor for risks. What are AWS IAM roles? An AWS Identity and Access Management (IAM) role is a security identity you can create in your account that has specific permissions. It is not uniquely associated with one person or application. Instead, it is intended to be assumable by trusted entities that need it, such as IAM users, applications, or AWS services like Amazon EC2. When an entity assumes a role, it abandons its own permissions and gains the temporary security credentials assigned to that role for the session - a capability that Blackstone's security team leveraged for secure cross-account access in their complex cloud environment. This mechanism is a core component of AWS security, as it allows you to grant access to your resources without sharing long-term credentials. AWS Security Best Practices [Cheat Sheet] This cheat sheet goes beyond the essential AWS security best practices and offers actionable step-by-step implementations, relevant code snippets, and industry- leading recommendations to fortify your AWS security posture. How AWS IAM Roles Work An IAM role functions based on two attached policies:"
+  },
+  {
+   "index": 3,
+   "url": "https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/IAM",
+   "url_canonical": "https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/IAM",
+   "title": "AWS IAM Best Practices | TrendAI\u2122 - Trend Micro",
+   "snippet": "Ensure that the access policies attached to your IAM roles adhere to the principle of least privilege. IAM policies are attached to groups instead of users as",
+   "domain": "trendmicro.com",
+   "source": "web_search",
+   "query": "IAM least privilege principle users groups roles policies for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5482629,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 404"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://www.datadoghq.com/blog/iam-least-privilege",
+   "url_canonical": "https://datadoghq.com/blog/iam-least-privilege",
+   "title": "Best practices for creating least-privilege AWS IAM policies | Datadog",
+   "snippet": "- Identity-based policies are attached to IAM identities (i.e., specific users, groups, or roles) and specify what actions those identities are allowed to execute on AWS resources (e.g., SNS topics).\n- Resource-based policies are attached to AWS resources and specify the actions that particular identities\u2014known as principals\u2014are allowed to perform on those resources. Not all AWS services support resource-based policies; see the documentation for details. [...] An inline policy is attached directly to a specific identity (e.g., IAM user, group, or role), enabling you to specify permissions that apply only to that identity. Any changes you make to an inline policy affect only the associated identity and have no broader impact, giving you a granular tool for assigning permissions. [...] IAM policies define the permissions that govern how IAM entities\u2014users or roles\u2014may access AWS resources. For example, when an IAM role accesses an S3 bucket, AWS evaluates the IAM policies that have been applied to the role and to the S3 bucket, and allows or denies the request based on the permissions defined in those policies. There are several types of IAM policies, and in this post, we\u2019ll show you how you can use the following types to manage access to your AWS resources in a secure and",
+   "domain": "datadoghq.com",
+   "source": "web_search",
+   "query": "IAM least privilege principle users groups roles policies for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2024-11-15T00:00:00+00:00",
+   "word_count": 3354,
+   "rerank_score": 0.564027,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply the principle of least privilege with IAM users, groups, roles and policies"
+    ],
+    "reason": "A Datadog blog article that clearly explains IAM policy elements, evaluation logic (implicit and explicit deny), SCPs as permission limits, cross-account access and validation tools, all focused on least privilege. It touches SCPs only briefly, has no section on federation or Identity Center, and includes some vendor promotion near the end (posture management)."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Best practices for defining AWS IAM policies",
+    "Key elements in IAM policies",
+    "Sid",
+    "Effect",
+    "Action/NotAction",
+    "Resource/NotResource",
+    "Condition",
+    "Principal/NotPrincipal",
+    "AWS IAM policy evaluation logic: Key points to keep in mind",
+    "Deny by default",
+    "Explicit Deny prevails",
+    "Effective permissions",
+    "Not all policies grant permissions",
+    "IAM policies for cross-account access",
+    "Creating, testing, and validating AWS IAM policies",
+    "AWS Policy Generator",
+    "AWS IAM policy simulator",
+    "AWS IAM Access Analyzer",
+    "iamlive",
+    "Managing AWS IAM policies at scale",
+    "Wildcards",
+    "Attribute-based access control (ABAC)",
+    "Inline policies",
+    "Managed policies",
+    "Using a posture management solution",
+    "Improving your approach to AWS IAM"
+   ],
+   "excerpt": "Christine Le David M. Lentz AWS Identity and Access Management (IAM) enables organizations to set up permissions policies for users and workloads that need access to cloud services and resources. But as your cloud environment scales, it can be challenging to create and audit IAM policies that work effectively without compromising security. To properly secure your cloud environment, you need to avoid policies that are overly permissive\u2014which can lead to gaps in your security\u2014and overly restrictive, which can hinder engineers with AccessDenied errors. Ideally, IAM policies should grant least-privilege permissions (i.e., the minimum level of access required to complete necessary tasks) without blocking workflows. In this post, we\u2019ll look at the key elements of AWS IAM policies, explore several examples, and share strategies for granting permissions effectively and securely across your organization. Best practices for defining AWS IAM policies IAM policies define the permissions that govern how IAM entities\u2014users or roles\u2014may access AWS resources. For example, when an IAM role accesses an S3 bucket, AWS evaluates the IAM policies that have been applied to the role and to the S3 bucket, and allows or denies the request based on the permissions defined in those policies. There are several types of IAM policies, and in this post, we\u2019ll show you how you can use the following types to manage access to your AWS resources in a secure and scalable way: - Identity-based policies are attached to IAM identities (i.e., specific users, groups, or roles) and specify what actions those identities are"
+  },
+  {
+   "index": 5,
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+   "title": "Security best practices in IAM - AWS Identity and Access Management",
+   "snippet": "When you set permissions with IAM policies, grant only the permissions required to perform a task. You do this by defining the actions that can be taken on specific resources under specific conditions, also known as least-privilege permissions. You might start with broad permissions while you explore the permissions that are required for your workload or use case. As your use case matures, you can work to reduce the permissions that you grant to work toward least privilege. For more information [...] To get started granting permissions to your users and workloads, use the AWS managed policies that grant permissions for many common use cases. They are available in your AWS account. Keep in mind that AWS managed policies might not grant least-privilege permissions for your specific use cases because they are available for use by all AWS customers. As a result, we recommend that you reduce permissions further by defining customer managed policies that are specific to your use cases. For more [...] You might have IAM users, roles, permissions, policies, or credentials that you no longer need in your AWS account. IAM provides last accessed information to help you identify the users, roles, permissions, policies, and credentials that you no longer need so that you can remove them. This helps you reduce the number of users, roles, permissions, policies, and credentials that you have to monitor. You can also use this information to refine your IAM policies to better adhere to least-privilege",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "IAM least privilege principle users groups roles policies for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.50022036,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 50, score 0.500"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://www.paloaltonetworks.com/cyberpedia/what-is-least-privilege-access",
+   "url_canonical": "https://paloaltonetworks.com/cyberpedia/what-is-least-privilege-access",
+   "title": "What Is Least Privilege Access? - Palo Alto Networks",
+   "snippet": "Search\n\nA basic best practice when configuring roles and permissions for any software environment is to apply least privilege access. By restricting access rights to the minimum required for each user or group to do their job, least privilege access helps to minimize security risks.\n\nLeast privilege access is when you only give a user or group the minimum level of permissions needed to perform a given task. [...] In other words, when you adhere to the principle of least privilege, you focus on ensuring that no user or group has access rights or permissions that exceed the minimum required to perform their role within the organization.\n\nLeast privilege access is sometimes also referred to as minimum privilege access or least authority access.\n\nThe main benefit of least privilege is that it restricts the potential damage caused by a security breach. [...] The main challenge associated with setting up and managing least privilege access is determining which access rights each user or group actually needs, then creating policies that enforce those rights. You must also ensure that least privilege remains in place as the access needs of users and groups change and policies are updated.",
+   "domain": "paloaltonetworks.com",
+   "source": "web_search",
+   "query": "IAM least privilege principle users groups roles policies for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33816507,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 50, score 0.338"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://collin-smith.medium.com/the-least-privilege-access-journey-with-aws-iam-access-analyzer-2d1816ff24ee",
+   "url_canonical": "https://collin-smith.medium.com/the-least-privilege-access-journey-with-aws-iam-access-analyzer-2d1816ff24ee",
+   "title": "Medium",
+   "snippet": "We will look at some of the key concepts in AWS IAM such as users, roles, permissions and policies\n\nIAM Users\n\nAn IAM user is an entity that you create in your AWS Account. This represents the human user or workload that uses the IAM user to interact with AWS resources\n\nIAM User Groups\n\nAn IAM user group is a collection of IAM users. This allows you to specify permissions for multiple users, which make it easier to manage the permissions for those users.\n\nIAM Roles [...] You can see this code in the following file iamroles.tf\n\nLooking at them, there can be further restrictions by limiting the Resources in the different permissions. Identity Management will vary from environment to environment.\n\nPutting these concepts together\n\nIAM Groups contain IAM Roles\n\nIAM Policies contain IAM Permissions\n\nIAM Permissions can be Allow or Deny [...] Conclusion\n\nThis article presented the key concepts of AWS IAM Roles, Groups, Policies and permissions and how to look at the achieving Least Privilege Access. The AWS Access Analyzer is a great tool to help achieve this by generating excellent recommendations tailored to your environment.\n\nTo reach out for any of your digital transformation needs please contact Bounteous at \n\nConclusion",
+   "domain": "collin-smith.medium.com",
+   "source": "web_search",
+   "query": "IAM least privilege principle users groups roles policies for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.48982134,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 50, score 0.490"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://grasp.study/modules/8ebb1e9e-e9e7-4c3f-ba1b-89755a937e8b/lessons/3e6360d8-cc59-4a43-a768-f93d15bfd399",
+   "url_canonical": "https://grasp.study/modules/8ebb1e9e-e9e7-4c3f-ba1b-89755a937e8b/lessons/3e6360d8-cc59-4a43-a768-f93d15bfd399",
+   "title": "IAM: Least Privilege Access Control | Grasp - grasp.study",
+   "snippet": "Implement IAM users, groups, roles, and policies following the principle of least privilege.",
+   "domain": "grasp.study",
+   "source": "web_search",
+   "query": "IAM least privilege principle users groups roles policies for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 2084,
+   "rerank_score": 0.63939893,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply the principle of least privilege with IAM users, groups, roles and policies"
+    ],
+    "reason": "A lesson on IAM users, groups, roles and policies, least privilege and policy evaluation logic, with clear explanations and embedded videos. It mentions SCPs and IAM Identity Center only in passing. It is framed around FAANG interviews rather than the exam and has no practice tasks of its own."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "The Core Components of IAM",
+    "Principals: Users, Groups, and Roles",
+    "IAM Users and Groups",
+    "IAM Roles: The Modern Standard",
+    "IAM Policies and the Principle of Least Privilege",
+    "How AWS Evaluates Policies",
+    "Achieving Least Privilege: A Practical Workflow",
+    "Conclusion"
+   ],
+   "excerpt": "In our previous lesson, we explored the physical \"where\" of AWS\u2014its global network of Regions, Availability Zones, and Edge Locations. Now, we turn our attention to the critical question of \"who\" can do \"what\" within that infrastructure. This brings us to AWS Identity and Access Management (IAM), the service that forms the security backbone of your entire cloud environment. For your goal of joining a top-tier company like a FAANG, mastering IAM is non-negotiable. These organizations operate at a scale where security cannot be an afterthought; it must be ingrained in every action. Understanding how to grant permissions securely and apply the principle of least privilege is a fundamental skill that interviewers will probe for deeply. This lesson will equip you with that foundational knowledge, focusing on implementing IAM users, groups, roles, and policies. The Core Components of IAM IAM allows you to manage access to AWS services and resources securely. At its core, it revolves around a few key components: principals, who are the actors; policies, which define their permissions; and a structure for organizing them. - Principals (The \"Who\"): An entity that can make a request for an action or operation on an AWS resource. The main types are: - IAM Users: An identity you create in AWS for a person or application. They have long-term credentials (a password for console access and access keys for programmatic access). - IAM Roles: An identity with specific permissions that doesn't have its own long-term credentials. Roles are meant to be"
+  },
+  {
+   "index": 9,
+   "url": "https://support.kion.io/articles/1436043926-principle-of-least-privilege",
+   "url_canonical": "https://support.kion.io/articles/1436043926-principle-of-least-privilege",
+   "title": "Principle of Least Privilege - Kion Support",
+   "snippet": "It's a best practice to only provide users with enough access to perform their job. This is called the principle of least privilege (PoLP). For",
+   "domain": "support.kion.io",
+   "source": "web_search",
+   "query": "IAM least privilege principle users groups roles policies for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34700638,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 50, score 0.347"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+   "url_canonical": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+   "title": "Service control policies (SCPs) - AWS Organizations",
+   "snippet": "SCPs affect only IAM users and\nroles that are managed by accounts that are part\nof the organization. SCPs don't affect resource-based policies directly. They\nalso don't affect users or roles from accounts outside the organization. For\nexample, consider an Amazon S3 bucket that's owned by account A in an organization.\nThe bucket policy (a resource-based policy) grants access to users from account\nB outside the organization. Account A has an SCP attached. That SCP doesn't [...] An SCP restricts permissions for IAM users and roles in member accounts,\nincluding the member account's root user. Any account has only those permissions\npermitted by every parent above it. If a permission is blocked at\nany level above the account, either implicitly (by not being included in an\n`Allow` policy statement) or explicitly (by being included in a\n`Deny` policy statement), a user or role in the affected account\ncan't use that permission, even if the account administrator attaches the [...] AWS strongly recommends that you don't attach SCPs to the root of your organization\nwithout thoroughly testing the impact that the policy has on accounts. Instead, create\nan OU that you can move your accounts into one at a time, or at least in small numbers,\nto ensure that you don't inadvertently lock users out of key services. One way to\ndetermine whether a service is used by an account is to examine the service last accessed data",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Organizations SCPs cross account access control for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.48352703,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 50, score 0.484"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://digitalcloud.training/aws-organizations",
+   "url_canonical": "https://digitalcloud.training/aws-organizations",
+   "title": "AWS Organizations | AWS Cheat Sheet",
+   "snippet": "SCPs affect only IAM users and roles that are managed by accounts that are part of the organization. SCPs don\u2019t affect resource-based policies directly. They also don\u2019t affect users or roles from accounts outside the organization.\n An SCP restricts permissions for IAM users and roles in member accounts, including the member account\u2019s root user.\n Any account has only those permissions permitted by every parent above it. [...] If a permission is blocked at any level above the account, either implicitly (by not being included in an Allow policy statement) or explicitly (by being included in a Deny policy statement), a user or role in the affected account can\u2019t use that permission, even if the account administrator attaches the AdministratorAccess IAM policy with \\/\\ permissions to the user.\n SCPs affect only member accounts in the organization. They have no effect on users or roles in the management account. [...] SCPs aren\u2019t available if your organization has enabled only the consolidated billing features.\n\nSCPs alone are not sufficient to granting permissions to the accounts in your organization.\n\nNo permissions are granted by an SCP. An SCP defines a guardrail, or sets limits, on the actions that the account\u2019s administrator can delegate to the IAM users and roles in the affected accounts.",
+   "domain": "digitalcloud.training",
+   "source": "web_search",
+   "query": "AWS Organizations SCPs cross account access control for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5081298,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 50, score 0.508"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/organizations-security.html",
+   "url_canonical": "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/organizations-security.html",
+   "title": "Using AWS Organizations for security - AWS Prescriptive Guidance",
+   "snippet": "With AWS Organizations, you can use SCPs and RCPs to apply permission guardrails at the AWS organization, OU, or account level. SCPs are guardrails that apply to principals within an organization's account, with the exception of the management account (which is one reason not to run workloads in this account). When you attach an SCP to an OU, the SCP is inherited by the child OUs and accounts under that OU. SCPs do not grant any permissions. Instead, they specify the maximum permissions [...] Alternatively, to use SCPs as an allow list, you must replace the AWS managed `FullAWSAccess` SCP with an SCP that explicitly permits only those services and actions that you want to allow. For a permission to be enabled for a specified account, every SCP (from the root through each OU in the direct path to the account and even attached to the account itself) must allow that permission. This model is more restrictive in nature and might be a fit for highly regulated and sensitive workloads. [...] are evaluated, the role of SCPs, and how access is ultimately granted or denied, see Policy evaluation logic in the IAM documentation. Some common use cases for SCPs include denying member accounts from leaving the organization,only allow usage of approved AWS Regions, and preventing anyone in the organization from changing the Amazon Bedrock data retention mode to anything other than none.",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Organizations SCPs cross account access control for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46147847,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 50, score 0.461"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://medium.com/@davebhargavi507/%EF%B8%8F-multi-account-security-strategy-using-aws-organizations-scps-107b4ccb5e3f",
+   "url_canonical": "https://medium.com/@davebhargavi507/%EF%B8%8F-multi-account-security-strategy-using-aws-organizations-scps-107b4ccb5e3f",
+   "title": "Medium",
+   "snippet": "\u2705 Start with \u201cAllow All\u201d and Deny Gradually  \nTest your SCPs in lower environments before enforcing across OUs.\n\n\u2705 Use Named Profiles in CLI for Each Account  \nMakes cross-account operations safer and traceable.\n\n\u2705 Combine SCPs with IAM Boundaries  \nSCPs control maximum permissions, IAM controls granted permissions.\n\n\u2705 Version Control SCPs  \nStore SCP JSONs in Git for audit and rollback.\n\n\u2705 Monitor SCP Impacts  \nUse CloudTrail to track denied actions and adjust accordingly.\n\n## \ud83e\udded Conclusion [...] ## \ud83e\udde9 Practical Implementation: Step-by-Step\n\nLet\u2019s see how to set this up practically.\n\n## Step 1: Create an AWS Organization\n\n- Go to the AWS Organizations console\n- Choose Create Organization\n- Select all features (so you can use SCPs)\n- Invite or create new member accounts\n\n## Step 2: Design OUs\n\nOrganize accounts by purpose:\n\n- `OU=Security`\n- `OU=SharedServices`\n- `OU=Production`\n- `OU=Development`\n\n## Step 3: Enable SCPs\n\nBy default, SCPs are not active. Enable them in the Root settings. [...] ## Step 4: Create and Attach SCPs\n\nCreate policies for specific use cases:\n\n- Baseline SCP: Restrict dangerous actions across all accounts\n- Billing SCP: Deny access to billing info except the finance team\n- Region Restriction SCP: Allow use of only specific AWS regions\n- Security SCP: Ensure CloudTrail, Config, and GuardDuty remain enabled\n\nExample: Deny Access to Non-Approved Regions",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "AWS Organizations SCPs cross account access control for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5054935,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 50, score 0.505"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://goteleport.com/learn/aws-organizations-tutorial",
+   "url_canonical": "https://goteleport.com/learn/aws-organizations-tutorial",
+   "title": "AWS Organizations Tutorial: Mastering Multi-Account Management",
+   "snippet": "Using AWS Organizations, you can create and apply Service Control Policies (SCPs) to OUs or individual AWS accounts. SCPs act as guardrails, defining the maximum permissible actions within an AWS account or OU, preventing actions that violate organizational security standards. For example, you can create an SCP that prevents IAM users from creating specific AWS resources or restricts access to certain AWS regions. This centralized control ensures a consistent security posture across your cloud [...] A practical example of leveraging AWS Organizations is a company with multiple development teams. Each team can have its own member account within an OU, allowing them autonomy and isolated resources. The management account can then apply SCPs to prevent teams from accessing production data or deploying resources in unauthorized regions, maintaining a secure and compliant environment. This setup allows teams to move quickly while staying within defined organizational boundaries. Sharing [...] A common pitfall is granting excessive permissions to the management account's root user. Restrict root user access and instead create IAM users with least privilege access for day-to-day operations. Another pitfall is neglecting to regularly review and update SCPs. SCPs define the guardrails for your AWS environment, and outdated or overly permissive SCPs can introduce security vulnerabilities. Regularly review your SCPs and ensure they align with your evolving security and compliance",
+   "domain": "goteleport.com",
+   "source": "web_search",
+   "query": "AWS Organizations SCPs cross account access control for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2025-05-22T00:00:00+00:00",
+   "word_count": 2526,
+   "rerank_score": 0.56517935,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Control access across multiple accounts with AWS Organizations and SCPs"
+    ],
+    "reason": "Covers AWS Organizations, OUs, SCPs as guardrails limiting IAM permissions, consolidated billing and Control Tower at a beginner-friendly level. It is padded and repetitive, has no concrete SCP examples or exercises, includes vendor promotion, and has an inaccurate aside that IAM Identity Center holds IAM users and root users."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS Organizations Tutorial: Mastering Multi-Account Management",
+    "Article Contents",
+    "Taming the Multi-Account Jungle: Your AWS Organizations Tutorial",
+    "Why Wrestle with Multiple AWS Accounts?",
+    "Enter AWS Organizations: Your Multi-Account Management Service",
+    "Creating and Grouping AWS Accounts: Building Your Organizational Structure",
+    "Controlling Your AWS Cloud with Service Control Policies (SCPs)",
+    "Streamlining Billing and Cost Optimization",
+    "Elevating Your Multi-Account Game with AWS Control Tower",
+    "AWS Organizations and IAM: A Powerful Duo for Access Management",
+    "Common Use Cases and Tutorials: From Theory to Practice",
+    "Next Steps on Your AWS Organizations Journey",
+    "Best Practices and Pitfalls of AWS Organizations",
+    "Future Trends and Conclusion",
+    "Related Resources",
+    "Additional Documentation",
+    "Related Tools & Utilities",
+    "Frequently Asked Questions"
+   ],
+   "excerpt": "AWS Organizations Tutorial: Mastering Multi-Account Management This tutorial provides a comprehensive guide to AWS Organizations, explaining how to manage multiple accounts, implement service control policies, and optimize billing. Learn best practices and common pitfalls to effectively govern your AWS cloud environment. Article Contents Taming the Multi-Account Jungle: Your AWS Organizations Tutorial Managing multiple AWS accounts can feel like navigating a dense jungle. Thankfully, AWS Organizations provides the machete you need to carve a clear path through the complexity. This service empowers you to centrally create, configure, and manage multiple AWS accounts, streamlining your cloud environment and optimizing security. This tutorial will guide you through the essentials of using AWS Organizations. Why Wrestle with Multiple AWS Accounts? In the sprawling world of cloud computing, many organizations find themselves juggling multiple AWS accounts. This isn't just digital hoarding; there are sound reasons for this practice. Different accounts can represent distinct workloads, such as separating development and production environments, or reflect various departments within a larger organization. This account environment separation enhances security by isolating resources and limiting the blast radius of potential breaches. Multiple AWS accounts also enable easier compliance with industry certifications and regulations by allowing tailored security configurations for different account environments. Enter AWS Organizations: Your Multi-Account Management Service AWS Organizations offers a consolidated platform for governing your multiple AWS accounts, providing a single pane of glass in the AWS Organizations console to view and manage all your AWS accounts. But what exactly can you do using AWS Organizations? This"
+  },
+  {
+   "index": 15,
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+   "title": "Policies and permissions in AWS Identity and Access Management - AWS Identity and Access Management",
+   "snippet": "If you enable all features in an organization, then you can apply service control policies (SCPs) to any or all of your accounts. SCPs are JSON policies that specify the maximum permissions for IAM users and IAM roles within accounts of an organization or organizational unit (OU). The SCP limits permissions for principals in member accounts, including each AWS account root user. An explicit deny in any of these policies overrides an allow in other policies. [...] - AWS Organizations SCPs \u2013 Use an AWS Organizations service control policy (SCP) to define the maximum permissions for IAM users and IAM roles within accounts in your organization or organizational unit (OU). SCPs limit permissions that identity-based policies or resource-based policies grant to IAM users or IAM roles within the account. SCPs do not grant permissions. [...] To enable cross-account access, you can specify an entire account or IAM entities in another account as the principal in a resource-based policy. Adding a cross-account principal to a resource-based policy is only half of establishing the trust relationship. When the principal and the resource are in separate AWS accounts, you must also use an identity-based policy to grant the principal access to the resource. However, if a resource-based policy grants access to a principal in the same",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Organizations SCPs cross account access control for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 4756,
+   "rerank_score": 0.57723385,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply the principle of least privilege with IAM users, groups, roles and policies",
+     "Control access across multiple accounts with AWS Organizations and SCPs"
+    ],
+    "reason": "Official IAM User Guide page explaining all policy types (identity-based, resource-based, permissions boundaries, SCPs, session policies), JSON policy structure and a 'Grant least privilege' section. Federation and Identity Center are only touched on in passing. It is accurate and well structured, though dense in places for a beginner."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Policies and permissions in AWS Identity and Access Management",
+    "Policy types",
+    "Identity-based policies",
+    "Resource-based policies",
+    "VPC endpoint policies",
+    "IAM permissions boundaries",
+    "AWS Organizations service control policies (SCPs)",
+    "AWS Organizations resource control policies (RCPs)",
+    "Access control lists (ACLs)",
+    "AWS Resource Access Manager (AWS RAM) resource shares",
+    "Session policies",
+    "Scope down policies",
+    "Session policies vs Scope down policies",
+    "Policies and the root user",
+    "Overview of JSON policies",
+    "JSON policy document structure",
+    "Multiple statements and multiple policies",
+    "Examples of JSON policy syntax",
+    "Grant least privilege"
+   ],
+   "excerpt": "Policies and permissions in AWS Identity and Access Management Manage access in AWS by creating policies and attaching them to IAM identities (users, groups of users, or roles) or AWS resources. A policy is an object in AWS that, when associated with an identity or resource, defines their permissions. AWS evaluates these policies when an IAM principal (user or role) makes a request. Permissions in the policies determine whether the request is allowed or denied. Most policies are stored in AWS as JSON documents. AWS supports ten types of policies: identity-based policies, resource-based policies, VPC endpoint policies, permissions boundaries, AWS Organizations service control policies (SCPs), AWS Organizations resource control policies (RCPs), access control lists (ACLs), AWS Resource Access Manager (AWS RAM) resource shares, session policies, and scope down policies. IAM policies define permissions for an action regardless of the method that you use to perform the operation. For example, if a policy allows the GetUser action, then a user with that policy can get user information from the AWS Management Console, the AWS CLI, or the AWS API. When you create an IAM user, you can choose to allow console or programmatic access. If console access is allowed, the IAM user can sign in to the console using their sign-in credentials. If programmatic access is allowed, the user can use access keys to work with the CLI or API. Policy types The following policy types, listed in order from most frequently used to less frequently used, are available for use"
+  },
+  {
+   "index": 16,
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+   "title": "Security best practices in IAM - AWS Identity and Access Management",
+   "snippet": "As you scale your workloads, separate them by using multiple accounts that are managed with AWS Organizations. We recommend that you use AWS Organizations service control policies (SCPs) to establish permissions guardrails to control access for all principals (IAM roles and users) across your accounts. We recommend that you use AWS Organizations resource control policies (RCPs) to establish permissions guardrails to control access for AWS resources across your organization. SCPs and RCPs are [...] However, SCPs and RCPs alone are insufficient to grant permissions to principals and resources in your organization. No permissions are granted by SCPs and RCPs. To grant permissions, you must attach identity-based or resource-based policies to IAM users, IAM roles, or the resources in your accounts. For more information, see SRA building blocks \u2014 AWS Organizations, accounts, and guardrails.\n\n## Use permissions boundaries to delegate permissions management within an account [...] Before you grant permissions for public or cross-account access in AWS, we recommend that you verify if such access is required. You can use IAM Access Analyzer to help you preview and analyze public and cross-account access for supported resource types. You do this by reviewing the findings that IAM Access Analyzer generates. These findings help you verify that your resource access controls grant the access that you expect. Additionally, as you update public and cross-account permissions, you",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Organizations SCPs cross account access control for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html (query 'IAM least privilege principle users groups roles policies for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://sonraisecurity.com/blog/aws-service-control-policy-guide",
+   "url_canonical": "https://sonraisecurity.com/blog/aws-service-control-policy-guide",
+   "title": "AWS Service Control Policies (SCPs): Complete 2026 Guide & Examples",
+   "snippet": "|  |  |  |\n --- \n| SCP (Service Control Policy) | IAM Policy | RCP (Resource Control Policy) |\n| Scope | Organization or OU level | User, group, or role inside a single account | Organization or OU level |\n| What it controls | Maximum permissions for principals (users, roles, root) across accounts | Grants permissions to identities or resources inside an account | Maximum permissions for resources across accounts (e.g. who can access an S3 bucket, KMS key, or SQS queue) | [...] SCPs and RCPs are both org-level guardrails, but they govern different things. SCPs set the maximum permissions for principals, meaning users, roles, and root users across the accounts in your organization. RCPs set the maximum permissions on the resource side, meaning who can access a given resource (like an S3 bucket, KMS key, or SQS queue) regardless of what that resource\u2019s own policy allows. Neither grants permissions on its own. In practice you use SCPs to control what your identities can [...] Keep a break-glass IAM role in the management account: SCPs apply to every account in your org except the management account itself, which means a misconfigured SCP can lock your team out of member accounts. A pre-provisioned, tightly scoped break-glass role in the management account (with strong MFA and alerting on use) gives you a way to recover without an AWS support ticket.",
+   "domain": "sonraisecurity.com",
+   "source": "web_search",
+   "query": "AWS Organizations SCPs cross account access control for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.44666424,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 50, score 0.447"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://www.youtube.com/watch?v=5Rqdt1iAyT8",
+   "url_canonical": "https://youtube.com/watch?v=5Rqdt1iAyT8",
+   "title": "AWS Organizations Service Control Policies",
+   "snippet": "# AWS Organizations Service Control Policies\n\nAWS Organizations Service control policies (SCPs) are a type of organization policy that you can use to manage permissions in your organization. SCPs offer central control over the maximum available permissions for all accounts in your organization. SCPs help you to ensure your accounts stay within your organization\u2019s access control guidelines. [...] In this video, you'll learn how to create a SCP in AWS Organizations and apply it to an organizational unit to verify the policy effect.\n\n- Author: AI For Business with Harish Goteti\n- Channel: \n- Published: 2023-10-17\n- View count: 2,114 views\n\n## Transcript [...] different region it won't work so that is the whole intention so that is so what we are doing here is we are controlling all services with one policy for specific organization unit or account so once you have this the the policy what we what we go ahead and do is sorry uh we pick the policy we pick the policy click on attach so what we want to attach it to is the shade infrastructure OU so it will apply to all the accounts that are associated with this organizational unit so I'll go ahead and",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS Organizations SCPs cross account access control for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://notes.kodekloud.com/docs/AWS-Certified-DevOps-Engineer-Professional/Domain-6-Security-and-Compliance/Demo-Setting-Up-SCPs-and-OUs-With-AWS-Organizations/page",
+   "url_canonical": "https://notes.kodekloud.com/docs/AWS-Certified-DevOps-Engineer-Professional/Domain-6-Security-and-Compliance/Demo-Setting-Up-SCPs-and-OUs-With-AWS-Organizations/page",
+   "title": "Demo Setting Up SCPs and OUs With AWS Organizations",
+   "snippet": "This lesson walks through creating Organizational Units (OUs) and Service Control Policies (SCPs) in AWS Organizations to enforce account-wide governance.",
+   "domain": "notes.kodekloud.com",
+   "source": "web_search",
+   "query": "AWS Organizations SCPs cross account access control for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47285444,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 50, score 0.473"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://www.youtube.com/watch?v=iSCuTJNeN6c",
+   "url_canonical": "https://youtube.com/watch?v=iSCuTJNeN6c",
+   "title": "Federate your Existing IAM Identity Center instance with Microsoft Entra ID | Amazon Web Services",
+   "snippet": "sure that the name identifier format is set to email address now that we have configured the attributes and claims we're ready to download the Federation metadata XML this file contains the corresponding details needed to configure IM identity Center step four is to complete the configuration in IM am identity Center so I will go back to the IM identity center console where we were before under identity provider metadata we're going to upload the Federation metadata XML file that we downloaded [...] should see on the page that the basic sample configuration has been updated I I can then scroll down and click edit on attributes and claims on this page you need to verify the unique user identifier or Name ID this claim is how entra ID tells identity Center who is signing in and the value must exactly match the username of a user and IM IM identity Center in most cases this should be set to map to the value user. mail as I'm setting it here and I also need to make sure that the name [...] with that in mind I will edit provisioning again scroll down to the settings box and confirm that the scope is set to sync only assigned users in groups this means that instead of syncing all of my users to IM identity Center only the users in group to assigned to this application within inra ID will be synchronized now I can turn provisioning on and hit save so now that skim is configured I can control who has access to I identity Center by adding and removing groups from my application in",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "IAM Identity Center federated access setup configuration for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://www.javierinthecloud.com/run-aws-cli-commands-with-iam-identity-center-federated-user-credentials",
+   "url_canonical": "https://javierinthecloud.com/run-aws-cli-commands-with-iam-identity-center-federated-user-credentials",
+   "title": "Run AWS CLI commands with IAM Identity Center federated user credentials",
+   "snippet": "If we inspect the config file, available at `~/.aws/config` (on Linux or macOS) or `%USERPROFILE%/.aws/config` (on Windows), we can see this new content:\n\n```\n[profile my-sso-profile] sso_session = my-sso-profile-name sso_account_id = 05XXXXXXXX22 sso_role_name = AWSPowerUserAccess region = eu-west-1 output = json [sso-session my-sso-profile-name] sso_start_url =  sso_region = eu-west-1 sso_registration_scopes = sso:account:access\n```\n\n### Using an IAM Identity Center profile with AWS CLI [...] We can now configure the AWS CLI with a new `profile` and `sso-session`. In your terminal, run the `aws configure sso` command and enter the requested values. In this case, I'm giving the profile the name `my-sso-profile`:\n\n```\naws configure sso --profile my-sso-profile\n```\n\n```\nSSO session name (Recommended): my-sso-session-name SSO start URL [None]:  SSO region [None]: eu-west-1 SSO registration scopes [sso:account:access]:\n``` [...] We first need to collect some information that the `aws configure sso` wizard will request. To get it\u200b, open the IAM Identity Center portal. Once logged in, find the AWS Account and permission set you want to use:\n\nClick on `Command line or programmatic access.` This will open a pop-up window:\n\nCopy the `SSO Start URL` and `SSO Region` values.",
+   "domain": "javierinthecloud.com",
+   "source": "web_search",
+   "query": "IAM Identity Center federated access setup configuration for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42907107,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 50, score 0.429"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://repost.aws/questions/QUpdoXo1isS9a-4jMAbBHvBg/using-iam-access-centre-and-federation-in-one-account",
+   "url_canonical": "https://repost.aws/questions/QUpdoXo1isS9a-4jMAbBHvBg/using-iam-access-centre-and-federation-in-one-account",
+   "title": "Using IAM access centre and federation in one account | AWS re:Post",
+   "snippet": "This is typically done using SAML 2.0-based federation, where users authenticate through an IdP like Okta, and temporary AWS credentials are issued via the Security Token Service (STS).\n\nConfiguring Both Services\n\n\\\\Here are the steps to configure IAM Identity Center alongside IAM Federation in your AWS account: \\\\\n\n1. Setting Up IAM Identity Center\n\nEnable IAM Identity Center:\n\nGo to the AWS Management Console.\n\nNavigate to IAM Identity Center and enable it.\n\nIntegrate with Okta: [...] In IAM Identity Center, set up Okta as your external identity provider.\n\nFollow the steps to connect IAM Identity Center to Okta, including configuring SAML 2.0 settings.\n\nAssign Access:\n\nCreate user groups and assign access to AWS accounts and applications through IAM Identity Center.\n\nUse the IAM Identity Center console to assign permissions and roles to users or groups from Okta.\n\n2. Setting Up IAM Federation\n\nConfigure SAML-Based Federation: [...] In the IAM console, create a SAML provider for Okta.\n\nUpload the Okta SAML metadata file to IAM.\n\nCreate IAM Roles for Federated Access:\n\nCreate IAM roles that specify the permissions for your federated users.\n\nSet up trust relationships in the roles to allow your Okta SAML provider to assume the roles.\n\nConfigure Okta:\n\nIn Okta, configure applications for AWS access, mapping Okta users to the appropriate AWS roles.",
+   "domain": "repost.aws",
+   "source": "web_search",
+   "query": "IAM Identity Center federated access setup configuration for beginners",
+   "intent": "walkthrough",
+   "resource_type": "text",
+   "published_at": "2024-05-21T00:00:00+00:00",
+   "word_count": 658,
+   "rerank_score": 0.5780915,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Use federated access and AWS IAM Identity Center"
+    ],
+    "reason": "A re:Post Q&A thread that explains the difference between IAM SAML federation and IAM Identity Center, with high-level setup steps for Okta integration. The content is relevant but narrow, repetitive across the answers, and forum-style rather than a structured lesson."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.483; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [
+    "Relevant content"
+   ],
+   "excerpt": "Yes, it is possible to configure both IAM identity center and IAM federation in the same account. IAM federation is using the IAM identity provider feature of AWS IAM whereas IAM Identity center is a separate AWS service. If you manage multiple accounts, it is recommended to use IAM Identity center for integrating with Okta or any external identity providers. You can refer the following documentations for the configuration. https://help.okta.com/en-us/content/topics/deploymentguides/aws/aws-configure-identity-provider.htm https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-okta.html Yes, it is possible to configure both AWS IAM Identity Center (formerly AWS Single Sign-On) and IAM federation in the same AWS account. These services can coexist and serve different purposes, allowing you to manage access for different types of users or scenarios. Here's a detailed explanation of how you can set this up: Understanding the Services IAM Identity Center: AWS IAM Identity Center simplifies access management by providing single sign-on (SSO) to AWS accounts and applications. It integrates with your existing identity provider (IdP) like Okta, enabling your workforce users to access AWS resources using their corporate credentials. IAM Federation: IAM Federation allows users to access AWS resources using identities managed outside of AWS, such as in your corporate directory. This is typically done using SAML 2.0-based federation, where users authenticate through an IdP like Okta, and temporary AWS credentials are issued via the Security Token Service (STS). Configuring Both Services **Here are the steps to configure IAM Identity Center alongside IAM Federation in your AWS account: ** - Setting Up IAM Identity Center Enable IAM Identity Center:"
+  },
+  {
+   "index": 23,
+   "url": "https://builder.aws.com/content/3F0DzoOH7GDjdn1oEeCvaFKFQfS/identity-federation-on-aws-workforce-sso-with-iam-identity-center",
+   "url_canonical": "https://builder.aws.com/content/3F0DzoOH7GDjdn1oEeCvaFKFQfS/identity-federation-on-aws-workforce-sso-with-iam-identity-center",
+   "title": "Identity Federation on AWS: Workforce SSO with IAM Identity Center | AWS Builder Center",
+   "snippet": "1. AWS Organizations with multiple accounts (dev, staging, prod, etc.)\n\n<!--THE END-->\n\n1. Enable Identity Center in the management account\n\n<!--THE END-->\n\n1. Configure SAML federation + SCIM provisioning from Okta/Entra (or connect Active Directory)\n\n<!--THE END-->\n\n1. Users and groups sync to Identity Center\n\n<!--THE END-->\n\n1. Create permission sets (AdministratorAccess, ReadOnly, custom)\n\n<!--THE END-->\n\n1. Assign: groups \u2192 accounts \u2192 permission sets\n\n<!--THE END--> [...] \ufeff\n\n## Try it yourself\n\nNever used Identity Center:\u2192 Enable it in a test account with the built-in directory. Create a user, create a permission set, assign it, log in via the SSO portal. ~15 minutes.\n\nGetting started\n\nHave Identity Center but no external IdP connected:\u2192 Configure SAML + SCIM with your Okta or Entra instance. Budget 1-2 hours.\n\nConnect to an external IdP [...] <!--THE END-->\n\n1. Share the SSO portal URL with users\n\nAfter setup: users log in with corporate credentials, pick an account/role from the portal, and work with temporary credentials. No IAM users, no static keys.\n\n> Production callout: Identity Center supports up to 3,500 permission sets across up to 3,000 AWS accounts and applications per instance.",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "IAM Identity Center federated access setup configuration for beginners",
+   "intent": "walkthrough",
+   "resource_type": "text",
+   "published_at": "2026-06-11T00:00:00+00:00",
+   "word_count": 2729,
+   "rerank_score": 0.5829428,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 5,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Use federated access and AWS IAM Identity Center"
+    ],
+    "reason": "A clear, well-structured beginner-friendly explanation of workforce federation with IAM Identity Center: identity sources, SAML, SCIM, permission sets and temporary credentials, with analogies and tables. It has a 'Try it yourself' hands-on section with cleanup, but it focuses on one objective and touches least privilege and multi-account access only in passing."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Identity Federation on AWS: Workforce SSO with IAM Identity Center",
+    "The problem: IAM users don't scale",
+    "Identity Providers: the single source of truth",
+    "AWS IAM Identity Center: the service that ties it together",
+    "What Identity Center does",
+    "Choosing your identity source",
+    "Path A: External IdP (SAML + SCIM)",
+    "How SAML works (the authentication piece)",
+    "How SCIM works (the user sync piece)",
+    "SAML terms you'll see when configuring",
+    "Path B: Active Directory (direct connection)",
+    "From here, both paths converge",
+    "Permission sets (the uniform analogy)",
+    "The typical enterprise setup (in order)",
+    "Frequently asked questions",
+    "Quick reference glossary",
+    "Try it yourself",
+    "Cleanup",
+    "Further reading"
+   ],
+   "excerpt": "Identity Federation on AWS: Workforce SSO with IAM Identity Center This article is for builders and team leads who need to get their team into AWS without creating IAM users. Whether you're setting up corporate single sign-on (SSO) for the first time or explaining it to your team, this covers the full picture: what federation is, how Identity Center works, and what the setup looks like for both the external IdP and Active Directory paths. Customer Obsessed Technologist Before we dive in, if you are looking for workload identity instead, please see the companion article - Identity Federation on AWS: Workload Identity with OIDC The problem: IAM users don't scale When your team is small, creating an AWS Identity and Access Management (IAM) user for each person works fine. But it stops working fast. Passwords to manage in two places. Access keys to rotate. People to offboard from multiple accounts when they leave and inevitably someone forgets one. No connection to the login system your company already uses for email, Slack, and everything else. Identity federation solves this by letting people log into AWS with their existing corporate credentials. No IAM users created, no passwords stored in AWS, no separate offboarding checklist. When someone leaves the company, their AWS access disappears because it was never separate from their corporate identity. Here's what that looks like in practice: 8:00 AM Open laptop, log in with corporate credentials (one password) 8:01 AM Open AWS Console \u2192 SSO portal loads \u2192 choose your"
+  },
+  {
+   "index": 24,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/quick-suite-access-approach/iam-identity-center-federation.html",
+   "url_canonical": "https://docs.aws.amazon.com/prescriptive-guidance/latest/quick-suite-access-approach/iam-identity-center-federation.html",
+   "title": "Configuring federated user access to Quick through IAM Identity Center - AWS Prescriptive Guidance",
+   "snippet": "After you create the permission set, provision it to the target AWS account where Quick is subscribed, and then apply it to the users and groups who require Quick access. For more information about assigning permission sets, see Assign user access to AWS accounts in the IAM Identity Center documentation.\n\n## Configuring permissions by using IAM roles\n\nArchitecture diagram of a federated user gaining Quick Suite access through an IAM role [...] View a markdown version of this page\n\n# Configuring federated user access to Quick through IAM Identity Center\n\nIf your enterprise is already using AWS IAM Identity Center, you might want to use this service to authenticate federated users. You can use SAML 2.0 federation or use the built-in service integration between IAM Identity Center. For more information about the built-in service integration, see IAM Identity Center integration in this guide. [...] Before subscribing to Quick, make sure that you have already set up and configured IAM Identity Center. For instructions, see Enabling AWS IAM Identity Center and Getting started tutorials in the IAM Identity Center documentation. After you have configured IAM Identity Center in your organization, create a custom permission set in IAM Identity Center that allows federated users to access Quick. For instructions, see Create a permission set in the IAM Identity Center documentation. For more",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "IAM Identity Center federated access setup configuration for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.30213413,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 50, score 0.302"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://static.global.sso.amazonaws.com/app-b1262cec5a6d8194/instructions/index.htm",
+   "url_canonical": "https://static.global.sso.amazonaws.com/app-b1262cec5a6d8194/instructions/index.htm",
+   "title": "IAM federation with AWS IAM Identity Center (successor to AWS SSO) for Amazon QuickSight",
+   "snippet": "1. On the Configure page, in the Details section, fill in the Display name and the Description(optional) of the application.\n\n> Note\n>\n> We suggest that you choose a unique display name if you plan to have more than one of the same application.\n\n1. Download the IAM Identity Center SAML metadata file.\n\n1. Under Application properties, Insert these values:\n\n| Field | Value |\n --- |\n| Relay State |  | [...] | Field | Value | Format |\n --- \n| Subject | ${user:email} | emailAddress |\n|  | arn:aws:iam::ACCOUNTID:role/ROLENAME,arn:aws:iam::ACCOUNTID:saml-provider/SAMLPROVIDERNAME | unspecified |\n|  | ${user:email} | unspecified |\n|  | ${user:email} | uri |\n\n> Limitations\n>\n> You can only map one IAM role per Amazon QuickSight account and one IAM role attribute mapping per IAM Identity Center application instance.\n\n1. Assign a user to the application in IAM Identity Center.\n\n# Verification [...] a. Create a SAML Identity Provider in AWS IAM console and upload the IAM Identity Center SAML metadata file downloaded in step 2.\n\n   b. Create a SAML 2.0 Federation IAM Role that establish a trust relationship between IAM and IAM Identity Center.",
+   "domain": "static.global.sso.amazonaws.com",
+   "source": "web_search",
+   "query": "IAM Identity Center federated access setup configuration for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.35273725,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 50, score 0.353"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://medium.com/@kariarce2377/federating-aws-access-with-microsoft-entra-id-a-hands-on-lab-using-saml-2-0-and-scim-b6a89656e1ff",
+   "url_canonical": "https://medium.com/@kariarce2377/federating-aws-access-with-microsoft-entra-id-a-hands-on-lab-using-saml-2-0-and-scim-b6a89656e1ff",
+   "title": "Medium",
+   "snippet": "# Federating AWS Access with Microsoft Entra ID: A Hands-On Lab Using SAML 2.0 and SCIM\n\nmarianita_cloud\n\nIn this lab, I\u2019ll guide you through a complete end-to-end configuration of federated user access between Microsoft Entra ID and AWS IAM Identity Center. You\u2019ll learn how to set up SAML-based authentication and SCIM-based user provisioning from zero, using the free Entra ID trial offered by Microsoft 365.\n\n### Lab Prerequisites [...] ### Phase 1: Configure AWS IAM Identity Center\n\n1.1 Enable IAM Identity Center\n\nIn the AWS console \u2192 search for IAM Identity Center \u2192 click Enable. Select the region you\u2019ll use (it cannot be changed afterward).\n\n1.2 Obtain AWS SAML Metadata (Service Provider Metadata)\n\n1. Go to Settings (left panel)\n2. In the Identity source section \u2192 Actions \u2192 Change identity source\n3. Select External identity provider\n4. In the Service provider metadata section \u2192 click Download metadata file [...] SAML Federation is Completely Configured! The green banner confirms it:\n\n\u201cYou successfully changed the identity source from IAM Identity Center to an external identity provider (IdP)\u201d\n\n### Step 1: Create User in Entra ID\n\nGo to entra.microsoft.com \u2192 Users \u2192 New user \u2192 Create new user\n\nFieldValueUser principal name`testaws@cloudmari.onmicrosoft.com`Display name`Test AWS`PasswordWrite it down",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "IAM Identity Center federated access setup configuration for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.25543234,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 50, score 0.255"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://www.cloudquery.io/blog/aws-identity-center-guide",
+   "url_canonical": "https://cloudquery.io/blog/aws-identity-center-guide",
+   "title": "AWS IAM Identity Center (Formerly AWS SSO) | CloudQuery Blog",
+   "snippet": "IAM users still make sense for service accounts (applications that need programmatic AWS access without human interaction). For those, the right pattern is IAM roles with instance profiles or OIDC federation - not long-lived IAM user keys.\n\n## How Do You Set Up AWS IAM Identity Center?\n\nIdentity Center is enabled at the AWS Organizations level and requires root or management account access to configure initially.\n\nStep 1: Enable Identity Center [...] For teams already using an IdP, external federation is the right choice - users use the same credentials they use everywhere else, and de-provisioning happens automatically when you remove the user in your IdP.\n\nStep 3: Create permission sets\n\nPermission sets define what IAM permissions users get in an account. Before assigning anyone access, create at least: [...] Yes. AWS Directory Service AD Connector lets Identity Center use your on-premises Active Directory as its identity source. Users authenticate with their existing AD credentials, and group memberships from AD map to Identity Center permission sets. This is the common path for enterprises that can't move all user management to an external IdP: keep Active Directory as the source of truth and route federation through AD Connector. Note that AD Connector adds a dependency on your on-premises",
+   "domain": "cloudquery.io",
+   "source": "web_search",
+   "query": "IAM Identity Center federated access setup configuration for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4813325,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 50, score 0.481"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+   "title": "Identity providers and federation into AWS - AWS Identity and Access Management",
+   "snippet": "While we strongly recommend managing human users in IAM Identity Center, you can enable federated\nprincipal access with IAM for human users in short-term, small scale deployments. IAM\nallows you to use separate SAML 2.0 and Open ID Connect (OIDC) IdPs and use federated principal\nattributes for access control. With IAM, you can pass user attributes, such as cost center,\ntitle, or locale, from your IdPs to AWS, and implement fine-grained access permissions based\non these attributes. [...] IAM Identity Center supports identity federation with SAML (Security Assertion Markup Language) 2.0 to\nprovide federated single sign-on access for users who are authorized to use applications\nwithin the AWS access portal. Users can then single sign-on into services that support SAML,\nincluding the AWS Management Console and third-party applications, such as Microsoft 365, SAP Concur, and\nSalesforce.\n\n## Federation with IAM [...] Federation with IAM Identity Center\n\nMultiple accounts managed by AWS Organizations\n\nYour workforce\u2019s human users\n\nSAML 2.0\n\nManaged Active Directory\n\nIdentity Center directory\n\nFederation with IAM\n\nSingle, standalone account\n\nHuman users in short-term, small scale deployments\n\nMachine users\n\nSAML 2.0\n\nOIDC\n\nFederation with Amazon Cognito identity pools\n\nAny\n\nThe users of apps that require IAM authorization to access resources\n\nSAML 2.0\n\nOIDC\n\nSelect OAuth 2.0 social identity providers",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "IAM Identity Center federated access setup configuration for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 1093,
+   "rerank_score": 0.5444871,
+   "judgement": {
+    "relevance": 5,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Use federated access and AWS IAM Identity Center"
+    ],
+    "reason": "Official AWS IAM documentation comparing federation options (IAM Identity Center, IAM SAML/OIDC, Cognito identity pools) with a decision table, directly matching the federation objective at an accessible level. It is concise reference material without examples or practice; some table cells are empty in the extraction."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Identity providers and federation into AWS",
+    "Federation with IAM Identity Center",
+    "Federation with IAM",
+    "Federation with Amazon Cognito identity pools",
+    "Additional resources"
+   ],
+   "excerpt": "Identity providers and federation into AWS As a best practice, we recommend that you require human users to use federation with an identity provider to access AWS resources instead of creating individual IAM users in your AWS account. With an identity provider (IdP), you can manage your user identities outside of AWS and give these external user identities permissions to use AWS resources in your account. This is useful if your organization already has its own identity system, such as a corporate user directory. It is also useful if you are creating a mobile app or web application that requires access to AWS resources. You can also manage human users in IAM Identity Center with an external SAML identity provider instead of using SAML federation in IAM. IAM Identity Center federation with an identity provider provides the capability for you to give people access to multiple AWS accounts in your organization and to multiple AWS applications. For information about specific situations where an IAM user is required, see When to create an IAM user (instead of a role). You can also use account access manager \u2014 an IAM feature that lets you assign existing IAM roles across your organization's accounts to IAM Identity Center users and groups. You can use it alongside permission sets or on its own. If you prefer to use a single AWS account without enabling IAM Identity Center, you can use IAM with an external IdP that provides identity information to AWS using either OpenID Connect"
+  },
+  {
+   "index": 29,
+   "url": "https://learn.microsoft.com/en-us/entra/identity/saas-apps/aws-single-sign-on-tutorial",
+   "url_canonical": "https://learn.microsoft.com/en-us/entra/identity/saas-apps/aws-single-sign-on-tutorial",
+   "title": "Configure AWS IAM Identity Center (successor to AWS Single Sign-On) for Single sign-on with Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn",
+   "snippet": "Note\n\n   If ABAC is enabled in AWS IAM Identity Center, the additional attributes may be passed as session tags directly into AWS accounts.\n9. On the Set-up single sign-on with SAML page, in the SAML Signing Certificate section, find Federation Metadata XML and select Download to download the certificate and save it on your computer.\n10. On the Set up AWS IAM Identity Center section, copy the appropriate URL(s) based on your requirement.\n\n### Create and assign Microsoft Entra test user [...] Note: When using AWS Organizations, it's important to delegate another account as the Identity Center Administration account, enable the IAM Identity Center on it, and set up the Entra ID SSO with that account, not the root management account. This ensures a more secure and manageable setup.\n\nAWS IAM Identity Center is available in the following national cloud deployments.\n\n| Global service | US Government | China operated by 21Vianet |\n --- \n| \u2705 | \u2705 |\n\n## Prerequisites [...] An AWS Organizations setup with another account delegated as the Identity Center Administration account.\n AWS IAM Identity Center enabled on the delegated Identity Center Administration account.\n\n## Scenario description\n\nIn this article, you configure and test Microsoft Entra SSO in a test environment.\n\nNote: Ensure you delegated another account as the Identity Center Administration account and enabled IAM Identity Center on it before proceeding with the following steps.",
+   "domain": "learn.microsoft.com",
+   "source": "web_search",
+   "query": "IAM Identity Center federated access setup configuration for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26003507,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 50, score 0.260"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://nhimg.org/top-10-aws-iam-mistakes-guide",
+   "url_canonical": "https://nhimg.org/top-10-aws-iam-mistakes-guide",
+   "title": "Top 10 AWS IAM Mistakes and How to Fix Them",
+   "snippet": "The mistake: the overly permissive role: `\"Action\": \"\"` with `\"Resource\": \"\"`, AdministratorAccess attached to an application or pipeline role \"to get it working\", or service-wide wildcards such as `s3:` and `iam:` on roles that need three actions on one bucket.\n\nWhy it matters: least privilege only limits damage if it is real. A wildcard policy turns any credential theft, from a leaked key to a compromised container, into an account-wide incident. [...] The fix: \"grant only the permissions required to perform a task\": name actions and resource ARNs, and add conditions (AWS gives requiring TLS as an example). Run IAM Access Analyzer policy validation, which \"provides more than 100 policy checks and actionable recommendations\", on every policy in your pipeline, not only in the console. Keep administrator roles for people, behind just-in-time elevation. See the Cloud PAM and CIEM Guide. [...] The fix: scope PassRole with the Resource element to named role ARNs or a prefix, and add `iam:PassedToService` to limit which service can receive the role. Treat any IAM write permission as administrative, and delegate role creation only inside a permissions boundary (mistake 9). The AWS IAM Policies and Roles Guide covers the policy patterns.",
+   "domain": "nhimg.org",
+   "source": "web_search",
+   "query": "IAM policy examples common mistakes overly permissive for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.16652656,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 50, score 0.167"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/IAM/iam-role-policy-too-permissive.html",
+   "url_canonical": "https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/IAM/iam-role-policy-too-permissive.html",
+   "title": "IAM Role Policy Too Permissive | TrendAI\u2122",
+   "snippet": "3. Identify the \"Action\" and \"Resource\" elements defined for each statement and check their values. If the \"Action\" element value contains \"iam:PassRole\" and the \"Resource\" element value is set to \"\\\" or ends with a wildcard character (\\), the policy allows the role to pass other IAM role(s) to the associated EC2 instance, therefore the selected IAM policy is too permissive. [...] 3. Identify the \"Action\" and \"Resource\" elements defined for each policy statement, and check their values. If the \"Action\" element value contains \"iam:PassRole\" and the \"Resource\" element value is set to \"\\\" or ends with a wildcard character (\\), the policy allows the role to pass other IAM role(s) to the associated EC2 instance, therefore the selected IAM policy is too permissive. [...] 1. Identify the \"Action\" element defined for each policy statement and check the element value. If the \"Action\" element value is set to \"\\\", all the supported actions can be performed by the AWS resource(s) defined within the policy statement, therefore the selected Amazon IAM inline policy is too permissive.",
+   "domain": "trendmicro.com",
+   "source": "web_search",
+   "query": "IAM policy examples common mistakes overly permissive for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.13731278,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 50, score 0.137"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://www.cloudsecuritypartners.com/blog/aws-top-10-risks-issue-5-eliminate-overly-permissive-iam-policies",
+   "url_canonical": "https://cloudsecuritypartners.com/blog/aws-top-10-risks-issue-5-eliminate-overly-permissive-iam-policies",
+   "title": "AWS Top 10 Security Risks: Eliminate Permissive IAM Policies",
+   "snippet": "\u200d\n\nUsing wildcards potentially violates this security principle. A wildcard policy like `arn:aws:s3:::bucket-namespace-` matches all buckets named `bucket-namespace-foo`. This will allow access to new buckets created after the policy, potentially giving the underlying IAM entity access to unintended resources.\n\n\u200d [...] \u200d\n\nHowever, a common mistake when building AWS infrastructure is using overly permissive IAM policies. IAM entities within AWS often have more permissions than they should. As a result, if one of these IAM entities is compromised, it can lead to an attacker getting significantly more access to your internal environment than otherwise possible.\n\n\u200d [...] \u200d\n\nPermissions can be defined granularly or broadly; for example, a granularly scoped IAM policy like this may grant only read access to a specific S3 bucket:\n\n\u200d\n\n`{`\n\n`\"Version\": \"2012-10-17\",`\n\n`\"Statement\": [`\n\n`{`\n\n`\"Effect\": \"Allow\",`\n\n`\"Action\": [`\n\n`\"s3:GetObject\",`\n\n`\"s3:ListBucket\"`\n\n`],`\n\n`\"Resource\": [`\n\n`\"arn:aws:s3:::my-specific-bucket\", // Access to the bucket`\n\n`\"arn:aws:s3:::my-specific-bucket/\" // Access to objects in the bucket`\n\n`]`\n\n`}`\n\n`]`\n\n`}`\n\n\u200d",
+   "domain": "cloudsecuritypartners.com",
+   "source": "web_search",
+   "query": "IAM policy examples common mistakes overly permissive for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21398467,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 50, score 0.214"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://aws.plainenglish.io/aws-iam-tips-tricks-and-best-practices-you-need-to-know-85079b885017",
+   "url_canonical": "https://aws.plainenglish.io/aws-iam-tips-tricks-and-best-practices-you-need-to-know-85079b885017",
+   "title": "AWS IAM: Tips, Tricks, and Best Practices You Need to Know",
+   "snippet": "Mistake #1: Hardcoding Access Keys. Keys end up in version control, logs, and error messages. Mistake #3: Overly Permissive Policies. Access",
+   "domain": "aws.plainenglish.io",
+   "source": "web_search",
+   "query": "IAM policy examples common mistakes overly permissive for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23869255,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 50, score 0.239"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://medium.com/@repobaby/security-risks-of-aws-iam-roles-that-most-former-sysadmins-miss-3422da89f194",
+   "url_canonical": "https://medium.com/@repobaby/security-risks-of-aws-iam-roles-that-most-former-sysadmins-miss-3422da89f194",
+   "title": "Medium",
+   "snippet": "> Watch out: A broad service principal, such as ec2.amazonaws.com in a trust policy, means any EC2 instance in the account can attempt to assume that role.\n\nWeak trust policies present one problem, and overly permissive default roles present another.\n\n## Overly permissive AWS IAM roles [...] I managed the cleanup after a data-processing app on an EC2 instance, provisioned with such a role, was compromised. An attacker gained complete access to our entire S3 data lake. This transformed a single resource into a gateway to our most valuable data. Such a scenario could have been avoided by scrutinizing default permissions. Never trust the defaults; they represent one of the most common AWS IAM mistakes. [...] A common pitfall for sysadmins migrating to AWS is trusting default configurations. Many services, to simplify setup, create AWS service-linked roles or recommend defaults with excessively broad permissions. For example, s3:\\ on resource \\ grants full administrative access to every S3 bucket. This creates a large blast radius and is a clear example of an AWS IAM role misconfiguration.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "IAM policy examples common mistakes overly permissive for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12959012,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 50, score 0.130"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://www.datadoghq.com/blog/iam-least-privilege",
+   "url_canonical": "https://datadoghq.com/blog/iam-least-privilege",
+   "title": "Best practices for creating least-privilege AWS IAM policies | Datadog",
+   "snippet": "Another interesting note to keep in mind is that IAM statements don\u2019t always grant permissions. Some policies, such as the following example, only deny permissions. This code sample below illustrates an identity-based policy that uses an explicit `Deny` to reject API calls on all resources except the actions listed in `NotAction` if the identity does not use MFA. This statement prevents users who have not authenticated using MFA from taking any actions other than managing their account\u2019s MFA [...] As a best practice, wildcards should be used sparingly because they often grant more permissions than needed. In the following example, the `Sid` element suggests that the creator of this policy may have wanted to grant only the CreateImage permission on the specified instance. However, the wildcard grants all EC2 permissions that start with \u201cCreate\u201d, not just `CreateImage`. In this case, the wildcard would also allow the entity to execute actions such as `CreateKeyPair` and [...] AWS Identity and Access Management (IAM) enables organizations to set up permissions policies for users and workloads that need access to cloud services and resources. But as your cloud environment scales, it can be challenging to create and audit IAM policies that work effectively without compromising security. To properly secure your cloud environment, you need to avoid policies that are overly permissive\u2014which can lead to gaps in your security\u2014and overly restrictive, which can hinder",
+   "domain": "datadoghq.com",
+   "source": "web_search",
+   "query": "IAM policy examples common mistakes overly permissive for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.datadoghq.com/blog/iam-least-privilege (query 'IAM least privilege principle users groups roles policies for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://www.token.security/blog/iam-role-trust-policies-misconfigurations-hiding-in-plain-sight",
+   "url_canonical": "https://token.security/blog/iam-role-trust-policies-misconfigurations-hiding-in-plain-sight",
+   "title": "IAM Role Trust Policies: Misconfigurations Hiding in Plain Sight | Token Security",
+   "snippet": "\u200d\n\nEven small misconfigurations in role trust policies can unintentionally create critical privilege escalation risks in AWS, such as allowing low-privileged users to assume admin roles.\n\nIn this first post of a three-part series on role trust policies, we\u2019ll explore how AWS\u2019s documentation makes these policies unnecessarily confusing and easy to misconfigure. Then, we\u2019ll break down two surprisingly common misconfigurations with severe security implications.\n\n## Introduction [...] AWS security best practices - and AWS\u2019s own documentation - strongly warn against using wildcard (\"Principal\": {\"AWS\": \"\\\"}) trust policies because they allow any AWS account to assume the role. AWS Access Analyzer correctly flags these as high-risk.\n\nHowever, a less obvious but also dangerous mistake is trusting all principals within the same AWS account. [...] }\n\nOne might mistakenly assume that this policy \u201cANDs\u201d between both principals, only allowing EC2 instances from account 123456789012 to assume the role. However, AWS applies ORs also between different principal types.\n\nThis trust policy actually allows both of these to assume the role:\n\n- Any EC2 instance in 555555555555 (if assigned it as instance profile)\n- All IAM principals in 123456789012 (users, roles, Lambda functions, etc.)",
+   "domain": "token.security",
+   "source": "web_search",
+   "query": "IAM policy examples common mistakes overly permissive for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12677461,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 50, score 0.127"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://cloudsecurityalliance.org/blog/2021/03/18/locking-down-the-security-of-aws-iam",
+   "url_canonical": "https://cloudsecurityalliance.org/blog/2021/03/18/locking-down-the-security-of-aws-iam",
+   "title": "Locking Down the Security of AWS IAM",
+   "snippet": "Security in IAM is not just about making sure your infrastructure doesn't have unused privileges, but making sure the ones they use aren't overly permissive. If so, that can be a sign that your application architecture needs to be redesigned. For instance, it's a best practice for compute instances not to have S3:ListBucket permissions. If they do, the bad guys can easily see your S3 topology and potentially perform commands like s3 sync that require list permissions. [...] Use Case 3: Compute resources as principals. This use case is often glossed over, but it's a vector for a lot of data breaches on cloud. When compute resources (such as an EC2 instance) have access to other resources (such as S3 buckets) via IAM, it's critical not to give the compute instance an overpermissioned policy. For instance, if an EC2 instance has the permission EC2:ReplaceIamInstanceProfileAssociation, a hacker can potentially escalate privileges by switching the instance's policy to [...] If any layer of the stack explicitly denies the action, then the action is rejected \u2014 even if another layer explicitly allows it. At the end of the stack, if no policy explicitly allows the action, it's implicitly denied.\n\nWriting IAM policies is about judiciously poking holes in the \"deny all\" wall so the right principals can take the right actions on the right resources.\n\n##### The 6 types of IAM policies",
+   "domain": "cloudsecurityalliance.org",
+   "source": "web_search",
+   "query": "IAM policy examples common mistakes overly permissive for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40584955,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 50, score 0.406"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://builder.aws.com/content/3KpFso204ay1btchyL0HoSdbQw4/iam-least-privilege-in-practice-how-to-tighten-an-over-permissive-policy-step-by-step",
+   "url_canonical": "https://builder.aws.com/content/3KpFso204ay1btchyL0HoSdbQw4/iam-least-privilege-in-practice-how-to-tighten-an-over-permissive-policy-step-by-step",
+   "title": "IAM Least Privilege in Practice: How to Tighten an Over-Permissive ...",
+   "snippet": "This guide shows how to take a real over-permissive policy and reduce it to least privilege using IAM Access Analyzer, last-accessed data, and",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "IAM policy examples common mistakes overly permissive for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21695606,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 50, score 0.217"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+   "title": "Policies and permissions in AWS Identity and Access Management - AWS Identity and Access Management",
+   "snippet": "- Validate your policies \u2013 You can perform policy validation using IAM Access Analyzer when you create and edit JSON policies. We recommend that you review and validate all of your existing policies. IAM Access Analyzer provides over 100 policy checks to validate your policies. It generates security warnings when a statement in your policy allows access we consider overly permissive. You can use the actionable recommendations that are provided through the security warnings as you work toward [...] To learn about these and other more advanced policy elements, see IAM JSON policy element reference.\n\n### Multiple statements and multiple policies\n\nIf you want to define more than one permission for an entity (user or role), you can use multiple statements in a single policy. You can also attach multiple policies. If you try to define multiple permissions in a single statement, your policy might not grant the access that you expect. We recommend that you break up policies by resource type. [...] AWS evaluates a scope down policy independently from the other policies that apply to a request. A request is allowed only when the normal policy evaluation allows it and the scope down policy also allows it, unless the operation does not require authorization. For example, `GetCallerIdentity` requires no permissions, so a scope down policy cannot prevent it. For all other operations, if any scope down policy does not include an applicable `Allow`, the request is implicitly denied. An explicit",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "IAM policy examples common mistakes overly permissive for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html (query 'AWS Organizations SCPs cross account access control for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://medium.com/@sarangbelsare0005/aws-iam-explained-iam-user-vs-role-vs-group-vs-policy-a-simple-guide-5193c934afb8",
+   "url_canonical": "https://medium.com/@sarangbelsare0005/aws-iam-explained-iam-user-vs-role-vs-group-vs-policy-a-simple-guide-5193c934afb8",
+   "title": "Medium",
+   "snippet": "> IAM User represents an identity.\n> \n> IAM Group organizes users with common permissions.\n> \n> IAM Policy defines what actions are allowed or denied on resources.\n> \n> IAM Role is an assumable identity commonly used to provide temporary credentials to users, AWS services, or workloads.\n\nAnd the one sentence I would never forget:\n\n> User tells AWS who you are, Policy tells AWS what you can do, Group helps manage users, and Role gives you an identity you can assume.\n\n## What I\u2019m Learning Next [...] Different IAM concepts.\n\n## IAM Policy vs IAM Role\n\nAnother important distinction:\n\nA Role doesn\u2019t define the permissions by itself.\n\nA role can have policies that determine what the role is allowed to do.\n\nThink of it like:\n\n`IAM Role + IAM Policy \u2193 Permissions`\n\nBut a role also has a trust policy, which determines who or what is allowed to assume the role.\n\nThat gives us two important questions:\n\n## Permission policy\n\n> What can this role do?\n\n## Trust policy\n\n> Who can assume this role? [...] > User = identity\n> \n> Role= identity that can be assumed\n\n## IAM Group vs IAM Role\n\nThis one confused me initially.\n\nA Group is mainly about organizing IAM users and applying common permissions.\n\nA Role is about assuming an identity and obtaining temporary credentials.\n\nFor example:\n\n`Users \u2502 \u251c\u2500\u2500 Developer 1 \u251c\u2500\u2500 Developer 2 \u2514\u2500\u2500 Developer 3 \u2193 Developers Group \u2193 Common Permissions`\n\nWhereas:\n\n`EC2 \u2193 Assume Role \u2193 Temporary Credentials \u2193 AWS Resource`\n\nDifferent problems.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "IAM permissions comparison table users roles policies for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3713423,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 50, score 0.371"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://delinea.com/what-is/aws-iam-user-vs-role",
+   "url_canonical": "https://delinea.com/what-is/aws-iam-user-vs-role",
+   "title": "AWS IAM User vs. Role: What's the Difference?",
+   "snippet": "The difference between an IAM role and a user is that a role can be temporarily or permanently applied to a user to give the user bulk permissions for a task. Unlike a user, a role does not have associated passwords or credentials and can be easily applied to multiple users to grant access to a set of permissions at once.\n\n### Other Glossary Entries\n\nAccess Control List (ACL)\n\nActive Directory (AD)\n\nActive Directory (AD) Bridging\n\nActive Directory Authentication [...] Roles are designed so that a set of permissions can easily be delegated to users on an individual basis. For example, instead of assigning an individual all their necessary permissions one at a time, they can be assigned a specific role that contains all the necessary permissions in a single step. [...] Glossary > AWS IAM User vs. IAM Role\n\n# AWS IAM User vs. IAM Role\n\nAn IAM user is a single person or service entity/application that interacts with AWS resources through service requests and modifications. AWS users consist of a name, password, and a pair of unique API access keys that grant them permissions according to policy condition criteria established by an administrator.",
+   "domain": "delinea.com",
+   "source": "web_search",
+   "query": "IAM permissions comparison table users roles policies for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32636857,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 50, score 0.326"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://www.youtube.com/watch?v=PjKvwxTTSUk",
+   "url_canonical": "https://youtube.com/watch?v=PjKvwxTTSUk",
+   "title": "Overview of Users, Groups, Roles and Policies | AWS IAM",
+   "snippet": "of policy. The one at the top is an identity-based policy, gets applied to identities, and the one at the bottom is a resource-based policy. It gets applied directly to resources, and you can see what the code looks like in these particular policies. All permissions are implicitly denied by default, so that means that you don't get any rights by default. Everything is denied, and we then have to write statements in JSON to allow access to specific actions. So, the example at the top is an [...] with. The root user has full permissions, and therefore, it's a best practice to avoid using the root user, and you should enable multi-factor authentication as well, and we'll see how to do that later on in the section. You then have individual users, so those are user accounts like these three that we have here. You can create up to 5,000 individual user accounts in AWS, and these users will have no permissions by default. So when you create a user account, unless you apply permissions, that [...] identity. You can apply these to users, groups, and roles. So, you can apply it directly to a user, to a group and then put many users in the group, or to a role. Roles are used for delegation, and they get assumed, and you'll see what that means shortly. Let's look at users in a bit more detail. So, in our account, we have a root user. Remember, this is the account that was created when we first signed up for AWS, and it uses the email address that you signed up for your account with. The root",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "IAM permissions comparison table users roles policies for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://awsfundamentals.com/blog/aws-iam-policies-a-practical-approach",
+   "url_canonical": "https://awsfundamentals.com/blog/aws-iam-policies-a-practical-approach",
+   "title": "A Practical AWS IAM Policy Guide",
+   "snippet": "An AWS IAM Role represents an entity that defines a set of permissions to determine what actions can be performed by a user or an AWS Service when accessing other resources. While this might sound pretty similar to users, roles are not coupled to specific individuals or groups, but rather are intended to be assumed by trusted AWS entities, which may include users and groups, too. For ensuring security, roles, unlike users, don't have standard long-term credentials (like passwords) associated [...] AWS IAM Users are identities that live inside your AWS account and can be granted permission to access AWS resources. Using their unique name and credentials, users may access resources to which they are authorized through IAM policies and roles that define the allowed or denied actions on those resources. IAM groups represent collections of users which come in handy when it comes to the authorization of multiple users for the same permissions using IAM policies. Typically, users and groups are [...] IAM policies are sets of rules which define permissions granted to the entities that need them to perform specific actions, including but not limited to, Amazon DynamoDB, S3 buckets, EC2 Instances, Lambda functions, and even Cloudwatch Logs. These permissions are typically granted to AWS roles, however, you may also provide IAM policies to users and groups.\n\n### Types of IAM Policies\n\nThere are three different types of IAM policies:",
+   "domain": "awsfundamentals.com",
+   "source": "web_search",
+   "query": "IAM permissions comparison table users roles policies for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.493336,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 50, score 0.493"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+   "title": "Policies and permissions in AWS Identity and Access Management - AWS Identity and Access Management",
+   "snippet": "The IAM service supports only one type of resource-based policy called a role trust policy, which is attached to an IAM role. An IAM role is both an identity and a resource that supports resource-based policies. For that reason, you must attach both a trust policy and an identity-based policy to an IAM role. Trust policies define which principal entities (accounts, users, roles, and federated users) can assume the role. To learn how IAM roles are different from other resource-based policies, [...] - Permissions boundaries \u2013 Use a managed policy as the permissions boundary for an IAM entity (user or role). That policy defines the maximum permissions that the identity-based policies can grant to an entity, but does not grant permissions. Permissions boundaries do not define the maximum permissions that a resource-based policy can grant to an entity. [...] Most policies are stored in AWS as JSON documents. Identity-based policies and policies used to set permissions boundaries are JSON policy documents that you attach to a user or role. Resource-based policies are JSON policy documents that you attach to a resource. SCPs and RCPs are JSON policy documents with restricted syntax that you attach to the AWS Organizations' organization root, organizational unit (OU), or an account. ACLs are also attached to a resource, but you must use a different",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "IAM permissions comparison table users roles policies for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html (query 'AWS Organizations SCPs cross account access control for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://www.wiz.io/academy/cloud-security/aws-iam-roles",
+   "url_canonical": "https://wiz.io/academy/cloud-security/aws-iam-roles",
+   "title": "AWS IAM roles: A Security Review | Wiz",
+   "snippet": "IAM User: Represents a person or application and has permanent, long-term credentials (a password or access keys). A user is a distinct identity within your AWS account.\n IAM Role: An identity that can be assumed by other entities. It does not have its own long-term credentials and provides temporary credentials upon assumption. Roles are ideal for delegating access. [...] When a trusted entity needs to act, it makes a request to the AWS Security Token Service (STS) to assume the role. If the trust policy allows it, STS returns a set of temporary credentials that the entity can use to make requests to other AWS services.\n\nFigure 2: AWS IAM identity management\n\n## IAM roles vs users and policies\n\nIt's easy to confuse IAM roles, users, and policies, but they serve distinct purposes: [...] Trust Policy: This policy specifies the principals (users, applications, or services) that are allowed to assume the role. It establishes a trust relationship between the role and the entity that needs its permissions.\n Permissions Policy: This is a standard identity-based policy that defines the specific actions and resources the role is allowed to access. For example, it might grant read-only access to an S3 bucket or full administrative access to EC2 instances.",
+   "domain": "wiz.io",
+   "source": "web_search",
+   "query": "IAM permissions comparison table users roles policies for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://www.wiz.io/academy/cloud-security/aws-iam-roles (query 'IAM least privilege principle users groups roles policies for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://www.aws-cert-roadmap-lab.com/en/comparisons/iam-user-vs-role-vs-policy",
+   "url_canonical": "https://aws-cert-roadmap-lab.com/en/comparisons/iam-user-vs-role-vs-policy",
+   "title": "Differences between IAM users, IAM roles, and IAM policies ...",
+   "snippet": "Organizes the differences between IAM users, IAM roles, and IAM policies \u2014 central to AWS permission management \u2014 along with exam-relevant points and how to use",
+   "domain": "aws-cert-roadmap-lab.com",
+   "source": "web_search",
+   "query": "IAM permissions comparison table users roles policies for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33430737,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 50, score 0.334"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://www.pluralsight.com/resources/blog/cloud/aws-iam-security-best-practices",
+   "url_canonical": "https://pluralsight.com/resources/blog/cloud/aws-iam-security-best-practices",
+   "title": "AWS IAM: Security Best Practices | Pluralsight",
+   "snippet": "Fundamentally, IAM is a Role Based Access Control (RBAC) system. Access and authorization to almost all AWS services is defined and issued via IAM. Like any RBAC, IAM grants access based on the concept of a role or identity. Roles are assigned permissions, via policies, to perform various tasks and access services.\n\nIn IAM, roles take on three primary forms: users, roles, and groups. An IAM user is what a new AWS user will encounter first, so it makes sense to start our best practices there. [...] ### Make use of roles and role assumption\n\nIAM roles are one of the most powerful and flexible concepts within IAM. They are very similar to IAM users, with the critically important exception that a role can be assumed by multiple entities, even at the same time. This provides an excellent mechanism for issuing more temporary, ephemeral access grants without the concern of long-lived access credentials. [...] If an identity such as an IAM user is granted permission as a Principal via a role's trust policy, it can assume that role. This enables access patterns that are more secure, such as keeping IAM users in an account with minimal permissions, and allowing them to assume roles for work in a separate account.\n\n### Implement resource-based policies",
+   "domain": "pluralsight.com",
+   "source": "web_search",
+   "query": "IAM permissions comparison table users roles policies for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4473884,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 50, score 0.447"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://builder.aws.com/content/3LDhis9He7NhNKYKrbAm1uTinQy/aws-iam-explained-users-roles-policies-and-permissions",
+   "url_canonical": "https://builder.aws.com/content/3LDhis9He7NhNKYKrbAm1uTinQy/aws-iam-explained-users-roles-policies-and-permissions",
+   "title": "AWS IAM Explained: Users, Roles, Policies, and Permissions",
+   "snippet": "In this article, we'll explore IAM fundamentals, understand users, groups, roles, and policies, and look at practical examples of secure access",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "IAM permissions comparison table users roles policies for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "text",
+   "published_at": "2026-10-26T00:00:00+00:00",
+   "word_count": 1807,
+   "rerank_score": 0.5177909,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "text",
+    "has_exercises": true,
+    "covers_objectives": [
+     "Apply the principle of least privilege with IAM users, groups, roles and policies",
+     "Use federated access and AWS IAM Identity Center"
+    ],
+    "reason": "A beginner-friendly, accurate article on IAM users, groups, roles and policies, least privilege and roles for EC2, with a short section on IAM Identity Center and an exercise section at the end. It does not cover Organizations or SCPs, and its Identity Center coverage is brief."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "AWS IAM Explained: Users, Roles, Policies, and Permissions",
+    "AWS IAM Explained: Users, Roles, Policies, and Permissions",
+    "\ud83d\udd10 What Is AWS IAM?",
+    "\ud83e\udde9 The Core Components of IAM",
+    "1. IAM Users",
+    "2. IAM Groups",
+    "3. IAM Roles",
+    "4. IAM Policies",
+    "\ud83d\udcc4 Understanding an IAM Policy",
+    "\ud83d\udee1\ufe0f What Is the Principle of Least Privilege?",
+    "\u2699\ufe0f IAM Roles in Real Applications",
+    "\ud83d\udd04 Authentication vs. Authorization",
+    "Authentication",
+    "Authorization",
+    "\ud83c\udfe2 What Is AWS IAM Identity Center?",
+    "\ud83d\udd11 What Is Multi-Factor Authentication (MFA)?",
+    "\u2696\ufe0f Identity-Based vs. Resource-Based Policies",
+    "\u26a0\ufe0f Common IAM Mistakes to Avoid",
+    "1. Giving everyone administrator access",
+    "2. Hardcoding access keys",
+    "3. Ignoring unused permissions",
+    "4. Confusing users and roles",
+    "5. Making policies too broad",
+    "6. Forgetting MFA",
+    "\ud83e\uddea A Beginner-Friendly IAM Exercise"
+   ],
+   "excerpt": "AWS IAM Explained: Users, Roles, Policies, and Permissions Understand AWS IAM, including users, groups, roles, policies, and permissions. Learn how least-privilege access helps secure cloud resources with practical examples. AWS IAM Explained: Users, Roles, Policies, and Permissions Security is one of the most important parts of building applications in the cloud. Running a server or storing data is not enough\u2014we also need to control who can access those resources and what they are allowed to do. Imagine an AWS account where every developer can delete databases, modify servers, or access private files. Even if the infrastructure works perfectly, unrestricted access creates serious security risks. This is where AWS Identity and Access Management (IAM) becomes essential. AWS IAM helps us manage identities and permissions so that users, applications, and services can access the resources they need without receiving unnecessary privileges. In this article, we'll explore IAM fundamentals, understand users, groups, roles, and policies, and look at practical examples of secure access management. \ud83d\udd10 What Is AWS IAM? AWS Identity and Access Management (IAM) is an AWS service that helps control authentication and authorization for access to AWS resources. In simple terms, IAM helps answer two important questions: - Who or what is making the request? - Is that identity allowed to perform the requested action? For example, a developer might need permission to view an Amazon S3 bucket but should not be allowed to delete its contents. IAM policies help define which actions are allowed or denied on specified resources, subject"
+  },
+  {
+   "index": 49,
+   "url": "https://www.reddit.com/r/aws/comments/10ckrpg/help_with_iam_user_and_role_guidelines",
+   "url_canonical": "https://reddit.com/r/aws/comments/10ckrpg/help_with_iam_user_and_role_guidelines",
+   "title": "Help with IAM User and Role Guidelines : r/aws",
+   "snippet": "Try to start with users' current responsibilities and define required IAM policies for users' roles or user groups to support their activities",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "IAM permissions comparison table users roles policies for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.30430052,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 50, score 0.304"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+   "title": "Identity providers and federation into AWS - AWS Identity and Access Management",
+   "snippet": "IAM Identity Center supports identity federation with SAML (Security Assertion Markup Language) 2.0 to\nprovide federated single sign-on access for users who are authorized to use applications\nwithin the AWS access portal. Users can then single sign-on into services that support SAML,\nincluding the AWS Management Console and third-party applications, such as Microsoft 365, SAP Concur, and\nSalesforce.\n\n## Federation with IAM [...] | IAM federation type | Account type | Access management of.. | Supported identity source |\n ---  --- |\n| Federation with IAM Identity Center | Multiple accounts managed by AWS Organizations | Your workforce\u2019s human users |  SAML 2.0  Managed Active Directory  Identity Center directory |\n| Federation with IAM | Single, standalone account |  Human users in short-term, small scale deployments  Machine users |  SAML 2.0  OIDC | [...] Federation with IAM Identity Center\n\nMultiple accounts managed by AWS Organizations\n\nYour workforce\u2019s human users\n\nSAML 2.0\n\nManaged Active Directory\n\nIdentity Center directory\n\nFederation with IAM\n\nSingle, standalone account\n\nHuman users in short-term, small scale deployments\n\nMachine users\n\nSAML 2.0\n\nOIDC\n\nFederation with Amazon Cognito identity pools\n\nAny\n\nThe users of apps that require IAM authorization to access resources\n\nSAML 2.0\n\nOIDC\n\nSelect OAuth 2.0 social identity providers",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS IAM Identity Center federation documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html (query 'IAM Identity Center federated access setup configuration for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 51,
+   "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/other-idps.html",
+   "url_canonical": "https://docs.aws.amazon.com/singlesignon/latest/userguide/other-idps.html",
+   "title": "Using SAML and SCIM identity federation with external identity providers - AWS IAM Identity Center",
+   "snippet": "# Using SAML and SCIM identity federation with external identity providers\n\nIAM Identity Center implements the following standards-based protocols for identity federation:\n\n- SAML 2.0 for user authentication\n- SCIM for provisioning\n\nAny identity provider (IdP) that implements these standard protocols is expected to interoperate successfully with IAM Identity Center, with the following special considerations: [...] `Subject` `NameID` value must exactly match the Username of a user provisioned in IAM Identity Center. Sign-in fails if IAM Identity Center cannot match the `NameID` to a Username, even when the external IdP authenticates the user successfully.\n  - The metadata file cannot be over 75000 characters.\n  - The metadata must contain an entityId, X509 certificate, and SingleSignOnService as part of the sign-in URL.\n  - An encryption key is not supported. [...] <!--THE END-->\n\n- SCIM\n  \n  - The IAM Identity Center SCIM implementation is based on SCIM RFC 7642\n    \n    , RFC 7643, RFC 7644, and RFC 9865, and the interoperability requirements laid out in the March 2020 draft of the FastFed Basic SCIM Profile 1.0. Any differences between these documents and the current implementation in IAM Identity Center are described in the Supported API operations section of theIAM Identity Center SCIM Implementation Developer Guide.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS IAM Identity Center federation documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38588423,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 50, score 0.386"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://aws.amazon.com/identity/federation",
+   "url_canonical": "https://aws.amazon.com/identity/federation",
+   "title": "Federation \u2013 Amazon Web Services (AWS)",
+   "snippet": "defined in your SAML 2.0 IdP. AWS IAM Identity Center allows you to select your ABAC attributes from the user information synchronized from the IdP via SCIM or pass multiple attributes, such as cost center, title, or locale, as a part of a SAML 2.0 assertion. You can define permissions once for your entire AWS organization, and then grant, revoke, or modify AWS access by simply changing the attributes in your IdP. With AWS IAM Identity Center, you can also assign permissions based on the group [...] AWS IAM Identity Center works with an IdP of your choice, such as Okta Universal Directory or Azure Active Directory (AD) via the Security Assertion Markup Language 2.0 (SAML 2.0) protocol. AWS IAM Identity Center seamlessly leverages IAM permissions and policies for federated users and roles to help you manage federated access centrally across all AWS accounts in your AWS organization. With AWS IAM Identity Center, you can assign permissions based on the group membership in your IdP\u2019s [...] AWS IAM Identity Center can serve as an IdP to authenticate users to AWS IAM Identity Center integrated applications and SAML 2.0 compatible cloud-based applications, such as Salesforce, Box, and Microsoft 365, with a directory of your choice. You can also use AWS IAM Identity Center to authenticate users to the AWS Management Console, AWS Console Mobile Application, and AWS Command Line Interface (CLI). For your identity source, you can choose Microsoft Active Directory or AWS IAM Identity",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS IAM Identity Center federation documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1227,
+   "rerank_score": 0.5993685,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Use federated access and AWS IAM Identity Center"
+    ],
+    "reason": "AWS's own federation overview page explains IdP/SP trust, SAML/OIDC, IAM Identity Center vs IAM federation and Cognito, which maps directly to the federation objective. It is a product-overview page, fairly marketing-toned and without examples or hands-on steps, so its depth is limited."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Identity federation in AWS",
+    "Overview",
+    "Federating AWS Identities to external services",
+    "Enabling federated AWS access for your workforce",
+    "Using federation to enable single sign-on to your AWS accounts",
+    "Using AWS IAM to manage federated fine-grained access to AWS accounts",
+    "Enabling federated access to your customer-facing web and mobile apps"
+   ],
+   "excerpt": "Identity federation in AWS Overview Identity federation is a system of trust between two parties for the purpose of authenticating users and conveying information needed to authorize their access to resources. In this system, an identity provider (IdP) is responsible for user authentication, and a service provider (SP), such as a service or an application, controls access to resources. By administrative agreement and configuration, the SP trusts the IdP to authenticate users and relies on the information provided by the IdP about them. After authenticating a user, the IdP sends the SP a message, called an assertion, containing the user's sign-in name and other attributes that the SP needs to establish a session with the user and to determine the scope of resource access that the SP should grant. Federation is a common approach to building access control systems which manage users centrally within a central IdP and govern their access to multiple applications and services acting as SPs. AWS offers solutions for - Federating your employees, contractors, and partners (workforce) to AWS accounts and business applications, and for adding federation support to your customer-facing web and mobile applications. - Federating your AWS identities to external services, enabling your AWS workloads to authenticate with a wide range of third-party cloud providers, SaaS platforms and self-hosted applications. AWS supports commonly used open identity standards, including Security Assertion Markup Language 2.0 (SAML 2.0), Open ID Connect (OIDC), and OAuth 2.0. Federating AWS Identities to external services You can federate your AWS identities"
+  },
+  {
+   "index": 53,
+   "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+   "url_canonical": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+   "title": "What is IAM Identity Center? - AWS IAM Identity Center",
+   "snippet": "By providing one point of federation, IAM Identity Center reduces the administrative effort\nrequired to use multiple AWS managed applications and AWS accounts. With IAM Identity Center, you\nonly federate once, and you have only one certificate to manage when using a `SAML 2.0` identity\nprovider. IAM Identity Center provides AWS managed applications with a common view of users and\ngroups for trusted identity propagation use cases, or when users share access to AWS\nresources with other people. [...] User access to AWS accounts\n\nAlready using IAM for access to AWS accounts?\n\nYou don\u2019t need to make any changes to your current AWS account workflows to use IAM Identity Center for access to AWS managed applications. If you\u2019re using federation with IAM for AWS account access, your users can continue to access\nAWS accounts in the same way they always have, and you can continue to use your existing workflows to manage that access.\n\n## Why use IAM Identity Center? [...] `SAML 2.0`\n\nFor information about how to configure commonly used identity providers to work with\nIAM Identity Center, see IAM Identity Center identity source tutorials. If you don\u2019t have an\nexisting identity provider, you can create and\nmanage users directly in IAM Identity Center.\n\nIAM Identity Center gives you options to manage centrally your workforce access to\nAWS accounts:",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS IAM Identity Center federation documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 832,
+   "rerank_score": 0.5243709,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Use federated access and AWS IAM Identity Center"
+    ],
+    "reason": "Official AWS overview of IAM Identity Center covering single point of federation via SAML 2.0, permission sets, organization vs account instances, and the access portal. It is a concise introduction that is accurate, but it is thin on depth and has no examples or practice."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.732; already 2 from docs.aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "What is IAM Identity Center?",
+    "Why use IAM Identity Center?",
+    "IAM Identity Center rename",
+    "Legacy namespaces remain the same"
+   ],
+   "excerpt": "What is IAM Identity Center? AWS IAM Identity Center is the AWS solution for connecting your workforce users to AWS managed applications such as Kiro and AWS Quick, and other AWS resources. You can connect your existing identity provider and synchronize users and groups from your directory, or create and manage your users directly in IAM Identity Center. You can then use IAM Identity Center for either or both of the following: - User access to applications - User access to AWS accounts Already using IAM for access to AWS accounts? You don\u2019t need to make any changes to your current AWS account workflows to use IAM Identity Center for access to AWS managed applications. If you\u2019re using federation with IAM for AWS account access, your users can continue to access AWS accounts in the same way they always have, and you can continue to use your existing workflows to manage that access. Why use IAM Identity Center? IAM Identity Center streamlines and simplifies workforce user access to applications or AWS accounts, or both, through the following key capabilities. - Integration with AWS managed applications - AWS managed applications such as Kiro and Amazon Redshift integrate with IAM Identity Center. IAM Identity Center provides AWS managed applications with a common view of users and groups. - Trusted identity propagation across applications - With trusted identity propagation, AWS managed applications such as AWS Quick can securely share a user\u2019s identity with other AWS managed applications such as Amazon Redshift and authorize"
+  },
+  {
+   "index": 54,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/quick-suite-access-approach/iam-identity-center-federation.html",
+   "url_canonical": "https://docs.aws.amazon.com/prescriptive-guidance/latest/quick-suite-access-approach/iam-identity-center-federation.html",
+   "title": "Configuring federated user access to Quick through IAM Identity Center - AWS Prescriptive Guidance",
+   "snippet": "View a markdown version of this page\n\n# Configuring federated user access to Quick through IAM Identity Center\n\nIf your enterprise is already using AWS IAM Identity Center, you might want to use this service to authenticate federated users. You can use SAML 2.0 federation or use the built-in service integration between IAM Identity Center. For more information about the built-in service integration, see IAM Identity Center integration in this guide. [...] The following are the characteristics of this architecture and access approach:\n\nThe AWS accounts for IAM Identity Center and Quick are not in the same organization in AWS Organizations.\n\nUsers log in through IAM Identity Center or through the external IdP that you configured as an identity source in IAM Identity Center.\n\nThe IAM role contains a trust policy that allows only federated users from IAM Identity Center to assume the role. [...] Before subscribing to Quick, make sure that you have already set up and configured IAM Identity Center. For instructions, see Enabling AWS IAM Identity Center and Getting started tutorials in the IAM Identity Center documentation. After you have configured IAM Identity Center in your organization, create a custom permission set in IAM Identity Center that allows federated users to access Quick. For instructions, see Create a permission set in the IAM Identity Center documentation. For more",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS IAM Identity Center federation documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://docs.aws.amazon.com/prescriptive-guidance/latest/quick-suite-access-approach/iam-identity-center-federation.html (query 'IAM Identity Center federated access setup configuration for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://aws.amazon.com/blogs/publicsector/enabling-saml-2-0-federation-iam-identity-center-aws-govcloud-us",
+   "url_canonical": "https://aws.amazon.com/blogs/publicsector/enabling-saml-2-0-federation-iam-identity-center-aws-govcloud-us",
+   "title": "Enabling SAML 2.0 federation with AWS IAM Identity Center and AWS GovCloud (US) | AWS Public Sector Blog",
+   "snippet": "4. Finally, select Next Step and then Create. On the Summary page, copy the Provider ARN. You need it in a later step.\n\n5. In the IAM console, select Roles and then Create role.\n\n6. Under Select type of trusted entity, select SAML 2.0 federation.\n\na. Select the SAML provider you created previously in the drop down.\n\nb. Select Allow programmatic and AWS Management Console access.\n\nc. Finally, select Next: Permissions. [...] 7. Select the type of policy you\u2019d like to grant users who federate from IAM Identity Center into your AWS GovCloud (US) account. In this example, I chose the ViewOnlyAccess managed policy.\n\nSAML AWS SSO 88. Complete the steps to create the role, providing a suitable Role name in the final step like \u201cIAM-Identity-Center-ViewOnlyAccess\u201d.\n\n9. Once the role has been created, select it and copy the Role ARN, which you need in the next section.\n\n### Equivalent Steps in AWS CLI [...] 1. Log into your AWS GovCloud (US) account as an IAM user with Administrator privileges.\n\n2. Navigate to the Identity and Access Management console and select Identity providers.\n\n3. Select Create Provider.\n\na. For Provider Type, choose SAML\n\nb. Specify a suitable Provider Name like IAM-Identity-Center\n\nc. For the Metadata Document, choose the IAM Identity Center metadata XML file you downloaded in the previous section.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS IAM Identity Center federation documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.24611682,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 50, score 0.246"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://aws.amazon.com/blogs/architecture/field-notes-integrating-active-directory-federation-service-with-aws-iam-identity-center",
+   "url_canonical": "https://aws.amazon.com/blogs/architecture/field-notes-integrating-active-directory-federation-service-with-aws-iam-identity-center",
+   "title": "Field Notes: Integrating Active Directory Federation Service with AWS IAM Identity Center | AWS Architecture Blog",
+   "snippet": "5. You receive a SAML assertion, as an authentication response, from AD FS. The assertion identifies you and includes attributes about you as the user.\n6. You are redirected to the IAM Identity Center endpoint and it posts the SAML Assertion.\n7. The IAM Identity Center endpoint calls the `AssumeRoleWithSAML` API to the STS service for temporary security credentials on your behalf. This creates a console sign-in URL that uses those credentials. [...] 1. Enter this meta-data document endpoint URL,  in your web browser, replacing acmecorp.com with your domain used for AD DS.\n2. Download the federationmetadata.xml file on your local machine as it will be needed for the IAM Identity Center configuration.\n\nUpload AD FS metadata to AWS IAM Identity Center [...] 1. From the IAM Identity Center console, select Dashboard and go to Choose your identity source.\n2. On the settings page, select Change next to the Identity source.\n3. Change the identity source and select External identity provider.\n4. Under Identity provider metadata, Browse and upload the AD FS metadata.\n\n### Step 2: Provision Users in AWS IAM Identity Center",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS IAM Identity Center federation documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3625634,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 50, score 0.363"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 57,
+   "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html",
+   "url_canonical": "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html",
+   "title": "External identity providers - AWS IAM Identity Center",
+   "snippet": "###### Topics\n\n How to connect to an external identity provider\n How to change an external identity provider's metadata in IAM Identity Center\n Using SAML and SCIM identity federation with external identity providers\n SCIM profile and SAML 2.0 implementation\n\nDocument Conventions\n\nUser and group attributes in IAM Identity Center\n\nConnect an external identity provider\n\nDid this page help you? - Yes\n\nThanks for letting us know we're doing a good job!",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS IAM Identity Center federation documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27626613,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 50, score 0.276"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html",
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html",
+   "title": "SAML 2.0 federation - AWS Identity and Access Management",
+   "snippet": "# SAML 2.0 federation\n\nAWS supports identity federation with SAML 2.0 (Security Assertion Markup Language 2.0)\n\nIAM SAML identity federation supports encrypted SAML responses from SAML-based federated identity providers (IdPs). IAM Identity Center and Amazon Cognito do not support encrypted SAML assertions from IAM SAML identity providers. [...] 1. A user in your organization uses a client app to request authentication from your organization's IdP.\n2. The IdP authenticates the user against your organization's identity store.\n3. The IdP constructs a SAML assertion with information about the user and sends the assertion to the client app. When you enable SAML encryption for your IAM SAML IdP, this assertion is encrypted by your external IdP.\n4. The client app calls the AWS STS [...] - Federated access to allow a user or application in your organization to call AWS API operations. This use case is discussed in the following section. You use a SAML assertion (as part of the authentication response) that is generated in your organization to get temporary security credentials. This scenario is similar to other federation scenarios that IAM supports, like those described in Request temporary security credentials and OIDC federation. However, SAML 2.0\u2013based IdPs in your",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS IAM Identity Center federation documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42648935,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 50, score 0.426"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html",
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html",
+   "title": "IAM Identities - AWS Identity and Access Management",
+   "snippet": "You can federate existing identities from an external identity provider. These identities will assume IAM roles to access AWS resources. For more information, see Identity providers and federation into AWS.\n\nYou can also use AWS IAM Identity Center to create and manage identities and access to AWS resources. IAM Identity Center permission sets automatically create the IAM roles needed to provide access to resources. For more information, see What is IAM Identity Center?",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS IAM Identity Center federation documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 569,
+   "rerank_score": 0.5775198,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Apply the principle of least privilege with IAM users, groups, roles and policies",
+     "Use federated access and AWS IAM Identity Center"
+    ],
+    "reason": "Official AWS overview of IAM identities (root user, users, groups, roles), with brief mentions of federation and IAM Identity Center. It is accurate but thin: it mostly gives one-line definitions that link elsewhere, and it does not cover least-privilege practice or Organizations/SCPs in depth."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.698; already 2 from docs.aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "IAM Identities",
+    "IAM root user",
+    "IAM users",
+    "IAM user groups",
+    "IAM roles"
+   ],
+   "excerpt": "IAM Identities An IAM identity can be associated with one or more policies, which determine what actions an identity is authorized to perform, on which AWS resources, and under what conditions. IAM identities include IAM users, IAM groups, and IAM roles. An IAM entity is a type of identity that represents a human user or programmatic workload that can be authenticated and then authorized to perform actions in AWS accounts. IAM entities include IAM users and IAM roles. For definitions for commonly used terms, see Terms. You can federate existing identities from an external identity provider. These identities will assume IAM roles to access AWS resources. For more information, see Identity providers and federation into AWS. You can also use AWS IAM Identity Center to create and manage identities and access to AWS resources. IAM Identity Center permission sets automatically create the IAM roles needed to provide access to resources. For more information, see What is IAM Identity Center? You can use account access manager \u2014 an IAM feature that lets you assign existing IAM roles with the full IAM role feature set to IAM Identity Center users and groups. You can use it alongside permission sets or on its own. The AWS account root user is an AWS account principal that is created when your AWS account is established. The root user has access to all AWS services and resources in the account. For more information, see IAM root user. - Follow the Security best practices in IAM when"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+   "rank": 1,
+   "final_score": 0.8732,
+   "score_parts": {
+    "rerank": 0.1732,
+    "relevance": 0.3,
+    "quality": 0.2,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+   "rank": 2,
+   "final_score": 0.8133,
+   "score_parts": {
+    "rerank": 0.1633,
+    "relevance": 0.3,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/identity/federation",
+   "url": "https://aws.amazon.com/identity/federation",
+   "rank": 3,
+   "final_score": 0.7048,
+   "score_parts": {
+    "rerank": 0.1798,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://builder.aws.com/content/3F0DzoOH7GDjdn1oEeCvaFKFQfS/identity-federation-on-aws-workforce-sso-with-iam-identity-center",
+   "url": "https://builder.aws.com/content/3F0DzoOH7GDjdn1oEeCvaFKFQfS/identity-federation-on-aws-workforce-sso-with-iam-identity-center",
+   "rank": 4,
+   "final_score": 0.6599,
+   "score_parts": {
+    "rerank": 0.1749,
+    "relevance": 0.225,
+    "quality": 0.2,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://grasp.study/modules/8ebb1e9e-e9e7-4c3f-ba1b-89755a937e8b/lessons/3e6360d8-cc59-4a43-a768-f93d15bfd399",
+   "url": "https://grasp.study/modules/8ebb1e9e-e9e7-4c3f-ba1b-89755a937e8b/lessons/3e6360d8-cc59-4a43-a768-f93d15bfd399",
+   "rank": 5,
+   "final_score": 0.6268,
+   "score_parts": {
+    "rerank": 0.1918,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://datadoghq.com/blog/iam-least-privilege",
+   "url": "https://www.datadoghq.com/blog/iam-least-privilege",
+   "rank": 6,
+   "final_score": 0.6042,
+   "score_parts": {
+    "rerank": 0.1692,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://builder.aws.com/content/3LDhis9He7NhNKYKrbAm1uTinQy/aws-iam-explained-users-roles-policies-and-permissions",
+   "url": "https://builder.aws.com/content/3LDhis9He7NhNKYKrbAm1uTinQy/aws-iam-explained-users-roles-policies-and-permissions",
+   "rank": 7,
+   "final_score": 0.5903,
+   "score_parts": {
+    "rerank": 0.1553,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://goteleport.com/learn/aws-organizations-tutorial",
+   "url": "https://goteleport.com/learn/aws-organizations-tutorial",
+   "rank": 8,
+   "final_score": 0.5546,
+   "score_parts": {
+    "rerank": 0.1696,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [],
+ "retrieval_errors": []
+}

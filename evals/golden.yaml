@@ -1,0 +1,346 @@
+# Golden set for the discovery eval (Phase 7.1). One case = one discovery input: a real exam
+# domain in the local DB (so names come from the tutor's tables), a level, the learning
+# objectives the tutor would send, and the topic's volatility.
+#
+#   id            stable name; labels in labels.jsonl are keyed by it, so don't rename
+#   exam_domain_id  exam_domains.id (local stack, .env.test)
+#   level         beginner | intermediate | advanced
+#   volatility    low | medium | high (freshness cutoff in cheap vetting)
+#   objectives    learning objectives (the judge credits coverage of these, verbatim)
+#   must_find     canonical resources a good run should select. Each entry is a URL, or a
+#                 list of URLs that are the same page (old and new addresses after a move,
+#                 e.g. cloud.google.com → docs.cloud.google.com). Must-finds count as
+#                 relevance 2 in the metrics unless labels.jsonl says otherwise.
+#
+# Coverage: 28 cases, 6 certifications, 4 vendors' docs sites; 15 beginner, 9 intermediate,
+# 4 advanced; volatility 4 low, 5 high, 19 medium. Must-finds checked live on 2026-12-01.
+#
+# Relevance labels (evals/label.py) use this rubric, for this case's domain AND level:
+#   2  would assign it: teaches the domain at this level, accurate, free and readable
+#   1  partly useful: on topic but partial, off-level, thin, or mostly background
+#   0  not useful: off-topic, broken, paywalled or login-walled, marketing, exam dump
+
+cases:
+  # --- AWS Solutions Architect Associate (SAA-C03) ---
+  - id: aws-saa-secure-access-beginner
+    exam_domain_id: 2
+    level: beginner
+    volatility: medium
+    objectives:
+      - Apply the principle of least privilege with IAM users, groups, roles and policies
+      - Control access across multiple accounts with AWS Organizations and SCPs
+      - Use federated access and AWS IAM Identity Center
+    must_find:
+      - https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+      - https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+      - https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+
+  - id: aws-saa-data-security-intermediate
+    exam_domain_id: 3
+    level: intermediate
+    volatility: medium
+    objectives:
+      - Encrypt data at rest with AWS KMS keys
+      - Encrypt data in transit with TLS and AWS Certificate Manager
+      - Protect S3 data with bucket policies, Block Public Access and Object Lock
+    must_find:
+      - https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+      - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+
+  - id: aws-saa-ha-ft-intermediate
+    exam_domain_id: 5
+    level: intermediate
+    volatility: medium
+    objectives:
+      - Design multi-AZ architectures with Elastic Load Balancing, Auto Scaling and RDS Multi-AZ
+      - Choose a disaster recovery strategy (backup and restore, pilot light, warm standby, multi-site)
+      - Use Route 53 health checks and failover routing
+    must_find:
+      - https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html
+      - https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+
+  - id: aws-saa-network-perf-advanced
+    exam_domain_id: 7
+    level: advanced
+    volatility: medium
+    objectives:
+      - Choose between CloudFront and Global Accelerator for global performance
+      - Connect VPCs at scale with peering, Transit Gateway and PrivateLink
+      - Choose hybrid connectivity between Direct Connect and Site-to-Site VPN
+    must_find:
+      - https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html
+      - https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+
+  - id: aws-saa-storage-perf-beginner
+    exam_domain_id: 8
+    level: beginner
+    volatility: medium
+    objectives:
+      - Choose between S3, EBS and EFS for a workload
+      - Choose an EBS volume type (gp3, io2, st1, sc1)
+      - Speed up S3 transfers with multipart upload and Transfer Acceleration
+    must_find:
+      - https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+
+  - id: aws-saa-cost-storage-beginner
+    exam_domain_id: 10
+    level: beginner
+    volatility: medium
+    objectives:
+      - Choose an S3 storage class, including Intelligent-Tiering and Glacier
+      - Move data between storage classes with S3 Lifecycle rules
+      - Reduce EBS and snapshot costs
+    must_find:
+      - https://aws.amazon.com/s3/storage-classes/
+      - https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+
+  # --- Google Cloud Professional Cloud Architect ---
+  - id: gcp-pca-resources-intermediate
+    exam_domain_id: 12
+    level: intermediate
+    volatility: medium
+    objectives:
+      - Choose a compute option (Compute Engine, GKE, Cloud Run, App Engine)
+      - Choose a storage or database service (Cloud Storage, Cloud SQL, Spanner, Bigtable, Firestore)
+      - Design VPC networks with Shared VPC and VPC peering
+    must_find:
+      - [https://docs.cloud.google.com/vpc/docs/shared-vpc, https://cloud.google.com/vpc/docs/shared-vpc]
+      - [https://docs.cloud.google.com/storage/docs/storage-classes, https://cloud.google.com/storage/docs/storage-classes]
+
+  - id: gcp-pca-security-beginner
+    exam_domain_id: 15
+    level: beginner
+    volatility: medium
+    objectives:
+      - Grant access with IAM roles (basic, predefined, custom) and service accounts
+      - Protect services with VPC Service Controls perimeters
+      - Use the resource hierarchy and organization policies
+    must_find:
+      - [https://docs.cloud.google.com/iam/docs/overview, https://cloud.google.com/iam/docs/overview]
+      - [https://docs.cloud.google.com/vpc-service-controls/docs/overview, https://cloud.google.com/vpc-service-controls/docs/overview]
+
+  - id: gcp-pca-provisioning-intermediate
+    exam_domain_id: 13
+    level: intermediate
+    volatility: medium
+    objectives:
+      - Provision infrastructure as code with Terraform on Google Cloud
+      - Scale VMs with managed instance groups and autoscaling
+      - Provision and configure GKE clusters
+    must_find:
+      - [https://docs.cloud.google.com/compute/docs/instance-groups, https://cloud.google.com/compute/docs/instance-groups]
+
+  - id: gcp-pca-operations-advanced
+    exam_domain_id: 18
+    level: advanced
+    volatility: medium
+    objectives:
+      - Monitor and alert with Cloud Monitoring and Cloud Logging
+      - Define SLIs, SLOs and error budgets
+      - Release safely with blue/green and canary deployments
+    must_find:
+      - https://sre.google/sre-book/service-level-objectives/
+
+  # --- Azure AI Engineer Associate (AI-102) ---
+  - id: azure-ai102-rag-intermediate
+    exam_domain_id: 23
+    level: intermediate
+    volatility: high
+    objectives:
+      - Ground Azure OpenAI responses in your own data
+      - Build a vector or hybrid search index in Azure AI Search for RAG
+      - Chunk and embed documents for retrieval
+    must_find:
+      - [https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/use-your-data, https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data]
+
+  - id: azure-ai102-content-safety-beginner
+    exam_domain_id: 21
+    level: beginner
+    volatility: high
+    objectives:
+      - Moderate text and images with Azure AI Content Safety harm categories and severity levels
+      - Detect prompt injection with Prompt Shields
+      - Apply Microsoft's Responsible AI principles
+    must_find:
+      - https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
+
+  - id: azure-ai102-ai-search-intermediate
+    exam_domain_id: 28
+    level: intermediate
+    volatility: high
+    objectives:
+      - Create indexes, indexers and data sources in Azure AI Search
+      - Enrich content with AI skillsets and a knowledge store
+      - Improve results with semantic ranking and vector search
+    must_find:
+      - https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+      - https://learn.microsoft.com/en-us/azure/search/cognitive-search-working-with-skillsets
+
+  - id: azure-ai102-agents-advanced
+    exam_domain_id: 24
+    level: advanced
+    volatility: high
+    objectives:
+      - Build agents with Azure AI Foundry Agent Service
+      - Give agents tools with function calling and connected data
+      - Orchestrate multiple agents with Semantic Kernel or AutoGen
+    must_find:
+      - [https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview, https://learn.microsoft.com/en-us/azure/foundry/agents/overview]
+
+  - id: azure-ai102-manage-beginner
+    exam_domain_id: 20
+    level: beginner
+    volatility: medium
+    objectives:
+      - Provision an Azure AI services resource and manage its keys
+      - Authenticate with Microsoft Entra ID and managed identities
+      - Monitor an AI service with diagnostic logs and Azure Monitor
+    must_find:
+      - https://learn.microsoft.com/en-us/azure/ai-services/authentication
+
+  # --- Azure Administrator Associate (AZ-104) ---
+  - id: azure-az104-rbac-beginner
+    exam_domain_id: 30
+    level: beginner
+    volatility: medium
+    objectives:
+      - Assign built-in and custom Azure roles
+      - Choose the scope of a role assignment (management group, subscription, resource group, resource)
+      - Tell Azure RBAC roles apart from Microsoft Entra roles
+    must_find:
+      - https://learn.microsoft.com/en-us/azure/role-based-access-control/overview
+      - https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles
+
+  - id: azure-az104-storage-intermediate
+    exam_domain_id: 33
+    level: intermediate
+    volatility: medium
+    objectives:
+      - Choose a storage redundancy option (LRS, ZRS, GRS, GZRS)
+      - Manage access tiers and lifecycle management policies
+      - Secure storage with SAS tokens, access keys and network rules
+    must_find:
+      - https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy
+      - https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview
+
+  - id: azure-az104-vnet-intermediate
+    exam_domain_id: 35
+    level: intermediate
+    volatility: medium
+    objectives:
+      - Connect virtual networks with VNet peering
+      - Filter traffic with network security groups and application security groups
+      - Route traffic with user-defined routes and private endpoints
+    must_find:
+      - https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview
+      - https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
+
+  - id: azure-az104-governance-beginner
+    exam_domain_id: 31
+    level: beginner
+    volatility: medium
+    objectives:
+      - Enforce standards with Azure Policy
+      - Organize subscriptions with management groups
+      - Use resource locks, tags and budgets
+    must_find:
+      - https://learn.microsoft.com/en-us/azure/governance/policy/overview
+
+  # --- HashiCorp Terraform Associate (003) ---
+  - id: tf-iac-concepts-beginner
+    exam_domain_id: 37
+    level: beginner
+    volatility: low
+    objectives:
+      - Explain what infrastructure as code is and its benefits
+      - Compare declarative and imperative approaches
+      - Explain how Terraform manages multi-cloud infrastructure with providers
+    must_find:
+      - https://developer.hashicorp.com/terraform/intro
+
+  - id: tf-modules-intermediate
+    exam_domain_id: 39
+    level: intermediate
+    volatility: medium
+    objectives:
+      - Use modules from the Terraform Registry with version constraints
+      - Pass input variables to modules and read their outputs
+      - Structure a configuration with child modules
+    must_find:
+      - https://developer.hashicorp.com/terraform/language/modules
+
+  - id: tf-core-workflow-beginner
+    exam_domain_id: 40
+    level: beginner
+    volatility: medium
+    objectives:
+      - Run the write, plan, apply workflow (terraform init, plan, apply, destroy)
+      - Check configurations with terraform fmt and terraform validate
+    must_find:
+      - https://developer.hashicorp.com/terraform/intro/core-workflow
+      - https://developer.hashicorp.com/terraform/cli/commands/plan
+
+  - id: tf-remote-state-advanced
+    exam_domain_id: 42
+    level: advanced
+    volatility: medium
+    objectives:
+      - Configure remote backends (S3, azurerm, gcs, HCP Terraform)
+      - Prevent concurrent changes with state locking
+      - Migrate state between backends and protect sensitive data in state
+    must_find:
+      - https://developer.hashicorp.com/terraform/language/backend
+      - https://developer.hashicorp.com/terraform/language/state/locking
+
+  - id: tf-hcp-beginner
+    exam_domain_id: 43
+    level: beginner
+    volatility: high
+    objectives:
+      - Run Terraform remotely with HCP Terraform workspaces
+      - Connect workspaces to version control
+      - Enforce policies with Sentinel or OPA and share modules in the private registry
+    must_find:
+      - https://developer.hashicorp.com/terraform/cloud-docs
+
+  # --- AWS Certified Cloud Practitioner ---
+  - id: aws-ccp-shared-responsibility-beginner
+    exam_domain_id: 102
+    level: beginner
+    volatility: low
+    objectives:
+      - Tell what AWS secures from what the customer secures
+      - Explain how responsibilities shift between EC2, RDS and Lambda
+    must_find:
+      - https://aws.amazon.com/compliance/shared-responsibility-model/
+
+  - id: aws-ccp-global-infra-beginner
+    exam_domain_id: 109
+    level: beginner
+    volatility: low
+    objectives:
+      - Explain Regions, Availability Zones and edge locations
+      - Choose a Region by latency, compliance, service availability and cost
+    must_find:
+      - https://aws.amazon.com/about-aws/global-infrastructure/regions_az/
+
+  - id: aws-ccp-ec2-pricing-beginner
+    exam_domain_id: 111
+    level: beginner
+    volatility: medium
+    objectives:
+      - Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts
+      - Pick a pricing model for a workload
+    must_find:
+      - https://aws.amazon.com/ec2/pricing/
+
+  - id: aws-ccp-sg-nacl-beginner
+    exam_domain_id: 107
+    level: beginner
+    volatility: low
+    objectives:
+      - Compare stateful security groups with stateless network ACLs
+      - Write allow and deny rules at the instance and subnet level
+    must_find:
+      - https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+      - https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html

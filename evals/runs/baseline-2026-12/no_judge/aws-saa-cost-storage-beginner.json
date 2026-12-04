@@ -1,0 +1,2090 @@
+{
+ "case": "aws-saa-cost-storage-beginner",
+ "variant": "no_judge",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "8793af8e-9ef0-43a0-873f-8162779b0e1b",
+  "input": {
+   "certification_id": 1,
+   "certification_slug": "aws-saa-c03",
+   "certification_name": "AWS Certified Solutions Architect - Associate (SAA-C03)",
+   "exam_domain_id": 10,
+   "exam_domain_name": "Design cost-optimized storage solutions",
+   "learning_objectives": [
+    "Choose an S3 storage class, including Intelligent-Tiering and Glacier",
+    "Move data between storage classes with S3 Lifecycle rules",
+    "Reduce EBS and snapshot costs"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:29:29.356749Z",
+  "finished_at": "2026-12-03T05:29:31.578953Z",
+  "queries": [
+   {
+    "text": "S3 storage classes comparison Intelligent-Tiering Glacier for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "S3 Lifecycle rules move data between storage classes for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "reduce EBS snapshot costs AWS storage optimization for beginners",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "S3 storage class selection mistakes common pitfalls for beginners",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "AWS S3 Lifecycle policy hands-on lab tutorial for beginners",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "AWS S3 storage classes Lifecycle rules documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 48,
+   "after_rerank": 15,
+   "after_fetch": 10,
+   "after_extract": 10,
+   "after_near_dup": 10,
+   "after_judge": 10,
+   "selected": 8
+  },
+  "rejections": {
+   "https://www.enterprisestorageforum.com/backup/how-to-choose-an-s3-storage-class-without-overspending": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://cloudfix.com/blog/aws-s3-intelligent-tiering": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 48, score 0.426"
+   },
+   "https://www.seagate.com/blog/standard-vs-intelligent-tiering": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 48, score 0.498"
+   },
+   "https://hidekazu-konishi.com/tools/s3_storage_class_cost_comparison_tool.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 48, score 0.426"
+   },
+   "https://stackoverflow.com/questions/68027379/with-amazon-s3-intelligent-tiering-how-do-you-know-which-tier-an-object-is-in": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://1111systems.com/blog/introduction-to-object-storage-and-aws-s3-storage-classes": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.496; set full at 8"
+   },
+   "https://www.youtube.com/watch?v=QB2TUII3wtc": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.reddit.com/r/aws/comments/1v415k4/optimizing_s3_storage_classes": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 48, score 0.474"
+   },
+   "https://medium.com/@tobbyobioma195/automating-the-migration-of-data-between-different-storage-classes-using-s3-lifecycle-policies-and-e4a9b4346e07": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.everpuredata.com/knowledge/what-is-s3-lifecycle-policy.html": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.474; set full at 8"
+   },
+   "https://www.netapp.com/blog/aws-cvo-blg-s3-lifecycle-rules-using-bucket-lifecycle-configurations": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 48, score 0.452"
+   },
+   "https://www.youtube.com/watch?v=c5PKWc_n2Kc": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.infracost.io/resources/finops-policies/aws-s3-cheaper-storage-class": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 48, score 0.478"
+   },
+   "https://github.com/aws-samples/change-object-storage-class-in-amazon-s3": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 48, score 0.267"
+   },
+   "https://builder.aws.com/content/3LJUZSb2JtJVTMsoHAYrC6nhkyo/optimizing-s3-storage-with-lifecycle-policies-a-beginners-guide": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 48, score 0.521"
+   },
+   "https://repost.aws/questions/QUoIJsWXQnTum884s8FAEURg/cost-efficient-way-to-move-millions-of-files-to-another-storage-class": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 48, score 0.319"
+   },
+   "https://repost.aws/knowledge-center/optimize-ebs-volumes": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 48, score 0.434"
+   },
+   "https://www.nops.io/blog/cost-optimize-ebs-snapshots-on-aws": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 48, score 0.307"
+   },
+   "https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/ebs-migrate-ebs-snapshots.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 48, score 0.299"
+   },
+   "https://www.youtube.com/watch?v=3BEhMQaV-QA": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.wiz.io/academy/cloud-cost/ebs-cost": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 48, score 0.357"
+   },
+   "https://www.druva.com/blog/archiving-amazon-ebs-snapshots-to-s3-to-optimize-storage-costs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 48, score 0.438"
+   },
+   "https://www.reddit.com/r/aws/comments/1jyk2m0/cost_optimization_for_an_aws_customer_with_50": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "https://www.eon.io/blog/ebs-pricing": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 48, score 0.275"
+   },
+   "https://aws.amazon.com/ebs/pricing": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 48, score 0.332"
+   },
+   "https://aws.amazon.com/blogs/storage/cost-optimizing-amazon-ebs-volumes-using-aws-compute-optimizer": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 48, score 0.209"
+   },
+   "https://www.databricks.com/blog/expensive-delta-lake-s3-storage-mistakes-and-how-fix-them": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 48, score 0.203"
+   },
+   "https://preporato.com/study-guide/solutions-architect-associate/module-3/topic-3-1/3-1-1": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 48, score 0.512"
+   },
+   "https://www.amazonaws.cn/en/s3/faqs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 48, score 0.467"
+   },
+   "https://www.geeksforgeeks.org/blogs/common-mistakes-to-avoid-when-using-aws-s3": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 48, score 0.141"
+   },
+   "https://medium.com/@repobaby/best-cost-saving-strategies-for-aws-s3-7647ab34799b": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://www.hava.io/blog/how-to-reduce-aws-s3-storage-costs": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 48, score 0.496"
+   },
+   "https://repost.aws/selections/KPLE6xD4lyQOOP9OjZak5_Cg/aws-re-post-knowledge-center-spotlight-amazon-s3": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 48, score 0.163"
+   },
+   "https://dev.to/s3cloudhub/aws-tutorial-for-beginners-life-cycle-policy-ia-glacier-lab-1l": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 48, score 0.461"
+   },
+   "https://www.youtube.com/watch?v=Oz1jwpV4ZaI": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=7JiKU7ThVQ4": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.youtube.com/watch?v=qqh3KxC9PJY": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 48, score 0.213"
+   },
+   "https://www.youtube.com/playlist?list=PL_Dk6MPQLXEcKdFsxjE_Ukgzz5QMc-W7c": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 48, score 0.346"
+   },
+   "https://tutorialsdojo.com/amazon-s3": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 48, score 0.166"
+   },
+   "https://kodekloud.com/courses/amazon-simple-storage-service": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 48, score 0.243"
+   },
+   "https://www.youtube.com/watch?v=o1s4dH4Y5K4": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-conflicts.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 48, score 0.333"
+   },
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 48, score 0.294"
+   },
+   "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_LifecycleRule.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 48, score 0.276"
+   },
+   "https://aws.amazon.com/blogs/aws/amazon-s3-lifecycle-management-update": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 48, score 0.466"
+   },
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-lifecycle.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 48, score 0.416"
+   }
+  },
+  "selected_urls": [
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+   "https://aws.amazon.com/s3/storage-classes",
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+   "https://aws.amazon.com/s3/faqs",
+   "https://builder.aws.com/content/3K23oZdoPmpjCkiL5OyhEV9oiLq/understanding-amazon-s3-storage-classes-a-beginners-guide",
+   "https://builder.aws.com/content/3JH1aVRGcfSjOJqbgm42RCxK59e/amazon-s3-for-beginners",
+   "https://www.resumelens.org/blog/aws/aws-s3-storage-classes",
+   "https://awsforengineers.com/blog/s3-lifecycle-rules-automate-storage-and-cut-costs"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "objectives not covered: Choose an S3 storage class, including Intelligent-Tiering and Glacier; Move data between storage classes with S3 Lifecycle rules; Reduce EBS and snapshot costs"
+  ],
+  "llm_input_tokens": 0,
+  "llm_output_tokens": 0,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.0,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://builder.aws.com/content/3K23oZdoPmpjCkiL5OyhEV9oiLq/understanding-amazon-s3-storage-classes-a-beginners-guide",
+   "url_canonical": "https://builder.aws.com/content/3K23oZdoPmpjCkiL5OyhEV9oiLq/understanding-amazon-s3-storage-classes-a-beginners-guide",
+   "title": "Understanding Amazon S3 Storage Classes: A Beginner\u2019s Guide | AWS Builder Center",
+   "snippet": "| Storage Class | Suitable For |\n---|\n| S3 Standard | Frequently accessed data |\n| S3 Intelligent-Tiering | Unknown or changing access patterns |\n| S3 Standard-IA | Infrequently accessed data |\n| S3 One Zone-IA | Re-creatable, infrequently accessed data |\n| S3 Glacier Instant Retrieval | Archive data requiring quick retrieval |\n| S3 Glacier Flexible Retrieval | Long-term archives with flexible retrieval |\n| S3 Glacier Deep Archive | Very long-term, rarely accessed archives | [...] S3 Standard is suitable for frequently accessed data, while S3 Intelligent-Tiering can help when access patterns change. Standard-IA and One Zone-IA are designed for less frequently accessed data, while the S3 Glacier classes are intended for different types of archival workloads.\n\nThe main lesson I learned from studying S3 is that\n\nthere is no single storage class that is perfect for every situation. [...] This article provides a beginner-friendly overview of Amazon S3 storage classes and explains how to choose the right class based on data access patterns, retrieval requirements, storage duration, and cost. It covers S3 Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, and Glacier storage classes, along with real-world examples and S3 Lifecycle rules. The article aims to help AWS beginners understand how S3 storage can be managed efficiently for different cloud applications.",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "S3 storage classes comparison Intelligent-Tiering Glacier for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-09-30T00:00:00+00:00",
+   "word_count": 1463,
+   "rerank_score": 0.78552294,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Understanding Amazon S3 Storage Classes: A Beginner\u2019s Guide",
+    "Amazon S3 Storage Classes Explained: Choosing the Right Storage for Your Data",
+    "Introduction",
+    "What Is Amazon S3?",
+    "Why Does S3 Have Different Storage Classes?",
+    "1. S3 Standard",
+    "2. S3 Intelligent-Tiering",
+    "3. S3 Standard-IA",
+    "4. S3 One Zone-IA",
+    "5. S3 Glacier Instant Retrieval",
+    "6. S3 Glacier Flexible Retrieval",
+    "7. S3 Glacier Deep Archive",
+    "Simple Comparison",
+    "A Real-World Example",
+    "Using S3 Lifecycle Rules",
+    "How Should You Choose a Storage Class?",
+    "Conclusion"
+   ],
+   "excerpt": "Understanding Amazon S3 Storage Classes: A Beginner\u2019s Guide This article provides a beginner-friendly overview of Amazon S3 storage classes and explains how to choose the right class based on data access patterns, retrieval requirements, storage duration, and cost. It covers S3 Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, and Glacier storage classes, along with real-world examples and S3 Lifecycle rules. The article aims to help AWS beginners understand how S3 storage can be managed efficiently for different cloud applications. Student Amazon S3 Storage Classes Explained: Choosing the Right Storage for Your Data Introduction Cloud storage is one of the most important parts of cloud computing. Applications need a reliable way to store images, videos, documents, backups, logs, and many other types of data. Amazon Simple Storage Service (Amazon S3) is an object storage service provided by AWS. It allows users and applications to store and retrieve data whenever they need it. However, not all data is accessed in the same way. A website may access an image thousands of times a day, while an old backup may only be needed once in several years. To support these different requirements, Amazon S3 provides multiple storage classes. Understanding S3 storage classes is useful for anyone learning AWS because choosing the appropriate class can help balance accessibility, durability, performance, and cost. What Is Amazon S3? Amazon S3 stores data as objects inside buckets. For example, an S3 bucket could contain: - Website images - Videos - Documents - Application files - Backups - Logs Each"
+  },
+  {
+   "index": 1,
+   "url": "https://www.enterprisestorageforum.com/backup/how-to-choose-an-s3-storage-class-without-overspending",
+   "url_canonical": "https://enterprisestorageforum.com/backup/how-to-choose-an-s3-storage-class-without-overspending",
+   "title": "How to Choose an S3 Storage Class Without Overspending | Enterprise Storage Forum",
+   "snippet": "| S3 Glacier Deep Archive | Multi-year cold storage | 180 days | Restore required, hours-scale | Lifecycle schedule | Cannot be converted to any other class via Lifecycle |\n| S3 Intelligent-Tiering | Unknown or changing access | None | No retrieval charge; Archive tiers restore in minutes to hours | Built-in monitoring | Per-object monthly monitoring fee at high object counts | [...] For data with a known aging curve, Lifecycle rules that move objects to Standard-IA or Glacier on a schedule are the right default. For data whose access pattern is unknown or shifting, AWS recommends S3 Intelligent-Tiering \"independent of object size or retention period,\" according to Managing storage costs with Amazon S3 Intelligent-Tiering. Neither choice means anything until you run it against current regional pricing on a date you can point to.\n\n## Top Cost-Control Moves, Ranked [...] 1. Build the full cost equation before comparing storage classes at all\n2. Lifecycle rules to Standard-IA and Glacier for predictable aging and deletion\n3. Intelligent-Tiering as the default for unpredictable or evolving access\n4. Glacier Flexible Retrieval and Deep Archive for archives measured in months to years, once you've modeled restore behavior\n5. The non-storage-class checklist for high-request, high-transfer, or multi-Region workloads\n\n## How We Assessed Cost-Control Approaches",
+   "domain": "enterprisestorageforum.com",
+   "source": "web_search",
+   "query": "S3 storage classes comparison Intelligent-Tiering Glacier for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.61834323,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://cloudfix.com/blog/aws-s3-intelligent-tiering",
+   "url_canonical": "https://cloudfix.com/blog/aws-s3-intelligent-tiering",
+   "title": "S3 Intelligent-Tiering Savings: When It Cuts Storage Costs by 40\u201368%",
+   "snippet": "| Feature | S3 Lifecycle | S3 Intelligent Tiering |\n --- \n| Trigger | Time-based | Access-based |\n| Retrieval fees | Yes for Glacier classes | No for automatic tiers |\n| Promotions | Manual or none | Automatic on access |\n| Overhead | Low | Small monitoring fee |\n| Best for | Predictable patterns | Unknown/unpredictable patterns | [...] You know exactly when data becomes cold\n Access patterns are predictable\n You\u2019re comfortable with retrieval fees (for Glacier classes)\n\nIntelligent Tiering works better when:\n\n Access patterns are unpredictable\n Some old data might need instant access\n You want zero retrieval fees\n You don\u2019t want to manage lifecycle rule complexity [...] Standard monitoring: $0.0025 per 1,000 objects per month\n Small objects (< 128KB): Exempt from monitoring fees\n Archive tiers: No additional monitoring fees beyond standard\n\n### No Retrieval Fees (Automatic Tiers)\n\nUnlike S3 Glacier storage classes, the three automatic Intelligent Tiering tiers charge no retrieval fees. Access your data whenever you need it at no extra cost. This is a game-changer for applications with unpredictable access patterns.\n\n### Real-World Savings Calculation",
+   "domain": "cloudfix.com",
+   "source": "web_search",
+   "query": "S3 storage classes comparison Intelligent-Tiering Glacier for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42591617,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 48, score 0.426"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://www.seagate.com/blog/standard-vs-intelligent-tiering",
+   "url_canonical": "https://seagate.com/blog/standard-vs-intelligent-tiering",
+   "title": "AWS S3 storage: Standard vs. Intelligent-Tiering. | Seagate Brasil",
+   "snippet": "For unpredictable or dynamically changing workloads, S3 Intelligent-Tiering is the most flexible option, as it automates cost optimization without impacting performance.\n\nMeanwhile, S3 Glacier and Glacier Deep Archive are perfect for long-term data archiving for rarely accessed data, particularly for compliance or records retention, where retrievals are infrequent.\n\nCarefully evaluating your data needs will help you select the most effective and economical option for your organization. [...] S3 Intelligent-Tiering is the best storage class for unpredictable access patterns. It automatically moves your data between tiers\u2014like Frequent, Infrequent, and Archive\u2014based on usage, helping you optimize performance and lower storage costs.\n\nYes, Intelligent-Tiering is a smart default storage class for most workloads. It balances performance and cost by automatically shifting data between access tiers, including Archive Instant Access, without affecting availability. [...] S3 Standard is ideal for frequently accessed data, while S3 Intelligent-Tiering automatically shifts data between access tiers to reduce costs without sacrificing performance. This blog will explore the key differences between these two storage classes, helping you make an informed decision based on your unique business needs.",
+   "domain": "seagate.com",
+   "source": "web_search",
+   "query": "S3 storage classes comparison Intelligent-Tiering Glacier for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49758363,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 48, score 0.498"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://aws.amazon.com/s3/storage-classes",
+   "url_canonical": "https://aws.amazon.com/s3/storage-classes",
+   "title": "Object Storage Classes \u2013 Amazon S3",
+   "snippet": "The S3 storage classes include S3 Intelligent-Tiering for automatic cost savings for data with unknown or changing access patterns, S3 Standard for frequently accessed data, S3 Express One Zone for your most frequently accessed data, S3 Standard-Infrequent Access (S3 Standard-IA) and S3 One Zone-Infrequent Access (S3 One Zone-IA) for less frequently accessed data, S3 Glacier Instant Retrieval for archive data that needs immediate access, S3 Glacier Flexible Retrieval (formerly S3 Glacier) for [...] |  | S3 Standard | S3 Intelligent-Tiering | S3 Express One Zone\\ | S3 Standard-IA | S3 One Zone-IA\\ | S3 Glacier Instant Retrieval | S3 Glacier Flexible Retrieval\\\\ | S3 Glacier Deep Archive\\\\ |\n------------ [...] For a small monthly object monitoring and automation charge, S3 Intelligent-Tiering monitors access patterns and automatically moves objects that have not been accessed to lower-cost access tiers. S3 Intelligent-Tiering automatically stores objects in three access tiers: one tier that is optimized for frequent access, a 40% lower-cost tier that is optimized for infrequent access, and a 68% lower-cost tier optimized for rarely accessed data. S3 Intelligent-Tiering monitors access patterns and",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "S3 storage classes comparison Intelligent-Tiering Glacier for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-29T00:00:00+00:00",
+   "word_count": 4426,
+   "rerank_score": 0.6356076,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Amazon S3 Storage Classes",
+    "Overview",
+    "General purpose",
+    "Unknown or changing access",
+    "High performance",
+    "Infrequent access",
+    "Archive",
+    "Data residency and isolation",
+    "Performance across the S3 storage classes"
+   ],
+   "excerpt": "Amazon S3 Storage Classes Overview Open all Amazon S3 offers a range of storage classes that you can choose from based on the performance, data access, resiliency, and cost requirements of your workloads. S3 storage classes are purpose-built to provide the lowest cost storage for different access patterns. S3 storage classes are ideal for virtually any use case, including those with demanding performance needs, data lakes, data residency requirements, unknown or changing access patterns, or archival storage. The S3 storage classes include S3 Intelligent-Tiering for automatic cost savings for data with unknown or changing access patterns, S3 Standard for frequently accessed data, S3 Express One Zone for your most frequently accessed data, S3 Standard-Infrequent Access (S3 Standard-IA) and S3 One Zone-Infrequent Access (S3 One Zone-IA) for less frequently accessed data, S3 Glacier Instant Retrieval for archive data that needs immediate access, S3 Glacier Flexible Retrieval (formerly S3 Glacier) for rarely accessed long-term data that does not require immediate access, and Amazon S3 Glacier Deep Archive (S3 Glacier Deep Archive) for long-term archive and digital preservation with retrieval in hours at the lowest cost storage in the cloud. Amazon S3 provides the most durable storage in the cloud. Based on its unique architecture, S3 is designed to exceed 99.999999999% (11 nines) data durability. Additionally, S3 stores data redundantly across a minimum of 3 Availability Zones by default, providing built-in resilience against widespread disaster. Customers can store data in a single AZ to minimize storage cost or latency, in multiple AZs for"
+  },
+  {
+   "index": 5,
+   "url": "https://hidekazu-konishi.com/tools/s3_storage_class_cost_comparison_tool.html",
+   "url_canonical": "https://hidekazu-konishi.com/tools/s3_storage_class_cost_comparison_tool.html",
+   "title": "S3 Storage Class Cost Comparison Tool - Compare Amazon S3 Storage Class Costs Across Access Patterns and Retention | hidekazu-konishi.com",
+   "snippet": "Monthly cost shown in the table averages the storage component over the retention period, so IA / Glacier classes with unmet minimum storage duration will visibly inflate.\n Retrieval Size (GB) is billed per GB for IA and Glacier classes; Standard and Intelligent-Tiering have no per-GB retrieval fee.\n Data Transfer Out pricing uses a single-tier rate after the first 100 GB/month free; real accounts may qualify for tiered discounts at higher volumes. [...] Seven Storage Classes: Side-by-side monthly and retention-period cost comparison across S3 Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant Retrieval, Glacier Flexible Retrieval, and Glacier Deep Archive.\n Minimum Storage Duration: Reflects the 30 / 90 / 180-day minimums for IA and Glacier tiers, so short retention periods correctly inflate the storage portion. [...] Minimum Object Size Penalty: Applies the 128 KB (IA / Glacier Instant Retrieval) and 40 KB (Glacier Flexible / Deep Archive) billable minimums per object.\n Tiered Standard Pricing: First 50 TB / next 450 TB / over 500 TB tiers are applied to S3 Standard storage.\n Multi-Region Pricing: Seven commonly used AWS regions bundled \u2014 N. Virginia, Oregon, Ireland, Frankfurt, Tokyo, Singapore, Mumbai.\n Workload Presets: One-click Hot, Warm, Cold, and Deep-Archive scenarios for quick sanity checks.",
+   "domain": "hidekazu-konishi.com",
+   "source": "web_search",
+   "query": "S3 storage classes comparison Intelligent-Tiering Glacier for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42577294,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 48, score 0.426"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://stackoverflow.com/questions/68027379/with-amazon-s3-intelligent-tiering-how-do-you-know-which-tier-an-object-is-in",
+   "url_canonical": "https://stackoverflow.com/questions/68027379/with-amazon-s3-intelligent-tiering-how-do-you-know-which-tier-an-object-is-in",
+   "title": "With Amazon S3 Intelligent Tiering, how do you know which tier an object is in? - Stack Overflow",
+   "snippet": "> \n> This way using ListObjects API call you can identify the correct storage class of the objects and you can program a logic where the \"Restore\" button will only be enabled if the storage class is \"Glacier\" or \"Glacier Deep Archive\". Appropriately a message will be displayed to users to download the object after 3-5 hours. [...] A comment on Testing S3 Intelligent Tiering says you can fake it by changing the storage class to Glacier, but I have my doubts that this is an accurate test because Glacier and Intelligent Tiering are two different storage classes, and it doesn't make sense that Intelligent Tiering objects would suddenly change their storage class.\n\nDoes anyone have any insight? Thanks in advance.\n\nUPDATE FROM AMAZON: (tl;dr, this is not possible) [...] > \n> Now for moving objects to \"Glacier\" and \"Glacier Deep Archive\" you can configure a life cycle rule. Lets say you can configure a life cycle rule to transition objects in \"Intelligent-Tiering\" class to Glacier after 90 days and to \"Glacier Deep Archive\" after 180 days.\n>",
+   "domain": "stackoverflow.com",
+   "source": "web_search",
+   "query": "S3 storage classes comparison Intelligent-Tiering Glacier for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6469293,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://1111systems.com/blog/introduction-to-object-storage-and-aws-s3-storage-classes",
+   "url_canonical": "https://1111systems.com/blog/introduction-to-object-storage-and-aws-s3-storage-classes",
+   "title": "11:11 Object Storage and AWS S3 Storage Classes",
+   "snippet": "- - S3 Intelligent-Tiering: Ideal for data with unknown or changing access patterns, this class automatically moves data between two access tiers (frequent and infrequent) to optimize costs without impacting performance.  \n    Use Case: S3 Intelligent-Tiering is ideal for data you know you need to modify, write, or access for a short period of time, and then leave as-is, for the most part. Consider this for use cases such as Internet of Things (IoT) data analysis or log management. [...] <!--THE END-->\n\n- - S3 Glacier Deep Archive: The lowest-cost storage class, intended for data that is rarely accessed and requires retrieval times of hours.  \n    Use Case: This storage class is definitely your \u201ccompliance check box\u201d class. Use it for long-term digital records preservation for a law firm, health care, or financial services company, for example. Any data retrieval would be expensive and also take a long time. [...] <!--THE END-->\n\n- - S3 Glacier Flexible Retrieval: Suitable for long-term archive data that is rarely accessed and can tolerate retrieval times of minutes to hours. It offers a lower cost compared to Glacier Instant Retrieval.  \n    Use Case: While I\u2019m sure there are use cases for Glacier Flexible Retrieval, they must be few and far between. If you are considering Glacier for archiving backups, we recommend that you stick with Instant Retrieval.\n\n<!--THE END-->",
+   "domain": "1111systems.com",
+   "source": "web_search",
+   "query": "S3 storage classes comparison Intelligent-Tiering Glacier for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2024-09-24T00:00:00+00:00",
+   "word_count": 837,
+   "rerank_score": 0.6191726,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.496; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "11:11 Systems recently took our partnership with AWS to the next level. We\u2019re offering Amazon S3 storage, along with our award-winning support and flexible management at an unbeatable price. While we often say that Amazon S3 Infrequent Access storage is the best blend of performance and price, it\u2019s important to know that AWS offers other storage classes. In addition to infrequent access, you can purchase other storage classes directly from AWS or through 11:11 Systems. The list below provides some of the storage that choose, and will give you and idea of the classes available that will suit your particular business needs. - S3 Standard: This is the default storage class, designed for frequently accessed data. It offers high durability, availability, and performance, and includes things like more API access and data transfer for objects and storage that need to be accessed on a read-only basis. Any data written to Standard classes are eventually written to at least 3 availability zones within a region, meaning that your data will always be there when you need it. Because many of the costs are included, this is also the most expensive \u201clist price\u201d class of storage. Use Case: You should consider Amazon S3 Standard for production usage, such as leveraging it for cloud cloud applications, dynamic websites, and big data analytics. - S3 Intelligent-Tiering: Ideal for data with unknown or changing access patterns, this class automatically moves data between two access tiers (frequent and infrequent) to optimize costs without impacting performance. Use"
+  },
+  {
+   "index": 8,
+   "url": "https://www.youtube.com/watch?v=QB2TUII3wtc",
+   "url_canonical": "https://youtube.com/watch?v=QB2TUII3wtc",
+   "title": "Amazon S3 Intelligent-Tiering Overview",
+   "snippet": "Amazon S3 Intelligent-Tiering is the only cloud storage class that delivers automatic storage cost savings when data access patterns change, without performance impact or operational overhead. S3 Intelligent-Tiering is designed to optimize storage costs by automatically moving data to the most cost-effective access tier when access patterns change. Watch this video to see how you can use S3 Intelligent-Tiering as the default storage class for virtually any workload, especially data lakes, data [...] [1:51] storage cost savings of 68%, compared to the Infrequent Access tier for objects that are not accessed for a total of 90 consecutive days.\n[2:01] To recap, there are no lifecycle charges as data moves between access tiers, no retrieval charges and no impact on performance.\n[2:11] You should use S3 Intelligent-Tiering if you have data with unknown or changing or unpredictable access patterns. [...] [1:00] All of this while providing the highest durability and the highest availability.\n[1:05] S3 Intelligent-Tiering is designed for 11 nines of durability and 3 nines of availability.\n[1:11] Next, let's talk more about how Intelligent-Tiering works and when exactly should you use it.\n[1:18] When you upload or transition data into the Intelligent-Tiering storage class, objects are first stored in the Frequent Access tier,",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "S3 storage classes comparison Intelligent-Tiering Glacier for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://www.reddit.com/r/aws/comments/1v415k4/optimizing_s3_storage_classes",
+   "url_canonical": "https://reddit.com/r/aws/comments/1v415k4/optimizing_s3_storage_classes",
+   "title": "Optimizing S3 Storage Classes? : r/aws - Reddit",
+   "snippet": "S3 Intelligent Tiering, which will after-the-fact determine your best storage class and retconn you into it. intelligent tiering has no",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "S3 storage classes comparison Intelligent-Tiering Glacier for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47431523,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 48, score 0.474"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://awsforengineers.com/blog/s3-lifecycle-rules-automate-storage-and-cut-costs",
+   "url_canonical": "https://awsforengineers.com/blog/s3-lifecycle-rules-automate-storage-and-cut-costs",
+   "title": "Amazon S3 Lifecycle Rules: Automate Storage and Control Costs",
+   "snippet": "S3 supports specific transition paths between storage classes. For example, objects in S3 Standard can move to Standard-IA, Intelligent-Tiering, One Zone-IA, Glacier Instant Retrieval, Glacier Flexible Retrieval, or Glacier Deep Archive. Later transitions are more limited: Glacier Flexible Retrieval can transition to Deep Archive, while Deep Archive cannot transition to another class through Lifecycle. Check AWS's supported transition paths before building a sequence of rules. [...] Transition: move current or noncurrent versions to a supported storage class.\n Expiration: expire current versions, permanently delete selected noncurrent versions, or remove eligible expired object delete markers. The effect depends on bucket versioning.\n Abort incomplete multipart uploads: stop unfinished uploads after a chosen number of days and remove their stored parts. [...] Since September 2024, the default behavior for new and modified lifecycle configurations prevents objects smaller than 128 KB from transitioning to any storage class. Configurations created before that change keep their previous behavior until modified; modifying one applies the newer default. Explicit object-size filters can override the default, but include small objects only after estimating transition and storage charges.\n\n## Create a scoped lifecycle rule",
+   "domain": "awsforengineers.com",
+   "source": "web_search",
+   "query": "S3 Lifecycle rules move data between storage classes for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-10-24T00:00:00+00:00",
+   "word_count": 1600,
+   "rerank_score": 0.657297,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Amazon S3 Lifecycle Rules: Automate Storage and Control Costs",
+    "How S3 Lifecycle rules work",
+    "Check transition and storage costs",
+    "Create a scoped lifecycle rule",
+    "Best practices for S3 Lifecycle rules",
+    "Account for versioning and delete markers",
+    "Choose actions for current and noncurrent versions",
+    "Review the affected objects before enabling a rule",
+    "Frequently asked questions",
+    "Do Lifecycle rules measure inactivity?",
+    "Can Lifecycle delete objects in a versioning-enabled bucket?",
+    "Do S3 Lifecycle rules apply to existing objects?",
+    "Can Lifecycle transition an object to any storage class?",
+    "Use lifecycle rules with retention and recovery in mind"
+   ],
+   "excerpt": "Amazon S3 Lifecycle Rules: Automate Storage and Control Costs Published on \u00b7 Updated on Added optional course recommendation with affiliate links; technical guidance was not re-reviewed. Earlier technical update (2026-10-04): Updated lifecycle timing, transition limits and costs, versioned-object behavior, and a scoped configuration example. Amazon S3 Lifecycle lets you define rules that transition or expire objects in a bucket. A rule can cover a bucket or a filtered set of objects, and can manage current versions, noncurrent versions, expired delete markers, or incomplete multipart uploads. Lifecycle rules follow object age and configured filters; they do not detect whether an object has actually been accessed. A transition set for 90 days means 90 days since the object was created or last modified, not 90 days of inactivity. For changing or unknown access patterns, compare S3 Intelligent-Tiering with age-based rules. Storage-class tradeoffs are covered in our Amazon S3 storage class guide. How S3 Lifecycle rules work A lifecycle rule combines a filter with one or more actions. You can filter by key prefix, object tags, object size, or combinations of those fields. For transition and expiration actions, Days is measured from object creation (the last-modified time). For actions on noncurrent versions, NoncurrentDays is measured from when a version became noncurrent. Rules apply to existing objects as well as future objects. If an existing object already meets a rule's age and filter conditions, S3 can begin processing it after you save the configuration. Transitions and deletions are asynchronous, so an eligible action may"
+  },
+  {
+   "index": 11,
+   "url": "https://medium.com/@tobbyobioma195/automating-the-migration-of-data-between-different-storage-classes-using-s3-lifecycle-policies-and-e4a9b4346e07",
+   "url_canonical": "https://medium.com/@tobbyobioma195/automating-the-migration-of-data-between-different-storage-classes-using-s3-lifecycle-policies-and-e4a9b4346e07",
+   "title": "Medium",
+   "snippet": "## What Are S3 Lifecycle Policies?\n\nAn S3 Lifecycle Policy is a set of rules that automates the transition of data between storage classes over time. These policies enable people, developers or businesses to move data from more expensive, high-performance storage to cheaper, infrequently accessed, or archival storage as the data ages or becomes less important. It can also be used to delete data that is no longer needed after a certain period. [...] 4. Configure Transitions: Specify the conditions under which objects should move between storage classes. For example: After 30 days of no access, move from S3 Standard to S3 Standard-IA, \u2192 After 90 days of no access, move from S3 Standard-IA to S3 Glacier.\n5. Set Expiration: Optionally, define when to delete objects. For example, you can set objects to expire (i.e., be deleted) 365 days after creation or after being archived for a set time. [...] Without proper data management strategies, businesses may spend more than necessary on storage costs. This is where S3 Lifecycle Policies become valuable. They help businesses automatically manage and move data to the most cost-effective storage class based on its usage patterns.\n\n## Key Benefits of Using S3 Lifecycle Policies",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "S3 Lifecycle rules move data between storage classes for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5602773,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://www.everpuredata.com/knowledge/what-is-s3-lifecycle-policy.html",
+   "url_canonical": "https://everpuredata.com/knowledge/what-is-s3-lifecycle-policy.html",
+   "title": "What Is an S3 Lifecycle Policy | Everpure | Everpure",
+   "snippet": "Moving Objects\n\nLifecycle policies can also be configured to move objects between different storage classes. For example, you can transition frequently accessed data to the S3 Standard storage class for optimal performance and move less frequently accessed data to the S3 Intelligent-Tiering class to save costs without sacrificing availability and latency. [...] An S3 lifecycle policy is a set of rules that define actions to be taken on objects in an S3 bucket over time. These policies allow you to automate the transition of objects between different storage classes (such as moving data from standard storage to infrequent access storage) or even delete objects after a specified retention period. Lifecycle policies are highly customizable, allowing businesses to tailor their data management strategies to specific needs. [...] A common transition rule might involve moving objects from the S3 Standard storage class to the S3 Intelligent-Tiering storage class after 30 days of inactivity. If the data remains inactive for another 60 days, it can further be transitioned to the S3 One Zone-Infrequent Access storage class, offering even more significant cost savings.\n\nTo create an S3 lifecycle policy, you first need to create an S3 bucket.\n\nTo create an S3 bucket:",
+   "domain": "everpuredata.com",
+   "source": "web_search",
+   "query": "S3 Lifecycle rules move data between storage classes for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2026-12-01T00:00:00+00:00",
+   "word_count": 973,
+   "rerank_score": 0.54564947,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.474; set full at 8"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "Well-written Amazon Simple Storage Service (S3) lifecycle policies are essential for efficient data management, cost optimization, and streamlined storage solutions in the cloud, as they help to ensure seamless handling and protection of data throughout its lifecycle. Amazon S3 is a highly scalable and secure cloud-based object storage service offered by Amazon Web Services (AWS). It allows businesses to store and retrieve any amount of data at any time and from anywhere. S3 stores data in containers called buckets, which store data as objects. These objects can be anything from images and videos to application backups and large data sets. In Amazon S3, objects represent the data you store. An object contains the data itself, a unique, bucket-specific key acts as the identifier, and metadata that describes the object. Objects can range in size from a few bytes to multiple terabytes. While the flexibility of storing diverse data types in S3 is invaluable, it's also important to be able to efficiently manage these objects because all objects take up space. Unused or infrequently accessed data can accumulate, leading to increased storage costs and reduced overall system performance. This is where S3 lifecycle policies come into play. An S3 lifecycle policy is a set of rules that define actions to be taken on objects in an S3 bucket over time. These policies allow you to automate the transition of objects between different storage classes (such as moving data from standard storage to infrequent access storage) or even delete objects after a"
+  },
+  {
+   "index": 13,
+   "url": "https://www.netapp.com/blog/aws-cvo-blg-s3-lifecycle-rules-using-bucket-lifecycle-configurations",
+   "url_canonical": "https://netapp.com/blog/aws-cvo-blg-s3-lifecycle-rules-using-bucket-lifecycle-configurations",
+   "title": "S3 Lifecycle Rules: Using Bucket Lifecycle Configurations | NetApp",
+   "snippet": "Amazon S3 storage tier transitions can follow the waterfall model as illustrated below:\n\nWhen the lifecycle patterns of data are known clearly, customers can select specific storage classes for the data to transition to. When the lifecycle patterns of data are not clearly known, data can be transitioned to the S3 Intelligent-Tiering class instead, where Amazon S3 will manage the tiering behind the scenes. [...] Transition actions are typically a set of rules that can be configured to make current versions of the S3 objects move/tier between various storage classes upon reaching a specific lifetime (in number of days). [...] AWS S3 lifecycle configuration is a collection of rules that define various lifecycle actions that can automatically be applied to a group of Amazon S3 objects. These actions can be either transition actions (which makes the current version of the S3 objects transition between various S3 storage classes) or they could be expiration actions (which defines when an S3 object expires).",
+   "domain": "netapp.com",
+   "source": "web_search",
+   "query": "S3 Lifecycle rules move data between storage classes for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.45202848,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 48, score 0.452"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+   "title": "Transitioning objects using Amazon S3 Lifecycle - Amazon Simple Storage Service",
+   "snippet": "In an S3 Lifecycle configuration, you can define rules to transition objects from one storage class to another to save on storage costs. When you don't know the access patterns of your objects, or if your access patterns are changing over time, you can transition the objects to the S3 Intelligent-Tiering storage class for automatic cost savings. For information about storage classes, see Understanding and managing Amazon S3 storage classes. [...] You can use an S3 Lifecycle configuration rule to convert the storage class of an object from S3 Glacier Flexible Retrieval to the S3 Glacier Deep Archive storage class only. If you want to change the storage class of an object that is stored in S3 Glacier Flexible Retrieval to a storage class other than S3 Glacier Deep Archive, you must use the restore operation to make a temporary copy of the object first. Then use the copy operation to overwrite the object specifying S3 Standard, S3 [...] You cannot use an S3 Lifecycle configuration rule to convert the storage class of an object from S3 Glacier Deep Archive to any other storage class. If you want to change the storage class of an archived object to another storage class, you must use the restore operation to make a temporary copy of the object first. Then use the copy operation to overwrite the object specifying S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 One Zone-IA, S3 Glacier Instant Retrieval, S3 Glacier",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "S3 Lifecycle rules move data between storage classes for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 2607,
+   "rerank_score": 0.6533265,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Transitioning objects using Amazon S3 Lifecycle",
+    "Supported transitions",
+    "Supported lifecycle transitions",
+    "Constraints and considerations for transitions",
+    "Objects smaller than 128 KB will not transition by default to any storage class",
+    "You are charged for transitioning objects before their minimum storage duration",
+    "Tag-based filters and eligibility evaluation",
+    "Transitioning to the S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive storage classes (object archival)",
+    "General considerations",
+    "Cost considerations",
+    "Restoring archived objects"
+   ],
+   "excerpt": "Transitioning objects using Amazon S3 Lifecycle You can add transition actions to an S3 Lifecycle configuration to tell Amazon S3 to move objects to another Amazon S3 storage class. For more information about storage classes, see Understanding and managing Amazon S3 storage classes. Some examples of when you might use S3 Lifecycle configurations in this way include the following: - When you know that objects are infrequently accessed, you might transition them to the S3 Standard-IA storage class. - You might want to archive objects that you don't need to access in real time to the S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive storage classes. Encrypted objects remain encrypted throughout the storage class transition process. Supported transitions In an S3 Lifecycle configuration, you can define rules to transition objects from one storage class to another to save on storage costs. When you don't know the access patterns of your objects, or if your access patterns are changing over time, you can transition the objects to the S3 Intelligent-Tiering storage class for automatic cost savings. For information about storage classes, see Understanding and managing Amazon S3 storage classes. Amazon S3 supports a waterfall model for transitioning between storage classes, as shown in the following diagram. Supported lifecycle transitions Amazon S3 supports the following lifecycle transitions between storage classes using an S3 Lifecycle configuration. - The S3 Standard storage class to the S3 Standard-IA, S3 Intelligent-Tiering, S3 One Zone-IA, S3 Glacier Instant Retrieval, S3 Glacier Flexible Retrieval, or S3 Glacier"
+  },
+  {
+   "index": 15,
+   "url": "https://www.youtube.com/watch?v=c5PKWc_n2Kc",
+   "url_canonical": "https://youtube.com/watch?v=c5PKWc_n2Kc",
+   "title": "Understanding Amazon S3 Lifecycle Management Policies | Amazon Web Services",
+   "snippet": "[5:04] So in this case, this rule will only act on objects which are more than one MB in size.\n[5:09] For this example, we'll just apply it to all objects in the bucket.\n[5:13] And as you see here, there's five things you can do with lifecycle rule actions.\n[5:18] The first one is to move current versions of the objects between storage classes.\n[5:22] So as you saw previously in the example what I mentioned, you can use this to move the current versions of the objects between storage classes. [...] [6:50] With this rule set up, the object will live in Amazon S3 Standard for 365 days, and once 365 days passes, it's gonna expire and mark that object for deletion.\n[7:02] Now the next thing is moving non-current versions of the objects between storage classes.\n[7:08] So when you select that, you can move a non-current version between the storage classes, just as you saw previously, where we are moving current version of the storage classes. [...] [2:30] This is how you can cost optimize your buckets, by moving objects from one storage class to another once you know the access patterns of the objects in your bucket.\n[2:42] So this is how you can use Amazon S3 lifecycle to optimize your storage spend.\n[2:47] You can do two things, you can either transition objects, which means you can transition objects from one storage class to another, or you can either expire objects,",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "S3 Lifecycle rules move data between storage classes for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://www.infracost.io/resources/finops-policies/aws-s3-cheaper-storage-class",
+   "url_canonical": "https://infracost.io/resources/finops-policies/aws-s3-cheaper-storage-class",
+   "title": "Amazon S3 \u2013 Consider Deleting or Moving Old Objects to a Cheaper Storage Class",
+   "snippet": "This is a common source of slow, compounding S3 spend. Log, backup, and export buckets grow quietly, and most of their contents are never read again after the first few weeks.\n\nAn S3 lifecycle rule fixes the pattern at the bucket level. Objects transition to S3 Standard-IA, S3 Glacier Instant Retrieval, or S3 Glacier Flexible Retrieval after a set number of days. Objects with no long-term value expire and stop billing entirely. [...] An Amazon S3 lifecycle policy for old objects moves aging S3 objects to a cheaper storage class, or deletes them, at a set age. Without an S3 lifecycle rule, every object stays in S3 Standard and is billed at the S3 Standard rate for as long as it exists. Apply this policy to buckets where data is read less often as it ages, such as logs, backups, exports, and build output.\n\n## Policy at a Glance [...] 1. Find every\n   \n   `aws_s3_bucket` resource in Terraform and check whether a matching `aws_s3_bucket_lifecycle_configuration` resource exists.\n2. For each bucket without a lifecycle rule, ask the bucket owner how the data is read over time and how long it must be kept.\n3. Pick a target storage class from that access pattern. Use S3 Standard-IA for occasional reads, S3 Glacier Instant Retrieval for rare reads that still need millisecond access, and S3 Glacier Flexible Retrieval for archives.",
+   "domain": "infracost.io",
+   "source": "web_search",
+   "query": "S3 Lifecycle rules move data between storage classes for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47767657,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 48, score 0.478"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://github.com/aws-samples/change-object-storage-class-in-amazon-s3",
+   "url_canonical": "https://github.com/aws-samples/change-object-storage-class-in-amazon-s3",
+   "title": "GitHub - aws-samples/change-object-storage-class-in-amazon-s3 \u00b7 GitHub",
+   "snippet": "The provided code is a Lambda function designed to move objects between different Amazon S3 storage classes. While S3 lifecycle rules can also transition objects between storage classes, there are several reasons why you might want to use this Lambda function instead: [...] 2. Granular Control: Instead of applying lifecycle rules at the bucket or prefix level, this Lambda function allows you to move specific objects to a different storage class based on your custom logic or conditions. This granular control can be beneficial in scenarios where you need to handle objects differently based on their metadata, content, or other factors. [...] 1. Event-driven Automation: This Lambda function is triggered by an S3 event notification, allowing you to automatically move objects to a different storage class as soon as they are uploaded or modified. This provides more immediate and responsive storage class management compared to relying on lifecycle rules, which operate on a scheduled basis.",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "S3 Lifecycle rules move data between storage classes for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.26737186,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 48, score 0.267"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://builder.aws.com/content/3LJUZSb2JtJVTMsoHAYrC6nhkyo/optimizing-s3-storage-with-lifecycle-policies-a-beginners-guide",
+   "url_canonical": "https://builder.aws.com/content/3LJUZSb2JtJVTMsoHAYrC6nhkyo/optimizing-s3-storage-with-lifecycle-policies-a-beginners-guide",
+   "title": "Optimizing S3 Storage with Lifecycle Policies: A Beginner's Guide | AWS Builder Center",
+   "snippet": "# Optimizing S3 Storage with Lifecycle Policies: A Beginner's Guide\n\nIn this article, I'll share my journey learning about S3 lifecycle and storage optimization. We'll explore simple techniques to manage your S3 storage cost effectively.\n\nGibzBGibzB\n\nCloud Engineer with a knack for automation\n\nEnjoyed reading this content? Let the author know!\n\nYour likes, comments, shares, and saves help creators reach more builders.\n\nLoading recommendations",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "S3 Lifecycle rules move data between storage classes for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.52071625,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 48, score 0.521"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://repost.aws/questions/QUoIJsWXQnTum884s8FAEURg/cost-efficient-way-to-move-millions-of-files-to-another-storage-class",
+   "url_canonical": "https://repost.aws/questions/QUoIJsWXQnTum884s8FAEURg/cost-efficient-way-to-move-millions-of-files-to-another-storage-class",
+   "title": "Cost efficient way to move millions of files to another storage class | AWS re:Post",
+   "snippet": "If you agree, AWS and approved third parties will also use cookies to provide useful site features, remember your preferences, and display relevant content, including relevant advertising. To accept or decline all non-essential cookies, choose \u201cAccept\u201d or \u201cDecline.\u201d To make more detailed choices, choose \u201cCustomize.\u201d [...] We use essential cookies and similar tools that are necessary to provide our site and services. We use performance cookies to collect anonymous statistics, so we can understand how customers use our site and make improvements. Essential cookies cannot be deactivated, but you can choose \u201cCustomize\u201d or \u201cDecline\u201d to decline performance cookies.",
+   "domain": "repost.aws",
+   "source": "web_search",
+   "query": "S3 Lifecycle rules move data between storage classes for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3193235,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 48, score 0.319"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://repost.aws/knowledge-center/optimize-ebs-volumes",
+   "url_canonical": "https://repost.aws/knowledge-center/optimize-ebs-volumes",
+   "title": "Reduce costs for Amazon EBS volumes | AWS re:Post",
+   "snippet": "Use retention policies to automatically delete old backups.\n Use AWS Backup lifecycle policies to move infrequently accessed snapshots to the Amazon EBS Snapshots Archive tier. You can save up to 75% on storage for snapshots retained longer than 90 days.\n Review and delete unused snapshots regularly.\n Monitor snapshot costs with cost allocation tags and AWS Cost Explorer. [...] ### Choose a backup management approach\n\nBoth AWS Backup and Amazon Data Lifecycle Manager create incremental Amazon EBS snapshots. After the initial full snapshot, subsequent snapshots store only new or changed data blocks. You incur charges based on the amount of backup storage used, not the fully provisioned volume size. There are no minimum fees or setup charges for either approach.\n\nUse AWS Backup to do the following: [...] Automate snapshot creation and retention for Amazon EBS volumes with tag-based policies.\n Set up Amazon EBS backup schedules without additional management costs beyond snapshot storage.\n Create application-consistent snapshots with pre and post scripts.\n\n### Reduce backup costs\n\nTake the following actions:",
+   "domain": "repost.aws",
+   "source": "web_search",
+   "query": "reduce EBS snapshot costs AWS storage optimization for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.43438992,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 48, score 0.434"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://www.nops.io/blog/cost-optimize-ebs-snapshots-on-aws",
+   "url_canonical": "https://nops.io/blog/cost-optimize-ebs-snapshots-on-aws",
+   "title": "How to Cost Optimize EBS Snapshots on AWS | nOps",
+   "snippet": "Rule of thumb: Archive tier saves money when (restore probability \u00d7 $0.03/GB) + (storage cost over time) is less than Standard tier storage cost. For most use cases, this means snapshots with <5% annual restore probability and 6+ month retention.\n\n## Automate Retention with Data Lifecycle Manager and AWS Backup\n\nManual snapshot management doesn't scale. AWS provides two native tools to automate snapshot creation, retention, and deletion:\n\n### Amazon Data Lifecycle Manager (DLM) [...] Best practice: Use AWS Cost Explorer or a third-party tool to identify the true unique data in each snapshot before deleting. Focus on deleting the final snapshot in a chain or snapshots with high unreferenced data percentages (25%+).\n\n## EBS Snapshot Archive Tradeoffs\n\nAWS's Archive tier offers 75% cost savings ($0.0125 vs. $0.05 per GB-month), but it comes with critical tradeoffs: [...] 3. Fast Snapshot Restore (FSR): Optional features such as Fast Snapshot Restore have separate charges beyond standard snapshot storage costs. Enabling FSR costs $0.75 per snapshot per Availability Zone per hour\u2014use sparingly and only for production-critical recovery scenarios\n\n4. Compliance storage overhead: If you're required to retain snapshots for 7+ years, consider migrating older snapshots to EBS snapshot archive",
+   "domain": "nops.io",
+   "source": "web_search",
+   "query": "reduce EBS snapshot costs AWS storage optimization for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.30660018,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 48, score 0.307"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/ebs-migrate-ebs-snapshots.html",
+   "url_canonical": "https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/ebs-migrate-ebs-snapshots.html",
+   "title": "Modify Amazon EBS snapshots - AWS Prescriptive Guidance",
+   "snippet": "Deleting EBS volumes and managing the retention and archiving of snapshots is an important aspect to control costs from the start. You can back up the data on your EBS volumes to Amazon Simple Storage Service (Amazon S3) by taking point-in-time snapshots. Snapshots are incremental backups, so they save only the blocks on the devices that changed after your most recent snapshot. This minimizes the time required to create the snapshot and saves on storage costs by not duplicating data. Each [...] The following table compares the standard and archive tiers per month at just 50 TB of usage. Even at this lower scale it's still thousands of dollars of savings annually.\n\n| Amazon EBS Snapshot Storage | Cost per month | Cost per year |\n --- \n| Standard 50 TB | $312.50 | $3,750 |\n| Archive 50 TB | $78.13 | $937.60 |\n| Annual savings | $2,812.40 |\n\n## Cost optimization recommendations [...] from standard to archival is significant and should be a key consideration when setting up your snapshot strategy. Amazon EBS Snapshots Archive offers up to 75 percent lower snapshot storage costs for snapshots that you plan to store for 90 days or longer and that you rarely need to access.",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "reduce EBS snapshot costs AWS storage optimization for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29945382,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 48, score 0.299"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://www.youtube.com/watch?v=3BEhMQaV-QA",
+   "url_canonical": "https://youtube.com/watch?v=3BEhMQaV-QA",
+   "title": "Cost Optimize Amazon EBS Snapshots | FinOps",
+   "snippet": "only the archived copy of this snapshot so there are some complexities to the whole archival process here that you'll want to be aware of but you can use that archival option for longer term storage for a minimum of 90 days keep in mind in order to reduce your storage costs by 75% from 5 cents per gigabyte down to 1.25 cents per gigabyte and again just use that for snapshots that you're hoping you never have to access in the future or aren't really intending to okay now one other thing I wanted [...] # Cost Optimize Amazon EBS Snapshots | FinOps\n\nAmazon EBS snapshots can easily be overlooked during cost optimization efforts. In this video, we will explore some mechanisms you can use to optimize the costs of EBS volume snapshots. For example, you can manually delete snapshots after a period of time, move snapshots to archive storage, automatically retain snapshots with lifecycle rules, or use the AWS Recycle Bin to terminate snapshots after a specified retention period. [...] and say Hey I want to recover that particular snapshot and we can put it right back into our account and refresh the snapshot screen right here and we can see that we've brought that EBS snapshot back into into existence so we can use it once again so the recycle bin is a nice option the life cycle manager is a nice option using the archival storage tier is a nice option to reduce costs and uh also using a good tagging strategy if you're doing more of a manual approach and you don't want to use",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "reduce EBS snapshot costs AWS storage optimization for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://www.wiz.io/academy/cloud-cost/ebs-cost",
+   "url_canonical": "https://wiz.io/academy/cloud-cost/ebs-cost",
+   "title": "EBS Cost Optimization: How To Stop Your Block Storage Bill From Spiraling | Wiz",
+   "snippet": "chains can lead to a sprawling, expensive collection of snapshots if not managed with a strict lifecycle policy. It\u2019s also important to understand that deleting snapshots doesn\u2019t always result in immediate cost savings. Because EBS snapshots are incremental and share data blocks, deleting one snapshot won\u2019t necessarily reduce storage costs if its data is still referenced by newer snapshots in the chain. AWS will automatically preserve any blocks still in use, so the overall footprint might [...] - Automate with Amazon Data Lifecycle Manager (DLM): This is your best friend for snapshot management. Create policies that target volumes by tags (e.g., `backup-policy:daily-7-day-retention`). You can define schedules, retention rules (for instance, keep 7 daily, 4 weekly, and 12 monthly snapshots), and even automate copying snapshots to other regions for disaster recovery. [...] - Archive what you don't need daily: For long-term compliance backups that you rarely access, use the EBS Snapshots Archive tier. This is a great tactic for long-term cloud cost savings, reducing storage costs by up to 75% compared to the standard tier. It's perfect for that 7-year retention policy where you only need to store the data \"just in case.\"",
+   "domain": "wiz.io",
+   "source": "web_search",
+   "query": "reduce EBS snapshot costs AWS storage optimization for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.35669366,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 48, score 0.357"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 25,
+   "url": "https://www.druva.com/blog/archiving-amazon-ebs-snapshots-to-s3-to-optimize-storage-costs",
+   "url_canonical": "https://druva.com/blog/archiving-amazon-ebs-snapshots-to-s3-to-optimize-storage-costs",
+   "title": "Amazon EBS Snapshots: Archive to S3 + Optimize Storage Cost | Druva",
+   "snippet": "Druva\u2019s automated, long-term retention tiering allows customers the ability to manage the full lifecycle of their Amazon EBS snapshots on a policy driven basis. You can transition your Amazon EBS snapshots to any of the Amazon S3 storage classes, including Amazon S3 Glacier and Amazon S3 Glacier Deep Archive, as part of a standard backup policy, significantly reducing costs, while retaining availability for business continuity and compliance. [...] For many organizations, there is often a need to retain backup copies for long-term reasons such as business continuity, compliance, or customer contracts. So when it comes to cost optimization options, it\u2019s beneficial to look for the most cost-effective and appropriate AWS storage option to meet your needs. For example, the standard cost for EBS snapshots is $0.05 per GB-month of data stored. Currently, AWS does not offer a low-cost storage tier for EBS snapshots. As a result, customers are [...] This blog takes a look at how customers can achieve storage efficiency, and lower AWS monthly bills by archiving data from the more expensive Amazon elastic block storage (EBS), to various, less expensive Amazon simple storage service (S3) tiers.\n\n## Low-cost, long-term snapshot storage\n\nAs we have highlighted in a previous blog, AWS users are responsible under the AWS shared ownership responsibility model to protect all of their most critical data across AWS workloads.",
+   "domain": "druva.com",
+   "source": "web_search",
+   "query": "reduce EBS snapshot costs AWS storage optimization for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.43784812,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 48, score 0.438"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://www.reddit.com/r/aws/comments/1jyk2m0/cost_optimization_for_an_aws_customer_with_50",
+   "url_canonical": "https://reddit.com/r/aws/comments/1jyk2m0/cost_optimization_for_an_aws_customer_with_50",
+   "title": "Saving Costs on dated (3 - 5 years old) EBS / EC2 Snapshots : r/aws",
+   "snippet": "if you're looking to reduce costs, definitely consider moving old snapshots to s3 glacier\u2014 it's way cheaper for long-term storage, and you won't",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "reduce EBS snapshot costs AWS storage optimization for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5510187,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "robots_disallowed",
+    "detail": "disallowed by https://www.reddit.com/robots.txt"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://www.eon.io/blog/ebs-pricing",
+   "url_canonical": "https://eon.io/blog/ebs-pricing",
+   "title": "AWS EBS Pricing: gp3, io2 + Snapshot Costs Explained (2027) | Eon",
+   "snippet": "Usage types under EC2-Other are granular enough to separate volume storage, IOPS, throughput, and snapshots. Cost allocation tags on snapshots attribute a chain back to its owner. Volume charges keep running on stopped instances and on volumes attached to nothing, one of the standard AWS cost reduction categories.\n\nSnapshot lineage has no owner. A volume gets deleted, its chain keeps billing, and nothing in the console connects the two.\n\n## Which EBS volume type to choose\n\nChoose gp3 if you: [...] Yes. gp3 costs $0.08 per GB-month against $0.10 for gp2, a 20% reduction at identical 3,000 IOPS baseline performance. The saving widens on IOPS-heavy workloads, because gp2 ties performance to capacity while gp3 prices the two separately.\n\n### How is EBS snapshot pricing calculated? [...] Fast Snapshot Restore left enabled on four snapshots across three Availability Zones for a full month costs 4 \u00d7 3 \u00d7 730 \u00d7 $0.75, or $6,570. The snapshots themselves might store 1 TB at $50.00. The pre-warming outruns the storage 131 to 1.\n\nProvisioned Rate scales with full snapshot size rather than the recovery footprint you needed. Volume Clones, by contrast, cost $0.48 to copy a 600 GB written volume in seconds, useful for CI pipelines that need production-shaped data on demand.",
+   "domain": "eon.io",
+   "source": "web_search",
+   "query": "reduce EBS snapshot costs AWS storage optimization for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2750742,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 48, score 0.275"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://aws.amazon.com/ebs/pricing",
+   "url_canonical": "https://aws.amazon.com/ebs/pricing",
+   "title": "EBS Pricing",
+   "snippet": "Snapshot storage is based on the amount of space your data consumes in Amazon Simple Storage Service (Amazon S3). Because Amazon EBS does not save empty blocks, it is likely that the snapshot size will be considerably less than your volume size. For the first snapshot of a volume, Amazon EBS saves a full copy of your data to Amazon S3. For each incremental snapshot, only the changed part of your Amazon EBS volume is saved. Copying EBS snapshots is charged for the data transferred across [...] When you archive an EBS snapshot, a full copy of the snapshot is stored in the EBS Snapshots Archive tier. Let\u2019s say that you take an EBS snapshot of an EBS volume that is 1,000 GB in size, and that at the time when the snapshot is taken, 200 GB of data has been written to the volume. If you archive this snapshot, an archived snapshot that is 200 GB in size is created and stored in the EBS Snapshots Archive tier. In a Region that charges $0.0125 per GB-month for the EBS Snapshots Archive [...] Let\u2019s say that you temporarily restore the 200 GB snapshot from the archive tier for a period of 15 days. In this same Region, you are charged a one-time retrieval fee of $6 ($0.03 per GB 200 GB). For this Region, with a $0.05 per GB-month for EBS Snapshots Standard storage, the restored snapshot incurs charges of $5 for the period of 15 days ($0.05 per GB-month  200 GB 15 days/30 days). When the 15-day restore period expires, the snapshot is tiered back to archive, and you are no longer",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "reduce EBS snapshot costs AWS storage optimization for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3320293,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 48, score 0.332"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://aws.amazon.com/blogs/storage/cost-optimizing-amazon-ebs-volumes-using-aws-compute-optimizer",
+   "url_canonical": "https://aws.amazon.com/blogs/storage/cost-optimizing-amazon-ebs-volumes-using-aws-compute-optimizer",
+   "title": "Cost-optimizing Amazon EBS volumes using AWS Compute Optimizer | AWS Storage Blog",
+   "snippet": "In this post, I demonstrated how to use Compute Optimizer recommendations to select the right storage configuration and avoid over-provisioning and under-provisioning your EBS volumes. With the correct set up, you can cost-optimize your block storage by fully utilizing it to deliver the desired performance. I also demonstrated how to quantify monthly savings of migrating your EBS volumes from gp2 to gp3 for large AWS Organizations where you could have hundreds of EBS volumes. Quantifying cost [...] With Amazon Elastic Block Store (EBS), you should right-size your volume performance, as under-utilized volumes mean wasted resources, and over-utilized volumes don\u2019t leave enough room for spiky workloads. To help you right-size your EBS volumes, AWS Compute Optimizer analyzes your AWS resource utilization data collected by Amazon CloudWatch from the past 14 days (paid option available for up to three months of data) to identify the optimal resource configuration. These recommendations are [...] In this post, I will cover how to use Compute Optimizer recommendations to identify the optimal volume configuration, determine the correct level of performance needed, and quantify the potential monthly cost savings. Compute Optimizer delivers intuitive and easily actionable EBS volume recommendations so that you can identify optimal provisioned IOPS settings and volume sizes for your EBS volumes based on your performance needs, without requiring specialized knowledge or investing substantial",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "reduce EBS snapshot costs AWS storage optimization for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.20929222,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 48, score 0.209"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://www.databricks.com/blog/expensive-delta-lake-s3-storage-mistakes-and-how-fix-them",
+   "url_canonical": "https://databricks.com/blog/expensive-delta-lake-s3-storage-mistakes-and-how-fix-them",
+   "title": "Expensive Delta Lake S3 Storage Mistakes (And How to Fix Them) | Databricks Blog",
+   "snippet": "Colder storage classes have a lower cost per GB to store data, but incur higher costs and latency when retrieving it. We want to take advantage of these for Lakehouse storage as well, but if applied without caution, they can have significant consequences for query performance and even result in higher costs than simply storing everything in S3 Standard.\n\n#### Storage Class Mistakes [...] Using lifecycle policies, S3 can automatically move files to different storage classes after a period of time from when the object was created. Cool tiers like S3-IA seem like a safe option on the surface because they still have a fast retrieval time; however, this depends on exact query patterns. [...] ### Storage Tiers\n\n#### Comparing Storage Classes\n\nS3 offers flexible storage classes for storing data at rest, which can be broadly categorized as hot, cool, cold, and archive. These refer to how frequently data is accessed and how long it takes to retrieve:",
+   "domain": "databricks.com",
+   "source": "web_search",
+   "query": "S3 storage class selection mistakes common pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.20296437,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 48, score 0.203"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://www.resumelens.org/blog/aws/aws-s3-storage-classes",
+   "url_canonical": "https://resumelens.org/blog/aws/aws-s3-storage-classes",
+   "title": "AWS S3 Storage Classes: Standard, IA, Glacier, Intelligent-Tiering Compared \u2014 ResumeLens AWS Blog",
+   "snippet": "Every S3 storage class is priced around a different access frequency assumption, and picking the wrong class for the wrong data pattern is a silent, compounding cost that only surfaces on the monthly bill.The good news is that lifecycle rules automate the transitions, and Intelligent-Tiering handles uncertainty entirely \u2014 once you understand when each class applies.\n\n## S3 fundamentals: what you're actually paying for [...] - Using Glacier for data that needs same-day access. Glacier Flexible's minimum restore time is minutes (Expedited, $0.03/GB) to 12 hours (Bulk). Treating Glacier as a slightly slower Standard is a design error that shows up as SLA breaches when operations teams need data quickly. [...] ### S3 Standard\n\nThe default class. No minimum storage duration, no retrieval fee, millisecond access latency. Appropriate for actively read data \u2014 application assets, user uploads, recently generated reports, or anything accessed more than once per month. Replicated across at least three AZs. At ~$0.023/GB-month it is the most expensive storage class, which is acceptable because it charges nothing for retrieval.\n\n### Standard-IA (Infrequent Access)",
+   "domain": "resumelens.org",
+   "source": "web_search",
+   "query": "S3 storage class selection mistakes common pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2026-03-10T00:00:00+00:00",
+   "word_count": 1547,
+   "rerank_score": 0.6755297,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "S3 fundamentals: what you're actually paying for",
+    "The storage class lineup",
+    "S3 Standard",
+    "Standard-IA (Infrequent Access)",
+    "One Zone-IA",
+    "Intelligent-Tiering",
+    "Glacier Instant Retrieval",
+    "Glacier Flexible Retrieval and Deep Archive",
+    "Storage class comparison",
+    "Lifecycle rules: automating transitions",
+    "Versioning, MFA delete, and Object Lock",
+    "Common pitfalls",
+    "Encryption at rest",
+    "Complete AWS Training \u2014 Beginner to Architect",
+    "References & further reading"
+   ],
+   "excerpt": "S3 fundamentals: what you're actually paying for S3 charges on three dimensions: storage per GB-month, request operations (GET, PUT, LIST), and data transfer out (egress). Storage is cheap \u2014 Standard costs roughly $0.023/GB-month in us-east-1. Egress is expensive \u2014 $0.09/GB to the internet, with the first 100 GB/month free. Requests are generally negligible in isolation but can accumulate if applications make millions of small LIST or HEAD calls. S3 achieves its famous eleven-nines durability (99.999999999%) by storing each object redundantly across a minimum of three Availability Zones within a Region. This is the baseline for Standard and most other classes. The exception is One Zone-IA, which stores in a single AZ \u2014 cheaper, but appropriate only for data that can be regenerated or that exists in copies elsewhere. Since December 2020, S3 provides strong read-after-write consistency for all objects, including overwrites and deletes. An application no longer needs to introduce artificial delays or retry loops after writing an object before reading it back. This consistency is automatic and free \u2014 no configuration required. The storage class lineup S3 Standard The default class. No minimum storage duration, no retrieval fee, millisecond access latency. Appropriate for actively read data \u2014 application assets, user uploads, recently generated reports, or anything accessed more than once per month. Replicated across at least three AZs. At ~$0.023/GB-month it is the most expensive storage class, which is acceptable because it charges nothing for retrieval. Standard-IA (Infrequent Access) Same durability and millisecond latency as Standard, but with a"
+  },
+  {
+   "index": 32,
+   "url": "https://builder.aws.com/content/3JH1aVRGcfSjOJqbgm42RCxK59e/amazon-s3-for-beginners",
+   "url_canonical": "https://builder.aws.com/content/3JH1aVRGcfSjOJqbgm42RCxK59e/amazon-s3-for-beginners",
+   "title": "Amazon S3 for Beginners: | AWS Builder Center",
+   "snippet": "Storing both in exactly the same way might not always be the most cost-effective approach.\n\nThat's why S3 provides different\n\nStorage Classes.\n\nExamples include:\n\n`S3 StandardS3 Intelligent-TieringS3 Standard-IAS3 One Zone-IAS3 Glacier Instant RetrievalS3 Glacier Flexible RetrievalS3 Glacier Deep Archive\ufeff`\n\nDifferent classes are designed for different access patterns and cost requirements.\n\nFor beginners, two useful concepts to remember are:\n\nS3 Standard\u2014 useful for frequently accessed data. [...] S3 Intelligent-Tiering\u2014 useful when access patterns are unknown or change over time.\n\nYou don't need to memorize every storage class when you're starting.\n\nJust understand this idea:\n\n`Frequently Used Data \u2193Fast / Regular Storage\ufeff Rarely Used Data \u2193Lower-Cost Archival Options\ufeff`\n\n\ufeff\n\n# What is S3 Versioning?\n\nImagine you have this file:\n\n`assignment.docx\ufeff`\n\nYou accidentally replace it with the wrong version.\n\nWithout another copy, that could be painful.\n\nAmazon S3 provides a feature called [...] # S3 and Security\n\nSecurity is one of the most important things to learn when working with cloud storage.\n\nA common beginner mistake is thinking:\n\n> \u201cI'll just make my bucket public so everything works.\u201d\n\nThat is usually not the right solution.\n\nInstead, access should be intentionally controlled using AWS security mechanisms such as IAM policies, bucket policies and other S3 access controls.\n\nBy default, new S3 buckets have Block Public Access protection enabled.\n\nA good beginner rule is:",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "S3 storage class selection mistakes common pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "text",
+   "published_at": "2026-09-13T00:00:00+00:00",
+   "word_count": 1755,
+   "rerank_score": 0.7152057,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Amazon S3 for Beginners:",
+    "\ufeff",
+    "What is Amazon S3?",
+    "What is Object Storage?",
+    "What is an S3 Bucket?",
+    "A Real-World Example",
+    "Creating Your First S3 Bucket",
+    "Step 1 \u2014 Open Amazon S3",
+    "Step 2 \u2014 Create a Bucket",
+    "Step 3 \u2014 Choose a Bucket Name",
+    "Step 4 \u2014 Choose an AWS Region",
+    "Step 5 \u2014 Understand Block Public Access",
+    "Step 6 \u2014 Create the Bucket",
+    "Uploading Your First File",
+    "What Happens When You Upload a File?",
+    "What Can Amazon S3 Be Used For?",
+    "Backup Storage",
+    "Application File Storage",
+    "Data Lakes and Analytics",
+    "Machine Learning",
+    "Static Website Content",
+    "S3 Storage Classes",
+    "What is S3 Versioning?",
+    "Is S3 a Database?",
+    "S3 and Security",
+    "Understanding S3 in One Diagram",
+    "What I Would Learn Next",
+    "Final Thoughts"
+   ],
+   "excerpt": "Amazon S3 for Beginners: Understanding Cloud Storage from Zero Undergraduate When you start learning AWS, one of the first services you will probably hear about is Amazon S3. At first, the name can sound confusing. What is an S3 bucket? What is an object? Is S3 a database? Can I host a website with it? Why do so many AWS architectures include S3? In this article, I\u2019ll explain Amazon S3 from a beginner's point of view and show how you can create your first S3 bucket and upload a file. What is Amazon S3? Amazon S3 stands for Amazon Simple Storage Service. It is an AWS service designed for storing data in the cloud. You can use S3 to store things such as: - Images - Videos - Documents - PDFs - Website files - Application backups - Log files - Dataset files - Machine learning data AWS describes S3 as object storage that can be used to store and retrieve data for many different types of applications. A simple way to think about S3 is: Your Computer \u2193Internet \u2193Amazon S3 \u2193Your Files Stored in AWS Instead of keeping every file only on your laptop or on a local server, you can store it in AWS. What is Object Storage? Amazon S3 is an object storage service. This is slightly different from the folders and disks that we normally use on our computers. In S3, the files you upload are called objects. For example: photo.jpgreport.pdfvideo.mp4students.csvbackup.zip Each of these can become"
+  },
+  {
+   "index": 33,
+   "url": "https://preporato.com/study-guide/solutions-architect-associate/module-3/topic-3-1/3-1-1",
+   "url_canonical": "https://preporato.com/study-guide/solutions-architect-associate/module-3/topic-3-1/3-1-1",
+   "title": "Amazon S3 Storage Classes & Performance \u00b7 SAA-C03",
+   "snippet": "Common Pitfalls. Common pitfall. Pitfall 1: Ignoring Minimum Storage Duration. Mistake: Transitioning objects to Glacier then deleting them before the minimum",
+   "domain": "preporato.com",
+   "source": "web_search",
+   "query": "S3 storage class selection mistakes common pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.51193684,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 48, score 0.512"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://www.amazonaws.cn/en/s3/faqs",
+   "url_canonical": "https://amazonaws.cn/en/s3/faqs",
+   "title": "Amazon Simple Storage Service FAQs",
+   "snippet": "In deciding which S3 storage class best fits your workload, consider the access patterns and retention time of your data to optimize for the low-total cost over the lifetime of your data. Most workloads have changing (user-generated content), unpredictable (analytics, data lakes), or unknown (new applications) access patterns, and that is why S3 Intelligent-Tiering should be the default storage class to automatically save on storage costs. If you know the access patterns of your data, you can [...] to store data and fees to access data. In deciding which S3 storage class best fits your workload, consider the access patterns and retention time of your data to optimize for the lowest total cost over the lifetime of your data. [...] it does not protect against the loss of the Availability Zone. Using S3 One Zone-IA, S3 Standard, and S3 Standard-IA options, you can choose the storage class that best fits the durability and availability needs of your storage.",
+   "domain": "amazonaws.cn",
+   "source": "web_search",
+   "query": "S3 storage class selection mistakes common pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46701634,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 48, score 0.467"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://www.geeksforgeeks.org/blogs/common-mistakes-to-avoid-when-using-aws-s3",
+   "url_canonical": "https://geeksforgeeks.org/blogs/common-mistakes-to-avoid-when-using-aws-s3",
+   "title": "5 Common Mistakes to Avoid When Using AWS S3",
+   "snippet": "1. Misconfiguration of Bucket Permissions \u00b7 2. Poor Management of Storage Classes \u00b7 3. Ignoring Data Encryption \u00b7 4. Failing to Turn on Versioning.",
+   "domain": "geeksforgeeks.org",
+   "source": "web_search",
+   "query": "S3 storage class selection mistakes common pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.14074938,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 48, score 0.141"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://medium.com/@repobaby/best-cost-saving-strategies-for-aws-s3-7647ab34799b",
+   "url_canonical": "https://medium.com/@repobaby/best-cost-saving-strategies-for-aws-s3-7647ab34799b",
+   "title": "Medium",
+   "snippet": "- Underestimating data retrieval costs: Retrieving data from S3 Glacier is relatively more expensive than storing it. These classes are designed for archiving, not active use. Frequent retrievals can quickly erase any storage savings. For example, storing data in S3 Glacier Instant Retrieval can cost as little as $0.004 per GB per month, compared to $0.023 per GB per month in S3 Standard. However, retrieving that same data from Glacier Instant Retrieval costs about $0.03\u2013$0.04 per GB. [...] Beginner tip: Analyze your S3 buckets with tools like Amazon S3 Storage Lens to understand your data access patterns. This will help you decide which buckets are better suited for Intelligent-Tiering vs. fixed lifecycle policies.\n\nYou can also apply a tailored strategy that maximizes savings by evaluating each dataset\u2019s lifecycle.\n\nEven with these tools, it\u2019s easy to make mistakes that can accidentally increase your costs.\n\n## Common S3 optimization mistakes to avoid [...] - Ignoring minimum storage duration fees: Some storage classes, like S3 Standard-IA and S3 One Zone-IA, have a minimum storage duration of 30 days. If you delete or transition an object before that period, you will still be charged for 30 days.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "S3 storage class selection mistakes common pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6429039,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://www.hava.io/blog/how-to-reduce-aws-s3-storage-costs",
+   "url_canonical": "https://hava.io/blog/how-to-reduce-aws-s3-storage-costs",
+   "title": "How to Reduce AWS S3 Storage Costs",
+   "snippet": "Pillar 4: Continuous Right Sizing\n\nRight sizing is the process of selecting the correct storage class for your data. There are a number of Amazon S3 storage classes designed for different use-cases. Higher performance options will come at a price, so establishing the best storage for your application is essential. The first step is understanding your data requirements and ensuring that you have selected the right class for your requirements from a performance and cost perspective. [...] Manual S3 lifecycle rules allow you to transition object data larger than 128KB from S3 Standard Storage to lower storage classes, but do not provide the ability to move object back to the standard storage tier.\n\nLifeCycle Configuration Rule Use Cases\n\nThere are many reasons to move objects to more cost effective storage tiers as demand for the files or data diminishes. [...] Putting some effort into data organisation by introducing naming conventions and/or tags allows you to manage your data object lifecycle at a granular level. Knowing the state of your data allows you to effectively optimize costs.\n\nPillar 3: Understand, Analyze and Optimize.\n\nProactive cost monitoring and observing data usage patterns help organizations understand how they are using data storage and can inform the selection of the best storage class based on performance and cost.",
+   "domain": "hava.io",
+   "source": "web_search",
+   "query": "S3 storage class selection mistakes common pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49582586,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 48, score 0.496"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://aws.amazon.com/s3/storage-classes",
+   "url_canonical": "https://aws.amazon.com/s3/storage-classes",
+   "title": "Object Storage Classes \u2013 Amazon S3",
+   "snippet": "S3 Standard-IA is for data that is accessed less frequently, but requires rapid access when needed. S3 Standard-IA offers the high durability, high throughput, and low latency of S3 Standard, with a low per GB storage price and per GB retrieval charge. This combination of low cost and high performance make S3 Standard-IA ideal for long-term storage, backups, and as a data store for disaster recovery files. You can configure S3 storage classes at the object level, and a single bucket can contain [...] S3 One Zone-IA is for data that is accessed less frequently, but requires rapid access when needed. Unlike other S3 Storage Classes which store data in a minimum of three Availability Zones (AZs), S3 One Zone-IA stores data in a single AZ and costs 20% less than S3 Standard-IA. S3 One Zone-IA is ideal for customers who want a lower-cost option for infrequently accessed data but do not require the availability and resilience of S3 Standard or S3 Standard-IA. It\u2019s a good choice for storing [...] Open all\n\nAmazon S3 offers a range of storage classes that you can choose from based on the performance, data access, resiliency, and cost requirements of your workloads. S3 storage classes are purpose-built to provide the lowest cost storage for different access patterns. S3 storage classes are ideal for virtually any use case, including those with demanding performance needs, data lakes, data residency requirements, unknown or changing access patterns, or archival storage.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "S3 storage class selection mistakes common pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://aws.amazon.com/s3/storage-classes (query 'S3 storage classes comparison Intelligent-Tiering Glacier for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://repost.aws/selections/KPLE6xD4lyQOOP9OjZak5_Cg/aws-re-post-knowledge-center-spotlight-amazon-s3",
+   "url_canonical": "https://repost.aws/selections/KPLE6xD4lyQOOP9OjZak5_Cg/aws-re-post-knowledge-center-spotlight-amazon-s3",
+   "title": "AWS re:Post Knowledge Center Spotlight: Amazon S3 | AWS re:Post",
+   "snippet": "Whether you're new to Amazon S3 or an experienced user, the following Knowledge Center articles equip you with the skills and troubleshooting tips to use Amazon S3 for your use case.\n\n## Configuration\n\nThese articles provide guidance on S3 bucket access, storage metrics, permissions, cost management, data transfers, lifecycle rules, and event notifications.\n\n\n\n  AWS OFFICIALUpdated 2 years ago\n Why is my static website that I host on Amazon S3 and serve through CloudFront down? [...] AWS\n\nEXPERT\n\nAWS Official\n\nupdated 2 years ago644 views\n\n## Overview\n\nThe AWS re:Post Knowledge Center is your one-stop-shop for authoritative, up-to-date guidance on using AWS services. This month, we're highlighting Amazon S3, an object storage service that is a highly scalable, secure, and durable object storage service provided by AWS. It allows you to store and retrieve any amount of data from anywhere on the web. [...] Skip to content\n\nBy using AWS re:Post, you agree to the AWS re:Post Terms of Use\n\nAbout re:Post\n\nEnglishDeutschEspa\u00f1olFran\u00e7aisItaliano\u65e5\u672c\u8a9e\ud55c\uad6d\uc5b4Portugu\u00eas\u4e2d\u6587 (\u7b80\u4f53)\u4e2d\u6587 (\u7e41\u9ad4)\n\n# AWS re:Post Knowledge Center Spotlight: Amazon S3\n\nLanguage: English\n\nFind the newest and most recent articles for Amazon S3.\n\nThis spotlight on Amazon S3 equips you with the skills and troubleshooting tips to get the most out of a powerful service.\n\nTopics\n:   Storage\n\nTags\n:   AWS Knowledge CenterAmazon Simple Storage Service",
+   "domain": "repost.aws",
+   "source": "web_search",
+   "query": "S3 storage class selection mistakes common pitfalls for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.16297895,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 48, score 0.163"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://dev.to/s3cloudhub/aws-tutorial-for-beginners-life-cycle-policy-ia-glacier-lab-1l",
+   "url_canonical": "https://dev.to/s3cloudhub/aws-tutorial-for-beginners-life-cycle-policy-ia-glacier-lab-1l",
+   "title": "AWS Tutorial For Beginners | Life Cycle Policy, IA, Glacier (LAB)",
+   "snippet": "Setting Up an S3 Lifecycle Policy: Hands-On LAB \u00b7 In your bucket, navigate to the \"Management\" tab. Click \"Create lifecycle rule.\" \u00b7 Name the rule",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "AWS S3 Lifecycle policy hands-on lab tutorial for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46060488,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 48, score 0.461"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://www.youtube.com/watch?v=Oz1jwpV4ZaI",
+   "url_canonical": "https://youtube.com/watch?v=Oz1jwpV4ZaI",
+   "title": "AWS Tutorial For Beginners | Life Cycle Policy, IA, Glacier (LAB)",
+   "snippet": "Transform your AWS skills with this hands-on tutorial focused on S3 Lifecycle Policies! This video dives deep into how to automate data",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS S3 Lifecycle policy hands-on lab tutorial for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://www.youtube.com/watch?v=7JiKU7ThVQ4",
+   "url_canonical": "https://youtube.com/watch?v=7JiKU7ThVQ4",
+   "title": "Amazon/AWS S3 Tutorial - Versioning, Lifecycle Management & Security Policies",
+   "snippet": "\ud83d\udc49 In this video, you\u2019ll learn:\n\u27a1\ufe0f What S3 is and why it\u2019s the most popular cloud storage service\n\u27a1\ufe0f How to enable versioning to protect against accidental deletes or overwrites\n\u27a1\ufe0f How to set lifecycle policies to move data to cheaper storage (Glacier, Deep Archive)\n\u27a1\ufe0f How to write bucket policies (JSON-based rules) for fine-grained access control\n\u27a1\ufe0f Best practices for cost optimization, security, and monitoring with logs [...] its entire life cycle without manual effort. So let's jump back to the screen and over here I will click on the bucket. Once you come over here where we are going to find the life cycle policy in management tab you go first thing you will see the life cycle rules. So you can go ahead and click on create life cycle rule and over here you can uh name your rule you you can say S3 rule archive. This is for the archive one. So it is saying limit the scope for the rule using one or more filter and [...] \ud83c\udfc1 Timestamp:\n00:00 Introduction\n01:05 What is Amazon S3\n02:03 Amazon S3 Bucket Versioning\n03:20 Hands on Lab\n08:13 Amazon S3 Lifecycle Policies\n16:28 Amazon S3 Bucket Policies\n21:16 Best Practices\n\n\ud83d\udd17 Follow me and grow together with like-minded builders \n\ud83d\udcf2 \ud835\udc09\ud835\udc28\ud835\udc22\ud835\udc27 \ud835\udc16\ud835\udc21\ud835\udc1a\ud835\udc2d\ud835\udc2c\ud835\udc00\ud835\udc29\ud835\udc29 \ud835\udc02\ud835\udc28\ud835\udc26\ud835\udc26\ud835\udc2e\ud835\udc27\ud835\udc22\ud835\udc2d\ud835\udc32: \n\ud83d\udcfd\ufe0f \ud835\udc12\ud835\udc2e\ud835\udc1b\ud835\udc2c\ud835\udc1c\ud835\udc2b\ud835\udc22\ud835\udc1b\ud835\udc1e \ud835\udc18\ud835\udc28\ud835\udc2e\ud835\udc13\ud835\udc2e\ud835\udc1b\ud835\udc1e :    / \u2068\u202a@dheeraj-choudhary\u202c \n\ud83d\udcf0 \ud835\udc12\ud835\udc2e\ud835\udc1b\ud835\udc2c\ud835\udc1c\ud835\udc2b\ud835\udc22\ud835\udc1b\ud835\udc1e \ud835\udc0d\ud835\udc1e\ud835\udc30\ud835\udc2c\ud835\udc25\ud835\udc1e\ud835\udc2d\ud835\udc2d\ud835\udc1e\ud835\udc2b: \n\n#awscloud #cloudcomputing #awsengineer #cloudengineer #cloudengineering #techInsightneuron #dheerajtechinsights #dheerajchoudhary",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS S3 Lifecycle policy hands-on lab tutorial for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://www.youtube.com/watch?v=qqh3KxC9PJY",
+   "url_canonical": "https://youtube.com/watch?v=qqh3KxC9PJY",
+   "title": "AWS S3 Object Versioning and Lifecycle Rules",
+   "snippet": "WhizLabs: \n\n00:00 Intro\n00:41 Enable Bucket Versioning\n01:22 Enable public access \n03:28 Object versioning example \n04:25 Delete Marker\n05:08 Versioning Properties\n05:40 Lifecycle Rules\n\nIf you want to learn more about AWS Services, make sure to \nsubscribe to the channel:\n\nYoutube \ud83c\udfa5 -    / @enricoportolan  \n\nMedium:   / enrico-portolan  \n\n\ud83c\udf0e Find me here:\nTwitter  -   / enricop89 [...] # AWS S3 Object Versioning and Lifecycle Rules\n\nHello in this video I will explain how to enable versioning in your S3 bucket and how it works in terms of having multiple versions of the object in the bucket and what a \"delete marker\" is. \n\nI will also show how to use lifecycle rules with versioning to change the storage class of your object\n\nStudy Material:\nACloudGuru Course: \n\nWhizLabs: [...] after 7 Days the objects are moved into Glacier and then here can create the rule and it's going to um take effect of course this is not instant it takes some you know some times in a matter of uh minutes or 1 hour Max and then you have your life cycle configuration all right I hope this video was useful in order to show you the uh version of the files and also the life cycle management rules let me know what you think in the comments and subscribe to the channel to see new videos every week",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS S3 Lifecycle policy hands-on lab tutorial for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html",
+   "title": "Setting an S3 Lifecycle configuration on a bucket - Amazon Simple Storage Service",
+   "snippet": "01. Sign in to the AWS Management Console and open the Amazon S3 console at\n    \n    \n02. In the left navigation pane, choose\n    \n    General purpose buckets.\n03. In the buckets list, choose the name of the bucket that you want to create a lifecycle rule for.\n04. Choose the\n    \n    Management tab, and choose Create lifecycle rule.\n05. In\n    \n    Lifecycle rule name, enter a name for your rule.\n    \n    The name must be unique within the bucket.\n06. Choose the scope of the lifecycle rule: [...] You can define lifecycle rules for all objects or a subset of objects in a bucket by using a shared prefix (objects names that begin with a common string) or a tag. In your lifecycle rule, you can define actions specific to current and noncurrent object versions. For more information, see the following:\n\n###### To create a lifecycle rule [...] 1. Save the JSON Lifecycle configuration in a file (for example,\n   \n   `lifecycle.json`).\n2. Run the following AWS CLI command to set the Lifecycle configuration on your bucket. Replace the\n   \n   `user input placeholders` with your own information.`$ aws s3api put-bucket-lifecycle-configuration  \\ --bucket amzn-s3-demo-bucket  \\ --lifecycle-configuration file://lifecycle.json`\n3. To verify, retrieve the S3 Lifecycle configuration by using the",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS S3 Lifecycle policy hands-on lab tutorial for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2131973,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 48, score 0.213"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://www.youtube.com/playlist?list=PL_Dk6MPQLXEcKdFsxjE_Ukgzz5QMc-W7c",
+   "url_canonical": "https://youtube.com/playlist?list=PL_Dk6MPQLXEcKdFsxjE_Ukgzz5QMc-W7c",
+   "title": "AWS S3 Hands-On Labs: Practical Storage Skills - YouTube",
+   "snippet": "Learn Amazon S3 from scratch with this comprehensive playlist! We'll cover everything you need to know about this powerful object storage service, lifecycle",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS S3 Lifecycle policy hands-on lab tutorial for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html",
+   "title": "Getting started with Amazon S3 - Amazon Simple Storage Service",
+   "snippet": "You can get started with step-by-step tutorials to learn more about Amazon S3. These tutorials are intended for a lab-type environment, and they use fictitious company names, user names, and so on. Their purpose is to provide general guidance. They are not intended for direct use in a production environment without careful review and adaptation to meet the unique needs of your organization's environment.\n\n#### Getting started\n\n#### Optimizing storage costs\n\n#### Managing storage [...] - Bucket policies \u2013 Use IAM-based policy language to configure resource-based permissions for your S3 buckets and the objects in them. [...] - Training \u2013 Training resources provide a hands-on approach to learning Amazon S3. For more information, see\n  \n  AWS training and certification and AWS online tech talks.\n- Discussion Forums \u2013 On the forum, you can review posts to understand what you can and can't do with Amazon S3. You can also post your questions. For more information, see\n  \n  Discussion Forums.\n- Technical Support \u2013 If you have further questions, you can contact\n  \n  Technical Support.",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS S3 Lifecycle policy hands-on lab tutorial for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3458787,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 48, score 0.346"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://tutorialsdojo.com/amazon-s3",
+   "url_canonical": "https://tutorialsdojo.com/amazon-s3",
+   "title": "Amazon S3 Cheat Sheet",
+   "snippet": "versioning\n\nAWS recommends VERSIONING AS A BEST PRACTICE to recover objects from being deleted or overwritten by mistake.\n\nlifecycle\n\nYou can define lifecycle rules for objects in your bucket that have a well-defined lifecycle.\n\nreplication\n\nAutomatic, asynchronous copying of objects. Now supports Cross-Region (CRR) and Same-Region (SRR).\n\ntagging [...] - Amazon S3 Select works on objects stored in CSV and JSON format, Apache Parquet format, JSON Arrays, and BZIP2 compression for CSV and JSON objects.\n  - CloudWatch Metrics for S3 Select lets you monitor S3 Select usage for your applications. These metrics are available at 1-minute intervals and lets you quickly identify and act on operational issues.\n- Lifecycle Management\n  \n  - A lifecycle configuration is a set of rules that define actions that is applied to a group of objects.\n- A [...] - Objects created with server-side encryption using customer-provided (SSE-C) encryption keys.\n    - Objects in the source bucket that the bucket owner doesn\u2019t have permissions for.\n    - Updates to bucket-level subresources.\n    - Actions performed by lifecycle configuration.\n    - Objects in the source bucket that are replicas created by another cross-region replication. You can replicate objects from a source bucket to only one destination bucket.\n  - CRR delete operations",
+   "domain": "tutorialsdojo.com",
+   "source": "web_search",
+   "query": "AWS S3 Lifecycle policy hands-on lab tutorial for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.16636397,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 48, score 0.166"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://kodekloud.com/courses/amazon-simple-storage-service",
+   "url_canonical": "https://kodekloud.com/courses/amazon-simple-storage-service",
+   "title": "Courses Amazon Simple Storage Service (Amazon S3) - KodeKloud",
+   "snippet": "Master AWS S3 object storage with storage classes, versioning, lifecycle policies, encryption, static websites, and access controls. course by KodeKloud.",
+   "domain": "kodekloud.com",
+   "source": "web_search",
+   "query": "AWS S3 Lifecycle policy hands-on lab tutorial for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.24327414,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 48, score 0.243"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://www.youtube.com/watch?v=o1s4dH4Y5K4",
+   "url_canonical": "https://youtube.com/watch?v=o1s4dH4Y5K4",
+   "title": "AWS S3 Tutorial For Beginners | With a Demo Project - YouTube",
+   "snippet": "Learn AWS S3 from scratch! This beginner-friendly tutorial walks you through the basics of AWS S3, complete with a hands-on demo project to",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS S3 Lifecycle policy hands-on lab tutorial for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-conflicts.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-conflicts.html",
+   "title": "How Amazon S3 handles conflicts in lifecycle configurations - Amazon Simple Storage Service",
+   "snippet": "Rule 1 specifies a tag-based filter (`tag1/value1`). This rule directs Amazon S3 to transition objects to the S3 Glacier Flexible Retrieval storage class 365 days after creation.\n Rule 2 specifies a tag-based filter (`tag2/value2`). This rule directs Amazon S3 to expire objects 14 days after creation.\n\nThe S3 Lifecycle configuration is shown in following example.\n\n```\n  Rule 1   tag1 value1   Enabled  GLACIER 365    Rule 2   tag2 value2   Enabled  14   \n``` [...] Both rules specify the same key name prefix, so both rules apply to the same set of objects.\n Both rules specify the same 365 days after object creation when the rules apply.\n One rule directs Amazon S3 to transition objects to the S3 Standard-IA storage class and another rule wants Amazon S3 to expire the objects at the same time.\n\n```\n  Rule 1  logs/  Enabled  365    Rule 2  logs/  Enabled  STANDARD_IA 365   \n``` [...] Rule 1 specifies an empty prefix (indicating all objects).\n Rule 2 specifies a key name prefix (`logs/`) that identifies a subset of all objects.\n\nFor the subset of objects with the `logs/` key name prefix, S3 Lifecycle actions in both rules apply. One rule directs Amazon S3 to transition objects 10 days after creation, and another rule directs Amazon S3 to transition objects 365 days after creation.\n\n```\n  Rule 1    Enabled  STANDARD_IA 10    Rule 2  logs/  Enabled  STANDARD_IA 365   \n```",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS S3 storage classes Lifecycle rules documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.33306974,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 48, score 0.333"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 51,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html",
+   "title": "Examples of S3 Lifecycle configurations - Amazon Simple Storage Service",
+   "snippet": "`ClassADocRule classA/ Enabled 365 GLACIER 3650 ClassBDocRule classB/ Enabled 90 STANDARD_IA 365`\n\nWhen you have multiple rules in an S3 Lifecycle configuration, an object can become eligible for multiple S3 Lifecycle actions on the same day. In such cases, Amazon S3 follows these general rules: [...] - Permanent deletion takes precedence over transition.\n- Transition takes precedence over creation of\n  \n  delete markers.\n- When an object is eligible for both an S3 Glacier Flexible Retrieval and S3 Standard-IA (or S3 One Zone-IA) transition, Amazon S3 chooses the S3 Glacier Flexible Retrieval transition.\n\nFor examples, see Examples of overlapping filters and conflicting lifecycle actions.\n\n## Specifying a lifecycle rule for a versioning-enabled bucket [...] `Transition` action that directs Amazon S3 to transition objects to the S3 Glacier Flexible Retrieval storage class 0 days after creation. This rule means that the objects are eligible for archival to S3 Glacier Flexible Retrieval at midnight UTC following creation. For more information about lifecycle constraints, see Constraints and considerations for transitions.Archive all object same-day upon creationEnabled0GLACIER",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS S3 storage classes Lifecycle rules documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2939063,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 48, score 0.294"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 52,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html",
+   "title": "Setting an S3 Lifecycle configuration on a bucket - Amazon Simple Storage Service",
+   "snippet": "You can define lifecycle rules for all objects or a subset of objects in a bucket by using a shared prefix (objects names that begin with a common string) or a tag. In your lifecycle rule, you can define actions specific to current and noncurrent object versions. For more information, see the following:\n\n###### To create a lifecycle rule [...] To view or edit the lifecycle configuration for a directory bucket, use the AWS CLI, AWS SDKs, or the Amazon S3 REST API. For more information, see Working with S3 Lifecycle for directory buckets.\n\nIn your S3 Lifecycle configuration, you use lifecycle rules to define actions that you want Amazon S3 to take during an object's lifetime. For example, you can define rules to transition objects to another storage class, archive objects, or expire (delete) objects after a specified period of time. [...] When you add a Lifecycle configuration to a bucket, the configuration rules apply to both existing objects and objects that you add later. For example, if you add a Lifecycle configuration rule today with an expiration action that causes objects with a specific prefix to expire 30 days after creation, Amazon S3 will queue for removal any existing objects that are more than 30 days old and that have the specified prefix.\n\n###### Monitoring the effect of lifecycle rules",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS S3 storage classes Lifecycle rules documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html (query 'AWS S3 Lifecycle policy hands-on lab tutorial for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 53,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_LifecycleRule.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_LifecycleRule.html",
+   "title": "LifecycleRule - Amazon S3",
+   "snippet": "Specifies the transition rule for the lifecycle rule that describes when noncurrent objects transition to a specific storage class. If your bucket is versioning-enabled (or versioning is suspended), you can set this action to request that Amazon S3 transition noncurrent object versions to a specific storage class at a set period in the object's lifetime.\n\nNote\n\nThis is not supported by Amazon S3 on Outposts buckets.\n\nType: Array of\n\nNoncurrentVersionTransition data types\n\nRequired: No [...] Required: No\n\nTransitions\n\nSpecifies when an Amazon S3 object transitions to a specified storage class.\n\nNote\n\nThis is not supported by Amazon S3 on Outposts buckets.\n\nType: Array of\n\nTransition data types\n\nRequired: No\n\n## See Also\n\nFor more information about using this API in one of the language-specific AWS SDKs, see the following: [...] Aborting Incomplete Multipart Uploads Using a Bucket Lifecycle Configuration in the Amazon S3 User Guide.\n\nType:\n\nAbortIncompleteMultipartUpload data type\n\nRequired: No\n\nExpiration\n\nSpecifies the expiration for the lifecycle of the object in the form of date, days and, whether the object has a delete marker.\n\nType:\n\nLifecycleExpiration data type\n\nRequired: No\n\nFilter\n\nThe container for the filter of lifecycle rule.\n\nType:\n\nLifecycleRuleFilter data type\n\nRequired: No\n\nID",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS S3 storage classes Lifecycle rules documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.27620754,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 48, score 0.276"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 54,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+   "title": "Managing the lifecycle of objects - Amazon Simple Storage Service",
+   "snippet": "In this scenario, you can create an S3 Lifecycle rule in which you specify the initial\ntransition action to S3 Intelligent-Tiering, S3 Standard-IA, or S3 One Zone-IA storage,\nanother transition action to S3 Glacier Flexible Retrieval storage for archiving, and an\nexpiration action. As you move the objects from one storage class to another, you save\non storage costs. For more information about cost considerations, see Amazon S3 pricing.\n\n###### Topics [...] View a markdown version of this page\n\n# Managing the lifecycle of objects\n\nS3 Lifecycle helps you store objects cost effectively throughout their lifecycle by\ntransitioning them to lower-cost storage classes, or, deleting expired objects on your\nbehalf. To manage the lifecycle of your objects, create an S3 Lifecycle\nconfiguration for your bucket. An S3 Lifecycle configuration is a set of rules\nthat define actions that Amazon S3 applies to a group of objects. There are two types of\nactions: [...] To monitor the effect of updates made by active lifecycle rules, see How do I monitor the actions taken by my lifecycle rules?.\n\n## Managing the complete lifecycle of objects\n\nWith S3 Lifecycle configuration rules you can tell Amazon S3 to transition objects to\nless-expensive storage classes, archive or delete them. For example:\n\nIf you upload periodic logs to a bucket, your application might need them for\na week or a month. After that, you might want to delete them.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS S3 storage classes Lifecycle rules documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 908,
+   "rerank_score": 0.6108487,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Managing the lifecycle of objects",
+    "Existing and new objects",
+    "Changes in billing",
+    "Monitoring the effect of lifecycle rules",
+    "Managing the complete lifecycle of objects",
+    "Topics"
+   ],
+   "excerpt": "Managing the lifecycle of objects S3 Lifecycle helps you store objects cost effectively throughout their lifecycle by transitioning them to lower-cost storage classes, or, deleting expired objects on your behalf. To manage the lifecycle of your objects, create an S3 Lifecycle configuration for your bucket. An S3 Lifecycle configuration is a set of rules that define actions that Amazon S3 applies to a group of objects. There are two types of actions: - Transition actions \u2013 These actions define when objects transition to another storage class. For example, you might choose to transition objects to the S3 Standard-IA storage class 30 days after creating them, or archive objects to the S3 Glacier Flexible Retrieval storage class one year after creating them. For more information, see Understanding and managing Amazon S3 storage classes. There are costs associated with lifecycle transition requests. For pricing information, see Amazon S3 pricing. - Expiration actions \u2013 These actions define when objects expire. Amazon S3 deletes expired objects on your behalf. For example, you might to choose to expire objects after they have been stored for a regulatory compliance period. For more information, see Expiring objects. There are potential costs associated with lifecycle expiration only when you expire objects in a storage class with a minimum storage duration. For more information, see Minimum storage duration charge. General purpose buckets \u2014 You can't use a bucket policy to prevent deletions or transitions by an S3 Lifecycle rule. For example, even if your bucket policy denies all actions"
+  },
+  {
+   "index": 55,
+   "url": "https://aws.amazon.com/blogs/aws/amazon-s3-lifecycle-management-update",
+   "url_canonical": "https://aws.amazon.com/blogs/aws/amazon-s3-lifecycle-management-update",
+   "title": "Amazon S3 Lifecycle Management for Versioned Objects | AWS News Blog",
+   "snippet": "S3\u2019s Lifecycle Management integrates S3 and Glacier and makes the details visible via the Storage Class of each object. The data for objects with a Storage Class of Standard or RRS (Reduced Redundancy Storage) is stored in S3. If the Storage Class is Glacier, then the data is stored in Glacier. Regardless of the Storage Class, the objects are accessible through the S3 API and other S3 tools. Lifecycle Management allows you to define time-based rules that can trigger Transition (changing the [...] - Days and Dates Rules can specify a date or a number of days since the creation of an object. Rules created in the console must be day-based; you must use the API to create a rule that includes a date. The lifecycle rules for previous versions take effect from the time that a current version is retained as a previous one. You can control the time that a superseded version remains in S3 before it is transitioned to Glacier or expired. [...] (changing the Storage Class to Glacier) and Expiration (deletion of objects). The Expiration rules give you the ability to delete objects (or versions of objects) that are older than a particular age. You can use these rules to ensure that the objects remain available in case of an accidental or planned delete while limiting your storage costs by deleting them after they are older than your preferred rollback window.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS S3 storage classes Lifecycle rules documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46614134,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 48, score 0.466"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 56,
+   "url": "https://aws.amazon.com/s3/faqs",
+   "url_canonical": "https://aws.amazon.com/s3/faqs",
+   "title": "Amazon S3 FAQs - Cloud Object Storage - AWS",
+   "snippet": "S3 Lifecycle management provides the ability to define the lifecycle of your object with a predefined policy and reduce your cost of storage. You can set a lifecycle transition policy to automatically migrate objects stored in the S3 Standard storage class to the S3 Standard-IA, S3 One Zone-IA, and/or S3 Glacier storage classes based on the age of the data. You can also set lifecycle expiration policies to automatically remove objects based on the age of the object. You can set a policy for [...] There are two ways to get data into S3 Glacier Flexible Retrieval. You can directly PUT into S3 Glacier Flexible Retrieval by specifying GLACIER in the x-amz-storage-class header. You can also use S3 Lifecycle rules to transition objects from any of the S3 storage classes for active data (S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, S3 One Zone-IA, and S3 Glacier Instant Retrieval) to Amazon S3 Glacier Flexible Retrieval based on object age. Use the Amazon S3 Management Console, the AWS [...] With S3 Replication, you can establish replication rules to make copies of your objects into another storage class, in the same or a different region. Lifecycle actions are not replicated, and if you want the same lifecycle configuration applied to both source and destination buckets, enable the same lifecycle configuration on both.  For example, you can configure a lifecycle rule to migrate data from the S3 Standard storage class to the S3 Standard-IA or S3 One Zone-IA storage class or archive",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS S3 storage classes Lifecycle rules documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-29T00:00:00+00:00",
+   "word_count": 36984,
+   "rerank_score": 0.5920305,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Amazon S3 FAQs",
+    "General S3 FAQs",
+    "AWS Regions",
+    "Billing",
+    "S3 Tables",
+    "S3 Vectors",
+    "S3 Files",
+    "Amazon S3 and IPv6",
+    "S3 Event Notifications",
+    "Amazon S3 Transfer Acceleration",
+    "Security",
+    "S3 Access Grants",
+    "S3 Access Points",
+    "Durability & Data Protection",
+    "Storage Classes",
+    "S3 Intelligent-Tiering",
+    "S3 Standard",
+    "S3 Express One Zone",
+    "S3 Standard-Infrequent Access (S3 Standard-IA)",
+    "S3 One Zone-Infrequent Access (S3 One Zone-IA)",
+    "Amazon S3 Glacier Instant Retrieval storage class",
+    "Amazon S3 Glacier Flexible Retrieval storage class",
+    "Amazon S3 Glacier Deep Archive",
+    "S3 on Outposts",
+    "Storage Management",
+    "Storage Analytics & Insights",
+    "Query in Place",
+    "Replication",
+    "Data processing",
+    "Data Access"
+   ],
+   "excerpt": "Amazon S3 FAQs General S3 FAQs Open all - Amazon S3 is object storage built to store and retrieve any amount of data from anywhere. S3 is a simple storage service that offers industry leading durability, availability, performance, security, and virtually unlimited scalability at very low costs. - Amazon S3 provides a simple web service interface that you can use to store and retrieve any amount of data, at any time, from anywhere. Using this service, you can easily build applications that make use of cloud native storage. Since Amazon S3 is highly scalable and you only pay for what you use, you can start small and grow your application as you wish, with no compromise on performance or reliability. Amazon S3 is also designed to be highly flexible. Store any type and amount of data that you want, read the same piece of data a million times or only for emergency disaster recovery, build a simple FTP application or a sophisticated web application such as the Amazon.com retail web site. Amazon S3 frees you to focus on innovation instead of spending time figuring out how to store your data. - To sign up for Amazon S3, visit the S3 console. You must have an Amazon Web Services account to access this service. If you do not already have an account, you will be prompted to create one when you begin the Amazon S3 sign-up process. After signing up, refer to the Amazon S3 documentation, view the S3 getting started"
+  },
+  {
+   "index": 57,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+   "title": "Transitioning objects using Amazon S3 Lifecycle - Amazon Simple Storage Service",
+   "snippet": "In an S3 Lifecycle configuration, you can define rules to transition objects from one storage class to another to save on storage costs. When you don't know the access patterns of your objects, or if your access patterns are changing over time, you can transition the objects to the S3 Intelligent-Tiering storage class for automatic cost savings. For information about storage classes, see Understanding and managing Amazon S3 storage classes. [...] S3 Lifecycle transitions objects to S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive asynchronously. There might be a delay between the transition date in the S3 Lifecycle configuration rule and the date of the physical transition. You are charged at the destination storage class rate (S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive) starting from the date the lifecycle rule is satisfied, even if the physical transition has not yet occurred. The minimum storage duration [...] For versioning enabled or versioning suspended buckets, you can't transition objects with a `Pending` or `Failed` replication status.\n\n## Constraints and considerations for transitions\n\nLifecycle storage class transitions have the following constraints:\n\n###### Objects smaller than 128 KB will not transition by default to any storage class",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS S3 storage classes Lifecycle rules documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html (query 'S3 Lifecycle rules move data between storage classes for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 58,
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-lifecycle.html",
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-lifecycle.html",
+   "title": "Troubleshooting Amazon S3 Lifecycle issues - Amazon Simple Storage Service",
+   "snippet": "S3 Lifecycle rules are an effective tool to empty an S3 bucket with\nmillions of objects. To delete a large number of objects from your S3 bucket, make sure\nto use these two pairs of lifecycle rules:\n\nExpire current versions of objects and\nPermanently delete previous versions of objects\n\nDelete expired delete markers and Delete\nincomplete multipart uploads\n\nFor steps on how to create a lifecycle configuration rule, see Setting lifecycle configuration on a bucket. [...] Amazon S3 doesn\u2019t transition objects that are smaller than 128 KB from the S3 Standard\nor S3 Standard-IA storage class to the S3 Intelligent-Tiering, S3 Standard-IA, or\nS3 One Zone-IA storage class.\n\n## How do I monitor the actions taken by my lifecycle rules?\n\nTo monitor actions taken by lifecycle rules, you can use the following features:\n\nS3 Event Notifications \u2013 You can set\nup S3\nEvent Notifications so that you're notified of any S3 Lifecycle\nexpiration or transition events. [...] Some S3 storage classes have minimum storage-duration requirements. Objects\nthat are deleted, overwritten, or transitioned from those classes before the\nminimum duration is satisfied are charged a prorated early transition or\ndeletion fee. These minimum storage-duration requirements are as follows:\n\nS3 Standard-IA and S3 One Zone-IA \u2013 30 days\n\nS3 Glacier Flexible Retrieval and S3 Glacier Instant Retrieval \u2013\n90 days\n\nS3 Glacier Deep Archive \u2013 180 days",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS S3 storage classes Lifecycle rules documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.41648865,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 48, score 0.416"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://aws.amazon.com/s3/storage-classes",
+   "url_canonical": "https://aws.amazon.com/s3/storage-classes",
+   "title": "Object Storage Classes \u2013 Amazon S3",
+   "snippet": "You can configure S3 storage classes at the object level, and a single general purpose bucket can contain objects stored across all storage classes except S3 Express One Zone. Amazon S3 also offers capabilities to manage your data throughout its lifecycle. Once an S3 Lifecycle policy is set, your data will automatically transfer to a different storage class without any changes to your application. S3 directory buckets only allow objects stored in the S3 Express One Zone storage class, which [...] bucket can contain objects stored across S3 Standard, S3 Intelligent-Tiering, S3 Standard-IA, and S3 One Zone-IA. You can also use S3 Lifecycle policies to automatically transition objects between storage classes without any application changes. [...] can contain objects stored across all storage classes except S3 Express One Zone. You can also use S3 Lifecycle policies to automatically transition objects between storage classes without any application changes.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "AWS S3 storage classes Lifecycle rules documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://aws.amazon.com/s3/storage-classes (query 'S3 storage classes comparison Intelligent-Tiering Glacier for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+   "rank": 1,
+   "final_score": 0.646,
+   "score_parts": {
+    "rerank": 0.196,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/s3/storage-classes",
+   "url": "https://aws.amazon.com/s3/storage-classes",
+   "rank": 2,
+   "final_score": 0.6407,
+   "score_parts": {
+    "rerank": 0.1907,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+   "rank": 3,
+   "final_score": 0.6333,
+   "score_parts": {
+    "rerank": 0.1833,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/s3/faqs",
+   "url": "https://aws.amazon.com/s3/faqs",
+   "rank": 4,
+   "final_score": 0.6276,
+   "score_parts": {
+    "rerank": 0.1776,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://builder.aws.com/content/3K23oZdoPmpjCkiL5OyhEV9oiLq/understanding-amazon-s3-storage-classes-a-beginners-guide",
+   "url": "https://builder.aws.com/content/3K23oZdoPmpjCkiL5OyhEV9oiLq/understanding-amazon-s3-storage-classes-a-beginners-guide",
+   "rank": 5,
+   "final_score": 0.5457,
+   "score_parts": {
+    "rerank": 0.2357,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://builder.aws.com/content/3JH1aVRGcfSjOJqbgm42RCxK59e/amazon-s3-for-beginners",
+   "url": "https://builder.aws.com/content/3JH1aVRGcfSjOJqbgm42RCxK59e/amazon-s3-for-beginners",
+   "rank": 6,
+   "final_score": 0.5246,
+   "score_parts": {
+    "rerank": 0.2146,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://resumelens.org/blog/aws/aws-s3-storage-classes",
+   "url": "https://www.resumelens.org/blog/aws/aws-s3-storage-classes",
+   "rank": 7,
+   "final_score": 0.5127,
+   "score_parts": {
+    "rerank": 0.2027,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://awsforengineers.com/blog/s3-lifecycle-rules-automate-storage-and-cut-costs",
+   "url": "https://awsforengineers.com/blog/s3-lifecycle-rules-automate-storage-and-cut-costs",
+   "rank": 8,
+   "final_score": 0.5072,
+   "score_parts": {
+    "rerank": 0.1972,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "objectives not covered: Choose an S3 storage class, including Intelligent-Tiering and Glacier; Move data between storage classes with S3 Lifecycle rules; Reduce EBS and snapshot costs"
+ ],
+ "retrieval_errors": []
+}

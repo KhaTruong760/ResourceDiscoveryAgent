@@ -1,0 +1,854 @@
+{
+ "case": "gcp-pca-operations-advanced",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "484cb9ec-d582-46a7-a248-454a110d7e78",
+  "input": {
+   "certification_id": 2,
+   "certification_slug": "gcp-pca",
+   "certification_name": "Google Cloud Professional Cloud Architect",
+   "exam_domain_id": 18,
+   "exam_domain_name": "Ensuring solution and operations excellence",
+   "learning_objectives": [
+    "Monitor and alert with Cloud Monitoring and Cloud Logging",
+    "Define SLIs, SLOs and error budgets",
+    "Release safely with blue/green and canary deployments"
+   ],
+   "level": "advanced",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:15:31.739889Z",
+  "finished_at": "2026-12-03T05:16:03.597680Z",
+  "queries": [
+   {
+    "text": "Google Cloud Professional Cloud Architect Ensuring solution and operations excellence advanced deep dive",
+    "intent": "explained"
+   },
+   {
+    "text": "Ensuring solution and operations excellence",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 20,
+   "after_rerank": 15,
+   "after_fetch": 11,
+   "after_extract": 11,
+   "after_near_dup": 9,
+   "after_judge": 0,
+   "selected": 0
+  },
+  "rejections": {
+   "https://www.besanttechnologies.com/training-courses/amazon-web-services-training-in-bangalore": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for an AWS classroom training course in Bangalore. It covers nothing about Google Cloud monitoring, SLOs or deployment strategies, and has no instructional content."
+   },
+   "https://architect.salesforce.com/docs/architect/well-architected/guide/change-log.html": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a Salesforce Architecture Center change log listing content updates (Agentforce, MuleSoft, Well-Architected pillars). It does not teach Google Cloud monitoring, SLOs or deployment strategies, so it is off-topic for the GCP Professional Cloud Architect exam."
+   },
+   "https://www.nutanixbible.com/pdf/nutanix_cloud_bible_classic_edition.pdf": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "https://www.a10networks.com/blog": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a vendor blog index listing A10 Networks posts on DDoS, AI security and ADC products. It contains no teaching on Cloud Monitoring or Cloud Logging, SLOs and error budgets, or canary and blue/green releases on Google Cloud."
+   },
+   "https://www.databricks.com/blog/10-data-warehouse-migration-myths-blocking-ai-readiness-and-your-blueprint-seamless": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.014"
+   },
+   "https://www.cloudthat.com/resources/blog/how-to-become-a-claude-certified-architect-skills-roadmap-and-career-path": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: The page is a marketing-heavy career blog post about Anthropic's Claude Certified Architect exam. It has nothing to do with Google Cloud monitoring, SLOs or deployment strategies."
+   },
+   "https://www.anthropic.com/threat-intelligence-report-september-2026": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.016"
+   },
+   "https://erpsoftwareblog.com/profile-page/metaoption-llc": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.025"
+   },
+   "https://www.simonpainter.com/authors/simonpainter": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.007"
+   },
+   "https://jeffbailey.us/directory": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.018"
+   },
+   "https://cloud.google.com/learn/certification/cloud-architect": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Official certification overview page covering exam logistics, format, renewal and preparation steps; it lists the operations excellence domain but teaches none of the monitoring, SLO or deployment objectives."
+   },
+   "https://cloud.google.com/blog/products/application-modernization/well-architected-framework-to-accelerate-your-cloud-journey": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "https://cloud.google.com/blog/products/cloud-migration/new-google-cloud-architecture-framework-guide": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "https://cloud.google.com/customers/oda-looker": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A marketing customer case study about Oda's use of Looker for BI. It does not cover Cloud Monitoring/Logging, SLOs or deployment strategies, so it is off-topic for the operations excellence domain."
+   },
+   "https://cloud.google.com/blog/topics/partners/partners-augment-solution-development-with-gen-ai": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "https://cloud.google.com/kingdom-of-saudi-arabia-center-of-excellence": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A marketing landing page for Google Cloud's Saudi Arabia Center of Excellence that advertises training events and programs. It teaches nothing about monitoring, SLOs or deployment strategies."
+   },
+   "https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/1.2.0/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Operations": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "Jaccard 0.91 with https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/0.3.0/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Operations"
+   },
+   "https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/0.8.1/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Operations": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "Jaccard 0.98 with https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/0.3.0/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Operations"
+   },
+   "https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/0.3.0/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Operations": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: Auto-generated Ruby client library reference for the Bare Metal Solution long-running Operations API (cancel/get/list/wait operations). It has nothing to do with monitoring, SLOs or safe release practices; the word \"operations\" here means API long-running operations, not operations excellence."
+   },
+   "https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/0.3.0/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Rest-Operations": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: Auto-generated Ruby client library reference for the Bare Metal Solution long-running Operations API. It covers no monitoring, SLOs or deployment strategies, so it is off-topic for operations excellence despite the word 'Operations' in the title."
+   }
+  },
+  "selected_urls": [],
+  "unmet_constraints": [
+   "need 2 more docs or text",
+   "need 1 more interactive",
+   "need 5 more resources (minimum 5)",
+   "objectives not covered: Monitor and alert with Cloud Monitoring and Cloud Logging; Define SLIs, SLOs and error budgets; Release safely with blue/green and canary deployments"
+  ],
+  "llm_input_tokens": 43916,
+  "llm_output_tokens": 1216,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.14921020000000002,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.besanttechnologies.com/training-courses/amazon-web-services-training-in-bangalore",
+   "url_canonical": "https://besanttechnologies.com/training-courses/amazon-web-services-training-in-bangalore",
+   "title": "AWS Training in Bangalore | Best AWS Certification Course in Bangalore",
+   "snippet": "#### Certification\n\n Amazon Web Services Certified Solution Architect Associate\n Amazon Web Services Certified SysOps Administrator Associate\n Amazon Web Service Certified Solution Architect Professional\n Google Cloud Platform Professional Cloud Architect.\n Microsoft Certified Azure Administrator Associate\n\n#### Project 1: Job Responsibility [...] IT Professional offering 7+ years of hands-on experience in Network and Server Administration including 4+ years of experience on Amazon Web Services, 2+ Years on Microsoft Azure, and 1 year on Google Cloud Platform.\n Developing architecture and solution design for RFPs / RFIs, present AWS/Azure/GCP Cloud services offerings and solutions to clients, mentor team on AWS cloud services [...] Lead and contribute with presentations and discussions in customer workshops, providing solution and technical expertise.\n Share and transfer knowledge, presenting to others on customer solutions and new releases\n Developing competence in existing and upcoming cloud technologies from AWS, Azure or GCP.\n Demonstrated advanced skills in communicating, leading, influencing, presenting, coordinating, planning and delivering results.",
+   "domain": "besanttechnologies.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Ensuring solution and operations excellence advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-07-16T00:00:00+00:00",
+   "word_count": 5603,
+   "rerank_score": 0.21398467,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "too_easy",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a marketing page for an AWS classroom training course in Bangalore. It covers nothing about Google Cloud monitoring, SLOs or deployment strategies, and has no instructional content."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a marketing page for an AWS classroom training course in Bangalore. It covers nothing about Google Cloud monitoring, SLOs or deployment strategies, and has no instructional content."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "With an AWS Training in Bangalore you will be able to build a flourishing career in the field of cloud computing. Our AWS Course in Bangalore is comprehensive and helps you gain command over the cloud technology, so that you can easily take up roles such as Security Specialist, Advanced Networking Specialist, Solutions Architect, SysOps Administrator, Developer and Cloud Practitioner. AWS Certification in Bangalore is valuable as it transforms you into an extremely in-demand resource for the job market. AWS offers a reliable cloud platform to businesses, helping them grow. Have Queries? Ask our Experts AWS training in Bangalore from Besant Technologies, one of the top-notch AWS training institute in Bangalore help you acquire complete knowledge and skills on AWS with real-world projects and case studies. IN BANGALORE, the AWS course enables aspirants to learn essential concepts, including DevOps engineering, advanced developing, advanced architecting, cloud practitioning, and system operations. The trainers of AWS training in Bangalore have a decade of experience in AWS. They are working professionals as AWS professionals in top-notch MNC and IT companies across the world. After completing the AWS training in Bangalore from Besant Technologies, every aspirant acquires a course completion certificate on AWS, which is valid across top enterprises in the globe. The trainers of Besant Technologies help aspirants to understand the Amazon Web Services concept in an easy way and crack different job opportunities in the cloud computing world. Enrol today at the best AWS training in Bangalore! AWS training in Bangalore from Besant"
+  },
+  {
+   "index": 1,
+   "url": "https://architect.salesforce.com/docs/architect/well-architected/guide/change-log.html",
+   "url_canonical": "https://architect.salesforce.com/docs/architect/well-architected/guide/change-log.html",
+   "title": "Change Log | Well-Architected Framework | Salesforce Architects",
+   "snippet": "| Published | Zero-Copy Data Integration Architecture Between Salesforce Data 360 and GCP: Reference architecture for federating Data Cloud with Google Cloud Platform (BigQuery, Cloud Storage). Demonstrates zero-copy integration patterns for analytics and ML workloads spanning Salesforce and GCP. | [...] | Published | Reliability: Design available, resilient solutions that scale within governor limits and recover from disruption. Covers scalable data models, fault-tolerant transactions, availability monitoring, and disaster recovery. |\n| Published | Operational Excellence: Build observable solutions managed through defined procedures, automation, and continuous improvement. Covers observability, deployment safety, DevOps, and incident readiness. | [...] |  |  |\n---|\n| Enhanced | Operational Excellence: Corrected deployment guidance: production deployments are all-or-nothing because rollbackOnError must be true, and CloudHub 2.0 uses rolling update or recreate deployment models. Distinguished record-triggered, schedule-triggered, and autolaunched flows, and updated Data Detect and Field Audit Trail licensing wording and the platform status link. |",
+   "domain": "architect.salesforce.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Ensuring solution and operations excellence advanced deep dive",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 3080,
+   "rerank_score": 0.077524796,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a Salesforce Architecture Center change log listing content updates (Agentforce, MuleSoft, Well-Architected pillars). It does not teach Google Cloud monitoring, SLOs or deployment strategies, so it is off-topic for the GCP Professional Cloud Architect exam."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a Salesforce Architecture Center change log listing content updates (Agentforce, MuleSoft, Well-Architected pillars). It does not teach Google Cloud monitoring, SLOs or deployment strategies, so it is off-topic for the GCP Professional Cloud Architect exam."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Change Log"
+   ],
+   "excerpt": "Change Log View the Framework to explore the Well-Architected Framework for Salesforce. This page tracks all updates to Architecture Center content. Check back regularly to stay current with the latest guidance. Framework | Enhanced | Trust for Agentic Enterprise: Updated subagent terms to current Agentforce Builder names (description, reasoning instructions, and reasoning actions). Described what Agentforce Builder and Agentforce Gateway Quota Management provide for deactivation, versioning, and outbound call limits. Added MCP tool allowlisting and Agentforce Gateway access control policies for outbound MCP connections, and clarified that standard actions enforce only the limits Salesforce builds in. | Decision Guides | Enhanced | Determining Agentic and Traditional Workflow Automation: Renamed \"Data Cloud\" to \"Data 360\", \"Agentforce for Manufacturing\" to \"Manufacturing Cloud\", and \"Lead Nurturing Agent\" to \"Agentforce Engagement\". Reworded the Inbound Lead Qualification rationale so the agent hands prospects to reps to book meetings instead of booking them itself. | Framework | Enhanced | Trust for Agentic Enterprise: Added Threat Modeling for Agentic Architectures (four trust zones, additional trust boundaries, outbound MCP and external service access, and conversation payload integrity) and Agent Governance Controls (kill switch, rate limiting, and change control for agent configuration). Specified that agents invoked by an employee run in that employee's own context, and that Trust Layer data masking does not apply to agents. Updated model selection guidance to the current org-wide options with per-agent override. Clarified that data sent to external AI services outside the Trust Layer follows that service's terms. Renamed Agent Builder to Agentforce"
+  },
+  {
+   "index": 2,
+   "url": "https://www.nutanixbible.com/pdf/nutanix_cloud_bible_classic_edition.pdf",
+   "url_canonical": "https://nutanixbible.com/pdf/nutanix_cloud_bible_classic_edition.pdf",
+   "title": "download the complete Nutanix Cloud Bible as a PDF",
+   "snippet": "NC2 on Google Cloud - Overview Solution Architecture \uf0c1 From a high-level the NC2 Portal is the main interface for provisioning Nutanix Clusters on Google Cloud and interacting with Google Cloud. [...] Google Cloud Project A Google Cloud project is the fundamental organizing entity for all your resources, APIs, billing, and permissions on Google Cloud.\nVirtual Private Cloud (VPC) A logically isolated segment of the Google Cloud Cloud within a project. Provides a mechanism to secure and isolate environment from others. Can be exposed to the internet or other private network segments (other VPCs, or VPNs). [...] Usage and Configuration \uf0c1 At a high level, the deployment process for Nutanix Cloud Clusters (NC2) on Google Cloud follows these steps: Set up or access an active Google Cloud subscription and project.\nConfigure the necessary Google Cloud APIs and create a Service Account with the required IAM roles and permissions.\n(Optional) Configure networking in Google Cloud, including a Virtual Private Cloud (VPC) and the necessary subnets, or use a VPC created automatically during cluster creation.",
+   "domain": "nutanixbible.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Ensuring solution and operations excellence advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.07319798,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://www.a10networks.com/blog",
+   "url_canonical": "https://a10networks.com/blog",
+   "title": "A10 Blog | Cyber Security & Cloud Infrastructure Articles",
+   "snippet": "A10 Networks has expanded its robust application delivery controller (ADC) solution to Google Cloud Platform\u2026\n\nCyber Security\n\nOctober 30, 2023\n\n#### Latest Vulnerability Triggers Record-breaking DDoS Attacks\n\nA10 Defend Helps Customers Navigate this Rapidly Evolving DDoS Threat Landscape Distributed denial of service\u2026\n\nCyber Security\n\nOctober 24, 2023\n\n#### Protecting Systems from the New HTTP/2 Rapid Reset Vulnerability [...] Kubernetes (also known as K8s), the container orchestration tool originally developed by Google, has fast\u2026\n\nA10 News\n\nMarch 30, 2022\n\n#### Frost & Sullivan Recognizes A10 with Global DDoS Mitigation Customer Value Leadership Award\n\nAnalysts at Frost & Sullivan cover the DDoS protection market and periodically award solutions based\u2026\n\nCloud & Networking\n\nMarch 21, 2022\n\n#### Easy Access to Cloud-Native Applications in Multi/Hybrid Cloud [...] The attacks are ongoing as of this writing. Here are a few screenshots of data\u2026\n\nRural Broadband\n\nDecember 12, 2023\n\n#### Regional ISPs Are Narrowing the Digital Divide\u2014But Challenges Remain\n\nFederal and private funding, new market entrants, and creative problem-solving have made it possible to\u2026\n\nA10 News\n\nNovember 7, 2023\n\n#### A10 Networks Simplifies Google Cloud Platform Cloud Deployments",
+   "domain": "a10networks.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Ensuring solution and operations excellence advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-02-25T00:00:00+00:00",
+   "word_count": 6624,
+   "rerank_score": 0.038441,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a vendor blog index listing A10 Networks posts on DDoS, AI security and ADC products. It contains no teaching on Cloud Monitoring or Cloud Logging, SLOs and error budgets, or canary and blue/green releases on Google Cloud."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is a vendor blog index listing A10 Networks posts on DDoS, AI security and ADC products. It contains no teaching on Cloud Monitoring or Cloud Logging, SLOs and error budgets, or canary and blue/green releases on Google Cloud."
+   },
+   "reached": "vetted",
+   "outline": [
+    "A10 Networks Blog",
+    "What is AI Red Teaming in Practice and Why it Needs to be a Board-level Priority",
+    "LLMs and Agent Security: Why Controls Must Go Beyond the Model",
+    "PHP2Shell Vulnerability: How ThreatX Enabled Protection in 14 Minutes",
+    "Why Traditional AppSec Tools Fail Against MCP-based Architectures",
+    "Agent-led AI Red Teaming",
+    "Why Model Abliteration is Essential for Modern AI Safety Evaluation",
+    "The Evolution of AI Red Teaming: Lessons from the Front Lines",
+    "TrojAI and Wiz: Closing the Loop on AI Security",
+    "A Guide to Detecting AI Threats",
+    "A10 Thunder 3360S ADC: Performance Built for Enterprise and AI",
+    "Why AI Security is an Architecture Problem",
+    "Has Your AI Gateway Matured into an Intelligent Control Plane?",
+    "Why is Leadership the Biggest AI Risk in Financial Services?",
+    "OWASP Now Has Two AI Top 10s: What Changed?",
+    "A10 Joins OpenAI\u2019s Trusted Access for Cyber",
+    "A10 Networks Acquires TrojAI",
+    "What are the 11 Amplification Vectors from a recent Multi-vector DDoS Attack?",
+    "Game Over for DDoS \u2013 Don\u2019t Let the Attackers Win",
+    "Web Application Security Best Practices for Modern Applications",
+    "5 Key Takeaways from Application and API Security Trends Report \u2014 And What They Mean for ThreatX",
+    "The Most Famous DDoS Attacks in History",
+    "Post-quantum Cryptography Comes to A10 SSL/TLS Data Plane",
+    "Carpet-Bombing DDoS: The Attack Pattern Your Per-IP Defenses Won\u2019t Catch",
+    "AI Security is Being Over Thought",
+    "A Day in the Life of a Stressed Web Application",
+    "The Pulse Campaign: What Brazil\u2019s ISPs Tell us About the Next Phase of DDoS Automation",
+    "Survey: Tech Companies Lead AI Adoption but Struggle with Infrastructure",
+    "Top 9 Generative AI Security Risks in 2026",
+    "The Ultimate Guide to LLM Security in 2026"
+   ],
+   "excerpt": "A10 Networks Blog November 16, 2026 What is AI Red Teaming in Practice and Why it Needs to be a Board-level Priority October 28, 2026 LLMs and Agent Security: Why Controls Must Go Beyond the Model October 26, 2026 PHP2Shell Vulnerability: How ThreatX Enabled Protection in 14 Minutes October 21, 2026 Why Traditional AppSec Tools Fail Against MCP-based Architectures October 12, 2026 Agent-led AI Red Teaming September 21, 2026 Why Model Abliteration is Essential for Modern AI Safety Evaluation September 14, 2026 The Evolution of AI Red Teaming: Lessons from the Front Lines September 8, 2026 TrojAI and Wiz: Closing the Loop on AI Security August 17, 2026 A Guide to Detecting AI Threats August 12, 2026 A10 Thunder 3360S ADC: Performance Built for Enterprise and AI August 5, 2026 Why AI Security is an Architecture Problem August 3, 2026 Has Your AI Gateway Matured into an Intelligent Control Plane? July 29, 2026 Why is Leadership the Biggest AI Risk in Financial Services? July 27, 2026 OWASP Now Has Two AI Top 10s: What Changed? June 17, 2026 A10 Joins OpenAI\u2019s Trusted Access for Cyber June 16, 2026 A10 Networks Acquires TrojAI June 3, 2026 What are the 11 Amplification Vectors from a recent Multi-vector DDoS Attack? May 20, 2026 Game Over for DDoS \u2013 Don\u2019t Let the Attackers Win May 18, 2026 Web Application Security Best Practices for Modern Applications May 13, 2026 5 Key Takeaways from Application and API Security Trends Report \u2014 And What They Mean for"
+  },
+  {
+   "index": 4,
+   "url": "https://www.databricks.com/blog/10-data-warehouse-migration-myths-blocking-ai-readiness-and-your-blueprint-seamless",
+   "url_canonical": "https://databricks.com/blog/10-data-warehouse-migration-myths-blocking-ai-readiness-and-your-blueprint-seamless",
+   "title": "10 Data Warehouse Migration Myths Blocking AI-readiness (and Your Blueprint for Seamless Modernization) | Databricks Blog",
+   "snippet": "The platform dimension leverages Databricks\u2019 flexible capabilities, deploying a mix of LLMs, rule-based, and deterministic engines tailored to the complexity of the code being converted and the customer\u2019s unique environment. To sustain this value at scale, we champion the creation of a CoE as a hub for innovation and governance, reinforcing continuous improvement and operational excellence. This integrated approach ensures organizations not only migrate their data but also build the skills, [...] This complexity is relevant not only to legacy systems but also to Change Data Capture (CDC), snapshotting, and in-place automation for incremental loads and streaming. Because production data is dynamic, defining an SLA (e.g., requiring validation to be 99.x% accurate) is key for reconciliation success. Working with Professional Services guarantees that a detailed validation plan is in place and followed, and that rigorous reconciliation and lineage-tracking tools are used to maintain data [...] ## Myth 5: Technical migration\u2019s success depends purely on technical expertise and tooling conversion rates\n\n### Reality: Success requires subject matter expert (SME) alignment, a Center of Excellence (COE), and the right tooling",
+   "domain": "databricks.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Ensuring solution and operations excellence advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.014382674,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 20, score 0.014"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 5,
+   "url": "https://www.cloudthat.com/resources/blog/how-to-become-a-claude-certified-architect-skills-roadmap-and-career-path",
+   "url_canonical": "https://cloudthat.com/resources/blog/how-to-become-a-claude-certified-architect-skills-roadmap-and-career-path",
+   "title": "How to Become a Claude Certified Architect (2026) - CloudThat",
+   "snippet": "To become a Claude Certified Architect, you need to clear the Claude Certified Architect, Foundations (CCA-F) exam, Anthropic's official",
+   "domain": "cloudthat.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Ensuring solution and operations excellence advanced deep dive",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-08-13T00:00:00+00:00",
+   "word_count": 2127,
+   "rerank_score": 0.033719793,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "The page is a marketing-heavy career blog post about Anthropic's Claude Certified Architect exam. It has nothing to do with Google Cloud monitoring, SLOs or deployment strategies."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: The page is a marketing-heavy career blog post about Anthropic's Claude Certified Architect exam. It has nothing to do with Google Cloud monitoring, SLOs or deployment strategies."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Introduction",
+    "Master Claude AI for Next-Gen Applications",
+    "The Day \u201cI Know Claude\u201d Stopped Being Enough",
+    "What Does the Claude Certified Architect Foundations Exam Actually Cover?",
+    "The Skills You Actually Need Before You Attempt It",
+    "Your Roadmap: How to Become a Claude Certified Architect, Step by Step",
+    "What Happens After You\u2019re Certified: The Career Path",
+    "Why CloudThat Is the Right Partner for Claude Architect Training",
+    "Conclusion",
+    "Key Takeaways",
+    "Advance Your AI Career with Claude AI",
+    "About CloudThat",
+    "FAQs",
+    "WRITTEN BY Himisha Raval"
+   ],
+   "excerpt": "| Voiced by Amazon Polly | Introduction You know that moment when everyone in the room says \u201cI work with Claude\u201d and you suddenly realise half of them mean \u201cI\u2019ve typed prompts into it\u201d and the other half mean \u201cI\u2019ve architected production systems on it\u201d? That gap is about to get a name tag. To become a Claude Certified Architect, you need to clear the Claude Certified Architect, Foundations (CCA-F) exam, Anthropic\u2019s official credential launched on March 12, 2026. It is a proctored, 60-question, 120-minute test covering agentic architecture, tool design and MCP, Claude Code configuration, prompt engineering, and context management, and you need a scaled score of 720 out of 1,000 to pass. That\u2019s the direct answer. Now let\u2019s talk about why this one credential is suddenly the thing everyone in AI circles is quietly Googling at 11 PM. Master Claude AI for Next-Gen Applications - Prompt Engineering - Claude API - Secure AI Development Start Learning The Day \u201cI Know Claude\u201d Stopped Being Enough Picture this. A solution architect walks into a client review. She\u2019s been building agentic workflows with Claude for eight months. She knows the API cold. She\u2019s shipped three production systems. And still, the client asks, \u201cDo you have anything that proves this?\u201d Awkward silence. That\u2019s the exact gap Anthropic built this certification to close. Thousands of engineers can say they know Claude. Very few can prove it under proctored, closed-book, no-AI-assistance conditions. When Anthropic launched the Claude Partner Network with a $100 million commitment,"
+  },
+  {
+   "index": 6,
+   "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+   "url_canonical": "https://anthropic.com/threat-intelligence-report-september-2026",
+   "title": "Countering misuse of AI: September 2026 / Anthropic \\ Anthropic",
+   "snippet": "Domains. heyhru[.]com, archat[.]us (app marketing site) and file[.]archat[.]us (content delivery and API infrastructure), and sitin[.]ai (the gig-worker web app).\n Network. 38[.]129[.]138[.]244 (AS26042), a US-based egress proxy that the operation\u2019s API traffic was routed through (observed April 2026).\n Backend. managedkafka[.]heyhru-server[.]cloud[.]goog, the operator backend hosted on Google Cloud.\n Mobile application packages. com.qiga.vio and com.cavalier.nalo. [...] Opposition parties\n\nThe automated fake-news pipeline: from custom API tooling through batch-fabricated content and cloud staging to scheduled publication.\n\nGoogle Drive folder used by the actors to store and stage the operation\u2019s video content prior to distribution.\n\n### Disruption and mitigations [...] The indicators below are limited to infrastructure we assess to be operator-controlled and useful to the community. Platform-specific indicators, including storefront publisher identities and the review-evasion details described above, have been shared with Apple and Google directly.",
+   "domain": "anthropic.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Ensuring solution and operations excellence advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.015993793,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 20, score 0.016"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://erpsoftwareblog.com/profile-page/metaoption-llc",
+   "url_canonical": "https://erpsoftwareblog.com/profile-page/metaoption-llc",
+   "title": "MetaOption LLC | New Jersey Microsoft Dynamics Partner | ERP Software Blog",
+   "snippet": "- End-to-end application maintenance and support\n- Cloud hosting, infrastructure management, and remote IT services\n- Cloud consulting, migration, hybrid deployments, scaling, and 24\u00d77 monitoring with SLA-driven operations\n\nWe deliver solutions using proven methodology by combining industry and technical expertise across all implementation phases including requirements scoping, database development, user training and technical support. [...] - ERP & Business Applications  \n  Full-service implementation, integration, customization, and upgrades for Microsoft Dynamics 365 Finance, Supply Chain Management, Business Central, Dynamics NAV, CRM, and related solutions.\n- Cloud Solutions  \n  Secure, scalable Azure services that optimize IT infrastructure, enhance performance, and enable digital agility.\n- Power Platform & Analytics [...] MetaOption is a leading Microsoft Solutions Partner that helps organizations modernize business operations, improve efficiency, and accelerate growth. With deep expertise across Microsoft Dynamics 365, Azure, and the Power Platform, MetaOption empowers mid-market and enterprise organizations to build scalable, intelligent, and future-ready digital ecosystems.\n\nWhat We Do: MetaOption delivers end-to-end Microsoft-based solutions tailored to each client\u2019s operational and industry needs:",
+   "domain": "erpsoftwareblog.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Ensuring solution and operations excellence advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.024800576,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 20, score 0.025"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://www.simonpainter.com/authors/simonpainter",
+   "url_canonical": "https://simonpainter.com/authors/simonpainter",
+   "title": "Simon Painter - 135 posts | Simon Painter",
+   "snippet": "I used the BGP looking glass MCP server I built to test a claim about BGP's ORIGIN attribute across eleven RouteViews collectors. Comparing those routes through the MCP was far easier than querying each looking glass by hand. A Reddit post from Inter.link (AS5405), a transit provider, had caught my eye: they plan to rewrite ORIGIN to IGP because customers lose traffic when other providers do it. ORIGIN is the attribute most of us learned for an exam and forgot; it turns out it's been steering [...] it's been steering real traffic across the internet the whole time. [...] ## The BGP ORIGIN arms race nobody told you about",
+   "domain": "simonpainter.com",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Ensuring solution and operations excellence advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.0069421213,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 20, score 0.007"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://jeffbailey.us/directory",
+   "url_canonical": "https://jeffbailey.us/directory",
+   "title": "Site Directory | Jeff Bailey",
+   "snippet": "Every published page and post on this site, grouped by category. Browse the combined listing below, or jump straight to a single section:\n\n## 1000 Life Giving Potions - Continuous Improvement & Kaizen\n\nContinuous improvement, also known as Kaizen, is my first life giving potion. It helps me level up, feel accomplished, and often helps my friends as a byproduct. Discover how continuous improvement and Kaizen can enhance your productivity and overall well-being.",
+   "domain": "jeffbailey.us",
+   "source": "web_search",
+   "query": "Google Cloud Professional Cloud Architect Ensuring solution and operations excellence advanced deep dive",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.018154327,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 20, score 0.018"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://cloud.google.com/learn/certification/cloud-architect",
+   "url_canonical": "https://cloud.google.com/learn/certification/cloud-architect",
+   "title": "Professional Cloud Architect Certification | Learn | Google Cloud",
+   "snippet": "The Professional Cloud Architect certification exam assesses your ability to:\n\n- Design and plan a cloud solution architecture\n- Manage and provision the cloud solution infrastructure\n- Design for security and compliance\n- Analyze and optimize technical and business processes\n- Manage implementations of cloud architecture\n- Ensure solution and operations excellence\n\n## About this certification [...] Familiarity with the Google Cloud Well-Architected Framework is a key requirement for this role. The Well-Architected Framework provides guidance and best practices on how to design, build, and operate reliable, secure, efficient, and cost-optimized workloads in Google Cloud. For a Professional Cloud Architect, understanding and applying the principles of the framework is paramount to designing and managing successful cloud solutions. The framework's pillars (operational excellence, security, [...] A Professional Cloud Architect is able to leverage Google Cloud technologies to design, develop, and manage robust, secure, scalable, efficient, cost-effective, highly available, and flexible solutions that drive business objectives. The Professional Cloud Architect should be proficient in enterprise cloud strategy, solution design, workload migration approaches, deployment and orchestration, optimization, and architectural best practices. This individual is also experienced with common",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Ensuring solution and operations excellence",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 802,
+   "rerank_score": 0.82391036,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Official certification overview page covering exam logistics, format, renewal and preparation steps; it lists the operations excellence domain but teaches none of the monitoring, SLO or deployment objectives."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Official certification overview page covering exam logistics, format, renewal and preparation steps; it lists the operations excellence domain but teaches none of the monitoring, SLO or deployment objectives."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Professional Cloud Architect",
+    "About this certification",
+    "Standard exam information",
+    "Renewal via Google Skills",
+    "Renewal exam information",
+    "Preparing for your exam",
+    "1. Review the exam guide",
+    "2. Start training",
+    "3. Review sample questions",
+    "4. Schedule your exam"
+   ],
+   "excerpt": "Professional Cloud Architect A Professional Cloud Architect is able to leverage Google Cloud technologies to design, develop, and manage robust, secure, scalable, efficient, cost-effective, highly available, and flexible solutions that drive business objectives. The Professional Cloud Architect should be proficient in enterprise cloud strategy, solution design, workload migration approaches, deployment and orchestration, optimization, and architectural best practices. This individual is also experienced with common open-source technologies and software development methodologies for designing multitiered distributed applications across legacy, multicloud, or hybrid environments. Familiarity with the Google Cloud Well-Architected Framework is a key requirement for this role. The Well-Architected Framework provides guidance and best practices on how to design, build, and operate reliable, secure, efficient, and cost-optimized workloads in Google Cloud. For a Professional Cloud Architect, understanding and applying the principles of the framework is paramount to designing and managing successful cloud solutions. The framework's pillars (operational excellence, security, reliability, performance optimization, cost optimization, and sustainability) are implicitly and explicitly woven throughout the exam objectives and should be a guiding principle in architectural decisions. The Professional Cloud Architect certification exam assesses your ability to: - Design and plan a cloud solution architecture - Manage and provision the cloud solution infrastructure - Design for security and compliance - Analyze and optimize technical and business processes - Manage implementations of cloud architecture - Ensure solution and operations excellence About this certification If this is your first time getting certified, or your certification has expired, you must take the standard exam. If you are renewing"
+  },
+  {
+   "index": 11,
+   "url": "https://cloud.google.com/blog/products/application-modernization/well-architected-framework-to-accelerate-your-cloud-journey",
+   "url_canonical": "https://cloud.google.com/blog/products/application-modernization/well-architected-framework-to-accelerate-your-cloud-journey",
+   "title": "Well-architected framework to accelerate your cloud journey | Google Cloud Blog",
+   "snippet": "Operational excellence: The Well-Architected Framework promotes operationally sound architectures that are easy to operate, monitor, and maintain.\n\nPredictable and workload-specific performance: The Well-Architected Framework offers guidance to help you build, deploy, and operate workloads that provide predictable performance based on your workloads\u2019 needs. [...] Operational excellence\n\nSecurity, privacy, and compliance\n\nReliability\n\nCost optimization\n\nPerformance optimization\n\nOperational readiness\n\nIncident management\n\nResource optimization\n\nChange management\n\nContinuous improvement\n\nSecurity by design\n\nZero trust\n\nShift-left security\n\nPreemptive cyber-defense\n\nSecure and responsible AI\n\nAI for security\n\nRegulatory, privacy, and compliance needs\n\nUser-focused goals\n\nRealistic targets\n\nHA through redundancy\n\nHorizontal scaling\n\nObservability [...] |  |  |  |  |  |\n ---  --- \n| Operational excellence | Security, privacy, and compliance | Reliability | Cost optimization | Performance optimization |",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Ensuring solution and operations excellence",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.23173632,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://cloud.google.com/blog/products/cloud-migration/new-google-cloud-architecture-framework-guide",
+   "url_canonical": "https://cloud.google.com/blog/products/cloud-migration/new-google-cloud-architecture-framework-guide",
+   "title": "Learn about Google Cloud with the new Architecture Framework guide | Google Cloud Blog",
+   "snippet": "- Operational excellence - Guidance on how to make design choices in the cloud to improve your operational efficiency. These include approaches for automating the build process, implementing monitoring and disaster recovery planning.\n- Security, privacy and compliance - Guidance on various security controls you can choose along with a list of products and features best suited to support security needs for your deployments. [...] - Reliability - How to build reliable and highly available solutions. Recommendations include defining reliability goals, improving your approach to observability (including monitoring), establishing an incident management function, and techniques to measure and reduce the operational burden on your teams. [...] Product Manager\n\nAre you using Google Cloud or thinking about making the move to the cloud? Are you a cloud architect or cloud engineer who needs to ensure your services are secure and reliable yet also manageable during day-to-day operations? We have heard feedback from many of you that you need a structured approach for efficiently running your business on Google Cloud and today we\u2019re excited to deliver just that.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Ensuring solution and operations excellence",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3174162,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 13,
+   "url": "https://cloud.google.com/customers/oda-looker",
+   "url_canonical": "https://cloud.google.com/customers/oda-looker",
+   "title": "Oda case study | Google Cloud",
+   "snippet": "Their selection process led to a powerful combination of Fivetran for ingestion, Snowflake for warehousing, and Looker as the primary business intelligence and analytics interface. This architecture, established more than five years ago, has become the backbone of Oda's decision-making. By selecting Looker, Oda moved toward a model where data isn't just a byproduct of operations, but the primary driver of growth and operational excellence. The platform\u2019s ability to handle complex data models [...] Today, a lean team of four data engineers supports dozens of data analysts and scientists embedded in product teams, ensuring that the entire company speaks the same language when it comes to performance. The transition to Looker allowed Oda to centralize its logic, reducing discrepancies and empowering teams to move faster with confidence in their metrics. [...] Oda, Norway\u2019s leading online grocery company, manages the complex journey of food from the digital storefront to the customer\u2019s doorstep. A period of rapid hyperscale during the COVID-19 pandemic required an efficient data strategy that could support a massive operation with a centralized, high impact team. The challenge was clear: Oda needed to maintain full control over its entire software stack, from shop applications and web front end to warehouse management systems and delivery logistics,",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Ensuring solution and operations excellence",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 762,
+   "rerank_score": 0.05582841,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "too_easy",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A marketing customer case study about Oda's use of Looker for BI. It does not cover Cloud Monitoring/Logging, SLOs or deployment strategies, so it is off-topic for the operations excellence domain."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A marketing customer case study about Oda's use of Looker for BI. It does not cover Cloud Monitoring/Logging, SLOs or deployment strategies, so it is off-topic for the operations excellence domain."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Oda leverages Looker to democratize data, driving efficiency from the C-suite to warehouse operations. Oda, Norway\u2019s leading online grocery company, manages the complex journey of food from the digital storefront to the customer\u2019s doorstep. A period of rapid hyperscale during the COVID-19 pandemic required an efficient data strategy that could support a massive operation with a centralized, high impact team. The challenge was clear: Oda needed to maintain full control over its entire software stack, from shop applications and web front end to warehouse management systems and delivery logistics, all while ensuring that data remained accessible and actionable for every employee. Their selection process led to a powerful combination of Fivetran for ingestion, Snowflake for warehousing, and Looker as the primary business intelligence and analytics interface. This architecture, established more than five years ago, has become the backbone of Oda's decision-making. By selecting Looker, Oda moved toward a model where data isn't just a byproduct of operations, but the primary driver of growth and operational excellence. The platform\u2019s ability to handle complex data models through LookML while providing a user-friendly interface made it the ideal choice for an organization that values both technical depth and broad accessibility. Today, a lean team of four data engineers supports dozens of data analysts and scientists embedded in product teams, ensuring that the entire company speaks the same language when it comes to performance. The transition to Looker allowed Oda to centralize its logic, reducing discrepancies and empowering teams to move faster with confidence"
+  },
+  {
+   "index": 14,
+   "url": "https://cloud.google.com/blog/topics/partners/partners-augment-solution-development-with-gen-ai",
+   "url_canonical": "https://cloud.google.com/blog/topics/partners/partners-augment-solution-development-with-gen-ai",
+   "title": "Partners augment solution development with gen AI | Google Cloud Blog",
+   "snippet": "Most partners have sophisticated in-house development operations tools and processes for their customers. With our new reference architecture, you can modernize software delivery operations further by integrating Google gen AI products into those tools and processes. \n\nThe reference architecture below shows gen AI products working in conjunction with Google Cloud products to augment solution development operations for partner engagements. [...] Partner projects frequently involve code integration across multiple languages \u2014 including legacy ones \u2014 posing challenges for manual analysis and limiting the effectiveness of automation tools. Further, ensuring reliable error detection is crucial for partners assisting Google Cloud developers. \n\nAnd despite using DevOps practices for faster solution development, partners rarely have holistic visibility into customer environments, making it harder to minimize errors and expedite delivery. [...] Our expertise in Search and keeping results grounded and factual translates to more effective solutions. With this architecture, you can leverage Google gen AI offerings to expedite solution development, streamline workflows, while automating tasks like coding and code review. The end result is quick and error-free delivery to clients and improved software development efficiency. By using this gen AI solution, you differentiate your organization with innovative, ready-to-use tools,",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Ensuring solution and operations excellence",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.073277526,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://cloud.google.com/kingdom-of-saudi-arabia-center-of-excellence",
+   "url_canonical": "https://cloud.google.com/kingdom-of-saudi-arabia-center-of-excellence",
+   "title": "Center of Excellence - Kingdom of Saudi Arabia | Google Cloud",
+   "snippet": "Industry Solutions\n Application Modernization\n Artificial Intelligence\n APIs and Applications\n Data Analytics\n Databases\n Infrastructure Modernization\n Productivity and Collaboration\n Security\n Startups and SMB\n\nSee all solutions\n\n \n\n  Industry Solutions\n\n  Reduce cost, increase operational agility, and capture new market opportunities.\n\n \n\n  Retail\n\n  Analytics and collaboration tools for the retail value chain.\n\n \n\n  Consumer Packaged Goods [...] Ready to take your cloud expertise to the next level?\n\nMaster app deployment, infrastructure management, and cloud operations in our 4-day online Google Cloud Associate Cloud Engineer course. Ideal for Associate Cloud Engineers and IT professionals looking to configure, scale, and optimize solutions on Google Cloud.\n\n\ud83d\uddd3\ufe0f 23\u201326 November 2026, virtual\n\nSecure your spot now\n\n### Master Cloud Economics & Drive Real Impact with FinOps Foundations [...] Games\n\n  AI-driven solutions to build and scale games faster.\n\n \n\n  Manufacturing\n\n  Migration and AI tools to optimize the manufacturing value chain.\n\n \n\n  Supply Chain and Logistics\n\n  Enable sustainable, efficient, and resilient data-driven operations across supply chain and logistics operations.\n\n \n\n  Government\n\n  Data storage, AI, and analytics solutions for government agencies.\n\n \n\n  Education\n\n  Teaching tools to provide more engaging learning experiences.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Ensuring solution and operations excellence",
+   "intent": "official_docs",
+   "resource_type": "text",
+   "published_at": null,
+   "word_count": 473,
+   "rerank_score": 0.110327505,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "too_easy",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A marketing landing page for Google Cloud's Saudi Arabia Center of Excellence that advertises training events and programs. It teaches nothing about monitoring, SLOs or deployment strategies."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A marketing landing page for Google Cloud's Saudi Arabia Center of Excellence that advertises training events and programs. It teaches nothing about monitoring, SLOs or deployment strategies."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Center of Excellence - Kingdom of Saudi Arabia | Google Cloud Google Cloud Saudi Arabia helps you carry out cloud transformation. Learn more. Center of Excellence: Kingdom of Saudi Arabia With the Center of Excellence, your path to a digital future will be even easier. Our center will provide you with the necessary resources and training to successfully carry out your business transformation in Saudi Arabia. Contact us Start your learning journey with Google Cloud Google Cloud Digital Leader Certification No technical background? No problem. Build essential cloud fluency and explore Google Cloud's core capabilities through this focused 2-day virtual course designed for professionals in collaborative roles. \ud83d\uddd3\ufe0f 6-7 December 2026, Virtual Secure your spot now Associate Cloud Engineer Certification Fast-track your cloud career in just 4 days! Master core infrastructure, deployment, and management on Google Cloud. Designed for Associate Cloud Engineers managing, deploying, and scaling cloud solutions on Google Cloud to build real-world expertise and prepare for industry certification. \ud83d\uddd3\ufe0f 20-23 December 2026, Virtual Register now Boost your skills with Google Cloud Choose your path, build your skills, and validate your knowledge. All in one place. Register to claim your 30 days no-cost access to start a role based Google Cloud learning path. Discover more What's my cloud type? Take our quick 3-5 minute quiz to find which Google Cloud technology field best suits your interests. Get your personalized 'cloud type' along with a tailored learning path on Google Cloud Skills Boost. Discover your cloud type AI Skills Quest"
+  },
+  {
+   "index": 16,
+   "url": "https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/1.2.0/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Operations",
+   "url_canonical": "https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/1.2.0/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Operations",
+   "title": "Bare Metal Solution V2 API - Class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations (v1.2.0) \u00a0|\u00a0 Ruby client libraries \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "Title: Bare Metal Solution V2 API - Class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations (v1.2.0) \u00a0|\u00a0 Ruby client libraries \u00a0|\u00a0 Google Cloud Documentation\n# Bare Metal Solution V2 API - Class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations (v1.2.0) Stay organized with collections Save and categorize content based on your preferences. Reference documentation and code samples for the Bare Metal Solution V2 API class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations. Service that implements Longrunning Operations API. Configuration for the BareMetalSolution Operations API. ### #cancel\\_operation. `def cancel_operation(request, options = nil) -> ::Google::Protobuf::Empty. def cancel_operation(name: nil) -> ::Google::Protobuf::Empty`. Starts asynchronous cancellation on a long-running operation. makes a best effort to cancel the operation, but success is not. If the server doesn't support this method, it returns. other methods to check whether the cancellation succeeded or whether the. the operation is not deleted; instead, it becomes an operation with. an Operation.error\") value with a. google.rpc.Status.code\") of `1`, corresponding to. Configure the BareMetalSolution Operations instance. The configuration is set to the derived mode, meaning that values can be changed,. should be made on Operations.configure\"). ### #delete\\_operation. `def delete_operation(request, options = nil) -> ::Google::Protobuf::Empty. def delete_operation(name: nil) -> ::Google::Protobuf::Empty`. Deletes a long-running operation. This method indicates that the client is. no longer interested in the operation result. It does not cancel the. ### #get\\_operation. `def get_operation(request, options = nil) -> ::Gapic::Operation. def get_operation(name: nil) -> ::Gapic::Operation`. Gets the latest state of a long-running operation. method to poll the operation result at intervals as recommended by the API. Create a new Operations client object. `def list_operations(request, options = nil) -> ::Gapic::PagedEnumerable<::Gapic::Operation>. def list_operations(name: nil, filter: nil, page_size: nil, page_token: nil) -> ::Gapic::PagedEnumerable<::Gapic::Operation>`. Lists operations that match the specified filter in the request. server doesn't support this method, it returns `UNIMPLEMENTED`. ### #wait\\_operation. `def wait_operation(request, options = nil) -> ::Gapic::Operation. def wait_operation(name: nil, timeout: nil) -> ::Gapic::Operation`. Waits until the specified long-running operation is done or reaches at most. a specified timeout, returning the latest state. already done, the latest state is immediately returned. Note that this method is on a best-effort basis. state before the specified timeout (including immediately), meaning even an. immediate response is no guarantee that the operation is done. Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Ensuring solution and operations excellence",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-05T00:00:00+00:00",
+   "word_count": 1637,
+   "rerank_score": 0.045901228,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "Jaccard 0.91 with https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/0.3.0/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Operations"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Inherits",
+    "Methods",
+    ".configure",
+    "cancel_operation",
+    "configure",
+    "delete_operation",
+    "get_operation",
+    "initialize",
+    "list_operations",
+    "universe_domain",
+    "wait_operation"
+   ],
+   "excerpt": "Reference documentation and code samples for the Bare Metal Solution V2 API class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations. Service that implements Longrunning Operations API. Inherits - Object Methods .configure def self.configure() { |config| ... } -> Operations::Configuration Configuration for the BareMetalSolution Operations API. - (config) \u2014 Configure the Operations client. - config (Operations::Configuration) #cancel_operation def cancel_operation(request, options = nil) -> ::Google::Protobuf::Empty def cancel_operation(name: nil) -> ::Google::Protobuf::Empty Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns google.rpc.Code.UNIMPLEMENTED. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of 1, corresponding to Code.CANCELLED. def cancel_operation(request, options = nil) -> ::Google::Protobuf::Emptycancel_operation via a request object, either of type Longrunning::CancelOperationRequest or an equivalent Hash. - request (::Google::Longrunning::CancelOperationRequest, ::Hash) \u2014 A request object representing the call parameters. Required. To specify no parameters, or to keep all the default parameter values, pass an empty Hash. - options (::Gapic::CallOptions, ::Hash) \u2014 Overrides the default settings for this call, e.g, timeout, retries, etc. Optional. def cancel_operation(name: nil) -> ::Google::Protobuf::Emptycancel_operation via keyword arguments. Note that at least one keyword argument is required. To specify no parameters, or to keep all the default parameter values, pass an empty Hash as a request object (see above). - name (::String) \u2014 The name of"
+  },
+  {
+   "index": 17,
+   "url": "https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/0.8.1/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Operations",
+   "url_canonical": "https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/0.8.1/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Operations",
+   "title": "Bare Metal Solution V2 API - Class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations (v0.8.1) \u00a0|\u00a0 Ruby client libraries \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "Title: Bare Metal Solution V2 API - Class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations (v0.8.1) \u00a0|\u00a0 Ruby client libraries \u00a0|\u00a0 Google Cloud Documentation\n# Bare Metal Solution V2 API - Class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations (v0.8.1) Stay organized with collections Save and categorize content based on your preferences. Reference documentation and code samples for the Bare Metal Solution V2 API class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations. Service that implements Longrunning Operations API. Configuration for the BareMetalSolution Operations API. ### #cancel\\_operation. `def cancel_operation(request, options = nil) -> ::Google::Protobuf::Empty. def cancel_operation(name: nil) -> ::Google::Protobuf::Empty`. Starts asynchronous cancellation on a long-running operation. makes a best effort to cancel the operation, but success is not. If the server doesn't support this method, it returns. other methods to check whether the cancellation succeeded or whether the. the operation is not deleted; instead, it becomes an operation with. an Operation.error\") value with a google.rpc.Status.code\") of 1,. Configure the BareMetalSolution Operations instance. The configuration is set to the derived mode, meaning that values can be changed,. should be made on Operations.configure\"). ### #delete\\_operation. `def delete_operation(request, options = nil) -> ::Google::Protobuf::Empty. def delete_operation(name: nil) -> ::Google::Protobuf::Empty`. Deletes a long-running operation. This method indicates that the client is. It does not cancel the. ### #get\\_operation. `def get_operation(request, options = nil) -> ::Gapic::Operation. def get_operation(name: nil) -> ::Gapic::Operation`. Gets the latest state of a long-running operation. method to poll the operation result at intervals as recommended by the API. Create a new Operations client object. `def list_operations(request, options = nil) -> ::Gapic::PagedEnumerable<::Gapic::Operation>. def list_operations(name: nil, filter: nil, page_size: nil, page_token: nil) -> ::Gapic::PagedEnumerable<::Gapic::Operation>`. Lists operations that match the specified filter in the request. server doesn't support this method, it returns `UNIMPLEMENTED`. NOTE: the `name` binding allows API services to override the binding. to use different resource name schemes, such as `users//operations`. override the binding, API services can add a binding such as. `\"/v1/{name=users/}/operations\"` to their service configuration. For backwards compatibility, the default name includes the operations. is the parent resource, without the operations collection id. `def wait_operation(request, options = nil) -> ::Gapic::Operation. def wait_operation(name: nil, timeout: nil) -> ::Gapic::Operation`. Waits until the specified long-running operation is done or reaches at most. a specified timeout, returning the latest state. Note that this method is on a best-effort basis. immediate response is no guarantee that the operation is done.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Ensuring solution and operations excellence",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-05T00:00:00+00:00",
+   "word_count": 1702,
+   "rerank_score": 0.047571775,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "Jaccard 0.98 with https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/0.3.0/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Operations"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Inherits",
+    "Methods",
+    ".configure",
+    "cancel_operation",
+    "configure",
+    "delete_operation",
+    "get_operation",
+    "initialize",
+    "list_operations",
+    "universe_domain",
+    "wait_operation"
+   ],
+   "excerpt": "Reference documentation and code samples for the Bare Metal Solution V2 API class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations. Service that implements Longrunning Operations API. Inherits - Object Methods .configure def self.configure() { |config| ... } -> Operations::Configuration Configuration for the BareMetalSolution Operations API. - (config) \u2014 Configure the Operations client. - config (Operations::Configuration) #cancel_operation def cancel_operation(request, options = nil) -> ::Google::Protobuf::Empty def cancel_operation(name: nil) -> ::Google::Protobuf::Empty Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns google.rpc.Code.UNIMPLEMENTED. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of 1, corresponding to Code.CANCELLED. def cancel_operation(request, options = nil) -> ::Google::Protobuf::Emptycancel_operation via a request object, either of type Longrunning::CancelOperationRequest or an equivalent Hash. - request (::Google::Longrunning::CancelOperationRequest, ::Hash) \u2014 A request object representing the call parameters. Required. To specify no parameters, or to keep all the default parameter values, pass an empty Hash. - options (::Gapic::CallOptions, ::Hash) \u2014 Overrides the default settings for this call, e.g, timeout, retries, etc. Optional. def cancel_operation(name: nil) -> ::Google::Protobuf::Emptycancel_operation via keyword arguments. Note that at least one keyword argument is required. To specify no parameters, or to keep all the default parameter values, pass an empty Hash as a request object (see above). - name (::String) \u2014 The name of"
+  },
+  {
+   "index": 18,
+   "url": "https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/0.3.0/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Operations",
+   "url_canonical": "https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/0.3.0/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Operations",
+   "title": "Bare Metal Solution V2 API - Class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations (v0.3.0) \u00a0|\u00a0 Ruby client libraries \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "Title: Bare Metal Solution V2 API - Class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations (v0.3.0) \u00a0|\u00a0 Ruby client libraries \u00a0|\u00a0 Google Cloud Documentation\n# Bare Metal Solution V2 API - Class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations (v0.3.0) Stay organized with collections Save and categorize content based on your preferences. Reference documentation and code samples for the Bare Metal Solution V2 API class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations. Service that implements Longrunning Operations API. Configuration for the BareMetalSolution Operations API. ### #cancel\\_operation. `def cancel_operation(request, options = nil) -> ::Google::Protobuf::Empty. def cancel_operation(name: nil) -> ::Google::Protobuf::Empty`. Starts asynchronous cancellation on a long-running operation. makes a best effort to cancel the operation, but success is not. If the server doesn't support this method, it returns. other methods to check whether the cancellation succeeded or whether the. the operation is not deleted; instead, it becomes an operation with. an Operation.error\") value with a google.rpc.Status.code\") of 1,. Configure the BareMetalSolution Operations instance. The configuration is set to the derived mode, meaning that values can be changed,. should be made on Operations.configure\"). ### #delete\\_operation. `def delete_operation(request, options = nil) -> ::Google::Protobuf::Empty. def delete_operation(name: nil) -> ::Google::Protobuf::Empty`. Deletes a long-running operation. This method indicates that the client is. It does not cancel the. ### #get\\_operation. `def get_operation(request, options = nil) -> ::Gapic::Operation. def get_operation(name: nil) -> ::Gapic::Operation`. Gets the latest state of a long-running operation. method to poll the operation result at intervals as recommended by the API. `def list_operations(request, options = nil) -> ::Gapic::PagedEnumerable<::Gapic::Operation>. def list_operations(name: nil, filter: nil, page_size: nil, page_token: nil) -> ::Gapic::PagedEnumerable<::Gapic::Operation>`. Lists operations that match the specified filter in the request. server doesn't support this method, it returns `UNIMPLEMENTED`. NOTE: the `name` binding allows API services to override the binding. to use different resource name schemes, such as `users//operations`. override the binding, API services can add a binding such as. `\"/v1/{name=users/}/operations\"` to their service configuration. For backwards compatibility, the default name includes the operations. is the parent resource, without the operations collection id. `def wait_operation(request, options = nil) -> ::Gapic::Operation. def wait_operation(name: nil, timeout: nil) -> ::Gapic::Operation`. Waits until the specified long-running operation is done or reaches at most. a specified timeout, returning the latest state. already done, the latest state is immediately returned. Note that this method is on a best-effort basis. immediate response is no guarantee that the operation is done.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Ensuring solution and operations excellence",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-05T00:00:00+00:00",
+   "word_count": 1691,
+   "rerank_score": 0.04864503,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Auto-generated Ruby client library reference for the Bare Metal Solution long-running Operations API (cancel/get/list/wait operations). It has nothing to do with monitoring, SLOs or safe release practices; the word \"operations\" here means API long-running operations, not operations excellence."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: Auto-generated Ruby client library reference for the Bare Metal Solution long-running Operations API (cancel/get/list/wait operations). It has nothing to do with monitoring, SLOs or safe release practices; the word \"operations\" here means API long-running operations, not operations excellence."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Inherits",
+    "Methods",
+    ".configure",
+    "cancel_operation",
+    "configure",
+    "delete_operation",
+    "get_operation",
+    "initialize",
+    "list_operations",
+    "wait_operation"
+   ],
+   "excerpt": "Reference documentation and code samples for the Bare Metal Solution V2 API class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Operations. Service that implements Longrunning Operations API. Inherits - Object Methods .configure def self.configure() { |config| ... } -> Operations::Configuration Configuration for the BareMetalSolution Operations API. - (config) \u2014 Configure the Operations client. - config (Operations::Configuration) #cancel_operation def cancel_operation(request, options = nil) -> ::Google::Protobuf::Empty def cancel_operation(name: nil) -> ::Google::Protobuf::Empty Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns google.rpc.Code.UNIMPLEMENTED. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of 1, corresponding to Code.CANCELLED. def cancel_operation(request, options = nil) -> ::Google::Protobuf::Emptycancel_operation via a request object, either of type Longrunning::CancelOperationRequest or an equivalent Hash. - request (::Google::Longrunning::CancelOperationRequest, ::Hash) \u2014 A request object representing the call parameters. Required. To specify no parameters, or to keep all the default parameter values, pass an empty Hash. - options (::Gapic::CallOptions, ::Hash) \u2014 Overrides the default settings for this call, e.g, timeout, retries, etc. Optional. def cancel_operation(name: nil) -> ::Google::Protobuf::Emptycancel_operation via keyword arguments. Note that at least one keyword argument is required. To specify no parameters, or to keep all the default parameter values, pass an empty Hash as a request object (see above). - name (::String) \u2014 The name of"
+  },
+  {
+   "index": 19,
+   "url": "https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/0.3.0/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Rest-Operations",
+   "url_canonical": "https://cloud.google.com/ruby/docs/reference/google-cloud-bare_metal_solution-v2/0.3.0/Google-Cloud-BareMetalSolution-V2-BareMetalSolution-Rest-Operations",
+   "title": "Bare Metal Solution V2 API - Class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Rest::Operations (v0.3.0) \u00a0|\u00a0 Ruby client libraries \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "Title: Bare Metal Solution V2 API - Class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Rest::Operations (v0.3.0) \u00a0|\u00a0 Ruby client libraries \u00a0|\u00a0 Google Cloud Documentation\n# Bare Metal Solution V2 API - Class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Rest::Operations (v0.3.0) Stay organized with collections Save and categorize content based on your preferences. Reference documentation and code samples for the Bare Metal Solution V2 API class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Rest::Operations. Service that implements Longrunning Operations API. ### .configure. Configuration for the BareMetalSolution Operations API. ### #cancel\\_operation. `def cancel_operation(request, options = nil) -> ::Google::Protobuf::Empty. def cancel_operation(name: nil) -> ::Google::Protobuf::Empty`. Starts asynchronous cancellation on a long-running operation. makes a best effort to cancel the operation, but success is not. If the server doesn't support this method, it returns. other methods to check whether the cancellation succeeded or whether the. the operation is not deleted; instead, it becomes an operation with. an Operation.error\") value with a google.rpc.Status.code\") of 1,. Configure the BareMetalSolution Operations instance. The configuration is set to the derived mode, meaning that values can be changed,. should be made on Operations.configure\"). ### #delete\\_operation. `def delete_operation(request, options = nil) -> ::Google::Protobuf::Empty. def delete_operation(name: nil) -> ::Google::Protobuf::Empty`. Deletes a long-running operation. This method indicates that the client is. no longer interested in the operation result. It does not cancel the. ### #get\\_operation. `def get_operation(request, options = nil) -> ::Gapic::Operation. def get_operation(name: nil) -> ::Gapic::Operation`. Gets the latest state of a long-running operation. method to poll the operation result at intervals as recommended by the API. Create a new Operations client object. `def list_operations(request, options = nil) -> ::Gapic::Operation. def list_operations(name: nil, filter: nil, page_size: nil, page_token: nil) -> ::Gapic::Operation`. Lists operations that match the specified filter in the request. server doesn't support this method, it returns `UNIMPLEMENTED`. NOTE: the `name` binding allows API services to override the binding. to use different resource name schemes, such as `users//operations`. override the binding, API services can add a binding such as. `\"/v1/{name=users/}/operations\"` to their service configuration. For backwards compatibility, the default name includes the operations. collection id, however overriding users must ensure the name binding. is the parent resource, without the operations collection id. Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License, and code samples are licensed under the Apache 2.0 License. Java is a registered trademark of Oracle and/or its affiliates.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Ensuring solution and operations excellence",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-05T00:00:00+00:00",
+   "word_count": 1024,
+   "rerank_score": 0.04725421,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Auto-generated Ruby client library reference for the Bare Metal Solution long-running Operations API. It covers no monitoring, SLOs or deployment strategies, so it is off-topic for operations excellence despite the word 'Operations' in the title."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: Auto-generated Ruby client library reference for the Bare Metal Solution long-running Operations API. It covers no monitoring, SLOs or deployment strategies, so it is off-topic for operations excellence despite the word 'Operations' in the title."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Inherits",
+    "Methods",
+    ".configure",
+    "cancel_operation",
+    "configure",
+    "delete_operation",
+    "get_operation",
+    "initialize",
+    "list_operations"
+   ],
+   "excerpt": "Reference documentation and code samples for the Bare Metal Solution V2 API class Google::Cloud::BareMetalSolution::V2::BareMetalSolution::Rest::Operations. Service that implements Longrunning Operations API. Inherits - Object Methods .configure def self.configure() { |config| ... } -> Operations::Configuration Configuration for the BareMetalSolution Operations API. - (config) \u2014 Configure the Operations client. - config (Operations::Configuration) #cancel_operation def cancel_operation(request, options = nil) -> ::Google::Protobuf::Empty def cancel_operation(name: nil) -> ::Google::Protobuf::Empty Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns google.rpc.Code.UNIMPLEMENTED. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of 1, corresponding to Code.CANCELLED. def cancel_operation(request, options = nil) -> ::Google::Protobuf::Emptycancel_operation via a request object, either of type Longrunning::CancelOperationRequest or an equivalent Hash. - request (::Google::Longrunning::CancelOperationRequest, ::Hash) \u2014 A request object representing the call parameters. Required. To specify no parameters, or to keep all the default parameter values, pass an empty Hash. - options (::Gapic::CallOptions, ::Hash) \u2014 Overrides the default settings for this call, e.g, timeout, retries etc. Optional. def cancel_operation(name: nil) -> ::Google::Protobuf::Emptycancel_operation via keyword arguments. Note that at least one keyword argument is required. To specify no parameters, or to keep all the default parameter values, pass an empty Hash as a request object (see above). - name (::String) \u2014 The name of"
+  }
+ ],
+ "selected": [],
+ "gaps": [
+  "need 2 more docs or text",
+  "need 1 more interactive",
+  "need 5 more resources (minimum 5)",
+  "objectives not covered: Monitor and alert with Cloud Monitoring and Cloud Logging; Define SLIs, SLOs and error budgets; Release safely with blue/green and canary deployments"
+ ],
+ "retrieval_errors": []
+}

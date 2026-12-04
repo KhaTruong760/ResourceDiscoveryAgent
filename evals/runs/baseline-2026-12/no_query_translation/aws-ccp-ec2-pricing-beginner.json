@@ -1,0 +1,973 @@
+{
+ "case": "aws-ccp-ec2-pricing-beginner",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "5529e19f-3c78-49a1-85f2-814ac8acb37e",
+  "input": {
+   "certification_id": 101,
+   "certification_slug": "aws-certified-cloud-practitioner",
+   "certification_name": "AWS Certified Cloud Practitioner",
+   "exam_domain_id": 111,
+   "exam_domain_name": "Amazon EC2 Pricing Models",
+   "learning_objectives": [
+    "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts",
+    "Pick a pricing model for a workload"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:19:22.097055Z",
+  "finished_at": "2026-12-03T05:19:36.270856Z",
+  "queries": [
+   {
+    "text": "AWS Certified Cloud Practitioner Amazon EC2 Pricing Models for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Amazon EC2 Pricing Models",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 18,
+   "after_rerank": 15,
+   "after_fetch": 14,
+   "after_extract": 13,
+   "after_near_dup": 13,
+   "after_judge": 8,
+   "selected": 5
+  },
+  "rejections": {
+   "https://www.youtube.com/watch?v=rmFlOo7MNW0": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "https://www.youtube.com/watch?v=7HKot-brXFE": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://www.coursera.org/articles/aws-cloud-practitioner": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A career-overview article covering job duties, salary, tools and certifications, with course promotion. It mentions pricing models only in passing and never teaches EC2 pricing options. It also contains questionable claims, such as calling Ansible, Chef and Docker 'AWS products'."
+   },
+   "https://www.cbtnuggets.com/it-training/aws/cloud-practitioner": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 18, score 0.205"
+   },
+   "https://aws.amazon.com/training/learn-about/cloud-practitioner": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 18, score 0.326"
+   },
+   "https://aws.amazon.com/certification/certified-cloud-practitioner": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is the AWS certification landing page covering exam logistics, prep steps and FAQs. It contains no teaching on EC2 pricing models such as On-Demand, Reserved, Savings Plans, Spot or Dedicated Hosts."
+   },
+   "https://builder.aws.com/content/3Iv3tCD3fp12LRYL5iDUz9hFbQQ/aws-certified-cloud-practitioner-a-beginners-guide-to-aws-cloud-fundamentals": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A general CLF-C02 overview whose pricing section only lists pay-as-you-go, reserved capacity and Savings Plans as bullet points. It never explains or compares EC2 On-Demand, Reserved, Spot or Dedicated Hosts, and gives no guidance on choosing a pricing model for a workload."
+   },
+   "https://www.serveracademy.com/blog/aws-cloud-practitioner": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 18, score 0.126"
+   },
+   "https://aws.amazon.com/compare/the-difference-between-on-demand-instances-and-reserved-instances": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.720; already 2 from aws.amazon.com"
+   },
+   "https://aws.amazon.com/ec2": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is AWS's EC2 product marketing page. It only briefly mentions On-Demand, Spot (up to 90% off) and Savings Plans (up to 72% off), and it does not cover Reserved Instances or Dedicated Hosts or explain how to choose a pricing model. The rest is mostly promotional claims about instance types, ML and the Nitro System."
+   },
+   "https://aws.amazon.com/ec2/pricing/reserved-instances/pricing": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.768; already 2 from aws.amazon.com"
+   },
+   "https://aws.amazon.com/savingsplans/compute-pricing": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.554; already 2 from aws.amazon.com"
+   },
+   "https://aws.amazon.com/ec2/dedicated-hosts/pricing": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: AWS's official Dedicated Hosts pricing page, and the excerpt is a huge capacity table of instance families and sizes per host. The outline mentions On-Demand, Reservation and Savings Plans pricing for Dedicated Hosts only, so it doesn't compare the EC2 pricing models or help a beginner choose one."
+   },
+   "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "283 words, need 300"
+   }
+  },
+  "selected_urls": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-best-pricing-model.html",
+   "https://digitalcloud.training/aws-billing-and-pricing",
+   "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+   "https://aws.amazon.com/ec2/spot/pricing",
+   "https://aws.amazon.com/ec2/pricing/on-demand"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive"
+  ],
+  "llm_input_tokens": 56701,
+  "llm_output_tokens": 2450,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.19918119999999995,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://www.youtube.com/watch?v=rmFlOo7MNW0",
+   "url_canonical": "https://youtube.com/watch?v=rmFlOo7MNW0",
+   "title": "Amazon AWS EC2 Pricing Models Explained | AWS Cloud Practitioner",
+   "snippet": "[0:52] course and probably what you're using as you're getting started with Hands-On work with this you go spin up an instance you pay for what you use and\n[0:59] there's no upfront commitment this is the most expensive option versus some of the others we'll talk about but good for General use and trying things out very\n[1:08] flexible and easy to work with the next option is spot instances here you bid on the spare capacity that AWS has I once [...] [2:30] best of all options together here you make the same 1 to threee Commitment as with the reserved instances and you get\n[2:37] discount pricing on those but anything beyond that you're going to pay on demand pricing so overall it'll be less than on demand pricing and it's good for\n[2:44] steady known workloads but you get more flexibility this was introduced in 2019 in response to customers saying they needed something a little bit more [...] \u25fe Anyone who wants to learn cloud computing and/or AWS as a complete beginner\n\u25fe Developers who want to learn AWS cloud technologies and be able to add a new skill to their resume and toolkit\n\u25fe Anyone that wants to efficiently learn the material needed for the AWS Cloud Practitioner certification exam\n\u25fe Students who are stuck in a cycle of tutorials and want to go beyond \"beginner\" AWS tutorials\n\u25fe Anyone interested in pivoting into a future-proof career in tech making $100,000+ / year",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Amazon EC2 Pricing Models for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 1,
+   "url": "https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf",
+   "url_canonical": "https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf",
+   "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+   "snippet": "Task Statement 4. 1: Compare AWS pricing models. \n\nKnowledge of: \n\n\u2022 Compute purchasing options (for example, On -Demand Instances, Reser ved \n\nInstances, Spot Instances, Savings Plans, Dedicated Hosts, Dedicated Instances, \n\nCapacity Reservations) \n\n\u2022 Data transfer charges \n\n\u2022 Storage options and tiers \n\nSkills in: \n\n\u2022 Identifying and comparing when to use various compute purchasing options \n\n\u2022 Describing Reserv ed Instance flexibility [...] \u2022 Describing Reserved Instance behavior in AWS Organizations \n\n\u2022 Understanding incoming data transfer costs and outgoing data transfer costs (for \n\nexample, from one Region to another Region, within the same Region) \n\n\u2022 Understanding different pricing options for various storage options and tiers \n\nTask Statement 4. 2: Understand resources for billing, budget, and cost management. \n\nKnowledge of: \n\n\u2022 Billing support and information \n\n\u2022 Pricing information for AWS services [...] \u2022 AWS Organizations \n\n\u2022 AWS cost allocation tags \n\nSkills in: \n\n\u2022 Understanding the appropriate uses and capabilities of AWS Budgets, AWS Cost \n\nExplorer, and AWS Billing Conductor \n\n\u2022 Understanding the appropriate uses and capabilities of AWS Pricing Calculator \n\n\u2022 Understanding AWS Organizations consol idated billing and allocation of costs \n\n\u2022 Understanding various types of cost allocation tags and their relation to billing \n\nreports (for example, AWS Cost and Usage Report)",
+   "domain": "d1.awsstatic.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Amazon EC2 Pricing Models for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.8091708,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "unsupported_type",
+    "detail": "application/pdf"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://www.youtube.com/watch?v=7HKot-brXFE",
+   "url_canonical": "https://youtube.com/watch?v=7HKot-brXFE",
+   "title": "AWS Certified Cloud Practitioner Certification Course 2026 (CLF-C02) - Pass the Exam!",
+   "snippet": "the um the uh the autoscaling group second and probably connection draining was turned on, but it's not a big deal. We just waited it and it did eventually delete. So, we're pretty much all done here. So, there you go. Hey, this is Andrew Brown from Exam Pro and we are taking a look at EC2 pricing models and there are five different ways to pay with EC2. Remember EC2 are virtual machines. So we have on demand, spot, uh reserved, dedicated and adus savings plans. So what we'll do is look at [...] more so that the fact that it can be utilized with pricing models. Um but the idea here is it can be was used with on demand reserved or even spot. This is great when you need to uh have a guarantee of isolate hardware for enterprise requirements and this is going to be the most expensive. Uh so yeah there you go and we'll dive deep here. Okay. So the ondemand pricing model is a pay as you go model where you consume compute and then you pay later. So when you launch an EC2 instance by default [...] workloads uh that cannot be interrupted and it's great for first-time applications. And the on demand uh pricing model is great when you need the least amount of commitment. For spot pricing you can see we can save up to 90% which is the greatest savings of out of all these models here. Uh the idea here is you're requesting spare computing capacity that Adabus is not using and that's where you're going to get that savings. You have flexible start and end times. Uh but your workloads have to be",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Amazon EC2 Pricing Models for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://digitalcloud.training/aws-billing-and-pricing",
+   "url_canonical": "https://digitalcloud.training/aws-billing-and-pricing",
+   "title": "AWS Billing and Pricing | AWS Cheat Sheet",
+   "snippet": "## Amazon EC2 pricing\n\nEC2 pricing is based on:\n\n Clock hours of server uptime.\n Instance configuration.\n Instance type.\n Number of instances.\n Load balancing.\n Detailed monitoring.\n Auto Scaling (resources created).\n Elastic IP addresses (charged if allocated but not used).\n Operating systems and software packages.\n\nThere are several pricing model for AWS services, these include:\n\nOn Demand: [...] Skip to content\n\nDigital Cloud Training\n\nDigital Cloud Training Logo\n\n\n\nMy Courses\n\n# AWS Billing and Pricing\n\nHome \u00bb AWS Cheat Sheets \u00bb AWS Billing and Pricing\n\nAWS Billing and Pricing is one of the key subjects on the AWS Certified Cloud Practitioner exam.\n\nAWS works on a pay as you go model in which you only pay for what you use, when you are using it.\n\nIf you turn off resources, you don\u2019t pay for them (you may pay for consumed storage). [...] Savings Plans:\n\n Commitment to a consistent amount of usage (EC2 + Fargate + Lambda); Pay by $/hour; 1 or 3-year commitment.\n\nReservations:\n\n Reserved instances provide significant discounts, up to 75% compared to On-Demand pricing, by paying for capacity ahead of time.\n Provide a capacity reservation when applied to a specific Availability Zone.\n Good for applications that have predictable usage, that need reserved capacity, and for customers who can commit to a 1 or 3-year term.",
+   "domain": "digitalcloud.training",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Amazon EC2 Pricing Models for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-10-12T00:00:00+00:00",
+   "word_count": 2361,
+   "rerank_score": 0.79637206,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts",
+     "Pick a pricing model for a workload"
+    ],
+    "reason": "The page is a broad billing cheat sheet. Its EC2 section lists On-Demand, Reserved, Savings Plans, Spot, Dedicated Hosts and Dedicated Instances with use-case guidance, but it is terse bullet points: Savings Plans gets one line, and most of the page covers other services' pricing."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Amazon EC2 pricing",
+    "Amazon Simple Storage Service (S3) Pricing",
+    "AWS Snowball Pricing",
+    "Amazon CloudFront Pricing",
+    "AWS Lambda Pricing",
+    "Amazon DynamoDB Pricing",
+    "AWS Support Plans",
+    "Resource Groups and Tagging",
+    "AWS Organizations and Consolidated Billing",
+    "AWS Quick Starts",
+    "AWS Cost Explorer",
+    "AWS Pricing Calculator",
+    "AWS Cost & Usage Report",
+    "AWS Price List API",
+    "AWS Budgets"
+   ],
+   "excerpt": "AWS Billing and Pricing is one of the key subjects on the AWS Certified Cloud Practitioner exam. AWS works on a pay as you go model in which you only pay for what you use, when you are using it. If you turn off resources, you don\u2019t pay for them (you may pay for consumed storage). There are no upfront charges, and you stop paying for a service when you stop using it. Aside from EC2 reserved instances you are not locked into long term contracts and can terminate whenever you choose to. Volume discounts are available so the more you use a service the cheaper it gets (per unit used). There are no termination fees. The three fundamental drivers of cost with AWS are: compute, storage, and outbound data transfer. In most cases, there is no charge for inbound data transfer or for data transfer between other AWS services within the same region (there are some exceptions). Outbound data transfer is aggregated across services and then charged at the outbound data transfer rate. Free tier allows you to run certain resources for free. Free tier includes offers that expire after 12 months and offers that never expire. Pricing policies include: - Pay as you go. - Pay less when you reserve. - Pay even less per unit when using more. - Pay even less as AWS grows. - Custom pricing (enterprise customers only). Free services include: - Amazon VPC. - Elastic Beanstalk (but not the resources created). - CloudFormation"
+  },
+  {
+   "index": 4,
+   "url": "https://www.coursera.org/articles/aws-cloud-practitioner",
+   "url_canonical": "https://coursera.org/articles/aws-cloud-practitioner",
+   "title": "What Is an AWS Cloud Practitioner and What Do They Do? | Coursera",
+   "snippet": "Start preparing for your AWS cloud practitioner role today and you could master the AWS platform, pricing models, and cloud adoption framework by the end of the week. Enroll in the AWS Cloud Practitioner Essentials course offered by AWS on Coursera and earn a shareable certificate for your study. [...] While this certification may say it's for developers, it may be a great idea for anyone who works in AWS. When studying for this certificate, you\u2019ll gain a deeper knowledge of key AWS services like SNS, Dynamo DB, SQS, and Elastic Beanstalk. It\u2019s a 130-minute, $150, 65-question certification exam designed to test your knowledge of core AWS services, uses, and basic AWS architecture best practices \\. It verifies your proficiency in developing, deploying, and debugging cloud-based AWS [...] After a year of working as an AWS cloud practitioner and gaining experience, this certificate can help you advance. This 130-minute, 65-question exam runs $150 and showcases your understanding of the AWS Well-Architected Framework and the \u201cdesign of cost and performance optimized solutions\u201d \\.",
+   "domain": "coursera.org",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Amazon EC2 Pricing Models for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-10-24T00:00:00+00:00",
+   "word_count": 1408,
+   "rerank_score": 0.3640543,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A career-overview article covering job duties, salary, tools and certifications, with course promotion. It mentions pricing models only in passing and never teaches EC2 pricing options. It also contains questionable claims, such as calling Ansible, Chef and Docker 'AWS products'."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: A career-overview article covering job duties, salary, tools and certifications, with course promotion. It mentions pricing models only in passing and never teaches EC2 pricing options. It also contains questionable claims, such as calling Ansible, Chef and Docker 'AWS products'."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "Are you interested in becoming an AWS cloud practitioner? Explore the profession, how to enter the field, and how earning AWS certifications may help you stand out as a job applicant. Cloud computing has allowed businesses and individuals to have the latest networking and computing technology without paying for, storing, and maintaining pricey and bulky hardware on-site. An Amazon Web Services (AWS) cloud practitioner is a tech professional who is responsible for managing a business\u2019s cloud infrastructure. If you\u2019re interested in this role, learn about their salary, duties, and tools they use. Start preparing for your AWS cloud practitioner role today and you could master the AWS platform, pricing models, and cloud adoption framework by the end of the week. Enroll in the AWS Cloud Practitioner Essentials course offered by AWS on Coursera and earn a shareable certificate for your study. An AWS cloud practitioner\u2019s primary role is to oversee an organization\u2019s cloud computing architecture, including designing, deploying, and maintaining cloud-based solutions. As an AWS cloud practitioner, you\u2019ll work closely with other IT professionals to ensure the cloud environment operates as expected and is always secure and available. You\u2019ll typically be updated with the latest cloud computing developments, including new products and services AWS offers. You must also administer AWS services and deploy applications. This role requires extensive technical expertise and knowledge of cloud computing. Read more: How to Learn Cloud Computing: 5 Steps to Get Started As an AWS cloud practitioner, you\u2019ll have a wide range of tasks ahead"
+  },
+  {
+   "index": 5,
+   "url": "https://www.cbtnuggets.com/it-training/aws/cloud-practitioner",
+   "url_canonical": "https://cbtnuggets.com/it-training/aws/cloud-practitioner",
+   "title": "AWS Cloud Practitioner (CLF-C02) Training | CBT Nuggets",
+   "snippet": "Risk and cost framing: The course covers shared responsibility, managed versus self-managed services, and total cost of ownership. Your team learns where AWS\u2019s responsibility ends and yours begins.\n\nChange management: The instructor shares risky areas as well as best practices, which helps set realistic expectations for teams early in cloud adoption.\n\nInteractive quizzes, a study guide, and a full practice exam help learners show readiness before scheduling the CLF-C02 exam. [...] Time investment: Plan for about 14.6 hours across 15 skills per learner. Most teams finish in two to four weeks at a few hours per week. Optional AWS Console walkthroughs give learners a closer look at core AWS workflows. If learners follow along in an AWS account, set cost guardrails before they start. [...] Role fit: This entry-level course suits IT Practitioners, help desk and systems staff moving into cloud roles, and cloud administrators who want to validate what they already know. Team Leads can use it as a common baseline before assigning associate-level AWS paths.",
+   "domain": "cbtnuggets.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Amazon EC2 Pricing Models for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.20458053,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 18, score 0.205"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://aws.amazon.com/training/learn-about/cloud-practitioner",
+   "url_canonical": "https://aws.amazon.com/training/learn-about/cloud-practitioner",
+   "title": "Cloud Practitioner - Digital and Classroom Training | AWS",
+   "snippet": "You\u2019ll be guided through a recommended curriculum built by AWS experts that you can take at your own pace. Complete the full plan, or choose the courses that interest you. After you complete this plan, you\u2019ll have a better understanding of AWS Cloud benefits, core services, pricing, and security. You\u2019ll also have gained foundational skills to help you enter careers in the cloud, IT, or development.  \n Beginners start here\n\nBeginners start here\n\nMissing alt text value [...] Missing alt text value\n\n## Browse individual on-demand AWS courses\n\n### AWS Cloud Practitioner Essentials\n\n12 hours 45 minutes\n\nStart learning\n\n### AWS SimuLearn: Cloud Practitioner Learning Plan\n\n12 hours\n\nStart learning\n\n### Introduction to AWS Billing and Cost Management\n\n24 hours\n\nStart learning\n\n### Browse more individual on-demand AWS courses\n\nBrowse our full selection to find one that interests you.\n\nStart learning\n\n## Get live training with AWS experts\u2014for you or your team [...] AWS Learning Plans offer a suggested set of digital courses designed to give beginners a clear path to learn. The AWS Cloud Essentials Learning Plan eliminates the guesswork\u2014you don\u2019t have to wonder if you\u2019re starting in the right place or taking the right courses.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Amazon EC2 Pricing Models for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32611096,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 18, score 0.326"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://aws.amazon.com/certification/certified-cloud-practitioner",
+   "url_canonical": "https://aws.amazon.com/certification/certified-cloud-practitioner",
+   "title": "AWS Certified Cloud Practitioner",
+   "snippet": "## Exam overview\n\nAWS Certified Cloud Practitione\n\n### Category\n\nFoundational\n\n### Exam duration\n\n90 minutes\n\n### Exam format\n\n65 questions; either multiple choice or multiple response\n\n### Cost\n\n100 USD. Visit Exam pricing for additional cost information, including foreign exchange rates\n\n### Test in-person or online\n\nPearson VUE testing center or online proctored exam\n\n### Languages offered [...] ## Key FAQs to help you get started\n\nThis exam is designed for candidates new to Cloud who may not have an information technology (IT) background. This exam is for line-of-business roles like sales, marketing, product or project management, to get a foundational understanding of AWS Cloud. Candidates for this exam could have up to 6 months of exposure to AWS Cloud, but this is not required. [...] # AWS Certified Cloud Practitioner\n\nShowcase foundational knowledge of AWS cloud services and cloud computing\n\n## AWS Certified Cloud Practitioner\n\nThe AWS Certified Cloud Practitioner validates foundational, high-level understanding of AWS Cloud, services, and terminology. This is a good starting point on the AWS Certification journey for individuals with no prior IT or cloud experience switching to a cloud career or for line-of-business employees looking for foundational cloud literacy.",
+   "domain": "aws.amazon.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Amazon EC2 Pricing Models for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 628,
+   "rerank_score": 0.48264915,
+   "judgement": {
+    "relevance": 1,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is the AWS certification landing page covering exam logistics, prep steps and FAQs. It contains no teaching on EC2 pricing models such as On-Demand, Reserved, Savings Plans, Spot or Dedicated Hosts."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 1: This is the AWS certification landing page covering exam logistics, prep steps and FAQs. It contains no teaching on EC2 pricing models such as On-Demand, Reserved, Savings Plans, Spot or Dedicated Hosts."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AWS Certified Cloud Practitioner",
+    "AWS Certified Cloud Practitioner",
+    "Exam overview",
+    "Category",
+    "Exam duration",
+    "Exam format",
+    "Cost",
+    "Test in-person or online",
+    "Languages offered",
+    "Prepare for the exam",
+    "1. Get to know the exam",
+    "2. Refresh your AWS Knowledge and skills",
+    "3. Review and practice for your exam",
+    "4. Assess your exam readiness",
+    "Customer testimonials",
+    "Key FAQs to help you get started"
+   ],
+   "excerpt": "AWS Certified Cloud Practitioner Showcase foundational knowledge of AWS cloud services and cloud computing AWS Certified Cloud Practitioner The AWS Certified Cloud Practitioner validates foundational, high-level understanding of AWS Cloud, services, and terminology. This is a good starting point on the AWS Certification journey for individuals with no prior IT or cloud experience switching to a cloud career or for line-of-business employees looking for foundational cloud literacy. Exam overview AWS Certified Cloud Practitione Category Foundational Exam duration 90 minutes Exam format 65 questions; either multiple choice or multiple response Cost 100 USD. Visit Exam pricing for additional cost information, including foreign exchange rates Test in-person or online Pearson VUE testing center or online proctored exam Languages offered Arabic, English, French (France), German, Italian, Japanese, Korean, Portuguese (Brazil), Spanish (Latin America), Spanish (Spain), Simplified Chinese, and Traditional Chinese The AWS Certified Cloud Practitioner exam in Italian and German will be retired after December 31, 2026. Prepare for the exam Go from start to certified. Follow our Exam Prep Plan on AWS Skill Builder, our online learning center, so you can approach exam day with confidence. 1. Get to know the exam Follow the 4-step plan. Take the AWS Certification Official Practice Question Set to understand exam-style questions. Take the AWS Certification Official Pretest to identify any areas where you need to refresh your AWS knowledge and skills. 2. Refresh your AWS Knowledge and skills Enroll in digital courses where you need to fill gaps in knowledge and skills, practice with AWS"
+  },
+  {
+   "index": 8,
+   "url": "https://builder.aws.com/content/3Iv3tCD3fp12LRYL5iDUz9hFbQQ/aws-certified-cloud-practitioner-a-beginners-guide-to-aws-cloud-fundamentals",
+   "url_canonical": "https://builder.aws.com/content/3Iv3tCD3fp12LRYL5iDUz9hFbQQ/aws-certified-cloud-practitioner-a-beginners-guide-to-aws-cloud-fundamentals",
+   "title": "AWS Certified Cloud Practitioner: A Beginner's Guide to ...",
+   "snippet": "This guide provides a structured introduction to AWS Cloud fundamentals and helps beginners prepare for the AWS Certified Cloud Practitioner",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Amazon EC2 Pricing Models for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2026-09-05T00:00:00+00:00",
+   "word_count": 1171,
+   "rerank_score": 0.41819844,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "A general CLF-C02 overview whose pricing section only lists pay-as-you-go, reserved capacity and Savings Plans as bullet points. It never explains or compares EC2 On-Demand, Reserved, Spot or Dedicated Hosts, and gives no guidance on choosing a pricing model for a workload."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: A general CLF-C02 overview whose pricing section only lists pay-as-you-go, reserved capacity and Savings Plans as bullet points. It never explains or compares EC2 On-Demand, Reserved, Spot or Dedicated Hosts, and gives no guidance on choosing a pricing model for a workload."
+   },
+   "reached": "vetted",
+   "outline": [
+    "AWS Certified Cloud Practitioner: A Beginner\u2019s Guide to AWS Cloud Fundamentals",
+    "AWS Certified Cloud Practitioner: A Beginner\u2019s Guide to AWS Cloud Fundamentals",
+    "1. Understanding Cloud Computing",
+    "2. Understanding the AWS Global Infrastructure",
+    "AWS Regions",
+    "Availability Zones",
+    "Edge Locations",
+    "3. Important AWS Compute Services",
+    "Amazon EC2",
+    "AWS Lambda",
+    "Amazon ECS and Amazon EKS",
+    "4. AWS Storage Services",
+    "Amazon S3",
+    "Amazon EBS",
+    "Amazon EFS",
+    "5. AWS Database Services",
+    "Amazon RDS",
+    "Amazon DynamoDB",
+    "6. AWS Networking",
+    "Amazon VPC",
+    "Amazon Route 53",
+    "Amazon CloudFront",
+    "7. AWS Security",
+    "AWS IAM",
+    "8. AWS Shared Responsibility Model",
+    "9. AWS Pricing and Cost Management",
+    "10. AWS Well-Architected Framework",
+    "11. How to Prepare for the Exam",
+    "Step 1: Learn Cloud Fundamentals",
+    "Step 2: Learn Core AWS Services"
+   ],
+   "excerpt": "AWS Certified Cloud Practitioner: A Beginner\u2019s Guide to AWS Cloud Fundamentals This guide provides a structured introduction to AWS Cloud fundamentals and helps beginners prepare for the AWS Certified Cloud Practitioner exam. It covers core AWS services, cloud concepts, security, pricing, support, and practical exam preparation strategies. AWS Certified Cloud Practitioner: A Beginner\u2019s Guide to AWS Cloud Fundamentals Cloud computing has become an important part of modern application development, and Amazon Web Services (AWS) is one of the most widely used cloud platforms. For students and beginners, the AWS Certified Cloud Practitioner certification is a good starting point for understanding cloud concepts and AWS services. This guide explains the important topics to learn when preparing for the AWS Certified Cloud Practitioner exam. 1. Understanding Cloud Computing Cloud computing allows users to access computing resources such as servers, storage, databases, networking, and applications over the internet. Instead of purchasing and maintaining physical infrastructure, organizations can use cloud services and pay for the resources they consume. The major benefits of cloud computing include: - Scalability - Flexibility - High availability - Global infrastructure - Reduced infrastructure costs - Faster application deployment AWS provides these capabilities through a large collection of cloud services. 2. Understanding the AWS Global Infrastructure AWS operates through a global infrastructure designed to provide reliable and highly available services. The important concepts include: AWS Regions A Region is a geographical area containing multiple AWS Availability Zones. Organizations can choose a Region based on factors such as latency, compliance requirements,"
+  },
+  {
+   "index": 9,
+   "url": "https://www.serveracademy.com/blog/aws-cloud-practitioner",
+   "url_canonical": "https://serveracademy.com/blog/aws-cloud-practitioner",
+   "title": "AWS Cloud Practitioner: CLF C02 Exam Guide and Study Plan Blog | Server Academy",
+   "snippet": "AWS Cloud Practitioner isometric illustration of a glowing cloud connected to compute, storage, database, security, and global region nodes\n\nawsaws cloud practitionerclf-c02cloud computingit certificationsaws certification\n\n# AWS Cloud Practitioner: CLF-C02 Exam Guide and Study Plan\n\n\u2022 11 min read\n\n## Try our demo courses\n\nGet hands-on with free demo lessons. No credit card required.\n\nBrowse demo courses\n\n## About The Author\n\nPaul Hill's avatar\n\nPaul Hill [...] Paul Hill\n\nPaul Hill is a systems engineer and technology educator focused on building practical, modern training platforms. He is the founder of Server Academy, where he teaches infrastructure, cloud, and automation skills with an emphasis on real-world application.\n\n## Discussion\n\nView all on Discussion \u2192\n\nNo comments yet. Be the first to comment!\n\nSign in to join the discussion.",
+   "domain": "serveracademy.com",
+   "source": "web_search",
+   "query": "AWS Certified Cloud Practitioner Amazon EC2 Pricing Models for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.12561163,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 18, score 0.126"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://aws.amazon.com/compare/the-difference-between-on-demand-instances-and-reserved-instances",
+   "url_canonical": "https://aws.amazon.com/compare/the-difference-between-on-demand-instances-and-reserved-instances",
+   "title": "On-Demand Instances vs Reserved Instances - Instance Types Comparison - AWS",
+   "snippet": "On-Demand and Reserved Instances are two pricing models for Amazon Elastic Compute Cloud (EC2) instances you can provision in the AWS cloud. Functionally, both types are the same. You can choose from several different compute and memory configurations for different workloads. The difference exists only in pricing. With On-Demand Instances, you pay for computing capacity by the hour or second (with a minimum of 60 seconds) with no long-term commitment. You pay only for what you use, and the [...] ## Price difference: On-Demand Instance compared with Reserved Instance\n\nOn-Demand Instances and Reserved Instances offer different pricing models so that organizations can choose the most appropriate configuration based on their organizational consumption and needs. Configurations of EC2 instances are available with both Reserved and On-Demand pricing. [...] Similarly, a full upfront payment offers significant discounts than if you choose to pay monthly fees. For more information about how to purchase Reserved Instances, see Amazon EC2 Reserved Instances Pricing.\n\n## Key features: On-Demand compared with Reserved Instance\n\nBoth On-Demand and Reserved Instance pricing models offer a lot of flexibility and several options to meet various requirements.\n\n### On-Demand Instances",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Amazon EC2 Pricing Models",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 1341,
+   "rerank_score": 0.6506676,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts",
+     "Pick a pricing model for a workload"
+    ],
+    "reason": "AWS's own comparison page explains On-Demand vs Reserved Instances with a worked savings table and 'when to use' guidance, and touches on Spot and Savings Plans. It skips Dedicated Hosts and has some inaccuracies: it says On-Demand instances 'automatically scale', shows the hourly cost as '0.96c', and lumps Savings Plans in with RIs."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.720; already 2 from aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "What\u2019s the Difference Between On-Demand Instances and Reserved Instances?",
+    "What\u2019s the difference between On-Demand Instances and Reserved Instances?",
+    "Price difference: On-Demand Instance compared with Reserved Instance",
+    "Saving calculations",
+    "How to save more",
+    "Key features: On-Demand compared with Reserved Instance",
+    "On-Demand Instances",
+    "Reserved Instances",
+    "Spot Instances",
+    "When to use: On-Demand Instance compared with Reserved Instance",
+    "Summary of differences: On-Demand compared with Reserved Instance",
+    "How to get started with EC2 instances?",
+    "Browse all cloud computing concepts",
+    "Did you find what you were looking for today?"
+   ],
+   "excerpt": "What\u2019s the Difference Between On-Demand Instances and Reserved Instances? What\u2019s the difference between On-Demand Instances and Reserved Instances? On-Demand and Reserved Instances are two pricing models for Amazon Elastic Compute Cloud (EC2) instances you can provision in the AWS cloud. Functionally, both types are the same. You can choose from several different compute and memory configurations for different workloads. The difference exists only in pricing. With On-Demand Instances, you pay for computing capacity by the hour or second (with a minimum of 60 seconds) with no long-term commitment. You pay only for what you use, and the instance automatically scales up or down with changing workloads. In contrast, Reserved Instances provide a discounted rate and an optional capacity reservation for your instances. You rent the Reserved Instance for a fixed period at a lower per-second or per-hour rate than the equivalent On-Demand Instance. Spot Instances provide an additional instance pricing model with strict conditions. Price difference: On-Demand Instance compared with Reserved Instance On-Demand Instances and Reserved Instances offer different pricing models so that organizations can choose the most appropriate configuration based on their organizational consumption and needs. Configurations of EC2 instances are available with both Reserved and On-Demand pricing. A Reserved Instance requires a lock-in contract to reserve a full instance for a given time period of either one or three years. On-Demand Instances are billed in hours and seconds and require no lock-in period\u2014they can be turned on or off at will. Compare this This is to renting a"
+  },
+  {
+   "index": 11,
+   "url": "https://aws.amazon.com/ec2",
+   "url_canonical": "https://aws.amazon.com/ec2",
+   "title": "Secure and resizable cloud compute \u2013 Amazon EC2 \u2013 Amazon Web Services",
+   "snippet": "EC2 charges per instance-hour or per second depending on instance type and operating system. On-Demand instances require no upfront commitment. Spot Instances offer up to 90% discount on spare capacity. Savings Plans reduce costs by up to 72% in exchange for a one- or three-year hourly spend commitment.\n\nView detailed pricing\n\n## What problems does Amazon EC2 solve?\n\n### Limited processor and instance choice [...] Select a purchase model such as On-Demand, Spot, or Savings Plans. EC2 aligns cost to your usage pattern for steady or variable demand.\n\n4\n\n### 4. Scale capacity with demand\n\nScale capacity up or down as demand changes. EC2 adds or removes instances within minutes under a 99.99% availability SLA.\n\n## What are the top Amazon EC2 use cases?\n\n### Develop for Apple platforms\n\nEC2 Mac instances let teams build, test, and sign macOS workloads on demand with pay-as-you-go pricing.\n\nLearn more [...] Iridescent fan-shaped forms on a gradient background. EC2 optimizes price performance without overpaying for steady or spiky demand. Graviton-based instances, EC2 Spot instances, and AWS Savings Plans give teams flexible purchase models, and C9g instances deliver up to 25% better performance than C8g.\n\n### Expensive Machine Learning infrastructure",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Amazon EC2 Pricing Models",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-24T00:00:00+00:00",
+   "word_count": 718,
+   "rerank_score": 0.5492786,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is AWS's EC2 product marketing page. It only briefly mentions On-Demand, Spot (up to 90% off) and Savings Plans (up to 72% off), and it does not cover Reserved Instances or Dedicated Hosts or explain how to choose a pricing model. The rest is mostly promotional claims about instance types, ML and the Nitro System."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is AWS's EC2 product marketing page. It only briefly mentions On-Demand, Spot (up to 90% off) and Savings Plans (up to 72% off), and it does not cover Reserved Instances or Dedicated Hosts or explain how to choose a pricing model. The rest is mostly promotional claims about instance types, ML and the Nitro System."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Amazon EC2",
+    "What is Amazon EC2?",
+    "Pricing",
+    "What problems does Amazon EC2 solve?",
+    "Limited processor and instance choice",
+    "Slow, costly capacity scaling",
+    "High cost for compute-heavy workload",
+    "Expensive Machine Learning infrastructure",
+    "How does Amazon EC2 work?",
+    "1. Choose an instance type",
+    "2. Launch your instance",
+    "3. Select a purchase model",
+    "4. Scale capacity with demand",
+    "What are the top Amazon EC2 use cases?",
+    "Case studies",
+    "Ready to scale infrastructure on demand?",
+    "Access resizable compute capacity for virtually any workload.",
+    "Resources",
+    "Frequently asked questions",
+    "Did you find what you were looking for today?"
+   ],
+   "excerpt": "Amazon EC2 Compute without overhead What is Amazon EC2? Amazon Elastic Compute Cloud (Amazon EC2) is a cloud computing service that provides resizable, secure compute capacity as virtual servers. It offers over 1,000 instance types across Intel, AMD, and Arm processors and serves developers, enterprises, and teams running web apps, HPC, machine learning, and Windows workloads. Pricing Try Amazon EC2 for free New AWS customers receive up to $200 in AWS Free Tier credits, which can be applied towards eligible AWS services, including Amazon EC2. The free plan is available for 6 months after account creation. Learn more about the AWS Free Tier Pay only for the compute you use EC2 charges per instance-hour or per second depending on instance type and operating system. On-Demand instances require no upfront commitment. Spot Instances offer up to 90% discount on spare capacity. Savings Plans reduce costs by up to 72% in exchange for a one- or three-year hourly spend commitment. What problems does Amazon EC2 solve? Limited processor and instance choice EC2 runs your workload on the right hardware without locking you into a single processor architecture. It is the first major cloud to support Intel, AMD, and Arm processors, with over 1,000 instance types to match compute, storage, and networking needs. Slow, costly capacity scaling EC2 scales compute capacity up or down within minutes without physical hardware procurement. It backs infrastructure with an SLA commitment of 99.99% availability, so teams add or remove capacity on demand as workloads shift. High cost"
+  },
+  {
+   "index": 12,
+   "url": "https://aws.amazon.com/ec2/pricing/reserved-instances/pricing",
+   "url_canonical": "https://aws.amazon.com/ec2/pricing/reserved-instances/pricing",
+   "title": "EC2 Reserved Instance Pricing",
+   "snippet": "You can choose between three payment options when you purchase a Standard or Convertible Reserved Instance. With the All Upfront option, you pay for the entire Reserved Instance term with one upfront payment. This option provides you with the largest discount compared to On-Demand Instance pricing. With the Partial Upfront option, you make a low upfront payment and are then charged a discounted hourly rate for the instance for the duration of the Reserved Instance term. The No Upfront option [...] We recommend Savings Plans (over Reserved Instances). Like Reserved Instances, Savings Plans offer lower prices (up to 72% savings compared to On-Demand Instance pricing). In addition, Savings Plans offer you the flexibility to change your usage as your needs evolve. For example, with Compute Savings Plans, lower prices will automatically apply when you change from C4 to C6g instances, shift a workload from EU (Ireland) to EU (London), or move a workload from Amazon EC2 to AWS Fargate or AWS [...] For T2 and T3 Unlimited instances, CPU Credits are charged at:\n\n- $0.05 per vCPU-Hour for Linux, RHEL and SLES, and\n- $0.096 per vCPU-Hour for Windows and Windows with SQL Web\n\nThe CPU Credit pricing is the same for all instance sizes, for On-Demand, Spot, and Reserved Instances, and across all regions.\n\nSee Unlimited mode for burstable performance instances for details on when CPU Credits are charged.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Amazon EC2 Pricing Models",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-20T00:00:00+00:00",
+   "word_count": 1307,
+   "rerank_score": 0.64344186,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts"
+    ],
+    "reason": "AWS's official Reserved Instances pricing page explains Standard vs Convertible RIs, the 1-/3-year terms, the three payment options and how billing applies, and notes that Savings Plans are recommended over RIs. It focuses on RIs only, does not cover Spot or Dedicated Hosts in depth, and includes some detail beyond beginner needs, such as volume tiers and CPU credit rates."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.768; already 2 from aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Amazon EC2 Reserved Instances Pricing",
+    "Reserved Instances Purchase Options",
+    "Standard and Convertible Reserved Instances Pricing",
+    "Reserved Instances Payment Options",
+    "Amazon EC2 Standard Reserved Instance Volume Discounts",
+    "Scheduled Reserved Instances Prices",
+    "Standard and Convertible RI Features",
+    "RI Marketplace",
+    "How to Purchase Reserved Instances",
+    "How Billing Works"
+   ],
+   "excerpt": "Amazon EC2 Reserved Instances Pricing We recommend Savings Plans (over Reserved Instances). Like Reserved Instances, Savings Plans offer lower prices (up to 72% savings compared to On-Demand Instance pricing). In addition, Savings Plans offer you the flexibility to change your usage as your needs evolve. For example, with Compute Savings Plans, lower prices will automatically apply when you change from C4 to C6g instances, shift a workload from EU (Ireland) to EU (London), or move a workload from Amazon EC2 to AWS Fargate or AWS Lambda. Reserved Instances Purchase Options Reserved Instances provide you with a significant discount (up to 72%) compared to On-Demand Instance pricing. In addition, when Reserved Instances are assigned to a specific Availability Zone, they provide a capacity reservation, giving you additional confidence in your ability to launch instances when you need them. Standard and Convertible Reserved Instances Pricing Standard Reserved Instances provide you with a significant discount (up to 72%) compared to On-Demand Instance pricing, and can be purchased for a 1-year or 3-year term. Customers have the flexibility to change the Availability Zone, the instance size, and networking type of their Standard Reserved Instances. Purchase Convertible Reserved Instances if you need additional flexibility, such as the ability to use different instance families, operating systems, or tenancies over the Reserved Instance term. Convertible Reserved Instances provide you with a significant discount (up to 66%) compared to On-Demand Instances and can be purchased for a 1-year or 3-year term. Reserved Instances Payment Options You can choose"
+  },
+  {
+   "index": 13,
+   "url": "https://aws.amazon.com/savingsplans/compute-pricing",
+   "url_canonical": "https://aws.amazon.com/savingsplans/compute-pricing",
+   "title": "Compute Savings Plans",
+   "snippet": "Savings Plans are a flexible pricing model that offer low prices on Amazon EC2, AWS Lambda, and AWS Fargate usage, in exchange for a commitment to a consistent amount of usage (measured in $/hour) for a 1 or 3 year term. When you sign up for a Savings Plan, you will be charged the discounted Savings Plans price for your usage up to your commitment. AWS offers two types of Savings Plans:\n\nCompute Savings Plans [...] EC2 Instance Savings Plans provide the lowest prices, offering savings up to 72% in exchange for commitment to usage of individual instance families in a Region (e.g. M5 usage in N. Virginia). This automatically reduces your cost on the selected instance family in that region regardless of AZ, size, OS or tenancy. EC2 Instance Savings Plans give you the flexibility to change your usage between instances within a family in that region. For example, you can move from c5.xlarge running Windows to",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Amazon EC2 Pricing Models",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-17T00:00:00+00:00",
+   "word_count": 518,
+   "rerank_score": 0.3478034,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This official AWS page explains Savings Plans: the 1- or 3-year $/hour commitment, the two types (Compute up to 66% vs EC2 Instance up to 72%), how flexible each is, and that usage beyond the commitment is billed On-Demand. Most of the rest is a rate-table lookup, and it doesn't compare Reserved Instances, Spot or Dedicated Hosts, so it only partly covers the domain."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.554; already 2 from aws.amazon.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Compute and EC2 Instance Savings Plans"
+   ],
+   "excerpt": "Compute and EC2 Instance Savings Plans Savings Plans are a flexible pricing model that offer low prices on Amazon EC2, AWS Lambda, and AWS Fargate usage, in exchange for a commitment to a consistent amount of usage (measured in $/hour) for a 1 or 3 year term. When you sign up for a Savings Plan, you will be charged the discounted Savings Plans price for your usage up to your commitment. AWS offers two types of Savings Plans: Compute Savings Plans Compute Savings Plans provide the most flexibility and help to reduce your costs by up to 66%. These plans automatically apply to EC2 instance usage regardless of instance family, size, AZ, Region, OS or tenancy, and also apply to Fargate or Lambda usage. For example, with Compute Savings Plans, you can change from C4 to M5 instances, shift a workload from EU (Ireland) to EU (London), or move a workload from EC2 to Fargate or Lambda at any time and automatically continue to pay the Savings Plans price. EC2 Instance Savings Plans EC2 Instance Savings Plans provide the lowest prices, offering savings up to 72% in exchange for commitment to usage of individual instance families in a Region (e.g. M5 usage in N. Virginia). This automatically reduces your cost on the selected instance family in that region regardless of AZ, size, OS or tenancy. EC2 Instance Savings Plans give you the flexibility to change your usage between instances within a family in that region. For example, you can move"
+  },
+  {
+   "index": 14,
+   "url": "https://aws.amazon.com/ec2/pricing/on-demand",
+   "url_canonical": "https://aws.amazon.com/ec2/pricing/on-demand",
+   "title": "EC2 On-Demand Instance Pricing",
+   "snippet": "- $0.05 per vCPU-Hour for Linux, RHEL and SLES\n- $0.096 per vCPU-Hour for Windows and Windows with SQL Web\n\nThe CPU Credit pricing is the same for all instance sizes, for On-Demand, Spot, and Reserved Instances, and across all regions.\n\nSee Unlimited Mode documentation for details on when CPU Credits are charged.\n\n## Amazon CloudWatch\n\nTo see prices, visit the Amazon Cloudwatch Pricing page.\n\n## Amazon Elastic Block Store\n\nTo learn more, visit the EBS Pricing Page.\n\n## Amazon EC2 Auto Scaling [...] Your usage for the Free Tier is calculated each month across all regions except the AWS GovCloud region, and automatically applied to your bill \u2013 unused monthly usage will not roll over. Does not include Amazon EC2 running IBM, or the AWS GovCloud Region. See offer terms for more details and other restrictions. \\ Rate tiers take into account your aggregate usage for Data Transfer Out to the Internet across Amazon EC2, Amazon S3, Amazon Glacier, Amazon RDS, Amazon Redshift, Amazon SageMaker, [...] Pricing is per instance-hour consumed for each instance, from the time an instance is launched until it is terminated or stopped. Each partial instance-hour consumed will be billed per-second for Linux, Windows, Windows with SQL Enterprise, Windows with SQL Standard, Windows with SQL Web, RHEL, and Ubuntu Pro Instances. SUSE Linux Enterprise Server (SLES) Instances are billed as a full hour.",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Amazon EC2 Pricing Models",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-20T00:00:00+00:00",
+   "word_count": 1477,
+   "rerank_score": 0.493043,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "AWS's official On-Demand pricing page explains per-second, no-commitment billing and related charges (data transfer, Elastic IPs, capacity reservations). It does not compare On-Demand with Reserved Instances, Savings Plans, Spot or Dedicated Hosts, and gives no guidance on choosing a model, so for this domain it is only partial reference material."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Amazon EC2 On-Demand Pricing",
+    "On-Demand Pricing",
+    "Data Transfer",
+    "Data transfer to other AWS Regions with Multipath Resilience",
+    "Data Transfer within the same AWS Region",
+    "EBS-Optimized Instances",
+    "Elastic IP Addresses",
+    "Carrier IP Addresses",
+    "Elastic Load Balancing",
+    "On-Demand Capacity Reservations",
+    "T9g/T8i/T4g/T3/T3a/T2 Unlimited Mode Pricing",
+    "Amazon CloudWatch",
+    "Amazon Elastic Block Store",
+    "Amazon EC2 Auto Scaling",
+    "AWS GovCloud Region",
+    "AMD SEV-SNP",
+    "Additional pricing resources"
+   ],
+   "excerpt": "Amazon EC2 On-Demand Pricing On-Demand Pricing On-Demand Instances let you pay for compute capacity by the hour or second (minimum of 60 seconds) with no long-term commitments. This frees you from the costs and complexities of planning, purchasing, and maintaining hardware and transforms what are commonly large fixed costs into much smaller variable costs. The pricing below includes the cost to run private and public AMIs on the specified operating system (\u201cWindows Usage\u201d prices apply to Windows Server 2003 R2, 2008, 2008 R2, 2012, 2012 R2, 2016, and 2019). Amazon also provides you with additional instances for Amazon EC2 running Microsoft Windows with SQL Server, Amazon EC2 running SUSE Linux Enterprise Server, and Amazon EC2 running Red Hat Enterprise Linux. Notice: Red Hat has made an update to their cloud pricing model for Red Hat Enterprise Linux (RHEL). On July 1, 2024 pricing for EC2 RHEL changed to a per-vCPU-hour based pricing model. Learn about the new prices in the RHEL on AWS Pricing page. Pricing is per instance-hour consumed for each instance, from the time an instance is launched until it is terminated or stopped. Each partial instance-hour consumed will be billed per-second for Linux, Windows, Windows with SQL Enterprise, Windows with SQL Standard, Windows with SQL Web, RHEL, and Ubuntu Pro Instances. SUSE Linux Enterprise Server (SLES) Instances are billed as a full hour. The vCPU number is the default and maximum number of vCPUs available for the specified EC2 instance type. For EC2 instances running license-included Microsoft"
+  },
+  {
+   "index": 15,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-best-pricing-model.html",
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-best-pricing-model.html",
+   "title": "Select the best pricing model - Cost Optimization Pillar",
+   "snippet": "On-Demand Instances: This is the default, pay as you go pricing model. When you use resources (for example, EC2 instances or services such as DynamoDB on demand) you pay a flat rate, and you have no long-term commitments. You can increase or decrease the capacity of your resources or services based on the demands of your application. On-Demand has an hourly rate, but depending on the service, can be billed in increments of one second (for example Amazon RDS, or Linux EC2 instances). On demand [...] Use the AWS Cost Explorer\n\nTo find opportunities for Spot workloads, use an hourly view of your overall usage, and look for regular periods of changing usage or elasticity.\n\nPricing models: AWS has multiple pricing models\n\n- On-Demand Instances\n- Spot Instances\n- Commitment discounts - Savings Plans\n- Commitment discounts - Reserved Instances/Capacity\n- Geographic selection\n- Third-party agreements and pricing [...] Amazon EC2 features convertible RIs, however, Savings Plans should be used for all EC2 instances due to increased flexibility and reduced operational costs.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Amazon EC2 Pricing Models",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 2096,
+   "rerank_score": 0.7237202,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts",
+     "Pick a pricing model for a workload"
+    ],
+    "reason": "AWS Well-Architected Cost Optimization doc that explains On-Demand, Spot, Savings Plans and Reserved Instances, with the workloads each suits and a worked Savings Plan example. It is marked as a deprecated historical whitepaper, includes some account-level purchasing detail beyond a beginner's needs, and the excerpt does not cover Dedicated Hosts."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Select the best pricing model"
+   ],
+   "excerpt": "This whitepaper is for historical reference only and will be deprecated in the future. All updated guidance and best practices now live in the Well-Architected Framework whitepaper. Select the best pricing model Perform workload cost modeling: Consider the requirements of the workload components and understand the potential pricing models. Define the availability requirement of the component. Determine if there are multiple independent resources that perform the function in the workload, and what the workload requirements are over time. Compare the cost of the resources using the default On-Demand pricing model and other applicable models. Factor in any potential changes in resources or workload components. Perform regular account level analysis: Performing regular cost modeling ensures that opportunities to optimize across multiple workloads can be implemented. For example, if multiple workloads use On-Demand, at an aggregate level, the risk of change is lower, and implementing a commitment-based discount will achieve a lower overall cost. It is recommended to perform analysis in regular cycles of two weeks to one month. This analysis allows you to make small adjustment purchases, so the coverage of your pricing models continues to evolve with your changing workloads and their components. Use the AWS Cost Explorer recommendations tool to find opportunities for commitment discounts. To find opportunities for Spot workloads, use an hourly view of your overall usage, and look for regular periods of changing usage or elasticity. Pricing models: AWS has multiple pricing models that allow you to pay for your resources in the most cost-effective way"
+  },
+  {
+   "index": 16,
+   "url": "https://aws.amazon.com/ec2/dedicated-hosts/pricing",
+   "url_canonical": "https://aws.amazon.com/ec2/dedicated-hosts/pricing",
+   "title": "Amazon EC2 Dedicated Host Pricing",
+   "snippet": "### Savings Plans\n\nYou can purchase Savings Plans to lower your spend on Dedicated Hosts. Savings Plans is a flexible pricing model that provides savings of up to 72% on your AWS compute usage. This pricing model offers lower prices on Amazon EC2 instances usage, regardless of instance family, size, OS, tenancy or AWS Region. Visit Savings Plans pricing page to learn more.\n\n## Pricing for Windows Server on Dedicated Hosts [...] ## Pricing for Dedicated Hosts\n\nYou can choose from three different pricing models to pay for Dedicated Hosts: On-Demand, Reservation Pricing, and Savings Plans.\n\n### On-Demand Pricing [...] You can choose between three Dedicated Host Reservation payment options. With the All Upfront option, you pay for the entire Dedicated Host Reservation with one upfront payment. This option provides you with the largest discount compared to On-Demand pricing. With the Partial Upfront option, you make a low upfront payment and are then charged a discounted hourly rate for the Dedicated Host for the duration of the reservation. The No Upfront option does not require an upfront payment and",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Amazon EC2 Pricing Models",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-20T00:00:00+00:00",
+   "word_count": 11186,
+   "rerank_score": 0.685971,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_hard",
+    "quality": 2,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "AWS's official Dedicated Hosts pricing page, and the excerpt is a huge capacity table of instance families and sizes per host. The outline mentions On-Demand, Reservation and Savings Plans pricing for Dedicated Hosts only, so it doesn't compare the EC2 pricing models or help a beginner choose one."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: AWS's official Dedicated Hosts pricing page, and the excerpt is a huge capacity table of instance families and sizes per host. The outline mentions On-Demand, Reservation and Savings Plans pricing for Dedicated Hosts only, so it doesn't compare the EC2 pricing models or help a beginner choose one."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Amazon EC2 Dedicated Hosts pricing",
+    "Dedicated Hosts Configuration Table",
+    "Pricing for Dedicated Hosts",
+    "On-Demand Pricing",
+    "Reservation Pricing",
+    "Savings Plans",
+    "Pricing for Windows Server on Dedicated Hosts",
+    "Dedicated Host accounting treatment",
+    "Additional pricing resources"
+   ],
+   "excerpt": "Amazon EC2 Dedicated Hosts pricing | Dedicated Host Attributes | | | Instance Capacity Per Host by Instance Size | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---| | Instance Family | Sockets | Physical Cores | nano | micro | small | medium | large | xlarge | 2xlarge | 3xlarge | 4xlarge | 6xlarge | 8xlarge | 9xlarge | 10xlarge | 12xlarge | 16xlarge | 18xlarge | 24xlarge | 32xlarge | 48xlarge | 64xlarge | 96xlarge | 112xlarge | 224xlarge | .metal | .metal-16xl | .metal-24xl | .metal-32xl | .metal-48xl | .metal-96xl | | a1 | 1 | 16 | - | - | - | 16 | 8 | 4 | 2 | - | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 1 | - | - | - | - | - | | c3 | 2 | 20 | - | - | - | - | 16 | 8 | 4 | - | 2 | - | 1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | | c4 | 2"
+  },
+  {
+   "index": 17,
+   "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+   "url_canonical": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+   "title": "What is Amazon EC2? - Amazon Elastic Compute Cloud",
+   "snippet": "Pay for the instances that you use by the second, with a minimum of 60 seconds, with no long-term commitments or upfront payments.\n\nSavings Plans\n\nYou can reduce your Amazon EC2 costs by making a commitment to a consistent amount of usage, in USD per hour, for a term of 1 or 3 years.\n\nReserved Instances\n\nYou can reduce your Amazon EC2 costs by making a commitment to a specific instance configuration, including instance type and Region, for a term of 1 or 3 years.\n\nSpot Instances [...] Per-second billing\n\nRemoves the cost of unused minutes and seconds from your bill.\n\nFor a complete list of charges and prices for Amazon EC2 and more information about the purchase models, see Amazon EC2 pricing\n\n### Estimates, billing, and cost optimization\n\nTo create estimates for your AWS use cases, use the AWS Pricing Calculator [...] Query API\n\nAmazon EC2 provides a Query API. These requests are HTTP or HTTPS requests that use the HTTP verbs GET or POST and a Query parameter named\n\n`Action`. For more information about the API actions for Amazon EC2, see Actions in the Amazon EC2 API Reference.\n\n## Pricing for Amazon EC2\n\nAmazon EC2 provides the following pricing options:\n\nFree Tier\n\nYou can get started with Amazon EC2 for free. To explore the Free Tier options, see AWS Free Tier\n\n.\n\nOn-Demand Instances",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Amazon EC2 Pricing Models",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 1511,
+   "rerank_score": 0.638588,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Compare On-Demand, Reserved Instances, Savings Plans, Spot and Dedicated Hosts"
+    ],
+    "reason": "AWS's EC2 overview page is mostly general EC2 features and access methods. Its 'Pricing for Amazon EC2' section gives a brief one-line description each of On-Demand, Savings Plans, Reserved Instances, Spot and Dedicated Hosts, with no guidance on picking a model for a workload."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What is Amazon EC2?",
+    "Features of Amazon EC2",
+    "Related services",
+    "Services to use with Amazon EC2",
+    "Additional compute services",
+    "Access Amazon EC2",
+    "Pricing for Amazon EC2",
+    "Estimates, billing, and cost optimization"
+   ],
+   "excerpt": "What is Amazon EC2? Amazon Elastic Compute Cloud (Amazon EC2) provides on-demand, scalable computing capacity in the Amazon Web Services (AWS) Cloud. Using Amazon EC2 reduces hardware costs so you can develop and deploy applications faster. You can use Amazon EC2 to launch as many or as few virtual servers as you need, configure security and networking, and manage storage. You can add capacity (scale up) to handle compute-heavy tasks, such as monthly or yearly processes, or spikes in website traffic. When usage decreases, you can reduce capacity (scale down) again. An EC2 instance is a virtual server in the AWS Cloud. When you launch an EC2 instance, the instance type that you specify determines the hardware available to your instance. Each instance type offers a different balance of compute, memory, network, and storage resources. For more information, see the Amazon EC2 Instance Types Guide. The following diagram shows how an instance type balances these resources and how an instance type name is structured: Features of Amazon EC2 Amazon EC2 provides the following high-level features: - Instances - Virtual servers. - Amazon Machine Images (AMIs) - Preconfigured templates for your instances that package the components you need for your server (including the operating system and additional software). - Instance types - Various configurations of CPU, memory, storage, networking capacity, and graphics hardware for your instances. - Amazon EBS volumes - Persistent storage volumes for your data using Amazon Elastic Block Store (Amazon EBS). - Instance store volumes - Storage volumes"
+  },
+  {
+   "index": 18,
+   "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+   "url_canonical": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+   "title": "Amazon EC2 billing and purchasing options - Amazon Elastic Compute Cloud",
+   "snippet": "Spot Instances \u2013 Request unused EC2 instances, which can reduce your Amazon EC2 costs significantly.\n Dedicated Hosts \u2013 Pay for a physical host that is fully dedicated to running your instances, and bring your existing per-socket, per-core, or per-VM software licenses to reduce costs.\n Dedicated Instances \u2013 Pay, by the hour, for instances that run on single-tenant hardware.\n Capacity Reservations \u2013 Reserve capacity for your EC2 instances in a specific Availability Zone. [...] On-Demand Instances \u2013 Pay, by the second, for the instances that you launch.\n Savings Plans \u2013 Reduce your Amazon EC2 costs by making a commitment to a consistent amount of usage, in USD per hour, for a term of 1 or 3 years.\n Reserved Instances \u2013 Reduce your Amazon EC2 costs by making a commitment to a consistent instance configuration, including instance type and Region, for a term of 1 or 3 years. [...] If you can't make a commitment to a specific instance configuration, but you can commit to a usage amount, purchase Savings Plans to reduce your On-Demand Instance costs. If you require a capacity reservation, purchase Reserved Instances or Capacity Reservations for a specific Availability Zone. Capacity Blocks can be used to reserve a cluster of GPU instances. Spot Instances are a cost-effective choice if you can be flexible about when your applications run and if they can be interrupted.",
+   "domain": "docs.aws.amazon.com",
+   "source": "official_docs",
+   "query": "Amazon EC2 Pricing Models",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 283,
+   "rerank_score": 0.7123327,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "283 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Amazon EC2 billing and purchasing options"
+   ],
+   "excerpt": "Amazon EC2 billing and purchasing options You can use the following options to optimize your costs for Amazon EC2: - On-Demand Instances \u2013 Pay, by the second, for the instances that you launch. - Savings Plans \u2013 Reduce your Amazon EC2 costs by making a commitment to a consistent amount of usage, in USD per hour, for a term of 1 or 3 years. - Reserved Instances \u2013 Reduce your Amazon EC2 costs by making a commitment to a consistent instance configuration, including instance type and Region, for a term of 1 or 3 years. - Spot Instances \u2013 Request unused EC2 instances, which can reduce your Amazon EC2 costs significantly. - Dedicated Hosts \u2013 Pay for a physical host that is fully dedicated to running your instances, and bring your existing per-socket, per-core, or per-VM software licenses to reduce costs. - Dedicated Instances \u2013 Pay, by the hour, for instances that run on single-tenant hardware. - Capacity Reservations \u2013 Reserve capacity for your EC2 instances in a specific Availability Zone. If you can't make a commitment to a specific instance configuration, but you can commit to a usage amount, purchase Savings Plans to reduce your On-Demand Instance costs. If you require a capacity reservation, purchase Reserved Instances or Capacity Reservations for a specific Availability Zone. Capacity Blocks can be used to reserve a cluster of GPU instances. Spot Instances are a cost-effective choice if you can be flexible about when your applications run and if they can be interrupted."
+  },
+  {
+   "index": 19,
+   "url": "https://aws.amazon.com/ec2/spot/pricing",
+   "url_canonical": "https://aws.amazon.com/ec2/spot/pricing",
+   "title": "Amazon EC2 Spot Pricing",
+   "snippet": "### \n\nWith Spot Instances, you pay the Spot price that's in effect for the time period your instances are running. Spot Instance prices are set by Amazon EC2 and adjust gradually based on long-term trends in supply and demand for Spot Instance capacity. To learn more about pricing, visit the Spot Instance history page. The following table displays the Spot price for each region and instance type (updated every 5 minutes). [...] Spot Instances are available at a discount of up to 90% off compared to On-Demand pricing. To compare the current Spot prices against standard On-Demand rates, visit the Spot Instance Advisor.\n\nNote that you can now run Linux based RHEL and SUSE AMIs on Spot Instances. Learn more.\n\n### \n\n### Spot Instance Prices [...] Note: T4g and T3 instances launch as unlimited by default. If you launch T4g or T3 Spot Instances as unlimited and plan to use them immediately and for a short duration, with no idle time for accruing CPU credits, you will incur charges for surplus credits. If the average CPU usage over a 24-hour period exceeds the baseline, you will also incur charges for surplus credits. We recommend that you launch your T4g or T3 Spot Instances in standard mode to avoid paying higher costs. For more",
+   "domain": "aws.amazon.com",
+   "source": "official_docs",
+   "query": "Amazon EC2 Pricing Models",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-20T00:00:00+00:00",
+   "word_count": 387,
+   "rerank_score": 0.52203226,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "AWS's own Spot pricing page explains briefly that Spot prices follow long-term supply and demand and offer up to 90% off On-Demand. It is mostly a price table and billing notes, and it does not compare the other pricing models or give guidance on choosing one for a workload."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Amazon EC2 Spot Instances Pricing",
+    "How does Amazon EC2 Spot Instances pricing work?",
+    "Spot Instance Prices"
+   ],
+   "excerpt": "Amazon EC2 Spot Instances Pricing How does Amazon EC2 Spot Instances pricing work? With Spot Instances, you pay the Spot price that's in effect for the time period your instances are running. Spot Instance prices are set by Amazon EC2 and adjust gradually based on long-term trends in supply and demand for Spot Instance capacity. To learn more about pricing, visit the Spot Instance history page. The following table displays the Spot price for each region and instance type (updated every 5 minutes). Spot Instances are available at a discount of up to 90% off compared to On-Demand pricing. To compare the current Spot prices against standard On-Demand rates, visit the Spot Instance Advisor. Note that you can now run Linux based RHEL and SUSE AMIs on Spot Instances. Learn more. Spot Instance Prices - Spot Instances - Spot Instances - Note: T4g and T3 instances launch as unlimited by default. If you launch T4g or T3 Spot Instances as unlimited and plan to use them immediately and for a short duration, with no idle time for accruing CPU credits, you will incur charges for surplus credits. If the average CPU usage over a 24-hour period exceeds the baseline, you will also incur charges for surplus credits. We recommend that you launch your T4g or T3 Spot Instances in standard mode to avoid paying higher costs. For more information, see Surplus Credits Can Incur Charges and Spot Instance limits. The prices displayed below are the lowest prices per instance type"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-best-pricing-model.html",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-best-pricing-model.html",
+   "rank": 1,
+   "final_score": 0.7921,
+   "score_parts": {
+    "rerank": 0.2171,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://digitalcloud.training/aws-billing-and-pricing",
+   "url": "https://digitalcloud.training/aws-billing-and-pricing",
+   "rank": 2,
+   "final_score": 0.7039,
+   "score_parts": {
+    "rerank": 0.2389,
+    "relevance": 0.225,
+    "quality": 0.1,
+    "authority": 0.14,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+   "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+   "rank": 3,
+   "final_score": 0.6416,
+   "score_parts": {
+    "rerank": 0.1916,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/ec2/spot/pricing",
+   "url": "https://aws.amazon.com/ec2/spot/pricing",
+   "rank": 4,
+   "final_score": 0.6066,
+   "score_parts": {
+    "rerank": 0.1566,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://aws.amazon.com/ec2/pricing/on-demand",
+   "url": "https://aws.amazon.com/ec2/pricing/on-demand",
+   "rank": 5,
+   "final_score": 0.5979,
+   "score_parts": {
+    "rerank": 0.1479,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive"
+ ],
+ "retrieval_errors": []
+}

@@ -1,0 +1,195 @@
+{
+ "name": "smoke-2026-12-02",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "results": {
+  "variants": {
+   "baseline": {
+    "summary": {
+     "cases": 1,
+     "p@5": null,
+     "p@5_n": 0,
+     "ndcg@5": 0.0,
+     "p@8": null,
+     "p@8_n": 0,
+     "ndcg@8": 0.0,
+     "labeled@8": 0.0,
+     "shortlist_p@15": 1.0,
+     "shortlist_ndcg@15": 0.12011565579805131,
+     "shortlist_labeled@15": 0.06666666666666667,
+     "must_find_recall": 0.0,
+     "must_find_retrieved": 1.0,
+     "objective_coverage": 1.0,
+     "constraints_met": 1.0,
+     "diversity_met": 1.0,
+     "dead_link_rate": 0.06666666666666667,
+     "dup_rate": 0.11666666666666667,
+     "stale_rate": 0.0,
+     "selected": 8,
+     "cost_usd": 0.21978179999999997,
+     "latency_s": 19.471933,
+     "search_calls": 6,
+     "rerank_calls": 1,
+     "total_cost_usd": 0.21978179999999997,
+     "failed": 0
+    },
+    "cases": {
+     "aws-saa-secure-access-beginner": {
+      "status": "completed",
+      "p@5": null,
+      "ndcg@5": 0.0,
+      "labeled@5": 0.0,
+      "p@8": null,
+      "ndcg@8": 0.0,
+      "labeled@8": 0.0,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.12011565579805131,
+      "shortlist_labeled@15": 0.06666666666666667,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.11666666666666667,
+      "stale_rate": 0.0,
+      "objective_coverage": 1.0,
+      "constraints_met": 1.0,
+      "diversity_met": 1.0,
+      "selected": 8,
+      "cost_usd": 0.21978179999999997,
+      "latency_s": 19.471933,
+      "search_calls": 6,
+      "rerank_calls": 1,
+      "gap_fill_rounds": 0
+     }
+    }
+   },
+   "no_judge": {
+    "summary": {
+     "cases": 1,
+     "p@5": null,
+     "p@5_n": 0,
+     "ndcg@5": 0.0,
+     "p@8": null,
+     "p@8_n": 0,
+     "ndcg@8": 0.0,
+     "labeled@8": 0.0,
+     "shortlist_p@15": 1.0,
+     "shortlist_ndcg@15": 0.12011565579805131,
+     "shortlist_labeled@15": 0.06666666666666667,
+     "must_find_recall": 0.0,
+     "must_find_retrieved": 1.0,
+     "objective_coverage": 0.0,
+     "constraints_met": 0.0,
+     "diversity_met": 0.0,
+     "dead_link_rate": 0.06666666666666667,
+     "dup_rate": 0.11666666666666667,
+     "stale_rate": 0.0,
+     "selected": 8,
+     "cost_usd": 0.0,
+     "latency_s": 1.407876,
+     "search_calls": 0,
+     "rerank_calls": 0,
+     "total_cost_usd": 0.0,
+     "failed": 0
+    },
+    "cases": {
+     "aws-saa-secure-access-beginner": {
+      "status": "under_resourced",
+      "p@5": null,
+      "ndcg@5": 0.0,
+      "labeled@5": 0.0,
+      "p@8": null,
+      "ndcg@8": 0.0,
+      "labeled@8": 0.0,
+      "shortlist_p@15": 1.0,
+      "shortlist_ndcg@15": 0.12011565579805131,
+      "shortlist_labeled@15": 0.06666666666666667,
+      "must_find_reached": [
+       [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "cheap_vet"
+       ],
+       [
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "judge"
+       ]
+      ],
+      "must_find_recall": 0.0,
+      "must_find_retrieved": 1.0,
+      "dead_link_rate": 0.06666666666666667,
+      "dup_rate": 0.11666666666666667,
+      "stale_rate": 0.0,
+      "objective_coverage": 0.0,
+      "constraints_met": 0.0,
+      "diversity_met": 0.0,
+      "selected": 8,
+      "cost_usd": 0.0,
+      "latency_s": 1.407876,
+      "search_calls": 0,
+      "rerank_calls": 0,
+      "gap_fill_rounds": 0
+     }
+    }
+   }
+  },
+  "calibration": {
+   "n": 0,
+   "spearman": null,
+   "kappa_quadratic": null,
+   "kappa_gate": null,
+   "gate_accuracy": null,
+   "judge_false_pass": 0,
+   "judge_false_reject": 0,
+   "confusion": {
+    "0,0": 0,
+    "0,1": 0,
+    "0,2": 0,
+    "1,0": 0,
+    "1,1": 0,
+    "1,2": 0,
+    "2,0": 0,
+    "2,1": 0,
+    "2,2": 0
+   }
+  }
+ }
+}

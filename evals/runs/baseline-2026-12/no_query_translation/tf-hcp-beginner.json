@@ -1,0 +1,956 @@
+{
+ "case": "tf-hcp-beginner",
+ "variant": "no_query_translation",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "9dd322e9-bff0-4669-8417-6cfe60fa2e53",
+  "input": {
+   "certification_id": 5,
+   "certification_slug": "terraform-associate-003",
+   "certification_name": "HashiCorp Certified: Terraform Associate (003)",
+   "exam_domain_id": 43,
+   "exam_domain_name": "Understand HCP Terraform capabilities",
+   "learning_objectives": [
+    "Run Terraform remotely with HCP Terraform workspaces",
+    "Connect workspaces to version control",
+    "Enforce policies with Sentinel or OPA and share modules in the private registry"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "high",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:18:44.779260Z",
+  "finished_at": "2026-12-03T05:18:56.703030Z",
+  "queries": [
+   {
+    "text": "HashiCorp Certified: Terraform Associate (003) Understand HCP Terraform capabilities for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Understand HCP Terraform capabilities",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 20,
+   "after_cheap_vetting": 17,
+   "after_rerank": 15,
+   "after_fetch": 13,
+   "after_extract": 10,
+   "after_near_dup": 9,
+   "after_judge": 6,
+   "selected": 2
+  },
+  "rejections": {
+   "https://leanpub.com/c/terraform-associate": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a sales/landing page for a retired paid Leanpub course; it lists a table of contents (including HCP Terraform objectives 9a/9b) but teaches nothing itself. The exercise and quiz headings are only the course's contents, not practice the learner can do on this page, and much of the text is Leanpub marketing."
+   },
+   "https://mattias.engineer/courses/terraform": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "58 words, need 300"
+   },
+   "https://medium.com/@anshumaansingh10jan/comprehensive-guide-to-pass-the-terraform-associate-exam-003-bbe0bdc47131": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://developer.hashicorp.com/certifications/terraform-associate": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is the official exam overview page. It lists the exam details, the objectives (for the 004 version) and the renewal options, but it does not teach HCP Terraform workspaces, VCS connections, Sentinel/OPA or the private registry. It only names the HCP Terraform objectives as items in a list."
+   },
+   "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.625; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/certifications": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "253 words, need 300"
+   },
+   "https://www.youtube.com/watch?v=LmWq51m9DJQ": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://dev.to/gaurav2988/what-does-it-take-to-become-a-hashicorp-certified-terraform-associate-003-537o": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "115 words, need 300"
+   },
+   "https://www.hashicorp.com/en/certification": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 429"
+   },
+   "https://www.reddit.com/r/Terraform/comments/pcrvk6/i_passed_the_hashicorp_terraform_certification": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 17, score 0.370"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs#use-hcp-terraform-in-europe": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://developer.hashicorp.com/terraform/cloud-docs#what-is-hcp-terraform (query 'Understand HCP Terraform capabilities')"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/overview": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://developer.hashicorp.com/terraform/cloud-docs/overview/migrate-teams-standard"
+   },
+   "https://developer.hashicorp.com/terraform/cdktf/create-and-deploy/hcp-terraform": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.696; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/architectural-details/security-model": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.633; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/agents/v1.16.x": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 17, score 0.398"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.713; already 2 from developer.hashicorp.com"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state#update-state-to-match-your-infrastructure": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state (query 'Understand HCP Terraform capabilities')"
+   },
+   "https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials/hcp-configuration": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Official HashiCorp docs on configuring OIDC dynamic credentials for the HCP provider via service principals, workload identity providers and TFC_HCP_* environment variables. This is a niche advanced setup task, well beyond beginner exam scope, and only tangentially touches workspace variables. It does not cover remote runs, VCS connection, policies or the private registry."
+   }
+  },
+  "selected_urls": [
+   "https://developer.hashicorp.com/terraform/cloud-docs/overview/migrate-teams-standard",
+   "https://developer.hashicorp.com/terraform/cloud-docs#what-is-hcp-terraform"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "need 3 more resources (minimum 5)"
+  ],
+  "llm_input_tokens": 42728,
+  "llm_output_tokens": 1722,
+  "search_calls": 2,
+  "rerank_calls": 1,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.15443120000000002,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://leanpub.com/c/terraform-associate",
+   "url_canonical": "https://leanpub.com/c/terraform-associate",
+   "title": "HashiCorp Certified: Terraform Associate (003)",
+   "snippet": "> The Terraform Associate certification is for Cloud Engineers specializing in operations, IT, or development who know the basic concepts and skills associated with Terraform. You understand what Terraform Enterprise features exist and can differentiate between Terraform Enterprise and Community Edition. You will be best prepared for this exam if you have professional experience using Terraform in production, but performing the exam objectives in a personal demo environment may be sufficient. [...] - 8e - Use resource addressing and resource parameters to connect resources together\n- #### Exercises for objective 8e\n- 8f - Use HCL and Terraform functions to write configuration\n- #### Exercises for objective 8f\n- 8g - Describe built-in dependency management (order of execution based)\n- #### Exercises for objective 8g\n- 9a - Explain how HCP Terraform helps to manage infrastructure\n- #### Exercises for objective 9a\n- 9b - Describe how HCP Terraform enables collaboration and governance [...] - 5b - Interact with module inputs and outputs\n- #### Exercises for objective 5b\n- 5c - Describe variable scope within modules/child modules\n- #### Exercises for objective 5c\n- 5d - Set module version\n- #### Exercises for objective 5d\n- 6a - Describe Terraform workflow (Write -&gt; Plan -&gt; Create)\n- #### Exercises for objective 6a\n- 6b - Initialize a Terraform working directory (terraform init)\n- #### Exercises for objective 6b\n- 6c - Validate a Terraform configuration (terraform validate)",
+   "domain": "leanpub.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Understand HCP Terraform capabilities for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-01-29T00:00:00+00:00",
+   "word_count": 1349,
+   "rerank_score": 0.77487355,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 1,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is a sales/landing page for a retired paid Leanpub course; it lists a table of contents (including HCP Terraform objectives 9a/9b) but teaches nothing itself. The exercise and quiz headings are only the course's contents, not practice the learner can do on this page, and much of the text is Leanpub marketing."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is a sales/landing page for a retired paid Leanpub course; it lists a table of contents (including HCP Terraform objectives 9a/9b) but teaches nothing itself. The exercise and quiz headings are only the course's contents, not practice the learner can do on this page, and much of the text is Leanpub marketing."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Exercises for objective 1a",
+    "Exercises for objective 1b",
+    "Exercises for objective 2a",
+    "Exercises for objective 2b",
+    "Exercises for 3a",
+    "Exercise for objective 3b",
+    "Exercises for objective 3c",
+    "Exercises for objective 3d",
+    "Exercises for objective 4a",
+    "Exercises for objective 4b",
+    "Exercises for objective 4c",
+    "Exercises for objective 5a",
+    "Exercises for objective 5b",
+    "Exercises for objective 5c",
+    "Exercises for objective 5d",
+    "Exercises for objective 6a",
+    "Exercises for objective 6b",
+    "Exercises for objective 6c",
+    "Exercises for objective 6d",
+    "Exercises for objective 6e",
+    "Exercises for objective 6f",
+    "Exercises for objective 6g",
+    "Exercises for objective 7a",
+    "Exercises for objective 7b",
+    "Exercises for objective 7c",
+    "Exercises for objective 7d",
+    "Exercises for objective 7e",
+    "Exercises for objective 7f",
+    "Exercises for objective 7g",
+    "Exercises for objective 8a"
+   ],
+   "excerpt": "- About - Exam objectives - Prerequisites - Exam format - Other exam details - Introduction - Starting out - Installing Terraform - Writing your first Terraform configuration - Working with the Terraform CLI - The Terraform state file - Working with HCP Terraform - 1a - Explain what Infrastructure as Code is - Exercises for objective 1a - 1b - Describe advantages of IaC patterns - Exercises for objective 1b - 2a - Explain multi-cloud and provider-agnostic benefits - Exercises for objective 2a - 2b - Explain the benefits of state - Exercises for objective 2b - 3a - Install and version Terraform providers - Exercises for 3a - 3b - Describe plugin-based architecture - Exercise for objective 3b - 3c - Write Terraform configuration using multiple providers - Exercises for objective 3c - 3d - Describe how Terraform finds and fetches providers - Exercises for objective 3d - 4a - Describe when to use terraform import to import existing infrastructure into your Terraform state - Exercises for objective 4a - 4b - Use terraform state to view Terraform state - Exercises for objective 4b - 4c - Describe when to enable verbose logging and what the outcome/value is - Exercises for objective 4c - 5a - Contrast and use different module source options including the public Terraform Registry - Exercises for objective 5a - 5b - Interact with module inputs and outputs - Exercises for objective 5b - 5c - Describe variable scope within modules/child modules - Exercises"
+  },
+  {
+   "index": 1,
+   "url": "https://mattias.engineer/courses/terraform",
+   "url_canonical": "https://mattias.engineer/courses/terraform",
+   "title": "HashiCorp Certified: Terraform Associate (003) \u00b7 mattias.engineer",
+   "snippet": "## Use Terraform outside the core workflow\n\n\u00b7\u00b71611 words\u00b78 mins\n\n## State\n\n\u00b7\u00b71802 words\u00b79 mins\n\n## Modules\n\n\u00b7\u00b71984 words\u00b710 mins\n\n## Configuration \"leftovers\"\n\n\u00b7\u00b71020 words\u00b75 mins\n\n## Data sources\n\n\u00b7\u00b7912 words\u00b75 mins\n\n## Resources\n\n\u00b7\u00b72460 words\u00b712 mins\n\n## Outputs\n\n\u00b7\u00b71541 words\u00b78 mins\n\n## Variables\n\n\u00b7\u00b71848 words\u00b79 mins\n\n## Core Terraform Workflow\n\n\u00b7\u00b73482 words\u00b717 mins\n\n## Providers\n\n\u00b7\u00b72773 words\u00b714 mins\n\n## The Terraform Landscape\n\n\u00b7\u00b71418 words\u00b77 mins\n\n## Getting Started\n\n\u00b7\u00b71111 words\u00b76 mins [...] mattias.engineer\n\n# HashiCorp Certified: Terraform Associate (003)\n\nFrom the official website:\n\n> This certification is for Cloud Engineers specializing in operations, IT, or development who know the basic concepts and skills associated with HashiCorp Terraform. This person understands the difference in functionality between HCP Terraform, Terraform Enterprise, and Terraform Community.\n\nBelow are all the parts of my series covering this certification.\n\n## Terraform Cloud\n\n\u00b7\u00b71395 words\u00b77 mins [...] ## Introduction\n\n\u00b7\u00b7944 words\u00b75 mins",
+   "domain": "mattias.engineer",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Understand HCP Terraform capabilities for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": 58,
+   "rerank_score": 0.77994305,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "58 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Terraform Cloud"
+   ],
+   "excerpt": "Terraform Cloud \u00b7\u00b71395 words\u00b77 mins From the official website: This certification is for Cloud Engineers specializing in operations, IT, or development who know the basic concepts and skills associated with HashiCorp Terraform. This person understands the difference in functionality between HCP Terraform, Terraform Enterprise, and Terraform Community. Below are all the parts of my series covering this certification."
+  },
+  {
+   "index": 2,
+   "url": "https://medium.com/@anshumaansingh10jan/comprehensive-guide-to-pass-the-terraform-associate-exam-003-bbe0bdc47131",
+   "url_canonical": "https://medium.com/@anshumaansingh10jan/comprehensive-guide-to-pass-the-terraform-associate-exam-003-bbe0bdc47131",
+   "title": "Medium",
+   "snippet": "## Conclusion\n\nTo pass the Terraform Associate exam, focus on mastering the fundamentals of Terraform\u2019s core workflow, state management, and modular reusability. Ensure you understand the difference between the Enterprise features (HCP Terraform) and the Community Edition. Hands-on experience is essential, so practice writing Terraform configurations and using different commands.\n\nBest of luck with your Terraform Associate Certification exam! [...] # Comprehensive Guide to Pass the HashiCorp Certified: Terraform Associate (003) Exam\n\nAnshumaan Singh\n\nThe Terraform Associate Certification (003) is a great starting point for cloud engineers who specialize in infrastructure, IT operations, or development. This certification demonstrates that you know how to use HashiCorp Terraform for managing infrastructure as code (IaC) across multiple cloud platforms. Here\u2019s a detailed guide to help you prepare and pass the exam with ease.\n\n## Exam Details [...] - Modules: Allow you to reuse configurations. Terraform\u2019s module system is powerful, and the exam will test your ability to find and use modules from the Terraform Registry.\n- Input Variables & Outputs: Understand how to pass variables to modules and get values from them.\n- Study resources:\n- Modules\n- Variables\n- Exam Tip: Be familiar with creating and calling child modules, and using module versioning.\n\n### 7. Terraform Cloud (HCP Terraform)",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Understand HCP Terraform capabilities for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.7009158,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://developer.hashicorp.com/certifications/terraform-associate",
+   "url_canonical": "https://developer.hashicorp.com/certifications/terraform-associate",
+   "title": "Terraform Associate | HashiCorp Developer",
+   "snippet": "<!--THE END-->\n\n- 7a Import existing infrastructure into your Terraform workspace\n- 7b Use the CLI to inspect state\n- 7c Describe when and how to use verbose logging\n\n<!--THE END-->\n\n- 8a Use HCP Terraform to create infrastructure\n- 8b Describe HCP Terraform collaboration and governance features\n- 8c Describe how to organize and use HCP Terraform workspaces and projects\n- 8d Configure and use HCP Terraform integration [...] <!--THE END-->\n\n- 4a Use and differentiate `resource` and `data` blocks\n- 4b Refer to resource attributes and create cross-resource references\n- 4c Use variables and outputs\n- 4d Understand and use complex types\n- 4e Write dynamic configuration using expressions and functions\n- 4f Define resource dependencies in configuration\n- 4g Validate configuration using custom conditions\n- 4h Understand best practices for managing sensitive data, including secrets management with Vault\n\n<!--THE END--> [...] <!--THE END-->\n\n- 3a Describe the Terraform workflow\n- 3b Initialize a Terraform working directory\n- 3c Validate a Terraform configuration\n- 3d Generate and review an execution plan for Terraform\n- 3e Apply changes to infrastructure with Terraform\n- 3f Destroy Terraform-managed infrastructure\n- 3g Apply formatting and style adjustments to a configuration\n\n<!--THE END-->",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Understand HCP Terraform capabilities for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 644,
+   "rerank_score": 0.5914643,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "This is the official exam overview page. It lists the exam details, the objectives (for the 004 version) and the renewal options, but it does not teach HCP Terraform workspaces, VCS connections, Sentinel/OPA or the private registry. It only names the HCP Terraform objectives as items in a list."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: This is the official exam overview page. It lists the exam details, the objectives (for the 004 version) and the renewal options, but it does not teach HCP Terraform workspaces, VCS connections, Sentinel/OPA or the private registry. It only names the HCP Terraform objectives as items in a list."
+   },
+   "reached": "vetted",
+   "outline": [],
+   "excerpt": "You should take the Terraform Associate certification exam if you are a Cloud Engineer with foundational Terraform knowledge and skills, who can identify Terraform Enterprise features and distinguish them from Community edition. Exam Details Assessment Type Multiple choice Format Online Proctored Credential Expiration 2 years Language English Duration 1 hour Version tested Terraform 1.12 Price $70.50 USD, plus locally applicable taxes and fees. Free retake not included. Prerequisites Basic terminal skills Understanding of on-premises and cloud architecture While professional experience is recommended, you can also prepare by practicing the exam objectives in a personal demo setup Exam Objectives 1. Infrastructure as Code (IaC) with Terraform 1a Explain what IaC is 1b Describe the advantages of IaC patterns 1c Explain how Terraform manages multi-cloud, hybrid cloud, and service-agnostic workflows 2. Terraform fundamentals 2a Install and version Terraform providers 2b Describe how Terraform uses providers 2c Write Terraform configuration using multiple providers 2d Explain how Terraform uses and manages state 3. Core Terraform workflow 3a Describe the Terraform workflow 3b Initialize a Terraform working directory 3c Validate a Terraform configuration 3d Generate and review an execution plan for Terraform 3e Apply changes to infrastructure with Terraform 3f Destroy Terraform-managed infrastructure 3g Apply formatting and style adjustments to a configuration 4. Terraform configuration 4a Use and differentiate resource and data blocks 4b Refer to resource attributes and create cross-resource references 4c Use variables and outputs 4d Understand and use complex types 4e Write dynamic configuration using expressions and functions 4f Define resource dependencies"
+  },
+  {
+   "index": 4,
+   "url": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004",
+   "url_canonical": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004",
+   "title": "Learning Path - Terraform Associate 004 | Terraform | HashiCorp Developer",
+   "snippet": "- Import Terraform configuration tutorial\n- Import existing resources documenation\n- Troubleshoot Terraform tutorial\n- `terraform state list` command documentation\n- `terraform show` command documentation\n- Enable Terraform logs documentation\n\n### Use HCP Terraform\n\nHCP Terraform is HashiCorp's hosted service for Terraform. It securely stores state, credentials, and environment variables, and can connect to version control systems. The following resources cover Objective #8 in the exam. [...] Review the following resources to learn how to use HCP Terraform to manage infrastructure in Terraform workspaces.\n\n- What is HCP Terraform documentation\n- Get started - HCP Terraform tutorial collection\n- Remote operations documentation\n\nHCP Terraform supports multiple execution workflows, including the CLI-driven and VCS-driven workflows. Review the following resources to learn how to migrate a local workspace to HCP Terraform and implement the CLI-driven workflow. [...] The core Terraform workflow consists of writing configuration, initializing a workspace in a local working directory, planning infrastructure changes, and then applying them. The Terraform CLI also offers subcommands to validate and format your configuration as you develop it. Review the following resources to learn about the core Terraform workflow, which cover Objective #3 of the exam.",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Understand HCP Terraform capabilities for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": "2026-01-08T00:00:00+00:00",
+   "word_count": 1561,
+   "rerank_score": 0.5843666,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces"
+    ],
+    "reason": "Official HashiCorp study guide for the Associate exam (version 004, not 003). It is mostly a list of links, with a 'Use HCP Terraform' section that points to resources on remote operations, workspaces, and policies but teaches little itself. VCS connection is only mentioned briefly, and the private registry is not clearly covered in the excerpt."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.625; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Learning Path - Terraform Associate 004",
+    "Assessment details",
+    "Prerequisites",
+    "Study for the exam",
+    "Learn about Infrastructure as Code (IaC)",
+    "Review Terraform fundamentals",
+    "Use the core Terraform workflow",
+    "Read and write configuration",
+    "Use and create modules",
+    "Learn about Terraform state management",
+    "Maintain infrastructure with Terraform",
+    "Use HCP Terraform",
+    "Continue studying"
+   ],
+   "excerpt": "Learning Path - Terraform Associate 004 The Terraform Associate certification is for cloud engineers who know fundamental Terraform Community Edition and HCP Terraform concepts and skills. You will be best prepared for this exam if you have professional experience using Terraform in production, but performing the exam objectives in a personal demo environment may be sufficient. Assessment details This exam tests on Terraform 1.12. Prerequisites - Basic terminal skills - Basic understanding of on-premises and cloud architecture To learn more about the exam, visit the HashiCorp Product Certifications page. - Tests on Terraform version 1.12 - Includes HCP Terraform content Study for the exam This guide lists resources you should study if you are preparing for the Terraform Associate certification exam. The resources are ordered by level of complexity. We recommend studying them in the order that they appear. For resources related to a particular test objective, refer to the exam content list instead. Visit the HashiCorp Cloud Engineer Certification page for information on the exam and to sign up. Learn about Infrastructure as Code (IaC) Terraform is a tool that lets you define infrastructure in human and machine-readable code. Review the following resources to learn about the advantages of Infrastructure as Code (IaC), and the advantages of Terraform specifically, which covers Objective #1 in the exam. - Infrastructure as Code introduction video - How Terraform helps you manage Infrastructure as Code - Introduction to Infrastructure as Code with Terraform - Infrastructure as Code in a private or public cloud"
+  },
+  {
+   "index": 5,
+   "url": "https://developer.hashicorp.com/certifications",
+   "url_canonical": "https://developer.hashicorp.com/certifications",
+   "title": "Certifications | HashiCorp Developer",
+   "snippet": "Learn more\n\n## Terraform\n\nWe offer Terraform certifications at three levels. Validate foundational Terraform knowledge with Terraform Associate. Then, demonstrate professional and advanced experience with the Terraform Infrastructure Engineer and the lab-based Terraform Authoring and Operations Advanced certification.\n\n## Terraform Associate\n\nProve your foundational Terraform knowledge and skills in an hour-long multiple-choice exam. [...] HashiConf 2025 Don't miss the live stream of HashiConf Day 2 happening now View live stream\n\n Sign up\n\nCertifications\n\n- Overview\n\n Terraform Associate\n Terraform Infrastructure Engineer Professional\n Terraform Authoring and Operations Advanced\n\n Vault Associate\n Vault Authoring and Operations Advanced\n\n# HashiCorp Certifications [...] Product version tested: Terraform 1.12\n Foundational Terraform knowledge and skills\n Start your infrastructure journey with Terraform\n\nLearn more## Terraform Infrastructure Engineer Professional\n\nProve your expertise in building scalable infrastructure with Terraform in this multiple-choice exam.\n\n Product version tested: Terraform 1.15\n Intermediate concepts and skills\n Demonstrate your mid-career Terraform expertise\n\nLearn more## Terraform Authoring and Operations Advanced",
+   "domain": "developer.hashicorp.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Understand HCP Terraform capabilities for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 253,
+   "rerank_score": 0.5409972,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "253 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": "Each certification program tests both conceptual knowledge and real-world experience using HashiCorp multi-cloud tools. A HashiCorp certification communicates your proficiency and employers can quickly verify your results. The Terraform Infrastructure Engineer Professional exam is now available for registration. Learn more We offer Terraform certifications at three levels. Validate foundational Terraform knowledge with Terraform Associate. Then, demonstrate professional and advanced experience with the Terraform Infrastructure Engineer and the lab-based Terraform Authoring & Operations Advanced certification. Prove your foundational Terraform knowledge and skills in an hour-long multiple-choice exam. Product version tested: Terraform 1.12 Foundational Terraform knowledge and skills Start your infrastructure journey with Terraform Learn more Prove your expertise in building scalable infrastructure with Terraform in this multiple-choice exam. Product version tested: Terraform 1.15 Intermediate concepts and skills Demonstrate your mid-career Terraform expertise Demonstrate your advanced, production-level Terraform expertise in an intensive, lab-based exam. Product version tested: Terraform 1.6 Advanced production concepts and skills Showcase your Terraform production-level expertise Earn an associate-level certification to validate foundational Vault knowledge and skills. Showcase your production-ready Vault operational experience when you pass the Vault Operations Advanced exam. Prove your foundational Vault knowledge and skills in an hour-long multiple-choice exam. Product version tested: Vault 1.19 Foundational Vault concepts and skills Start your security journey with Vault Demonstrate your advanced, production-level Vault expertise in an intensive, lab-based exam. Product version tested: Vault 1.16 Showcase your Vault production-level expertise Sign up to be notified with updates to the HashiCorp Product Certifications program and to receive news and information"
+  },
+  {
+   "index": 6,
+   "url": "https://www.youtube.com/watch?v=LmWq51m9DJQ",
+   "url_canonical": "https://youtube.com/watch?v=LmWq51m9DJQ",
+   "title": "Day 25/28 - HCP Terraform Explained - Terraform Cloud Tutorial",
+   "snippet": "What You'll Learn:\nThe core differences between Terraform Cloud and Terraform CLI\nHow to structure your organization within HCP Terraform\nUnderstanding workspaces and projects in Terraform Cloud\nThe complete Terraform Cloud workflow explained\nPractical demos for setting up version control integration\nHow to implement CLI-based workflows with Terraform Cloud [...] Dive deep into HashiCorp Cloud Platform (HCP) Terraform in this comprehensive tutorial! Learn how Terraform Cloud differs from the CLI version and discover powerful collaboration features for your infrastructure as code workflows. This video covers organization hierarchies, workspaces vs projects, and includes step-by-step demonstrations of both version control and CLI-based workflows. [...] [40:17] and Trigger the workflow test it out and this is one of the most important things that they ask in the interview how you\n[40:25] can manage terraform configuration for different environments single configuration for different environments we have already seen it how we can do\n[40:33] that or if we have not seen I guess it's part of the next video video 26 where I have shown you how you can use uh",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Understand HCP Terraform capabilities for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://dev.to/gaurav2988/what-does-it-take-to-become-a-hashicorp-certified-terraform-associate-003-537o",
+   "url_canonical": "https://dev.to/gaurav2988/what-does-it-take-to-become-a-hashicorp-certified-terraform-associate-003-537o",
+   "title": "What does it take to become a HashiCorp Certified : Terraform ...",
+   "snippet": "Embarking on the journey to conquer the HashiCorp Certified: Terraform Associate certification ? Here's a quick guide to essential concepts",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Understand HCP Terraform capabilities for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": 115,
+   "rerank_score": 0.5227632,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "115 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": "Embarking on the journey to conquer the HashiCorp Certified: Terraform Associate certification ? Here's a quick guide to essential concepts that will help you succeed : \ud83d\udd06 Understand Infrastructure as Code (IaC) concepts \ud83d\udd06 Understand the purpose of Terraform (vs other IaC) \ud83d\udd06 Understand Terraform basics \ud83d\udd06 Use Terraform outside the core workflow \ud83d\udd06 Interact with Terraform modules \ud83d\udd06 Use the core Terraform workflow \ud83d\udd06 Implement and maintain state \ud83d\udd06 Read, generate, and modify configuration \ud83d\udd06 Understand HCP Terraform capabilities \ud83d\udca1 Stay tuned as I break down these topics in upcoming posts to help you confidently ace the certification. Don't miss out , Follow me for more updates @gaurav2988 / LinkedIn ! Happy Learning Gaurav"
+  },
+  {
+   "index": 8,
+   "url": "https://www.hashicorp.com/en/certification",
+   "url_canonical": "https://hashicorp.com/en/certification",
+   "title": "Certification",
+   "snippet": "With two levels across three different products, HashiCorp certifications meet you where you are on your cloud journey. We have the right certification for you whether you or your team are early in your adoption journey or are advanced professionals scaling your existing cloud infrastructure.\n\n## Terraform Certification [...] Validate your foundational Infrastructure Automation skills with the Terraform Associate certification or showcase your advanced expertise with the Terraform Authoring and Operations Professional certification.\n\nTerraform associate badge\nTerraform badge\n\n## Vault Certification\n\nBegin your Security Automation journey with the Vault Associate certification. Validate your years of experience with the advanced Vault Operations Professional certification. [...] ## \u200e\n\n### We\u2019ve already issued 55k+ certifications. Join the growing HashiCorp Certified community.\n\n### 88% of exam takers agree that passing a HashiCorp Associate-level exam makes job candidates more desirable.\n\n### 77% of employers believe their employees are more productive and more efficient after earning an IT certification.\n\n### 92% of exam takers were more confident in their skills after earning an IT certification.\n\n# Find the right certification",
+   "domain": "hashicorp.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Understand HCP Terraform capabilities for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.6083387,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 429"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://www.reddit.com/r/Terraform/comments/pcrvk6/i_passed_the_hashicorp_terraform_certification",
+   "url_canonical": "https://reddit.com/r/Terraform/comments/pcrvk6/i_passed_the_hashicorp_terraform_certification",
+   "title": "I passed the HashiCorp Terraform Certification with a 84%. Here's my ...",
+   "snippet": "I passed the HashiCorp Terraform Certification with a 84%. Here's my Guide \u00b7 My Effort and Results \u00b7 Exam Experience \u00b7 Is It Worth it?",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "HashiCorp Certified: Terraform Associate (003) Understand HCP Terraform capabilities for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3699755,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 17, score 0.370"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs#what-is-hcp-terraform",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs",
+   "title": "What is HCP Terraform? | Terraform | HashiCorp Developer",
+   "snippet": "HCP Terraform is an application that helps teams use Terraform together. It manages Terraform runs in a consistent and reliable environment, and includes easy access to shared state and secret data, access controls for approving changes to infrastructure, a private registry for sharing Terraform modules, detailed policy controls for governing the contents of Terraform configurations, and more. [...] HCP Terraform is available as a hosted service at  Small teams can sign up for free to connect Terraform to version control, share variables, run Terraform in a stable remote environment, and securely store remote state. Paid editions allow you to add more than five users, create teams with different levels of permissions, and collaborate more effectively. [...] HCP Terraform Standard Edition allows organizations to enable audit logging, continuous validation, and automated configuration drift detection.\n\nIntroducing HCP Terraform: Effective April 22, 2024, Terraform Cloud is now HCP Terraform. HCP Terraform's functionality remains the same, and we plan to introduce new features soon to support a unified HCP experience. To learn more about HashiCorp's vision, refer to Introducing the Infrastructure Cloud.\n\n## What is Terraform Enterprise?",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand HCP Terraform capabilities",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-09-24T00:00:00+00:00",
+   "word_count": 338,
+   "rerank_score": 0.61057013,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Official HashiCorp overview page that briefly lists HCP Terraform capabilities (remote runs, VCS connection, private registry, policy controls, editions, Terraform Enterprise). It is accurate but short, and it teaches none of the objectives in any depth."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What is HCP Terraform?",
+    "What is Terraform Enterprise?",
+    "Use HCP Terraform in Europe"
+   ],
+   "excerpt": "What is HCP Terraform? HCP Terraform is an application that helps teams use Terraform to provision infrastructure. Learn how HCP Terraform can help you collaborate, manage remote state, and automate workflows. Hands On: Try our What is HCP Terraform - Intro and Sign Up tutorial. HCP Terraform is an application that helps teams use Terraform together. It manages Terraform runs in a consistent and reliable environment, and includes easy access to shared state and secret data, access controls for approving changes to infrastructure, a private registry for sharing Terraform modules, detailed policy controls for governing the contents of Terraform configurations, and more. HCP Terraform is available as a hosted service at https://app.terraform.io. Small teams can sign up for free to connect Terraform to version control, share variables, run Terraform in a stable remote environment, and securely store remote state. Paid editions allow you to add more than five users, create teams with different levels of permissions, and collaborate more effectively. HCP Terraform Standard Edition allows organizations to enable audit logging, continuous validation, and automated configuration drift detection. Introducing HCP Terraform: Effective April 22, 2024, Terraform Cloud is now HCP Terraform. HCP Terraform's functionality remains the same, and we plan to introduce new features soon to support a unified HCP experience. To learn more about HashiCorp's vision, refer to Introducing the Infrastructure Cloud. What is Terraform Enterprise? Organizations with advanced security and compliance needs can purchase Terraform Enterprise, our self-hosted distribution of HCP Terraform. It offers enterprises a private instance that"
+  },
+  {
+   "index": 11,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs#use-hcp-terraform-in-europe",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs",
+   "title": "What is HCP Terraform? | Terraform | HashiCorp Developer",
+   "snippet": "HCP Terraform is an application that helps teams use Terraform together. It manages Terraform runs in a consistent and reliable environment, and includes easy access to shared state and secret data, access controls for approving changes to infrastructure, a private registry for sharing Terraform modules, detailed policy controls for governing the contents of Terraform configurations, and more. [...] HCP Terraform is available as a hosted service at  Small teams can sign up for free to connect Terraform to version control, share variables, run Terraform in a stable remote environment, and securely store remote state. Paid editions allow you to add more than five users, create teams with different levels of permissions, and collaborate more effectively. [...] HCP Terraform Standard Edition allows organizations to enable audit logging, continuous validation, and automated configuration drift detection.\n\nIntroducing HCP Terraform: Effective April 22, 2024, Terraform Cloud is now HCP Terraform. HCP Terraform's functionality remains the same, and we plan to introduce new features soon to support a unified HCP experience. To learn more about HashiCorp's vision, refer to Introducing the Infrastructure Cloud.\n\n## What is Terraform Enterprise?",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand HCP Terraform capabilities",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://developer.hashicorp.com/terraform/cloud-docs#what-is-hcp-terraform (query 'Understand HCP Terraform capabilities')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 12,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/overview",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/overview",
+   "title": "HCP Terraform subscription plans | Terraform | HashiCorp Developer",
+   "snippet": "HCP Terraform runs the Terraform CLI to provision infrastructure. In its default state, the Terraform CLI uses a local workflow, performing operations on the workstation where it is invoked and storing state in a local directory.\n\nHCP Terraform lets you organize and manage infrastructure using workspaces or Stacks.\n\n- Workspaces manage a self-contained infrastructure of one Terraform root module.\n- Stacks manage multiple infrastructure modules and repeat that infrastructure at scale. [...] Terraform can fetch providers and modules from many sources. HCP Terraform provides a private registry to find providers and modules. Users throughout your organization can browse a directory of internal providers and modules, and can specify flexible version constraints for the modules they use in their configurations. Versioning lets module consumers use private modules with confidence, and frees module creators to iterate faster. [...] HCP Terraform runs Terraform on disposable virtual machines in its own cloud infrastructure by default. You can leverage HCP Terraform agents to run Terraform on your own isolated, private, or on-premises infrastructure.\n\nRemote execution helps provide consistency and visibility for critical provisioning operations.\n\nTo learn more about workspace runs, refer to Runs and Remote Operations. To learn more about Stacks runs, refer to Stack deployment runs.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand HCP Terraform capabilities",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-08-19T00:00:00+00:00",
+   "word_count": 2786,
+   "rerank_score": 0.6186197,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://developer.hashicorp.com/terraform/cloud-docs/overview/migrate-teams-standard"
+   },
+   "reached": "rerank",
+   "outline": [
+    "HCP Terraform subscription plans",
+    "Subscription plans",
+    "Free plan",
+    "Essentials plan",
+    "Standard plan",
+    "Premium plan",
+    "Plan comparison",
+    "Billing models",
+    "Pay-as-you-go",
+    "HashiCorp Flex",
+    "Contract plans",
+    "Pricing",
+    "How pricing works",
+    "Pricing by plan",
+    "Billing cycles",
+    "Managed resources",
+    "What is a managed resource",
+    "What does not count as a managed resource",
+    "View your managed resource count",
+    "Technical limits",
+    "Resource limits",
+    "Concurrency limits",
+    "API rate limits",
+    "Team and access limits",
+    "Policy and governance limits",
+    "Terraform workflow",
+    "Remote Terraform execution",
+    "Workspace support for local execution",
+    "Organize infrastructure with projects",
+    "Remote state management and data storage"
+   ],
+   "excerpt": "HCP Terraform subscription plans HCP Terraform is a platform that uses Terraform to provision and manage infrastructure, either on demand or in response to various events. Unlike a general-purpose continuous integration (CI) system, it is deeply integrated with Terraform's workflows and data. Hands On: Try our What is HCP Terraform - Intro and Sign Up tutorial. Subscription plans HCP Terraform offers free, Essentials, Standard, and Premium subscription plans. Each plan provides different features and resource limits to match your team's needs. HCP Terraform manages plans and billing at the organization level. Each HCP Terraform user can belong to multiple organizations, which might subscribe to different billing plans. The set of features available depends on which organization you work in. Free plan Teams getting started with infrastructure-as-code can use most HCP Terraform's features for free, including remote Terraform execution, VCS integration, the private module registry, single-sign-on, policy enforcement, and run tasks. Free organizations are limited to 500 managed resources. This plan supports individuals, small teams, and organizations evaluating HCP Terraform. Essentials plan The Essentials plan includes all free plan features plus additional collaboration capabilities for growing teams. This plan uses pay-as-you-go billing based on managed resources. Standard plan The Standard plan includes all Essentials plan features plus advanced governance and compliance capabilities. This plan is designed for teams that need policy enforcement, cost estimation, and enhanced security features. Premium plan The Premium plan includes all Standard plan features plus enterprise-grade capabilities such as audit logging, custom RBAC, and priority support. This"
+  },
+  {
+   "index": 13,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/overview/migrate-teams-standard",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/overview/migrate-teams-standard",
+   "title": "HCP Terraform subscription plans | Terraform | HashiCorp Developer",
+   "snippet": "HCP Terraform runs the Terraform CLI to provision infrastructure. In its default state, the Terraform CLI uses a local workflow, performing operations on the workstation where it is invoked and storing state in a local directory.\n\nHCP Terraform lets you organize and manage infrastructure using workspaces or Stacks.\n\n Workspaces manage a self-contained infrastructure of one Terraform root module.\n Stacks manage multiple infrastructure modules and repeat that infrastructure at scale. [...] Terraform can fetch providers and modules from many sources. HCP Terraform provides a private registry to find providers and modules. Users throughout your organization can browse a directory of internal providers and modules, and can specify flexible version constraints for the modules they use in their configurations. Versioning lets module consumers use private modules with confidence, and frees module creators to iterate faster. [...] HCP Terraform runs Terraform on disposable virtual machines in its own cloud infrastructure by default. You can leverage HCP Terraform agents to run Terraform on your own isolated, private, or on-premises infrastructure.\n\nRemote execution helps provide consistency and visibility for critical provisioning operations.\n\nTo learn more about workspace runs, refer to Runs and Remote Operations. To learn more about Stacks runs, refer to Stack deployment runs.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand HCP Terraform capabilities",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-08-19T00:00:00+00:00",
+   "word_count": 2786,
+   "rerank_score": 0.6202772,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces",
+     "Connect workspaces to version control",
+     "Enforce policies with Sentinel or OPA and share modules in the private registry"
+    ],
+    "reason": "Official HashiCorp docs on HCP Terraform plans, whose second half (outline) covers remote execution, workspaces, VCS integration, private registry and policy enforcement. A large share of the page is billing and pricing detail that is less exam-relevant, and the plan tables, which are internally inconsistent (e.g. Teams/Custom RBAC), may be volatile."
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "HCP Terraform subscription plans",
+    "Subscription plans",
+    "Free plan",
+    "Essentials plan",
+    "Standard plan",
+    "Premium plan",
+    "Plan comparison",
+    "Billing models",
+    "Pay-as-you-go",
+    "HashiCorp Flex",
+    "Contract plans",
+    "Pricing",
+    "How pricing works",
+    "Pricing by plan",
+    "Billing cycles",
+    "Managed resources",
+    "What is a managed resource",
+    "What does not count as a managed resource",
+    "View your managed resource count",
+    "Technical limits",
+    "Resource limits",
+    "Concurrency limits",
+    "API rate limits",
+    "Team and access limits",
+    "Policy and governance limits",
+    "Terraform workflow",
+    "Remote Terraform execution",
+    "Workspace support for local execution",
+    "Organize infrastructure with projects",
+    "Remote state management and data storage"
+   ],
+   "excerpt": "HCP Terraform subscription plans HCP Terraform is a platform that uses Terraform to provision and manage infrastructure, either on demand or in response to various events. Unlike a general-purpose continuous integration (CI) system, it is deeply integrated with Terraform's workflows and data. Hands On: Try our What is HCP Terraform - Intro and Sign Up tutorial. Subscription plans HCP Terraform offers free, Essentials, Standard, and Premium subscription plans. Each plan provides different features and resource limits to match your team's needs. HCP Terraform manages plans and billing at the organization level. Each HCP Terraform user can belong to multiple organizations, which might subscribe to different billing plans. The set of features available depends on which organization you work in. Free plan Teams getting started with infrastructure-as-code can use most HCP Terraform's features for free, including remote Terraform execution, VCS integration, the private module registry, single-sign-on, policy enforcement, and run tasks. Free organizations are limited to 500 managed resources. This plan supports individuals, small teams, and organizations evaluating HCP Terraform. Essentials plan The Essentials plan includes all free plan features plus additional collaboration capabilities for growing teams. This plan uses pay-as-you-go billing based on managed resources. Standard plan The Standard plan includes all Essentials plan features plus advanced governance and compliance capabilities. This plan is designed for teams that need policy enforcement, cost estimation, and enhanced security features. Premium plan The Premium plan includes all Standard plan features plus enterprise-grade capabilities such as audit logging, custom RBAC, and priority support. This"
+  },
+  {
+   "index": 14,
+   "url": "https://developer.hashicorp.com/terraform/cdktf/create-and-deploy/hcp-terraform",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cdktf/create-and-deploy/hcp-terraform",
+   "title": "Connect to HCP Terraform / Terraform Enterprise - CDK for Terraform | Terraform | HashiCorp Developer",
+   "snippet": "HCP Terraform is a SaaS application that runs Terraform in a stable, remote environment and securely stores state and secrets. It includes a user interface that helps you better understand your Terraform operations and resources, allows you to define role-based access controls, and offers a private registry for sharing modules and providers. HCP Terraform also integrates with the Terraform CLI and connects to common version control systems (VCS) like GitHub, GitLab, and Bitbucket. When you [...] Other benefits of HCP Terraform and Terraform Enterprise include the ability to run Terraform remotely, manage variables and secrets, and enforce policies for sets of infrastructure.\n\n## Set up CDKTF with HCP Terraform / Terraform Enterprise\n\nAfter you sign up for a HCP Terraform Account / create an account in your Terraform Enterprise instance, you must connect your CDKTF project to one or more workspaces. [...] Bitbucket. When you connect a HCP Terraform workspace to a VCS repository, new commits and changes can automatically trigger Terraform plans. HCP Terraform also offers an API, allowing you to integrate it into existing workflows.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand HCP Terraform capabilities",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-12-10T00:00:00+00:00",
+   "word_count": 1384,
+   "rerank_score": 0.6522641,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces",
+     "Connect workspaces to version control"
+    ],
+    "reason": "Official HashiCorp docs, but focused on CDK for Terraform (not on the exam), so the TypeScript and cdktf commands are off-exam. Still, it gives a solid overview of HCP Terraform workspaces, remote execution, CLI/VCS/API workflows, variable sets and brief Sentinel/run tasks mentions."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.696; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Connect to HCP Terraform / Terraform Enterprise",
+    "What are HCP Terraform and Terraform Enterprise?",
+    "When to use HCP Terraform or Terraform Enterprise?",
+    "Set up CDKTF with HCP Terraform / Terraform Enterprise",
+    "CLI-driven Workflow",
+    "Connect New CDKTF Projects",
+    "Connect Existing CDKTF Projects",
+    "VCS-driven Workflow",
+    "Managing Variables and Secrets",
+    "Variable Return Values",
+    "Continuous Integration",
+    "Policy Enforcement"
+   ],
+   "excerpt": "Connect to HCP Terraform / Terraform Enterprise This page explains how to connect HCP Terraform / Terraform Enterprise to your CDK for Terraform (CDKTF) application and the benefits of using these products together. What are HCP Terraform and Terraform Enterprise? CDKTF supports HCP Terraform and Terraform Enterprise. HCP Terraform is a SaaS application that runs Terraform in a stable, remote environment and securely stores state and secrets. It includes a user interface that helps you better understand your Terraform operations and resources, allows you to define role-based access controls, and offers a private registry for sharing modules and providers. HCP Terraform also integrates with the Terraform CLI and connects to common version control systems (VCS) like GitHub, GitLab, and Bitbucket. When you connect a HCP Terraform workspace to a VCS repository, new commits and changes can automatically trigger Terraform plans. HCP Terraform also offers an API, allowing you to integrate it into existing workflows. Terraform Enterprise lets you set up a self-hosted distribution of HCP Terraform and is ideal for organizations with strict security and compliance requirements. When to use HCP Terraform or Terraform Enterprise? Terraform uses persisted state data to keep track of the real-world resources it manages. By default, Terraform writes state to a local file. We recommend integrating with HCP Terraform to store state remotely. This prevents accidental loss of locally stored state and lets multiple people access the state data so they can work together on that collection of infrastructure resources. Other benefits of HCP Terraform"
+  },
+  {
+   "index": 15,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/architectural-details/security-model",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/architectural-details/security-model",
+   "title": "HCP Terraform security model | Terraform | HashiCorp Developer",
+   "snippet": "## Terraform runs\n\nHCP Terraform is designed as an execution platform for Terraform, and can perform Terraform runs on its own disposable virtual machines. HCP Terraform's virtual machines provides a consistent and reliable run environment. HCP Terraform provisions infrastructure according to your Terraform configuration which you can upload through the VCS-driven, API-driven, or CLI-driven workflows.\n\n### Workspace runs [...] HCP Terraform executes Terraform configuration from connected VCS repositories. Depending on the configuration, HCP Terraform may automatically trigger Terraform operations when the connected repositories receive new contributions.\n\n## Authorization model\n\nNote\n\nIf you are using an HCP Europe organization, there is no organization owners team because you manage users with HCP groups. To learn more about HCP Europe, refer to Use HCP Terraform in Europe. [...] Additionally, you can use IP allowlists to restrict which IP addresses can access specific agent pools or your entire organization. This ensures that requests only come from approved IP addresses.\n\n## Threat model\n\nHCP Terraform is designed to execute Terraform operations and manage the state file to ensure that infrastructure is reliably created, updated, and destroyed by multiple users of an organization.\n\nThe following are part of the HCP Terraform threat model:",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand HCP Terraform capabilities",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-03-12T00:00:00+00:00",
+   "word_count": 3133,
+   "rerank_score": 0.44275752,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces",
+     "Connect workspaces to version control"
+    ],
+    "reason": "Official HashiCorp docs on the HCP Terraform security model. It touches workspaces, remote runs, remote state, VCS-triggered runs and policy override permissions, but its focus is security and authorization rather than teaching the exam's HCP Terraform capabilities directly. Sentinel/OPA and the private registry are only mentioned in passing, and the deep detail on threat models and Stacks goes beyond the exam's needs."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.633; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Security model",
+    "HCP Europe",
+    "Organize infrastructure",
+    "Terraform runs",
+    "Workspace runs",
+    "Stack deployment runs",
+    "Terraform state file",
+    "Workspace state",
+    "Stack state",
+    "Personas",
+    "Organization owners",
+    "Team members and permissions",
+    "Contributors to connected VCS repositories",
+    "Authorization model",
+    "Project authorization",
+    "Workspace authorization",
+    "Stack authorization",
+    "VCS authorization",
+    "Agent pool authorization",
+    "Threat model",
+    "Confidentiality and integrity of communication between Terraform clients and HCP Terraform",
+    "Confidentiality of state versions, Terraform configurations, and stored variables",
+    "Enforcement of authentication and authorization policies for data access and actions taken through the UI or API",
+    "Isolation of Terraform executions",
+    "Reliability and availability of HCP Terraform",
+    "What isn\u2019t part of the threat model",
+    "Malicious contributions to Terraform configuration in VCS repositories",
+    "Malicious Terraform providers or modules",
+    "Malicious bypasses of Terraform policies",
+    "Malicious or insecure third-party run tasks"
+   ],
+   "excerpt": "Security model Learn about the essential concepts of HCP Terraform to understand how each piece affects the security model of HCP Terraform. HCP Europe In HashiCorp Cloud Platform (HCP) Europe organizations, your resources are hosted, managed, and billed separately to meet European data residency requirements. To learn more, refer to HCP EU region and data governance. To learn more about HCP Europe, refer to Use HCP Terraform in Europe. Organize infrastructure HCP Terraform organizes infrastructure using either workspaces or Stacks. The choice between these two models depends on the complexity, scale, and organizational structure of your infrastructure. To learn more about the differences between workspaces and Stacks, refer to Compare Stacks and workspaces. Workspaces represent a logical security boundary within the organization. Variables, state, SSH keys, and log output are local to a workspace. You can grant teams read, plan, write, admin, or a customized set of permissions within a workspace. Stacks are a new container for infrastructure built to solve the scaling challenges of multi-workspace setups. While a totally separate construct, Stack deployments offer a similar logical security boundary to workspaces. Each deployment runs in its own isolated environment with its own state, variables, and identity tokens. To learn more about the differences between workspaces and Stacks, refer to Compare Stacks and workspaces. You can use projects to assign read, write, maintain, or admin permissions to all Stacks within a project. Projects let you group related workspaces or Stacks in your organization. You can use projects to assign read,"
+  },
+  {
+   "index": 16,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/agents/v1.16.x",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/agents/v1.16.x",
+   "title": "HCP Terraform Agents - HCP Terraform and Terraform Enterprise | Terraform | HashiCorp Developer",
+   "snippet": "HCP Terraform Agents allow HCP Terraform to communicate with isolated, private, or on-premises infrastructure. By deploying lightweight agents within a specific network segment, you can establish a simple connection between your environment and HCP Terraform which allows for provisioning operations and management. This is useful for on-premises infrastructure types such as vSphere, Nutanix, OpenStack, enterprise networking providers, and anything you might have in a protected enclave.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand HCP Terraform capabilities",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.397822,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 17, score 0.398"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state",
+   "title": "Manage workspace state in HCP Terraform | Terraform | HashiCorp Developer",
+   "snippet": "Depending on which version of Terraform your HCP Terraform workspace is configured to use, you can implement Terraform configuration language constructs, such as `moved` blocks and `import` blocks, or use HCP Terraform features, such as the Replace resources option, to update the state to match the actual infrastructure. [...] During an HCP Terraform run, Terraform incrementally creates intermediate state versions and marks them as finalized once it uploads the state content.\n\nWhen a workspace is unlocked, HCP Terraform selects the latest state and sets it as the current state version, deletes all other intermediate state versions that were saved as recovery snapshots for the duration of the lock, and discards all pending intermediate state versions that were superseded by newer state versions.\n\n## State versions [...] In remote runs, HCP Terraform automatically configures the Terraform binary to use the state stored in the workspace. As a result, the Terraform configuration does not need an explicit backend configuration. If a backend configuration is present, it will be overridden.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand HCP Terraform capabilities",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2025-09-05T00:00:00+00:00",
+   "word_count": 1657,
+   "rerank_score": 0.45973158,
+   "judgement": {
+    "relevance": 4,
+    "level_fit": "ok",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [
+     "Run Terraform remotely with HCP Terraform workspaces"
+    ],
+    "reason": "Official HashiCorp docs on how HCP Terraform workspaces store and manage state during remote runs: state versions, rollback, upgrades and remote state sharing. This ties to running Terraform remotely in workspaces, but it does not cover VCS connection, Sentinel/OPA or the private registry, and the managed-resource-count JSON examples are tangential detail for a beginner."
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.713; already 2 from developer.hashicorp.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Manage workspace state",
+    "State usage in Terraform runs",
+    "State versions",
+    "View managed resources",
+    "Example scenarios",
+    "Standalone resource",
+    "Multiple resources in a single resource block",
+    "Data sources excluded from managed resource count",
+    "Update state to match your infrastructure",
+    "Roll back to a previous state version",
+    "Upgrade state to a new Terraform version",
+    "Access state from other workspaces",
+    "Remote state access controls",
+    "Data source configuration"
+   ],
+   "excerpt": "Manage workspace state Each HCP Terraform workspace has its own separate state data, used for runs within that workspace. API: See the State Versions API. State usage in Terraform runs In remote runs, HCP Terraform automatically configures the Terraform binary to use the state stored in the workspace. As a result, the Terraform configuration does not need an explicit backend configuration. If a backend configuration is present, it will be overridden. Setting the workspace execution mode to Local lets you use the workspace's state by configuring the CLI integration. In this mode, you must present a user token that has permission to read and write state versions for the relevant workspace. When using a Terraform configuration that references outputs from another workspace, the authentication token must also have permission to read state outputs for that workspace. Refer to Permissions overview for more information about setting permissions and workspace access. During an HCP Terraform run, Terraform incrementally creates intermediate state versions and marks them as finalized once it uploads the state content. When a workspace is unlocked, HCP Terraform selects the latest state and sets it as the current state version, deletes all other intermediate state versions that were saved as recovery snapshots for the duration of the lock, and discards all pending intermediate state versions that were superseded by newer state versions. State versions HCP Terraform stores the current version of the state file, as well as historical state versions. You can use the historical state versions to analyze infrastructure"
+  },
+  {
+   "index": 18,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state#update-state-to-match-your-infrastructure",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state",
+   "title": "Manage workspace state in HCP Terraform | Terraform | HashiCorp Developer",
+   "snippet": "Depending on which version of Terraform your HCP Terraform workspace is configured to use, you can implement Terraform configuration language constructs, such as `moved` blocks and `import` blocks, or use HCP Terraform features, such as the Replace resources option, to update the state to match the actual infrastructure. [...] Each `resource` block declared in a configuration appears in the state file and counts as one managed resource. HCP Terraform includes resources in modules and each resource instance created with the `count` or `for_each` meta-arguments. For example, `\"aws_instance\" \"servers\" { count = 10 }` creates ten separate managed resources in state. [...] # Manage workspace state\n\nEach HCP Terraform workspace has its own separate state data, used for runs within that workspace.\n\nAPI: See the State Versions API.\n\n## State usage in Terraform runs\n\nIn remote runs, HCP Terraform automatically configures the Terraform binary to use the state stored in the workspace. As a result, the Terraform configuration does not need an explicit backend configuration. If a backend configuration is present, it will be overridden.",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand HCP Terraform capabilities",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state (query 'Understand HCP Terraform capabilities')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials/hcp-configuration",
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials/hcp-configuration",
+   "title": "Dynamic credentials with the HCP Provider - Workspaces - HCP Terraform | Terraform | HashiCorp Developer",
+   "snippet": "Once you complete the setup, HCP Terraform automatically authenticates to HCP during each run.\n\n## Configure HCP\n\nYou must enable and configure a workload identity pool and provider on HCP. These instructions use the HCP CLI, but you can also use Terraform to configure HCP. Refer to our example Terraform configuration.\n\n#### Create a Service Principal [...] HCP Terraform\n Get started\n Migrate to HCP Terraform\n Use HCP Terraform in Europe\n Compare Stacks and workspaces\n + Overview\n  + Best practices\n  + Health\n  + Terraform configurations\n  + Terraform state\n  + JSON filtering\n  + Import existing resources\n  + - Overview\n    - Workload identity tokens\n    - Vault configuration\n    - AWS configuration\n    - AWS quick setup\n    - GCP configuration\n    - Azure configuration\n    - Kubernetes configuration\n    - HCP configuration [...] | `TFC_HCP_WORKLOAD_IDENTITY_AUDIENCE` `TFC_HCP_WORKLOAD_IDENTITY_AUDIENCE[_TAG]` `TFC_DEFAULT_HCP_WORKLOAD_IDENTITY_AUDIENCE` | HCP Terraform uses this as the `aud` claim for the identity token. Defaults to the provider resource name for the current run phase, which HCP Terraform derives from the values you provide for `RUN_PROVIDER_RESOURCE_NAME`, `PLAN_PROVIDER_RESOURCE_NAME`, and `APPLY_PROVIDER_RESOURCE_NAME`. | Requires v1.15.1 or later if you use self-managing agents. This is one of the",
+   "domain": "developer.hashicorp.com",
+   "source": "official_docs",
+   "query": "Understand HCP Terraform capabilities",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-03-16T00:00:00+00:00",
+   "word_count": 970,
+   "rerank_score": 0.4071218,
+   "judgement": {
+    "relevance": 2,
+    "level_fit": "too_hard",
+    "quality": 4,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "Official HashiCorp docs on configuring OIDC dynamic credentials for the HCP provider via service principals, workload identity providers and TFC_HCP_* environment variables. This is a niche advanced setup task, well beyond beginner exam scope, and only tangentially touches workspace variables. It does not cover remote runs, VCS connection, policies or the private registry."
+   },
+   "rejection": {
+    "stage": "judge",
+    "reason": "low_relevance",
+    "detail": "relevance 2: Official HashiCorp docs on configuring OIDC dynamic credentials for the HCP provider via service principals, workload identity providers and TFC_HCP_* environment variables. This is a niche advanced setup task, well beyond beginner exam scope, and only tangentially touches workspace variables. It does not cover remote runs, VCS connection, policies or the private registry."
+   },
+   "reached": "vetted",
+   "outline": [
+    "Dynamic credentials with the HCP Provider",
+    "Configure HCP",
+    "Create a Service Principal",
+    "Add a Workload Identity Provider",
+    "Configure HCP Terraform",
+    "Required Environment Variables",
+    "Optional Environment Variables",
+    "Configure the HCP Provider",
+    "Specifying Multiple Configurations",
+    "Required Terraform Variable",
+    "Example Usage"
+   ],
+   "excerpt": "Dynamic credentials with the HCP Provider Important: If you are self-hosting HCP Terraform agents, ensure your agents use v1.15.1 or above. To use the latest dynamic credentials features, upgrade your agents to the latest version. You can use HCP Terraform\u2019s native OpenID Connect integration with HCP to authenticate with the HCP provider using dynamic credentials in your HCP Terraform runs. Configuring dynamic credentials for the HCP provider requires the following steps: - Configure HCP: Set up a trust configuration between HCP and HCP Terraform. Then, you must create a service principal in HPC for your HCP Terraform workspaces. - Configure HCP Terraform: Add environment variables to the HCP Terraform workspaces where you want to use dynamic credentials. If you are configuring a Stack, refer to Authenticate a Stack to learn about the workflow of authenticating your Stack deployments with dynamic credentials. Once you complete the setup, HCP Terraform automatically authenticates to HCP during each run. Configure HCP You must enable and configure a workload identity pool and provider on HCP. These instructions use the HCP CLI, but you can also use Terraform to configure HCP. Refer to our example Terraform configuration. Create a Service Principal Create a service principal for HCP Terraform to assume during runs by running the following HCP command. Note the ID of the service principal you create because you will need it in the following steps. For all remaining steps, replace HCP_PROJECT_ID with the ID of the project that contains all the resources and workspaces that"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs/overview/migrate-teams-standard",
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/overview/migrate-teams-standard",
+   "rank": 1,
+   "final_score": 0.7611,
+   "score_parts": {
+    "rerank": 0.1861,
+    "relevance": 0.225,
+    "quality": 0.15,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://developer.hashicorp.com/terraform/cloud-docs",
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs#what-is-hcp-terraform",
+   "rank": 2,
+   "final_score": 0.6332,
+   "score_parts": {
+    "rerank": 0.1832,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "need 3 more resources (minimum 5)"
+ ],
+ "retrieval_errors": []
+}

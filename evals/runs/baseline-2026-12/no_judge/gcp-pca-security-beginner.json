@@ -1,0 +1,2090 @@
+{
+ "case": "gcp-pca-security-beginner",
+ "variant": "no_judge",
+ "pipeline": {
+  "query_gen_model": "claude-haiku-4-5",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "reranker": "cohere",
+  "rerank_top_n": 15,
+  "judge_excerpt_words": 1500,
+  "judge_min_relevance": 3,
+  "score_weights": {
+   "rerank": 0.3,
+   "relevance": 0.3,
+   "quality": 0.2,
+   "authority": 0.2
+  },
+  "level_misfit_penalty": 0.15,
+  "select": [
+   5,
+   8,
+   2
+  ],
+  "mmr_lambda": 0.7,
+  "coverage_weight": 0.1,
+  "gap_fill_rounds": 2
+ },
+ "run": {
+  "id": "d307bb90-6bc5-4151-b866-26cb305b203a",
+  "input": {
+   "certification_id": 2,
+   "certification_slug": "gcp-pca",
+   "certification_name": "Google Cloud Professional Cloud Architect",
+   "exam_domain_id": 15,
+   "exam_domain_name": "Designing for security (IAM, VPC Service Controls)",
+   "learning_objectives": [
+    "Grant access with IAM roles (basic, predefined, custom) and service accounts",
+    "Protect services with VPC Service Controls perimeters",
+    "Use the resource hierarchy and organization policies"
+   ],
+   "level": "beginner",
+   "goal": null,
+   "preferred_types": [],
+   "topic_volatility": "medium",
+   "user_id": null
+  },
+  "status": "under_resourced",
+  "started_at": "2026-12-03T05:29:43.865436Z",
+  "finished_at": "2026-12-03T05:29:55.071739Z",
+  "queries": [
+   {
+    "text": "Google Cloud IAM roles service accounts grant access for beginners",
+    "intent": "how_to"
+   },
+   {
+    "text": "VPC Service Controls perimeters how they work for beginners",
+    "intent": "explained"
+   },
+   {
+    "text": "Google Cloud resource hierarchy organization policies quick reference for beginners",
+    "intent": "cheatsheet"
+   },
+   {
+    "text": "IAM roles custom roles common mistakes Cloud for beginners",
+    "intent": "common_mistakes"
+   },
+   {
+    "text": "VPC Service Controls perimeter hands-on lab setup for beginners",
+    "intent": "walkthrough"
+   },
+   {
+    "text": "Google Cloud IAM roles VPC Service Controls organization policies documentation",
+    "intent": "official_docs"
+   }
+  ],
+  "gap_fill_rounds": 0,
+  "stage_counts": {
+   "retrieved": 60,
+   "after_cheap_vetting": 51,
+   "after_rerank": 15,
+   "after_fetch": 13,
+   "after_extract": 10,
+   "after_near_dup": 9,
+   "after_judge": 9,
+   "selected": 6
+  },
+  "rejections": {
+   "https://medium.com/@evidencemonday/cloud-iam-e61d0b960e8e": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 51, score 0.460"
+   },
+   "https://docs.cloud.google.com/iam/docs/service-accounts-create": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 51, score 0.385"
+   },
+   "https://www.skills.google/focuses/1038?parent=catalog": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 51, score 0.442"
+   },
+   "https://www.youtube.com/watch?v=iTY64is1-qk": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://cloud.google.com/blog/topics/developers-practitioners/cloud-iam-google-cloud": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "https://developers.google.com/maps/documentation/mobility/fleet-engine/essentials/set-up-fleet/service-accounts": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 51, score 0.290"
+   },
+   "https://orca.security/resources/blog/service-account-with-administrative-privileges-within-project-scope": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 51, score 0.349"
+   },
+   "https://stackoverflow.com/questions/61385714/gcp-iam-how-to-grant-access-to-all-service-account-in-organization": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 51, score 0.348"
+   },
+   "https://www.rkon.com/resources/field-notes/vpc-service-controls-in-plain-english": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 51, score 0.406"
+   },
+   "https://cloud.google.com/security/vpc-service-controls": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.617; already 2 from cloud.google.com"
+   },
+   "https://docs.cloud.google.com/vpc-service-controls/docs/overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 51, score 0.483"
+   },
+   "https://www.youtube.com/watch?v=TD06WkY1zLs": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://medium.com/google-cloud/google-cloud-vpc-service-controls-lessons-learned-670619c3d82c": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 51, score 0.371"
+   },
+   "https://codelabs.developers.google.com/codelabs/vpc-sc-beginnerlab-1": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 51, score 0.294"
+   },
+   "https://gcpstudyhub.com/blog/separate-vpcs-vs-vpc-service-controls-for-the-pde-exam": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 51, score 0.374"
+   },
+   "https://help.heap.io/hc/en-us/articles/43687850269329-Setting-up-BigQuery-with-VPC-service-controls": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 51, score 0.141"
+   },
+   "https://www.reddit.com/r/googlecloud/comments/vngho5/vpc_service_controls_experiences": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 51, score 0.430"
+   },
+   "https://dev.to/latchudevops/part-124-understanding-google-cloud-resource-hierarchy-made-simple-2nnj": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 51, score 0.524"
+   },
+   "https://www.youtube.com/watch?v=WHkBXgfAGsQ": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://docs.cloud.google.com/organization-policy/overview": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 51, score 0.295"
+   },
+   "https://blog.stackademic.com/the-ultimate-guide-to-understanding-gcp-resource-hierarchy-b43c49b296a1": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 51, score 0.537"
+   },
+   "https://notes.kodekloud.com/docs/Google-Cloud-Professional-Data-Engineer-Certification/GCP-Core-Fundamentals-Understanding/GCP-Resource-Hierarchy/page": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 51, score 0.523"
+   },
+   "https://medium.com/google-cloud/list-organization-policies-with-gcloud-a-quick-and-easy-guide-edcedafe9806": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 51, score 0.315"
+   },
+   "https://cloud.google.com/blog/products/gcp/centrally-manage-all-your-google-cloud-resources-with-cloud-resource-manager": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 51, score 0.326"
+   },
+   "https://quizlet.com/study-guides/google-cloud-projects-iam-and-billing-key-concepts-for-exam-51d8ce47-35a9-4984-be59-dad3fa53bfd8": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 51, score 0.457"
+   },
+   "https://cloudfoundation.org/maturity-model/tenant-management/resource-hierarchy.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 51, score 0.257"
+   },
+   "https://forestall.io/identity-glossary/basic-roles-vs-predefined-roles-vs-custom-roles": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 51, score 0.477"
+   },
+   "https://prwatech.in/blog/google-cloud-platform/iam-roles": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 51, score 0.389"
+   },
+   "https://docs.cloud.google.com/iam/docs/creating-custom-roles": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 51, score 0.311"
+   },
+   "https://www.skills.google/focuses/1035?parent=catalog": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 51, score 0.464"
+   },
+   "https://www.youtube.com/watch?v=DrBKWS7jfuk": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://builder.aws.com/content/3KVfgothb0ySbUEda5JROUsiyeG/aws-iam-explained-a-beginners-guide-to-cloud-security-and-access-management": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 51, score 0.378"
+   },
+   "https://www.reddit.com/r/googlecloud/comments/ozsqoi/how_can_i_wrap_my_head_around_iam": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 51, score 0.402"
+   },
+   "https://medium.com/@zacyap/granting-access-in-gcp-using-iam-roles-effectively-2ec00fd6129a": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 51, score 0.156"
+   },
+   "https://stackgen.com/platform/custom-iam": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 51, score 0.251"
+   },
+   "https://www.devopsschool.com/tutorials/google-cloud-vpc-service-controls-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-networking": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 51, score 0.441"
+   },
+   "https://learn.secbyte.org/tools/google-cloud-vpc-service-controls": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 51, score 0.492"
+   },
+   "https://docs.cloud.google.com/vpc-service-controls/docs/create-service-perimeters": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 51, score 0.495"
+   },
+   "https://www.youtube.com/watch?v=5lcrA3sANHk": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "https://codelabs.developers.google.com/codelabs/vpc-sc-beginnerlab-2": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 51, score 0.220"
+   },
+   "https://medium.com/@meivin_tech/what-is-vpc-service-controls-and-why-should-you-care-article-1-3-813dde56b8df": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 51, score 0.419"
+   },
+   "https://github.com/terraform-google-modules/terraform-google-vpc-service-controls": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 51, score 0.134"
+   },
+   "https://cloud.google.com/vpc-service-controls/docs/access-control?hl=vi": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "253 words, need 300"
+   },
+   "https://cloud.google.com/vpc-service-controls/docs/access-control?hl=th": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "253 words, need 300"
+   },
+   "https://cloud.google.com/vpc-service-controls/docs/access-control?hl=ru": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "253 words, need 300"
+   },
+   "https://cloud.google.com/vpc-service-controls/docs/configure-iam-roles": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.620; already 2 from cloud.google.com"
+   },
+   "https://cloud.google.com/vpc-service-controls/docs/access-control": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 51, score 0.538"
+   },
+   "http://cloud.google.com/vpc-service-controls/docs/how-to": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://cloud.google.com/vpc-service-controls/docs/set-up-service-perimeter"
+   },
+   "https://cloud.google.com/vpc-service-controls/docs/how-to": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as http://cloud.google.com/vpc-service-controls/docs/how-to (query 'Google Cloud IAM roles VPC Service Controls organization policies documentation')"
+   },
+   "https://cloud.google.com/security-command-center/docs/vulnerability-assessment-google-cloud-vpcsc": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.635; already 2 from cloud.google.com"
+   }
+  },
+  "selected_urls": [
+   "https://cloud.google.com/iam/docs/secure-iam-vpc-sc",
+   "http://cloud.google.com/vpc-service-controls/docs/set-up-service-perimeter",
+   "https://docs.cloud.google.com/iam/docs/manage-access-service-accounts",
+   "https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy",
+   "https://xebia.com/blog/vpc-service-controls-step-by-step-guide",
+   "https://blog.nashtechglobal.com/iam-in-gcp-a-complete-guide-to-identity-and-access-management"
+  ],
+  "unmet_constraints": [
+   "need 1 more interactive",
+   "objectives not covered: Grant access with IAM roles (basic, predefined, custom) and service accounts; Protect services with VPC Service Controls perimeters; Use the resource hierarchy and organization policies"
+  ],
+  "llm_input_tokens": 0,
+  "llm_output_tokens": 0,
+  "search_calls": 0,
+  "rerank_calls": 0,
+  "rerank_backend": "cohere",
+  "cost_usd": 0.0,
+  "error": null
+ },
+ "candidates": [
+  {
+   "index": 0,
+   "url": "https://docs.cloud.google.com/iam/docs/manage-access-service-accounts",
+   "url_canonical": "https://docs.cloud.google.com/iam/docs/manage-access-service-accounts",
+   "title": "Manage access to service accounts \u00a0|\u00a0 Identity and Access Management (IAM) \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "Learn about service accounts.\n Ensure that you have the required IAM roles.\n\n### Required roles\n\nTo get the permissions that you need to manage access to a service account, ask your administrator to grant you the Service Account Admin  (`roles/iam.serviceAccountAdmin`) IAM role on the service account or the project that owns the service account. For more information about granting roles, see Manage access to projects, folders, and organizations. [...] ```\n{ \"role\":  \"ROLE_NAME\",  \"members\":  [ \"PRINCIPAL_1\",  \"PRINCIPAL_2\",  ...  \"PRINCIPAL_N\"  ],  \"conditions:\"  { CONDITIONS  }}\n```\n\nThe placeholders have the following values:\n\n `ROLE_NAME`: The name of the role that you want to grant. Use one of the following formats:\n\n  + Predefined roles: `roles/SERVICE.IDENTIFIER`\n  + Project-level custom roles: `projects/PROJECT_ID/roles/IDENTIFIER`\n  + Organization-level custom roles: `organizations/ORG_ID/roles/IDENTIFIER` [...] Go to Service Accounts\n2. Select a project.\n3. Click the email address of the service account.\n4. Go to the Permissions tab and find the section Principals with access to this service account.\n5. Select a principal to grant a role to:\n\n    To grant a role to a principal who already has other roles on the service account, find a row containing the principal, then click editEdit principal in that row, then click addAdd another role.",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "Google Cloud IAM roles service accounts grant access for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": "2026-12-01T00:00:00+00:00",
+   "word_count": 3899,
+   "rerank_score": 0.58664185,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Before you begin",
+    "Required roles",
+    "Required permissions",
+    "View current access",
+    "Console",
+    "gcloud",
+    "REST",
+    "Grant or revoke a single IAM role",
+    "Grant a single IAM role",
+    "Console",
+    "gcloud",
+    "Revoke a single IAM role",
+    "Console",
+    "gcloud",
+    "Grant or revoke multiple IAM roles using the Google Cloud console",
+    "Grant or revoke multiple IAM roles programmatically",
+    "Get the current allow policy",
+    "gcloud",
+    "REST",
+    "Java",
+    "Python",
+    "Modify the allow policy",
+    "Grant a role",
+    "gcloud",
+    "REST",
+    "gcloud",
+    "REST",
+    "Revoke a role",
+    "gcloud",
+    "REST"
+   ],
+   "excerpt": "This page describes how to grant, change, and revoke a principal's access to a single service account. To manage a principal's access to all service accounts in a project, folder, or organization, manage their access at the project, folder, or organization level. In Identity and Access Management (IAM), access is managed through allow policies, also known as IAM policies. An allow policy is attached to a Google Cloud resource. Each allow policy contains a collection of role bindings that associate one or more principals, such as users or service accounts, with an IAM role. These role bindings grant the specified roles to the principals, both on the resource that the allow policy is attached to and on all of that resource's descendants. For more information about allow policies, see Understanding allow policies. Service accounts are both resources that other principals can be granted access to, and principals that can be granted access to other resources. This page treats service accounts as resources and describes how to grant other principals access to them. To learn how to grant a service account access to other resources, the following guides: - To grant a service account access to a project, folder, or organization, see Managing access to projects, folders, and organizations. - To grant a service account access to other resources, see Managing access to other resources. This page describes how to manage access to service accounts using the Google Cloud console, the Google Cloud CLI, and the REST API. You can also"
+  },
+  {
+   "index": 1,
+   "url": "https://medium.com/@evidencemonday/cloud-iam-e61d0b960e8e",
+   "url_canonical": "https://medium.com/@evidencemonday/cloud-iam-e61d0b960e8e",
+   "title": "Medium",
+   "snippet": "`gcloud iam service-accounts create my-sa-123 --display-name \"my service account\"`\n\nTo grant roles to service accounts :\n\n`gcloud projects add-iam-policy-binding $DEVSHELL_PROJECT_ID \\ --member serviceAccount:my-sa-123@$DEVSHELL_PROJECT_ID.iam.gserviceaccount.com --role roles/editor`\n\n### Use the client libraries to access BigQuery from a service account\n\nCreate service account\n\nGo to: Navigation Menu &gt; IAM & Admin &gt; Service accounts &gt; Create Service Account [...] Service accounts grant permission to applications or virtual machines instead of end users. They are used to ensure safe, managed connections to APIs and Google Cloud services. The app uses the service account to call Google API services, without a user being involved. For example, a Compute Engine may run as a service account and the account is give permissions to access a specific resource\n\n### Types of service accounts [...] ## IAM Roles\n\nWhat we will do here is majorly role assignments then test the features to see the effects. We will be using two users|: user1 has admin permissions and can grant roles, user2 has only viewer roles\n\nIn user1 console, we can \u201cGrant Access\u201d to other users. On the basic roles, we can see the primitive roles in Google Cloud: Browser, Editor, Owner, Viewer\n\nSince user 2 has only the viewer role, the \u2018Grant Access\u2019 button is bluerred out. This user has only read-only permissions",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Google Cloud IAM roles service accounts grant access for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.45973158,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 25 of 51, score 0.460"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 2,
+   "url": "https://docs.cloud.google.com/iam/docs/service-accounts-create",
+   "url_canonical": "https://docs.cloud.google.com/iam/docs/service-accounts-create",
+   "title": "Create service accounts \u00a0|\u00a0 Identity and Access Management (IAM) \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "`PROJECT_ID`: the project ID\n    `SERVICE_ACCOUNT_NAME`: the name of the service account\n    `ROLE_NAME`: a role name, such as `roles/compute.osLogin`\n4. Optional: To allow users to attach the service account to other resources, run the `gcloud iam service-accounts add-iam-policy-binding` command to grant a user the Service Account User role (`roles/iam.serviceAccountUser`) on the service account:\n\n   ```\n       \\   \\  =\"user:USER_EMAIL\"  \\  =\"roles/iam.serviceAccountUser\"\n   ``` [...] ### Required roles\n\nTo get the permissions that you need to create service accounts, ask your administrator to grant you the Create Service Accounts  (`roles/iam.serviceAccountCreator`) IAM role on the project. For more information about granting roles, see Manage access to projects, folders, and organizations.\n\nYou might also be able to get the required permissions through custom roles or other predefined roles. [...] ```\n        \\  = \"DESCRIPTION\"  \\  = \"DISPLAY_NAME\"\n   ```\n\n   Replace the following values:\n\n    `SERVICE_ACCOUNT_NAME`: the name of the service account\n    `DESCRIPTION`: an optional description of the service account\n    `DISPLAY_NAME`: a service account name to display in the Google Cloud console\n3. Optional: To grant your service account an IAM role on your project, run the `gcloud projects add-iam-policy-binding` command:",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "Google Cloud IAM roles service accounts grant access for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38512084,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 34 of 51, score 0.385"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 3,
+   "url": "https://www.skills.google/focuses/1038?parent=catalog",
+   "url_canonical": "https://skills.google/focuses/1038?parent=catalog",
+   "title": "Service Accounts and Roles: Fundamentals | Google Skills",
+   "snippet": "At the same time, you might also want to control who can start the VM. You can do this by granting a user (the identity) the serviceAccountUser role for the service account (the resource).\n\nYou grant roles to a service account so that the service account has permission to complete specific actions on the resources in your Cloud Platform project. For example, you might grant the `storage.admin` role to a service account so that it has control over objects and buckets in Cloud Storage. [...] The output of this command is the service account, which looks similar to the following:\n\nWhen granting IAM roles, you can treat a service account either as a resource or as an identity.\n\nYour application uses a service account as an identity to authenticate to Google Cloud services. For example, if you have a Compute Engine Virtual Machine (VM) running as a service account, you can grant the editor role to the service account (the identity) for a project (the resource). [...] In addition to the user-managed service accounts, you might see some additional service accounts in your project\u2019s IAM policy or in the console. These service accounts are created and owned by Google. These accounts represent different Google services and each account is automatically granted IAM roles to access your Google Cloud project.\n\nAn example of a Google-managed service account is a Google API service account identifiable using the email:",
+   "domain": "skills.google",
+   "source": "web_search",
+   "query": "Google Cloud IAM roles service accounts grant access for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.44189036,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 27 of 51, score 0.442"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 4,
+   "url": "https://blog.nashtechglobal.com/iam-in-gcp-a-complete-guide-to-identity-and-access-management",
+   "url_canonical": "https://blog.nashtechglobal.com/iam-in-gcp-a-complete-guide-to-identity-and-access-management",
+   "title": "IAM in GCP: A Complete Guide to Identity and Access Management - NashTech Blog",
+   "snippet": "## Types of Roles\n\n1. Basic Roles (Primitive)\n   \n   - `roles/owner`, `roles/editor`, `roles/viewer`\n   - Apply across all GCP services (not recommended for fine-grained access control)\n2. Predefined Roles\n   \n   - Created and maintained by Google\n   - Service-specific (e.g., `roles/compute.instanceAdmin`, `roles/storage.objectViewer`)\n3. Custom Roles\n   \n   - Created by users to define specific sets of permissions\n   - Useful when predefined roles grant too many or too few permissions [...] A service account is a special kind of principal that is owned by an application or VM, not by a human user. It is commonly used to:\n\n- Authenticate to GCP APIs\n- Run workloads on Compute Engine, App Engine, or Cloud Functions\n- Assign permissions to code running in the cloud\n\nYou can also grant roles to service accounts just like regular users.\n\n## Roles and Permissions\n\nIn IAM, permissions determine what actions a principal can perform, and roles are collections of permissions. [...] ## Summary\n\n| Component | Description |\n---|\n| Principal | Who needs access (user, service account, group) |\n| Role | What actions they can perform |\n| Permission | Specific actions within a role (e.g., `compute.instances.list`) |\n| Service Account | A non-human identity used by apps or services |\n| Custom Role | A user-defined set of permissions |\n| Assignment | Mapping a role to a principal at a resource level |\n\n## Best Practices",
+   "domain": "blog.nashtechglobal.com",
+   "source": "web_search",
+   "query": "Google Cloud IAM roles service accounts grant access for beginners",
+   "intent": "how_to",
+   "resource_type": "text",
+   "published_at": "2025-09-08T00:00:00+00:00",
+   "word_count": 709,
+   "rerank_score": 0.54710174,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "What is IAM in GCP?",
+    "Principals in GCP",
+    "Types of Principals:",
+    "Service Accounts (Service Principals)",
+    "Roles and Permissions",
+    "Example:",
+    "Types of Roles",
+    "How to Create a Custom Role",
+    "Assigning a Role to a Principal",
+    "Using gcloud CLI:",
+    "Using Terraform:",
+    "Summary",
+    "Best Practices",
+    "Conclusion"
+   ],
+   "excerpt": "When working on Google Cloud Platform (GCP), security and access control are paramount. GCP uses Identity and Access Management (IAM) to help you manage who (identity) has what access (role) to which resources. In this blog, we\u2019ll explore the fundamentals of IAM in GCP, including principals, roles, permissions, service accounts, types of roles, and how to create and assign custom roles. What is IAM in GCP? IAM lets administrators authorize who can take what action on specific resources in GCP. It helps implement the principle of least privilege, ensuring that users and services only have the access they need \u2014 no more, no less. Principals in GCP A principal is any identity that can be authenticated and authorized to access GCP resources. Types of Principals: - Google Account \u2013 e.g., user@example.com - Service Account \u2013 Used by applications or virtual machines to interact with GCP APIs. - Google Group \u2013 A group of Google accounts. - Cloud Identity or Google Workspace domain \u2013 e.g., @example.com - AllAuthenticatedUsers \u2013 Anyone authenticated with a Google account. - AllUsers \u2013 Public access; anyone on the internet. Service Accounts (Service Principals) A service account is a special kind of principal that is owned by an application or VM, not by a human user. It is commonly used to: - Authenticate to GCP APIs - Run workloads on Compute Engine, App Engine, or Cloud Functions - Assign permissions to code running in the cloud You can also grant roles to service accounts just like regular"
+  },
+  {
+   "index": 5,
+   "url": "https://www.youtube.com/watch?v=iTY64is1-qk",
+   "url_canonical": "https://youtube.com/watch?v=iTY64is1-qk",
+   "title": "IAM Explained in Google Cloud: Manage Access and Permissions",
+   "snippet": "cloud service account is similar to a role in AWS so role is attached to application or services in AWS here service account is attached to appli application okay and Google group so is a collection of your Google account or service account I can create one group of developers add all developers account into that and give a developer access or particular role to complete group so it will apply to complete a group so these groups can be also added as identity then a workspace account workspace [...] manage user roles permissions and service account okay so don't need to complicate what is IM am it's just a single service in Google Cloud where you can add access to the users you can remove access to the users you can add required permissions you can create roles everything related to access management you can do in IM service okay I'll I'll show you in the console we are just looking at the concept first and then we'll jump into the demo part here okay so Google Cloud let you manage [...] are giving access okay that is a principal so now this principal can be your Google account so it can be your Gmail account okay so if I'm having Gmail account which. gmail.com if you are having any Gmail account we can give that Gmail account access VI your Google Cloud you cannot create users directly in Google Cloud I am okay that is the first thing second thing service account that is a application account now service account you can create service account in a Google cloud and that can be",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Google Cloud IAM roles service accounts grant access for beginners",
+   "intent": "how_to",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 6,
+   "url": "https://cloud.google.com/blog/topics/developers-practitioners/cloud-iam-google-cloud",
+   "url_canonical": "https://cloud.google.com/blog/topics/developers-practitioners/cloud-iam-google-cloud",
+   "title": "Cloud IAM Google Cloud | Google Cloud Blog",
+   "snippet": "a Workspace/Cloud Identity group\n\na service account (described later)\n\nIAM roles group a set of related fine-grained permissions. There are three types of roles: basic, predefined, and custom.\n\nBasic roles are easy to understand and apply but include broad permissions and scope. For example, owner includes editor permissions. [...] From a workflow perspective, the default service account is generous with permissions (i.e. Project Editor). It\u2019s a good idea to create app-specific accounts, and only grant needed permissions.\n\nService accounts can be used for selective applications to apply firewalls. For example: Open port 443 (HTTPS) for VMs for service account \u2018webapp-fe\u2019\n\nCreate service accounts on dedicated projects for centralized management. [...] Once you have identified who a user is (authenticated them) using Cloud Identity, the next step is to define what they can do on Google Cloud (authorize them) so they can access the resources they are permitted to use. Access control for Google Cloud resources is managed by Cloud IAM policies for humans and by service accounts for non-humans (applications and services). Let\u2019s take a closer look at Cloud IAM and service accounts.\n\n### What is Cloud IAM?",
+   "domain": "cloud.google.com",
+   "source": "web_search",
+   "query": "Google Cloud IAM roles service accounts grant access for beginners",
+   "intent": "how_to",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.63098115,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "timeout after 10s"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 7,
+   "url": "https://developers.google.com/maps/documentation/mobility/fleet-engine/essentials/set-up-fleet/service-accounts",
+   "url_canonical": "https://developers.google.com/maps/documentation/mobility/fleet-engine/essentials/set-up-fleet/service-accounts",
+   "title": "IAM setup and service account roles | Fleet Engine Essentials | Google for Developers",
+   "snippet": "1. Create service accounts in the Google Cloud Console for each role you need. You need service accounts to authenticate driver, consumer, fleet monitoring, and fleet management applications and websites--any software that needs access to Fleet Engine data. Software that needs the same permissions can use the same service account. [...] You set up service accounts in Google Cloud Console to authenticate and authorize access to data in Fleet Engine. Fleet Engine has a set of predetermined IAM roles that you assign to a service account to determine which data that account has access to. For details, see Service accounts overview in the Google Cloud documentation. [...] Fleet Engine uses IAM roles and policies to manage authorization for Fleet Engine API methods and resources. For more information, see Roles overview in the Google Cloud documentation. Use only the Fleet Engine service account roles described in the following sections.\n\nFor more general information about granting IAM roles, see Grant an IAM role by using the Google Cloud console.\n\n## Fleet Engine service account roles",
+   "domain": "developers.google.com",
+   "source": "web_search",
+   "query": "Google Cloud IAM roles service accounts grant access for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29028675,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 45 of 51, score 0.290"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 8,
+   "url": "https://orca.security/resources/blog/service-account-with-administrative-privileges-within-project-scope",
+   "url_canonical": "https://orca.security/resources/blog/service-account-with-administrative-privileges-within-project-scope",
+   "title": "GCP Service Account - Cloud Risk Encyclopedia | Orca Security",
+   "snippet": "Disable automatic IAM grants for default service accounts. This will prevent default service accounts from automatically getting the Editor role upon creation.\n  Use short-lived credentials \n\n  Use short-lived service account credentials when granting access to external parties.\n  Request access \n\n  Don\u2019t use service accounts to access personal user data without the user\u2019s explicit consent.\n  Limit account impersonation [...] ## Related Risks\n\n VM instances with default service accounts \n\n  Default service accounts are typically attached to the editor role at the project level, which grants read and write privileges to most Google Cloud services and resources.\n\n## Recommended Mitigation Strategies\n\n  Apply least privilege principle \n\n  When defining access policies for service accounts, adhere to the principle of least privilege.\n  Disable IAM grants [...] The permissions attached to a service account determine exactly which resources the associated application can access and what operations it can perform. If administrative permissions (owner and editor roles) are granted to a user-managed service account, at the project level, they can create new projects or add/modify/delete resources. In the Google Cloud hierarchy, a project provides a way to group resources. For example, multiple buckets, app engines, and VMs may be assigned to a project.",
+   "domain": "orca.security",
+   "source": "web_search",
+   "query": "Google Cloud IAM roles service accounts grant access for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34920028,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 38 of 51, score 0.349"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 9,
+   "url": "https://stackoverflow.com/questions/61385714/gcp-iam-how-to-grant-access-to-all-service-account-in-organization",
+   "url_canonical": "https://stackoverflow.com/questions/61385714/gcp-iam-how-to-grant-access-to-all-service-account-in-organization",
+   "title": "google cloud platform - GCP-IAM - How to grant access to all service account in organization? - Stack Overflow",
+   "snippet": "When using GCP with cloud identity, we have a special a group which includes all users of the organization (all from cloud identity directory). It is perfect to give access to all users in the projects. However, it doesn't include the service accounts in projects.\n\nMy question is, is there any special group to include all service account which exists in the organisation and in their projects? [...] Describing the use case: We have some agents which we need to install in our compute engine instances. So, we would like to store the installers in a central bucket, and give permission in that bucket to all service accounts in our organization (with a special group permission, not handle all individual service account in the bucket...).\n\nThanks.\n\nRegards, Vassco Silva",
+   "domain": "stackoverflow.com",
+   "source": "web_search",
+   "query": "Google Cloud IAM roles service accounts grant access for beginners",
+   "intent": "how_to",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.34826875,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 39 of 51, score 0.348"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 10,
+   "url": "https://www.rkon.com/resources/field-notes/vpc-service-controls-in-plain-english",
+   "url_canonical": "https://rkon.com/resources/field-notes/vpc-service-controls-in-plain-english",
+   "title": "VPC Service Controls in Plain English",
+   "snippet": "Source CIDR IPv4 and/or IPv6 network range(s)\n Client device information\n Allowed GCP regions\n Dependencies on other access levels\n\nA Service Perimeter can attach access levels to ingress rules, granting API access to restricted services from the Internet (such as trusted 3rd-party partners with known static IPs) or private networks (such as by VPN or Cloud Interconnects) based on the access level associated with a request. [...] The grouping of GCP Project(s) and Service API(s) in the Service Perimeter result in restricting unauthorized access outside of the Service Perimeter to Service API endpoint(s) referencing resources inside of the Service Perimeter. Below is an example of what an error would look like when trying to access a resource restricted by VPC Service Controls.\n\nConversely, the Service Perimeter also prevents communication to any destination outside of the perimeter by default. [...] VPC Service Controls are a technical security control in GCP that allows administrators to configure different GCP project and service groupings called Service Perimeters. By default, a Service Perimeter configuration results in those GCP project\u2019s services being restricted from being accessed outside of the Service Perimeter (ingress) via Google API\u2019s (i.e.: storage.googleapis.com).",
+   "domain": "rkon.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeters how they work for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.40613216,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 31 of 51, score 0.406"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 11,
+   "url": "https://xebia.com/blog/vpc-service-controls-step-by-step-guide",
+   "url_canonical": "https://xebia.com/blog/vpc-service-controls-step-by-step-guide",
+   "title": "VPC Service Controls - A Step By Step Guide | Xebia",
+   "snippet": "The above diagram displays a basic setup where there are two perimeters: `Production Service Perimeter` and `DTA Service Perimeter`. In both these perimters `Cloud Storage` is allowed, while the regular Cloud IAM permissions are still verified. It is not allowed to access the Cloud Storage API tied to the `Production project` from the `DTA project`.\n\n#### Perimeter bridge [...] This is where VPC Service Controls comes around the corner. VPC Service Controls is a service at Organizational level to control the access to the available Google APIs. It provides fine grained controls on who can acces which service and in which context. The implementation of VPC Service Controls is done by configuring the organizational level resource called a Service Perimeter. This perimeter draws an access boundry around the Google APIs for which access needs to be controlled. When [...] A regular perimeter draws a boundry around the GCP Projects or VPC networks that you will select. All resources within this regular perimeter are still subject to Cloud IAM, but access to and from outside the perimeter have added controls. An important factor is that a GCP project or VPC network can only be included in exactly 1 regular service perimeter!",
+   "domain": "xebia.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeters how they work for beginners",
+   "intent": "explained",
+   "resource_type": "text",
+   "published_at": "2025-01-24T00:00:00+00:00",
+   "word_count": 3291,
+   "rerank_score": 0.5715041,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "text",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "VPC Service Controls - A step by step guide",
+    "What Are VPC Service Controls?",
+    "Introduction",
+    "VPC Service Controls",
+    "VPC Service Controls building blocks",
+    "VPC Service Controls resources",
+    "Hierarchy",
+    "Manage policies",
+    "Create or update a policy",
+    "Enforced and dry run",
+    "Perimeter types",
+    "Regular perimeter",
+    "Perimeter bridge",
+    "Resource to protect",
+    "Restricted services",
+    "VPC Accesible services",
+    "All services",
+    "No services",
+    "All restricted services",
+    "Selected services",
+    "Access Levels",
+    "Access Context Manager",
+    "Ingress policy",
+    "Egress policy",
+    "Conclusion",
+    "Written by",
+    "Explore More Blogs"
+   ],
+   "excerpt": "Blog VPC Service Controls - A step by step guide What Are VPC Service Controls? VPC Service Controls is a Google Cloud security feature that helps prevent data exfiltration by creating service perimeters around sensitive cloud resources and APIs. It provides an additional layer of protection beyond IAM by controlling access based on network context, identity, and service boundaries, helping organizations secure data stored in services such as Cloud Storage and BigQuery. Introduction Having the ability to utilize resources on demand and gaining high speed connectivity across the globe, without the need to purchase and maintain all the physical resources, is one of the greatest benefits of a Cloud Service Provider (CSP). But how can we control our data assets, while there are suddenly so many possible egress points to consider? Take for example the ability to interact with various cloud services such as Cloud Storage, BigQuery, Cloud SQL, etc. And did you also consider that other services like YouTube, Drive and AdSense use the same APIs? When defining a cloud environment you will most likely configure a network (Virtual Private Cloud: VPC). One of the best practices when designing your cloud platform is to only use private IP addresses for the compute and data resources (listed under RFC-1918), that cannot be resolved from the public internet. For ingress access to your application, services like Cloud Load Balancer should be preferred and for egress to the public internet a service like Cloud NAT. This approach will, in many ways, protect"
+  },
+  {
+   "index": 12,
+   "url": "https://cloud.google.com/security/vpc-service-controls",
+   "url_canonical": "https://cloud.google.com/security/vpc-service-controls",
+   "title": "VPC Service Controls | Google Cloud",
+   "snippet": "Key features\n\nDefine granular perimeter controls once and apply them across more than a hundred Google Cloud services and projects\u2014without managing policy per resource. Security teams can create, update, and scale perimeters as the environment grows.\n\nUse access levels to grant or deny access based on user identity, IP range, or device posture\u2014including service accounts used by automated resources and AI agents. Policies apply whether access originates from inside a VPC or over the internet. [...] | Context-aware access | Grant or deny access to Google Cloud services based on attributes like IP address, user identity, and device posture. |\n| Perimeter security for managed Google Cloud services | Configure service perimeters to control communications between Compute Engine virtual machines and managed Google Cloud resources. Service perimeters allow free communication within the zone and block all service communication outside the perimeter. | [...] Create perimeters around resources like Cloud Storage, BigQuery, and Bigtable to control exactly how data moves between services, VPCs, and external networks. Prevents both accidental exposure and deliberate exfiltration.\n\nApply the same perimeter controls to Gemini Enterprise Agent Platform datasets, training jobs, and model endpoints. Ensure that sensitive training data in BigQuery or Cloud Storage can't be accessed by unauthorized services or exfiltrated through a compromised pipeline.",
+   "domain": "cloud.google.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeters how they work for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 751,
+   "rerank_score": 0.55565286,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.617; already 2 from cloud.google.com"
+   },
+   "reached": "judge",
+   "outline": [],
+   "excerpt": "Prevent data exfiltration by creating isolation perimeters around cloud services, AI resources, and the networks that connect them. Help protect AI workloads and training data from exfiltration by isolating cloud services and AI resources Ensure sensitive data can only be accessed from authorized networks, identities, and devices using access levels Use native MCP integration to govern autonomous agents within perimeters, even across clouds Control which Google Cloud services and APIs are accessible from a VPC network Benefits Mitigate data exfiltration risks across cloud and AI workloads Enforce perimeters around Google Cloud, storage, and AI resources to mitigate exfiltration from external attackers, compromised service accounts, or unauthorized automated processes. Keep data private inside the VPC Private communication between cloud and on-prem VPC networks. Cloud Storage, Bigtable, BigQuery, and AI resources stay private by default. Support data sovereignty and simplify compliance. Enforce granular data boundaries to meet strict regulatory and compliance requirements. VPC Service Controls provides the operational independence needed to run sensitive workloads securely. Key features Define granular perimeter controls once and apply them across more than a hundred Google Cloud services and projects\u2014without managing policy per resource. Security teams can create, update, and scale perimeters as the environment grows. Use access levels to grant or deny access based on user identity, IP range, or device posture\u2014including service accounts used by automated resources and AI agents. Policies apply whether access originates from inside a VPC or over the internet. Create perimeters around resources like Cloud Storage, BigQuery, and Bigtable to control"
+  },
+  {
+   "index": 13,
+   "url": "https://docs.cloud.google.com/vpc-service-controls/docs/overview",
+   "url_canonical": "https://docs.cloud.google.com/vpc-service-controls/docs/overview",
+   "title": "Overview of VPC Service Controls | Google Cloud Documentation",
+   "snippet": "A service perimeter creates a security boundary around Google Cloud resources. A service perimeter allows free communication within the perimeter but, by default, blocks communication to Google Cloud services across the perimeter.\n\nThe perimeter works specifically with Google Cloud managed services. The perimeter doesn't block access to any third-party APIs or services on the internet.\n\nYou can configure a perimeter to control the following types of communications: [...] - Clients within a perimeter that have private access to resources do not have access to unauthorized (potentially public) resources outside the perimeter.\n- Data cannot be copied to unauthorized resources outside the perimeter using service operations such as\n  \n  `gcloud storage cp` or `bq mk`.\n- Data exchange between clients and resources separated by perimeters is secured by using\n  \n  ingress and egress rules. [...] - Isolate Google Cloud resources and VPC networks into service perimeters\n- Extend perimeters to on-premises networks using authorized VPN or Cloud Interconnect landing zone VPC networks.\n- Control access to Google Cloud resources from the internet\n- Protect data exchange across perimeters and organizations by using ingress and egress rules\n- Allow context-aware access to resources based on client attributes by using ingress rules\n\n### Isolate Google Cloud resources into service perimeters",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeters how they work for beginners",
+   "intent": "explained",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.48264915,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 22 of 51, score 0.483"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 14,
+   "url": "https://www.youtube.com/watch?v=TD06WkY1zLs",
+   "url_canonical": "https://youtube.com/watch?v=TD06WkY1zLs",
+   "title": "Protect your resources with VPC Service Controls",
+   "snippet": "will allow access across perimeter boundaries, allowing services in the perimeter to be accessed from outside the perimeter and allowing resources within the perimeter to connect to services outside of it. One important security aspect that VPCSC helps with is reducing risks of data exfiltration. So how do these service controls help? VPCSC, by default, prevents any connectivity from outside the perimeter, thus immediately reducing the risk of data exposure or exfiltration. Any connectivity [...] VPCSC can help you further improve security, reduce risk of data exfiltration, and address compliance requirements. By simply creating a service perimeter around your projects and VPC networks, you prevent access to Google Cloud Services from outside the perimeter. You also restrict access from inside the service perimeter to services outside the perimeter. However, sometimes there may be business needs for connections to cross perimeter boundaries. Ingress and egress rules will allow access [...] Any connectivity attempts from threat actors outside the perimeter is immediately blocked. Users inside the perimeter cannot copy data to Google services outside the perimeter as well. By restricting access to only the people and services that need access to your customer data, you make sure only those with a business need even have a chance of seeing that data. By limiting the data that can go between your perimeter and external services, you reduce the potential to exfiltrate data. And with",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeters how they work for beginners",
+   "intent": "explained",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 15,
+   "url": "https://medium.com/google-cloud/google-cloud-vpc-service-controls-lessons-learned-670619c3d82c",
+   "url_canonical": "https://medium.com/google-cloud/google-cloud-vpc-service-controls-lessons-learned-670619c3d82c",
+   "title": "Google Cloud VPC-Service Controls: Lessons Learned",
+   "snippet": "The point is that, even if a VM belongs to the service project, it effectively uses the VPC network shared by the host project. For this reason if the host project and the service project are in different perimeters the VM will have access only to the protected services of the host project\u2019s perimeter (and can\u2019t access protected resources inside its own project).\n\nTo get around these limitations we can use one of the following approaches: [...] Once the perimeters get enforced the access to those protected resources will be blocked for API calls coming from outside of the perimeter (or even via Cloud Console). When this happens an Unique Identifier will be displayed to the user. This ID can be looked up in the logs or in BigQuery to see all of the details about the violation.\n\n### Include VPC-SC in the design of your infrastructure from the beginning [...] Before enforcing the VPC-SC perimeters you must be sure that your automation tools, wherever they are (e.g. on-prem, public SaaS or on GCP) will still have access to the resources inside the perimeters.\n\nIt is possible to configure exceptions (see access levels and ingress/egress policies) at perimeters level to allow inbound or outbound connections to a specific source IP range or to a specific identity (e.g. the automation service account).\n\n### Services not fully supported by VPC-SC",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeters how they work for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3705903,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 37 of 51, score 0.371"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 16,
+   "url": "https://codelabs.developers.google.com/codelabs/vpc-sc-beginnerlab-1",
+   "url_canonical": "https://codelabs.developers.google.com/codelabs/vpc-sc-beginnerlab-1",
+   "title": "VPC Service Controls Basic Tutorial I \u00a0|\u00a0 Google Codelabs",
+   "snippet": "When you create the perimeter, select the project to be enforced as ProjectZ.\n Select the perimeter type as \"Regular\".\n In the Specify services to restrict dialog, select the service to restrict as \"Compute Engine\".\n\nThe perimeter setup should look like this:\n\n \n\n## 4. Verify that the perimeter has been enforced [...] ## 3. Create a Perimeter\n\nIn this laboratory we are going to perform the following steps:\n\n1. In the Google Console, select your Organization and  Access VPC Service Controls. Please ensure you are at the organization level.\n\n1. Click \"Manage Policies\" to create a new access policy that is scoped to the \"Codelab\" folder.\n\n1. Create a New Perimeter in enforced mode. Let's name it \"SuperProtection\" for this tutorial. [...] 1. Access ProjectX and verify if you are able to access Compute Engine API by visiting VM Instances home page. You should be able to do so because projectX is not protected by the created VPC SC perimeter.\n2. Access ProjectZ and verify if you are able to access Compute Engine. You can see that the request has been prohibited by VPC Service Controls because the service perimeter SuperProtection protects the ProjectZ and Compute Engine API.\n \n\n## 5. Troubleshooting the denial",
+   "domain": "codelabs.developers.google.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeters how they work for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29361758,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 44 of 51, score 0.294"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 17,
+   "url": "https://gcpstudyhub.com/blog/separate-vpcs-vs-vpc-service-controls-for-the-pde-exam",
+   "url_canonical": "https://gcpstudyhub.com/blog/separate-vpcs-vs-vpc-service-controls-for-the-pde-exam",
+   "title": "Separate VPCs vs VPC Service Controls for the PDE Exam",
+   "snippet": "The two answers that look right are usually \"put each workload in a separate VPC\" and \"wrap the projects in a VPC Service Controls perimeter.\"",
+   "domain": "gcpstudyhub.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeters how they work for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3738078,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 36 of 51, score 0.374"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 18,
+   "url": "https://help.heap.io/hc/en-us/articles/43687850269329-Setting-up-BigQuery-with-VPC-service-controls",
+   "url_canonical": "https://help.heap.io/hc/en-us/articles/43687850269329-Setting-up-BigQuery-with-VPC-service-controls",
+   "title": "Setting up BigQuery with VPC service controls \u2013 Heap Help Center | Documentation & Support",
+   "snippet": "### Step 2: Configure a Perimeter Bridge\n\nSet up a VPC Service Controls perimeter bridge to connect your staging bucket to your BigQuery dataset. This bridge creates a secure pathway for data to move from the staging bucket into your protected BigQuery environment.\n\nTo learn more, see Google Cloud's article about sharing across perimeters with bridges.\n\nNote: Perimeter bridges can take up to 24 hours to become fully operational after creation.\n\n### Step 3: Contact Heap Support [...] 1. GCS Staging Bucket - A Google Cloud Storage bucket in your project that Heap can write to\n2. Perimeter Bridge - A VPC Service Controls configuration that allows data to flow from your staging bucket to your BigQuery dataset\n\n## Setup Instructions\n\n### Step 1: Create a Staging Bucket\n\nCreate a Google Cloud Storage bucket in your project that allows Heap to write data from outside your VPC perimeter. This bucket will temporarily store data files before they're loaded into BigQuery. [...] By default, Heap syncs data to BigQuery by staging files in our Google Cloud Storage bucket (`gs://heap-bigquery`) before loading them into your BigQuery dataset. However, VPC Service Controls prevent external resources from accessing your BigQuery environment. The solution is to use a staging bucket within your own Google Cloud project, connected via a VPC Service Controls perimeter bridge.\n\n## Requirements\n\nTo set up BigQuery sync with VPC Service Controls, you'll need to create:",
+   "domain": "help.heap.io",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeters how they work for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.14053692,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 50 of 51, score 0.141"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 19,
+   "url": "https://www.reddit.com/r/googlecloud/comments/vngho5/vpc_service_controls_experiences",
+   "url_canonical": "https://reddit.com/r/googlecloud/comments/vngho5/vpc_service_controls_experiences",
+   "title": "VPC Service Controls - Experiences? : r/googlecloud - Reddit",
+   "snippet": "E.g. you can't write to a bucket outside the perimeter from the VM where you download the data, or you can't write to Google drive or dropbox.",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeters how they work for beginners",
+   "intent": "explained",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.42978892,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 29 of 51, score 0.430"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 20,
+   "url": "https://dev.to/latchudevops/part-124-understanding-google-cloud-resource-hierarchy-made-simple-2nnj",
+   "url_canonical": "https://dev.to/latchudevops/part-124-understanding-google-cloud-resource-hierarchy-made-simple-2nnj",
+   "title": "Part-124: \ud83c\udf25\ufe0fUnderstanding Google Cloud Resource Hierarchy \u2014 Made Simple - DEV Community",
+   "snippet": "In GCP, everything starts with your Organization (like your company).  \nHere\u2019s the breakdown from top to bottom:\n\n\ud83c\udfe2 Organization\n\n- This is the root node for your company.\n- All resources (projects, folders, VMs, etc.) live under this organization.\n- Created automatically when your company uses Google Workspace or Cloud Identity.\n\n\ud83d\udcc2 Folders [...] \ud83d\udcc2 Folders\n\n- Think of folders like departments or business units (e.g., Department A, Department B, Shared Infra).\n- Folders can contain teams, products, or projects.\n- They help apply policies and IAM roles at a broader level \u2014 for example, \u201cGive all developers in Team A access to Dev projects.\u201d\n\n\ud83e\uddf1 Projects\n\nThe main container for all resources (VMs, Cloud Storage, Databases, etc.).\n\nEach project has:\n\n- A unique Project ID\n- Billing association\n- IAM policies [...] IAM (Identity and Access Management) policies flow downward \u2014 meaning if someone has access at the Organization level, they can access everything below (unless restricted).\n\n## \ud83e\ude84 Example \u2014 A Real-World Analogy\n\nImagine your company is \u201cTechCorp\u201d:\n\n- Organization: TechCorp (root)\n- Folders:\n\n<!--THE END-->\n\n1. Dept A (Engineering)\n2. Dept B (Marketing)\n\n<!--THE END-->\n\n- Projects under Dept A:\n\n<!--THE END-->\n\n1. Development Project\n2. QA Project\n3. Production Project\n\n<!--THE END-->",
+   "domain": "dev.to",
+   "source": "web_search",
+   "query": "Google Cloud resource hierarchy organization policies quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.52393246,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 18 of 51, score 0.524"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 21,
+   "url": "https://www.youtube.com/watch?v=WHkBXgfAGsQ",
+   "url_canonical": "https://youtube.com/watch?v=WHkBXgfAGsQ",
+   "title": "The Ultimate GCP 101 Tutorial: Google Cloud Resource Hierarchy",
+   "snippet": "parent resource. If you set a policy at the organization level, it is inherited by all its child folder and project resources, and if you set a policy at the project level, it is inherited by all its child resources. The effective policy for a resource is the union of the policy set on the resource and the policy inherited from its ancestors. This inheritance is transitive. In other words, resources inherit policies from the project, which inherit policies from the organization resource. [...] projects, other folders, or a combination of both. To use folders, you must have an Organization node. Folders and projects are all mapped under the Organization node. All service-level resources are parented by projects, the base-level organizing entity in Google Cloud. Projects are required to use service-level resources such as Compute Engine virtual machines, Pub/Sub topics, Cloud Storage buckets, and so on. You can use projects to represent logical projects, teams, environments, or other [...] identity of your organization and establishes your company's identity with Google services, including Google Cloud. An Organization is the root node of the Google Cloud hierarchy of resources. All Google Cloud resources that belong to an Organization are grouped under the Organization node, allowing you to define settings, permissions, and policies for all projects, folders, resources, and Cloud Billing accounts it parents. Folders are a grouping mechanism and can contain projects, other",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "Google Cloud resource hierarchy organization policies quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 22,
+   "url": "https://docs.cloud.google.com/organization-policy/overview",
+   "url_canonical": "https://docs.cloud.google.com/organization-policy/overview",
+   "title": "Organization Policy overview \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "## Inheritance\n\nWhen an organization policy is set on a resource, all descendants of that resource inherit the organization policy by default. If you set an organization policy on the organization resource, then the configuration of restrictions defined by that policy will be passed down through all descendant folders, projects, and service resources. [...] `is:` - applies a comparison against the exact value. This is the same behavior as not having a prefix, and is required when the value includes a colon.\n `under:` - applies a comparison to the value and all of its child values. If a resource is allowed or denied with this prefix, its child resources are also allowed or denied. The value provided must be the ID of an organization, folder, or project resource. [...] You can set an organization policy on a descendant resource that either overwrites the inheritance or inherits the organization policy of the parent resource. Organization policies that enforce legacy managed constraints are merged based on the rules of hierarchy evaluation. This system provides precise control for how your organization policies apply throughout your organization and where you want exceptions made.\n\nTo learn more, see Hierarchy evaluation.\n\n## Violations",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "Google Cloud resource hierarchy organization policies quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.29542854,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 43 of 51, score 0.295"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 23,
+   "url": "https://blog.stackademic.com/the-ultimate-guide-to-understanding-gcp-resource-hierarchy-b43c49b296a1",
+   "url_canonical": "https://blog.stackademic.com/the-ultimate-guide-to-understanding-gcp-resource-hierarchy-b43c49b296a1",
+   "title": "The Ultimate Guide to Understanding GCP Resource Hierarchy",
+   "snippet": "Organization: Affects all folders, projects, and resources in the organization\n   Folder: Affects all sub-folders, projects, and resources in the folder\n   Project: Affects all resources within the project\n   Resource: Affects only the specific resource\n\nPermissions are inherited down the tree, creating an additive model where a principal\u2019s effective permissions are the union of all permissions granted at all levels above the resource.\n\nImage 6 [...] Organization: The top-level node representing your company. This is the root of your GCP resource tree, similar to a domain in Google Workspace. All other resources branch out from here, and organization-wide policies can be applied at this level. [...] IAM Roles:\n\n### Org level\n\n   CTO and Head of Security have Organization Admin\n   Security team has Security Reviewer roles\n   Billing team has Billing Admin roles\n\n### Folder level\n\n   Engineering VP has Owner on Engineering folder\n   Data Science Director has Owner on Data Science folder\n   Finance Director has Owner on Finance & Operations folder\n\n### Project level",
+   "domain": "blog.stackademic.com",
+   "source": "web_search",
+   "query": "Google Cloud resource hierarchy organization policies quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5372119,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 17 of 51, score 0.537"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 24,
+   "url": "https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy",
+   "url_canonical": "https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy",
+   "title": "About resource hierarchy \u00a0|\u00a0 Resource Manager \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "The organization acts as the parent to all folder and project resources.\n Access control policies (such as Identity and Access Management (IAM) roles) and organization policies applied at this level are inherited by every resource in the organization.\n While not strictly required for all Google Cloud users, an organization resource is necessary to use specific Resource Manager features.\n\n### Association with Google Workspace or Cloud Identity accounts [...] The initial allow policy for a new organization resource grants the Project Creator and Billing Account Creator roles to the entire Google Workspace domain. This means users can continue creating project resources and billing accounts as they did before the organization resource existed. No other resources are created when an organization resource is created. Allow, deny, and organization policies are inherited through the hierarchy, and the effective policy for each resource in the hierarchy [...] Inheritance: It provides attachment points for access control and organization policies, which flow down the hierarchy. You can grant roles at a high level (like the organization or a folder). These roles are inherited by all child resources, reducing the need to manually configure permissions for every individual project.",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "Google Cloud resource hierarchy organization policies quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": "2026-11-10T00:00:00+00:00",
+   "word_count": 1639,
+   "rerank_score": 0.5818027,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "How the resource hierarchy works",
+    "The organization resource",
+    "Association with Google Workspace or Cloud Identity accounts",
+    "Benefits of the organization resource",
+    "The folder resource",
+    "The project resource",
+    "What's next"
+   ],
+   "excerpt": "The Google Cloud resource hierarchy lets you organize your cloud resources into a parent-child structure of organizations, folders, and projects. Structuring your resources this way helps you centralize asset ownership and apply inherited access control and organization policies across your environment. How the resource hierarchy works All resources except for the highest resource in a hierarchy have exactly one parent. The hierarchy consists of the organization (root) at the top, followed by folders (optional) for grouping, and then projects, which contain the actual service resources like Compute Engine virtual machines and storage buckets. Using a structured hierarchy offers the following advantages: - Ownership: It binds the lifecycle of a resource to its immediate parent. Projects belong to the organization, not the individual employee who created them. If an employee leaves, the project remains active and secure. - Inheritance: It provides attachment points for access control and organization policies, which flow down the hierarchy. You can grant roles at a high level (like the organization or a folder). These roles are inherited by all child resources, reducing the need to manually configure permissions for every individual project. The following diagram illustrates the Google Cloud resource hierarchy. The organization resource The organization resource represents an entity (such as a company) and serves as the root node of the Google Cloud resource hierarchy. It provides the following key functions: - The organization acts as the parent to all folder and project resources. - Access control policies (such as Identity and Access Management (IAM)"
+  },
+  {
+   "index": 25,
+   "url": "https://notes.kodekloud.com/docs/Google-Cloud-Professional-Data-Engineer-Certification/GCP-Core-Fundamentals-Understanding/GCP-Resource-Hierarchy/page",
+   "url_canonical": "https://notes.kodekloud.com/docs/Google-Cloud-Professional-Data-Engineer-Certification/GCP-Core-Fundamentals-Understanding/GCP-Resource-Hierarchy/page",
+   "title": "GCP Resource Hierarchy - KodeKloud",
+   "snippet": "1. Organization node\n   \n   - The organization node is the root for your company inside Google Cloud. It typically represents your domain (for example, `kodekloud.com`) and requires Cloud Identity or Google Workspace to be established.\n   - Policies and IAM bindings applied at the organization level affect every child below it\u2014folders, projects, and resources\u2014making it the highest point for central enforcement. [...] - Permissions and organization policies flow downward: a policy set at the organization node applies to folders, projects, and all resources beneath it.\n- You can add more specific IAM bindings or policies at lower levels (folders, projects, or individual resources). The effective permissions for an identity are the union of all applicable bindings across the hierarchy. [...] 3. Folders\n   \n   - Folders are optional grouping containers that help you structure projects and subfolders. Use folders to represent departments, environments (e.g., dev, staging, prod), or business units.\n   - They simplify applying consistent IAM and organization policies across many projects without configuring each project individually.\n4. Projects\n   \n   - Projects are the primary boundary for resources, billing, APIs, and IAM. Every Google Cloud resource belongs to a project.",
+   "domain": "notes.kodekloud.com",
+   "source": "web_search",
+   "query": "Google Cloud resource hierarchy organization policies quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.52334785,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 19 of 51, score 0.523"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 26,
+   "url": "https://medium.com/google-cloud/list-organization-policies-with-gcloud-a-quick-and-easy-guide-edcedafe9806",
+   "url_canonical": "https://medium.com/google-cloud/list-organization-policies-with-gcloud-a-quick-and-easy-guide-edcedafe9806",
+   "title": "Medium",
+   "snippet": "# List Organization Policies with gcloud: A Quick and Easy Guide\n\nThe Organization Policy Service gives you centralized and programmatic control over your organization\u2019s cloud resources.\n\nBenefits\n\n- Centralize control to configure restrictions on how your organization\u2019s resources can be used.\n- Define and establish guardrails for your development teams to stay within compliance boundaries.\n- Help project owners and their teams move quickly without worry of breaking compliance.\n\nUse Cases [...] Inheritance\n\n- When an organization policy is set on a resource hierarchy node, all descendants of that node inherit the organization policy by default.\n- A user with the Organization Policy Administrator role can set descendant resource hierarchy nodes with another organization policy that either overwrites the inheritance, or merges them based on the rules of hierarchy evaluation.\n\ngcloud commands [...] gcloud commands\n\nExport organization ID to a variable like ORG\\_ID that will be used in gcloud commands below to get details on organization policies\n\n`export ORG_ID=$(gcloud organizations list --format 'value(ID)')`\n\n> List of org policies set at org level\n\n`gcloud resource-manager org-policies list --organization $ORG_ID`\n\n> List all available constraints in addition to set Organization Policies associated with organization",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "Google Cloud resource hierarchy organization policies quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.31466144,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 41 of 51, score 0.315"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 27,
+   "url": "https://cloud.google.com/blog/products/gcp/centrally-manage-all-your-google-cloud-resources-with-cloud-resource-manager",
+   "url_canonical": "https://cloud.google.com/blog/products/gcp/centrally-manage-all-your-google-cloud-resources-with-cloud-resource-manager",
+   "title": "Centrally manage all your Google Cloud resources with Cloud Resource Manager | Google Cloud Blog",
+   "snippet": "All new GCP projects and billing accounts will belong to the Cloud Resource Manager Organization resource by default, and it\u2019s easy to migrate existing GCP Projects there too. Existing projects that have not migrated under the Organization resource are visible under the \u201cNo Organization\u201d hierarchy.\n\n### How to manage your Cloud Resource Manager Organization resource with gcloud\n\nThe following script summarizes the steps to start using the Cloud Resource Manager Organization resource. [...] - Tie ownership of GCP projects to your company, so they remain available when a user leaves the organization.\n- Allow GCP admins to define IAM policies that apply horizontally across the entire organization.\n- Provide central visibility and control over billing for effective cost allocation and reporting.\n- Enable new policies and features for improved security.\n\nThe diagram below illustrates the GCP resource hierarchy and its link with the G Suite account. [...] ### Understanding the Cloud Resource Manager Organization resource\n\nThe Cloud Resource Manager Organization resource is the root of the GCP resource hierarchy and is a critical component for all enterprise use cases, from social media to financial services, from gaming to e-commerce, to name a few. Here are a few benefits offered by the Organization resource:",
+   "domain": "cloud.google.com",
+   "source": "web_search",
+   "query": "Google Cloud resource hierarchy organization policies quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.32633632,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 40 of 51, score 0.326"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 28,
+   "url": "https://quizlet.com/study-guides/google-cloud-projects-iam-and-billing-key-concepts-for-exam-51d8ce47-35a9-4984-be59-dad3fa53bfd8",
+   "url_canonical": "https://quizlet.com/study-guides/google-cloud-projects-iam-and-billing-key-concepts-for-exam-51d8ce47-35a9-4984-be59-dad3fa53bfd8",
+   "title": "Google Cloud Projects, IAM, and Billing: Key Concepts for Exam ...",
+   "snippet": "Google Cloud organizes resources into a hierarchy to manage access and billing efficiently. The resource hierarchy consists of organizations, folders, and",
+   "domain": "quizlet.com",
+   "source": "web_search",
+   "query": "Google Cloud resource hierarchy organization policies quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4574039,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 26 of 51, score 0.457"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 29,
+   "url": "https://cloudfoundation.org/maturity-model/tenant-management/resource-hierarchy.html",
+   "url_canonical": "https://cloudfoundation.org/maturity-model/tenant-management/resource-hierarchy.html",
+   "title": "Resource Hierarchy | Cloud Foundation Community",
+   "snippet": "The following list is a quick reference to the different resource hierarchies in cloud platforms. The list uses bold font to denote the tenant",
+   "domain": "cloudfoundation.org",
+   "source": "web_search",
+   "query": "Google Cloud resource hierarchy organization policies quick reference for beginners",
+   "intent": "cheatsheet",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2572544,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 46 of 51, score 0.257"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 30,
+   "url": "https://forestall.io/identity-glossary/basic-roles-vs-predefined-roles-vs-custom-roles",
+   "url_canonical": "https://forestall.io/identity-glossary/basic-roles-vs-predefined-roles-vs-custom-roles",
+   "title": "Basic vs Predefined vs Custom Roles in Google Cloud IAM | Forestall",
+   "snippet": "## Common Mistakes\n\n- Owner / Editor at Org level \u2014 full or near-full reach across the org.\n- Custom role bloat \u2014 too many permissions, becomes Editor-like.\n- Predefined role chosen by name without checking permissions.\n- Custom roles defined ad-hoc in console without version control.\n- Stale custom roles never reviewed.\n- Mixing custom and predefined for same use case \u2014 fragmented policy.\n\n## Real-World Examples\n\n### 1. Editor Cleanup [...] ## Decision Guide\n\n1. Does a predefined role fit? Use it.\n2. Is the predefined role too broad? Define a custom role with the needed permissions.\n3. Tempted to use Editor for convenience? Stop. Pick the smallest predefined role; iterate based on observed usage.\n4. Tempted to use Owner? Almost never the right answer outside emergency / break-glass.\n\n## Common Mistakes [...] ### Considerations\n\n- You own the maintenance \u2014 when GCP adds new permissions or refactors, you must update.\n- Custom roles can suffer from permission creep like basic roles if not reviewed.\n- Org-scoped custom roles usable in any project; project-scoped only in that project.\n- Quota: 300 custom roles per org / project.\n\n### Custom Role Lifecycle\n\n- Define in Git (Terraform / yaml).\n- Peer review changes.\n- Quarterly review for permission creep.\n- Document purpose and intended principals.",
+   "domain": "forestall.io",
+   "source": "web_search",
+   "query": "IAM roles custom roles common mistakes Cloud for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.47694567,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 23 of 51, score 0.477"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 31,
+   "url": "https://prwatech.in/blog/google-cloud-platform/iam-roles",
+   "url_canonical": "https://prwatech.in/blog/google-cloud-platform/iam-roles",
+   "title": "IAM Roles Explained: Basic, Predefined and Custom - Prwatech",
+   "snippet": "Common Mistakes to Avoid. Reaching for a custom role before checking whether a predefined one already covers the need. Predefined roles update automatically",
+   "domain": "prwatech.in",
+   "source": "web_search",
+   "query": "IAM roles custom roles common mistakes Cloud for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.38859537,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 33 of 51, score 0.389"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 32,
+   "url": "https://docs.cloud.google.com/iam/docs/creating-custom-roles",
+   "url_canonical": "https://docs.cloud.google.com/iam/docs/creating-custom-roles",
+   "title": "Create and manage custom roles \u00a0|\u00a0 Identity and Access Management (IAM) \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "### Console\n\nSome predefined roles contain deprecated permissions or permissions that are otherwise not permitted in custom roles. If you try to create a custom role based on one of these predefined roles, the custom role will omit the deprecated and restricted permissions.\n\nTo create a new custom role from scratch, do the following:\n\n1. In the Google Cloud console, go to the Roles page. [...] Some permissions might not be visible to you or usable in a custom role, even if they are supported in custom roles. For example, a permission might not be available for use in custom roles if you have not enabled the API for the service.\n\nTo learn more about the permissions that you can add to custom roles, see Supported permissions.\n\n### gcloud\n\n1. In the Google Cloud console, activate Cloud Shell.\n\n   Activate Cloud Shell [...] Before you create a custom role, you might want to get the metadata for both predefined and custom roles. Role metadata includes the role ID and permissions contained in the role. You can view the metadata using the Google Cloud console or the IAM API.\n\nTo view the role metadata, use one of the methods below:\n\n### Console\n\n1. In the Google Cloud console go to the Roles page.",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "IAM roles custom roles common mistakes Cloud for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.3109459,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 42 of 51, score 0.311"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 33,
+   "url": "https://www.skills.google/focuses/1035?parent=catalog",
+   "url_canonical": "https://skills.google/focuses/1035?parent=catalog",
+   "title": "IAM Custom Roles | Google Skills",
+   "snippet": "Custom roles can only be used to grant permissions in policies for the same project or organization that owns the roles or resources under them. You cannot grant custom roles from one project or organization on a resource owned by a different project or organization.\n\n### Required permissions and roles\n\nTo create a custom role, a caller must have the `iam.roles.create` permission. [...] Custom roles are user-defined, and allow you to bundle one or more supported permissions to meet your specific needs. Custom roles are not maintained by Google; when new permissions, features, or services are added to Google Cloud, your custom roles will not be updated automatically. You create a custom role by combining one or more of the available Cloud IAM permissions. Permissions allow users to perform specific actions on Google Cloud resources.\n\n### What you'll learn [...] Note: You can create a custom role at the organization level and at the project level. However, you cannot create custom roles at the folder level. \n\nYou create a custom role by combining one or more of the available Cloud IAM permissions. Permissions allow users to perform specific actions on Google Cloud resources.\n\nIn the Cloud IAM world, permissions are represented in the form:\n\n ..",
+   "domain": "skills.google",
+   "source": "web_search",
+   "query": "IAM roles custom roles common mistakes Cloud for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.46380913,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 24 of 51, score 0.464"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 34,
+   "url": "https://www.youtube.com/watch?v=DrBKWS7jfuk",
+   "url_canonical": "https://youtube.com/watch?v=DrBKWS7jfuk",
+   "title": "GCP IAM Roles | Basic, Predefined, Custom | Role Inheritance | Part 4",
+   "snippet": "want to give very selected permissions somewhere right to some of your users in such cases you can go ahead and create custom IM roles but remember it will be your responsibility to update them regularly right you need to update them regularly so keep a check in your calendar for the same and the last one which I would like to say here is that roles get inherited from top to bottom right so you need to be really careful that at which level in your hierarchy you are going ahead and granting a [...] be an ideal thing right hence it is okay to get started with this but you should not be using the basic IM rules in a production scenario so what should you use you should go with predefined IM roles yes so what are predefined IM roles these are you know certain IM roles which are created by Google already for you and they give granular access to a specific Google Cloud resources for example you will see that there is a predefined im role which it just allows you to go ahead and do activities [...] the requirement and that's where custom IM roles come into picture let's try and understand these customer amp roles are created and maintained by the customer so which means if I am the customer I am using Google Cloud I'll go ahead and create a custom IM role you can choose specific permissions you can go to the fine grained level of choosing each and every permission as you want you know based on your requirement you can go ahead and select each and every permission while you are creating a",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "IAM roles custom roles common mistakes Cloud for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 35,
+   "url": "https://builder.aws.com/content/3KVfgothb0ySbUEda5JROUsiyeG/aws-iam-explained-a-beginners-guide-to-cloud-security-and-access-management",
+   "url_canonical": "https://builder.aws.com/content/3KVfgothb0ySbUEda5JROUsiyeG/aws-iam-explained-a-beginners-guide-to-cloud-security-and-access-management",
+   "title": "A Beginner's Guide to Cloud Security and Access Management",
+   "snippet": "Common IAM Mistakes to Avoid Beginners and experienced developers alike can make configuration mistakes. Some common examples include: Granting",
+   "domain": "builder.aws.com",
+   "source": "web_search",
+   "query": "IAM roles custom roles common mistakes Cloud for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.37765598,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 35 of 51, score 0.378"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 36,
+   "url": "https://www.reddit.com/r/googlecloud/comments/ozsqoi/how_can_i_wrap_my_head_around_iam",
+   "url_canonical": "https://reddit.com/r/googlecloud/comments/ozsqoi/how_can_i_wrap_my_head_around_iam",
+   "title": "How can I wrap my head around IAM? : r/googlecloud - Reddit",
+   "snippet": "Check if there's a predefined role that covers that without adding excessing permissions (always try to follow the principle of least privilege).",
+   "domain": "reddit.com",
+   "source": "web_search",
+   "query": "IAM roles custom roles common mistakes Cloud for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4023222,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 32 of 51, score 0.402"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 37,
+   "url": "https://medium.com/@zacyap/granting-access-in-gcp-using-iam-roles-effectively-2ec00fd6129a",
+   "url_canonical": "https://medium.com/@zacyap/granting-access-in-gcp-using-iam-roles-effectively-2ec00fd6129a",
+   "title": "Granting Access In GCP: Using IAM Roles Effectively | by Zac Yap ...",
+   "snippet": "Learn to navigate GCP access with IAM roles. Optimize security and efficiency through best practices, while avoiding common pitfalls in cloud operations.",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "IAM roles custom roles common mistakes Cloud for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.568632,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "http_error",
+    "detail": "HTTP 403"
+   },
+   "reached": "rerank",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 38,
+   "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+   "url_canonical": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+   "title": "Security best practices in IAM - AWS Identity and Access Management",
+   "snippet": "You can use account access manager \u2014 an IAM feature that lets you assign existing IAM roles across your organization's accounts to IAM Identity Center users and groups. Account access manager gives you access to the full IAM role feature set, including custom trust policies, role tags for ABAC, and configurable role paths. You can use it alongside permission sets or on its own.\n\nFor more information about roles, see Roles terms and concepts. [...] To get started granting permissions to your users and workloads, use the AWS managed policies that grant permissions for many common use cases. They are available in your AWS account. Keep in mind that AWS managed policies might not grant least-privilege permissions for your specific use cases because they are available for use by all AWS customers. As a result, we recommend that you reduce permissions further by defining customer managed policies that are specific to your use cases. For more [...] However, SCPs and RCPs alone are insufficient to grant permissions to principals and resources in your organization. No permissions are granted by SCPs and RCPs. To grant permissions, you must attach identity-based or resource-based policies to IAM users, IAM roles, or the resources in your accounts. For more information, see SRA building blocks \u2014 AWS Organizations, accounts, and guardrails.\n\n## Use permissions boundaries to delegate permissions management within an account",
+   "domain": "docs.aws.amazon.com",
+   "source": "web_search",
+   "query": "IAM roles custom roles common mistakes Cloud for beginners",
+   "intent": "common_mistakes",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.15637554,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 49 of 51, score 0.156"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 39,
+   "url": "https://stackgen.com/platform/custom-iam",
+   "url_canonical": "https://stackgen.com/platform/custom-iam",
+   "title": "Centralize and Manage Custom IAM Roles - StackGen",
+   "snippet": "Effortlessly define, import, and enforce custom IAM roles across AWS, Azure, and GCP with StackGen. Streamline access control, governance, and compliance",
+   "domain": "stackgen.com",
+   "source": "web_search",
+   "query": "IAM roles custom roles common mistakes Cloud for beginners",
+   "intent": "common_mistakes",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.2508352,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 47 of 51, score 0.251"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 40,
+   "url": "https://www.devopsschool.com/tutorials/google-cloud-vpc-service-controls-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-networking",
+   "url_canonical": "https://devopsschool.com/tutorials/google-cloud-vpc-service-controls-tutorial-architecture-pricing-use-cases-and-hands-on-guide-for-networking",
+   "title": "Google Cloud VPC Service Controls Tutorial: Architecture, Pricing, Use Cases, and Hands-On Guide for Networking \u2013 Tutorials",
+   "snippet": "### Lab Overview\n\nYou will: 1. Create (or select) two projects: one protected, one outside. 2. Create a Cloud Storage bucket and upload a test object in the protected project. 3. Create an Access Context Manager access policy (if your org doesn\u2019t already have one). 4. Create a service perimeter around the protected project and restrict the Cloud Storage API. 5. Test access from inside vs outside the perimeter. 6. Review logs and clean up. [...] Expected outcome: A perimeter exists around the protected project and includes Cloud Storage as a restricted service, but enforcement is not yet active.\n\nYou can create perimeters via the Google Cloud Console or the CLI. The Console path is usually the least error-prone for first-time users.\n\n#### Option A (recommended for beginners): Create perimeter in the Console\n\n1\\) Go to Security \u2192 VPC Service Controls  \n\n2\\) Select your organization and the correct access policy. [...] - Build a 3-project setup: `prod-data`, `prod-app`, `sandbox`, then:\n- Add a perimeter for prod\n- Add a controlled ingress rule for CI/CD\n- Add logging and alerts for violations\n- Create a \u201ctrusted admin access level\u201d and validate that admins can access data only from approved context.\n- Implement perimeters as code (Terraform) and run a safe rollout using dry-run and staged enforcement.\n\n## 22. Glossary",
+   "domain": "devopsschool.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeter hands-on lab setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.44116792,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 28 of 51, score 0.441"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 41,
+   "url": "https://learn.secbyte.org/tools/google-cloud-vpc-service-controls",
+   "url_canonical": "https://learn.secbyte.org/tools/google-cloud-vpc-service-controls",
+   "title": "Google Cloud VPC Service Controls - SecByte | IT Certification ...",
+   "snippet": "Create a dry-run perimeter around a test project and add only the services required for the lab. ... beginners ... VPC Service Controls in a hands-on lab? Practise",
+   "domain": "learn.secbyte.org",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeter hands-on lab setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4921643,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 21 of 51, score 0.492"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 42,
+   "url": "https://docs.cloud.google.com/vpc-service-controls/docs/create-service-perimeters",
+   "url_canonical": "https://docs.cloud.google.com/vpc-service-controls/docs/create-service-perimeters",
+   "title": "Create a service perimeter | VPC Service Controls | Google Cloud Documentation",
+   "snippet": "- Learn how to configure Private Service Connect endpoints in service perimeters.\n- Learn how to test the impact of a service perimeter using the dry run mode.\n- Learn how to manage existing service perimeters.\n- Learn how to troubleshoot common VPC Service Controls issues.\n- Complete this codelab to learn how to protect projects and their services using VPC Service Controls.\n- Learn how to set up and view the violation dashboard. [...] This page describes how to create a service perimeter.\n\n## Before you begin\n\n- Read about\n  \n  configuring service perimeters.\n- Read about\n  \n  management of VPC networks in service perimeters.\n- Read about\n  \n  granting access to VPC Service Controls.\n- If you want to configure external access to your protected services when you create your perimeter,\n  \n  create one or more access levels before you create the perimeter.\n\n## Create a service perimeter [...] Description field, enter a description for the perimeter.\n08. For\n    \n    Perimeter type, select Regular.\n09. For\n    \n    Enforcement mode, select a perimeter enforcement mode. The available options are Dry run and Enforced.\n10. Click\n    \n    Continue.\n11. To add projects or VPC networks that you want to secure within the perimeter, do the following:\n    \n    1. To add projects to the perimeter, click\n       \n       Add projects.\n       \n       1. In the",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeter hands-on lab setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.49494705,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 20 of 51, score 0.495"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 43,
+   "url": "https://www.youtube.com/watch?v=5lcrA3sANHk",
+   "url_canonical": "https://youtube.com/watch?v=5lcrA3sANHk",
+   "title": "How to secure your cloud with VPC Service Controls",
+   "snippet": "[2:48] That works as expected. Now, I'll turn on BBC Service Controls.\n[2:57] First, I'll edit the perimeter and include Playground 1.\n[3:00] I'm entering here. The Cloud Storage should be restricted by the perimeter.\n[3:10] Then, I'll save the perimeter.\n[3:12] MARTIN OMANDER: So now you've put up a wall around the project, Playground 1, so that Cloud Storage buckets can only be read from within that project. [...] [6:04] It gets a 404 error when it tries to access the Cloud Run service. MARTIN OMANDER: That makes sense.\n[6:09] Now, how would you set it up so that the second project can access the Cloud Run service in the first project?\n[6:15] NATALIA STRELKOVA: Now I create a perimeter and include both of the projects in it.\n[6:20] We can test the access from the internet, the projects that [INAUDIBLE] Cloud Run, and the other project. [...] [2:19] Then I will turn on AC Service Controls, which lets me create perimeters around my resources that protect them.\n[2:25] After that, I won't be able to read the image in Playground 1 from Playground 2, even though I still have the IAM rights.\n[2:34] MARTIN OMANDER: Got it.\n[2:34] NATALIA STRELKOVA: So here is the storage bucket in Playground 1. I'm copying the URL for the object in the bucket.\n[2:43] Then, I'm reading it with gsutil_ls from Playground 2.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeter hands-on lab setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 44,
+   "url": "https://codelabs.developers.google.com/codelabs/vpc-sc-beginnerlab-2",
+   "url_canonical": "https://codelabs.developers.google.com/codelabs/vpc-sc-beginnerlab-2",
+   "title": "VPC Service Controls Basic Tutorial II - Troubleshooting Egress Violation | Google Codelabs",
+   "snippet": "1. In the Google Console, select your Organization; Access VPC Service Controls. Ensure that you're at the Org scope.\n2. Open Cloud Shell and update the Dry Run perimeter \"SuperProtection\" created in the previous lab:\n\n```\ngcloud access-context-manager perimeters dry-run update SuperProtection --policy=POLICY --add-restricted-services=storage.googleapis.com \n```\n\n1. Verify that the Cloud Storage API has been updated by describing the perimeter [...] The goals of this tutorial are:\n\n- Understand the basics of VPC Service Controls\n- Update a service perimeter and test it using Dry-run mode\n- Protect two services with VPC Service Controls\n- Troubleshoot a VPC Service Controls egress violation while listing an object from Cloud Storage\n\n## 2. Setup and requirements\n\nFor this tutorial, we need the following pre-requirements: [...] In the previous codelab, we created a perimeter and protected Compute Engine API. In this codelab, we will edit our dry run mode perimeter and add Cloud Storage. This will help us to determine the impact of perimeter protection by showing us the VPC Service Controls violations in the audit logs, but the resources will remain accessible until we enforce the perimeter.",
+   "domain": "codelabs.developers.google.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeter hands-on lab setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.21980645,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 48 of 51, score 0.220"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 45,
+   "url": "https://medium.com/@meivin_tech/what-is-vpc-service-controls-and-why-should-you-care-article-1-3-813dde56b8df",
+   "url_canonical": "https://medium.com/@meivin_tech/what-is-vpc-service-controls-and-why-should-you-care-article-1-3-813dde56b8df",
+   "title": "Medium",
+   "snippet": "List of supported services, see: \n\nIn other words, the concept is to create a Perimeter where nothing enters or exists without your explicit permission.\n\nVPC-SC helps you in multiple ways:\n\n\ud83d\udd12 \ufe0fReducing data exfiltration risks\n\n- Help you minimize unauthorized data exfiltration.\n- Let you control the movement of your data.\n\n\u2b55 Create a service perimeter\n\n- Protect resources (project, VPC) and data within specified services\n\n\ud83d\udccf \ufe0fDefine controls [...] - Isolates Google Cloud resources into a service perimeter (we will discuss this in more detail).\n- Extend perimeter to on-premises network through landing zone VPC network\n- Controls Access to the perimeter from the internet\n- Manage flow by using ingress and egress rules.\n\nOnce you create a perimeter, by default, if you\u2019re not authorized (IP source or Identity source), you are not allowed to access the perimeter.\n\nThe second thing is that by default, nothing can go outside of the perimeter. [...] A service perimeter is composed of multiple elements:\n\nResources:\n\n- Contains the resource projects and VPC\n\n\u26a0\ufe0f\ufe0f Note: Resources can be part of one and only one Perimeter at a time. Take this in consideration when designing your perimeter.\n\nServices:\n\n- Contains Google Cloud Services supported by VPC-SC\n\nVPC Accessible Services:\n\n- Specify the behavior of services that are accessible using Private Google Access.\n\nAccess Level:",
+   "domain": "medium.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeter hands-on lab setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.4186262,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 30 of 51, score 0.419"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 46,
+   "url": "https://cloud.google.com/security/vpc-service-controls",
+   "url_canonical": "https://cloud.google.com/security/vpc-service-controls",
+   "title": "VPC Service Controls | Google Cloud",
+   "snippet": "Key features\n\nDefine granular perimeter controls once and apply them across more than a hundred Google Cloud services and projects\u2014without managing policy per resource. Security teams can create, update, and scale perimeters as the environment grows.\n\nUse access levels to grant or deny access based on user identity, IP range, or device posture\u2014including service accounts used by automated resources and AI agents. Policies apply whether access originates from inside a VPC or over the internet. [...] | Context-aware access | Grant or deny access to Google Cloud services based on attributes like IP address, user identity, and device posture. |\n| Perimeter security for managed Google Cloud services | Configure service perimeters to control communications between Compute Engine virtual machines and managed Google Cloud resources. Service perimeters allow free communication within the zone and block all service communication outside the perimeter. | [...] | Support for hybrid environments | Configure private communication to cloud resources from VPC networks spanning cloud and on-premises deployments using Private Google Access. Easily extend your perimeter into private, on-premises address spaces using private IP access levels to apply granular subnetwork controls. |\n| Secure communication | Control which resources can communicate across or outside service perimeters, preventing unauthorized data movement between services. |",
+   "domain": "cloud.google.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeter hands-on lab setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://cloud.google.com/security/vpc-service-controls (query 'VPC Service Controls perimeters how they work for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 47,
+   "url": "https://docs.cloud.google.com/vpc-service-controls/docs/overview",
+   "url_canonical": "https://docs.cloud.google.com/vpc-service-controls/docs/overview",
+   "title": "Overview of VPC Service Controls | Google Cloud Documentation",
+   "snippet": "A service perimeter creates a security boundary around Google Cloud resources. A service perimeter allows free communication within the perimeter but, by default, blocks communication to Google Cloud services across the perimeter.\n\nThe perimeter works specifically with Google Cloud managed services. The perimeter doesn't block access to any third-party APIs or services on the internet.\n\nYou can configure a perimeter to control the following types of communications: [...] To use the Google Cloud console to access resources within a perimeter, you must configure an access level that allows access from one or more IPv4 and IPv6 ranges, or to specific user accounts.\n\nThe following diagram shows a service perimeter that allows access from the internet to protected resources based on the configured access levels, such as IP address or device policy:\n\n## Other controls to mitigate data exfiltration risks [...] service perimeter\n\nA service perimeter around Google-managed resources. Allows free communication within the perimeter but, by default, blocks all communication across the perimeter.\n\ningress rule\n\nA rule that allows an API client that is outside the perimeter to access resources within a perimeter. For more information, see Ingress and egress rules.\n\negress rule",
+   "domain": "docs.cloud.google.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeter hands-on lab setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as https://docs.cloud.google.com/vpc-service-controls/docs/overview (query 'VPC Service Controls perimeters how they work for beginners')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 48,
+   "url": "https://www.youtube.com/watch?v=TD06WkY1zLs",
+   "url_canonical": "https://youtube.com/watch?v=TD06WkY1zLs",
+   "title": "Protect your resources with VPC Service Controls",
+   "snippet": "VPCSC can help you further improve security, reduce risk of data exfiltration, and address compliance requirements. By simply creating a service perimeter around your projects and VPC networks, you prevent access to Google Cloud Services from outside the perimeter. You also restrict access from inside the service perimeter to services outside the perimeter. However, sometimes there may be business needs for connections to cross perimeter boundaries. Ingress and egress rules will allow access [...] will allow access across perimeter boundaries, allowing services in the perimeter to be accessed from outside the perimeter and allowing resources within the perimeter to connect to services outside of it. One important security aspect that VPCSC helps with is reducing risks of data exfiltration. So how do these service controls help? VPCSC, by default, prevents any connectivity from outside the perimeter, thus immediately reducing the risk of data exposure or exfiltration. Any connectivity [...] # Protect your resources with VPC Service Controls\n\nOverview \u2192  \nIngress and Egress rules \u2192 \n\nGoogle Cloud's VPC Service Controls is a security feature that allows developers to define fine-grained perimeter security around cloud resources and data within Virtual Private Cloud (VPC) networks. It provides an additional layer of protection for your cloud infrastructure and helps you enforce granular access controls and data exfiltration prevention.",
+   "domain": "youtube.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeter hands-on lab setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": "video",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "out_of_scope",
+    "detail": "youtube.com"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 49,
+   "url": "https://github.com/terraform-google-modules/terraform-google-vpc-service-controls",
+   "url_canonical": "https://github.com/terraform-google-modules/terraform-google-vpc-service-controls",
+   "title": "GitHub - terraform-google-modules/terraform-google-vpc-service-controls: Handles opinionated VPC Service Controls and Access Context Manager configuration and deployments \u00b7 GitHub",
+   "snippet": "{ source = \"terraform-google-modules/vpc-service-controls/google//modules/regular_service_perimeter\" policy = module.org_policy.policy_id perimeter_name = \"regular_perimeter_1\" description = \"Perimeter shielding projects\" resources = [\"1111111\"] access_levels = [module.access_level_members.name] restricted_services = [\"bigquery.googleapis.com\", \"storage.googleapis.com\"] shared_resources = { all = [\"11111111\"] } }` [...] The Access Context Manager API guarantees that resources will be created, but there may be a delay between a successful response and the change taking effect. For example, \"after you create a service perimeter, it may take up to 30 minutes for the changes to propagate and take effect\". Because of these limitations in the API, you may first get an error when running `terraform apply` for the first time. However, for the examples you should be able to succesfully deploy all resources by running [...] Then perform the following commands on the root folder:\n\n- `terraform init` to get the plugins\n- `terraform plan` to see the infrastructure plan\n- `terraform apply` to apply the infrastructure build\n- `terraform destroy` to destroy the built infrastructure",
+   "domain": "github.com",
+   "source": "web_search",
+   "query": "VPC Service Controls perimeter hands-on lab setup for beginners",
+   "intent": "walkthrough",
+   "resource_type": null,
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.13381115,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 51 of 51, score 0.134"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 50,
+   "url": "https://cloud.google.com/vpc-service-controls/docs/access-control?hl=vi",
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/access-control?hl=vi",
+   "title": "Access control with IAM | VPC Service Controls | Google Cloud Documentation",
+   "snippet": "This page describes the Identity and Access Management (IAM) roles required to configure VPC Service Controls.\n\n## Required roles\n\nThe following table lists the permissions and roles required to create and list access policies:\n\nActionRequired permissions and roles\n\nCreate an organization-level access policy or scoped policies\n\nPermission: `accesscontextmanager.policies.create`\n\nRole that provides the permission: Access Context Manager Editor role (`roles/accesscontextmanager.policyEditor`) [...] List an organization-level access policy or scoped policies\n\nPermission: `accesscontextmanager.policies.list`\n\nYou can only create, list, or delegate scoped policies if you have those permissions at the organization level. After you create a scoped policy, you can grant permission to manage the policy by adding IAM bindings on the scoped policy.\n\nPermissions granted at the organization-level apply to all access policies, including the organization-level policy and any scoped policies. [...] To grant one of these roles, use the Google Cloud console or run one of the following commands in the gcloud CLI. Replace with the ID of your Google Cloud organization.`ORGANIZATION_ID`\n\n### Grant Manager Admin role to allow read-write access\n\n```\ngcloudorganizationsadd-iam-policy-bindingORGANIZATION_ID\\ --member=\"user:example@customer.org\"\\ --role=\"roles/accesscontextmanager.policyAdmin\"\n```\n\n### Grant Manager Editor role to allow read-write access",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud IAM roles VPC Service Controls organization policies documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 253,
+   "rerank_score": 0.55449516,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "253 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Required roles",
+    "Grant Manager Admin role to allow read-write access",
+    "Grant Manager Editor role to allow read-write access",
+    "Grant Manager Reader role to allow read-only access"
+   ],
+   "excerpt": "This page describes the Identity and Access Management (IAM) roles required to configure VPC Service Controls. Required roles The following table lists the permissions and roles required to create and list access policies: | Action | Required permissions and roles | |---|---| | Create an organization-level access policy or scoped policies | Permission: accesscontextmanager.policies.create Role that provides the permission: Access Context Manager Editor role (roles/accesscontextmanager.policyEditor) | | List an organization-level access policy or scoped policies | Permission: accesscontextmanager.policies.list | You can only create, list, or delegate scoped policies if you have those permissions at the organization level. After you create a scoped policy, you can grant permission to manage the policy by adding IAM bindings on the scoped policy. Permissions granted at the organization-level apply to all access policies, including the organization-level policy and any scoped policies. The following predefined IAM roles provide the necessary permissions to view or configure service perimeters and access levels: - Access Context Manager Admin (roles/accesscontextmanager.policyAdmin) - Access Context Manager Editor (roles/accesscontextmanager.policyEditor) - Access Context Manager Reader (roles/accesscontextmanager.policyReader) To grant one of these roles, use the Google Cloud console or run one of the following commands in the gcloud CLI. Replace ORGANIZATION_ID with the ID of your Google Cloud organization. Grant Manager Admin role to allow read-write access gcloud organizations add-iam-policy-binding ORGANIZATION_ID \\ --member=\"user:example@customer.org\" \\ --role=\"roles/accesscontextmanager.policyAdmin\" Grant Manager Editor role to allow read-write access gcloud organizations add-iam-policy-binding ORGANIZATION_ID \\ --member=\"user:example@customer.org\" \\ --role=\"roles/accesscontextmanager.policyEditor\" Grant Manager Reader role to allow read-only access gcloud organizations add-iam-policy-binding ORGANIZATION_ID \\"
+  },
+  {
+   "index": 51,
+   "url": "https://cloud.google.com/vpc-service-controls/docs/access-control?hl=th",
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/access-control?hl=th",
+   "title": "Access control with IAM | VPC Service Controls | Google Cloud Documentation",
+   "snippet": "This page describes the Identity and Access Management (IAM) roles required to configure VPC Service Controls.\n\n## Required roles\n\nThe following table lists the permissions and roles required to create and list access policies:\n\nActionRequired permissions and roles\n\nCreate an organization-level access policy or scoped policies\n\nPermission: `accesscontextmanager.policies.create`\n\nRole that provides the permission: Access Context Manager Editor role (`roles/accesscontextmanager.policyEditor`) [...] List an organization-level access policy or scoped policies\n\nPermission: `accesscontextmanager.policies.list`\n\nYou can only create, list, or delegate scoped policies if you have those permissions at the organization level. After you create a scoped policy, you can grant permission to manage the policy by adding IAM bindings on the scoped policy.\n\nPermissions granted at the organization-level apply to all access policies, including the organization-level policy and any scoped policies. [...] To grant one of these roles, use the Google Cloud console or run one of the following commands in the gcloud CLI. Replace with the ID of your Google Cloud organization.`ORGANIZATION_ID`\n\n### Grant Manager Admin role to allow read-write access\n\n```\ngcloudorganizationsadd-iam-policy-bindingORGANIZATION_ID\\ --member=\"user:example@customer.org\"\\ --role=\"roles/accesscontextmanager.policyAdmin\"\n```\n\n### Grant Manager Editor role to allow read-write access",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud IAM roles VPC Service Controls organization policies documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 253,
+   "rerank_score": 0.55449516,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "253 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Required roles",
+    "Grant Manager Admin role to allow read-write access",
+    "Grant Manager Editor role to allow read-write access",
+    "Grant Manager Reader role to allow read-only access"
+   ],
+   "excerpt": "This page describes the Identity and Access Management (IAM) roles required to configure VPC Service Controls. Required roles The following table lists the permissions and roles required to create and list access policies: | Action | Required permissions and roles | |---|---| | Create an organization-level access policy or scoped policies | Permission: accesscontextmanager.policies.create Role that provides the permission: Access Context Manager Editor role (roles/accesscontextmanager.policyEditor) | | List an organization-level access policy or scoped policies | Permission: accesscontextmanager.policies.list | You can only create, list, or delegate scoped policies if you have those permissions at the organization level. After you create a scoped policy, you can grant permission to manage the policy by adding IAM bindings on the scoped policy. Permissions granted at the organization-level apply to all access policies, including the organization-level policy and any scoped policies. The following predefined IAM roles provide the necessary permissions to view or configure service perimeters and access levels: - Access Context Manager Admin (roles/accesscontextmanager.policyAdmin) - Access Context Manager Editor (roles/accesscontextmanager.policyEditor) - Access Context Manager Reader (roles/accesscontextmanager.policyReader) To grant one of these roles, use the Google Cloud console or run one of the following commands in the gcloud CLI. Replace ORGANIZATION_ID with the ID of your Google Cloud organization. Grant Manager Admin role to allow read-write access gcloud organizations add-iam-policy-binding ORGANIZATION_ID \\ --member=\"user:example@customer.org\" \\ --role=\"roles/accesscontextmanager.policyAdmin\" Grant Manager Editor role to allow read-write access gcloud organizations add-iam-policy-binding ORGANIZATION_ID \\ --member=\"user:example@customer.org\" \\ --role=\"roles/accesscontextmanager.policyEditor\" Grant Manager Reader role to allow read-only access gcloud organizations add-iam-policy-binding ORGANIZATION_ID \\"
+  },
+  {
+   "index": 52,
+   "url": "https://cloud.google.com/vpc-service-controls/docs/access-control?hl=ru",
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/access-control?hl=ru",
+   "title": "Access control with IAM | VPC Service Controls | Google Cloud Documentation",
+   "snippet": "This page describes the Identity and Access Management (IAM) roles required to configure VPC Service Controls.\n\n## Required roles\n\nThe following table lists the permissions and roles required to create and list access policies:\n\nActionRequired permissions and roles\n\nCreate an organization-level access policy or scoped policies\n\nPermission: `accesscontextmanager.policies.create`\n\nRole that provides the permission: Access Context Manager Editor role (`roles/accesscontextmanager.policyEditor`) [...] List an organization-level access policy or scoped policies\n\nPermission: `accesscontextmanager.policies.list`\n\nYou can only create, list, or delegate scoped policies if you have those permissions at the organization level. After you create a scoped policy, you can grant permission to manage the policy by adding IAM bindings on the scoped policy.\n\nPermissions granted at the organization-level apply to all access policies, including the organization-level policy and any scoped policies. [...] To grant one of these roles, use the Google Cloud console or run one of the following commands in the gcloud CLI. Replace with the ID of your Google Cloud organization.`ORGANIZATION_ID`\n\n### Grant Manager Admin role to allow read-write access\n\n```\ngcloudorganizationsadd-iam-policy-bindingORGANIZATION_ID\\ --member=\"user:example@customer.org\"\\ --role=\"roles/accesscontextmanager.policyAdmin\"\n```\n\n### Grant Manager Editor role to allow read-write access",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud IAM roles VPC Service Controls organization policies documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": 253,
+   "rerank_score": 0.55449516,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "too_short",
+    "detail": "253 words, need 300"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Required roles",
+    "Grant Manager Admin role to allow read-write access",
+    "Grant Manager Editor role to allow read-write access",
+    "Grant Manager Reader role to allow read-only access"
+   ],
+   "excerpt": "This page describes the Identity and Access Management (IAM) roles required to configure VPC Service Controls. Required roles The following table lists the permissions and roles required to create and list access policies: | Action | Required permissions and roles | |---|---| | Create an organization-level access policy or scoped policies | Permission: accesscontextmanager.policies.create Role that provides the permission: Access Context Manager Editor role (roles/accesscontextmanager.policyEditor) | | List an organization-level access policy or scoped policies | Permission: accesscontextmanager.policies.list | You can only create, list, or delegate scoped policies if you have those permissions at the organization level. After you create a scoped policy, you can grant permission to manage the policy by adding IAM bindings on the scoped policy. Permissions granted at the organization-level apply to all access policies, including the organization-level policy and any scoped policies. The following predefined IAM roles provide the necessary permissions to view or configure service perimeters and access levels: - Access Context Manager Admin (roles/accesscontextmanager.policyAdmin) - Access Context Manager Editor (roles/accesscontextmanager.policyEditor) - Access Context Manager Reader (roles/accesscontextmanager.policyReader) To grant one of these roles, use the Google Cloud console or run one of the following commands in the gcloud CLI. Replace ORGANIZATION_ID with the ID of your Google Cloud organization. Grant Manager Admin role to allow read-write access gcloud organizations add-iam-policy-binding ORGANIZATION_ID \\ --member=\"user:example@customer.org\" \\ --role=\"roles/accesscontextmanager.policyAdmin\" Grant Manager Editor role to allow read-write access gcloud organizations add-iam-policy-binding ORGANIZATION_ID \\ --member=\"user:example@customer.org\" \\ --role=\"roles/accesscontextmanager.policyEditor\" Grant Manager Reader role to allow read-only access gcloud organizations add-iam-policy-binding ORGANIZATION_ID \\"
+  },
+  {
+   "index": 53,
+   "url": "https://cloud.google.com/vpc-service-controls/docs/configure-iam-roles",
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/configure-iam-roles",
+   "title": "Configure IAM roles in ingress and egress rules | VPC Service Controls | Google Cloud Documentation",
+   "snippet": "1. When you create a perimeter or edit a perimeter in the Google Cloud console, select\n   \n   Ingress policy.\n2. In the\n   \n   Ingress rules pane, select an existing ingress rule or click Add an ingress rule.\n3. In the\n   \n   To section of your ingress policy, select Select IAM roles from the Operations or IAM roles list.\n4. Click\n   \n   Add IAM roles.\n5. In the\n   \n   Add IAM roles pane, select the IAM roles that you want to allow.\n   \n   For information about supported IAM roles, see [...] 1. When you create a perimeter or edit a perimeter in the Google Cloud console, select\n   \n   Egress policy.\n2. In the\n   \n   Egress rules pane, select an existing egress rule or click Add an egress rule.\n3. In the\n   \n   To section of your egress policy, select Select IAM roles from the Operations or IAM roles list.\n4. Click\n   \n   Add IAM roles.\n5. In the\n   \n   Add IAM roles pane, select the IAM roles that you want to allow.\n   \n   For information about supported IAM roles, see [...] Replace with the IAM roles that define the scope of access for the services specified in the rule. Specify a single role or a combination of roles that include all the permissions required to access the services. To specify a role, use the role name formats mentioned in `ROLE_NAME`Role components, except the following format: `projects/`.`PROJECT_ID`/roles/`IDENTIFIER`\n\nFor information about supported IAM roles, see Supported roles.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud IAM roles VPC Service Controls organization policies documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-12T00:00:00+00:00",
+   "word_count": 2366,
+   "rerank_score": 0.5654673,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.620; already 2 from cloud.google.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Before you begin",
+    "Configure IAM roles in ingress rules",
+    "Console",
+    "gcloud",
+    "Configure IAM roles in egress rules",
+    "Console",
+    "gcloud",
+    "Supported roles",
+    "Considerations",
+    "Required roles",
+    "Get the support status of an IAM role",
+    "List supported permissions",
+    "Supported products",
+    "Limitations"
+   ],
+   "excerpt": "This page describes how to use Identity and Access Management (IAM) roles in ingress and egress rules to allow access to resources protected by service perimeters. VPC Service Controls uses ingress and egress rules to allow access to and from the resources and clients protected by service perimeters. Optionally, you can constrain your ingress and egress rules using IAM roles. When you specify an IAM role in a rule, the rule only allows actions associated with the permissions that are part of the IAM role. Before you begin - Verify that you have the permissions required to complete this guide. - Read about ingress and egress rules. - If you want to use a custom role in the ingress and egress rules, make sure that you have the required permissions. Configure IAM roles in ingress rules Console When you update an ingress policy of a service perimeter or set an ingress policy during perimeter creation using the Google Cloud console, you can configure the ingress rule to use IAM roles: - When you create a perimeter or edit a perimeter in the Google Cloud console, select Ingress policy. - In the Ingress rules pane, select an existing ingress rule or click Add an ingress rule. - In the To section of your ingress policy, select Select IAM roles from the Operations or IAM roles list. - Click Add IAM roles. - In the Add IAM roles pane, select the IAM roles that you want to allow. For information about supported"
+  },
+  {
+   "index": 54,
+   "url": "https://cloud.google.com/vpc-service-controls/docs/access-control",
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/access-control",
+   "title": "Access control with IAM \u00a0|\u00a0 VPC Service Controls \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "You can only create, list, or delegate scoped policies if you have those permissions at the organization level. After you create a scoped policy, you can grant permission to manage the policy by adding IAM bindings on the scoped policy.\n\nPermissions granted at the organization-level apply to all access policies, including the organization-level policy and any scoped policies. [...] To grant one of these roles, use the Google Cloud console or run one of the following commands in the gcloud CLI. Replace `ORGANIZATION_ID` with the ID of your Google Cloud organization.\n\n### Grant Manager Admin role to allow read-write access\n\n```\n    \\  =\"user:example@customer.org\"  \\  =\"roles/accesscontextmanager.policyAdmin\"\n```\n\n### Grant Manager Editor role to allow read-write access\n\n```\n    \\  =\"user:example@customer.org\"  \\  =\"roles/accesscontextmanager.policyEditor\"\n``` [...] | Action | Required permissions and roles |\n --- |\n| Create an organization-level access policy or scoped policies | Permission: `accesscontextmanager.policies.create`  Role that provides the permission: Access Context Manager Editor role (`roles/accesscontextmanager.policyEditor`) |",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud IAM roles VPC Service Controls organization policies documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": 0.5379402,
+   "judgement": null,
+   "rejection": {
+    "stage": "rerank",
+    "reason": "below_rerank_cutoff",
+    "detail": "rank 16 of 51, score 0.538"
+   },
+   "reached": "cheap_vet",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 55,
+   "url": "https://cloud.google.com/iam/docs/secure-iam-vpc-sc",
+   "url_canonical": "https://cloud.google.com/iam/docs/secure-iam-vpc-sc",
+   "title": "Help secure IAM with VPC Service Controls | Identity and Access Management (IAM) | Google Cloud Documentation",
+   "snippet": "- Managing custom IAM roles\n- Managing workload identity pools\n- Managing service accounts and keys\n- Managing deny policies\n- Managing policy bindings for principal access boundary policies\n\nThe perimeter doesn't restrict actions related to workforce pools and principal access boundary policies because those resources are created at the organization level. [...] ## Help secure the Identity and Access Management API\n\nYou can help secure the following Identity and Access Management (IAM) resources by using VPC Service Controls:\n\n- Custom roles\n- Service account keys\n- Service accounts\n- Workload identity pools\n- Deny policies\n- Policy bindings for principal access boundary policies\n\n### How VPC Service Controls works with IAM\n\nWhen you restrict IAM with a perimeter, only actions that use the IAM API are restricted. These actions include the following: [...] With VPC Service Controls, you can create perimeters, which are boundaries around your Google Cloud resources. You can then define security policies that help prevent access to supported services from outside of the perimeter. For more information about VPC Service Controls, see the VPC Service Controls overview.\n\nYou can use VPC Service Controls to help secure the following IAM-related APIs:\n\n- Identity and Access Management API\n- Security Token Service API\n- Privileged Access Manager API",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud IAM roles VPC Service Controls organization policies documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-12-01T00:00:00+00:00",
+   "word_count": 699,
+   "rerank_score": 0.67192334,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Help secure the Identity and Access Management API",
+    "How VPC Service Controls works with IAM",
+    "Help secure the Security Token Service API",
+    "Help secure the Privileged Access Manager API",
+    "Help secure the Workload Identity API",
+    "What's next"
+   ],
+   "excerpt": "With VPC Service Controls, you can create perimeters, which are boundaries around your Google Cloud resources. You can then define security policies that help prevent access to supported services from outside of the perimeter. For more information about VPC Service Controls, see the VPC Service Controls overview. You can use VPC Service Controls to help secure the following IAM-related APIs: - Identity and Access Management API - Security Token Service API - Privileged Access Manager API Help secure the Identity and Access Management API You can help secure the following Identity and Access Management (IAM) resources by using VPC Service Controls: - Custom roles - Service account keys - Service accounts - Workload identity pools - Deny policies - Policy bindings for principal access boundary policies How VPC Service Controls works with IAM When you restrict IAM with a perimeter, only actions that use the IAM API are restricted. These actions include the following: - Managing custom IAM roles - Managing workload identity pools - Managing service accounts and keys - Managing deny policies - Managing policy bindings for principal access boundary policies The perimeter doesn't restrict actions related to workforce pools and principal access boundary policies because those resources are created at the organization level. The perimeter also doesn't restrict allow policy management for resources owned by other services, like Resource Manager projects, folders, and organizations or Compute Engine virtual machine instances. To restrict allow policy management for these resources, create a perimeter that restricts the service that owns"
+  },
+  {
+   "index": 56,
+   "url": "http://cloud.google.com/vpc-service-controls/docs/set-up-service-perimeter",
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/set-up-service-perimeter",
+   "title": "Set up a service perimeter by using VPC Service Controls | Google Cloud Documentation",
+   "snippet": "### Required roles\n\nTo get the permissions that you need to complete this quickstart, ask your administrator to grant you the Access Context Manager Editor (`roles/accesscontextmanager.policyEditor`) IAM role on your organization. For more information about granting roles, see Manage access to projects, folders, and organizations. [...] 1. In the Google Cloud console, go to the\n   \n   VPC Service Controls page.Go to VPC Service Controls\n2. To create a new perimeter by using the default access policy, select your organization from the project selector menu.\n   \n   \n   \n   If your organization doesn't have an access policy, follow these steps:\n   \n   1. On the\n      \n      VPC Service Controls page, click Manage policies.\n   2. On the\n      \n      Manage VPC Service Controls page, click Create.\n   3. On the [...] - Select a project: Selecting a project doesn't require a specific IAM role\u2014you can select any project that you've been granted a role on.\n   - Create a project: To create a project, you need the Project Creator role (`roles/resourcemanager.projectCreator`), which contains the `resourcemanager.projects.create` permission. Learn how to grant roles.\n   \n   Go to project selector\n3. If you're using an existing project for this guide,",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud IAM roles VPC Service Controls organization policies documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-12T00:00:00+00:00",
+   "word_count": 982,
+   "rerank_score": 0.6453216,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": null,
+   "reached": "selected",
+   "outline": [
+    "Set up a service perimeter by using VPC Service Controls",
+    "Before you begin",
+    "Required roles",
+    "Required permissions",
+    "Set up a VPC Service Controls perimeter",
+    "Add the VPC Service Controls perimeter details",
+    "Add projects to the perimeter",
+    "Secure the BigQuery and Cloud Storage services within the perimeter",
+    "Clean up",
+    "What's next"
+   ],
+   "excerpt": "Set up a service perimeter by using VPC Service Controls Learn how to set up a service perimeter using VPC Service Controls in the Google Cloud console. Before you begin - Sign in to your Google Cloud account. If you're new to Google Cloud, create an account to evaluate how our products perform in real-world scenarios. New customers also get $300 in free credits to run, test, and deploy workloads. - In the Google Cloud console, on the project selector page, select or create a Google Cloud project. Roles required to select or create a project - Select a project: Selecting a project doesn't require a specific IAM role\u2014you can select any project that you've been granted a role on. - Create a project: To create a project, you need the Project Creator role (roles/resourcemanager.projectCreator), which contains the resourcemanager.projects.create permission. Learn how to grant roles. Go to project selector - If you're using an existing project for this guide, verify that you have the permissions required to complete this guide. If you created a new project, then you already have the required permissions. - Verify that billing is enabled for your Google Cloud project. - Enable the Access Context Manager API, if it is not already enabled. Roles required to enable APIs To enable APIs, you need the serviceusage.services.enable permission. If you created the project, then you likely already have this permission through the Owner role (roles/owner). Otherwise, you can get this permission through the Service Usage Admin role (roles/serviceusage.serviceUsageAdmin)."
+  },
+  {
+   "index": 57,
+   "url": "http://cloud.google.com/vpc-service-controls/docs/how-to",
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/how-to",
+   "title": "Set up a service perimeter by using VPC Service Controls | Google Cloud Documentation",
+   "snippet": "### Required roles\n\nTo get the permissions that you need to complete this quickstart, ask your administrator to grant you the Access Context Manager Editor (`roles/accesscontextmanager.policyEditor`) IAM role on your organization. For more information about granting roles, see Manage access to projects, folders, and organizations. [...] 1. In the Google Cloud console, go to the\n   \n   VPC Service Controls page.Go to VPC Service Controls\n2. To create a new perimeter by using the default access policy, select your organization from the project selector menu.\n   \n   \n   \n   If your organization doesn't have an access policy, follow these steps:\n   \n   1. On the\n      \n      VPC Service Controls page, click Manage policies.\n   2. On the\n      \n      Manage VPC Service Controls page, click Create.\n   3. On the [...] - Select a project: Selecting a project doesn't require a specific IAM role\u2014you can select any project that you've been granted a role on.\n   - Create a project: To create a project, you need the Project Creator role (`roles/resourcemanager.projectCreator`), which contains the `resourcemanager.projects.create` permission. Learn how to grant roles.\n   \n   Go to project selector\n3. If you're using an existing project for this guide,",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud IAM roles VPC Service Controls organization policies documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-12T00:00:00+00:00",
+   "word_count": 982,
+   "rerank_score": 0.6453216,
+   "judgement": null,
+   "rejection": {
+    "stage": "fetch",
+    "reason": "near_duplicate",
+    "detail": "same text as https://cloud.google.com/vpc-service-controls/docs/set-up-service-perimeter"
+   },
+   "reached": "rerank",
+   "outline": [
+    "Set up a service perimeter by using VPC Service Controls",
+    "Before you begin",
+    "Required roles",
+    "Required permissions",
+    "Set up a VPC Service Controls perimeter",
+    "Add the VPC Service Controls perimeter details",
+    "Add projects to the perimeter",
+    "Secure the BigQuery and Cloud Storage services within the perimeter",
+    "Clean up",
+    "What's next"
+   ],
+   "excerpt": "Set up a service perimeter by using VPC Service Controls Learn how to set up a service perimeter using VPC Service Controls in the Google Cloud console. Before you begin - Sign in to your Google Cloud account. If you're new to Google Cloud, create an account to evaluate how our products perform in real-world scenarios. New customers also get $300 in free credits to run, test, and deploy workloads. - In the Google Cloud console, on the project selector page, select or create a Google Cloud project. Roles required to select or create a project - Select a project: Selecting a project doesn't require a specific IAM role\u2014you can select any project that you've been granted a role on. - Create a project: To create a project, you need the Project Creator role (roles/resourcemanager.projectCreator), which contains the resourcemanager.projects.create permission. Learn how to grant roles. Go to project selector - If you're using an existing project for this guide, verify that you have the permissions required to complete this guide. If you created a new project, then you already have the required permissions. - Verify that billing is enabled for your Google Cloud project. - Enable the Access Context Manager API, if it is not already enabled. Roles required to enable APIs To enable APIs, you need the serviceusage.services.enable permission. If you created the project, then you likely already have this permission through the Owner role (roles/owner). Otherwise, you can get this permission through the Service Usage Admin role (roles/serviceusage.serviceUsageAdmin)."
+  },
+  {
+   "index": 58,
+   "url": "https://cloud.google.com/vpc-service-controls/docs/how-to",
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/how-to",
+   "title": "Set up a service perimeter by using VPC Service Controls | Google Cloud Documentation",
+   "snippet": "### Required roles\n\nTo get the permissions that you need to complete this quickstart, ask your administrator to grant you the Access Context Manager Editor (`roles/accesscontextmanager.policyEditor`) IAM role on your organization. For more information about granting roles, see Manage access to projects, folders, and organizations. [...] 1. In the Google Cloud console, go to the\n   \n   VPC Service Controls page.\n   \n   Go to VPC Service Controls\n2. To create a new perimeter by using the default access policy, select your organization from the project selector menu.\n   \n   If your organization doesn't have an access policy, follow these steps:\n   \n   1. On the\n      \n      VPC Service Controls page, click Manage policies.\n   2. On the\n      \n      Manage VPC Service Controls page, click Create.\n   3. On the [...] This predefined role contains the permissions required to complete this quickstart. To see the exact permissions that are required, expand the Required permissions section:\n\n#### Required permissions\n\nThe following permissions are required to complete this quickstart:\n\n- `accesscontextmanager.accessLevels.list`\n- `accesscontextmanager.policies.create`\n- `accesscontextmanager.servicePerimeters.create`\n\nYou might also be able to get these permissions with custom roles or other predefined roles.",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud IAM roles VPC Service Controls organization policies documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": null,
+   "word_count": null,
+   "rerank_score": null,
+   "judgement": null,
+   "rejection": {
+    "stage": "cheap_vetting",
+    "reason": "duplicate_url",
+    "detail": "same as http://cloud.google.com/vpc-service-controls/docs/how-to (query 'Google Cloud IAM roles VPC Service Controls organization policies documentation')"
+   },
+   "reached": "retrieved",
+   "outline": [],
+   "excerpt": ""
+  },
+  {
+   "index": 59,
+   "url": "https://cloud.google.com/security-command-center/docs/vulnerability-assessment-google-cloud-vpcsc",
+   "url_canonical": "https://cloud.google.com/security-command-center/docs/vulnerability-assessment-google-cloud-vpcsc",
+   "title": "Allow Vulnerability Assessment for Google Cloud to access VPC Service Controls perimeters \u00a0|\u00a0 Security Command Center \u00a0|\u00a0 Google Cloud Documentation",
+   "snippet": "Make sure that you have the following role or roles on the organization:\nAccess Context Manager Editor\n(`roles/accesscontextmanager.policyEditor`).\n\n`roles/accesscontextmanager.policyEditor`\n\n#### Check for the roles\n\nIn the Google Cloud console, go to the IAM page.\n\nIn the Principal column, find all rows that identify you or a group that\nyou're included in. To learn which groups you're included in, contact your\nadministrator.\n\n#### Grant the roles [...] For more information, see\nUpdating ingress and egress policies for a service perimeter\nin the VPC Service Controls documentation.\n\n### Console\n\n#### Navigate to the service perimeter\n\n1. In the Google Cloud console, go to the VPC Service Controls page.\n\n   Go to VPC Service Controls\n2. Select your organization.\n3. In the drop-down list, select the access policy that contains the service perimeter\n   that you want to grant access to. [...] ```\n   - egressFrom:\n       identities:\n       - serviceAccount:service-org-ORGANIZATION_ID@security-center-api.iam.gserviceaccount.com\n     egressTo:\n       operations:\n       - serviceName: compute.googleapis.com\n         methodSelectors:\n         - method: DisksService.Insert\n       resources:\n       - ''\n   ```\n\n   Replace `ORGANIZATION_ID` with your organization ID.\n3. Create a file named `ingress-rule.yaml` with the following contents:",
+   "domain": "cloud.google.com",
+   "source": "official_docs",
+   "query": "Google Cloud IAM roles VPC Service Controls organization policies documentation",
+   "intent": "official_docs",
+   "resource_type": "docs",
+   "published_at": "2026-11-10T00:00:00+00:00",
+   "word_count": 919,
+   "rerank_score": 0.61695945,
+   "judgement": {
+    "relevance": 3,
+    "level_fit": "ok",
+    "quality": 3,
+    "resource_type": "docs",
+    "has_exercises": false,
+    "covers_objectives": [],
+    "reason": "not judged (no-judge ablation)"
+   },
+   "rejection": {
+    "stage": "select",
+    "reason": "not_selected",
+    "detail": "score 0.635; already 2 from cloud.google.com"
+   },
+   "reached": "judge",
+   "outline": [
+    "Before you begin",
+    "Check for the roles",
+    "Grant the roles",
+    "Create the egress and ingress rules",
+    "Console",
+    "Navigate to the service perimeter",
+    "Add an egress rule",
+    "Add an ingress rule",
+    "gcloud"
+   ],
+   "excerpt": "To allow Vulnerability Assessment for Google Cloud to scan VMs in your VPC Service Controls perimeters, you can add ingress and egress rules to those perimeters. Perform this task if your organization uses VPC Service Controls to restrict services in projects that you want Vulnerability Assessment for Google Cloud to scan. For more information, see Enable and use Vulnerability Assessment for Google Cloud for Google Cloud. Before you begin Make sure that you have the following role or roles on the organization: Access Context Manager Editor (roles/accesscontextmanager.policyEditor). Check for the roles - In the Google Cloud console, go to the IAM page. Go to IAM - Select the organization. - In the Principal column, find all rows that identify you or a group that you're included in. To learn which groups you're included in, contact your administrator. - For all rows that specify or include you, check the Role column to see whether the list of roles includes the required roles. Grant the roles - In the Google Cloud console, go to the IAM page. Go to IAM - Select the organization. - Click Grant access. - In the New principals field, enter your user identifier. This is typically the email address for a Google Account. - Click Select a role, then search for the role. - To grant additional roles, click Add another role and add each additional role. - Click Save. Create the egress and ingress rules To allow Vulnerability Assessment for Google Cloud to scan the VMs"
+  }
+ ],
+ "selected": [
+  {
+   "url_canonical": "https://cloud.google.com/iam/docs/secure-iam-vpc-sc",
+   "url": "https://cloud.google.com/iam/docs/secure-iam-vpc-sc",
+   "rank": 1,
+   "final_score": 0.6516,
+   "score_parts": {
+    "rerank": 0.2016,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://cloud.google.com/vpc-service-controls/docs/set-up-service-perimeter",
+   "url": "http://cloud.google.com/vpc-service-controls/docs/set-up-service-perimeter",
+   "rank": 2,
+   "final_score": 0.6436,
+   "score_parts": {
+    "rerank": 0.1936,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.cloud.google.com/iam/docs/manage-access-service-accounts",
+   "url": "https://docs.cloud.google.com/iam/docs/manage-access-service-accounts",
+   "rank": 3,
+   "final_score": 0.626,
+   "score_parts": {
+    "rerank": 0.176,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy",
+   "url": "https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy",
+   "rank": 4,
+   "final_score": 0.6245,
+   "score_parts": {
+    "rerank": 0.1745,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.2,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://xebia.com/blog/vpc-service-controls-step-by-step-guide",
+   "url": "https://xebia.com/blog/vpc-service-controls-step-by-step-guide",
+   "rank": 5,
+   "final_score": 0.4815,
+   "score_parts": {
+    "rerank": 0.1715,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  },
+  {
+   "url_canonical": "https://blog.nashtechglobal.com/iam-in-gcp-a-complete-guide-to-identity-and-access-management",
+   "url": "https://blog.nashtechglobal.com/iam-in-gcp-a-complete-guide-to-identity-and-access-management",
+   "rank": 6,
+   "final_score": 0.4741,
+   "score_parts": {
+    "rerank": 0.1641,
+    "relevance": 0.15,
+    "quality": 0.1,
+    "authority": 0.06,
+    "penalty": 0.0
+   }
+  }
+ ],
+ "gaps": [
+  "need 1 more interactive",
+  "objectives not covered: Grant access with IAM roles (basic, predefined, custom) and service accounts; Protect services with VPC Service Controls perimeters; Use the resource hierarchy and organization policies"
+ ],
+ "retrieval_errors": []
+}
